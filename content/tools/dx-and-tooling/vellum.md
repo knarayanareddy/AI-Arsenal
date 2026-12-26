@@ -20,7 +20,7 @@ github_url: null
 alternatives: [langsmith, humanloop, promptlayer, langfuse-prompts]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -32,11 +32,11 @@ avoid_when:
   - You are a code-first team happy managing prompts in your repo with an open eval/observability stack — a closed platform adds cost and lock-in you may not need
   - You require self-hosting or full data control — Vellum is a hosted, closed product
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Hosted, closed platform (no public GitHub repo). Feature breadth (authoring + eval + deploy) is vendor-described; evaluate the eval rigor against your needs. Free-tier limits are directional — confirm on the pricing page.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against vellum.ai and docs.vellum.ai. Independent: AI Industry Reviews (https://ai-industry-reviews.com/reviews/vellum) reports Vellum shut down its hosted LLMOps platform on 2026-11-02 and now markets a personal assistant; status set deprecated. No hands-on test."
 verdict: solid-choice
 verdict_rationale: A capable all-in-one LLM-app platform whose real edge is cross-functional collaboration (non-engineers + engineers); code-first teams may prefer composing open tools instead
-status: active
+status: deprecated
 ---
 
 > **TL;DR:** A commercial platform for building, evaluating, versioning, and deploying LLM apps, with a visual builder for prompts/workflows plus an SDK — aimed at letting non-engineers and engineers collaborate on the same production app. Freemium; a solid choice when cross-functional prompt iteration matters.

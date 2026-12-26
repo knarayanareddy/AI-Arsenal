@@ -36,7 +36,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Credible Apache-2.0 alternative when you need lexical, vector, and observability workloads in one cluster; operating it is a real platform commitment."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "You want a lightweight embedded vector store for a single Python service; OpenSearch is a distributed cluster with JVM operations."
   - "Your team cannot run, secure, and upgrade a stateful search cluster and would rather pay a managed service."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified opensearch.org, docs.opensearch.org installation quickstart, and vector-search docs index on 2026-12-26: Apache-2.0, Linux Foundation, Docker commands, k-NN/hybrid/neural search features. No cluster run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against docs.opensearch.org and the OpenSearch repo; independent BigData Boutique comparison (https://bigdataboutique.com/blog/vector-database-comparison) confirms k-NN/HNSW, hybrid BM25+vector search and RRF support. No cluster run."
 corresponding_project_entry: null
 buzz_sources: []
 ---

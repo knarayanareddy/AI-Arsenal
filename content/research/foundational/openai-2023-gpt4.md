@@ -33,9 +33,10 @@ tags:
   - "foundational"
   - "multimodal"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2303.08774v6; independent OpenAlex record confirms 59935 citing works (https://openalex.org/W4327810158). Capability and evaluation caveats in the technical report match the entry."
 ---
 
 ## Overview

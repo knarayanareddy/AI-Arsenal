@@ -24,8 +24,9 @@ metrics: []
 related_tips: []
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Anthropic parallel-tool-use docs and Python asyncio.gather docs confirm independent calls can run concurrently for lower latency; both require dependency and shared-resource checks. No benchmark run. https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use https://docs.python.org/3/library/asyncio-task.html#asyncio.gather"
 ---
 
 ## What & Why

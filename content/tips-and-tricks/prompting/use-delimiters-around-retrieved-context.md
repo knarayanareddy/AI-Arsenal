@@ -24,8 +24,10 @@ related_tips:
   - use-xml-tags-for-long-prompt-sections
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://ai.google.dev/gemini-api/docs/prompting-strategies
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: Google prompt design strategies (https://ai.google.dev/gemini-api/docs/prompting-strategies) recommends XML tags or clear delimiters for structured prompts. Independent: Simon Willison (https://simonwillison.net/2023/May/11/delimiters-wont-save-you) shows delimiters clarify boundaries but do not stop prompt injection."
 ---
 
 ## What & Why
@@ -55,3 +57,7 @@ Wrap every retrieved passage in a consistent delimiter (a single tag style used 
 ## Verification
 
 Community-reported: wrapping retrieved context in explicit delimiters is a widely repeated recommendation in RAG prompt-formatting writeups, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Primary: https://ai.google.dev/gemini-api/docs/prompting-strategies
+- Independent: https://simonwillison.net/2023/May/11/delimiters-wont-save-you

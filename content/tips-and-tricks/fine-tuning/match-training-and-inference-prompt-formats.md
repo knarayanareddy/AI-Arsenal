@@ -27,8 +27,9 @@ related_tips:
   - pin-model-and-runtime-versions
 added_date: "2026-07-07"
 added_by: maintainer
-last_reviewed: "2026-07-07"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against Hugging Face chat-templating docs (https://huggingface.co/docs/transformers/en/chat_templating) and AWS SFT data guide (https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality). Both require training and inference templates to match; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

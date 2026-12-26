@@ -72,7 +72,7 @@ decision_tree: |
       Enough -->|"No, reasoning-heavy relevance"| LLM["LLM reranker for low-volume high-value queries"]
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Dense-Only Retrieval (No Reranker)"
@@ -104,10 +104,10 @@ common_mistakes:
   - "Ignoring position and prompt bias in LLM rerankers — pointwise scores drift and pairwise/listwise orderings favor position; randomize and validate against labels before trusting the ordering."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -160,4 +160,4 @@ Reranking sits downstream of [Choosing an Embedding Model](./choose-embedding-mo
 - [LangChain](../../projects/frameworks/langchain.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

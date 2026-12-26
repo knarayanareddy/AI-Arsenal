@@ -31,8 +31,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked OWASP ASI06 Memory & Context Poisoning (2026-10-28) and Microsoft Learn memory-safety guidance on 2026-12-26: require provenance, trust, expiry, and isolation. Guidance checked; no run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OWASP ASI06 (https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning) calls for provenance, trust, expiry and isolation. Independent: Microsoft Learn memory safety (https://learn.microsoft.com/en-us/security/zero-trust/sfi/manage-agentic-memory-safety) confirms write gating and isolation. No run."
 ---
 
 ## What & Why

@@ -24,8 +24,10 @@ related_tips:
   - use-context-budgets-per-section
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://arxiv.org/abs/2310.08560
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: MemGPT (https://arxiv.org/abs/2310.08560) demonstrates hierarchical memory and recursive summaries for long conversations. Independent: LangGraph memory docs (https://docs.langchain.com/oss/python/langgraph/memory) document summarization of older history to fit context; keep recent detail and important facts."
 ---
 
 ## What & Why
@@ -55,3 +57,7 @@ Set a threshold (turn count or token count) beyond which older conversation hist
 ## Verification
 
 Community-reported: summarizing older conversation history to manage context-window pressure is a widely documented pattern in conversational-memory system designs, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Primary: https://arxiv.org/abs/2310.08560
+- Independent: https://docs.langchain.com/oss/python/langgraph/memory

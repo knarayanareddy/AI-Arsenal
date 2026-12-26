@@ -34,7 +34,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Strong fit for Scrapy and Python teams: one API covers unblocking, browser rendering, and extraction, with a clear trial and published rates."
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - "You need a self-hosted extraction stack with no per-request vendor cost."
   - "Your workload is dominated by large browser sessions; per-session and browser-rendering rates can exceed simple HTTP extraction costs."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified zyte.com/pricing and docs.zyte.com (get started, usage, API reference) on 2026-12-26: $5 trial, extract endpoint, HTTP/browser/CDP/extraction features. No hands-on request test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against zyte.com/pricing and docs.zyte.com; independent ScrapingTest benchmark (https://scrapingtest.com/review/zyte) recorded 83.0% success across 20 sites and noted LinkedIn/G2 limits. No hands-on request test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

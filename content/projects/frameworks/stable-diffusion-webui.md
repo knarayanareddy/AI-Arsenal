@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1234
 trending_score: 55
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
 added_by: maintainer
 status: active
 id: stable-diffusion-webui
@@ -58,7 +55,10 @@ best_for:
 avoid_if:
   - "You need a programmatic library to embed generation in an app, where Diffusers is the better fit"
   - "AGPL-3.0 licensing is incompatible with how you intend to distribute or host derivatives"
-enrichment_notes: "Repository, AGPL-3.0 license, and 2026-03-02 activity verified via the GitHub API on 2026-07-12. One of the most-starred AI repos; community-maintained."
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/wiki (AGPL-3.0; last commit 2026-03-02) and The Register 2024 guide (https://www.theregister.com/2024/06/29/image_gen_guide). Confirms Gradio UI, inpainting/outpainting, extension ecosystem and CPU/GPU support; community-maintained with slower recent releases. No hands-on run."
 ---
 
 ## Overview

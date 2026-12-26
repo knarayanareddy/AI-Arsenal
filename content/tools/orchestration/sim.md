@@ -37,7 +37,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Open-source background agents with durable execution and 280+ integrations suit self-hosting teams; Sim Cloud has no free plan and the product now targets company workflow automation."
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - "You expect a free hosted tier for evaluation; Sim Cloud starts at $25 per user per month"
   - "You need only a lightweight code library and no visual workspace, knowledge graph or agent maintenance layer"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched simstudio.ai, pricing, docs.sim.ai and GitHub metadata on 2026-12-26. Pro $25/user/month or $21 annual (6,000 credits), Max $100/user/month; Enterprise custom; no free cloud tier. GitHub: 30,371 stars, Apache-2.0, pushed 2026-12-26. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: simstudio.ai pricing/docs and simstudioai/sim repo (Apache-2.0). Independent: PromptQuorum review (https://www.promptquorum.com/power-local-llm/sim-review) checked self-hosting, local model servers and the cloud-hosted Chat dependency. No hands-on run."
 buzz_sources: []
 ---
 
@@ -115,7 +115,7 @@ Connect SaaS systems through native integrations, and expose internal services a
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Product and pricing facts come from Sim's website and documentation read on that date; repository metadata came from the GitHub page. No self-hosted deployment was run.
+Independent review: [PromptQuorum](https://www.promptquorum.com/power-local-llm/sim-review). Product and pricing facts come from Sim's website and documentation read on that date; repository metadata came from the GitHub page. No self-hosted deployment was run.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

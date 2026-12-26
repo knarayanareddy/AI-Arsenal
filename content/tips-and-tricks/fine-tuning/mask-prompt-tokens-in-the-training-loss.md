@@ -26,8 +26,9 @@ related_tips:
   - establish-a-prompting-baseline-before-fine-tuning
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against Hugging Face TRL SFTTrainer docs (https://huggingface.co/docs/trl/sft_trainer) and Gemma dataset-formatting docs (https://gemma.ai/tuning/datasets-formatting). Both document masking prompt tokens so loss trains on assistant responses; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

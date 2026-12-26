@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [jax-ml-jax, equinox, google-flax]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 2,392 stars, pushed 2026-12-23, Apache-2.0, Python; docs reachable. README confirms gradient transformations, Adam/loss helpers, init/update, apply_updates and origin in jax.experimental.optix. No JAX training run tested."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (2,392 stars, pushed 2026-12-23, Apache-2.0, Python). Independent: CMU tutorial (https://kitchingroup.cheme.cmu.edu/differentiable-flowsheets/jax-tutorials/08_optax_optimizers.html) confirms GradientTransformation chain, init/update, apply_updates and schedules. No JAX training run tested."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

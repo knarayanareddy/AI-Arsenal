@@ -20,7 +20,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-16'
-last_reviewed: '2026-11-16'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: Provides a unified, highly optimized serving layer specifically designed for modern retrieval components (dense embeddings, ColBERT late interaction, and SPLADE sparse vectors) that standard LLM…
@@ -36,7 +36,9 @@ avoid_when:
 alternatives: [stanford-futuredata-colbert]
 github_url: https://github.com/superlinked/sie
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official superlinked/sie repo/docs (Apache-2.0, 3,608 stars, pushed 2026-12-26): 100+ models behind one OpenAI-compatible cluster. Independent ReviewRamble review (https://www.reviewramble.com/github-repos/superlinked-sie) confirms retrieval/OCR fit and notes Kubernetes and telemetry caveats. No hands-on test."
+reviewed_by: ai-assisted
 corresponding_project_entry: sie
 ---
 

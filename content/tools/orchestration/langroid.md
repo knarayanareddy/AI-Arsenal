@@ -20,9 +20,9 @@ github_url: "https://github.com/langroid/langroid"
 alternatives: [langgraph, openagents]
 integrates_with: []
 added_date: "2026-10-09"
-last_reviewed: "2026-10-09"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Message-passing agents with typed tool schemas are easier to reason about than a graph DSL; the cost is a smaller integration catalogue and a paradigm shift for the team"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "You need a fortnight prototype of one prompt against one model, where the agent abstraction costs more than it returns"
   - "Your team works outside Python and cannot adopt a library that has no other runtime"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Design described from the repository and documentation; no multi-agent deployment was built or benchmarked for this entry."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: langroid/langroid repository and docs. Independent: Tools Worth Trying test (https://toolsworthtrying.com/tools/langroid) found strong tool handling after settings changes and weaker default/local-model results. No multi-agent deployment was built here."
 buzz_sources: []
 ---
 

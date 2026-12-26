@@ -1,0 +1,21 @@
+# slice-04 (no-notes, 20 files)
+content/research/agents-and-reasoning/wang-2023-voyager.md
+content/research/agents-and-reasoning/wu-2023-autogen.md
+content/research/agents-and-reasoning/wu-2026-proactive-memory-agent.md
+content/research/agents-and-reasoning/zhou-2026-colleague-skill.md
+content/research/architectures/ainslie-2023-gqa.md
+content/research/architectures/alayrac-2022-flamingo.md
+content/research/architectures/deepseek-ai-2024-deepseek-v3.md
+content/research/architectures/fedus-2021-switch-transformer.md
+content/research/architectures/gemma-team-2026-gemma4.md
+content/research/architectures/gu-2023-mamba.md
+content/research/architectures/ho-2020-ddpm.md
+content/research/architectures/jiang-2024-mixtral.md
+content/research/architectures/li-2023-blip2.md
+content/research/architectures/liu-2023-llava.md
+content/research/architectures/next-gpt.md
+content/research/architectures/peng-2023-rwkv.md
+content/research/architectures/radford-2021-clip.md
+content/research/architectures/radford-2022-whisper.md
+content/research/architectures/rombach-2022-ldm.md
+content/research/architectures/su-2021-rope.md

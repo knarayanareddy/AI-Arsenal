@@ -28,7 +28,7 @@ alternatives:
   - scale-ai
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-10-25'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -47,7 +47,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The best tool in this phase for model-in-the-loop NLP annotation by one or two experts, if a lifetime licence and Python fluency are acceptable
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked official docs and independent European Purpose review (https://europeanpurpose.com/tool/prodigy). Confirms self-hosted Python annotation, active-learning recipes, 23 interfaces, lifetime licence pricing ($390 personal / $490 per seat in packs of 5); no free tier."
 ---
 
 > **TL;DR:** Prodigy is a Python package with a bundled web app that runs entirely on your own machines - no cloud, air-gap capable, lifetime licence. Its distinguishing idea is that a recipe script decides what the annotator sees next, so a model's uncertainty picks the examples and each pass retrains. It is a developer tool for a small expert team, not a managed platform for a crowd of annotators.

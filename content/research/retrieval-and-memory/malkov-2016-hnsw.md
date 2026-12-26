@@ -17,7 +17,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 8000
+citation_count_approx: 4456
 
 tldr: "Introduced the HNSW graph index for approximate nearest-neighbor search — the algorithm powering most production vector databases and the retrieval step of essentially every RAG system"
 key_contribution: "A multi-layer navigable small-world graph that gives logarithmic-scaling search with high recall, making billion-scale similarity search fast enough for real-time retrieval"
@@ -30,9 +30,10 @@ tags:
   - embeddings
   - rag
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:1603.09320 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W2963469388 reports 4,456 citations. Confirmed HNSW graph-based ANN search design and hnswlib repo; no hands-on benchmark."
 ---
 
 ## Overview

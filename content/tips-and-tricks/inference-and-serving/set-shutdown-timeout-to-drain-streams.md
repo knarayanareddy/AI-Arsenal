@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/stable/cli/serve"
-enrichment_notes: "Checked vLLM serve CLI (--shutdown-timeout default 0, >0 waits) and Kubernetes pod termination docs on 2026-12-26: default 30s grace, preStop runs before SIGTERM, grace includes hook. No cluster test."
+enrichment_notes: "Reviewed 2026-12-26. Official: vLLM serve CLI (--shutdown-timeout default 0; >0 waits) and Kubernetes pod termination docs (https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/): 30s default grace, preStop before SIGTERM. Confirms drain tradeoff; no cluster test."
 ---
 
 ## What & Why

@@ -19,7 +19,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-10'
-last_reviewed: '2026-11-10'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: best-in-class
 verdict_rationale: oneDNN is the canonical low-level primitive compute library for Intel architecture CPU/GPU deep learning execution and a critical engine for PyTorch and TensorFlow execution paths.
@@ -33,7 +33,9 @@ avoid_when:
   - You are targeting NVIDIA GPUs (where cuDNN is the standard) or AMD GPUs (where MIOpen/ROCm is native), unless using oneDNN SYCL backends built specifically for cross-platform portability.
 github_url: https://github.com/uxlfoundation/oneDNN
 docs_url: null
-enrichment_status: draft
+reviewed_by: ai-assisted
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: uxlfoundation/oneDNN repo (JIT kernels, primitive fusion, SYCL, ISA support). Independent: Hassan Dahroug AVX2 benchmark (https://hdahroug.github.io/optimizing-int8-gemm-avx2) confirms oneDNN as reference and notes INT8 edge-case limits. Primary benefit remains Intel CPU/GPU paths."
 ---
 
 ## Overview

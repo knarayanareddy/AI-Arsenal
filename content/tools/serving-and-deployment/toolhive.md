@@ -29,7 +29,7 @@ alternatives: []
 integrates_with: []
 version_tracked: null
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 verdict: watching
@@ -45,8 +45,8 @@ best_when:
 avoid_when:
   - You only run one trusted local MCP server and a process boundary is sufficient.
   - You need a lightweight developer setup with no cluster, registry, or platform overhead.
-enrichment_status: draft
-enrichment_notes: Repository metadata, Apache-2.0 license, Go implementation, and active July 2026 maintenance were reviewed on 2026-07-11; isolation and deployment guarantees remain draft.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/stacklok/toolhive confirms Apache-2.0 Go CLI, desktop app and Kubernetes operator for isolated MCP servers. Independent: Geekflare review (https://geekflare.com/open-source/toolhive) confirms container/network isolation, Cedar policy and audit logs, and flags pre-1.0 churn and security advisories. No hands-on deployment."
 ---
 
 ## Overview
@@ -99,4 +99,4 @@ Place ToolHive between an agent gateway and MCP servers, keep server registratio
 
 ## Buzz & Reception
 
-- Added after official-source review on 2026-07-11; adoption, isolation effectiveness, and production fit remain draft until hands-on deployment evidence is available.
+- Geekflare's 2026 review confirms container and network isolation plus policy and audit features; it flags pre-1.0 release churn and security advisories. No hands-on deployment evidence was recorded.

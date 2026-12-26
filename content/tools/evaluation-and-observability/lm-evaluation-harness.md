@@ -27,7 +27,7 @@ alternatives:
   - deepeval
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -44,7 +44,8 @@ version_tracked: null
 verdict: best-in-class
 verdict_rationale: The shared measurement infrastructure of open LLM research — when a model card cites benchmark numbers, this is usually the code that produced them
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official EleutherAI/lm-evaluation-harness repo and CLI docs checked (60+ benchmarks, fixed prompts and scoring, vLLM backend). Independent AI Evals review (https://www.aievals.co/tools/lm-evaluation-harness) confirms it backed the now-archived Hugging Face Open LLM Leaderboard; scores are a frozen record."
 ---
 
 ## Overview

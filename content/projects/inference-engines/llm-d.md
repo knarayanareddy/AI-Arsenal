@@ -15,14 +15,11 @@ alternatives: [vllm]
 integrates_with:
   - vllm
 corresponding_tool_entry: llm-d-tool
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1651
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
 added_by: maintainer
 status: active
 id: llm-d
@@ -65,7 +62,10 @@ best_for:
 avoid_if:
   - You need a local one-node runtime or a single binary with minimal operational dependencies.
   - You cannot own accelerator scheduling, gateway behavior, observability, and release compatibility.
-enrichment_notes: Official repository, Apache-2.0 license, documentation, and active July 2026 development were reviewed on 2026-07-11. Performance and production-fit claims remain workload-specific.
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 5,451 stars; pushed 2026-12-12) and tanny1412 EKS benchmark (https://github.com/tanny1412/kv-cache-aware-routing-with-llm-d). Confirms CNCF sandbox Kubernetes stack with cache-aware routing and P/D disaggregation; independent test found slower results than plain vLLM on a 2-GPU cluster. No cluster run."
 ---
 
 ## Overview

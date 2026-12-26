@@ -21,8 +21,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-10-27'
-last_reviewed: '2026-10-27'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: 'PageIndex addresses the core weakness of dense vector retrieval: semantic drift and loss of structural context in long-form, complex documents.'
 status: active
@@ -36,7 +37,8 @@ avoid_when:
   - Low-latency (<200ms) vector search is required, or when querying unorganized unstructured corpora consisting of short, disconnected micro-documents.
 github_url: https://github.com/VectifyAI/PageIndex
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/VectifyAI/PageIndex checked: MIT vectorless RAG that navigates a document tree. Independent benchmark by gsantana.dev (2026-09-30) https://gsantana.dev/en-us/blog/pageindex-vs-vector-rag-benchmark measured higher accuracy than vector RAG on 46 FinanceBench questions at about 40x cost; not statistically significant."
 corresponding_project_entry: pageindex
 ---
 

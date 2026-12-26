@@ -11,10 +11,11 @@ tags:
   - local
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: GPTQ (https://arxiv.org/abs/2210.17323). Independent: Hugging Face bitsandbytes 4-bit guide (https://huggingface.co/blog/4bit-transformers-bitsandbytes). Confirmed quantization accuracy and memory tradeoffs and the practical workflow guidance; no standalone benchmark run."
 ---
 
 ## Overview
@@ -92,4 +93,4 @@ Example: 8B model at int4 ≈ 4 GB weights → runs on a 8 GB GPU or M-series la
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

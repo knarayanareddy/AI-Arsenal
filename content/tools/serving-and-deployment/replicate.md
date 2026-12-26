@@ -35,7 +35,7 @@ alternatives:
   - railway
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -52,7 +52,8 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: Useful option for deployment, production-serving workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: replicate.com docs and pricing. Independent: SiliconANGLE, 2025-11-17 (https://siliconangle.com/2025/11/17/cloudflare-acquires-ai-deployment-startup-replicate), confirms hosted catalogue of 50,000+ models, Cog packaging and Cloudflare acquisition. No hands-on test."
 ---
 
 ## Overview
@@ -112,8 +113,7 @@ Each model is packaged with a standard interface (via Cog); Replicate provisions
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+SiliconANGLE reported Cloudflare's acquisition of Replicate (2025-11-17), describing its catalogue of 50,000+ containerized models, Cog packaging and usage-based hosting ([SiliconANGLE](https://siliconangle.com/2025/11/17/cloudflare-acquires-ai-deployment-startup-replicate)).
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
-
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

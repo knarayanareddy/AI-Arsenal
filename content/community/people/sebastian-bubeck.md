@@ -13,22 +13,23 @@ channels:
     url: https://www.microsoft.com/en-us/research/people/sebubeck/
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Microsoft Research profile and Wikipedia biography (https://en.wikipedia.org/wiki/S%C3%A9bastien_Bubeck) confirmed Microsoft Research leadership, convex-optimisation work and the 2024 move to OpenAI."
 ---
 
 ## Overview
 
-Works on model evaluation and responsible release from the Hugging Face side, including the tooling for model cards and open leaderboards.
+French-American computer scientist known for convex optimisation, bandit theory and large language model research; former Microsoft Research vice president who joined OpenAI in 2024.
 
 ## Why Follow
 
-Useful for applied work on evaluating and shipping open models responsibly, and for the evaluation-dataset and leaderboard infrastructure behind public model comparisons.
+Useful for the research lineage behind frontier language-model capabilities, and for a rigorous view of optimisation and evaluation beyond benchmark headlines.
 
 ## Notable Work
 
-Open LLM Leaderboard v2; model cards and the Hugging Face model-card tooling; contributions to open model release practice.
+Large language model reasoning and capability research; the book Convex Optimization: Algorithms and Complexity; prior leadership of Microsoft Research Redmond's Machine Learning Foundations group.
 
 ## Channels
 
@@ -37,6 +38,6 @@ Open LLM Leaderboard v2; model cards and the Hugging Face model-card tooling; co
 
 ## Resources
 
-- [Open LLM Leaderboard v2](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard)
-- [Model cards guide](https://huggingface.co/docs/hub/model-cards)
+- [Microsoft Research profile](https://www.microsoft.com/en-us/research/people/sebubeck/)
+- [Wikipedia biography](https://en.wikipedia.org/wiki/S%C3%A9bastien_Bubeck)
 

@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [openai-agents-sdk, google-adk, pydantic-ai]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from GitHub README and ungh.cc metadata: 8,865 stars, pushed 2026-12-24, MIT, Python; docs URL reachable. README checked for query(), ClaudeSDKClient, in-process SDK MCP servers and hooks. No live agent run performed."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub README and API (8,865 stars, pushed 2026-12-24, MIT), platform docs. Independent: Brandefense tutorial (https://brandefense.io/blog/claude-agent-sdk-python-triage-agent) runs query(), an MCP server, a hook and approval; 4 turns/$0.0274. No live agent run here."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

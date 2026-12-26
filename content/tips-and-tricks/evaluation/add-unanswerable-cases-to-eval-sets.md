@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked SQuAD 2.0 page and paper (Rajpurkar & Jia et al., 2018) on 2026-12-26: unanswerable questions, abstention scored 1 and any other response 0; SQuAD 1.1 to 2.0 F1 drop 86 to 66 for a strong model. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: SQuAD 2.0 page and paper (unanswerable questions, abstention scoring). Independent: UAEval4RAG https://aclanthology.org/2025.acl-long.415/ confirms eval sets need unanswerable cases to measure appropriate rejection. No hands-on run."
 ---
 
 ## What & Why

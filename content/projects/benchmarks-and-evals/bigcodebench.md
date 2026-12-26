@@ -38,10 +38,10 @@ downstream_consumers: []
 alternatives: [swe-bench, livecodebench]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Star count (516), primary language, license, and last commit (2026-01-03) verified via the GitHub API on 2026-10-24. Architecture and positioning claims are from official docs/README; not yet hands-on verified here."
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: bigcode-project/bigcodebench README, site and arXiv:2406.15877; 1,140 Python tasks, 139 libraries and Complete/Instruct/Hard splits confirmed; repo archived. Independent: HoneyHive explainer (https://www.honeyhive.ai/learn/bigcodebench) confirms task structure and scoring. No benchmark run."
 added_date: "2026-07-08"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/bigcode-project/bigcodebench", "date": "2026-07-08", "description": "513 stars on GitHub as of 2026-07-08 (GitHub API)"}]

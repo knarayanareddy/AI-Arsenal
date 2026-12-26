@@ -33,9 +33,10 @@ tags:
   - "benchmark"
   - "retrieval"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2210.07316 abstract checked via arXiv API and MTEB repo is live. Independent OpenAlex record https://openalex.org/W4386576685 reports 2,731 citations. Confirmed embedding-benchmark scope and wide reuse in model evaluations; no hands-on run."
 ---
 
 ## Overview

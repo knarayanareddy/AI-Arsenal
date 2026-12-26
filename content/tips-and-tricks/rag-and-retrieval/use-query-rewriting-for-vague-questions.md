@@ -26,8 +26,9 @@ related_tips:
   - detect-multi-hop-questions-explicitly
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked Ma et al., Query Rewriting for Retrieval-Augmented LLMs (EMNLP 2023, https://arxiv.org/abs/2305.14283) and framework rewrite docs. Confirms recall benefit and added-latency tradeoff; community-reported status retained."
 ---
 
 ## What & Why

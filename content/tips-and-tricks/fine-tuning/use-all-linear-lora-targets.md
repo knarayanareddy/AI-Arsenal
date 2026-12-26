@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/peft/main/en/package_reference/lora"
-enrichment_notes: "Checked PEFT LoRA reference and conceptual guide (2026-12-26): target_modules='all-linear' covers linear/Conv1D except output layer; lora_dropout parameter; merge_and_unload. No training run."
+enrichment_notes: "Checked PEFT LoRA reference and conceptual guide on 2026-12-26: target_modules='all-linear' covers linear/Conv1D except output layer; lora_dropout; merge_and_unload. Independent LoRA paper (https://arxiv.org/abs/2106.09685) introduces low-rank adaptation across attention and linear layers. No training run."
 ---
 
 ## What & Why

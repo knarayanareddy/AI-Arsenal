@@ -28,9 +28,10 @@ tags:
   - evaluation
   - tool-use
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2606.29073 abstract and metadata checked via arXiv API. Independent OpenAlex record https://openalex.org/W7166724583 reports 11 citations. Confirmed MCP security-invariant benchmark scope; no independent replication recorded."
 ---
 
 ## Overview

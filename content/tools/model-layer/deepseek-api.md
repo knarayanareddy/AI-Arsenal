@@ -8,7 +8,7 @@ job:
 description: Low-cost hosted API for DeepSeek Flash and Pro models with OpenAI/Anthropic-compatible endpoints and off-peak pricing
 url: https://www.deepseek.com/en/
 cost_model: usage-based
-pricing_detail: "Prepaid per 1M tokens (deepseek-flash): off-peak $0.15 input / $0.60 output, peak double; cache-hit input $0.003/$0.006; deepseek-v4-pro priced higher."
+pricing_detail: 'Prepaid per 1M tokens (deepseek-flash): off-peak $0.15 input / $0.60 output, peak double; cache-hit input $0.003/$0.006; deepseek-v4-pro priced higher.'
 tags:
   - llm
   - inference
@@ -37,23 +37,23 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
-verdict_rationale: "Very low per-token pricing and drop-in OpenAI/Anthropic compatibility; no published free tier, and prepaid balance management is mandatory."
+verdict_rationale: Very low per-token pricing and drop-in OpenAI/Anthropic compatibility; no published free tier, and prepaid balance management is mandatory.
 status: active
 phase: model-layer
 audience:
   - production
   - prototype
 best_when:
-  - "Your application already uses an OpenAI or Anthropic SDK and you want to test a lower-cost model by changing the base URL and key."
-  - "Your workload can shift batch work into off-peak hours to cut the already low per-token price."
+  - Your application already uses an OpenAI or Anthropic SDK and you want to test a lower-cost model by changing the base URL and key.
+  - Your workload can shift batch work into off-peak hours to cut the already low per-token price.
 avoid_when:
-  - "You need a free tier or published sign-up credits; DeepSeek's pricing docs list prepaid and granted balances but no standard free allowance."
-  - "You need self-hosted inference; this entry covers the hosted API, not running open-weight DeepSeek models locally."
+  - You need a free tier or published sign-up credits; DeepSeek's pricing docs list prepaid and granted balances but no standard free allowance.
+  - You need self-hosted inference; this entry covers the hosted API, not running open-weight DeepSeek models locally.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified api-docs.deepseek.com quickstart and pricing pages, plus deepseek.com, on 2026-12-26: base URLs, model IDs, OpenAI/Anthropic compatibility, prices, file/search tool rates. No API call."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: api-docs.deepseek.com quickstart/pricing and deepseek.com; base URLs, model IDs, OpenAI/Anthropic compatibility and rates. Independent APIbenchmarks review: https://apibenchmarks.com/llm/deepseek-api — 72.7/100 for docs, reliability and SDKs. No API call.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

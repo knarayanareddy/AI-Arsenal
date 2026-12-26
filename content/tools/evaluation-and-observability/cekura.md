@@ -5,10 +5,10 @@ type: tool
 job:
   - evaluation
   - monitoring
-description: "Voice AI evaluation and monitoring platform with simulated call testing, benchmarks, and production call scoring"
-url: "https://www.cekura.ai/"
+description: Voice AI evaluation and monitoring platform with simulated call testing, benchmarks, and production call scoring
+url: https://www.cekura.ai/
 cost_model: usage-based
-pricing_detail: "Pay as you go at $0.25 per voice testing minute and $0.05 per monitored call; Startup $500/mo; Enterprise custom with VPC or on-prem options."
+pricing_detail: Pay as you go at $0.25 per voice testing minute and $0.05 per monitored call; Startup $500/mo; Enterprise custom with VPC or on-prem options.
 tags:
   - voice
   - evaluation
@@ -23,32 +23,32 @@ stack:
 self_hostable: true
 open_source: false
 source_url: null
-docs_url: "https://docs.cekura.ai/"
+docs_url: https://docs.cekura.ai/
 github_url: null
 alternatives:
   - roark
   - ultraeval-audio
 integrates_with: []
-added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+added_date: '2026-12-26'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
-verdict_rationale: "Usage-based voice testing and monitoring fit teams that want per-minute metering; advanced red teaming, load testing, and VPC deployment sit on higher plans."
+verdict_rationale: Usage-based voice testing and monitoring fit teams that want per-minute metering; advanced red teaming, load testing, and VPC deployment sit on higher plans.
 status: active
 phase: evaluation-and-observability
 audience:
   - production
 best_when:
-  - "You need per-minute voice testing and production call monitoring without a seat-heavy contract."
-  - "You want synthetic test suites, red teaming, and load testing for a voice agent from one platform."
-  - "You may need VPC, on-premises, SSO, SCIM, or custom data residency for production recordings."
+  - You need per-minute voice testing and production call monitoring without a seat-heavy contract.
+  - You want synthetic test suites, red teaming, and load testing for a voice agent from one platform.
+  - You may need VPC, on-premises, SSO, SCIM, or custom data residency for production recordings.
 avoid_when:
-  - "You only need text- or code-agent evaluation, because Cekura is built around voice calls and replies."
-  - "You want a self-serve free allowance, because the pay-as-you-go plan bills every testing minute and monitored call from the start."
+  - You only need text- or code-agent evaluation, because Cekura is built around voice calls and replies.
+  - You want a self-serve free allowance, because the pay-as-you-go plan bills every testing minute and monitored call from the start.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched cekura.ai/pricing, homepage and docs.cekura.ai on 2026-12-26. PAYG $0.25/voice test min, $0.05/monitored call, 1 free seat; Startup $500/mo; Enterprise VPC/on-prem; Python SDK exists. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: cekura.ai/pricing, homepage and docs.cekura.ai; PAYG $0.25/voice test min, $0.05/monitored call, 1 free seat; Startup $500/mo; Enterprise VPC/on-prem; Python SDK. Independent Cozzo review: https://cozzo.io/tools/cekura — pricing checked 2026-12-17. No hands-on test.'
 corresponding_project_entry: null
 ---
 

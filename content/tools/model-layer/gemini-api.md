@@ -39,9 +39,9 @@ integrates_with:
   - adk-python
   - langchain-tool
 added_date: '2026-12-26'
-last_reviewed: '2026-12-26'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Broad multimodal model family with a real free tier on several models and an Interactions API; pricing tiers and data-use terms differ by model."
 status: active
@@ -56,8 +56,8 @@ avoid_when:
   - "You cannot allow free-tier prompts to be used to improve Google products; use a paid tier or another provider for sensitive data."
   - "Your workload requires self-hosted or open-weight models inside your own network."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified ai.google.dev Gemini API pricing and quickstart pages on 2026-12-26: model tier prices, free-tier availability, Interactions API, SDK install, and gemini-helium example. No API call."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: ai.google.dev Gemini API docs, pricing and quickstart (free-tier availability, Interactions API, SDK install). Independent: APIbenchmarks Google Gemini API profile (https://apibenchmarks.com/llm/google-gemini-api) rates docs, reliability and free-tier access. No API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---

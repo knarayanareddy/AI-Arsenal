@@ -78,7 +78,7 @@ decision_tree: |
       NeedsWhole -->|"No, can consume incrementally"| StreamM["Streaming (rare for M2M, but valid for pipelines)"]
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Synchronous (single response)"
@@ -108,10 +108,10 @@ common_mistakes:
   - "Forgetting that a streaming error can arrive after a 200 OK: because headers are sent before generation completes, mid-stream failures need explicit in-band error handling, not just HTTP status codes — a naive client treats a truncated stream as success."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -161,4 +161,4 @@ The delivery pattern rides on top of [choose-serving-stack](./choose-serving-sta
 - [Alert on Streaming Latency SLOs](../../observability/monitoring-alerting/alert-on-streaming-latency-slos.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

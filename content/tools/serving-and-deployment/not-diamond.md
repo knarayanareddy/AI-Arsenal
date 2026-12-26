@@ -32,7 +32,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: Early-access router for long-horizon coding agents; layers per-step model and reasoning-effort selection on an existing gateway, but gated access and vendor-reported savings call for a pilot.
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - You need a standalone API gateway, key vault or observability platform; Not Diamond routes recommendations but does not terminate the model call.
   - You cannot use an early-access product or require self-hosted routing inside your own network.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: notdiamond.ai/pricing, notdiamond.ai home and code.notdiamond.ai/docs. Docs mark Not Diamond Code as early access through a gated waitlist; a local proxy sends derived metadata only, not prompts/code. Pricing $0.05 per million tokens routed; FAQ claims 20-40% savings and 100-150ms added latency (vendor claims, not independently tested)."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: notdiamond.ai and code.notdiamond.ai/docs. Independent: SeedVision router benchmark (https://www.seedvision.fr/en/blog/llm-routers-tested-most-barely-route-at-all) found Not Diamond's quality/cost varied by setting (87.5% at $0.0787 at knob 0), so vendor savings are not universal. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -116,4 +116,4 @@ Request access through the Not Diamond Code waitlist; the docs say the product i
 
 ## Buzz & Reception
 
-Not Diamond's FAQ reports 20-40% cost savings and 100-150ms added latency, but these are vendor claims and were not independently measured for this draft on 2026-12-26.
+Not Diamond's FAQ reports 20-40% cost savings and 100-150ms added latency; SeedVision's independent router benchmark found quality and cost varied by setting. No hands-on test was run here.

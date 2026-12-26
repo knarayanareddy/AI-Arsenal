@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [dbt-labs-dbt, claude-code, cursor, dlt]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 15
 trending_score: 16
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: datachain
@@ -54,7 +54,7 @@ ecosystem_role:
   - A typed context/data layer for discovering, versioning, filtering, and processing unstructured datasets in object storage.
 best_for: ["You have millions of unstructured files in object storage and want typed, versioned records with filter, join and group_by at warehouse speed.", "You want a knowledge base your coding agent can read, because the skill plus MCP path lets Claude Code, Cursor, Codex or Copilot understand your data.", "You want pipeline runs to deposit artefacts rather than recompute, since each run leaves a typed dataset the next pipeline or agent consumes."]
 avoid_if: ["You need guaranteed durability without a managed tier, because the Studio tier is where hundreds-of-millions-record performance and the MCP path are promised.", "You cannot have bytes processed outside your storage, since the design claim is that raw bytes never leave the object store.", "You want a general-purpose warehouse, because this is a Python library over files rather than a query service you point BI tools at."]
-enrichment_notes: Official repository, Apache-2.0 license, typed/versioned dataset scope, and 2026-07-11 activity were reviewed on 2026-07-11. Production and scale behavior remain draft.
+enrichment_notes: "Reviewed 2026-12-26 against datachain-ai/datachain docs and metadata (2,832 stars; push 2026-12-12). Independent: AIToolMaps review https://aitoolmaps.com/open-source/datachain-ai-datachain; confirms typed versioned datasets over object storage and notes it is not a distributed query engine; no hands-on run."
 ---
 
 ## Overview

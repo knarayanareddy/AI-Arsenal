@@ -44,8 +44,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mcp-universe, mcp-bench, bfcl]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against mcpmark.ai, GitHub eval-sys/mcpmark, and arXiv:2509.24002 (127 tasks, 38 initial states, five MCP environments; pass@1/pass^4). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: mcpmark.ai, eval-sys/mcpmark, arXiv:2509.24002 (127 tasks, 38 initial states, five MCP environments). Independent: Can Agents Work profile (https://canagentswork.com/benchmarks/mcpmark-verified) confirms Verified split and version-pinned servers. No hands-on run."
 tags: [evaluation, agents, tool-use, mcp, benchmark]
 ---
 

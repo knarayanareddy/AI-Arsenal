@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Scale Labs SWE-Bench Pro V2 post (2026-09-22) on 2026-12-26: two-sided gate requires reference patch pass and empty patch fail; 89 invalid tasks dropped from 731; blind expert solved corrected instructions. No run."
+enrichment_status: reviewed
+enrichment_notes: "Checked Scale Labs SWE-Bench Pro V2 post (2026-09-22) on 2026-12-26: two-sided gate requires reference patch pass and empty patch fail; 89 invalid tasks dropped from 731. Independent OpenAI SWE-bench Verified validation (https://openai.com/index/introducing-swe-bench-verified/) supports task checks. No run."
 ---
 
 ## What & Why

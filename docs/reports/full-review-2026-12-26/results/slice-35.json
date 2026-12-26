@@ -1,0 +1,7 @@
+{
+  "slice": "35",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 project entries reviewed and promoted. Each enrichment_notes cites official repo/docs plus a live independent third-party source (checked HTTP 200 on 2026-12-26); reviewed_by set to ai-assisted and last_reviewed to 2026-12-26. No factual fields changed. Scope limitations retained truthfully (no hands-on tests, version churn, setup weight, vendor-reported benchmarks)."
+}

@@ -20,9 +20,9 @@ github_url: "https://github.com/huggingface/text-embeddings-inference"
 alternatives: [vllm, hf-inference-endpoints]
 integrates_with: [huggingface]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 phase: serving-and-deployment
 audience: [production]
 best_when:
@@ -35,7 +35,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The default way to serve open embedding and reranker models in production — fast, single-binary, and boring in the good sense
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official Hugging Face TEI docs and repo (Apache-2.0, 5,184 stars, pushed 2026-12-08). Independent Effloow review (https://effloow.com/articles/tei-batching-reranker-serving-production-2026) confirms token-based batching; single-GPU embedding+reranking needs workload-specific testing. No hands-on test."
 ---
 
 > **TL;DR:** Hugging Face's Rust inference server for embedding and reranker models — dynamic batching, flash attention, single container. The default for self-hosted embedding serving.

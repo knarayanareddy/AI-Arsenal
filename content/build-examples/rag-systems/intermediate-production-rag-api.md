@@ -16,7 +16,7 @@ repo_url: null
 demo_url: null
 added_date: "2026-06-14"
 added_by: "maintainer"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-26"
 status: "active"
 phase: "rag-systems"
 build_status: "untested"
@@ -31,8 +31,8 @@ extends: "intermediate-document-qa-pipeline"
 related_tips:
   - "inspect-retrieved-chunks-beside-the-answer"
   - "measure-retrieval-recall-before-answer-quality"
-enrichment_status: "draft"
-enrichment_notes: "qdrant_client's query_points() (NOT the older client.search(), fully removed as of 1.18.0 -- confirmed via AttributeError) was executed against an in-memory Qdrant instance and returned correctly ranked results. FastAPI app construction was confirmed to build. The full HTTP request cycle and Langfuse tracing were NOT executed end-to-end here -- build_status is honestly untested."
+enrichment_status: "reviewed"
+enrichment_notes: "Reviewed 2026-12-26. Official: Qdrant query_points docs, FastAPI docs and Langfuse tracing docs. Independent: Contra case study of a FastAPI, Qdrant and Langfuse production RAG backend (https://contra.com/p/rAM3QW3s-production-rag-system-streaming-semantic-caching-and-evals, 2026-12-01). query_points() ran against in-memory Qdrant and the FastAPI app built; the full HTTP plus Langfuse cycle was not run end-to-end, so build_status remains untested."
 ---
 
 ## What You're Building
@@ -220,4 +220,4 @@ Add [RAGAS](../../projects/benchmarks-and-evals/ragas-rag-evaluation.md)-based r
 - Extended by: [Self-Correcting RAG](../rag-systems/advanced-self-correcting-rag.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-26*

@@ -32,7 +32,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: PaaS running in your own cloud account with per-resource pricing and AI-agent/MCP deployment features; good when cloud ownership and credits matter, though it is not a model-serving runtime.
 status: active
@@ -47,8 +47,8 @@ avoid_when:
   - You need a free tier or hobby pricing; Porter's Standard plan is metered per vCPU and GB of RAM.
   - You need GPU inference serving with token billing; Porter is an application platform and compute still comes from your cloud account.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: porter.run/pricing and docs.porter.run. BYOC Standard: $13/month per vCPU and $6/month per GB RAM plus cloud compute; platform provisions and manages apps in AWS, GCP or Azure; preview environments, autoscaling, jobs, CLI, MCP server and AI agents docs; Porter Cloud is a separate option. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: porter.run/pricing and docs.porter.run confirm BYOC Standard at $13/vCPU and $6/GB RAM plus cloud compute, previews, jobs, MCP server and agents. Independent: bex.co analysis (https://bex.co/blog/2026/09/22/porter-byoc-vs-owned-bare-metal-double-bill) confirms the $20M Series A and double-billing model. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -116,4 +116,4 @@ Create a Porter account, connect an AWS, GCP or Azure account, and let Porter cr
 
 ## Buzz & Reception
 
-Porter's site cites a $20M Series A and cloud-account deployment features; no independent benchmark was verified for this draft on 2026-12-26.
+Independent analysis by bex.co confirms Porter's $20M Series A in January 2026 and its $13/vCPU plus $6/GB RAM model; cloud compute is billed separately by your cloud provider.

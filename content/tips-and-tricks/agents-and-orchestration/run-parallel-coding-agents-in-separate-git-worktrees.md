@@ -29,8 +29,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Claude Code worktrees docs on 2026-12-26: one worktree and branch per parallel session, gitignored files need .worktreeinclude, cleanup required. Docs checked; no run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Claude Code worktrees docs (https://code.claude.com/docs/en/worktrees) assign one worktree and branch per parallel session and require cleanup. Independent: Git worktree reference (https://git-scm.com/docs/git-worktree) confirms separate working trees per branch. No run."
 ---
 
 ## What & Why

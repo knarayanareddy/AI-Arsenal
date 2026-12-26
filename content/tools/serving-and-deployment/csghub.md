@@ -20,8 +20,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-15'
-last_reviewed: '2026-11-15'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: CSGHub offers a comprehensive, self-hostable alternative to Hugging Face Enterprise for organizations needing strict data sovereignty and local model lifecycle management.
 status: active
@@ -36,7 +37,8 @@ avoid_when:
 alternatives: [huggingface-transformers]
 github_url: https://github.com/OpenCSGs/csghub
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenCSGs/csghub README. Independent: Ynteractive OpenCSG overview, 2026-12-04 (https://ynteractive.com/content/ai-tools/tool/opencsg), confirms self-hosted model, dataset and Spaces registry with OpenAI-compatible AI gateway. Multi-service deployment (database, object storage, Git) confirmed."
 ---
 
 ## Overview
@@ -111,4 +113,7 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-CSGHub has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-15 and last reviewed 2026-11-15; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Ynteractive's OpenCSG overview (2026-12-04) confirms CSGHub is an open-source, self-hostable model, dataset and Spaces hub with an OpenAI-compatible AI gateway and offline deployment support ([Ynteractive](https://ynteractive.com/content/ai-tools/tool/opencsg)).
+
+---
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

@@ -13,9 +13,10 @@ channels:
     url: https://en.wikipedia.org/wiki/Noam_Shazeer
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv papers for Transformer, Gopher and PaLM plus Wikipedia biography (https://en.wikipedia.org/wiki/Noam_Shazeer) confirmed authorship and the architecture research record."
 ---
 
 ## Overview

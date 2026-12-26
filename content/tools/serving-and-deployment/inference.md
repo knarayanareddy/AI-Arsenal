@@ -19,8 +19,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-10'
-last_reviewed: '2026-11-10'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: Xinference abstracts engine complexity by serving LLMs, embedding models, Whisper audio, and Diffusers behind a single unified OpenAI-compliant endpoint.
 status: active
@@ -34,7 +35,8 @@ avoid_when:
 alternatives: [sglang-tool, vllm-tool, llama-cpp, whisper]
 github_url: https://github.com/xorbitsai/inference
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: xorbitsai/inference GitHub README. Independent: PyShine profile, 2026-10-15 (https://pyshine.com/xinference), confirms Apache-2.0, single-command local server, OpenAI-compatible API, distributed cluster mode and multimodal models."
 ---
 
 ## Overview
@@ -111,4 +113,7 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-Xinference has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-10 and last reviewed 2026-11-10; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+PyShine's 2026 profile describes Xinference as an Apache-2.0, single-command model server with a web UI, OpenAI-compatible API, hundreds of model families and distributed cluster mode ([PyShine](https://pyshine.com/xinference)).
+
+---
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

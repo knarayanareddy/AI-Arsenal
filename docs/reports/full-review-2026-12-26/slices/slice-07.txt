@@ -1,0 +1,21 @@
+# slice-07 (no-notes, 20 files)
+content/research/inference-and-efficiency/cai-2024-medusa.md
+content/research/inference-and-efficiency/dao-2022-flashattention.md
+content/research/inference-and-efficiency/dao-2023-flashattention2.md
+content/research/inference-and-efficiency/hinton-2015-distillation.md
+content/research/inference-and-efficiency/kwon-2023-pagedattention.md
+content/research/inference-and-efficiency/lin-2023-awq.md
+content/research/inference-and-efficiency/raposo-2024-mixture-of-depths.md
+content/research/inference-and-efficiency/shazeer-2019-mqa.md
+content/research/inference-and-efficiency/xiao-2022-smoothquant.md
+content/research/inference-and-efficiency/xiao-2023-streamingllm.md
+content/research/must-read-papers.md
+content/research/retrieval-and-memory/asai-2023-self-rag.md
+content/research/retrieval-and-memory/belikova-2026-after.md
+content/research/retrieval-and-memory/borgeaud-2021-retro.md
+content/research/retrieval-and-memory/guu-2020-realm.md
+content/research/retrieval-and-memory/izacard-2020-fid.md
+content/research/retrieval-and-memory/izacard-2021-contriever.md
+content/research/retrieval-and-memory/ji-2026-mragent.md
+content/research/retrieval-and-memory/johnson-2017-faiss.md
+content/research/retrieval-and-memory/karpukhin-2020-dpr.md

@@ -39,15 +39,15 @@ downstream_consumers: [dynamo, vllm]
 alternatives: [mooncake, lmcache]
 integrates_with: [dynamo, vllm]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README and docs index, license file, and ungh metadata (1,436 stars; pushed 2026-12-26) on 2026-12-26. README describes memory and storage backends, prebuilt packages, and Dynamo use; license is Apache-2.0 per SPDX header and LICENSE. No cluster test was run."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 1,436 stars; pushed 2026-12-26) and Crusoe engineering case study (https://www.crusoe.ai/resources/blog/how-crusoes-root-cause-analysis-drove-a-70-memory-reduction-in-upstream-nixl). Confirms transfer-library backends, Dynamo use and a real production OOM/memory-footprint issue fixed upstream. No cluster test."
 ---
 
 ## Overview

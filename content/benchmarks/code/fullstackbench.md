@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [bigcodebench-eval, mceval, humaneval, mbpp]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub bytedance/FullStackBench, Hugging Face dataset card and arXiv:2412.00535 (3,374 problems, 16 programming languages, 11 domains, SandboxFusion evaluation). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: bytedance/FullStackBench, Hugging Face dataset, arXiv:2412.00535 (3,374 problems, 16 languages, SandboxFusion). Independent: Benchmark Almanac record (https://www.benchmarkalmanac.com/benchmarks/fullstackbench) confirms task counts and reported score range. No hands-on run."
 tags: [evaluation, code-gen, benchmark]
 ---
 

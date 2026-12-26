@@ -11,10 +11,11 @@ tags:
   - orchestration
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Building effective agents (https://www.anthropic.com/engineering/building-effective-agents). Independent: ReAct arXiv:2210.03629 (https://arxiv.org/abs/2210.03629) and linked SWE-agent paper. Checked loop design, tool interfaces, budgets, approval gates and evaluation guidance; no hands-on test."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -95,4 +96,4 @@ Minimum production agent checklist:
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

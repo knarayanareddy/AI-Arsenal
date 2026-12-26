@@ -28,8 +28,9 @@ related_tips:
   - require-human-approval-for-irreversible-actions
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked AWS Builders' Library idempotent APIs (https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) and Stripe idempotency docs (https://docs.stripe.com/api/idempotent_requests); timeouts can follow committed effects, keys prevent duplicates. Community-reported."
 ---
 
 ## What & Why

@@ -36,7 +36,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Best route to a private, no-per-query-fee search endpoint; result quality and uptime depend on the upstream engines you enable and the host you run."
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - "You need a vendor-backed SLA and an independent web index; SearXNG aggregates upstream engines rather than crawling its own index."
   - "Your queries hit engines that block automated requests; public instances and upstream rate limits can make results intermittent."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified docs.searxng.org (overview, search API, Docker install) and GitHub repo on 2026-12-26; ungh.cc reports 40,850 stars, push 2026-12-26; LICENSE is AGPL-3.0. No deployment or query test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against docs.searxng.org and the repo; independent API Serpent self-host test (https://apiserpent.com/blog/searxng-self-hosted-serp-api-tested) confirms the JSON API, rate-limit/CAPTCHA limits and Docker setup. No deployment here."
 corresponding_project_entry: null
 buzz_sources: []
 ---

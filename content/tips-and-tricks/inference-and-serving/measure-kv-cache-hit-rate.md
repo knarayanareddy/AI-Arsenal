@@ -25,8 +25,9 @@ related_tips:
   - tune-batch-size-against-tail-latency
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: vLLM metrics docs expose prefix_cache_queries, prefix_cache_hits and prompt_tokens_cached; prefix caching docs give the hit-rate formula. Independent: AWS CloudWatch vLLM metrics guide recommends monitoring both counters (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/container-insights-eks-otel-vllm.md)."
 ---
 
 ## What & Why
@@ -55,4 +56,4 @@ Instrument your serving stack (many inference engines expose this natively, e.g.
 
 ## Verification
 
-Community-reported: tracking KV cache hit rate as a serving metric for long-context workloads is a documented pattern in KV-cache-aware serving discussions, not independently benchmarked here against a named production system.
+Reviewed 2026-12-26: vLLM metrics expose prefix_cache_queries, prefix_cache_hits and prompt_tokens_cached, and AWS CloudWatch's vLLM guide recommends monitoring both counters. Hit-rate targets depend on workload.

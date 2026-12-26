@@ -20,7 +20,7 @@ github_url: null
 alternatives: [windsurf, github-copilot]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -32,8 +32,8 @@ avoid_when:
   - "Strict data-residency or on-prem requirements — code context is processed by Cursor's cloud"
   - "You are budget-constrained; heavy agent usage on frontier models quickly exceeds the included quota"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against cursor.com/docs and public coverage. Independent: ComputerTech review updated 2026-12-18 (https://computertech.co/cursor-review) reports Cursor renamed Grok Build after SpaceX acquisition; third-party models dropped from new plans. Closed-source editor; no hands-on test."
 verdict: recommended
 verdict_rationale: "Category-defining AI editor with the strongest Tab model; closed source and cloud-bound, so evaluate data policies first"
 status: active

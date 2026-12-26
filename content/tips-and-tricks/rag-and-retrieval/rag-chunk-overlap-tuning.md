@@ -26,8 +26,9 @@ related_tips:
   - choose-chunk-size-by-answer-span-length
 added_date: "2026-06-13"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Pinecone chunking guide covers chunk size and overlap as separate controls. Independent: chunking evaluation (https://arxiv.org/abs/2601.14123) finds overlap gave no measurable benefit and increased indexing cost; fix chunk size and content-aware splits before tuning overlap."
 ---
 
 ## What & Why

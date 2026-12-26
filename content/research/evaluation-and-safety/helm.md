@@ -37,9 +37,10 @@ tags:
 - research
 - foundational
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2211.09110 abstract checked via arXiv API; CRFM HELM repo and docs links are live. Independent OpenAlex record https://openalex.org/W4378189609 reports 4,178 citations. Confirmed multi-metric benchmark scope and open harness; no hands-on run."
 ---
 
 ## Overview

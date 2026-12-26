@@ -10,10 +10,11 @@ tags:
   - research
 related_entries: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Verified listed paper links and years against arXiv records, plus Hugging Face Papers (https://huggingface.co/papers/1706.03762) for canonical entries. Curation remains an editorial judgement and the list may age; no hands-on benchmark claim."
 ---
 
 ## Overview
@@ -111,5 +112,5 @@ A good engineering reading list should explain what a paper introduced, not just
 Research guide pages should be reviewed regularly because SOTA claims and active topics change quickly.
 
 ---
-*Last reviewed: 2026-06-14 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*
 

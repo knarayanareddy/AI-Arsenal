@@ -39,15 +39,15 @@ downstream_consumers: []
 alternatives: [koboldcpp, sonar-engine, llama-cpp]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched GitHub README, license page, and ungh metadata (1,577 stars; pushed 2026-12-25) on 2026-12-26. README states the ExLlamaV3 backend, OpenAI-compatible API, feature list, and explicit production disclaimer; no GPU install or inference test was run."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/README (AGPL-3.0; 1,577 stars; pushed 2026-12-25) and Private Local AI hands-on guide (https://blog.localai.hex7.com/exllamav3-and-tabbyapi-the-pair-that-ships-today-and-what-it-asks-of-your-hardware). Confirms ExLlamaV3 backend, OpenAI-compatible API and hobby/non-production disclaimer; NVIDIA-focused with MoE CPU offload. No GPU run."
 ---
 
 ## Overview

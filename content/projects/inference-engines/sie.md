@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: [vllm, vllm-mlx]
 integrates_with: []
 corresponding_tool_entry: sie-tool
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1323
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
 added_by: maintainer
 status: active
 id: sie
@@ -61,7 +58,10 @@ best_for:
 avoid_if:
   - "You need a vendor-neutral serving stack with no adjacent commercial ecosystem"
   - "You only need one small local model and do not need cluster or readiness features"
-enrichment_notes: "Apache-2.0 server from Superlinked; adjacent-service boundaries should be reviewed before production adoption. Draft pending review."
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 3,595 stars; pushed 2026-12-12) and ReviewRamble review (https://www.reviewramble.com/github-repos/superlinked-sie). Confirms multi-model server, Kubernetes deployment and telemetry-on-by-default before 0.13; vendor cost claims not independently benchmarked. No test."
 ---
 
 ## Overview

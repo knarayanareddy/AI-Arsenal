@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [beir, msmarco, natural-questions, bright]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the FollowIR GitHub README, MTEB FollowIR leaderboard, NAACL 2025 paper, arXiv:2403.15246, and MTEB task implementation. Checked dataset, leaderboard, and code URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the FollowIR GitHub README, MTEB FollowIR leaderboard, NAACL 2025 paper, arXiv:2403.15246, and MTEB task implementation. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/followir)."
 tags: [evaluation, rag, retrieval, benchmark]
 ---
 

@@ -34,7 +34,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Solid Python server for classic ML models using the KServe V2 API, with multi-model serving, adaptive batching and Seldon/KServe integration; not suited to high-throughput LLM chat.
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - You serve large language models or multimodal generative models where vLLM, SGLang or TensorRT-LLM provide better GPU throughput.
   - You need a C++ or Rust server with minimal memory overhead, or model formats outside Python runtimes.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: GitHub README and Apache-2.0 LICENSE; SeldonIO/MLServer has 909 stars and was pushed 2026-12-10; docs at mlserver.readthedocs.io. README covers V2 REST/gRPC inference, multi-model serving, parallel inference workers, adaptive batching and runtime packages such as mlserver-sklearn; integrates with Seldon Core and KServe. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/SeldonIO/MLServer README/docs; Apache-2.0. Independent: arXiv:2411.10337 benchmark (https://arxiv.org/html/2411.10337) found DL-specific servers TensorFlow Serving and TorchServe beat MLServer on latency in tested classic-ML workloads. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -124,4 +124,4 @@ Place a trained model and a `model-settings.json` file in a directory, then star
 
 ## Buzz & Reception
 
-MLServer is part of the Seldon ecosystem with KServe integration; no independent benchmark was verified for this draft on 2026-12-26.
+MLServer is part of the Seldon ecosystem with KServe integration; the arXiv:2411.10337 benchmark evaluated it against other serving frameworks. No hands-on test was run here.

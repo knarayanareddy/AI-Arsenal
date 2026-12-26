@@ -3,21 +3,20 @@ id: ultraeval-audio
 name: UltraEval-Audio
 type: tool
 job:
-- evaluation
-description: OpenBMB framework for evaluating ASR, TTS, audio codec, and audio-language
-  models
+  - evaluation
+description: OpenBMB framework for evaluating ASR, TTS, audio codec, and audio-language models
 url: https://github.com/OpenBMB/UltraEval-Audio
 cost_model: open-source
 pricing_detail: Apache-2.0 software; audio model downloads and GPU/API costs are separate
 tags:
-- evaluation
-- voice
-- multimodal
-- benchmark
-- research
+  - evaluation
+  - voice
+  - multimodal
+  - benchmark
+  - research
 maturity: beta
 stack:
-- python
+  - python
 free_tier: true
 free_tier_limits: Fully open source; no hosted tier required
 self_hostable: true
@@ -26,34 +25,28 @@ source_url: https://github.com/OpenBMB/UltraEval-Audio
 docs_url: https://github.com/OpenBMB/UltraEval-Audio
 github_url: https://github.com/OpenBMB/UltraEval-Audio
 alternatives:
-- evalscope
-- lighteval
+  - evalscope
+  - lighteval
 integrates_with: []
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
 audience:
-- research
-- production
+  - research
+  - production
 best_when:
-- You need one reproducible harness for speech understanding, speech generation, codec,
-  sound, medicine, and music evaluations
-- You want benchmark download, metric binding, isolated model dependencies, and replication
-  commands rather than assembling each audio test manually
+  - You need one reproducible harness for speech understanding, speech generation, codec, sound, medicine, and music evaluations
+  - You want benchmark download, metric binding, isolated model dependencies, and replication commands rather than assembling each audio test manually
 avoid_when:
-- Your target is a text-only model or a production audio monitor rather than an offline
-  foundation-model evaluation
-- You need to compare scores without pinning exact model checkpoints, dataset versions,
-  language coverage, and metric implementations
+  - Your target is a text-only model or a production audio monitor rather than an offline foundation-model evaluation
+  - You need to compare scores without pinning exact model checkpoints, dataset versions, language coverage, and metric implementations
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: github.com/OpenBMB/UltraEval-Audio README and ACL 2026 demo paper; 36 audio benchmarks across speech, sound and music. Independent Benchmark Almanac profile: https://www.benchmarkalmanac.com/benchmarks/ultraeval-audio — audits task access and sources. No hands-on run.'
 verdict: solid-choice
-verdict_rationale: A distinctive audio-evaluation niche with broad benchmark and model-replication
-  coverage from OpenBMB
+verdict_rationale: A distinctive audio-evaluation niche with broad benchmark and model-replication coverage from OpenBMB
 status: active
 ---
 

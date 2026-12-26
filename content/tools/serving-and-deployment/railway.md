@@ -29,7 +29,7 @@ alternatives:
   - replicate
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -46,7 +46,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: railway.app docs and pricing. Independent: Used & Tested hands-on review, updated 2026-10-22 (https://usedandtested.com/reviews/railway), confirms simple push-to-deploy at $5/month and notes the October 2026 credential security incident."
 ---
 
 > **TL;DR:** the deployment, production-serving entry for Railway. Developer-friendly cloud deployment platform for apps, workers, databases, and prototypes — the deciding factor is operational cost and what you have to run, not the feature list.
@@ -114,8 +115,7 @@ Follow the official documentation at https://railway.app for the authentication 
 
 ## Buzz & Reception
 
-- Included because this tool appears in current AI engineering tool comparisons for deployment, production-serving.
+Used & Tested's hands-on Railway review (updated 2026-10-22) covers a $5/month app stack and notes the October 2026 credential security incident; the reviewer still runs a small app there after rotating secrets ([Used & Tested](https://usedandtested.com/reviews/railway)).
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
-
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

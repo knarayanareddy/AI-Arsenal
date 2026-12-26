@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [huggingface-transformers-js, vllm-mlx, onnxruntime]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (19,511 stars; pushed 2026-12-12) on 2026-12-26. Verified docs at webllm.mlc.ai/docs and the arXiv paper URL. README covers WebGPU execution, OpenAI-compatible APIs, model list, and usage; no browser or GPU test was run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: webllm.mlc.ai docs, GitHub README and arXiv:2412.15803. Independent: Effloow analysis of WebLLM cold starts, service workers and WebGPU limits (https://effloow.com/articles/webllm-browser-inference-production-limits-2026) confirms browser GPU constraints; no browser test run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

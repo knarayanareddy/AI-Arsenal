@@ -1,0 +1,21 @@
+# slice-23 (no-notes, 20 files)
+content/tools/serving-and-deployment/azure-ai-studio.md
+content/tools/serving-and-deployment/bentoml.md
+content/tools/serving-and-deployment/cog.md
+content/tools/serving-and-deployment/csghub.md
+content/tools/serving-and-deployment/fireworks-ai.md
+content/tools/serving-and-deployment/fly-io.md
+content/tools/serving-and-deployment/hf-inference-endpoints.md
+content/tools/serving-and-deployment/inference-optimisation-skill.md
+content/tools/serving-and-deployment/inference.md
+content/tools/serving-and-deployment/litellm.md
+content/tools/serving-and-deployment/llm-d-tool.md
+content/tools/serving-and-deployment/llmgateway.md
+content/tools/serving-and-deployment/localai-tool.md
+content/tools/serving-and-deployment/lorax.md
+content/tools/serving-and-deployment/mlx-serve.md
+content/tools/serving-and-deployment/modal.md
+content/tools/serving-and-deployment/portkey.md
+content/tools/serving-and-deployment/railway.md
+content/tools/serving-and-deployment/ray.md
+content/tools/serving-and-deployment/replicate.md

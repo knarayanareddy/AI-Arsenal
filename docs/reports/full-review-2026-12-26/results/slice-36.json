@@ -1,0 +1,7 @@
+{
+  "slice": "36",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 inference-engine/framework entries reviewed against official repos/docs plus independent sources. Independent evidence used: The Register (SD WebUI, Dynamo), Hokai (TanStack AI), LinuxLinks (tinygrad), AI Shift blog (txtai), The New Stack (AIBrix), gshell.dev benchmark (Basalt), PromptQuorum (candle-vllm), warmctl benchmark (DeepInfer), Meet Prajapati benchmark (ExecuTorch), club-3090 discussion (ik_llama.cpp), CuriousLM (Inferrax), PyShine (IREE), Brethof review (KoboldCpp), DEV benchmark (LiteRT), tanny1412 EKS benchmark (llm-d), gcube Lab benchmark (LMDeploy), arXiv:2507.08505 (mllm), Crusoe engineering blog (NIXL), InferenceWeekly (OGX), Home Assistant integration docs (Piper), CCM blog (Shimmy), ReviewRamble (SIE), Greenlit Books (Sonar), DoitNews (Speculators), porsync benchmark (Surogate), Private Local AI (TabbyAPI), rajatsadh24 benchmark (vLLM-MLX), Satyajit source review (vLLM-Omni), Todea benchmark (vLLM Production Stack). All added/retained URLs were checked live; bot-blocked 403 pages and one 522/one connection failure were replaced where possible. Notes kept under 380 chars. No hands-on testing claimed; real limitations (vendor-reported benchmarks, alpha/preview maturity, hardware scope, safety defaults) are recorded in notes."
+}

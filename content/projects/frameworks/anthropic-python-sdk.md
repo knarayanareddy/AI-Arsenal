@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [openai-python-sdk, google-genai-sdk, claude-agent-sdk]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 4,223 stars, pushed 2026-12-22, Apache-2.0, Python; docs URL reachable. README shows pip install, Messages API client, Python 3.10+ and 0.x-to-v1 migration guide. No live API call performed."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub README and platform docs (4,223 stars, pushed 2026-12-22, Apache-2.0, Python 3.10+, v1 migration). Independent: SU8 Codes guide (https://www.su8.codes/blog/anthropic-python-sdk) checked install, streaming and tools on v2.16.0. No live API call."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

@@ -33,8 +33,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2606.23927 (abstract, conclusions, limitations) and the RIFT-Bench repository (HTTP 200 after redirect from the paper's link) on 2026-12-26. Abstract and HTML checked; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2606.23927 (abstract, conclusions, limitations) and the RIFT-Bench repository (HTTP 200 after redirect from the paper's link) on 2026-12-26. Abstract and HTML checked; no hands-on run. Independent: OpenAlex record https://openalex.org/W7165815123 lists 4 citations; title matched."
 ---
 
 ## Overview

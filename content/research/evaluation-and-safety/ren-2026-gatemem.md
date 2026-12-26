@@ -39,9 +39,10 @@ tags:
   - security
   - research
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2606.18829 and code repo rzhub/GateMem; independent OpenAlex record confirms bibliographic match and 46 citing works (https://openalex.org/W7165126558). Multi-principal memory governance and forgetting claims match abstract."
 ---
 
 ## Overview

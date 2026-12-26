@@ -25,8 +25,8 @@ source_url: null
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Community-reported RAG hygiene pattern; no external source cited. No controlled test run; deduplication keeps the highest-scoring copy and preserves source metadata."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against Schelpe 2026, Byte-Exact Deduplication in RAG https://arxiv.org/abs/2605.09611: duplicate chunks waste context and deduplicating before prompt assembly preserves source metadata. No hands-on benchmark run."
 ---
 
 ## What & Why

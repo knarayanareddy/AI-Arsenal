@@ -20,7 +20,7 @@ practical_applicability: medium
 reproduction_status: partially-reproduced
 result_status: current
 has_code: false
-citation_count_approx: 0
+citation_count_approx: 1400
 
 tldr: "The model acts as its own reward model via LLM-as-a-judge, generating and scoring its own responses to build preference pairs for iterative DPO -- so reward quality improves alongside generation, escaping a fixed frozen reward model"
 key_contribution: "An iterative self-improvement loop where a single model both generates candidate responses and judges them (LLM-as-a-judge) to create its own preference data for DPO training, showing that letting the reward signal improve with the model can lift instruction-following across rounds without new human labels"
@@ -33,9 +33,10 @@ tags:
   - alignment
   - llm
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2401.10020 checked. Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2401.10020, 1,400 citations) and Hugging Face Papers (https://huggingface.co/papers/2401.10020). No official code release."
+enrichment_status: reviewed
 ---
 
 ## Overview

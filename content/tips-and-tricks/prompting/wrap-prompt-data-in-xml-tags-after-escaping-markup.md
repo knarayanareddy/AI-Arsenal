@@ -31,8 +31,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engine
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Anthropic XML tags docs (2026-12-26): descriptive consistent tags and nesting separate prompt sections. Escaping is a standard markup-hygiene measure added by this tip; no injection test run."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Anthropic XML tags docs and independent delimiter tests (https://schneidenba.ch/testing-llm-prompt-injection-defenses): consistent tags separate prompt sections; escaping markup is standard hygiene, not a security boundary. No injection test run."
 ---
 
 ## What & Why

@@ -27,9 +27,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/latest/features/structured_outputs"
-enrichment_notes: "Checked vLLM Structured Outputs docs (2026-12-26): xgrammar/guidance backends, response_format json_schema with Pydantic model. No hands-on output test."
+enrichment_notes: "Checked vLLM Structured Outputs docs on 2026-12-26: xgrammar/guidance backends, response_format json_schema with Pydantic model. Independent SqueezeBits guided-decoding benchmark (https://blog.squeezebits.com/guided-decoding-performance-vllm-sglang) compares XGrammar and LLGuidance backends. No hands-on output test."
 ---
 
 ## What & Why

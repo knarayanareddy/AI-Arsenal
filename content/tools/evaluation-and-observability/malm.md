@@ -4,10 +4,10 @@ name: Malm
 type: tool
 job:
   - evaluation
-description: "Open-source evals that run real tasks against a CLI or MCP server with Claude Code, Codex, or OpenCode"
-url: "https://github.com/malmhq/malm"
+description: Open-source evals that run real tasks against a CLI or MCP server with Claude Code, Codex, or OpenCode
+url: https://github.com/malmhq/malm
 cost_model: open-source
-pricing_detail: "Apache-2.0 CLI and local server are free to self-host with Docker; Malm Cloud is an optional hosted server; model and sandbox usage is billed by your providers."
+pricing_detail: Apache-2.0 CLI and local server are free to self-host with Docker; Malm Cloud is an optional hosted server; model and sandbox usage is billed by your providers.
 tags:
   - agents
   - evaluation
@@ -15,15 +15,15 @@ tags:
   - local
   - code-gen
 free_tier: true
-free_tier_limits: "Open-source CLI, local server, and Malm plugin are free; model API keys and optional hosted sandbox providers are billed separately."
+free_tier_limits: Open-source CLI, local server, and Malm plugin are free; model API keys and optional hosted sandbox providers are billed separately.
 maturity: alpha
 stack:
   - typescript
 self_hostable: true
 open_source: true
-source_url: "https://github.com/malmhq/malm"
-docs_url: "https://docs.malmhq.com/"
-github_url: "https://github.com/malmhq/malm"
+source_url: https://github.com/malmhq/malm
+docs_url: https://docs.malmhq.com/
+github_url: https://github.com/malmhq/malm
 alternatives:
   - promptfoo
   - inspect-ai
@@ -32,27 +32,27 @@ integrates_with:
   - claude-code
   - openai-codex-cli
   - opencode
-added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+added_date: '2026-12-26'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
-verdict_rationale: "A focused way to test CLI and MCP products the way coding agents actually use them; the project is only weeks old, so API and runner stability are unproven."
+verdict_rationale: A focused way to test CLI and MCP products the way coding agents actually use them; the project is only weeks old, so API and runner stability are unproven.
 status: active
 phase: evaluation-and-observability
 audience:
   - prototype
   - research
 best_when:
-  - "You ship a CLI, MCP server, plugin, or docs set and want to see where Claude Code, Codex, or OpenCode get stuck using it."
-  - "You need evals that record real commands and tool calls in a sandbox instead of trusting the agent's final answer."
-  - "You want an open-source runner that keeps task definitions in eval.json and runs locally."
+  - You ship a CLI, MCP server, plugin, or docs set and want to see where Claude Code, Codex, or OpenCode get stuck using it.
+  - You need evals that record real commands and tool calls in a sandbox instead of trusting the agent's final answer.
+  - You want an open-source runner that keeps task definitions in eval.json and runs locally.
 avoid_when:
-  - "You need production user-analytics or long-term trace storage, because Malm is an evaluation runner, not an observability backend."
-  - "You cannot run Docker locally or supply keys for Anthropic, OpenAI, DeepSeek, or OpenCode Go, since a first task needs one of them."
+  - You need production user-analytics or long-term trace storage, because Malm is an evaluation runner, not an observability backend.
+  - You cannot run Docker locally or supply keys for Anthropic, OpenAI, DeepSeek, or OpenCode Go, since a first task needs one of them.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched github.com/malmhq/malm and docs.malmhq.com on 2026-12-26. Apache-2.0; eval.json tasks; records commands/tool calls; Claude Code, Codex, OpenCode; local Docker or E2B sandbox; alpha, created 2026-12-06. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: github.com/malmhq/malm and docs.malmhq.com; Apache-2.0, alpha, eval.json tasks, records commands and tool calls, local Docker or E2B sandbox. Independent Digital Intelligence profile: https://digitalintelligence.review/company/malmhq — product and operator record. No hands-on test.'
 corresponding_project_entry: null
 ---
 

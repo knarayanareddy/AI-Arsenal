@@ -29,9 +29,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/stable/features/per_request_metrics"
-enrichment_notes: "Checked vLLM Per-Request Metrics docs (2026-12-26): streaming usage/metrics attach to final chunk only with stream_options.include_usage true or --enable-force-include-usage; final chunk may be usage-only. No hands-on run."
+enrichment_notes: "Checked vLLM Per-Request Metrics docs on 2026-12-26: streaming usage/metrics attach to final chunk with stream_options.include_usage or --enable-force-include-usage; final chunk may be usage-only. Independent OpenRouter streaming docs (https://openrouter.ai/docs/api_reference/streaming) confirm the final accounting frame. No hands-on run."
 ---
 
 ## What & Why

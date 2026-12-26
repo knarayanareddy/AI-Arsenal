@@ -6,10 +6,10 @@ job:
   - evaluation
   - monitoring
   - security-and-guardrails
-description: "AI observability and security platform with real-time guardrails, custom evaluators, and agent and model monitoring"
-url: "https://www.fiddler.ai/"
+description: AI observability and security platform with real-time guardrails, custom evaluators, and agent and model monitoring
+url: https://www.fiddler.ai/
 cost_model: freemium
-pricing_detail: "Free guardrails; Developer $0.002 per trace with observability and custom evaluators; Enterprise custom with SaaS, VPC, or on-prem deployment."
+pricing_detail: Free guardrails; Developer $0.002 per trace with observability and custom evaluators; Enterprise custom with SaaS, VPC, or on-prem deployment.
 tags:
   - llm
   - observability
@@ -21,37 +21,37 @@ maturity: production
 stack:
   - python
 free_tier: true
-free_tier_limits: "Free plan covers real-time guardrails for hallucinations, toxicity, PII/PHI, prompt injection, and jailbreak attempts; higher observability usage is billed per trace."
+free_tier_limits: Free plan covers real-time guardrails for hallucinations, toxicity, PII/PHI, prompt injection, and jailbreak attempts; higher observability usage is billed per trace.
 self_hostable: true
 open_source: false
 source_url: null
-docs_url: "https://docs.fiddler.ai/"
+docs_url: https://docs.fiddler.ai/
 github_url: null
 alternatives:
   - arize-ax
   - galileo
   - langfuse
 integrates_with: []
-added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+added_date: '2026-12-26'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
-verdict_rationale: "Combines trace observability with latency-bounded guardrails, which suits enterprises that need one control plane; per-trace pricing and custom deployment details require a sales conversation."
+verdict_rationale: Combines trace observability with latency-bounded guardrails, which suits enterprises that need one control plane; per-trace pricing and custom deployment details require a sales conversation.
 status: active
 phase: evaluation-and-observability
 audience:
   - production
 best_when:
-  - "You need runtime policy checks on prompts and responses alongside trace-level evaluation in one platform."
-  - "Your compliance group wants guardrails, observability, and model monitoring covered by a single vendor with on-prem or VPC options."
-  - "You are monitoring both predictive ML models and generative agents and want shared dashboards and alerts."
+  - You need runtime policy checks on prompts and responses alongside trace-level evaluation in one platform.
+  - Your compliance group wants guardrails, observability, and model monitoring covered by a single vendor with on-prem or VPC options.
+  - You are monitoring both predictive ML models and generative agents and want shared dashboards and alerts.
 avoid_when:
-  - "You need a transparent open-source evaluator you can extend yourself, because Fiddler's platform and guardrail models are proprietary."
-  - "You want predictable month-to-month costs at small volume; per-trace billing and enterprise contracts need volume estimates first."
+  - You need a transparent open-source evaluator you can extend yourself, because Fiddler's platform and guardrail models are proprietary.
+  - You want predictable month-to-month costs at small volume; per-trace billing and enterprise contracts need volume estimates first.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched fiddler.ai/pricing, homepage, and docs.fiddler.ai on 2026-12-26. Free guardrails; Developer $0.002/trace; Enterprise SaaS/VPC/on-prem; guardrails list hallucination, toxicity, PII/PHI, prompt injection, jailbreak under 80 ms. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: fiddler.ai/pricing, homepage and docs.fiddler.ai; free guardrails, Developer $0.002/trace, Enterprise SaaS/VPC/on-prem; guardrails cover hallucination, toxicity, PII/PHI, prompt injection under 80 ms. Independent AI Industry Reviews: https://ai-industry-reviews.com/reviews/fiddler — scores 8.8/10. No hands-on test.'
 corresponding_project_entry: null
 ---
 

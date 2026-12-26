@@ -24,7 +24,7 @@ open_source: true
 docs_url: https://github.com/AlexsJones/llmfit
 github_url: https://github.com/AlexsJones/llmfit
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 verdict: recommended
 verdict_rationale: Turns an undifferentiated model list into a ranked shortlist sized to the exact CPU, RAM, VRAM and unified memory you have.
@@ -40,7 +40,9 @@ avoid_when:
   - You are selecting a model for a production cluster where a load test, not an estimate, is what determines capacity.
   - You need a quality ranking that reflects your own evaluation data, because fit and speed are its own signals and quality is a coarse dimension taken from published sources.
   - You cannot tolerate a planning step that depends on a bundled model catalog that goes stale as new releases land.
-enrichment_status: draft
+reviewed_by: ai-assisted
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: AlexsJones/llmfit repo (Rust CLI/TUI, hardware probe, fit/speed/quality/context ranking). Independent: Better Stack guide (https://betterstack.com/community/guides/ai/llmfit-llm) confirms the single-binary workflow and projection limits. Estimates are not benchmarks; catalog is bundled."
 ---
 
 ## Overview

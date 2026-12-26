@@ -26,8 +26,9 @@ related_tips:
   - start-with-lora-before-full-fine-tuning
 added_date: "2026-07-07"
 added_by: maintainer
-last_reviewed: "2026-07-07"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against 'Fine-Tuning Aligned Language Models Compromises Safety' (https://arxiv.org/abs/2310.03693) and 'More Than Catastrophic Forgetting' (ACL 2024, https://aclanthology.org/2024.emnlp-main.429/). Both show tuning can degrade untuned tasks; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

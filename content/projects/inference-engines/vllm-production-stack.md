@@ -39,15 +39,15 @@ downstream_consumers: []
 alternatives: [llm-d, aibrix, dynamo]
 integrates_with: [vllm, lmcache]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, ungh metadata (2,779 stars; pushed 2026-11-07), and docs link on 2026-12-26. README documents Helm deployment, router, Prometheus/Grafana, LMCache tutorial, and roadmap; docs URL returns HTTP 200. No Kubernetes deployment was run."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 2,779 stars; pushed 2026-11-07) and Todea six-way Kubernetes routing benchmark (https://todea.co.kr/en/blog/inference-routing-benchmark). Confirms Helm deployment, router, Prometheus/Grafana and LMCache integration; prefixaware mode favored reuse but ignored load in that test. No cluster run."
 ---
 
 ## Overview

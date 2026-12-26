@@ -29,9 +29,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://developers.openai.com/api/docs/guides/prompt-caching"
-enrichment_notes: "Checked OpenAI Prompt caching (prompt_cache_key separation, cache-hit probing, 2026-12-26) and vLLM v0.33 Security docs (cache_salt, multi-tenant caveats). No hands-on test."
+enrichment_notes: "Checked OpenAI Prompt caching docs on 2026-12-26: prompt_cache_key separation, cache-hit probing. Independent vLLM Security docs (https://docs.vllm.ai/en/latest/usage/security.html) cover cache_salt and multi-tenant cache caveats. No hands-on test."
 ---
 
 ## What & Why

@@ -20,7 +20,7 @@ github_url: "https://github.com/unclecode/crawl4ai"
 alternatives: [firecrawl-tool, jina-reader, playwright, puppeteer]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -32,7 +32,8 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 corresponding_project_entry: crawl4ai
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked official GitHub/docs and Geekflare hands-on review (https://geekflare.com/open-source/crawl4ai). Confirms Markdown/JSON output, browser-backed crawling, self-hosted Docker/MCP options, Apache-2.0, bring-your-own proxies and cloud-only managed anti-bot."
 ---
 
 ## Overview

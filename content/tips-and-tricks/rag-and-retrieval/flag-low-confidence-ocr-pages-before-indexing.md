@@ -30,8 +30,8 @@ source_url: "https://learn.microsoft.com/en-us/azure/ai-services/document-intell
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Microsoft Azure Document Intelligence confidence docs (2026-12-26): confidence 0-1 estimates correctness; read/word confidence is separate from key/value confidence; docs recommend review thresholds. No OCR run in this batch."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Azure Document Intelligence confidence docs and AWS Textract best practices (https://docs.aws.amazon.com/textract/latest/dg/textract-best-practices.html): confidence 0-1; calibrate threshold and route low confidence to human review. No OCR run in this batch."
 ---
 
 ## What & Why

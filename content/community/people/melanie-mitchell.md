@@ -13,22 +13,23 @@ channels:
     url: https://melaniemitchell.me
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: official melaniemitchell.me, Santa Fe Institute profile and Wikipedia biography (https://en.wikipedia.org/wiki/Melanie_Mitchell) confirmed SFI professorship, books and work on analogy, complexity and the limits of AI."
 ---
 
 ## Overview
 
-Does mechanistic interpretability and writes about what these networks do internally, from a position of scepticism about what scale alone buys.
+Professor at the Santa Fe Institute whose work spans analogy-making, complex systems and the limits of AI; writes sceptically about claims that scale alone produces general intelligence.
 
 ## Why Follow
 
-Useful as the clearest public counter to the assumption that scale yields understanding, and for the interpretability work itself: MiniGPT and ConceptARC are evidence, not argument.
+Useful as a clear public counter to scale-only narratives, and for research on analogy, abstraction and evaluation that tests whether systems generalise beyond their training data.
 
 ## Notable Work
 
-MiniGPT as a from-scratch interpretability model; the “AI and I” column; “Mapping the Mind of a Large Language Model” (Mechanistic Interpretability, MIT Press); the Anima approach to interpreting networks.
+Books Artificial Intelligence: A Guide for Thinking Humans, Complexity: A Guided Tour and An Introduction to Genetic Algorithms; research on analogy-making and complex systems.
 
 ## Channels
 
@@ -37,6 +38,7 @@ MiniGPT as a from-scratch interpretability model; the “AI and I” column; “
 
 ## Resources
 
-- [Mapping the Mind of a Large Language Model](https://github.com/nelhage)
-- [MiniGPT](https://github.com/topics/minigpt)
+- [Santa Fe Institute profile](https://www.santafe.edu/people/profile/melanie-mitchell)
+- [Official website](https://melaniemitchell.me)
+- [Wikipedia biography](https://en.wikipedia.org/wiki/Melanie_Mitchell)
 

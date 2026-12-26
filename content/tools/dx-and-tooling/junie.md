@@ -31,7 +31,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Strong fit for JetBrains users who want an IDE-native agent plus a terminal CLI; it is proprietary and its benchmark claims are vendor-published."
 status: active
@@ -47,8 +47,8 @@ avoid_when:
   - "You need an open-source agent you can audit and modify, because Junie is a proprietary JetBrains product."
   - "Your team standardises on VS Code or Cursor, since Junie Local is built for JetBrains IDEs, though Junie CLI runs in any terminal."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched junie.jetbrains.com, /llms.txt and /docs on 2026-12-26. Free start with BYOK across 10+ models; Junie CLI and Junie Local in JetBrains IDEs; built on IntelliJ IDEA engine; vendor claims SWE-Rebench performance; SOC 2. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against junie.jetbrains.com, /llms.txt and /docs. Free start with BYOK across 10+ models; CLI and Local in JetBrains IDEs; IntelliJ IDEA engine; vendor SWE-Rebench claims; SOC 2. Independent: GearScored review (2026-12-24; https://gearscored.com/jetbrains-junie). No hands-on test."
 corresponding_project_entry: null
 ---
 

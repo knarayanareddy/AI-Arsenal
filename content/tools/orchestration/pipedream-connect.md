@@ -32,9 +32,9 @@ integrates_with:
   - openai-agents-python
   - langchain-tool
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Practical embedded integration layer for products that need user OAuth and app actions; production pricing and connector coverage should be checked first.
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - You can accept only self-hosted infrastructure, because Pipedream Connect is a hosted integration platform with no documented self-hosted deployment.
   - Your integration needs are limited to one internal API, where a direct SDK and your own OAuth client are simpler than adding a connector platform.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: pipedream.com/docs/connect (Connect API, managed auth, credentials encrypted at rest, no payload storage for Connect, development free then production pricing), pipedream.com/connect and pipedream.com/pricing (Startup $99/mo billed annually, $150/mo billed monthly; 100 users included). No hands-on OAuth flow.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: pipedream.com/connect, docs and pricing; Startup $99/mo annual or $150/mo monthly. Independent: DBotMaker review (https://dbotmaker.io/review/pipedream-connect) scored 8.9/10 and flagged per-user fees above 100 users. No hands-on OAuth flow."
 corresponding_project_entry: null
 buzz_sources: []
 ---

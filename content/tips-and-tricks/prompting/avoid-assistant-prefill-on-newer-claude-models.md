@@ -28,8 +28,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/working-with-
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Claude Messages API docs and prompting best practices (2026-12-26): prefills accepted on Claude 4.5 and earlier, rejected on Claude 4.6+ and Mythos Preview; structured outputs are the documented replacement for format control. Not live-tested."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Claude Messages API docs (prefill rejected on 4.6+/Mythos Preview; structured outputs replace it) and independent Everpod guide (https://everpod.ai/guides/assistant-message-prefill-not-supported). Not live-tested."
 ---
 
 ## What & Why

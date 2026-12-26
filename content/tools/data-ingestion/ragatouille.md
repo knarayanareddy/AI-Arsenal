@@ -20,7 +20,7 @@ github_url: "https://github.com/AnswerDotAI/RAGatouille"
 alternatives: [sentence-transformers, cohere]
 integrates_with: [llamaindex, langchain]
 added_date: "2026-07-08"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -32,8 +32,8 @@ avoid_when:
   - "Production serving at scale — token-level embeddings cost more storage/compute; consider native multi-vector support in Qdrant/Vespa instead"
   - "You need an actively-released library; RAGatouille's cadence is research-project-like (sparse releases)"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (3,972), license, and last push (2025-05-17) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against AnswerDotAI/RAGatouille docs and repo; independent MarkTechPost coverage (https://www.marktechpost.com/2024/02/04/meet-ragatouille-a-machine-learning-library-to-train-and-use-sota-retrieval-model-colbert-in-just-a-few-lines-of-code) confirms the ColBERT training/inference workflow. No hands-on run."
 verdict: watching
 verdict_rationale: "The accessible gateway to late-interaction retrieval; production paths now run through vector DBs' native multi-vector support"
 status: active

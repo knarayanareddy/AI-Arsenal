@@ -17,7 +17,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 15000
+citation_count_approx: 6811
 
 tldr: "Sentence-BERT: fine-tune BERT in a siamese architecture so sentences map to independently comparable embeddings — turning O(n²) cross-encoder comparison into O(n) encoding + vector similarity, and spawning the sentence-transformers library that underpins semantic search and RAG"
 key_contribution: "Made transformer-quality sentence embeddings computationally practical: siamese fine-tuning with cosine-similarity objectives produces fixed vectors that cluster and search efficiently, reducing tasks like finding the most similar pair in 10K sentences from ~65 hours of BERT cross-encoding to seconds"
@@ -31,9 +31,10 @@ tags:
   - "rag"
   - "foundational"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:1908.10084 abstract and EMNLP 2019 note checked; title and authors match. Independent OpenAlex record https://openalex.org/W2971193649 reports 6,811 citations. Confirmed siamese sentence-embedding method and sentence-transformers repo; no hands-on run."
 ---
 
 ## Overview
@@ -82,4 +83,4 @@ The architectural ancestor of the retrieval stack: `karpukhin-2020-dpr` (retriev
 - [Code (UKPLab/sentence-transformers)](https://github.com/UKPLab/sentence-transformers)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by @maintainer; metadata checked via arXiv and OpenAlex.*

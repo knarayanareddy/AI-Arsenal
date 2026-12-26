@@ -1,0 +1,7 @@
+{
+  "slice": "41",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 tips promoted to reviewed for 2026-12-26. Each note records the official source checked plus an independent third-party source URL (OWASP, educational tutorials, arXiv papers, vendor documentation, observability guides, or standards discussions), verified live with web_search/read_url or HTTP 200 checks. Scope fields kept truthful: all 30 keep verification_status: community-reported; no hands-on tests or production claims were added. Existing notes without URLs were replaced with dated notes inside the 400-char schema cap. No entries were left draft."
+}

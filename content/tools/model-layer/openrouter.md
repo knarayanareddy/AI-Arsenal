@@ -20,7 +20,7 @@ github_url: null
 alternatives: [litellm, portkey]
 integrates_with: [litellm]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -32,8 +32,8 @@ avoid_when:
   - "Enterprise data agreements with a specific provider are mandatory — an aggregator adds a party to your data path"
   - "Cost-sensitive high volume on one model: direct provider contracts beat aggregator fees at scale"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: openrouter.ai docs/quickstart and pricing. Independent: AI Multiple AI-gateway benchmark (https://aimultiple.com/ai-gateway) measured OpenRouter latency; The Continuity Layer comparison (https://thecontinuitylayer.com/inference-apis/openrouter) rates routing, rate limits and retention. Hosted only; no hands-on run."
 verdict: recommended
 verdict_rationale: "The de facto model aggregator; unbeatable for model-shopping and resilience, at a small routing premium"
 status: active

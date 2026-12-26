@@ -44,15 +44,15 @@ downstream_consumers: []
 alternatives: [langchain, llamaindex, milvus, qdrant]
 integrates_with: []
 corresponding_tool_entry: txtai-tool
-enrichment_status: draft
-enrichment_notes: Limited independent third-party production case studies found beyond the project's own documentation; assessment is based on GitHub repository activity and public feature documentation rather than an external case study or paper.
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official docs/repo (Apache-2.0; 13,842 stars; pushed 2026-12-12) and AI Shift tech blog introduction (https://www.ai-shift.co.jp/techblog/6652). Confirms embeddings database, vector+SQL+graph search, RAG/LLM pipelines and local API deployment; independent hands-on tutorial confirms setup. No production test."
 ---
 
 ## Overview

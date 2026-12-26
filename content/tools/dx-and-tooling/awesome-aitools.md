@@ -20,9 +20,9 @@ github_url: "https://github.com/ikaijua/Awesome-AITools"
 alternatives: [awesome-opensource-ai]
 integrates_with: []
 added_date: "2026-10-11"
-last_reviewed: "2026-10-11"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Worth reading for tools the English-language lists miss, especially desktop clients and Chinese-ecosystem releases; it is an index, so verify each link yourself"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "You want machine-readable metadata, licence fields or maintenance signals for a dependency decision"
   - "Your shortlist must be reproducible in an audit, where a curated list with no inclusion criteria cannot support the claim"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Categorisation described from the repository structure; individual listings were not verified for liveness or licence."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the ikaijua/Awesome-AITools repo; independent AI Indigo profile (https://aiindigo.com/tool/awesome-aitools) checked 6,459 stars, CC-BY-4.0 licence and weekly releases, and notes contributor-curated listings. Individual listings not audited; no hands-on test."
 buzz_sources: []
 ---
 

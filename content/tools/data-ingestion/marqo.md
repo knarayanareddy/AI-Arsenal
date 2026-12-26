@@ -20,7 +20,7 @@ github_url: "https://github.com/marqo-ai/marqo"
 alternatives: [weaviate, qdrant, milvus]
 integrates_with: [pytorch, huggingface]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -28,8 +28,8 @@ audience: [prototype, production]
 best_when: ["You are building product search for a retail catalogue and want to know what this class of engine was for, because the README describes clickstream, purchase and event data feeding intent-based ranking and personalisation.", "You are auditing an existing deployment that pinned this package, because the README carries a notice that the open-source project is deprecated and will receive no further updates.", "You are comparing a commercial vertical search product against the self-hosted retrieval engines, since marqo is the clearest example of a company that chose the managed path."]
 avoid_when: ["You are choosing something to build on today, because the README states plainly that the open-source project is deprecated and no longer receives updates.", "You need a maintained product-search engine with a security response process, because an unmaintained dependency in a customer-facing search path is a liability.", "You want a general-purpose vector or RAG store, because this is a vertical commerce search product rather than an embedding index."]
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (5,017), Apache-2.0 license, and last push (2026-07-02) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the marqo.ai site and marqo-ai/marqo repo (README now a deprecation notice); independent Hlido public-surface scorecard (https://hlido.eu/reviews/marqo) recorded 3 of 5 checks passing and pricing not public. No hands-on test."
 verdict: solid-choice
 verdict_rationale: "Removes the embed-then-index operational split by bundling inference with the vector store; the tradeoff is less flexibility than a standalone index + your own models"
 status: active
@@ -53,7 +53,7 @@ It earns a place in the catalog as a well-documented example of a specific strat
 
 ## Architecture / How It Works
 
-The surviving README is a deprecation notice, so the internal index structure and ranking implementation are not documented and should not be guessed at. What the README does establish is the deployment shape: Marqo runs as a self-hosted service, published on PyPI and versioned alongside a Docker image, with a CI job that exercises a 200GB index. The system is a tensor search engine over an ecommerce product catalogue: documents are product records, the model converts text and image fields into embeddings at write time, and retrieval is a vector nearest-neighbour lookup filtered by the catalogue's structured attributes, which is why the same API serves both keyword-ish facet filtering and semantic ranking. Personalization is a second layer on top, driven by the clickstream the README describes as the training signal, so relevance has a per-buyer component that a pure embedding index does not have. Treat the internal layout as unverified: what is safe to rely on is the HTTP surface and the fact that the index can be large enough to need a 200GB test.
+The surviving README is a deprecation notice, so the internal index structure and ranking implementation are not documented and should not be guessed at. What the README does establish is the deployment shape: Marqo runs as a self-hosted service, published on PyPI and versioned alongside a Docker image, with a CI job that exercises a 200GB index. The system is a tensor search engine over an ecommerce product catalogue: documents are product records, the model converts text and image fields into embeddings at write time, and retrieval is a vector nearest-neighbour lookup filtered by the catalogue's structured attributes, which is why the same API serves both keyword-ish facet filtering and semantic ranking. Personalization is a second layer on top, driven by the clickstream the README describes as the training signal, so relevance has a per-buyer component that a pure embedding index does not have. Treat the internal layout as undocumented: what is safe to rely on is the HTTP surface and the fact that the index can be large enough to need a 200GB test.
 
 ## Getting Started
 

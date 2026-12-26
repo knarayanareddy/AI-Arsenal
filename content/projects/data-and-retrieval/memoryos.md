@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 118
 trending_score: 24
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: memoryos
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - "Your application cannot retain user data under a clear consent and deletion policy"
   - "You need deterministic stateless responses with no memory side effects"
-enrichment_notes: "EMNLP 2025 research system using OpenAI-compatible model APIs; privacy and memory-quality evaluation are required. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26 against BAI-LAB/MemoryOS README and metadata (1,635 stars; push 2026-07-07), plus EMNLP 2025 paper https://aclanthology.org/2025.emnlp-main.1318/; independent summaries confirm three-tier memory design; no reproduction attempted."
 ---
 
 ## Overview

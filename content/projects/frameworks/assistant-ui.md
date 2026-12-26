@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [copilotkit, ag-ui, vercel-ai-sdk]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 13,779 stars, pushed 2026-12-25, MIT, TypeScript; docs reachable. README confirms primitives, CLI setup, shadcn registry components, generative UI and adapters for AI SDK, LangGraph/LangChain, AG-UI/A2A and Google ADK. No UI render test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (13,779 stars, pushed 2026-12-25, MIT), docs and README. Independent: Hokai review (https://hokai.io/hub/tools/assistant-ui) tested @assistant-ui/react 0.15.45; notes pre-1.0 status and 297.5 KB first-load JS. No UI render here."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

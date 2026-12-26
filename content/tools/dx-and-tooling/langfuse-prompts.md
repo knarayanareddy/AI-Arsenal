@@ -28,7 +28,7 @@ alternatives:
   - promptlayer
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -45,7 +45,8 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 corresponding_project_entry: langfuse
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official Langfuse docs checked (prompt versions, labels, variables, trace linkage). Independent AltJS review (https://altjs.org/langfuse-for-llm-tracing-and-prompt-management-what-teams-get-and-what-they-give-up) confirms versioning, release labels and trace linkage; notes self-hosting and operational overhead."
 ---
 
 > **TL;DR:** Langfuse Prompts covers the prompt-management leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

@@ -20,7 +20,7 @@ github_url: "https://github.com/allenai/olmocr"
 alternatives: []
 integrates_with: []
 added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -32,8 +32,8 @@ avoid_when:
   - Your PDFs are simple, born-digital documents — lighter parsers (see the Docling project entry) extract them without GPU cost
   - You can't provision GPUs — the VLM pipeline is meaningfully more expensive per page than rule-based extraction
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Star count (18.9k), Apache-2.0 license, and AI2 ownership verified via the GitHub API on 2026-07-07 (last push 2026-03-25); on GitHub weekly trending 2026-07-07. VLM-based approach and benchmark claims from AI2's own paper and documentation.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against allenai/olmocr docs and repo; independent Sulat hand test (https://news.sulat.com/2026/12/13/ai2-olmocr) confirms accurate invoice/table/scan conversion with slow GPU-page latency. Apache-2.0 and VLM approach checked; no hands-on run here."
 verdict: recommended
 verdict_rationale: Research-lab-backed (AI2), open pipeline that handles the hard PDF cases rule-based parsers fail on; the GPU cost is the honest trade
 status: active

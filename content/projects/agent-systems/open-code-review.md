@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: 'reviewed'
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 17054
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: open-code-review
@@ -53,7 +53,7 @@ ecosystem_role:
   - "Alibaba production-origin review tool with diff and whole-file modes"
 best_for: ["You are a platform team standardising AI code review across many repositories and you want a tool that already ran inside a large engineering organisation for two years.", "You need precise inline comments on a pull request rather than a summary, because the tool targets line-level placement and can read full files for context.", "Your codebase has language-specific defect classes you want caught deterministically, since the built-in ruleset covers null pointer exceptions, thread safety, XSS and SQL injection."]
 avoid_if: ["You need a hosted code review service with a managed dashboard, because this is a CLI you run and configure yourself with a model endpoint.", "You are reviewing an entire legacy codebase rather than a change, because the primary mode is diff review even though a full-file scan mode exists.", "Your workflow requires the tool to post review comments directly to your forge, because the documented surface is CLI output you route into your own process."]
-enrichment_notes: "The README reports internal Alibaba production use and a benchmark with a precision/recall trade-off; independent validation is still needed. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: alibaba/open-code-review README and open-codereview.ai; Go CLI pipeline and precision/recall trade-off documented. Independent: FDEInterviews hands-on review (https://fdeinterviews.com/blog/open-code-review-alibaba-ai-code-review) confirms benchmark arithmetic and fewer bugs than Claude Code. No hands-on run here."
 ---
 
 ## Overview

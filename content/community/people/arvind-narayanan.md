@@ -13,9 +13,10 @@ channels:
     url: https://www.cs.princeton.edu/~arvindn/
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: cs.princeton.edu/~arvindn and bio. Independent: Quanta Magazine Q&A (https://www.quantamagazine.org/he-protects-privacy-and-ai-fairness-with-statistics-20230310) and Interconnects interview (https://www.interconnects.ai/p/interviewing-arvind-narayanan) confirm Princeton professor, CITP director and AI Snake Oil author."
 ---
 
 ## Overview

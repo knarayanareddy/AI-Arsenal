@@ -26,8 +26,9 @@ related_tips:
   - detect-multi-hop-questions-explicitly
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: RAGAS docs define retrieval and generation metrics separately. Independent: RAGAS paper, EACL 2024 (https://aclanthology.org/2024.eacl-demo.16), and ARES, NAACL 2024 (https://aclanthology.org/2024.naacl-long.20), separate retrieval quality and context relevance from answer faithfulness; measure recall before tuning generation."
 ---
 
 ## What & Why
@@ -56,4 +57,4 @@ Build a labeled eval set of (query, expected-source-passage-id) pairs, run retri
 
 ## Verification
 
-Community-reported: separating retrieval recall from generation quality as a diagnostic first step is a widely repeated recommendation in RAG debugging writeups, not yet independently verified against a named production system.
+Community-reported: separating retrieval recall from generation quality as a diagnostic first step is a widely repeated recommendation in RAG debugging writeups; reviewed 2026-12-26 against RAGAS and ARES evaluation frameworks, with no named production system tested here.

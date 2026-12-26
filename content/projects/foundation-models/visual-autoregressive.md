@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 78
 trending_score: 21
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: visual-autoregressive
@@ -59,7 +59,7 @@ best_for:
 avoid_if:
   - "You need a turnkey production image generator with a large ecosystem, where diffusion pipelines are more practical"
   - "You need broad conditioning/control features (ControlNet-style), which the diffusion ecosystem provides"
-enrichment_notes: "Repository, MIT license, and 2025-11-10 activity verified via the GitHub API on 2026-07-12. NeurIPS 2024 Best Paper; primarily a research reference."
+enrichment_notes: "Reviewed 2026-12-26. Official: VAR GitHub (MIT, push 2025-11-10 via GitHub API) and NeurIPS 2024 paper. Independent: Yifan Zhou analysis (https://zhouyifan.net/blog-en/2024/12/21/20241218-VAR) reviews next-scale prediction and DiT benchmarks. Research reference; no hands-on run."
 ---
 
 ## Overview

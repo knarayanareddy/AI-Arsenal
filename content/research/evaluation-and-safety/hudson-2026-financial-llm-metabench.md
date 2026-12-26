@@ -23,9 +23,10 @@ tags:
   - data
   - guardrails
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2607.01740 abstract and metadata checked via arXiv API. Independent OpenAlex record https://openalex.org/W7167263040 reports 3 citations. Confirmed financial-services meta-benchmark scope; method and 288-model results are author-reported with no independent replication."
 ---
 
 ## Overview

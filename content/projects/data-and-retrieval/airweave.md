@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [airbyte, mem0, zep]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 0
 trending_score: 15
 added_date: "2026-07-19"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: archived
 id: airweave
@@ -52,7 +52,7 @@ ecosystem_role:
   - "Connector-rich retrieval platform that complements agent frameworks and competes with bespoke ingestion pipelines"
 best_for: ["You are wiring an agent to a dozen SaaS tools and databases and want one search endpoint instead of a bespoke connector per system.", "Your agent needs current, grounded context from live sources, so a continuous sync beats a one-shot crawl that goes stale between queries.", "You want to standardise retrieval across teams, since the same unified interface serves both RAG pipelines and agent tool calls."]
 avoid_if: ["You are starting a new integration, because the repository is archived and will not accept the connector additions your source needs.", "You need a governed production deployment, since an archived project means no security patches and no compatibility work against provider API changes.", "You have a single source of truth that already exposes good search, because a sync layer adds staleness and duplicate storage for no gain in that case."]
-enrichment_notes: "MIT platform with multi-service Docker deployment; provider costs, freshness, and connector permissions remain operator concerns. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26 against airweave-ai/airweave docs and metadata (6,541 stars; push 2026-06-05). Independent: Tech Stackups product evaluation https://techstackups.com/articles/airweave-agent-experience; confirms context-retrieval connectors and notes MCP friction; no production test."
 ---
 
 ## Overview

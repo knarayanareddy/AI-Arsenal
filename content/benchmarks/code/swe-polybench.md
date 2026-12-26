@@ -41,8 +41,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [swe-bench, swe-bench-multilingual, swe-bench-live, multi-swe-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against amazon-science.github.io/SWE-PolyBench, GitHub amazon-science/SWE-PolyBench, Hugging Face dataset cards and arXiv:2504.08703 (2,110 instances, 21 repos, 4 languages; PB500 and Verified). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: amazon-science.github.io/SWE-PolyBench, amazon-science/SWE-PolyBench, Hugging Face datasets, arXiv:2504.08703 (2,110 instances, 21 repos, 4 languages; PB500 and Verified). Independent: Retrivium audit guide (https://retrivium.ai/journal/data-guide-swe-polybench-repository-languages) confirms language skew and subset weighting. No hands-on run."
 tags: [evaluation, code-gen, agents, benchmark]
 ---
 

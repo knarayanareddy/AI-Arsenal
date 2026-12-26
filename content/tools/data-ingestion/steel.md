@@ -36,7 +36,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Rare open-source browser API that also offers managed cloud capacity; young SDK surface and session accounting need testing before production."
 status: active
@@ -51,8 +51,8 @@ avoid_when:
   - "You need a mature, long-stable API contract; the docs still carry a 0.x CLI and migration notes."
   - "You cannot reliably release sessions in error paths; idle cloud sessions continue to bill until stopped."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified steel.dev/pricing, docs.steel.dev (quickstart, endpoints, SDK snippets), and GitHub licence on 2026-12-26; ungh.cc reports 8,154 stars and push 2026-12-22. No hands-on session test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against steel.dev/pricing and docs.steel.dev; independent Reviews Now test (https://review-now.com/ai-browser-agents/steel) found 136/200 first-run successes and slow workflow setup. Open-source repo and session limits checked; no hands-on session test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

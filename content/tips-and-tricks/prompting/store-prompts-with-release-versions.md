@@ -25,8 +25,10 @@ related_tips:
   - store-prompt-version-in-every-trace
 added_date: "2026-06-13"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://langfuse.com/docs/prompt-management/features/prompt-version-control
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: Langfuse prompt version control (https://langfuse.com/docs/prompt-management/features/prompt-version-control) documents immutable versions and environment labels. Independent: LangSmith prompt management (https://docs.langchain.com/langsmith/manage-prompts) documents commit history and tags for release pinning."
 ---
 
 ## What & Why
@@ -56,3 +58,7 @@ Add a version field to your prompt storage (file naming, registry entry, or hash
 ## Verification
 
 Community-reported: attaching explicit version identifiers to production prompts is a widely repeated recommendation in prompt-lifecycle-management writeups, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Primary: https://langfuse.com/docs/prompt-management/features/prompt-version-control
+- Independent: https://docs.langchain.com/langsmith/manage-prompts

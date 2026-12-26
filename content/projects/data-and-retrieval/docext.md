@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 4
 trending_score: 15
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: docext
@@ -53,7 +53,7 @@ ecosystem_role:
   - "On-prem document-intelligence tool that complements OCR/VLM models and competes with hosted extraction APIs"
 best_for: ["You want to convert PDFs and images to markdown that preserves equations, tables, signatures and watermarks as semantic content, because that is the toolkit's primary conversion path.", "You need fields and tables extracted from invoices, passports and similar documents with a confidence score, because that is the OCR-free extraction capability with scoring.", "You are choosing a VLM for document work and want a leaderboard, because the project includes a benchmarking platform tracking OCR, key information extraction, classification and table extraction performance."]
 avoid_if: ["You need a high-throughput, low-latency extraction service, because a VLM pass per page is substantially more expensive than a classic OCR engine on the same page.", "You are on hardware that cannot host a vision-language model, because the toolkit is explicitly on-premises and model-backed rather than a lightweight OCR binary.", "You need a mature, decades-old OCR engine with tuned accuracy on a single script, because the trade here is semantic understanding rather than character-recognition throughput."]
-enrichment_notes: "Last commit 2026-03-17; do not mark actively-maintained. Nanonets-OCR-s and leaderboard claims are vendor-associated. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26 against NanoNets/docext README and metadata (2,089 stars; push 2026-12-09). Independent: AIToolMaps profile https://aitoolmaps.com/open-source/nanonets-docext; confirms OCR-free extraction, leaderboard toolkit and vendor-associated claims; no hands-on run."
 ---
 
 ## Overview

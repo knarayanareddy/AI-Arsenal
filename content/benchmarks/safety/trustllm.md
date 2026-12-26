@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [decodingtrust, safetybench, harmbench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the TrustLLM GitHub README, HF dataset card, documentation, leaderboard and ICML 2024 paper. Confirmed six dimensions, 30+ datasets and no overall score. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the TrustLLM GitHub README, HF dataset card, documentation, leaderboard and ICML 2024 paper. Confirmed six dimensions, 30+ datasets and no overall score. Independent OpenAlex citation record (743 citations): https://openalex.org/W4390833061. No run."
 tags: [evaluation, security, llm, research]
 ---
 

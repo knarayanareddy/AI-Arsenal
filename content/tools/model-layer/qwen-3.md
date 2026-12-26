@@ -20,7 +20,7 @@ github_url: "https://github.com/QwenLM/Qwen3"
 alternatives: [qwen]
 integrates_with: []
 added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -32,8 +32,8 @@ avoid_when:
   - You need a model with the deepest English-language-specific RLHF tuning track record (verify on your eval set)
   - You require a hosted-only deployment with no self-hosting (most cloud inference providers support it, but check terms)
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: best_when/avoid_when based on general open-weight model characteristics, not on a dedicated benchmark run by this catalog.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/QwenLM/Qwen3 repo and model cards. Independent: Benchmark Almanac Qwen3-Max page (https://benchmarkalmanac.com/models/qwen3-max) aggregates 186 benchmark results, 184 from independent runs; Artificial Analysis Qwen3-Max page (https://artificialanalysis.ai/models/qwen3-max) reports measured scores. No hands-on run."
 verdict: watching
 verdict_rationale: Hosted Qwen interface listed on Techpresso; open weights at github.com/QwenLM/Qwen3
 status: active

@@ -36,7 +36,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Workflows as code stored in existing Postgres remove a separate orchestrator; the open-source library is free, while recovery, versioning and observability tooling sit behind paid DBOS Pro or Teams."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "You need a managed workflow service with a rich visual designer and no database operations work"
   - "Your database is not Postgres or cannot carry workflow state and checkpoint tables"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched dbos.dev, /pricing and docs.dbos.dev on 2026-12-26. Pricing: DBOS Pro $99/month with 1M checkpoints then $50/M, Teams $499/month, Enterprise custom; open-source library MIT, Postgres-native. GitHub dbos-inc/dbos-transact-py: 1,782 stars, pushed 2026-12-21. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: dbos.dev, pricing and docs.dbos.dev; Postgres-native durable execution, Pro $99/mo, Teams $499/mo, MIT library. Independent: New Runtime crash test (https://newruntime.com/tested/durable-workflow-engines-2026-12) found DBOS recovered jobs on Postgres. No hands-on run."
 buzz_sources: []
 ---
 
@@ -113,7 +113,7 @@ Keep each external API call or model call in its own step so replay does not rep
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Product and pricing facts come from DBOS's website and documentation read on that date; crash-recovery behaviour was not tested on a live database.
+Independent review: [New Runtime](https://newruntime.com/tested/durable-workflow-engines-2026-12). Product and pricing facts come from DBOS's website and documentation read on that date; crash-recovery behaviour was not tested on a live database.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

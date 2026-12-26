@@ -20,9 +20,9 @@ github_url: "https://github.com/algorithmicsuperintelligence/optillm"
 alternatives: []
 integrates_with: []
 added_date: "2026-10-10"
-last_reviewed: "2026-10-10"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "A clean way to test inference-time techniques against your own traffic without touching application code; the token multiplier is the constraint, not the concept"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "The interface has a latency budget that a single model call already approaches"
   - "Token spend is capped tightly enough that a five-call strategy per request is unaffordable"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Technique list read from the repository; accuracy gains are task-specific and were not benchmarked against this catalogue's workloads."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/algorithmicsuperintelligence/optillm README. Independent: Heatdrop audit (https://heatdrop.ai/repo/algorithmicsuperintelligence/optillm) confirms 20+ inference-time techniques but notes self-reported benchmarks and extra token/latency cost. No hands-on benchmark."
 buzz_sources: []
 ---
 

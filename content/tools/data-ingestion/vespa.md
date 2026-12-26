@@ -20,9 +20,9 @@ github_url: "https://github.com/vespa-engine/vespa"
 alternatives: [qdrant, weaviate, pinecone]
 integrates_with: [langchain, llamaindex]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 phase: data-ingestion
 audience: [production]
 best_when:
@@ -35,7 +35,8 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: The most capable open-source engine when retrieval is genuinely hybrid and ranking is the hard part, at the price of real operational complexity
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked official docs/repo and independent GigaOm coverage via Blocks & Files (https://www.blocksandfiles.com/ai-ml/2025/11/27/gigaom-ranks-vespaai-top-in-vector-database-report/1714462). Confirms hybrid retrieval, phased ML ranking, Apache-2.0, and operational complexity; GigaOm ranked Vespa top in its 2025 vector database report."
 ---
 
 > **TL;DR:** Vespa covers the vector-search leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

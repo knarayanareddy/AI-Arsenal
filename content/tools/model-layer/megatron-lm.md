@@ -20,9 +20,9 @@ github_url: "https://github.com/NVIDIA/Megatron-LM"
 alternatives: [torchtune, axolotl]
 integrates_with: [pytorch]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 phase: model-layer
 audience: [research, production]
 best_when:
@@ -35,7 +35,8 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: The canonical large-scale transformer-training framework on NVIDIA hardware, but heavy machinery that's wrong for anything below multi-node pretraining
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: NVIDIA/Megatron-LM repo and Megatron-Core docs (TP/PP/SP, FP8, distributed optimizer). Independent: Zhongzhu Zhou technical review (https://www.zhongzhuzhou.org/blog/2026-03-12-2026-03-12-MegatronLM-technical-review-en) confirms PTD-P scaling claims. No hands-on run."
 ---
 
 > **TL;DR:** the fine-tuning entry for Megatron-LM. NVIDIA's reference framework for training transformer models at scale with tensor, pipeline, and sequence parallelism — the deciding factor is operational cost and what you have to run, not the feature list.

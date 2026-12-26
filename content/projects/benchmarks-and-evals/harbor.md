@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [terminal-bench, inspect-evals, agentcompass]
 integrates_with: [terminal-bench, swe-bench-pro-os]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (8,422 stars; pushed 2026-12-25) on 2026-12-26. Verified docs at harborframework.com/docs. README documents Terminal-Bench 2.0 harness role, supported agents and sandbox providers, installation, and CLI examples; no benchmark run was performed."
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: laude-institute/harbor README and harborframework.com/docs; Apache-2.0 container harness, Terminal-Bench 2.0 role and agent/sandbox adapters confirmed (8.4k stars, push 2026-12-25). Independent: tomrochette review (https://www.tomrochette.com/agents/evaluation-review/harbor) confirms neutral runner and limits. No benchmark run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

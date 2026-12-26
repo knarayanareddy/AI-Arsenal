@@ -18,7 +18,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 800
+citation_count_approx: 1498
 
 tldr: "A preference-optimization objective that drops DPO's reference model, using the average log-probability of a response as an implicit reward plus a target margin — simpler, cheaper (no reference forward pass), and often stronger than DPO."
 key_contribution: "Showed you can align to preferences without a reference model by using length-normalized average log-likelihood as the implicit reward and adding a target reward margin, aligning the training objective with the generation metric — matching or beating DPO while halving memory/compute per step."
@@ -34,9 +34,10 @@ tags:
   - "fine-tuning"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2405.14734 and NeurIPS 2024; code at github.com/princeton-nlp/SimPO. Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2405.14734, 1,498 citations) and Hugging Face Papers (https://huggingface.co/papers/2405.14734)."
+enrichment_status: reviewed
 ---
 
 ## Overview

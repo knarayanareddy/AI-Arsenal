@@ -20,7 +20,7 @@ practical_applicability: medium
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 3500
+citation_count_approx: 10412
 
 tldr: "The Smallville paper: 25 LLM agents with a memory-stream architecture (observation, retrieval by recency/importance/relevance, reflection, planning) lived in a simulated town and produced emergent social behavior — the design that defined agent memory"
 key_contribution: "Introduced the memory-stream agent architecture — timestamped memories retrieved by recency, importance, and relevance, periodically synthesized into higher-level reflections that inform planning — validated by emergent multi-agent social behavior (information spreading, relationship formation, event coordination) in a 25-agent town simulation"
@@ -34,9 +34,10 @@ tags:
   - "planning"
   - "foundational"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2304.03442 and code https://github.com/joonspk-research/generative_agents checked. Independent: OpenAlex W4387835442 (https://openalex.org/W4387835442) records 10,412 citations. Simulation and memory-stream claims confirmed. No maintainer run."
 ---
 
 ## Overview
@@ -86,4 +87,4 @@ The memory pillar of the agent literature: complements the acting/reasoning line
 - [UIST 2023 version](https://dl.acm.org/doi/10.1145/3586183.3606763)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

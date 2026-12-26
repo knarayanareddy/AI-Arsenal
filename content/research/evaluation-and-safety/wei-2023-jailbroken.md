@@ -32,9 +32,10 @@ tags:
   - "guardrails"
   - "evaluation"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked NeurIPS 2023 paper and arXiv 2307.02483; independent OpenAlex record confirms venue and 3199 citing works (https://openalex.org/W7133204634). Safety-training failure modes match the paper."
 ---
 
 ## Overview

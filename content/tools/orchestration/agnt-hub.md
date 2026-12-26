@@ -20,7 +20,7 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -32,8 +32,8 @@ avoid_when:
   - You are a solo developer or small team building a single agent
   - You need an open-source, self-hostable option for compliance reasons
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product sourced from a curated newsletter; best_when/avoid_when based on marketing description only, no hands-on or third-party usage evidence yet.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: agnt.hub product site and pricing. Independent: Toolradar profile (https://toolradar.com/tools/agnt-hub) re-read pricing/plans and notes no review-site ratings; Complete AI Training (https://completeaitraining.com/ai-tools/agnthub) reviews hosted isolated agents. No hands-on run."
 verdict: watching
 verdict_rationale: Private agent platform; compare against on-prem agent frameworks
 status: active

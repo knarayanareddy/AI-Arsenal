@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Qwairy MCP write docs on 2026-12-26: every write accepts dryRun, returns effect/cost/warnings with no change; confirmationToken executes same args. Also checked Cursor BDK dry-run tool docs. Product docs used as example; no run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Qwairy MCP write docs (https://docs.qwairy.co/mcp/write/overview) confirm dryRun preview with effect/cost/warnings and confirmationToken. Independent: Start Debugging MCP preview-confirm-apply (https://startdebugging.net/2026/08/safe-file-write-tools-for-an-agent-preview-confirm-apply) binds approval to exact diff and rechecks state. No run."
 ---
 
 ## What & Why

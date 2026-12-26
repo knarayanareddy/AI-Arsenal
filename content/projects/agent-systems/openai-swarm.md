@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [openai-agents-sdk, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: 'reviewed'
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 276
 trending_score: 37
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: openai-swarm
@@ -51,7 +51,7 @@ ecosystem_role:
   - "An educational reference for lightweight multi-agent orchestration via agents, routines, and handoffs."
 best_for: ["You want to learn the handoff pattern for multi-agent routing before committing to a production framework, and twenty lines of readable Python is the right unit of study.", "You are porting a mental model from OpenAI's documentation into a design of your own, so you want the smallest implementation that is still correct.", "You are prototyping a triage or router shape and want to confirm a stateless handoff is enough before adding persistence machinery."]
 avoid_if: ["You are building something for production, because the README opens by recommending migration to the OpenAI Agents SDK for all production use cases.", "You need durable state or memory between calls, because Swarm runs almost entirely on the client and stores nothing between Chat Completions calls.", "You think the Agents in Swarm relate to the Assistants API, because the README explicitly notes they are unrelated despite the naming."]
-enrichment_notes: "Repository, MIT license, and 2026-04-15 activity verified via the GitHub API on 2026-07-12. Explicitly educational and not for production; superseded by the OpenAI Agents SDK."
+enrichment_notes: "Reviewed 2026-12-26. Official: openai/swarm README and Agents SDK migration note; MIT, educational, stateless and superseded by Agents SDK confirmed. Independent: Arize AI analysis (https://arize.com/blog/swarm-openai-experimental-approach-to-multi-agent-systems) confirms agents/handoffs design and production limits. No hands-on run."
 ---
 
 ## Overview

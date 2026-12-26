@@ -26,8 +26,9 @@ related_tips:
   - add-hybrid-search-for-exact-terms
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked Qdrant filtering docs (https://qdrant.tech/documentation/concepts/filtering/) and independent ACORN paper (SIGMOD 2024, https://arxiv.org/abs/2403.04871). Confirms pre-filtering preserves top-k budget; community-reported status retained."
 ---
 
 ## What & Why

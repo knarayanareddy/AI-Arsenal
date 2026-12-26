@@ -29,8 +29,8 @@ source_url: "https://developers.openai.com/api/docs/guides/reasoning"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked OpenAI Reasoning and Preserved reasoning guides (2026-12-26): reasoning items are opaque, reusable only within the same model family, and dropped after prefix edits; keep history intact and append new turns. No API test."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: OpenAI Reasoning/Preserved reasoning guides and Microsoft Responses docs (https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses): reasoning items stay opaque, are model-family scoped, and must be preserved in order. No API test."
 ---
 
 ## What & Why

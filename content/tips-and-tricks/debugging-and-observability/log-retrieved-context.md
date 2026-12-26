@@ -25,8 +25,9 @@ related_tips:
   - store-prompt-version-in-every-trace
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Ragas Faithfulness docs require retrieved contexts alongside answers; Langfuse best-practices guide says to trace retrieval spans and inputs. Logging chunk IDs or content per answer confirmed; no benchmark run. https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/faithfulness https://langfuse.com/docs/observability/best-practices"
 ---
 
 ## What & Why

@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mm-safetybench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub README, HF dataset and evaluation dataset cards, and CVPR 2025 paper abstract. Confirmed 70K prompts, 12 tasks, 44 categories and ImageGuard. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against GitHub README, HF dataset and evaluation dataset cards, and CVPR 2025 paper abstract. Confirmed 70K prompts, 12 tasks, 44 categories and ImageGuard. Independent OpenAlex citation record (83 citations): https://openalex.org/W4413145877. No run."
 tags: [evaluation, security, multimodal, vision]
 ---
 

@@ -35,7 +35,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "MIT-licensed workflow and agent workspace with broad app and MCP coverage; hosted plans meter AI work through credits, while self-hosting shifts cost to operators."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "Your workload depends on fine-grained code-level orchestration that needs a typed SDK, durable execution semantics and tests in a repository"
   - "You need every step of an agent loop instrumented through OpenTelemetry or custom tracing hooks rather than a no-code run log"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched activepieces.com, pricing and docs pages plus GitHub metadata on 2026-12-26. Pricing: Free 1,000 credits/month and 5 users; Plus $20/month; Team $200/month; Ultimate custom. MIT license; 26,310 stars. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: activepieces.com pricing/docs and GitHub repo (MIT, 26,310 stars; Free 1,000 credits/month, Plus $20, Team $200). Independent: AI Workflow Atlas review (https://aiworkflowatlas.com/blog/activepieces-review) ran 11 hands-on labs and notes branching limits. No hands-on run."
 buzz_sources: []
 ---
 

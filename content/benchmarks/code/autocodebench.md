@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [bigcodebench-eval, mceval, humaneval, livecodebench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against autocodebench.github.io, its leaderboard, GitHub Tencent-Hunyuan/AutoCodeBenchmark, Hugging Face dataset card and arXiv:2508.09101 (3,920 problems, 20 languages; Lite 1,586; Complete; V2 1,000). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: autocodebench.github.io, Tencent-Hunyuan/AutoCodeBenchmark, Hugging Face dataset, arXiv:2508.09101 (3,920 problems, 20 languages; Lite 1,586). Independent: CodeMySpec explainer (https://codemyspec.com/blog/autocodebench-explained) confirms variants and scope. No hands-on run."
 tags: [evaluation, code-gen, benchmark]
 ---
 

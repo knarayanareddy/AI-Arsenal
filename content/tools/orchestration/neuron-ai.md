@@ -20,8 +20,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-11'
-last_reviewed: '2026-11-11'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: Neuron AI fills a major void in modern enterprise backend engineering by providing a native, modular agentic orchestration engine for PHP application stacks without requiring external…
 status: active
@@ -36,7 +37,8 @@ avoid_when:
 alternatives: [langchain-tool]
 github_url: https://github.com/neuron-core/neuron-ai
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/neuron-core/neuron-ai checked: MIT PHP agent framework with tools, workflows, memory, RAG and MCP. Independent: PHP News (2026-10-01) https://phpnews.net/neuron-ai-4 covers Neuron AI 4.0 workflow engine, streaming channels and long-term memory. Review based on public sources; no hands-on test."
 ---
 
 ## Overview

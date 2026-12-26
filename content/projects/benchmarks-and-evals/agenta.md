@@ -41,10 +41,10 @@ downstream_consumers: []
 alternatives: [langfuse, langsmith-platform, phoenix, helicone]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: Limited independent third-party production case studies found beyond the project's own documentation; assessment is based on public repository structure and feature documentation rather than an external case study.
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: Agenta-AI/agenta README and agenta.ai docs; MIT self-host, prompt/agent workspace, evals and tracing confirmed. Independent: MakerStack review (https://makerstack.co/reviews/agenta-review/) confirms LLMOps features and open-source fit. No hands-on install."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

@@ -29,8 +29,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked MT-Bench LLM-as-a-judge paper (arXiv:2306.05685) on 2026-12-26: identifies verbosity bias and tests repetitive-list padding; judge failures on padded answers noted. No judge run."
+enrichment_status: reviewed
+enrichment_notes: "Checked MT-Bench judge paper (arXiv:2306.05685) on 2026-12-26: documents verbosity bias and judge failures on padded answers. Independent length-bias evidence: Length-Controlled AlpacaEval (https://arxiv.org/abs/2404.04475). No judge run."
 ---
 
 ## What & Why

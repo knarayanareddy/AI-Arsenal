@@ -22,8 +22,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-16'
-last_reviewed: '2026-11-16'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: Eliminates Python overhead on macOS by binding directly to MLX/Metal via Zig. Highly effective for local workstation inference requiring concurrent OpenAI/Anthropic spec compatibility.
 status: active
@@ -38,7 +39,8 @@ avoid_when:
 alternatives: [llama-cpp, ml-explore-mlx]
 github_url: https://github.com/ddalcu/mlx-serve
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: ddalcu/mlx-serve README. Independent: hellodk.io benchmark, 2026-10-17 (https://hellodk.io/omlx-vs-mlx-serve-benchmark), tested mlx-serve on an 8GB M2 against oMLX and confirmed OpenAI-compatible API, MLX prefill and stable decode performance."
 ---
 
 ## Overview
@@ -115,4 +117,7 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-mlx-serve has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-16 and last reviewed 2026-11-16; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+hellodk.io benchmarked mlx-serve against oMLX on one 8 GB M2 (2026-10-17), reporting stable decode near 33 tok/s and slightly better decode with mlx-serve's speculative decoding ([hellodk.io](https://hellodk.io/omlx-vs-mlx-serve-benchmark)).
+
+---
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

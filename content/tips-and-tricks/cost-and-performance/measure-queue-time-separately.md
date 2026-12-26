@@ -25,8 +25,9 @@ related_tips:
   - measure-first-token-latency
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: vLLM per-request metrics report queue_time_ms separately from generation_time_ms and TTFT; Tracekit latency guide confirms separating queue wait from model time for attribution. No benchmark run. https://docs.vllm.ai/en/latest/features/per_request_metrics https://tracekit.dev/blog/monitor-llm-call-latency-production-workflows"
 ---
 
 ## What & Why

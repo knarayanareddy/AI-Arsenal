@@ -20,9 +20,9 @@ github_url: "https://github.com/langchain-ai/open-swe"
 alternatives: [langchain-tool, langgraph-tool]
 integrates_with: []
 added_date: "2026-10-04"
-last_reviewed: "2026-10-04"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "The execution graph is open and editable, which matters when an agent has to fit your test harness; the token cost of the plan-execute-verify loop is the thing to bound first"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "The test suite takes long enough that each verification round costs more than the issue is worth"
   - "You need a managed service with repository access controls and compliance attestations already in place"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Behaviour described from the repository and project documentation; no issue-resolution benchmark was reproduced for this entry."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: langchain-ai/open-swe repo and docs. Independent: HVTracker assessment (https://hvtracker.net/agents/open-swe) scored supply-chain and safety signals, finding OSSF Scorecard 5.7/10. No issue-resolution benchmark was reproduced here."
 buzz_sources: []
 ---
 

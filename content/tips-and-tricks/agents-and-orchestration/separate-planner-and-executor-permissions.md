@@ -26,8 +26,9 @@ related_tips:
   - validate-tool-arguments-before-execution
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked Willison's Dual LLM pattern (https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) and arXiv:2506.08837; both separate planning/tool access from untrusted processing. Theoretical status remains: isolation argument is sound, but no named production case study was confirmed."
 ---
 
 ## What & Why
@@ -56,4 +57,4 @@ Give the executor its own explicit validation step (schema check, allowlist chec
 
 ## Verification
 
-Theoretical: the isolation argument (a planner with no direct tool access cannot itself cause unchecked side effects) follows directly from standard least-privilege security reasoning, but this specific entry has not yet been backed by a named production case study — flagged `enrichment_status: draft` pending verification.
+Theoretical: the isolation argument (a planner with no direct tool access cannot itself cause unchecked side effects) follows directly from standard least-privilege security reasoning. Reviewed 2026-12-26 against Willison's Dual LLM pattern and arXiv:2506.08837; no named production case study was confirmed here.

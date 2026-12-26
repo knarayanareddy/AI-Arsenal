@@ -29,7 +29,7 @@ alternatives:
   - streamlit
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -45,7 +45,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for prototyping workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked official repo/site and Trail of Bits security audit (https://blog.trailofbits.com/2024/10/10/auditing-gradio-5-hugging-faces-ml-gui-framework/) plus independent SaaS.pet review (https://saas.pet/reviews/gradio-review). Confirms Python UI/API generation, Spaces hosting, and security fixes in Gradio 5."
 ---
 
 ## Overview

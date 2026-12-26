@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Microsoft Learn controlling tool availability on 2026-12-26: pairwise ordering constraints such as get before update belong inside a single run. Checked MCP Trail tool-sequence docs for per-session prerequisite model. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Microsoft Learn tool availability (https://learn.microsoft.com/en-us/agent-framework/agents/tools/controlling-tool-availability) covers ordering constraints inside a run. Independent: MCP Trail tool sequence docs (https://docs.mcptrail.com/docs/concepts/tool-sequence) enforce prerequisites per session. No run."
 ---
 
 ## What & Why

@@ -27,8 +27,9 @@ related_tips:
   - stream-user-facing-responses
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: OpenAI Help Center confirms stop truncates output before the stop sequence and omits it from returned text. Independent: recatools guide tests stop strings, token boundaries and truncation risk (https://recatools.com/guides/stop-strings-token-boundaries-api-limits)."
 ---
 
 ## What & Why
@@ -57,4 +58,4 @@ Identify the delimiter that marks the end of the intended output for your format
 
 ## Verification
 
-Community-reported: stop sequences are a standard generation-control parameter; the token/latency savings depend on how often the model overruns for your prompts and are not benchmarked here.
+Reviewed 2026-12-26: OpenAI's stop-sequence help page and recatools' boundary tests confirm stop strings truncate output before the marker and are omitted from returned text; marker choice can silently cut valid content.

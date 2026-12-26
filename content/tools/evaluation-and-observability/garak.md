@@ -29,7 +29,7 @@ alternatives:
 integrates_with:
   - nemo-guardrails
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -46,7 +46,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The most complete open attack-probe library for LLMs, NVIDIA-backed and actively maintained — the standard first move for LLM security assessment, not a runtime defense
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official NVIDIA/garak repo and docs.garak.ai checked (probe/detector scanner, Apache-2.0, v0.18). Independent andrew.ooo review (https://andrew.ooo/posts/garak-review-nvidia-llm-vulnerability-scanner) confirms v0.18, REST targets and probe scope; no hands-on scan performed."
 ---
 
 ## Overview

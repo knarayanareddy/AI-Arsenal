@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [harbor, agentcompass, gbench]
 integrates_with: [inspect-ai]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (796 stars; pushed 2026-12-24) on 2026-12-26. Verified docs at ukgovernmentbeis.github.io/inspect_evals. README covers Inspect AI dependency, install, eval commands, Python version constraints, maintainer, and contribution policy; no eval was run."
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: UKGovernmentBEIS/inspect_evals README and docs; MIT library of evals for Inspect AI, 200+ tasks and Generality Labs maintenance confirmed (796 stars, push 2026-12-24). Independent: TestMu AI guide (https://www.testmuai.com/blog/inspect-ai) confirms catalogue scope and separate package. No eval run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

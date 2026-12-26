@@ -34,9 +34,10 @@ tags:
   - "research"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: arXiv:2301.12597, official code github.com/salesforce/LAVIS, and Hugging Face Papers https://huggingface.co/papers/2301.12597 (title, year, code link match). Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview

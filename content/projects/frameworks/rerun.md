@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 887
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: rerun
@@ -64,7 +64,7 @@ best_for:
 avoid_if:
   - You need a conventional metrics backend or distributed trace store with no visual artifact workflow.
   - You cannot control sensitive image, sensor, or user-data retention in the viewer and recorded data.
-enrichment_notes: Official repository, Apache-2.0 license, Rust implementation, and 2026-07-10 activity were reviewed on 2026-07-11. Deployment and data-retention fit remain workload-specific.
+enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs (Apache-2.0, Rust). Independent: ReviewRamble (https://www.reviewramble.com/github-repos/rerun) confirms multimodal timeline viewer, MCAP/LeRobot ingestion and 0.x API churn. Deployment and data-retention fit remain workload-specific; no hands-on test."
 ---
 
 ## Overview

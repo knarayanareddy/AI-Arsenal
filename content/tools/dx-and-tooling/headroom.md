@@ -23,11 +23,12 @@ open_source: true
 docs_url: https://docs.headroomlabs.ai/docs
 github_url: https://github.com/headroomlabs-ai/headroom
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 verdict: recommended
 verdict_rationale: Shrinks the largest, most redundant slice of an agent's input tokens at a single chokepoint, locally and reversibly.
 status: active
+reviewed_by: ai-assisted
 phase: dx-and-tooling
 audience:
   - prototype
@@ -39,7 +40,8 @@ avoid_when:
   - You cannot host a proxy or sidecar in the request path, since every supported mode either wraps a tool, runs a local listener or imports the library into your code.
   - You need provably lossless transformation of every byte, because compression is a lossy judgement call and only some patterns are explicitly protected.
   - You are handling regulated data under a strict third-party processing constraint, since the compression model is a separate dependency you must review even though the run itself is local.
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked official docs/repo and independent LanceTek test (https://lancetek.com/journal/headroom-token-compression-tested). Confirms local compression for tool output/logs with strong log savings, smaller JSON/code gains, retrieval cost when lines are dropped, and lossy-by-design caveats."
 ---
 
 ## Overview

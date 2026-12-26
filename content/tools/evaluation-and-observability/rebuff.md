@@ -29,7 +29,7 @@ alternatives:
   - nemo-guardrails
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -45,7 +45,8 @@ version_tracked: null
 verdict: use-with-caution
 verdict_rationale: Useful as a worked example of layered injection detection; archived since August 2024, so its pattern list predates everything released since
 status: archived
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: protectai/rebuff README (heuristics, LLM, vector and canary checks). Independent: Wester security teardown (https://we5ter.github.io/en/ai-tools/rebuff) confirms archived status and prototype limits. Repo read-only since 2025-05-16; last PyPI 0.1.1 (2024-01); treat as reference design."
 ---
 
 > **TL;DR:** Rebuff covers the security-and-guardrails leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

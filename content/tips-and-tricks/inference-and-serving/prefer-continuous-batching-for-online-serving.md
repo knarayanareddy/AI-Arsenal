@@ -27,8 +27,9 @@ related_tips:
   - benchmark-with-production-shaped-inputs
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: vLLM PagedAttention paper describes continuous batching. Independent: Anyscale explains continuous batching and large throughput gains over static batching (https://www.anyscale.com/blog/continuous-batching-llm-inference). Confirmed default for modern online serving; gains remain workload-specific."
 ---
 
 ## What & Why
@@ -57,4 +58,4 @@ Serve with a runtime that implements continuous batching (e.g. vLLM, Hugging Fac
 
 ## Verification
 
-Community-reported: continuous batching is the documented default of modern serving stacks (vLLM, TGI) and widely reported to raise throughput; the exact gain is workload-specific and is not benchmarked here.
+Reviewed 2026-12-26: vLLM's PagedAttention paper and Anyscale's continuous-batching analysis confirm continuous batching raises online-serving throughput over static batching; gains remain workload-specific.

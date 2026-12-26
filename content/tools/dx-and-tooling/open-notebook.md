@@ -31,7 +31,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "A credible private NotebookLM alternative with provider choice and a REST API; default Docker networking has no password, so public deployments need hardening."
 status: active
@@ -47,8 +47,8 @@ avoid_when:
   - "You need multi-user teams with role-based access on day one, because Open Notebook is currently a personal or small-deployment workspace and multi-user is still a future direction."
   - "You cannot run Docker or provide an embedding model, because the compose stack and vector search depend on both."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched github.com/lfnovo/open-notebook and open-notebook.ai on 2026-12-26. MIT; 43,263 stars, pushed 2026-12-26; FastAPI/Next.js/React/SurrealDB; 20+ providers; Docker ports 8502/5055; optional password. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/lfnovo/open-notebook and open-notebook.ai. MIT; 43,297 stars; pushed 2026-12-26; FastAPI/Next.js/SurrealDB; 20+ providers. Independent: Elephas review (2026-12-07; https://elephas.app/blog/opennotebooklm-review) tested v1.16.0 on an 8 GB Mac. No hands-on test."
 corresponding_project_entry: null
 ---
 

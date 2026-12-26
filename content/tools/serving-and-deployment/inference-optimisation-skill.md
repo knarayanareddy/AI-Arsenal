@@ -22,8 +22,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-22'
-last_reviewed: '2026-11-22'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: Fills a critical gap in autonomous infrastructure engineering by converting high-dimensional LLM inference hyperparameter tuning into an iterative, programmatic agent workflow.
 status: active
@@ -37,7 +38,8 @@ avoid_when:
   - Using black-box managed API endpoints (e.g., OpenAI API, Anthropic API) where internal inference engine runtime flags and kernel configurations are inaccessible.
 github_url: https://github.com/sybil-solutions/inference-optimisation-skill
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: sybil-solutions/inference-optimisation-skill README and SKILL.md. Independent: al-engr.com review and test, 2026-11-21 (https://al-engr.com/inference-optimisation-skill-review.html), confirms ceiling-first method and control runs; found scripts rough and sent fixes back."
 ---
 
 ## Overview
@@ -112,4 +114,7 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-inference-optimisation-skill has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-22 and last reviewed 2026-11-22; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+al-engr.com read every file, ran the scripts and one experiment (2026-11-21), praising the ceiling-first method and control-run discipline while calling the scripts a first draft ([al-engr.com](https://al-engr.com/inference-optimisation-skill-review.html)).
+
+---
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

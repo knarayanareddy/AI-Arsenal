@@ -20,7 +20,7 @@ github_url: "https://github.com/argilla-io/argilla"
 alternatives: [label-studio, prodigy, scale-ai]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -31,7 +31,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official GitHub/docs confirm Argilla labels text, NLP/LLM and multimodal data with programmatic workflows. Independent iTech Guides review (https://www.itechguides.com/products/argilla) confirms open-source strengths and notes fixes-only maintenance with no new features planned."
 ---
 
 ## Overview

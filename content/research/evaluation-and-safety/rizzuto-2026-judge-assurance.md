@@ -32,8 +32,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2612.25066 (abstract, sections 6-7 and worked example) on 2026-12-26. No code repository was linked in the arXiv HTML; no hands-on run or independent reproduction checked."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2612.25066 (abstract, sections 6-7 and worked example) on 2026-12-26. No code repository was linked in the arXiv HTML; no hands-on run or independent reproduction checked. Independent: OpenAlex record https://openalex.org/W7252604160 lists 1 citation; title matched."
 ---
 
 ## Overview

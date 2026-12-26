@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mme, mmmu, mmmu-pro, chartqa]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the MME-RealWorld GitHub repository, project page, Hugging Face dataset card, arXiv:2408.13257, and ICLR 2025 paper. Dataset and leaderboard URLs returned HTTP 200; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the MME-RealWorld GitHub repository, project page, Hugging Face dataset card, arXiv:2408.13257, and ICLR 2025 paper. Dataset and leaderboard URLs returned HTTP 200; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mme-realworld)."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 

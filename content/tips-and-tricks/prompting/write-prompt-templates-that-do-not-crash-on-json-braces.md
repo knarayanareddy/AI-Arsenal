@@ -28,8 +28,8 @@ source_url: "https://docs.python.org/3/library/string.html#format-string-syntax"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Python docs on format string syntax and brace escaping (2026-12-26): format strings treat braces as replacement fields and use doubled braces for literals. Behaviour stated from the language contract; no runtime test run."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Python format-string docs (braces are fields; double them for literals) and LangChain INVALID_PROMPT_INPUT docs (https://docs.langchain.com/oss/python/langchain/errors/INVALID_PROMPT_INPUT) on JSON braces. Behaviour from docs; no runtime test."
 ---
 
 ## What & Why

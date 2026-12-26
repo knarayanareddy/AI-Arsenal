@@ -13,22 +13,23 @@ channels:
     url: https://github.com/logankilpatrick
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Google AI Studio and Gemini API pages plus Business Insider profile (https://www.businessinsider.com/google-logan-kilpatrick-gemini-ai-hype-openai-logangpt-2025-7) confirmed AI Studio product leadership and prior OpenAI developer-relations work."
 ---
 
 ## Overview
 
-Writes and builds around fine-tuning open models on limited hardware, with attention to the resource arithmetic being realistic rather than aspirational.
+Leads product for Google AI Studio and the Gemini API at Google DeepMind, after serving as OpenAI's first developer advocate and helping grow the Julia programming community.
 
 ## Why Follow
 
-Useful if you are trying to adapt an open model instead of calling a hosted one, and want guidance that accounts for the VRAM and time budget you actually have.
+Useful for how a frontier lab turns models into developer products: API design, documentation, rate limits, AI Studio tooling and practical guidance for building with Gemini.
 
 ## Notable Work
 
-FineTuning, a practical guide to parameter-efficient fine-tuning; the Autotrain and Accelerate tooling; writing on running and fine-tuning open models on limited hardware.
+Google AI Studio and Gemini API product work; OpenAI developer relations and documentation; Julia community and scientific-computing advocacy.
 
 ## Channels
 
@@ -37,6 +38,6 @@ FineTuning, a practical guide to parameter-efficient fine-tuning; the Autotrain 
 
 ## Resources
 
-- [FineTuning guide](https://huggingface.co/docs/transformers/training)
-- [Autotrain Advanced](https://github.com/huggingface/autotrain-advanced)
+- [Google AI Studio](https://aistudio.google.com/)
+- [Gemini API documentation](https://ai.google.dev/gemini-api/docs)
 

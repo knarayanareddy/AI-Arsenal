@@ -33,7 +33,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Serverless GPU platform for real-time Python and container workloads, with a usable Hobby tier; best for bursty inference and streaming apps, not self-hosted or steady high-utilization clusters.
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - Policy requires model serving inside your own cloud or VPC; Cerebrium is a hosted platform with no self-hosted edition.
   - You run GPUs at high, steady utilization where reserved or dedicated instances are cheaper than serverless per-second billing.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: cerebrium.ai/pricing and docs.cerebrium.ai. Pricing page notes Cerebrium is now part of Akamai. Hobby: free + compute, 3 seats, 3 apps, 5 concurrent GPUs; Standard $100/mo + compute; H100 $0.000944/s. Docs cover CLI, containers, autoscaling, REST/streaming/WebSocket and OpenAI-compatible endpoints. No hands-on benchmark."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: cerebrium.ai/pricing and docs.cerebrium.ai; now part of Akamai. Independent: AppGradeo serverless GPU comparison (https://appgradeo.com/blog/best-serverless-gpu-cloud-providers) rates Cerebrium B for production apps needing plan headroom. Hobby free + compute, Standard $100/mo + compute. No hands-on benchmark."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -127,4 +127,4 @@ The deploy command packages the app and returns a persistent HTTPS endpoint. You
 
 ## Buzz & Reception
 
-Cerebrium's pricing page states that it is now part of Akamai; no independent benchmark or third-party review was verified for this draft on 2026-12-26.
+Cerebrium's pricing page states that it is now part of Akamai; AppGradeo's independent serverless GPU comparison rates it B for production apps. No hands-on test was run here.

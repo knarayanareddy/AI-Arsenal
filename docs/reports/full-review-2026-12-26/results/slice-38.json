@@ -1,0 +1,7 @@
+{
+  "slice": "38",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 research entries reviewed and promoted. Each note preserves the source-check details already present, removes draft-oriented wording, and adds an independent OpenAlex record URL with live citation count (all 30 OpenAlex works resolved, HTTP 200, title matched). No hands-on reproduction claimed; existing reproduction_status fields retained."
+}

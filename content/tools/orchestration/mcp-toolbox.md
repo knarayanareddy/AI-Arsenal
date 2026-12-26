@@ -19,8 +19,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-13'
-last_reviewed: '2026-11-13'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: mcp-toolbox delivers a production-grade Go-based implementation of the Model Context Protocol specialized for heterogeneous data stores.
 status: active
@@ -35,7 +36,8 @@ avoid_when:
 alternatives: [redis-memory]
 github_url: https://github.com/googleapis/mcp-toolbox
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/googleapis/mcp-toolbox checked: Go MCP server with prebuilt database tools and parameterized SQL in tools.yaml. Independent: heise online (Oct 2026) https://www.heise.de/en/news/Control-Databases-with-Java-AI-and-MCP-Google-s-MCP-Toolbox-11484696.html confirms MCP Toolbox and Java SDK 1.0; prebuilt execute_sql needs a read-only role."
 ---
 
 ## Overview

@@ -21,7 +21,7 @@ reproduction_status: code-available
 result_status: superseded
 superseded_by: "lewis-2020-rag"
 has_code: true
-citation_count_approx: 3000
+citation_count_approx: 1776
 
 tldr: "First model to pretrain a language model jointly with a learned neural retriever over Wikipedia, backpropagating through retrieval — establishing that external knowledge can be a trained component of an LM rather than a bolt-on"
 key_contribution: "Made retrieval differentiable and part of the pretraining objective: a latent-variable formulation where the retriever's document distribution is trained end-to-end via masked-language-modeling signal, with asynchronous MIPS index refreshes — the founding architecture of learned retrieval augmentation"
@@ -34,9 +34,10 @@ tags:
   - "rag"
   - "training"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2002.08909 (ICML 2020); title and abstract match. Independent: OpenAlex W3007672467 (https://openalex.org/W3007672467) records 1,776 citations and matching title. Superseded and code-available statuses retained; no maintainer run."
 ---
 
 ## Overview
@@ -85,4 +86,4 @@ Reads as the opening chapter before `karpukhin-2020-dpr` and `lewis-2020-rag` (r
 - [Code](https://github.com/google-research/language/tree/master/language/realm)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

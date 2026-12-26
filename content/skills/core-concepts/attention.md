@@ -11,10 +11,11 @@ tags:
   - efficiency
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: Attention Is All You Need (https://arxiv.org/abs/1706.03762). Independent explainer: Jay Alammar, The Illustrated Transformer (https://jalammar.github.io/illustrated-transformer/). Confirmed quadratic attention, KV cache, GQA/MQA and RoPE description; practical latency and caching consequences match."
 ---
 
 ## Overview
@@ -91,4 +92,4 @@ kv_cache_size ~ prompt_tokens x layers x heads  (dominates GPU memory)
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

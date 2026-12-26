@@ -26,8 +26,8 @@ source_url: null
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Community-reported ingestion caching pattern; no external source cited. No controlled test run; cache key includes content hash, parser version, and options."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against Wikipedia content-addressable storage (https://en.wikipedia.org/wiki/Content-addressable_storage): keys by content hash make cached parser output reusable and detectable; key includes parser version/options. No hands-on run."
 ---
 
 ## What & Why

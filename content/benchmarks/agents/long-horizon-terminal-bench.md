@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [gaia2, theagentcompany, swe-bench-pro]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub zli12321/LHTB, Hugging Face dataset card, LHTB leaderboard and arXiv:2607.08964 (LHTB 2.0: 77 tasks; 46 original + 31 new; dense mean reward and solves). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: zli12321/LHTB, Hugging Face dataset card, leaderboard, arXiv:2607.08964 (LHTB 2.0: 77 tasks; dense reward and solves). Independent: AgenticFeed analysis (https://agenticfeed.io/long-horizon-terminal-bench-2-0-gives-agents-three-hours-and-tracks-how-far-they-get) confirms three-hour runs and progress scoring. No hands-on run."
 tags: [evaluation, agents, code-gen, benchmark]
 ---
 

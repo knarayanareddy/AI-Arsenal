@@ -2,29 +2,40 @@
 id: galileo
 name: Galileo
 type: tool
-job: [evaluation, monitoring]
+job:
+  - evaluation
+  - monitoring
 description: Commercial LLM evaluation and observability platform with research-backed, label-free metrics for hallucination, factuality, and guardrails
-url: "https://galileo.ai/"
+url: https://galileo.ai/
 cost_model: freemium
 pricing_detail: Free developer tier; paid team/enterprise plans for production scale and governance
-tags: [observability, evaluation, guardrails]
+tags:
+  - observability
+  - evaluation
+  - guardrails
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: Free developer tier for evaluation; paid plans for production scale, seats, and governance
 self_hostable: false
 open_source: false
-source_url: "https://galileo.ai/"
-docs_url: "https://docs.galileo.ai/what-is-galileo"
+source_url: https://galileo.ai/
+docs_url: https://docs.galileo.ai/what-is-galileo
 github_url: null
-alternatives: [langsmith, langwatch, humanloop, trulens]
+alternatives:
+  - langsmith
+  - langwatch
+  - humanloop
+  - trulens
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
-audience: [production]
+audience:
+  - production
 best_when:
   - You need automated quality/safety metrics (hallucination, factuality, guardrails) on outputs without maintaining ground-truth labels for every case, at production scale
   - You want evaluation and runtime guardrails/monitoring from one governance-oriented platform, especially in an enterprise setting
@@ -32,8 +43,8 @@ avoid_when:
   - You want an open-source, self-hostable stack — Galileo is a closed hosted platform
   - Your needs are basic offline prompt tests — a lightweight eval library is cheaper and simpler than an enterprise platform
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed hosted platform (no public GitHub repo). Its metrics (e.g. label-free hallucination/factuality scoring) are research-backed by the vendor; independent calibration on your data is advisable before trusting scores. Free-tier limits are directional — confirm on the pricing page.
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: docs.galileo.ai and galileo.ai; closed hosted platform, vendor research-backed metrics need independent calibration. Independent AI Evals review: https://www.aievals.co/tools/galileo — tiers, Luna-2 judges, Cisco/Splunk ownership. No hands-on test.'
 verdict: solid-choice
 verdict_rationale: A strong enterprise-grade eval + guardrails platform whose label-free metrics are its differentiator; the closed, hosted model is the main tradeoff versus open alternatives
 status: active

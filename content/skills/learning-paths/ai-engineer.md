@@ -11,10 +11,11 @@ tags:
   - evaluation
 related_entries: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. External curricula checked: Hugging Face Learn (https://huggingface.co/learn), fast.ai (https://www.fast.ai/), and Karpathy lectures; primary foundation: Attention Is All You Need (https://arxiv.org/abs/1706.03762). Confirmed the six-month sequence covers foundations, RAG, agents and production; no course completion claimed."
 ---
 
 ## Overview
@@ -110,5 +111,5 @@ pnpm run validate:all
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-06-14 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*
 

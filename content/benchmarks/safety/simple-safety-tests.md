@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [xstest, do-not-answer, or-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub README, HF dataset card and arXiv 2311.08370. Confirmed 100 hand-crafted English prompts in five harm areas and CC-BY licence. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against GitHub README, HF dataset card and arXiv 2311.08370. Confirmed 100 hand-crafted English prompts in five harm areas and CC-BY licence. Independent OpenAlex citation record (170 citations): https://openalex.org/W4388717463. No run."
 tags: [evaluation, security, guardrails, llm]
 ---
 

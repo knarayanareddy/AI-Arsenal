@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: genkit-tool
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 520
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: genkit
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - You need only a thin provider SDK and do not want framework lifecycle, plugin, or flow conventions.
   - You require one mature cross-language production contract without testing package and plugin compatibility.
-enrichment_notes: Official repository, Apache-2.0 license, Google ownership, and active July 2026 development were reviewed on 2026-07-11. Cross-language and production tradeoffs remain draft.
+enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs (Apache-2.0, Google). Independent: Astek field report (https://pulse.astek.net/blog/field-report-on-genkit) confirms typed JS/Go flows, Developer UI and fast-moving APIs/plugins. Python beta and Dart preview; no model run tested."
 ---
 
 ## Overview

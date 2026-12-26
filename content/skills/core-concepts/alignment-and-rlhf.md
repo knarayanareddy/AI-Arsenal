@@ -11,10 +11,11 @@ tags:
   - llm
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: InstructGPT (https://arxiv.org/abs/2203.02155), DPO (https://arxiv.org/abs/2305.18290), Constitutional AI (https://arxiv.org/abs/2212.08073). Independent explainer: Hugging Face RLHF blog (https://huggingface.co/blog/rlhf). Pipeline, KL penalty and preference-tuning behavior confirmed; no hands-on training run."
 ---
 
 ## Overview
@@ -92,4 +93,4 @@ What to check when adopting a new model:
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

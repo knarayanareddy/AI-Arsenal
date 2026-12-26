@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [swe-bench-swe-bench, swe-bench-pro-os, harbor]
 integrates_with: [swe-agent-swe-agent]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, ungh metadata (855 stars; pushed 2026-12-21), and arXiv link on 2026-12-26. README documents the environment builder, synthetic task pipeline, 52k instances, 26k trajectories, 250+ environments, Docker requirement, and reported training results; no dataset or agent run was performed."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against SWE-bench/SWE-smith README, license and metadata (855 stars; push 2026-12-21). Independent: NeurIPS 2025 Datasets and Benchmarks paper (https://proceedings.neurips.cc/paper_files/paper/2025/hash/8b86cf5ace600c48fd188efbb8dedec8-Abstract-Datasets_and_Benchmarks_Track.html); no dataset run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

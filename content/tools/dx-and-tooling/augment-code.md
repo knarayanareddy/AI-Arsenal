@@ -31,7 +31,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Flat team pricing and a strong context engine suit large codebases; the 40% service fee on LLM usage and lack of a free tier need clear budget modelling."
 status: active
@@ -47,8 +47,8 @@ avoid_when:
   - "You need a free or self-hosted coding agent, because Augment Code is a paid hosted product."
   - "You want to pay only direct provider API rates, since LLM usage incurs an additional 40% service fee on Standard and Business."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched augmentcode.com/pricing, homepage and docs.augmentcode.com on 2026-12-26. Standard $20/mo, Business $100/mo flat up to 50 seats with $20/$100 usage; 40% fee on LLM usage; Cosmos, CLI, MCP; SOC 2 Type II; no free tier. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against augmentcode.com/pricing and docs; independent GearScored review (https://gearscored.com/augment-code) confirms the Context Engine, Cosmos/Auggie CLI and usage-based credit pricing. Pricing checked on official pages; no hands-on test."
 corresponding_project_entry: null
 ---
 
@@ -109,4 +109,4 @@ Commercial licensing starts at $20 per month, with Business at $100; each tier i
 
 ## Buzz & Reception
 
-Augment Code's pricing page names Adobe, MongoDB, Pure Storage, and other customer logos and list pricing. These are vendor-published references; no independent third-party review was fetched for this draft on 2026-12-26.
+Augment Code's pricing page names Adobe, MongoDB, Pure Storage, and other customer logos and list pricing. These are vendor-published references; the independent GearScored review (https://gearscored.com/augment-code) assesses the Context Engine, agent products and usage-based pricing.

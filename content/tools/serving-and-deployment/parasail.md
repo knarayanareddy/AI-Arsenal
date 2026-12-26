@@ -32,7 +32,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Three-tier open-weight inference with per-token serverless, priority endpoints and SLA-backed dedicated GPUs; shared serverless is best-effort, so production needs priority or dedicated capacity.
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - You need proprietary frontier models; Parasail focuses on open-weight model families.
   - You require an uptime guarantee on the cheapest shared serverless tier, which is explicitly best-effort.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: parasail.io/pricing and docs.parasail.io. Three products: shared Serverless per token with no uptime guarantee, Elastic Endpoints with priority (Standard self-serve, Custom by agreement, 99.9% uptime SLA and 30,000 req/min for custom), Dedicated Instances per GPU-hour. OpenAI-compatible base URL https://api.parasail.io/v1. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: parasail.io/pricing and docs.parasail.io confirm serverless per-token, priority Elastic Endpoints and Dedicated Instances with an OpenAI-compatible API. Independent: Artificial Analysis (https://artificialanalysis.ai/providers/parasail) lists 32 models with measured latency/throughput. Shared serverless remains best-effort; no hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -129,4 +129,4 @@ Send a chat-completions request with a model ID from the model catalog. For prod
 
 ## Buzz & Reception
 
-Parasail publishes pricing and SLA terms for its tiers, but no independent benchmark or third-party customer evidence was verified for this draft on 2026-12-26.
+Artificial Analysis lists 32 Parasail models with measured latency and throughput. The shared serverless tier remains best-effort; production endpoints need priority or dedicated capacity.

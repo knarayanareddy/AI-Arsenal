@@ -18,8 +18,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-05'
-last_reviewed: '2026-11-05'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: Rowboat delivers a clean TypeScript-native runtime for stateful AI coworkers, bridging long-term context memory with structured tool orchestration and asynchronous team interaction models.
 status: active
@@ -33,7 +34,8 @@ avoid_when:
   - Simple single-turn prompt operations where stateful session memory overhead is unnecessary, or non-Node.js/TypeScript core runtimes where native Python SDKs are preferred.
 github_url: https://github.com/rowboatlabs/rowboat
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/rowboatlabs/rowboat checked: Apache-2.0 AI coworker workspace with local Markdown knowledge graph, email/meeting indexing and shared Spaces. Independent: PromptQuorum (2026-12-03) https://www.promptquorum.com/power-local-llm/rowboat-review covers v1.0.9 and hybrid local/hosted limits; a public-source review, not hands-on."
 ---
 
 ## Overview

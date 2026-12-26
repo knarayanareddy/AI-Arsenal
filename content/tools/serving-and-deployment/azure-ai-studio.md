@@ -30,7 +30,7 @@ alternatives:
   - replicate
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -46,7 +46,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Microsoft Learn Azure AI Studio docs and ai.azure.com (now Microsoft Foundry). Independent: InfoWorld review, 2026-05-06 (https://www.infoworld.com/article/4165766/building-ai-apps-and-agents-with-microsoft-foundry.html), found strong model selection and agents playground, extensive docs. Azure-native governance confirmed."
 ---
 
 > **TL;DR:** Azure AI Studio, for the deployment job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.
@@ -112,8 +113,7 @@ Follow the official documentation at https://learn.microsoft.com/en-us/azure/ai-
 
 ## Buzz & Reception
 
-- Included because this tool appears in current AI engineering tool comparisons for deployment.
+InfoWorld's review of Microsoft Foundry (2026-05-06) rated the model selection, agents playground and framework support well, while calling the documentation extensive; Azure AI Studio is the earlier product name for the same Azure platform ([InfoWorld](https://www.infoworld.com/article/4165766/building-ai-apps-and-agents-with-microsoft-foundry.html)).
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
-
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

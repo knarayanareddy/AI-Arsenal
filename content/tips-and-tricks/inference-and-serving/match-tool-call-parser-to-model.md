@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/latest/features/tool_calling.html"
-enrichment_notes: "Checked vLLM Tool Calling docs (2026-12-26): required flags, per-model parser names, chat-template examples, named tool_choice 400 without parser. No hands-on tool call run."
+enrichment_notes: "Checked vLLM Tool Calling docs on 2026-12-26: required flags, per-model parser names, chat-template examples, named tool_choice returns 400 without parser. Independent OpenAI function-calling guide (https://platform.openai.com/docs/guides/function-calling) covers model-specific tool schemas. No hands-on tool call run."
 ---
 
 ## What & Why

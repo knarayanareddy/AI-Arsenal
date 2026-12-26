@@ -3,61 +3,53 @@ id: laminar
 name: Laminar
 type: tool
 job:
-- tracing
-- monitoring
-- evaluation
-description: OpenTelemetry-based tracing, evaluation, datasets, and monitoring for
-  LLM and agent applications
+  - tracing
+  - monitoring
+  - evaluation
+description: OpenTelemetry-based tracing, evaluation, datasets, and monitoring for LLM and agent applications
 url: https://laminar.sh
 cost_model: open-source
 pricing_detail: Apache-2.0 core; hosted plans and provider/API costs are separate
 tags:
-- observability
-- tracing
-- monitoring
-- evaluation
-- agents
+  - observability
+  - tracing
+  - monitoring
+  - evaluation
+  - agents
 maturity: beta
 stack:
-- typescript
-- python
+  - typescript
+  - python
 free_tier: true
-free_tier_limits: Self-host the open-source stack or use the hosted service; model
-  calls remain billable
+free_tier_limits: Self-host the open-source stack or use the hosted service; model calls remain billable
 self_hostable: true
 open_source: true
 source_url: https://github.com/lmnr-ai/lmnr
 docs_url: https://laminar.sh
 github_url: https://github.com/lmnr-ai/lmnr
 alternatives:
-- langsmith
-- wandb-weave
+  - langsmith
+  - wandb-weave
 integrates_with: []
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
 audience:
-- prototype
-- production
+  - prototype
+  - production
 best_when:
-- You need spans that preserve agent steps, LLM calls, tool calls, latency, and token
-  information for debugging
-- You want to turn captured traces into annotated datasets and evaluations instead
-  of maintaining separate logging and labeling systems
+  - You need spans that preserve agent steps, LLM calls, tool calls, latency, and token information for debugging
+  - You want to turn captured traces into annotated datasets and evaluations instead of maintaining separate logging and labeling systems
 avoid_when:
-- Your organization requires a mature self-hosted control plane and has not verified
-  parity with Laminar's managed product
-- You cannot send prompts, tool arguments, or model outputs to a system whose retention
-  and redaction behavior you have not reviewed
+  - Your organization requires a mature self-hosted control plane and has not verified parity with Laminar's managed product
+  - You cannot send prompts, tool arguments, or model outputs to a system whose retention and redaction behavior you have not reviewed
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: laminar.sh docs and github.com/lmnr-ai/lmnr; open-source tracing for long-running agents. Independent AI Industry Reviews: https://ai-industry-reviews.com/reviews/laminar — scores 8.5/10 and notes Browser Use and OpenHands usage. No hands-on test.'
 verdict: solid-choice
-verdict_rationale: A focused AI trace-to-evaluation workflow with both SDKs and a
-  Docker Compose self-hosting path
+verdict_rationale: A focused AI trace-to-evaluation workflow with both SDKs and a Docker Compose self-hosting path
 status: active
 ---
 

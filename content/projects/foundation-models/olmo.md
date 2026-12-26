@@ -38,10 +38,10 @@ downstream_consumers: []
 alternatives: [gemma, qwen]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Star count (6,574), primary language, license, and last commit (2025-11-24) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: allenai/OLMo repo, allenai.org/olmo and arXiv:2501.00656. Independent: Hugging Face Papers community page (https://huggingface.co/papers/2501.00656) indexes OLMo 2; GitHub metadata shows last commit 2025-11-24, so active maintenance is not claimed. No hands-on run."
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/allenai/OLMo", "date": "2026-07-08", "description": "6,574 stars on GitHub as of 2026-07-08 (GitHub API)"}]
@@ -103,4 +103,4 @@ As a foundation-model entry this documents OLMo's fully-open weights, data, and 
 - [Documentation](https://allenai.org/olmo)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer — enrichment_status: draft (6,574 stars, last commit 2025-11-24, verified via GitHub API on 2026-07-08)*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

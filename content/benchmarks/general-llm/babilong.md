@@ -45,8 +45,8 @@ related_benchmarks:
   - ruler
   - nolima
   - longbench-v2
-enrichment_status: draft
-enrichment_notes: Verified booydar/babilong README, RMT-team/babilong dataset card and leaderboard, NeurIPS 2024 paper and arXiv:2406.10149 on 2026-12-26. Task count and length-config differences are documented; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: booydar/babilong README, RMT-team dataset card/leaderboard, NeurIPS 2024 paper and arXiv:2406.10149; task count and length configs confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/babilong). No hands-on run."
 tags:
   - evaluation
   - llm

@@ -25,8 +25,8 @@ source_url: "https://www.anthropic.com/engineering/effective-context-engineering
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: Anthropic context-engineering post describes tool-result clearing as a light-touch compaction technique. Sizing pattern; no hands-on agent test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic context-engineering post (tool-result clearing). Independent: Pydantic tool-output-limits docs https://pydantic.dev/docs/ai/harness/tool-output-limits confirm Truncate/Spill/Summarize modes and handles for full payloads. Sizing pattern; no hands-on agent test."
 ---
 
 ## What & Why

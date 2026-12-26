@@ -32,9 +32,9 @@ integrates_with:
   - vllm-tool
   - openai-agents-python
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: use-with-caution
 verdict_rationale: Only preview models are documented, intended for evaluation and removable at short notice; do not build production dependencies without a contract.
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - You need production stability or contractual model lifetimes, because SambaNova documents all SambaCloud models as preview and subject to removal at short notice.
   - Your workload exceeds free or Developer rate limits, since higher capacity requires a sales contact rather than self-serve scaling.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: docs.sambanova.ai model and rate-limit pages (all SambaCloud models are Preview for evaluation/dev only; free tier 20 RPM/20 RPD/200k tokens/day; Developer tier 20M tokens/day; model list), cloud.sambanova.ai/plans/pricing (per-token prices) and API reference. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.sambanova.ai rate-limit/model pages and cloud.sambanova.ai pricing (Preview status, 20 RPM/20 RPD free tier, Developer 20M tokens/day). Independent: AI Multiple gateway benchmark (https://aimultiple.com/ai-gateway) measured SambaNova latency. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---

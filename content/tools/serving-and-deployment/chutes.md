@@ -33,7 +33,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Decentralized open-model inference with OpenAI-compatible APIs, prepaid tokens and TEE confidential compute; useful for privacy-sensitive workloads, though capacity and privacy claims need validation.
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - You need a single hyperscaler region, proprietary frontier models or a conventional enterprise SLA.
   - Your procurement requires proven independent audits of network providers before any sensitive data is processed.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: chutes.ai/pricing, chutes.ai/docs and first-api-request guide. Base URL llm.chutes.ai/v1; OpenAI-compatible chat, embeddings, images, audio, video, reasoning, tool calling and streaming; TEE encrypted inference, custom chutes, containers/VMs and sandboxes listed. Prepaid credits; no free tier shown. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: chutes.ai/docs and pricing; base URL llm.chutes.ai/v1. Independent: GenGrades Chutes review (https://gengrades.com/chutes) confirms Bittensor SN64 decentralized inference, TEE models, and free tier ending 2026-03-15. Prepaid credits, no free tier shown. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -129,4 +129,4 @@ The first-request guide also covers Python and JavaScript clients; use `https://
 
 ## Buzz & Reception
 
-Chutes publishes network stats, a miner leaderboard and TEE verification steps, but no independent audit or benchmark was verified for this draft on 2026-12-26.
+Chutes publishes network stats, a miner leaderboard and TEE verification steps; GenGrades' independent review confirms Bittensor SN64 inference and the free-tier change. No hands-on test was run here.

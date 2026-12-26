@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [f5-tts, fish-speech, nvidia-transformerengine]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 191
 trending_score: 30
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: chattts
@@ -52,7 +52,7 @@ ecosystem_role:
   - "A dialogue-optimized TTS model that emits expressive, multi-speaker conversational speech with inline prosody and disfluency control."
 best_for: ["You are building a Chinese or English conversational assistant and you need the model to place laughter, interjections and pauses in the reply rather than reading a flat transcript aloud.", "You want to control delivery per sentence or per word, because the proseody tokens `oral_0-9`, `laugh_0-2` and `break_0-7` can be injected into the text and sampled speaker embeddings are reusable via spk_emb.", "You need streaming audio generation, which is on the completed roadmap list alongside the open-sourced DVAE encoder and zero-shot inference code."]
 avoid_if: ["You need a permissive licence for a product, because the model weights are CC BY-NC 4.0 for educational and research use and the code is AGPLv3+, so neither half is commercial-friendly.", "You need a stable single-pass output, because the maintainers document autoregressive instability that requires multiple samples to find an acceptable result, particularly with multiple speakers.", "You need a small GPU footprint or low latency, because a 30-second clip needs at least 4GB of VRAM and the README quotes a real-time factor near 0.3 on a 4090."]
-enrichment_notes: "Repository, AGPL-3.0 license, and 2026-04-10 activity verified via the GitHub API on 2026-07-12. AGPL copyleft has real implications for hosted services; verify licensing before production use."
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card and independent Hlido review (https://hlido.eu/reviews/2noise-chattts), confirming dialogue-focused TTS; model weights are CC BY-NC 4.0 while code is AGPL-3.0. Repo activity checked; licensing requires separate approval before production use.'
 ---
 
 ## Overview

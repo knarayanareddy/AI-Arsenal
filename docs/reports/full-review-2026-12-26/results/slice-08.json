@@ -1,0 +1,7 @@
+{
+  "slice": "08",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 entries reviewed and promoted. 19 research papers checked against the arXiv API (titles/authors match) and independent OpenAlex records; refreshed citation_count_approx from OpenAlex counts where the field exists, and updated last-reviewed footers in the 10 files that carry them. The sota-benchmarks guide was checked against Stanford HELM, LiveBench and Artificial Analysis. Abstract/metadata-level checks only; no hands-on reproduction claimed. All added OpenAlex and benchmark URLs returned HTTP 200."
+}

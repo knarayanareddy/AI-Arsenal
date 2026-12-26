@@ -20,9 +20,9 @@ github_url: "https://github.com/crmne/ruby_llm"
 alternatives: [ollama]
 integrates_with: []
 added_date: "2026-10-18"
-last_reviewed: "2026-10-18"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Removes the sidecar-Python tax for Rails teams by putting provider translation, tools and schemas in the Ruby process; the price is a thinner surrounding AI ecosystem"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "You need vector store bindings, chunking strategies or fine-tuning tooling that only Python libraries provide today"
   - "The workload is thousands of concurrent streaming connections, where the GVL becomes the bottleneck before the model does"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Interface described from the repository README; no throughput test was run, so concurrency claims under the GVL remain untested here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: crmne/ruby_llm repo and docs; README claims 28 providers. Independent: Azmi Muwahid comparison (https://azmi.web.id/blog/ruby-ai-agents) checked RubyLLM 2.2.3 APIs, Rails fit and limits. No throughput test was run; GVL concurrency claim remains a design expectation."
 buzz_sources: []
 ---
 

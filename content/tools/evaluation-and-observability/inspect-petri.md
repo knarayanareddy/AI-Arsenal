@@ -2,32 +2,45 @@
 id: inspect-petri
 name: Inspect Petri
 type: tool
-job: [evaluation, security-and-guardrails]
+job:
+  - evaluation
+  - security-and-guardrails
 description: An Inspect AI auditing agent for probing alignment failures, reward hacking, and unsafe model behavior
-url: "https://meridianlabs-ai.github.io/inspect_petri/"
+url: https://meridianlabs-ai.github.io/inspect_petri/
 cost_model: open-source
 pricing_detail: Open source (MIT); model-provider and compute costs are separate
-tags: [evaluation, agents, alignment, security, tool-use, research]
+tags:
+  - evaluation
+  - agents
+  - alignment
+  - security
+  - tool-use
+  - research
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: The software is open source; auditor, target, and judge model calls are not free
 self_hostable: true
 open_source: true
-source_url: "https://github.com/meridianlabs-ai/inspect_petri"
-docs_url: "https://meridianlabs-ai.github.io/inspect_petri/"
-github_url: "https://github.com/meridianlabs-ai/inspect_petri"
-alternatives: [inspect-ai]
-integrates_with: [inspect-ai]
-added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+source_url: https://github.com/meridianlabs-ai/inspect_petri
+docs_url: https://meridianlabs-ai.github.io/inspect_petri/
+github_url: https://github.com/meridianlabs-ai/inspect_petri
+alternatives:
+  - inspect-ai
+integrates_with:
+  - inspect-ai
+added_date: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: A focused alignment-auditing layer for Inspect AI, with useful multi-turn probes but model-dependent evidence
 status: active
 phase: evaluation-and-observability
-audience: [research, prototype]
+audience:
+  - research
+  - prototype
 best_when:
   - You need to turn a concrete alignment hypothesis into a repeatable multi-turn audit with an auditor, target, and judge model
   - Your audit needs simulated tools and rollback behavior rather than a single prompt-response safety check
@@ -37,8 +50,8 @@ avoid_when:
   - Your team cannot budget for several model roles per scenario or lacks a safe sandbox for tool simulations
   - You need stable Python APIs across major versions without pinning; the v3 release is not fully compatible with the v2 branch
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "README and official documentation reviewed 2026-07-19; v3/v2 compatibility caveat retained."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: inspect_petri README and docs; built on Inspect AI, MIT, v3/v2 compatibility caveat retained. Independent AppyDev evaluation: https://appydev.co/blog/inspect-petri — covers seed, auditor and judge workflow plus evidence limits. No hands-on audit.'
 ---
 
 ## Overview

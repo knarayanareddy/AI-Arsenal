@@ -1,0 +1,7 @@
+{
+  "slice": "10",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "16 skills/guides + 4 agent-orchestration tips reviewed and promoted. External sources include primary papers/docs plus independent explainers, benchmarks and security guidance; URLs checked HTTP 200. Skill footer review dates updated to 2026-12-26. Tip verification_status values were kept truthful (community-reported; budget-context remains theoretical) and their Verification sections updated to remove stale draft/pending wording."
+}

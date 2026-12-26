@@ -11,10 +11,11 @@ tags:
   - chunking
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: RAG paper arXiv:2005.11401 (https://arxiv.org/abs/2005.11401) and BEIR benchmark arXiv:2104.08663. Independent: RAG survey arXiv:2312.10997 (https://arxiv.org/abs/2312.10997). Checked retrieval-first debugging, hybrid search, reranking and grounding guidance."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -94,4 +95,4 @@ Fix in that order. Never start at 4.
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

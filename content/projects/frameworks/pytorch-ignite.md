@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [pytorch-lightning]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 4,817 stars, pushed 2026-12-22, BSD-3-Clause, Python; docs reachable. README confirms Engine/Events/Handlers, metrics list, custom EventEnum and pip install pytorch-ignite. No training run tested."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (4,817 stars, pushed 2026-12-22, BSD-3-Clause, Python). Independent: LiterallyTheOne review (https://literallytheone.github.io/posts/2025-07-20-pytorch-ignite) confirms modular Engine/Events/Handlers and migration from Lightning. No training run tested."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

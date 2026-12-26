@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [langgraph, google-adk, langchaingo]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the GitHub README and ungh.cc metadata: 13,951 stars, pushed 2026-12-14, Apache-2.0, Go; docs reachable. No hands-on build test; version compatibility of eino-ext adapters not tested."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (13,951 stars, pushed 2026-12-14, Apache-2.0, Go). Independent: AI-Chain review (https://ai-chain.tw/en/blog/eino-go-llm-agent-framework) confirms typed components, graph composition, v0.x version pinning and separate eino-ext. No build test."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

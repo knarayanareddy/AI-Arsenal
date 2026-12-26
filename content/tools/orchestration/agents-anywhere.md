@@ -20,9 +20,9 @@ github_url: "https://github.com/anywhere-labs/Agents-Anywhere"
 alternatives: []
 integrates_with: []
 added_date: "2026-10-18"
-last_reviewed: "2026-10-18"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: "Addresses a real gap — operating coding agents on machines you are not sitting at — but is alpha, so the transport schema and security model are still moving"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "The machines execute untrusted instructions and you need a hardened, audited isolation boundary before anything runs"
   - "You need vendored compliance reporting and an availability commitment from a maintained product team"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Architecture summarised from the repository README; the project is alpha and no security review or production deployment was performed here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/anywhere-labs/Agents-Anywhere README. Independent: MakerCrown listing (https://makercrown.com/tool/agents-anywhere) records repo status and cross-device session details; project is alpha and no security review or production deployment was performed."
 buzz_sources: []
 ---
 

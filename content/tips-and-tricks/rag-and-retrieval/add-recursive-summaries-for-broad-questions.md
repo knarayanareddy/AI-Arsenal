@@ -31,8 +31,8 @@ source_url: "https://arxiv.org/abs/2401.18059"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked RAPTOR paper abstract (2026-12-26): recursively embeds, clusters, and summarizes chunks into a tree; retrieves across levels; reports 20% absolute gain on QuALITY with GPT-4. Paper result not independently reproduced here. No local run."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: RAPTOR paper (recursive embed/cluster/summarize tree; retrieves across levels; reports 20% absolute gain on QuALITY) and Hugging Face Papers page (https://huggingface.co/papers/2401.18059). Paper result not independently reproduced."
 ---
 
 ## What & Why

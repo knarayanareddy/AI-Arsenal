@@ -22,7 +22,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-24'
-last_reviewed: '2026-11-24'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: best-in-class
 verdict_rationale: AnythingLLM is the most plug-and-play, enterprise-ready, open-source RAG and agent workspace platform available.
@@ -37,7 +37,9 @@ avoid_when:
 alternatives: [langchain-tool, llama-index]
 github_url: https://github.com/Mintplex-Labs/anything-llm
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/docs. Independent: StorageReview hands-on (https://www.storagereview.com/review/anythingllm-1-19-0-hands-on-running-local-llms-on-windows) confirms desktop workspaces, local models, doc chat and agent tools; PDF answers needed checking. Core MIT, desktop app proprietary."
 corresponding_project_entry: anything-llm
 ---
 

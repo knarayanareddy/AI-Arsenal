@@ -20,7 +20,7 @@ github_url: "https://github.com/Chainlit/chainlit"
 alternatives: [fastapi, gradio, mesop, streamlit]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -31,7 +31,8 @@ version_tracked: null
 verdict: use-with-caution
 verdict_rationale: "Worth using for a prototype because the decorator model is still the fastest path to a chat front end, but the repository is archived: no security fixes will land in the bundled React UI"
 status: archived
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked official repo/docs and independent Dreaming Press comparison (https://www.dreaming.press/posts/streamlit-vs-gradio-vs-chainlit.html). Confirms chat-first Python UI with native steps/streaming, community maintenance since May 2025, and archived repo status noted in entry."
 ---
 
 ## Overview

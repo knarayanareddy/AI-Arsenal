@@ -20,9 +20,9 @@ github_url: "https://github.com/strands-agents/harness-sdk"
 alternatives: [beeai-framework, adk-python]
 integrates_with: []
 added_date: "2026-10-08"
-last_reviewed: "2026-10-08"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Exposes the control loop instead of hiding it, with Python and TypeScript parity; the price is boilerplate and a beta interface that still moves"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "One completion against one provider is the whole requirement, where a thin client is smaller and faster to ship"
   - "You want a framework that decides agent behaviour for you rather than exposing every transition as code you write"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Design described from the repository and documentation; dual-runtime parity and failover behaviour were not exercised for this entry."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: strands-agents/harness-sdk repo and docs. Independent: Info Agent IA review (https://info-agent-ia.com/en/agents/strands-harness-sdk) scored project health 78/100 and noted the programming requirement. Dual-runtime parity and failover were not exercised here."
 buzz_sources: []
 ---
 

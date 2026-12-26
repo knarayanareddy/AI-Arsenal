@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [google-flax, jax-ml-jax, optax]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 3,015 stars, pushed 2026-10-25, Apache-2.0, Python; docs reachable. README confirms eqx.Module as PyTree, PyTorch-like syntax, filtered transforms, runtime errors and JAX compatibility. No JAX model run tested."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (3,015 stars, pushed 2026-10-25, Apache-2.0, Python). Independent: Hugging Face blog tutorial (https://huggingface.co/blog/sachithgunasekara/nanojaxgpt) confirms eqx.Module as PyTree, PyTorch-like syntax and filtered transforms. No JAX model run tested."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

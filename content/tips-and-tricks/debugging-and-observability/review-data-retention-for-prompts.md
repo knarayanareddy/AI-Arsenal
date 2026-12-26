@@ -25,8 +25,9 @@ related_tips:
   - redact-secrets-before-tracing
 added_date: "2026-06-13"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. OWASP LLM02:2025 Sensitive Information Disclosure (https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/) and Langfuse tracing docs confirm prompts can hold PII; use enforced retention windows and automated deletion. Community-reported; no production benchmark; windows are organization-specific."
 ---
 
 ## What & Why

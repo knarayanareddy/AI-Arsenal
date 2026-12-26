@@ -34,8 +34,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Checked 2026-12-26: arXiv:2507.06261 metadata and abstract via arXiv API; abs page HTTP 200. Technical report (72 pages per comment). Abstract-level check only; no model access or benchmark audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv:2507.06261 metadata and abstract via arXiv API; abs page HTTP 200. Technical report (72 pages per comment). Abstract and metadata checked; no model access or benchmark audit. Independent: OpenAlex record https://openalex.org/W6948369276 lists 7290 citations; title matched."
 ---
 
 ## Overview

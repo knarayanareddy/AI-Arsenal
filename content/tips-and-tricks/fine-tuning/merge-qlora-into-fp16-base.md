@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora"
-enrichment_notes: "Checked PEFT LoRA merge docs and PEFT issue #3134 (2026-04-11, QLoRA merge degradation) on 2026-12-26; also read Unsloth merge notes. No merge run here."
+enrichment_notes: "Checked PEFT LoRA merge docs on 2026-12-26 plus PEFT issue #3134 (QLoRA merge degradation, 2026-04-11: https://github.com/huggingface/peft/issues/3134). Independent Unsloth merge notes also checked. No merge run here."
 ---
 
 ## What & Why

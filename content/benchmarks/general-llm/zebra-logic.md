@@ -45,8 +45,8 @@ related_benchmarks:
   - bbh
   - musr
   - mmlu-pro
-enrichment_status: draft
-enrichment_notes: Verified WildEval/ZebraLogic dataset card, allenai/ZebraLogic leaderboard Space, ICML 2025 PMLR page and arXiv:2502.01100 on 2026-12-26. Dataset sizes are from the paper and dataset viewer; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: WildEval/ZebraLogic dataset card, allenai leaderboard Space, ICML 2025 paper and arXiv:2502.01100; sizes confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/zebralogic). No hands-on run."
 tags:
   - evaluation
   - reasoning

@@ -39,15 +39,15 @@ downstream_consumers: []
 alternatives: [litert, onnxruntime, iree]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license file (BSD), and ungh metadata (5,264 stars; pushed 2026-12-26; rechecked via GitHub API) on 2026-12-26. Verified docs at docs.pytorch.org/executorch/stable. README covers torch.export, .pte files, delegates, selective build, ETDump/ETRecord, and install; no export or device run was performed."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (BSD-3-Clause; 5,264 stars; pushed 2026-12-26) and Meet Prajapati Android benchmark (https://meetprajapati.com/blogs/executorch-android-offline-llama-chat-benchmarks). Confirms torch.export/.pte flow, delegates, selective build and ETDump; on-device test shows ~20 tok/s but weaker structured output. No local device run."
 ---
 
 ## Overview

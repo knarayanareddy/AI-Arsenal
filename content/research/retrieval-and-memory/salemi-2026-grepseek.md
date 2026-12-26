@@ -21,7 +21,7 @@ practical_applicability: high
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 17
 
 tldr: "Trains a compact search agent to find evidence by issuing shell commands (grep-style) directly against the corpus instead of querying a vector index -- validates the index-free retrieval pattern coding agents already use, and shows how to train for it"
 key_contribution: "Formalizes and optimizes direct corpus interaction (DCI): a two-stage pipeline (Tutor/Planner-generated cold-start trajectories, then GRPO refinement) that trains a compact agent to find, filter, and compose evidence from large text corpora via executable shell commands rather than a pre-built retrieval index"
@@ -34,9 +34,10 @@ tags:
   - retrieval
   - rag
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2605.29307 v2 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W7162798635 reports 17 citations. Confirmed direct corpus search-agent training scope and GrepSeek repo link; no hands-on run."
 ---
 
 ## Overview

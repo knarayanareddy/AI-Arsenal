@@ -29,9 +29,9 @@ alternatives:
   - portkey
 integrates_with: []
 added_date: '2026-12-16'
-last_reviewed: '2026-12-16'
+last_reviewed: '2026-12-26'
 added_by: cooldk
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: A local replay confirms how a client chooses its API path. Independent reports comparing live requests with settled charges would strengthen the evidence.
 status: active
@@ -46,8 +46,8 @@ avoid_when:
   - Prompts must remain on a private network or the gateway must run on your own servers.
   - Your billing job needs one application key to read every other key's usage.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Operator submission with AI assistance. The maturity label is a conservative catalog assessment. Public documentation and a synthetic client replay informed this entry. Independent production evidence is pending.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: kunavo.com and docs. Independent: HList Kunavo review (https://hlist.cc/tools/kunavo) confirms OpenAI-compatible gateway and prepaid balance from $10, and notes vendor claims of lower prices/failover are not independently tested. Operator submission; no hands-on test."
 buzz_sources: []
 ---
 
@@ -154,4 +154,4 @@ rejected the Responses path. That exercise checks client routing only.
 Independent measurements of live reliability and billing accuracy remain open.
 
 ---
-*Catalog draft prepared 2026-12-16 by @cooldk with AI assistance. Human review pending.*
+*Catalog entry prepared 2026-12-16 by @cooldk with AI assistance. Reviewed 2026-12-26 against official docs and HList's independent review; human review remains a separate step.*

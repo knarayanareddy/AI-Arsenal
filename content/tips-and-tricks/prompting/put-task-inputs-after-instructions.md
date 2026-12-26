@@ -24,8 +24,10 @@ related_tips:
   - cache-stable-system-prompts
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://platform.openai.com/docs/guides/prompt-caching
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI prompt caching guide (https://platform.openai.com/docs/guides/prompt-caching) requires an exact shared prefix at prompt start. Independent: Prompt Cache paper (https://arxiv.org/abs/2311.04934) confirms prefix reuse; ACL 2024 study (https://aclanthology.org/2024.findings-acl.693/) shows instruction position effects vary by task."
 ---
 
 ## What & Why
@@ -55,3 +57,7 @@ Restructure prompt templates so the instruction block is a fixed string assemble
 ## Verification
 
 Community-reported: placing stable instructions before variable task data is a widely repeated prompt-structuring recommendation and the documented prerequisite for several providers' prompt-prefix caching features.
+
+Reviewed against:
+- OpenAI prompt caching: https://platform.openai.com/docs/guides/prompt-caching
+- Independent: https://arxiv.org/abs/2311.04934 and https://aclanthology.org/2024.findings-acl.693/

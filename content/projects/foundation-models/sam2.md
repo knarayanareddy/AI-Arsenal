@@ -38,10 +38,10 @@ downstream_consumers: [supervision]
 alternatives: [grounding-dino]
 integrates_with: [ultralytics]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: Stars (19.4k), Apache-2.0, and repository state (last push 2026-05-30 — research-release cadence, not abandonment) verified via the GitHub API on 2026-07-08. Capability and speed claims (44 FPS video, 6x faster than SAM 1 on images) from the SAM 2 paper (arXiv:2408.00714) and Meta's release notes; not re-benchmarked here.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: SAM 2 paper (arXiv:2408.00714), Meta docs and GitHub (19.4k stars, Apache-2.0, push 2026-05-30). Independent: Simon Willison (https://simonwillison.net/2024/Jul/29/sam-2/) confirms video segmentation and 6x speed claim. Not re-benchmarked."
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

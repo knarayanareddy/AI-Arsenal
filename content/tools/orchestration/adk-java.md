@@ -20,9 +20,9 @@ github_url: "https://github.com/google/adk-java"
 alternatives: [adk-python, adk-go]
 integrates_with: []
 added_date: "2026-10-21"
-last_reviewed: "2026-10-21"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Keeps agent execution inside the JVM so Spring and Quarkus services avoid a Python bridge; trades ecosystem parity and code volume for type safety"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "The newest agent techniques you depend on ship in a Python library first and a JVM port would lag by months"
   - "You are still exploring the problem space and want the shortest path from idea to working prototype"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Capabilities taken from the repository README and ADK documentation; JVM behaviour under sustained agent load was not measured here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/google/adk-java README and docs. Independent: Geekflare open-source agent framework comparison (https://geekflare.com/open-source/ai-agent-frameworks) tested Google ADK 2.12 and covers Java/Go support; InfoWorld hands-on covers the Python ADK. JVM load not measured."
 buzz_sources: []
 ---
 

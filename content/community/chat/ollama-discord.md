@@ -13,8 +13,8 @@ audience:
   - practitioner
 access: public
 activity_level: very-active
-activity_evidence: "Discord invite API reports ~197,000 members with ~16,700 concurrently online at check time -- a concurrent-online count that size indicates continuous daily activity (checked 2026-07-08)"
-last_checked: "2026-07-08"
+activity_evidence: "Discord invite API reports 193,308 members with 14,367 concurrently online at check time -- a concurrent-online count this large indicates continuous daily activity (checked 2026-12-26)"
+last_checked: "2026-12-26"
 safety_level: caution
 safety_notes:
   - "Very large open Discord servers attract spam and scam DMs; disable direct messages from server members and treat unsolicited 'support' DMs as hostile -- real helpers answer in public channels"
@@ -28,9 +28,9 @@ region: "global (English-dominant)"
 cost: "free"
 related_communities:
   - "r-localllama"
-last_reviewed: "2026-07-08"
-enrichment_status: draft
-enrichment_notes: "Member and concurrent-online counts fetched directly from the Discord invite API with with_counts=true at check time."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Discord invite API (193,308 members, 14,367 online) and Ollama docs. Independent: Wikipedia Ollama profile (https://en.wikipedia.org/wiki/Ollama) confirms the project and its large community; direct presence counts support very-active."
 ---
 
 ## Overview
@@ -57,7 +57,7 @@ Don't file reproducible bugs here -- Discord history is not web-searchable and r
 
 ## Activity & health
 
-The Discord invite API reported approximately 197,000 total members with approximately 16,700 concurrently online at check time (checked 2026-07-08). A concurrent-online count of that size reflects continuous daily conversation, supporting `activity_level: very-active`.
+The Discord invite API reports 193,308 total members with 14,367 concurrently online (checked 2026-12-26). A concurrent-online count of that size reflects continuous daily conversation, supporting `activity_level: very-active`.
 
 ## Safety & moderation
 

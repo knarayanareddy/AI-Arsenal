@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [openviking, mem-os]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, mirabase.io/developers and GitHub metadata via ungh.cc: 1,665 stars, Apache-2.0, push 2026-12-26, TypeScript. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against mirabase/mirabase README, developer docs and metadata (1,665 stars; push 2026-12-26). Independent: Dirty Static profile (https://dirtystatic.com/articles/mirabase-acts-as-dropbox-for-agent-context); notes pre-release API and project-reported LoCoMo results; no hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

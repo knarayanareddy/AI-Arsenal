@@ -25,8 +25,9 @@ related_tips:
   - use-golden-questions-for-every-bug-fix
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Promptfoo CI/CD integration docs (https://www.promptfoo.dev/docs/integrations/ci-cd) and standard test-pyramid practice support a fast per-change eval plus a full scheduled suite. Community-reported; no production benchmark; cadence and set sizes are context-dependent."
 ---
 
 ## What & Why

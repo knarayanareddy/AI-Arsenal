@@ -35,7 +35,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Generative orchestration and Microsoft 365 channels fit organisations already in the Power Platform; credit metering, tenant licensing and low-code limits make it a poor fit for code-first teams."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "You need a free production tier or a self-hosted runtime outside Azure and Microsoft 365"
   - "Your engineers want to own the agent loop in code with open-source libraries, custom tracing and portable deployment"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched Microsoft Copilot Studio product and pricing pages and Microsoft Learn docs on 2026-12-26. Pricing source lists pay-as-you-go Copilot Credits and 25,000-credit packs at $200/pack/month; trial lets users build and test but not publish. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Microsoft Copilot Studio product, pricing and Learn docs; $200 per 25,000 credits or pay-as-you-go, trial cannot publish. Independent: DBotMaker review (https://dbotmaker.io/review/microsoft-copilot-studio) scored 8.1/10 and noted Microsoft 365 dependence. No hands-on run."
 buzz_sources: []
 ---
 
@@ -113,7 +113,7 @@ Use Dataverse and Power Platform connectors for Microsoft data, and MCP or REST 
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing, trial terms and orchestration features come from Microsoft's pages and documentation read on that date; no tenant was configured and no cost measurement was performed.
+Independent review: [DBotMaker](https://dbotmaker.io/review/microsoft-copilot-studio). Pricing, trial terms and orchestration features come from Microsoft's pages and documentation read on that date; no tenant was configured and no cost measurement was performed.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

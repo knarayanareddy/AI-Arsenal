@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 2299
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: ltx-2
@@ -64,7 +64,7 @@ best_for:
 avoid_if:
   - "You need a permissive license or deterministic frame-perfect production output"
   - "Your hardware cannot support a large diffusion-transformer workload"
-enrichment_notes: "The repository metadata reports NOASSERTION, normalized here to Other; the README and model distribution include gated Hugging Face weights despite open code and an API. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: Lightricks/LTX-2 README and ltx.io. Independent: Curious Refuge review (https://curiousrefuge.com/blog/ltx2-ai-video-generator-review) scored 6.18/10, noting weak temporal consistency. License metadata is NOASSERTION; HF weights gated; no hands-on run."
 ---
 
 ## Overview

@@ -20,9 +20,9 @@ github_url: "https://github.com/vibrantlabsai/ragas"
 alternatives: [deepeval, promptfoo]
 integrates_with: [langchain, llamaindex]
 added_date: "2026-07-08"
-last_reviewed: "2026-10-26"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 phase: evaluation-and-observability
 audience: [prototype, production]
 best_when:
@@ -35,7 +35,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The default open-source starting point for RAG evaluation metrics, provided you treat LLM-judged scores as directional rather than ground truth
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.ragas.io and vibrantlabsai/ragas repo (Apache-2.0 RAG metrics, synthetic test sets). Independent: Balázs Csorba review (https://balazscsorba.com/blog/ragas) confirms metric vocabulary, judge cost/variance, and no trace storage. Activity-slowed limitation confirmed (last push 2026-02-24)."
 ---
 
 > **TL;DR:** the default offline eval harness for RAG. Reference-free metrics (faithfulness, context precision and recall) plus synthetic test-set generation, at the cost of an LLM judge on every run — check repository activity before standardising, since releases slowed in 2026.

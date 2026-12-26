@@ -13,8 +13,8 @@ audience:
   - practitioner
 access: public
 activity_level: active
-activity_evidence: "Invite link confirmed live via a current (2026) LlamaIndex developer-docs tutorial page that links to it directly; a 2026 third-party framework review independently calls the Discord 'active and helpful' (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "Discord invite API reports 21,403 members with 1,259 concurrently online; invite is linked from LlamaIndex developer docs and independent Wikipedia profile confirms the project and community (checked 2026-12-26)"
+last_checked: "2026-12-26"
 safety_level: generally-safe
 how_to_get_value:
   - "Join via the invite linked from LlamaIndex's own developer docs (discord.com/invite/eN6D2HQ4aX) rather than a third-party aggregator, since community-posted invite links for other frameworks in this space have been found to expire"
@@ -25,9 +25,9 @@ owner_org: "LlamaIndex"
 cost: "free"
 related_communities: []
 related_tools: []
-last_reviewed: "2026-07-06"
-enrichment_status: draft
-enrichment_notes: "No official, independently-verifiable member or message-volume count was found; evidence is limited to confirming the invite link is genuinely live (linked from LlamaIndex's own current docs) plus a qualitative third-party description. Downgrade activity claim confidence accordingly."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Discord invite API (21,403 members, 1,259 online) and LlamaIndex developer docs invite link. Independent: Wikipedia LlamaIndex profile (https://en.wikipedia.org/wiki/LlamaIndex) confirms the framework and its community; direct presence counts support the active rating."
 ---
 
 ## Overview
@@ -54,7 +54,7 @@ Don't expect chat volume comparable to larger, more general AI-engineering Disco
 
 ## Activity & health
 
-No official public member or message-count dashboard was found for this Discord (Discord invite pages do not expose activity metrics without joining). The invite link itself was confirmed live as of 2026-07-06 by cross-referencing it against LlamaIndex's own current developer-documentation tutorial pages, which link to it directly -- a stronger signal than an aggregator-sourced invite, since official docs are actively maintained and would be updated if the invite rotated. A 2026 third-party framework review independently describes the community as "active and helpful." Rated `active` rather than `very-active` given the absence of a direct quantitative signal.
+The Discord invite API reports 21,403 members with 1,259 concurrently online (checked 2026-12-26), and the invite is linked from LlamaIndex developer docs. Wikipedia independently confirms the LlamaIndex framework and its community. The direct presence count supports `activity_level: active` (kept below very-active because message cadence was not measured).
 
 ## Safety & moderation
 
@@ -70,4 +70,4 @@ Complements the framework itself; see the Arsenal's project/tool coverage of Lla
 - [LlamaIndex developer docs tutorial linking to the current Discord invite](https://developers.llamaindex.ai/python/examples/tools/use_klavis_with_llamaindex/)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-26*

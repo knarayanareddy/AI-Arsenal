@@ -20,7 +20,7 @@ practical_applicability: medium
 reproduction_status: partially-reproduced
 result_status: current
 has_code: false
-citation_count_approx: 0
+citation_count_approx: 2380
 
 tldr: "RETRO augments a Transformer with chunk-level retrieval from a trillions-of-tokens database via cross-attention, letting a small model match much larger ones -- retrieval as a way to move knowledge out of parameters and into an index"
 key_contribution: "A retrieval-augmented architecture that fetches nearest-neighbor text chunks from a massive external database and integrates them through a dedicated chunked cross-attention (CCA) mechanism, showing a 7.5B model can rival models 25x larger by offloading factual knowledge to the retrieval store rather than parameters"
@@ -33,9 +33,10 @@ tags:
   - retrieval
   - llm
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2112.04426 (ICML 2022); title and abstract match. Independent: OpenAlex W4226082499 (https://openalex.org/W4226082499) records 2,380 citations and matching title. Partially-reproduced status retained; no maintainer run."
 ---
 
 ## Overview

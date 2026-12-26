@@ -1,0 +1,21 @@
+# slice-15 (no-notes, 20 files)
+content/tips-and-tricks/inference-and-serving/add-provider-timeout-and-retry-policies.md
+content/tips-and-tricks/inference-and-serving/benchmark-on-the-user-hardware.md
+content/tips-and-tricks/inference-and-serving/benchmark-with-production-shaped-inputs.md
+content/tips-and-tricks/inference-and-serving/benchmark-with-real-context-lengths.md
+content/tips-and-tricks/inference-and-serving/cap-concurrent-requests-with-admission-control.md
+content/tips-and-tricks/inference-and-serving/choose-int4-only-after-quality-tests.md
+content/tips-and-tricks/inference-and-serving/enable-prefix-caching-for-shared-system-prompts.md
+content/tips-and-tricks/inference-and-serving/keep-model-files-out-of-git.md
+content/tips-and-tricks/inference-and-serving/match-context-length-to-ram.md
+content/tips-and-tricks/inference-and-serving/measure-kv-cache-hit-rate.md
+content/tips-and-tricks/inference-and-serving/pin-dependencies-for-inference-images.md
+content/tips-and-tricks/inference-and-serving/pin-model-and-runtime-versions.md
+content/tips-and-tricks/inference-and-serving/prefer-continuous-batching-for-online-serving.md
+content/tips-and-tricks/inference-and-serving/prefer-gguf-for-llama-cpp-workflows.md
+content/tips-and-tricks/inference-and-serving/rate-limit-and-cap-spend-per-user.md
+content/tips-and-tricks/inference-and-serving/redact-pii-before-sending-to-third-party-apis.md
+content/tips-and-tricks/inference-and-serving/route-easy-requests-to-a-smaller-model-first.md
+content/tips-and-tricks/inference-and-serving/scope-and-rotate-api-keys-with-least-privilege.md
+content/tips-and-tricks/inference-and-serving/separate-offline-batch-jobs-from-chat-serving.md
+content/tips-and-tricks/inference-and-serving/set-explicit-stop-sequences-to-prevent-overrun.md

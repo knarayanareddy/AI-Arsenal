@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 1373
 
 tldr: "Aligns models from a single binary 'good/bad' label per example instead of pairwise preferences, using a human-aware loss inspired by prospect theory -- removes the need to collect matched preferred/rejected pairs"
 key_contribution: "KTO (Kahneman-Tversky Optimization), an alignment objective that learns from unpaired binary desirable/undesirable labels using a prospect-theory-inspired utility, matching or beating DPO while dropping the requirement for paired preference data that is expensive to collect"
@@ -33,9 +33,10 @@ tags:
   - alignment
   - llm
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2402.01306 v5 abstract and ICML 2024 note checked; title and authors match. Independent OpenAlex record https://openalex.org/W4391555989 reports 1,373 citations. Confirmed KTO binary-feedback alignment scope and HALOs repo; abstract-level check only."
 ---
 
 ## Overview

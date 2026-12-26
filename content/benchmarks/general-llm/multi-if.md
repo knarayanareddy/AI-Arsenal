@@ -49,8 +49,8 @@ related_benchmarks:
   - ifbench
   - followbench
   - complexbench
-enrichment_status: draft
-enrichment_notes: Verified facebook/Multi-IF dataset card and GitHub repo, Hugging Face viewer count, arXiv:2410.15553 and ACL Anthology/PMLR metadata on 2026-12-26. No hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: facebook/Multi-IF dataset card and repo, Hugging Face viewer, arXiv:2410.15553 and ACL/PMLR metadata. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/multi-if). No hands-on run."
 tags:
   - evaluation
   - llm

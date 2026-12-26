@@ -10,10 +10,11 @@ tags:
   - reasoning
 related_entries: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. External references: DAIR.AI Prompt Engineering Guide (https://www.promptingguide.ai/) and OpenAI prompt engineering guide (https://platform.openai.com/docs/guides/prompt-engineering). Confirmed the pattern taxonomy and when to use examples, few-shot and structured output; no per-pattern benchmark run."
 ---
 
 ## Overview
@@ -77,5 +78,5 @@ Prompt patterns are reusable interface designs. The same pattern can work across
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-06-14 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*
 

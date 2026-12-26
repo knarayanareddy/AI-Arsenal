@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [orchestrator-ao, conductor-oss-conductor]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, project docs and GitHub metadata via ungh.cc: 6,900 stars, Apache-2.0 (LICENSE checked), push 2026-12-26, Python. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README, docs site and ungh.cc (6,900 stars; Apache-2.0; push 2026-12-26). Independent: The Tessera Press review (https://thetesserapress.com/articles/huangruitengloopx) notes the evidence base is creator-owned trajectories and a single-maintainer project. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

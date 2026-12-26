@@ -20,7 +20,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-10-30'
-last_reviewed: '2026-10-30'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: Unlike typical awesome-lists that focus on basic ChatGPT persona templates, this repository aggregates high-signal research papers, system prompt primitives, context window optimization strategies,…
@@ -35,7 +35,9 @@ avoid_when:
   - Seeking an executable runtime library or SDK, as this repository functions strictly as a curated knowledge base and architectural reference index rather than a programmatic dependency.
 github_url: https://github.com/ai-boost/awesome-prompts
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo. Independent: Hexmos Journal prompt-tools roundup (https://journal.hexmos.com/write-prompts-like-a-pro-checkout-this-prompt-engineering-tools) confirms curated GPT prompts plus prompt-engineering, attack/defence and research resources; mostly single-maintainer curation."
 ---
 
 ## Overview

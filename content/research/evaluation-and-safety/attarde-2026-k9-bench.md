@@ -29,9 +29,10 @@ tags:
   - research
   - memory
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2607.02680 abstract and metadata checked via arXiv API; project page https://ogmenrobotics.github.io/K9Bench is live. Independent OpenAlex record https://openalex.org/W7167585218 reports 2 citations. Confirmed canine-centric multimodal benchmark scope; no independent replication recorded."
 ---
 
 ## Overview

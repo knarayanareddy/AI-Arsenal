@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [longmemeval, longbench-v2, multihop-rag, ragtruth]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the LoCoMo GitHub README, project page, dataset file path, official scripts, ACL 2024 paper, and arXiv:2402.17753. Checked dataset, project, code, and paper URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the LoCoMo GitHub README, project page, dataset file path, official scripts, ACL 2024 paper, and arXiv:2402.17753. Checked dataset, project, code, and paper URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/locomo)."
 tags: [evaluation, rag, retrieval, memory, benchmark]
 ---
 

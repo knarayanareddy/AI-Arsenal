@@ -31,9 +31,10 @@ tags:
   - llm
   - research
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2109.07958 abstract checked via arXiv API and TruthfulQA repo is live. Independent OpenAlex record https://openalex.org/W3201174429 reports 5,838 citations. Confirmed falsehood-benchmark scope and widespread use in independent evaluations; no hands-on run."
 ---
 
 ## Overview

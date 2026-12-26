@@ -41,12 +41,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (100 stars, pushed 2026-11-26, Python) and README: Hy4 770B total/49B active, 1M context, 256 experts, DFly2 3.3B, Tencent Hy License 1.0; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Tencent-Hunyuan/HY4 README (770B total/49B active, 1M context). Independent: Artificial Analysis (https://artificialanalysis.ai/models/tencent-hy4) scored Intelligence Index 32; Signal65 PINNACLE reports 280/280 agent jobs. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -117,4 +117,4 @@ Hy4 sits above Qwen4-35B-A3B and beside Kimi K2 and DeepSeek V3/R1 in the founda
 - [Tencent Hy License 1.0](https://github.com/Tencent-Hunyuan/HY4/blob/main/LICENSE)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

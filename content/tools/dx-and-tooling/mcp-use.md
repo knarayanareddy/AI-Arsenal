@@ -32,9 +32,9 @@ integrates_with:
   - langchain-tool
   - claude-code
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Useful TypeScript developer kit when you are building MCP servers or agent connectors; the MCP ecosystem itself is still changing quickly.
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - Your stack is Python-only and you do not want a Node.js runtime in the toolchain, because mcp-use is a TypeScript framework.
   - You need a fully managed hosted MCP gateway, since this is a developer library and local runtime rather than a governance service.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: mcp-use.com, docs.mcp-use.com, and github.com/mcp-use/mcp-use README/LICENSE (MIT, TypeScript framework for MCP servers, clients and connectors). No hands-on build test. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against mcp-use.com, docs.mcp-use.com and github.com/mcp-use/mcp-use. MIT; 11,108 stars; pushed 2026-12-23; TypeScript/Python framework for MCP servers, clients and connectors. Independent: FrontMCP framework comparison (2026-11-02; https://frontmcp.dev/blog/best-typescript-mcp-frameworks). No hands-on build test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

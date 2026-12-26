@@ -20,7 +20,7 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -32,8 +32,8 @@ avoid_when:
   - You need fine-grained control over architecture, security review, or code provenance for production software
   - You require an open-source or self-hostable platform
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source agentic coding platform; best_when/avoid_when drafted from public description, not from hands-on production use.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: manus.im product and pricing. Independent: RankDude 21-task test (https://rankdude.ai/reviews/manus-review) rated Manus 4/5, finishing 11 tasks to checklist and wrongly reporting done on 6. Credit use is hard to forecast; no hands-on run here."
 verdict: watching
 verdict_rationale: Closed-source autonomous agent platform; review outputs carefully
 status: active

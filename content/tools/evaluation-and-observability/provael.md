@@ -33,9 +33,9 @@ integrates_with:
   - pyrit
   - inspect-ai
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Good fit for teams that need reproducible policy red-teaming with audit artifacts; its embodied-AI focus and paid services narrow the audience.
 status: active
@@ -51,8 +51,8 @@ avoid_when:
   - You need broad web-application penetration testing rather than policy and embodied-agent red teaming, since Provael targets an AI-specific attack surface.
   - You require a permanent free hosted service with dashboards; the free part is a local CLI, while reports and assurance are paid.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: provael.com and provael.com/pricing (Apache-2.0 CLI, attack families, ASR with benign control, SARIF/OSCAL/CycloneDX, GitHub Action gate, Checkpoint Report $1,950, assessments and assurance) and provael.com/docs, github.com/provael/provael. Still draft: no independently verifiable third-party source found.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: provael.com, provael.com/pricing/docs and github.com/provael/provael; Apache-2.0 CLI, attack families, ASR with benign control, SARIF/OSCAL/CycloneDX, GitHub Action gate, reports $1,950. Independent OECD.AI catalogue: https://oecd.ai/en/catalogue/tools/provael — tool record. No hands-on test.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

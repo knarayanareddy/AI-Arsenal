@@ -20,9 +20,9 @@ github_url: "https://github.com/elastic/elasticsearch"
 alternatives: [qdrant, vespa, pinecone]
 integrates_with: [langchain, llamaindex]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 phase: data-ingestion
 audience: [production]
 best_when: ["You need full-text search, vector search and aggregations on the same data without running two stores and a consistency layer between them.", "Your workload is hybrid retrieval where lexical precision and embedding recall both matter, because both live in one query engine.", "You need log, APM and security analytics alongside application search, which is the rest of the Elastic Stack described in the README."]
@@ -31,7 +31,8 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: The pragmatic hybrid-retrieval choice wherever an ES cluster already exists; rarely the greenfield pick for pure vector workloads
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked Elastic official docs/repo and Wikipedia overview (https://en.wikipedia.org/wiki/Elasticsearch). Confirms unified full-text, vector and aggregation search, JVM distributed operations, and licence caveats noted in the entry."
 ---
 
 ## Overview

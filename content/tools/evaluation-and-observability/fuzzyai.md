@@ -3,21 +3,20 @@ id: fuzzyai
 name: FuzzyAI
 type: tool
 job:
-- security-and-guardrails
-- evaluation
+  - security-and-guardrails
+  - evaluation
 description: CyberArk toolkit for automated LLM API fuzzing and jailbreak testing
 url: https://github.com/cyberark/FuzzyAI
 cost_model: open-source
-pricing_detail: Apache-2.0 software; target API and local-model compute costs are
-  separate
+pricing_detail: Apache-2.0 software; target API and local-model compute costs are separate
 tags:
-- security
-- evaluation
-- llm
-- guardrails
+  - security
+  - evaluation
+  - llm
+  - guardrails
 maturity: beta
 stack:
-- polyglot
+  - polyglot
 free_tier: true
 free_tier_limits: Fully open source; no hosted tier required
 self_hostable: true
@@ -26,36 +25,30 @@ source_url: https://github.com/cyberark/FuzzyAI
 docs_url: https://github.com/cyberark/FuzzyAI
 github_url: https://github.com/cyberark/FuzzyAI
 alternatives:
-- garak
-- pyrit
-- agentic-security
+  - garak
+  - pyrit
+  - agentic-security
 integrates_with:
-- ollama
+  - ollama
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
 audience:
-- research
-- production
+  - research
+  - production
 best_when:
-- You need repeatable jailbreak and fuzzing experiments against an LLM API or local
-  Ollama model
-- You want reusable attack datasets and a web UI for inspecting which prompt mutations
-  pass through a target
+  - You need repeatable jailbreak and fuzzing experiments against an LLM API or local Ollama model
+  - You want reusable attack datasets and a web UI for inspecting which prompt mutations pass through a target
 avoid_when:
-- You need a live filter that blocks attacks during user requests rather than an offline
-  fuzzing harness
-- You require current coverage for a newly released model without first checking the
-  repository's older attack modules and dependencies
+  - You need a live filter that blocks attacks during user requests rather than an offline fuzzing harness
+  - You require current coverage for a newly released model without first checking the repository's older attack modules and dependencies
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: github.com/cyberark/FuzzyAI README and license; LLM fuzzing framework. Independent Classmethod security review: https://security.classmethod.jp/column/black-hat-asia-2025-fuzzyai-llm — notes useful scans and false-positive limits. No hands-on test.'
 verdict: use-with-caution
-verdict_rationale: CyberArk-backed attack experimentation with useful datasets, but
-  the default branch is stale for a security scanner
+verdict_rationale: CyberArk-backed attack experimentation with useful datasets, but the default branch is stale for a security scanner
 status: watching
 ---
 

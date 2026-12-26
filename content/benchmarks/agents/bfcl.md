@@ -37,13 +37,13 @@ recommended_usage:
   - "Use BFCL to test raw function-calling reliability before blaming an agent framework for tool errors"
   - "Inspect category tables for parallel calls, multiple functions, relevance detection, multi-turn, and agentic web search separately"
   - "Run your own tool schemas through the harness, because public BFCL schemas are cleaner than many production APIs"
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [tau-bench, tau2-bench, appworld, gaia2]
-enrichment_status: draft
-enrichment_notes: "Verified against the BFCL V4 leaderboard, gorilla-llm dataset, and ShishirPatil/gorilla repo on 2026-12-25; checked independent third-party audits: Samaritan Research BFCL review (2026-09-10) and arXiv:2607.02577. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: BFCL V4 leaderboard, gorilla-llm dataset, ShishirPatil/gorilla repo. Independent: Samaritan Research BFCL review and validity audit arXiv:2607.02577 (https://arxiv.org/abs/2607.02577) report evaluator errors. Protocol remains evolving; no hands-on run."
 tags: [evaluation, agents, tool-use, benchmark]
 ---
 

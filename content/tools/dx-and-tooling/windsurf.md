@@ -20,7 +20,7 @@ github_url: null
 alternatives: [cursor, github-copilot, cline]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -32,8 +32,8 @@ avoid_when:
   - "You need open-source or self-hostable tooling — Windsurf is proprietary and cloud-bound"
   - "Your org is sensitive to vendor risk: the company changed hands in 2025 and product direction has shifted"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against windsurf.com and docs.windsurf.com. Independent: ComputerTech review updated 2026-12-18 (https://computertech.co/windsurf-review) reports Windsurf renamed Devin Desktop on 2026-06-02 and now $20/mo Pro. Closed-source editor; no hands-on test."
 verdict: solid-choice
 verdict_rationale: "Capable Cursor competitor with a strong agent UX; vendor turbulence keeps it a step behind on momentum"
 status: active

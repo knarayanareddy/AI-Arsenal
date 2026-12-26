@@ -33,8 +33,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2507.05386 on 2026-12-26 (title, authors, abstract). ICML 2026 venue per OpenAlex record; no code link on arXiv page. Abstract-level check only.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: https://arxiv.org/abs/2507.05386 record (title, authors, abstract). Independent: OpenAlex citation record https://openalex.org/W4416059951 (72 citations; ICML 2026). Abstract/metadata check; no reproduction.'
 ---
 
 ## Overview

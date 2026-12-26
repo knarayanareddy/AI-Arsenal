@@ -25,8 +25,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/streaming"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: Claude streaming docs show terminal stop_reason, message_stop events, and stop-reason handling. Instrumentation pattern; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Claude streaming docs (stop_reason, message_stop). Independent: OpenAI streaming guide https://developers.openai.com/api/docs/guides/streaming-responses confirms keeping text provisional and handling incomplete/failed/error separately. No hands-on test."
 ---
 
 ## What & Why

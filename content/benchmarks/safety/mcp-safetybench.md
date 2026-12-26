@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mcp-security-bench, mcptox, agent-security-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the project site, GitHub README, ICLR 2026 paper PDF and arXiv 2512.15163. Confirmed five domains, 20 attack types, multi-turn setup and Docker commands. No run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the project site, GitHub README, ICLR 2026 paper PDF and arXiv 2512.15163. Confirmed five domains, 20 attack types, multi-turn setup and Docker commands. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mcp-safetybench)."
 tags: [evaluation, security, agents, tool-use, mcp]
 ---
 

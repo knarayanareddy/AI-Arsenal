@@ -1,0 +1,11 @@
+# slice-50 (with-notes, 10 files)
+content/tools/serving-and-deployment/parasail.md
+content/tools/serving-and-deployment/porter.md
+content/tools/serving-and-deployment/qovery.md
+content/tools/serving-and-deployment/ramalama.md
+content/tools/serving-and-deployment/requesty.md
+content/tools/serving-and-deployment/runanywhere-sdks.md
+content/tools/serving-and-deployment/runpod.md
+content/tools/serving-and-deployment/saladcloud.md
+content/tools/serving-and-deployment/toolhive.md
+content/tools/serving-and-deployment/tyk-ai-gateway.md

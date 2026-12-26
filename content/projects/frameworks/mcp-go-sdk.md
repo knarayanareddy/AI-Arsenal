@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [mcp-python-sdk, mcp-typescript-sdk, fastmcp]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README, LICENSE and ungh.cc metadata: 5,509 stars, pushed 2026-12-22, Go; language data confirms Go dominant. README confirms mcp, jsonrpc, auth, oauthex and extensions/skills packages plus spec compatibility table. LICENSE notes MIT-to-Apache-2.0 transition. No Go build run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README/LICENSE (5,509 stars, pushed 2026-12-22, Go; MIT-to-Apache-2.0 transition). Independent: Jeff Hooton guide (https://hooton.codes/blog/building-mcp-servers-in-go) confirms official SDK with Google, stdio/SSE/HTTP transports and verbose functional options. No Go build run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

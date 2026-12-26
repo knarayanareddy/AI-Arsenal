@@ -25,8 +25,8 @@ source_url: null
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Community-reported tool caching pattern; no external source cited. No controlled test run; cache excludes side-effecting tools and keys include tenant and tool version."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against Tutti AI tool-call caching guide (https://tutti-ai.com/blog/cache-llm-tool-results): cache read-only deterministic tools keyed on normalized arguments and identity; writes and side effects stay uncached. No hands-on run."
 ---
 
 ## What & Why

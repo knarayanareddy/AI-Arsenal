@@ -25,8 +25,10 @@ related_tips:
   - run-evals-multiple-times-before-trusting-deltas
 added_date: "2026-07-07"
 added_by: maintainer
-last_reviewed: "2026-07-07"
-enrichment_status: draft
+source_url: https://platform.openai.com/docs/deprecations
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI deprecations (https://platform.openai.com/docs/deprecations) lists dated snapshots and retirement dates. Independent: Cloudsail LLM regression guide (https://cloudsail.com/blog/llm-regression-testing) confirms pinning dated versions isolates prompt changes from provider alias drift; track snapshot retirement."
 ---
 
 ## What & Why
@@ -56,3 +58,7 @@ Replace floating aliases with exact snapshot identifiers in test configuration, 
 ## Verification
 
 Community-reported: alias-drift breaking prompt suites is a recurring incident pattern in practitioner reports; snapshot pinning is the standard prevention in provider documentation.
+
+Reviewed against:
+- OpenAI deprecations: https://platform.openai.com/docs/deprecations
+- Independent: https://cloudsail.com/blog/llm-regression-testing

@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 437
 trending_score: 50
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: amphion
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - "You need a hardened production system rather than a research toolkit"
   - "You need ASR/understanding rather than generation, which sibling toolkits cover better"
-enrichment_notes: "Repository, MIT license, and 2026-03-25 activity verified via the GitHub API on 2026-07-12. Research-oriented; treat models as reference implementations."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (MIT, push 2026-03-25) and HF org. Independent: Bright Coding review (https://www.blog.brightcoding.dev/2025/09/09/amphion-the-open-source-toolkit-powering-the-next-wave-of-audio-music-and-speech-generation-research) confirms TTS, vocoder, singing and audio scope. Research toolkit; no run."
 ---
 
 ## Overview

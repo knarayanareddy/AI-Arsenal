@@ -1,0 +1,7 @@
+{
+  "slice": "13",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 tips reviewed and promoted to enrichment_status: reviewed with last_reviewed: 2026-12-26 and sourced enrichment_notes (Langfuse and LangSmith tracing/eval docs, OpenTelemetry data model and GenAI conventions, NIST OFAT, Thinking Machines nondeterminism, OWASP LLM01/LLM02, Promptfoo CI/CD, and arXiv papers RULER, Ragas, HELM, MT-Bench, Prometheus 2, and Adding Error Bars to Evals). All cited URLs checked HTTP 200. Two tips (store-prompt-version-in-every-trace, trace-tool-inputs-and-outputs) were downgraded from verification_status production-verified to community-reported because no named production system supports that claim; their body Verification sections were updated to match. Helper reports 20/20 passing; schema validation passes for all 2,153 entries. No entries left draft."
+}

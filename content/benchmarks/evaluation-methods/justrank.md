@@ -46,8 +46,8 @@ related_benchmarks:
   - arena-hard
   - judgebench
   - rewardbench
-enrichment_status: draft
-enrichment_notes: Verified ibm-research/justrank_judge_scores dataset card, IBM JuStRank leaderboard Space, ACL 2025 paper and arXiv:2412.09569 on 2026-12-26. Counts are from the paper and dataset card; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: ibm-research/justrank_judge_scores dataset, IBM leaderboard Space, ACL 2025 paper and arXiv:2412.09569; counts confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/justrank). No hands-on run."
 tags:
   - evaluation
   - llm

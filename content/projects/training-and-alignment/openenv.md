@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 196
 trending_score: 31
 added_date: "2026-07-19"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: openenv
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You need ordinary supervised fine-tuning without environment interaction"
   - "Your environment cannot be isolated or reset between trajectories"
-enrichment_notes: "OpenEnv targets RL post-training and is not a general production agent runtime; task reward and environment security remain user responsibilities. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: huggingface.co/docs/openenv and GitHub README. Independent: The Context analysis (https://thecontext.dev/en/news/2026-06-10-huggingface-openenv-rl-standard) confirms the Gymnasium-style reset/step/state protocol and environment-portability scope; rewards and security remain user responsibilities."
 ---
 
 ## Overview

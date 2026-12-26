@@ -27,9 +27,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/trl/sft_trainer"
-enrichment_notes: "Checked TRL SFT Trainer docs (2026-12-26): resume_from_checkpoint restores model, optimizer and scheduler states; SFTTrainer loads adapter via training config separately. No training run."
+enrichment_notes: "Checked TRL SFT Trainer docs on 2026-12-26: resume_from_checkpoint restores model, optimizer and scheduler states; adapters load separately from training config. Independent Fireworks checkpoint guide (https://docs.fireworks.ai/fine-tuning/training-api/cookbook/checkpoints) distinguishes resume from weights-only warm start. No training run."
 ---
 
 ## What & Why

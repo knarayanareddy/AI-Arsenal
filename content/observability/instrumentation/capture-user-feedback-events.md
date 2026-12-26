@@ -11,7 +11,7 @@ verification_status: production-verified
 data_sensitivity:
   - internal
   - pii
-last_reviewed: "2026-07-07"
+last_reviewed: "2026-12-26"
 
 instrumentation_contract:
   sampling: "100% of explicit feedback events (thumbs, ratings, corrections); 100% of the defined implicit signal set (regeneration, copy, abandonment, edit-after-copy) — feedback is sparse enough that sampling it defeats the purpose"
@@ -63,7 +63,8 @@ common_failure_modes:
 added_date: "2026-07-07"
 added_by: "maintainer"
 status: "active"
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against Langfuse scores docs (https://langfuse.com/docs/scores/overview), Phoenix evaluation docs (https://docs.arize.com/phoenix/evaluation), and OpenTelemetry GenAI spans (https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/). Sources confirm trace-joined feedback and annotation records plus join keys; entry's explicit/implicit feedback design matches. verification_status remains production-verified for documented features; no hands-on test."
 ---
 
 ## Overview
@@ -165,4 +166,4 @@ Evidence for `verification_status: production-verified`: trace-joined user feedb
 - [Phoenix](../../projects/benchmarks-and-evals/phoenix.md) — annotations on spans/traces, human and programmatic
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

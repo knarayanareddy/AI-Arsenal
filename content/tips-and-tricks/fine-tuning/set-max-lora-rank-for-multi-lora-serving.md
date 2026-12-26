@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/latest/features/lora.html"
-enrichment_notes: "Checked vLLM LoRA Adapters docs (2026-12-26): --enable-lora, --lora-modules, max_lora_rank default 16, recommendation to set to actual max rank; dynamic loading env var. No serving test."
+enrichment_notes: "Checked vLLM LoRA Adapters docs on 2026-12-26: --enable-lora, --lora-modules, max_lora_rank default 16, set to actual max rank, dynamic loading env var. Independent SGLang LoRA docs (https://docs.sglang.io/docs/advanced_features/lora) confirm setting max_lora_rank for larger dynamic adapters. No serving test."
 ---
 
 ## What & Why

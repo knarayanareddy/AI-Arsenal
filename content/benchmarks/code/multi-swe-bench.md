@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [swe-bench, swe-bench-multilingual, swe-polybench, swe-bench-live]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against multi-swe-bench.github.io, GitHub multi-swe-bench/multi-swe-bench, Hugging Face dataset card, arXiv:2504.02605 and NeurIPS 2025 D&B listing (1,632 tasks, seven languages, 68 annotators). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: multi-swe-bench.github.io, multi-swe-bench/multi-swe-bench, Hugging Face dataset, arXiv:2504.02605 (1,632 tasks, seven languages, NeurIPS 2025 D&B). Independent: Dry Erase Benchmarks audit (https://www.dryerasebenchmarks.com/benchmark/multi-swebench) grades trust B with contamination caveats. No hands-on run."
 tags: [evaluation, code-gen, agents, benchmark]
 ---
 

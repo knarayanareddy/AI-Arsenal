@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [agentevals, deepeval, ragas-rag-evaluation]
 integrates_with: [langsmith-platform]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (1,276 stars; pushed 2026-12-25) on 2026-12-26. README covers Python/TypeScript installation, LLM-as-judge and code evaluators, custom prompts and schemas, multimodal inputs, and LangSmith/pytest integration; no eval run was executed."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against langchain-ai/openevals README, license and metadata (1,276 stars; push 2026-12-25). Independent: EvalShift open-source evaluation framework comparison (https://www.evalshift.dev/blog/open-source-llm-evaluation-frameworks); no eval run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

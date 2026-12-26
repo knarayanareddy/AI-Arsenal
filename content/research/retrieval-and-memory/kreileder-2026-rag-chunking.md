@@ -26,9 +26,10 @@ tags:
   - evaluation
   - retrieval
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2607.01852 abstract and metadata checked via arXiv API; title and authors match. Independent OpenAlex record https://openalex.org/W7167231154 reports 7 citations. Confirmed academic-text chunking evaluation scope; no code released and no independent replication recorded."
 ---
 
 ## Overview

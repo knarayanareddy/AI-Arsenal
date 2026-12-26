@@ -30,8 +30,8 @@ source_url: "https://docs.langchain.com/oss/python/langchain/retrieval-optimizat
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked LangChain retrieval optimization docs (2026-12-26): max_marginal_relevance_search(query, k=4, fetch_k=20, lambda_mult=0.5) fetches fetch_k candidates then balances relevance and diversity; some stores do not implement MMR. No local eval."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: LangChain retrieval docs (MMR fetch_k/lambda_mult balances relevance and diversity; some stores lack it) and Carbonell-Goldstein MMR paper (https://www.cs.cmu.edu/~jgc/publication/The_Use_MMR_Diversity_Based_LTMIR_1998.pdf). No local eval."
 ---
 
 ## What & Why

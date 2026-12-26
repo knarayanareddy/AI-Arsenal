@@ -19,11 +19,12 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-01'
-last_reviewed: '2026-11-01'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: best-in-class
 verdict_rationale: CopilotKit addresses the missing link in generative application development by unifying state synchronization between frontend components and backend LLM execution engines via standard React hooks,…
 status: active
+reviewed_by: ai-assisted
 phase: dx-and-tooling
 audience:
   - production
@@ -33,7 +34,8 @@ avoid_when:
   - Building purely headless, non-interactive batch data pipelines or backend-only microservices where no user-facing UI or client-state interaction exists.
 github_url: https://github.com/CopilotKit/CopilotKit
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked official repo/docs and independent Better Stack guide (https://betterstack.com/community/guides/ai/copilotkit-agent-native). Confirms AG-UI protocol, generative UI, shared state and human-in-the-loop approvals for React/Next.js; MIT core with commercial cloud tiers."
 corresponding_project_entry: copilotkit
 ---
 

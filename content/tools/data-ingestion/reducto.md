@@ -20,7 +20,7 @@ github_url: null
 alternatives: [unstructured, llamaparse, mineru]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -32,8 +32,8 @@ avoid_when:
   - Your documents are simple, born-digital text where a free parser (or plain PDF text extraction) already produces clean output — a paid API adds cost for no gain
   - You need an on-prem/self-hosted parser for data-residency reasons — it is a hosted API
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Hosted document-parsing API (no public GitHub repo). Accuracy claims on complex tables/layouts are vendor-reported; evaluate on your own document mix. Pricing is usage-based per page — confirm current rates on the pricing page.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against reducto.ai/docs; independent Yardstick Lab benchmark (https://www.yardsticklab.com/document-ai/reviews/reducto) ranked it 3rd of 8 at 89.38% accuracy across 72 documents. Parse/Extract and pricing checked; vendor accuracy claims left as vendor-reported; no hands-on run."
 verdict: solid-choice
 verdict_rationale: A strong managed option specifically for high-fidelity parsing of complex, table-heavy documents where open parsers underperform, though it is paid and hosted-only
 status: active

@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [beir, bright, msmarco, multihop-rag]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the CoIR GitHub README, Hugging Face organization page, CoIR leaderboard, ACL Anthology paper, arXiv:2407.02883, and MTEB CoIR leaderboard. Checked dataset, leaderboard, and code URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the CoIR GitHub README, Hugging Face organization page, CoIR leaderboard, ACL Anthology paper, arXiv:2407.02883, and MTEB CoIR leaderboard. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/coir)."
 tags: [evaluation, rag, retrieval, code-gen, benchmark]
 ---
 

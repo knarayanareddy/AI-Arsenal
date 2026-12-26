@@ -41,10 +41,10 @@ downstream_consumers: []
 alternatives: [langfuse, langsmith-platform, phoenix, helicone]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: Limited independent third-party production case studies found beyond the project's own marketing site; as a closed-source managed service, internal architecture details are not independently verifiable from a public repository.
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: braintrustdata TypeScript SDK docs and braintrust.dev docs; hosted eval/observability platform, SDKs, datasets and CI scoring confirmed; core server is not public. Independent: Balazs Csorba review (https://balazscsorba.com/blog/braintrust) confirms pricing, retention and feature fit. No hands-on test."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

@@ -33,9 +33,9 @@ integrates_with:
   - langsmith
   - langwatch
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Strong self-hosted option for provider routing and MCP tool filtering; verify the vendor-reported latency claim on your own workloads.
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - You need a fully managed gateway with no servers to operate, because Bifrost's primary open-source path is self-hosted.
   - You only use one provider at low volume and do not need routing, caching or key-level governance, where a thin client library is simpler.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: docs.getbifrost.ai overview (20+ providers, fallbacks, semantic caching, virtual-key budgets, MCP tool filtering, 5,000 RPS benchmark claim) and Apache-2.0 LICENSE in the GitHub repository. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.getbifrost.ai and Apache-2.0 repo. Independent: Odyssey Cloud gateway benchmark (https://odysseycloud.io/blog/ai-gateway-benchmark-2026) measured 10,648 req/s but OOM in streaming at 2,000 req/s on one instance. Supports 20+ providers, fallbacks, semantic caching, MCP filtering. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

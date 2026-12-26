@@ -35,7 +35,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "An MIT-licensed, readable layer over the OpenAI Agents SDK for agencies and role-based agents; it inherits that SDK's model and API constraints and offers no hosted control plane."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "Your stack is TypeScript, Java or another non-Python runtime"
   - "You want a managed hosting platform, visual builder or scheduler rather than a library you deploy yourself"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched agency-swarm.ai/welcome/overview and GitHub metadata on 2026-12-26. Docs describe an MIT-licensed Python framework built on the OpenAI Agents SDK/Responses API, with agencies, tools, MCP, guardrails and FastAPI integration. GitHub: 4,664 stars, MIT, pushed 2026-12-23. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: agency-swarm.ai overview and GitHub repo (MIT, 4,664 stars, push 2026-12-23). Independent: AgentBoards review (https://agentboards.org/agent/agency-swarm) scores 6.3/10 and notes directional communication and OpenAI Agents SDK dependency. No hands-on run."
 buzz_sources: []
 ---
 

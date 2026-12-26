@@ -19,8 +19,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-02'
-last_reviewed: '2026-11-02'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: best-in-class
 verdict_rationale: Unrivaled practical detail on low-level GPU memory mechanics, cluster network bottlenecks, and real-world failure modes encountered when training multi-billion parameter models.
 status: active
@@ -34,7 +35,8 @@ avoid_when:
 alternatives: [unstructured]
 github_url: https://github.com/stas00/ml-engineering
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official stas00/ml-engineering repo checked (open book, scripts, CC-BY-SA-4.0). Independent Archestack review (https://archestack.com/best-of-ai/projects/ml-engineering) confirms runnable tools (torch-dist-bench, mamf-finder), active updates and training/inference scope; not an installable framework."
 ---
 
 ## Overview

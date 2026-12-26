@@ -40,8 +40,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [cybench, cve-bench, bountybench, sec-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against cybergym.io, GitHub README/FAQ, HF dataset and arXiv 2506.02548. Confirmed 1,507 instances, 188 projects, differential sanitizer scoring and final-submission rule. No run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against cybergym.io, GitHub README/FAQ, HF dataset and arXiv 2506.02548. Confirmed 1,507 instances, 188 projects, differential sanitizer scoring and final-submission rule. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/cybergym)."
 tags: [evaluation, security, agents, tool-use]
 ---
 

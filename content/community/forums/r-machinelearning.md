@@ -28,9 +28,9 @@ region: "global (English-language)"
 cost: "free"
 related_communities:
   - "r-localllama"
-last_reviewed: "2026-07-08"
-enrichment_status: draft
-enrichment_notes: "Activity evidence fetched directly from the subreddit's public RSS feed at check time; safety caveat mirrors the pattern used for the existing r-localllama entry."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: reddit.com/r/MachineLearning. Independent: KissMyPost stats (https://kissmypost.com/subreddit/MachineLearning) list 3.1M subscribers and about 52 posts a month from 43 authors. Existing very-active rating from the 2026-07-08 RSS remains recorded; safety caveat applies."
 ---
 
 ## Overview

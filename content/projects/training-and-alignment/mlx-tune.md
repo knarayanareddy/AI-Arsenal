@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [rllm, unsloth]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 131
 trending_score: 25
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: mlx-tune
@@ -65,7 +65,7 @@ best_for:
 avoid_if:
   - "You need CUDA multi-node training or a model unsupported by the current MLX adapters"
   - "Your project requires official Unsloth support or identical numerical behavior"
-enrichment_notes: "The README explicitly says mlx-tune is not an official Unsloth project; model and MLX-version compatibility require checking. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: arahim3.github.io/mlx-tune docs and README. Independent: JXXY review of mlx-tune (https://www.jxxy.net/ai/articles/mlx-tune-unsloth-compatible-api-mac-finetuning) confirms the Unsloth-compatible MLX API, unofficial project status and prototype focus; no Mac training run."
 ---
 
 ## Overview

@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: not-reproduced
 result_status: current
 has_code: false
-citation_count_approx: 1500
+citation_count_approx: 1569
 
 tldr: "The phi-1 paper: a 1.3B model trained on 7B tokens of filtered 'textbook-quality' and synthetic data hit 50.6% HumanEval — the flagship argument that data quality can substitute for orders of magnitude of scale, launching the small-language-model program"
 key_contribution: "Demonstrated that aggressive quality filtering (LLM-classifier-selected web code) plus GPT-generated synthetic textbooks and exercises lets a 1.3B model rival much larger code models — establishing data curation and synthetic data as first-class alternatives to parameter scaling"
@@ -34,9 +34,10 @@ tags:
   - "code-gen"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2306.11644 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W4381586770 reports 1,569 citations. Confirmed phi-1 textbook-quality data focus; no independent replication recorded."
 ---
 
 ## Overview
@@ -84,4 +85,4 @@ The data-quality counterpoint to `kaplan-2020-scaling-laws` and `hoffmann-2022-c
 - [arXiv](https://arxiv.org/abs/2306.11644)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by @maintainer; metadata checked via arXiv and OpenAlex.*

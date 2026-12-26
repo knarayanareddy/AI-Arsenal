@@ -41,8 +41,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [theagentcompany, core-bench, workarena]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the Harvey LAB 2.0 announcement and Hugging Face public sample. Confirmed 100 tasks (40/40/10/10), roughly 4x larger synthetic files, snapshotted web search, GRM calibrated on over 100 lawyers, and two public matters. Draft; no hands-on run or private-split access."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Harvey LAB 2.0 announcement and Hugging Face public sample; 100 tasks, larger files, lawyer-calibrated GRM. Independent: Vertesia Research evaluation (https://research.vertesiahq.com/harvey-lab) confirms public sample scope. Private grader and split keep protocol ambiguous; no hands-on run."
 tags: [evaluation, agents, reasoning, benchmark]
 ---
 

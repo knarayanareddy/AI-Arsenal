@@ -27,9 +27,9 @@ cost: "free (sponsored placements inline)"
 related_communities:
   - "the-batch"
   - "import-ai"
-last_reviewed: "2026-07-08"
-enrichment_status: draft
-enrichment_notes: "Cadence verified directly from the public archive page listing dated weekday issues through 2026-07-08."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: tldr.tech/ai and archive. Independent: AI Course Review (https://www.aicoursereview.com/reviews/tldr-ai-newsletter) rates it 4.0/5 as a consistent weekday five-minute digest, matching the very-active rating. Existing 2026-07-08 archive evidence remains recorded."
 ---
 
 ## Overview

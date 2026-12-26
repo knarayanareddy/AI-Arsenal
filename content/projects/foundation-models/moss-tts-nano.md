@@ -40,12 +40,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (4,829 stars, pushed 2026-11-28, Apache-2.0, Python) and README: 0.1B, 20 languages, 48 kHz stereo, ONNX CPU, 4-core CPU streaming, arXiv 2603.18090. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenMOSS/MOSS-TTS-Nano README. Independent: OrcaBot TTS benchmark (https://orcabot.com/benchmarks/open-weight-tts) lists 13% WER, 3.89 PESQ and 0.97x RTF for Nano; CPU ONNX performance varies. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -112,4 +112,4 @@ MOSS-TTS-Nano is the lightweight member of the voice-audio foundation-model grou
 - [MOSS-TTS-Nano-Reader](https://github.com/OpenMOSS/MOSS-TTS-Nano-Reader)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

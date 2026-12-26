@@ -24,8 +24,9 @@ related_tips:
   - benchmark-with-real-context-lengths
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: NVIDIA LLM inference benchmarking guide. Independent: Databricks performance engineering blog uses production-shaped input distributions and prompt lengths (https://www.databricks.com/blog/llm-inference-performance-engineering-best-practices). Confirmed input shape drives latency, memory and capacity."
 ---
 
 ## What & Why
@@ -54,4 +55,4 @@ Pull a representative sample of real (or realistically synthesized) production i
 
 ## Verification
 
-Community-reported: benchmarking with production-shaped inputs rather than synthetic toy prompts is a widely repeated recommendation in inference benchmarking methodology writeups, not independently benchmarked here against a named production system.
+Reviewed 2026-12-26: NVIDIA inference benchmarking guidance and Databricks performance engineering blog confirm production-shaped inputs and prompt lengths matter. Results remain workload-specific.

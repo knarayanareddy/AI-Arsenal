@@ -24,8 +24,9 @@ related_tips:
   - use-metadata-filters-before-similarity-search
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: LangChain contextual-compression guide and LLMLingua paper (EMNLP 2023) confirm filtering or compressing retrieved chunks cuts input tokens, with quality risk and extra-step cost. Net savings need eval checks; no benchmark run. https://js.langchain.com/docs/how_to/contextual_compression https://arxiv.org/abs/2310.05736"
 ---
 
 ## What & Why

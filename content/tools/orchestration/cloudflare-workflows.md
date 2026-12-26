@@ -34,7 +34,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Durable steps, retries and event waits fit AI workflows already running on Workers; step and request allowances are shared with Workers and the engine is hosted-only."
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - "You need self-hosted or multi-cloud workflow execution; Workflows runs only on Cloudflare Workers"
   - "Workflows require heavy compute inside a single step beyond Workers CPU limits, or your stack is not JavaScript or TypeScript"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched developers.cloudflare.com/workflows overview and pricing pages and the product page on 2026-12-26. Included in Workers Free and Paid. Free: 100,000 requests/day shared with Workers, 3,000 steps/day, 1 GB-month storage; step and storage billing started 2026-08-10. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Cloudflare Workflows docs and pricing (Free 100,000 requests/day shared with Workers, 3,000 steps/day, 1 GB-month storage; step/storage billing from 2026-08-10). Independent: Orange Cloud Report review (https://orangecloud.report/products/workflows) scores 8/10 and notes pricing drift. No hands-on run."
 buzz_sources: []
 ---
 

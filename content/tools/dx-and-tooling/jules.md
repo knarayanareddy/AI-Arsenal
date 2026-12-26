@@ -32,10 +32,10 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Simple async GitHub workflow with a usable free daily task count; limited to GitHub and cloud execution, with higher model and concurrency access on paid tiers."
-status: active
+status: deprecated
 phase: dx-and-tooling
 audience:
   - prototype
@@ -48,8 +48,8 @@ avoid_when:
   - "You need GitLab, Bitbucket, or a self-hosted repository, because Jules works with GitHub repositories."
   - "You need local terminal access or offline operation, since tasks run in a Google Cloud VM rather than on your machine."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched jules.google and jules.google/docs on 2026-12-26. Free 15 tasks/day and 3 concurrent (Gemini 2.5 Pro); Pro 100/day and 15 concurrent; Ultra 300/day and 60 concurrent; GitHub Cloud VM workflow, jules issue label. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against jules.google/docs. Free 15 tasks/day, 3 concurrent; Pro 100/day, 15; Ultra 300/day, 60; GitHub Cloud VM workflow. Independent: CodeTycoon review (https://codetycoon.dev/blog/jules-review) reports Google wind-down; status set deprecated. No hands-on test."
 corresponding_project_entry: null
 ---
 

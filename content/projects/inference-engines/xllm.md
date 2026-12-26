@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [vllm, sglang, lmdeploy]
 integrates_with: [mooncake]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, ungh metadata (1,652 stars; pushed 2026-12-26), and arXiv abstract link on 2026-12-26. Verified docs at docs.xllm-ai.com. README lists hardware support, architecture, day-zero model news, and JD.com usage claim; no accelerator run was performed."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.xllm-ai.com, GitHub README and arXiv:2510.14686. Independent: Ylang Labs analysis of xLLM cluster architecture and Ascend benchmarks (https://ylanglabs.com/blogs/xllm-cluster-architecture-ai-inference) confirms service-engine split, Chinese accelerator support and narrow benchmark scope; no accelerator run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

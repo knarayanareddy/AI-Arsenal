@@ -20,9 +20,9 @@ github_url: "https://github.com/screenpipe/screenpipe"
 alternatives: []
 integrates_with: []
 added_date: "2026-10-02"
-last_reviewed: "2026-10-02"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "The open, inspectable version of OS-level recall: local OCR and transcription, SQLite you can query, an MCP server for agents — with consent and battery cost as real costs"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "The device is managed by an employer whose policy forbids screen capture or always-on microphone access"
   - "Storage and battery are tightly constrained, since continuous capture is not free even in a fast language"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Behaviour described from the repository and documentation; resource use varies by platform and was not measured on reference hardware here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the screenpipe repo and docs; independent Knowledgework review (https://knowledgework.ai/guides/screenpipe-review) confirms local screen/audio capture, MCP/REST access and privacy/resource limits. No hands-on capture run."
 buzz_sources: []
 ---
 

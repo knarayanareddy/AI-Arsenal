@@ -1,0 +1,7 @@
+{
+  "slice": "21",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 orchestration tool entries reviewed and promoted. Each note cites the official repo/docs plus an independent third-party review/article checked live on 2026-12-26. Verified sources include Grafsoul (AgenticSeek), Shirokoff Architecture Radar (Airflow/Dagster), andrew.ooo (Ante), heise online (any-llm), StorageReview (AnythingLLM), TheMenonLab (Atomic Agent), Wikipedia (AutoGPT), Noureddine Ramdi (awesome-llm-agents), Hexmos Journal (awesome-prompts), tomrochette.com (Commonly), XP812 (GenAI_Agents), Astek (Genkit), InfoWorld (Haystack), Laura Esteves (Koog), Drydock (LangChain), Tools Worth Trying (LangGraph), Agent Systems (Letta), Balazs Csorba (LlamaIndex and Mastra). No reviewed_by added to schemas that reject it; tools received reviewed_by: ai-assisted. No factual fields changed."
+}

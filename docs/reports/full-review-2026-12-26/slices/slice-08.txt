@@ -1,0 +1,21 @@
+# slice-08 (no-notes, 20 files)
+content/research/retrieval-and-memory/khattab-2020-colbert.md
+content/research/retrieval-and-memory/kreileder-2026-rag-chunking.md
+content/research/retrieval-and-memory/li-2026-dccd-rag.md
+content/research/retrieval-and-memory/liu-2023-lost-in-the-middle.md
+content/research/retrieval-and-memory/malkov-2016-hnsw.md
+content/research/retrieval-and-memory/ming-2026-llm-wiki.md
+content/research/retrieval-and-memory/packer-2023-memgpt.md
+content/research/retrieval-and-memory/reimers-2019-sentence-bert.md
+content/research/retrieval-and-memory/salemi-2026-grepseek.md
+content/research/retrieval-and-memory/sulpovar-2026-contextnest.md
+content/research/sota-benchmarks.md
+content/research/surveys/gao-2023-rag-survey.md
+content/research/surveys/huang-2023-hallucination-survey.md
+content/research/surveys/wang-2023-agents-survey.md
+content/research/training-and-alignment/christiano-2017-rlhf.md
+content/research/training-and-alignment/ethayarajh-2024-kto.md
+content/research/training-and-alignment/gunasekar-2023-phi-1.md
+content/research/training-and-alignment/hong-2024-orpo.md
+content/research/training-and-alignment/lee-2023-rlaif.md
+content/research/training-and-alignment/lester-2021-prompt-tuning.md

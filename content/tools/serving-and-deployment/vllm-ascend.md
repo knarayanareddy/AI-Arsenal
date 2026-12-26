@@ -19,7 +19,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-21'
-last_reviewed: '2026-11-21'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: Essential plugin for organizations running LLM serving infrastructure on Huawei Ascend NPU hardware (Atlas series).
@@ -34,7 +34,9 @@ avoid_when:
   - Operating purely on NVIDIA CUDA or AMD ROCm GPUs where upstream native vLLM provides direct kernel implementations without out-of-tree hardware plugins.
 github_url: https://github.com/vllm-project/vllm-ascend
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official vllm-project/vllm-ascend repo and docs.vllm.ai/projects/ascend (Apache-2.0, 3,596 stars, pushed 2026-12-26). Independent arXiv:2607.08215 field study (https://arxiv.org/html/2607.08215) confirms CANN/torch_npu plugin and correct MMMU results, and documents performance limits. No hands-on test."
+reviewed_by: ai-assisted
 ---
 
 ## Overview

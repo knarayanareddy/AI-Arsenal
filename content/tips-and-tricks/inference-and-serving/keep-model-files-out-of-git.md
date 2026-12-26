@@ -23,8 +23,9 @@ metrics: []
 related_tips: []
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: GitHub Docs on large files advise LFS or releases, not committed binaries. Independent: Hugging Face Hub upload guide (https://huggingface.co/docs/hub/models-uploading) stores model weights with Git LFS. Confirmed keeping weights in a cache or artifact store."
 ---
 
 ## What & Why
@@ -53,4 +54,4 @@ Add model weight file extensions and cache directories to `.gitignore` before an
 
 ## Verification
 
-Community-reported: excluding model weight files from git in favor of a cache or artifact store is a widely repeated repo-hygiene recommendation for local-model projects, not independently benchmarked here against a named production system.
+Reviewed 2026-12-26: GitHub Docs on large files and Hugging Face Hub upload guidance confirm model weights belong in LFS or an artifact store, not ordinary git commits.

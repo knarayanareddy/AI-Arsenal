@@ -31,7 +31,7 @@ alternatives: []
 integrates_with: []
 version_tracked: null
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 verdict: watching
@@ -47,8 +47,8 @@ best_when:
 avoid_when:
   - You need one fixed benchmark protocol and leaderboard rather than an extensible test library.
   - You require production-effectiveness claims without calibrating judges and test suites on your domain.
-enrichment_status: draft
-enrichment_notes: Repository metadata, Apache-2.0 license, and active July 2026 maintenance were reviewed on 2026-07-11; evaluator coverage and production fit remain draft.
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: github.com/Giskard-AI/giskard-oss; Apache-2.0, v3 rewrite, active maintenance; evaluator coverage and production fit retained. Independent AI Evals review: https://www.aievals.co/tools/giskard — v3 testing/red-team coverage and releases. No hands-on test.'
 ---
 
 ## Overview

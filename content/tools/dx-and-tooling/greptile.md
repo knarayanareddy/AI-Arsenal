@@ -32,7 +32,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Deep repository context and credit-based pricing fit teams with varied review depth; costs scale per review tier and self-hosting is enterprise-only."
 status: active
@@ -47,8 +47,8 @@ avoid_when:
   - "You need self-hosted review on a self-serve plan, because self-hosting is an Enterprise feature."
   - "You have many occasional contributors and cannot forecast credit consumption, since every review tier consumes a different number of credits."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched greptile.com/pricing and docs.greptile.com overview on 2026-12-26. Pro $1/credit (100 trial credits); Core $100/mo one dev unlimited Lite; Lite 0.25, Base 1, Plus 3, Apex 10 credits; TREX/Guard 3; Enterprise self-host. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against greptile.com/pricing and docs.greptile.com. Pro $1/credit (100 trial credits); Core $100/mo one dev unlimited Lite; Lite 0.25, Base 1, Plus 3, Apex 10 credits; Enterprise self-host. Independent: SiliconANGLE coverage (https://siliconangle.com/2025/09/23/greptile-bags-25m-funding-take-coderabbit-graphite-ai-code-validation). No hands-on test."
 corresponding_project_entry: null
 ---
 

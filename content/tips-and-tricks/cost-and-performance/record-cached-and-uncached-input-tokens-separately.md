@@ -25,8 +25,8 @@ source_url: "https://platform.openai.com/docs/guides/prompt-caching"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: OpenAI prompt-caching docs document cached_tokens and cache_write_tokens in usage input-token details. Accounting pattern; no invoice reconciliation run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI prompt-caching docs (cached_tokens/cache_write_tokens). Independent: Anthropic prompt caching docs https://platform.claude.com/docs/en/build-with-claude/prompt-caching confirm separate cache_read_input_tokens, cache_creation_input_tokens and input_tokens fields. No reconciliation run."
 ---
 
 ## What & Why

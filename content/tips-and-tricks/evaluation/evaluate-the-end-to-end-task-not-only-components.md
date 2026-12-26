@@ -26,8 +26,9 @@ related_tips:
   - sample-production-traffic-into-eval-sets
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Ragas (https://arxiv.org/abs/2309.15217) and LangSmith evaluation concepts (https://docs.langchain.com/langsmith/evaluation-concepts) confirm final task scores are needed to judge quality; component metrics localize failures. Community-reported; no production benchmark."
 ---
 
 ## What & Why

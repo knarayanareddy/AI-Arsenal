@@ -13,9 +13,10 @@ channels:
     url: https://lilianweng.github.io
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: official Lil'Log site and alphaXiv profile (https://www.alphaxiv.org/@lilian-weng) confirmed her OpenAI research leadership and long-form writing on agents, safety and LLM internals."
 ---
 
 ## Overview
@@ -28,7 +29,7 @@ Useful as the best single-document entry point into a subfield you are entering:
 
 ## Notable Work
 
-“Large Language Model's Friendly Intro”; “Self-Critique”; “Hallucination”; “Agent”; “Why Do Large Language Models Hallucinate”; and the recurring series on LLMs' internal mechanisms and tool use.
+Lil'Log essays including Why Do Large Language Models Hallucinate and LLM Powered Autonomous Agents; research leadership in AI safety and applied research at OpenAI.
 
 ## Channels
 
@@ -37,7 +38,7 @@ Useful as the best single-document entry point into a subfield you are entering:
 
 ## Resources
 
-- [Large Language Model's Friendly Intro](https://lilianweng.github.io/)
-- [Self-Critique](https://lilianweng.github.io/)
-- [Hallucination](https://lilianweng.github.io/posts/2024-07-07-hallucination/)
+- [Lil'Log essays](https://lilianweng.github.io/)
+- [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/)
+- [Why Do Large Language Models Hallucinate](https://lilianweng.github.io/posts/2024-07-07-hallucination/)
 

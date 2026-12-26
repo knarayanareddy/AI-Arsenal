@@ -39,15 +39,15 @@ downstream_consumers: []
 alternatives: [apache-tvm, onnxruntime, executorch]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (4,065 stars; pushed 2026-12-26) on 2026-12-26. Verified docs at iree.dev. README covers MLIR architecture, PyPI runtime/compiler packages, targets, and project channels; no model compilation was attempted."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 4,065 stars; pushed 2026-12-26) and PyShine source tour (https://pyshine.com/iree). Confirms MLIR Flow/Stream/HAL/VM stack, AOT compilation, compact runtime and CPU/GPU/embedded targets; complex compiler with vendor-heavy backing. No model compilation."
 ---
 
 ## Overview

@@ -19,8 +19,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-07'
-last_reviewed: '2026-11-07'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: PraisonAI provides a streamlined abstraction layer combining multi-agent orchestration with full offline, air-gapped operation using local LLMs.
 status: active
@@ -35,7 +36,8 @@ avoid_when:
 alternatives: [autogen, crewai]
 github_url: https://github.com/MervinPraison/PraisonAI
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/MervinPraison/PraisonAI checked: MIT Python multi-agent framework with workflows, memory, tools, MCP and local models. Independent: Zenn hands-on test (2026-12-16) https://zenn.dev/matsushima_a/articles/day-077-praisonai-offline-routing-limits ran it locally; routing depends on model size and approval gates need setup."
 corresponding_project_entry: praisonai
 ---
 

@@ -39,15 +39,15 @@ downstream_consumers: []
 alternatives: [llama-cpp, koboldcpp, sonar-engine]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (3,656 stars; pushed 2026-12-26) on 2026-12-26. README documents fork history, quantization additions, backend support limits, build commands, and known caveats; no build or model run was performed."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/README (MIT; 3,656 stars; pushed 2026-12-26) and noonghunna/club-3090 independent benchmark (https://github.com/noonghunna/club-3090/discussions/184). Confirms fork history, extra quantizations, CUDA/CPU focus and limited GPU backends; independent RTX 3090 test shows ~18-20% faster decode. No local build."
 ---
 
 ## Overview

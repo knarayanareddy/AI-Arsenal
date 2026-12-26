@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [open-webui]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, scira.ai and GitHub metadata via ungh.cc: 11,994 stars, AGPL-3.0, push 2026-08-12, TypeScript. Mode/tool counts from README; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official README/site and independent DeepQA test (https://deepqa.app/r/external/scira.ai/runs/1), confirming cited AI search modes and hosted use. Repo metadata: 11,994 stars, AGPL-3.0, push 2026-08-12; tool counts from README.'
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

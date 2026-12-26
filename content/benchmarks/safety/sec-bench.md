@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [cybergym, cve-bench, cybench, nyu-ctf-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub README, HF dataset splits, NeurIPS 2025 abstract and arXiv 2506.11791. Confirmed 600 dataset rows, 200 verified CVE instances, tasks and resolved/submitted metrics. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against GitHub README, HF dataset splits, NeurIPS 2025 abstract and arXiv 2506.11791. Confirmed 600 dataset rows, 200 verified CVE instances, tasks and resolved/submitted metrics. Independent OpenAlex citation record (180 citations): https://openalex.org/W4415069501. No run."
 tags: [evaluation, security, agents, tool-use]
 ---
 

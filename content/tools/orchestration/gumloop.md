@@ -34,7 +34,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Flat Pro pricing with unlimited seats suits teams that want shared no-code agents and hosted MCP; credit consumption and closed hosting limit cost and deployment control."
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - "Your organization requires self-hosting, VPC-only data processing or open-source code you can audit and patch"
   - "Agent workloads are high-volume and token-heavy, where variable credit spend is harder to cap than a fixed cluster budget"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched gumloop.com/pricing, docs.gumloop.com and credits page on 2026-12-26. Live pricing page lists Free 5,000 credits/month, Pro $37/month with 20,000 credits, Enterprise custom. No hands-on run; credit docs state pricing can vary by contract."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: gumloop.com pricing/docs; Pro $37/mo with 20,000 credits, Enterprise custom. Independent: TechPilot review (https://techpilot.ai/tools/gumloop) scored 8.2/10 and noted expiring credits and trial limits. No hands-on run."
 buzz_sources: []
 ---
 
@@ -112,7 +112,7 @@ Connect SaaS systems through native connectors, then call custom HTTP services f
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing and product facts come from Gumloop's pages read on that date; the credit model is documented by the vendor and was not tested against a live workload here.
+Independent review: [TechPilot](https://techpilot.ai/tools/gumloop). Pricing and product facts come from Gumloop's pages read on that date; the credit model is documented by the vendor and was not tested against a live workload here.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

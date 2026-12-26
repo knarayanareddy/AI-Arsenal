@@ -30,7 +30,7 @@ alternatives:
   - unsloth
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -47,7 +47,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: huggingface/peft repo and docs (LoRA, QLoRA, IA3, prefix tuning, adapters). Independent: Project Delphi analysis (https://project-delphi.github.io/ml-blog/posts/peft/index.html) confirms low-rank update basis and parameter/memory savings. No hands-on run; adapter quality is task-dependent."
 ---
 
 > **TL;DR:** PEFT, for the fine-tuning job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.

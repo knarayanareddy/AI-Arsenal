@@ -25,8 +25,9 @@ related_tips:
   - store-prompt-version-in-every-trace
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: W3C Trace Context spec and OpenTelemetry context-propagation docs confirm propagating a shared trace and request ID across services and async boundaries; confirmed with docs, no benchmark run. https://www.w3.org/TR/trace-context-1/ https://opentelemetry.io/docs/concepts/context-propagation"
 ---
 
 ## What & Why

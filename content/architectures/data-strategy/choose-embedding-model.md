@@ -73,7 +73,7 @@ decision_tree: |
       Eval -->|"Yes, with real relevance pairs available"| FT["Domain-adapt an open-weight model"]
 
 confidence: "context-dependent"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Managed Embedding API"
@@ -101,10 +101,10 @@ common_mistakes:
   - "Forgetting that embedding sends full document content to the provider — teams that carefully gate what user queries reach an LLM API sometimes ship their entire confidential corpus to an embedding endpoint without the same review."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -155,4 +155,4 @@ This decision pairs with [Choosing Vector Storage](./choose-vector-db.md) — th
 - [RAG vs Fine-Tuning](../system-design/rag-vs-fine-tuning.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

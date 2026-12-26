@@ -83,7 +83,7 @@ decision_tree: |
       Precision -->|"No"| Done["Ship and keep the eval set in CI to catch regressions"]
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Dense (embedding) retrieval"
@@ -117,10 +117,10 @@ common_mistakes:
   - "Treating fusion weights and rerank top-k as set-and-forget: these are the two highest-leverage knobs in a hybrid pipeline and should be tuned against the eval set, not left at library defaults."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -172,4 +172,4 @@ This decision sits downstream of [choose-chunking-strategy](./choose-chunking-st
 - [Retrieval-Augmented Generation (Lewis et al., 2020)](../../research/foundational/lewis-2020-rag.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

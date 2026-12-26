@@ -20,7 +20,7 @@ github_url: "https://github.com/TabbyML/tabby"
 alternatives: [continue-dev, github-copilot]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -32,11 +32,11 @@ avoid_when:
   - "You want frontier-model quality — self-hosted completion models still trail hosted Copilot/Cursor noticeably"
   - "Solo developers without a GPU; hosted free tiers will serve you better"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (33,679), license, and last push (2026-06-30) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/TabbyML/tabby and tabby.tabbyml.com/docs. GitHub API: 33,917 stars, archived=true, last push 2026-06-30, license NOASSERTION; status set archived. Independent: CodeTycoon review (https://codetycoon.dev/blog/tabby-review) confirms archive and v0.32.0 release. No hands-on test."
 verdict: solid-choice
 verdict_rationale: "The most complete self-hosted Copilot alternative as a single product; quality bounded by the open models you run"
-status: active
+status: archived
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/TabbyML/tabby", "date": "2026-07-08", "description": "33,679 stars on GitHub as of 2026-07-08 (GitHub API)"}]
 ---
 

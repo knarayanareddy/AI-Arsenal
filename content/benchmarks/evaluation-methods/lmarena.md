@@ -33,13 +33,13 @@ recommended_usage:
   - "Use LMArena as a broad human-preference signal for general chat quality, not as the only model-selection metric"
   - "Report the arena subset, date, style-control setting, and confidence intervals"
   - "Pair with task-specific benchmarks such as SWE-bench or HealthBench for the actual workload"
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [arena-hard, alpacaeval, mixeval, wildbench]
-enrichment_status: draft
-enrichment_notes: "Verified against arena.ai/leaderboard methodology, the lmarena-ai/leaderboard-dataset card, and arXiv:2504.20879 (The Leaderboard Illusion) on 2026-12-25. No hands-on run; arena subsets, style control, and ranking changes come from the dataset card and methodology."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arena.ai leaderboard methodology, lmarena-ai/leaderboard-dataset, and independent analysis The Leaderboard Illusion (https://arxiv.org/abs/2504.20879). Arena subsets, style control and ranking changes confirmed; no hands-on run; methodology evolves."
 tags: [evaluation, llm, benchmark]
 ---
 

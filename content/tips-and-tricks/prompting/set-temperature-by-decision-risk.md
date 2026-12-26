@@ -24,8 +24,10 @@ metrics: []
 related_tips: []
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://aclanthology.org/2024.findings-emnlp.432/
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: Renze and Guven (https://arxiv.org/abs/2402.05201) found temperature 0.0-1.0 had no significant effect on multiple-choice accuracy across nine LLMs. Independent analysis (https://atlas.scime.ai/paper/147312/the-effect-of-sampling-temperature-on-problem-solving-in-large-language-models) confirms the MCQA scope."
 ---
 
 ## What & Why
@@ -55,3 +57,7 @@ Classify each distinct LLM call type in your application by the cost of an incon
 ## Verification
 
 Community-reported: setting temperature based on decision risk rather than a fixed default is a commonly repeated recommendation in temperature-tuning writeups, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Primary: https://aclanthology.org/2024.findings-emnlp.432/
+- Independent: https://atlas.scime.ai/paper/147312/the-effect-of-sampling-temperature-on-problem-solving-in-large-language-models

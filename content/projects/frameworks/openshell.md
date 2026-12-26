@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 14752
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: openshell
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - "You need a mature, compliance-certified isolation platform today"
   - "Your workload cannot tolerate MicroVM startup or policy integration overhead"
-enrichment_notes: "OpenShell is explicitly Alpha; its sandbox and policy guarantees require threat-model testing rather than assumption. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs (Apache-2.0, Rust). Independent: Sorami security test (https://sorami.com.au/research/nvidia-openshell-agent-sandbox-test/) confirms default-deny egress and secret-leak reduction, with operator-enabled gaps. Alpha; no hands-on test."
 ---
 
 ## Overview

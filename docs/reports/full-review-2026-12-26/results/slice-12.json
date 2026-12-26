@@ -1,0 +1,7 @@
+{
+  "slice": "12",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 tips checked against primary docs/papers plus independent guides or analyses, and every cited URL returned HTTP 200. Cost tips cite Anthropic/OpenAI docs, LangChain, LLMLingua, MemGPT, RouteLLM, FrugalAI and Langfuse; observability tips cite vLLM, AWS Well-Architected, OpenTelemetry, W3C Trace Context, Ragas, Braintrust, Tracekit, Langfuse and endoflife.date. Existing verification_status=community-reported retained; notes record no hands-on benchmark. check-slice 0 failing; validate-schema passed 2153 entries."
+}

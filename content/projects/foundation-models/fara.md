@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 247
 trending_score: 35
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: fara
@@ -63,7 +63,7 @@ best_for:
 avoid_if:
   - "You need safe unattended control of sensitive production accounts"
   - "Your tasks are better served by a conventional API integration"
-enrichment_notes: "Fara is a research-oriented computer-use model; WebTailBench and model claims should be independently reproduced. Draft pending review."
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/site and independent the-decoder report (https://the-decoder.com/microsoft-unveils-fara-7b-a-compact-model-for-running-ai-driven-computer-control-locally), confirming local screenshot-based computer use, WebTailBench and Browserbase''s 62% WebVoyager check. WebTailBench claims remain author-reported.'
 ---
 
 ## Overview

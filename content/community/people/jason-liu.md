@@ -15,22 +15,23 @@ channels:
     url: https://github.com/jxnl
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: jxnl.co, Instructor docs and Latent Space interview (https://latent.space/p/instructor) confirmed Instructor/Pydantic structured-output work, RAG evaluation writing and applied AI teaching."
 ---
 
 ## Overview
 
-Works on applied computer vision and multimodal inference, particularly on deploying and optimising vision models rather than training them.
+Builds Instructor, an open-source library that turns LLM responses into typed Pydantic objects with validation and retries, and writes about structured outputs and systematic RAG improvement.
 
 ## Why Follow
 
-Useful for reproducible inference-optimisation work on vision models, and for the engineering view of where a vision pipeline's cost actually sits at serving time.
+Useful for moving LLM apps from fragile text parsing to typed contracts, and for a measured, test-first approach to retrieval and evaluation.
 
 ## Notable Work
 
-OpenVINO's multimodal and vision tooling; essays on deploying and optimising vision models; the open-vision-toolbox repository of practical recipes.
+Instructor (Pydantic-based structured outputs); writing and courses on RAG evaluation and applied LLMs; consulting for AI product teams.
 
 ## Channels
 
@@ -40,6 +41,7 @@ OpenVINO's multimodal and vision tooling; essays on deploying and optimising vis
 
 ## Resources
 
-- [OpenVINO documentation](https://docs.openvino.ai/)
-- [OpenVINO notebooks](https://github.com/openvinotoolkit/openvino_notebooks)
+- [Instructor documentation](https://python.useinstructor.com/)
+- [Instructor GitHub](https://github.com/567-labs/instructor)
+- [Latent Space interview](https://latent.space/p/instructor)
 

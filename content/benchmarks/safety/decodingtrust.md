@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [trustllm, safetybench, harmbench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the DecodingTrust project page, leaderboard, GitHub README and NeurIPS 2023 paper. Confirmed eight perspectives, GPT-focused setup and Perspective API toxicity scoring. No run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the DecodingTrust project page, leaderboard, GitHub README and NeurIPS 2023 paper. Confirmed eight perspectives, GPT-focused setup and Perspective API toxicity scoring. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/decodingtrust)."
 tags: [evaluation, security, llm, research]
 ---
 

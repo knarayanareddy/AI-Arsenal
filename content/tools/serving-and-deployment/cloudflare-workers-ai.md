@@ -20,7 +20,7 @@ github_url: null
 alternatives: [replicate, fireworks-ai, modal]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -32,8 +32,8 @@ avoid_when:
   - "You need frontier-model quality or large open models — the catalog is curated small/mid-size models"
   - "Heavy sustained throughput; dedicated GPU serving beats per-neuron pricing at scale"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: developers.cloudflare.com/workers-ai. Independent: Gloss edge latency test (https://gloss.run/post/run-an-llm-at-the-edge-on-cloudflare-workers-ai-with-real-numbers) measured warm TTFT 180ms vs 240ms centralized, with slower cold starts at edge. Hosted, closed-source; no hands-on test."
 verdict: solid-choice
 verdict_rationale: "The most frictionless edge-inference option for apps already on Cloudflare; catalog breadth is the constraint"
 status: active

@@ -10,10 +10,11 @@ tags:
   - llm
 related_entries: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: benchmark links checked against Stanford HELM (https://crfm.stanford.edu/helm/), LiveBench (https://livebench.ai/) and Artificial Analysis (https://artificialanalysis.ai/); confirmed the page links live leaderboards and states their limits."
 ---
 
 ## Overview
@@ -89,5 +90,5 @@ Benchmark use should follow this order:
 Research guide pages should be reviewed regularly because SOTA claims and active topics change quickly.
 
 ---
-*Last reviewed: 2026-06-14 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*
 

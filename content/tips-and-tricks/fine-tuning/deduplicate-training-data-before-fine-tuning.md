@@ -26,8 +26,9 @@ related_tips:
   - hold-out-an-eval-set-before-any-training
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against 'Deduplicating Training Data Makes Language Models Better' (ACL 2022, https://aclanthology.org/2022.acl-long.58/) and arXiv:2107.06499 (https://arxiv.org/abs/2107.06499). Both confirm duplicate training data harms models and deduplication helps; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

@@ -25,8 +25,9 @@ related_tips:
   - add-output-examples-for-edge-cases
 added_date: "2026-06-13"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against OWASP Top 10 for LLM Applications (https://genai.owasp.org/llm-top-10/) and Simon Willison's prompt-injection series (https://simonwillison.net/series/prompt-injection/). Both document adversarial-input risks beyond well-formed prompts; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

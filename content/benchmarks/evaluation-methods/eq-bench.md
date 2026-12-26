@@ -36,13 +36,13 @@ recommended_usage:
   - "Use EQ-Bench 4 to compare models on empathy, tone, and social reasoning in multi-turn role-play, with clear version and judge-panel disclosure"
   - "Report the version, persona and judge models, scoring mode, and run configuration; compare only results from the same version"
   - "Pair with human review for products where emotional tone is important, and with a task benchmark for factual work"
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [lmarena, mt-bench, alpacaeval]
-enrichment_status: draft
-enrichment_notes: "Verified against eqbench.com and the EQ-Bench 4 repository on 2026-12-25; checked independent third-party profile https://benchlm.ai/benchmarks/eqbench4 (retrieved 2026-12-24). Current board is EQ-Bench 4; eqbench.com/about.html still describes EQ-Bench 3. No hands-on run; counts and judge settings come from the official site and repository."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against eqbench.com, EQ-Bench 4 repository and BenchLM independent profile (https://benchlm.ai/benchmarks/eqbench4). Current board is EQ-Bench 4 while about page still describes version 3; counts and judge settings from official site/repo. No hands-on run."
 tags: [evaluation, benchmark]
 ---
 

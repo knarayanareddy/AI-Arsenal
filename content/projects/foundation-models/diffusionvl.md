@@ -38,12 +38,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (169 stars, pushed 2026-07-08, Apache-2.0, Python) and README: translates AR models to diffusion VLMs, block decoding, <5% training data, 2.0x inference claim; ECCV 2026; arXiv 2512.15713. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official repo, arXiv 2512.15713 and independent scime atlas summary (https://atlas.scime.ai/paper/125802/diffusionvl-translating-any-autoregressive-models-into-diffusion-vision-language), confirming ECCV 2026 and AR-to-diffusion translation. Performance gains are author-reported; no hands-on run.'
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -109,4 +109,4 @@ DiffusionVL belongs beside Qwen3-VL, DeepSeek-VL, and LLaVA-OneVision-2 in the f
 - [Inference guide](https://github.com/hustvl/DiffusionVL/blob/main/docs/INFERENCE.md)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

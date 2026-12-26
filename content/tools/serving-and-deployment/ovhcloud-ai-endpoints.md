@@ -34,7 +34,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: EU-hosted OpenAI-compatible API with 20+ open-weight models, token billing and a 99.5% SLA; a strong sovereignty option, but its catalog and rate limits are narrower than global providers.
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - You need proprietary frontier models or the widest possible model catalog; OVHcloud offers a curated set of 20+ open-weight models.
   - Your project needs more than 400 requests per minute per project or custom fine-tuning inside the same service.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: OVHcloud AI Endpoints product page, catalog and getting-started/capabilities docs. OpenAI-compatible API hosted in EU with zero data retention; 20+ open-weight models across LLM, audio, embeddings, translation, image generation, vision; Base 400 req/min per project and 99.5% SLA; Batch beta at 50% price; free playground and US$200 Public Cloud trial credit. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OVHcloud AI Endpoints docs and catalog. Independent: The Interregnum review (https://theinterregnum.net/tool/ovhcloud-ai-endpoints) confirms EU-hosted OpenAI-compatible API with no prompt storage and usage billing; free anonymous use is limited. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -131,4 +131,4 @@ Confirm the model name and API URL in the catalogue before sending production tr
 
 ## Buzz & Reception
 
-OVHcloud's product page cites EU hosting and a 99.5% SLA; no independent benchmark or third-party review was verified for this draft on 2026-12-26.
+OVHcloud's product page cites EU hosting and a 99.5% SLA; The Interregnum's independent review confirms EU-hosted OpenAI-compatible access. No hands-on test was run here.

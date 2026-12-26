@@ -20,7 +20,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-13'
-last_reviewed: '2026-11-13'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: solid-choice
 verdict_rationale: Atomic Agent offers a clean, local-first alternative for developers needing local execution of structured agent tool loops and browser automation without sending data to external API providers.
@@ -35,7 +35,9 @@ avoid_when:
   - Requiring massive reasoning capabilities that only top-tier hosted frontier models can handle, or when local GPU/CPU hardware is severely constrained.
 github_url: https://github.com/AtomicBot-ai/atomic-agent
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README. Independent: TheMenonLab review (https://themenonlab.blog/blog/atomic-agent-local-first-ai-agent-gaia-benchmark) confirms local-first llama.cpp agent and published GAIA L1 69.8% run with same model vs Hermes; developer preview with moving APIs."
 corresponding_project_entry: atomic-agent
 ---
 

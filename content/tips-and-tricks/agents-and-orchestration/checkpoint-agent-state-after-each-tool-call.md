@@ -27,8 +27,9 @@ related_tips:
   - summarize-long-running-agent-state
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: LangGraph persistence docs (https://docs.langchain.com/oss/python/langgraph/persistence). Independent: Autonomous Agents checkpoint study (https://autonomous-agents.org/research/checkpoints-and-resumable-runs) confirms full working state is needed across crashes. Community-reported limitation confirmed; no named production system measured."
 ---
 
 ## What & Why
@@ -57,4 +58,4 @@ Serialize the agent's plan, completed-steps log, and any side-effect identifiers
 
 ## Verification
 
-Community-reported: checkpointing after side-effecting actions is a commonly cited pattern in long-running agent framework discussions, though this entry has not yet been independently verified against a named production system — flagged `enrichment_status: draft` pending stronger evidence.
+Community-reported: checkpointing after side-effecting actions is a commonly cited pattern in long-running agent framework discussions. Reviewed 2026-12-26 against LangGraph persistence docs and independent checkpointing research; no named production system was measured here.

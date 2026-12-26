@@ -1,6 +1,6 @@
 ---
 id: philipp-2026-medqade
-title: "Clinician-Level Agreement Without Clinical Caution: LLM Evaluator Limits in Medical AI Benchmarking"
+title: "Evaluating Large Language Model Raters for German Open-Response Clinical Questions: A Physician-Annotated Benchmark Study of Agreement, Evaluator Bias, and Abstention"
 phase: evaluation-and-safety
 venue: arxiv-preprint
 year: 2026
@@ -36,9 +36,10 @@ tags:
   - guardrails
   - community-favorite
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2607.01103 v3 abstract checked via arXiv API; title updated to the current arXiv title. Independent OpenAlex record https://openalex.org/W7167091752 reports 5 citations. Confirmed MedQADE evaluator-agreement scope; no independent replication recorded."
 ---
 
 ## Overview
@@ -93,7 +94,7 @@ This is a preprint verified through arXiv metadata only, with all substance take
 
 ## Reproductions & Follow-up Work
 
-The catalog records no third-party reproduction of Clinician-Level Agreement Without Clinical Caution: LLM Evaluator Limits in Medical AI Benchmarking (arXiv:2607.01103). The reported numbers are author-reported: they have not been rerun on an independent implementation, so treat the effect sizes as a claim awaiting confirmation rather than an established result. A replication would need the same task set, the same scoring script, and a model family comparable to the one the authors evaluated.
+The catalog records no third-party reproduction of MedQADE (arXiv:2607.01103). The reported numbers are author-reported: they have not been rerun on an independent implementation, so treat the effect sizes as a claim awaiting confirmation rather than an established result. A replication would need the same task set, the same scoring script, and a model family comparable to the one the authors evaluated.
 
 
 ## Relation to the Arsenal

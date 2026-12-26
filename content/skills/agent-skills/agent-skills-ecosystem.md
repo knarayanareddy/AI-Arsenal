@@ -10,10 +10,11 @@ tags:
   - code-gen
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: anthropics/skills repository and Agent Skills spec (https://agentskills.io/). Independent: Anthropic engineering post (https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) and listed community repositories checked live. Star and activity figures remain dated 2026-07-07; re-verify before adopting."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -98,4 +99,4 @@ Sane adoption path:
 Star/activity figures verified via the GitHub API on 2026-07-07. Re-verify quarterly; this ecosystem moves fast enough that six-month-old guidance is stale.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

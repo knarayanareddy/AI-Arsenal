@@ -75,7 +75,7 @@ decision_tree: |
       Verify -->|"No"| Single
 
 confidence: "emerging-consensus"
-tradeoffs_as_of: "2026-07-07"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Single agent with tools"
@@ -108,10 +108,10 @@ common_mistakes:
   - "Adopting multi-agent without per-step tracing already in place — when the orchestration layer fails (bad decomposition, lost hand-off context), teams without span-level traces experience it as inexplicable quality regression rather than a diagnosable fault."
 
 added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -155,4 +155,4 @@ Confidence is `emerging-consensus` because the tradeoff arithmetic tracks model 
 - [AutoGen](../../projects/frameworks/autogen.md)
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

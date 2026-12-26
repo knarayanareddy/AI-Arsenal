@@ -54,15 +54,15 @@ alternatives:
   - basalt
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (786), licence (MIT) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Rust/Metal, mmap, MoE residency, speculative decoding, and benchmark claims come from the README; no Apple Silicon run was performed. Still draft: no completed third-party review recorded.'
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/BENCHMARKS and CuriousLM review (https://curiouslm.com/blog/inferrax-mistral-5-95b-mac-23gb-memory-rust-metal-engine). Confirms MIT Rust/Metal engine, 95B MoE in ~23 GiB on M5 Max and early M1/M2 reports of slower or stalled runs. No Apple Silicon run."
 ---
 
 ## Overview

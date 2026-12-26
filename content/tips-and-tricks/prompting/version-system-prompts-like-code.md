@@ -24,8 +24,9 @@ related_tips:
   - store-prompts-with-release-versions
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: LangSmith prompt management docs (https://docs.langchain.com/langsmith/manage-prompts). Independent: Output prompt-versioning guide (https://output.ai/blog/what-is-prompt-versioning) confirms versioned prompts need diffs, review, model and parameter metadata, test promotion and rollback; log model version too."
 ---
 
 ## What & Why

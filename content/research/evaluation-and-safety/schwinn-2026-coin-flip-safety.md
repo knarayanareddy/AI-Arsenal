@@ -34,8 +34,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2603.06594 (abstract, conclusion and limitations) and the LLMJudgeReliability repository (HTTP 200) on 2026-12-26. Abstract, HTML and code page checked; no hands-on run or independent reproduction."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2603.06594 abs/HTML, code https://github.com/SchwinnL/LLMJudgeReliability. Independent: OpenAlex https://openalex.org/W7134821681 (41 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

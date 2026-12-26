@@ -20,7 +20,7 @@ github_url: null
 alternatives: [ideogram]
 integrates_with: []
 added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -32,8 +32,8 @@ avoid_when:
   - You need an open-weight, self-hostable image generation stack
   - Cost-per-image at scale is a primary constraint (compare against open-source diffusion models first)
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source product; appears to overlap heavily with the standalone Ideogram entry — verify whether these should be merged in a future content review.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: ideogram.ai pricing and API docs. Independent: APIbenchmarks Ideogram profile (https://apibenchmarks.com/imagegen/ideogram) scores the API 61.2/100 with strong typography and thin SDK ecosystem. Overlaps the standalone ideogram entry; both remain separate. No hands-on run."
 verdict: watching
 verdict_rationale: Already covered as ideogram; duplicate reference for cross-platform discoverability
 status: active

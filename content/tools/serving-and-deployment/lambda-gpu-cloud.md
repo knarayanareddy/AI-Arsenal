@@ -32,7 +32,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: GPU cloud with on-demand instances, reserved 1-Click Clusters and Kubernetes or Slurm; suited to teams wanting owned GPU capacity for training and self-managed inference, not a turnkey API.
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - You want serverless per-token model APIs or fully managed inference endpoints; Lambda provides GPU infrastructure and orchestration.
   - You need a free tier or very small low-cost prototypes; reserved clusters and datacenter GPUs are commitment-oriented.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: lambda.com/pricing (lambda.ai redirected to lambda.com) and docs.lambda.ai. 1-Click Clusters: H100 $6.16/GPU-hr for 16 GPUs on 2-week-to-1-year term, B200 $9.86/GPU-hr; on-demand B300 instances $9.50/GPU-hr. Docs cover 1-Click Clusters, Managed Kubernetes, Managed Slurm and Lambda Stack. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: lambda.com/pricing and docs.lambda.ai. Independent: ClusterMAX 2.0 Lambda review (https://clustermax.semianalysis.com/cloudreview/lambda) rates Lambda Silver and records historical reliability complaints. H100 $6.16/GPU-hr on 1-Click Clusters, B200 $9.86/GPU-hr. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -117,4 +117,4 @@ Create a Lambda account, choose an on-demand instance or reserve a 1-Click Clust
 
 ## Buzz & Reception
 
-Lambda publishes clusters, instances and tutorials, but no independent benchmark of its GPU availability or pricing was verified for this draft on 2026-12-26.
+Lambda publishes clusters, instances and tutorials; ClusterMAX 2.0's independent review rates Lambda Silver and records reliability gaps. No hands-on test was run here.

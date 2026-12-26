@@ -1,0 +1,7 @@
+{
+  "slice": "11",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 tips reviewed and promoted with concise notes and independent sources. Added verification against live primary docs/guides plus independent sources (LangGraph/AWS/OWASP/OpenTelemetry/Anthropic, arXiv:2311.04934, arXiv:2506.08837, arXiv:2608.02645, OpenHands, Pydantic, Stripe, OpenAI API reference, LangChain, GPTCache). Updated stale flagged-draft Verification text in 9 affected files; kept truthful verification_status values (community-reported; theoretical for separate-planner-and-executor-permissions). All 20 note URLs returned HTTP 200; check-slice passed 20/20 and validate-schema passed 2,153 entries."
+}

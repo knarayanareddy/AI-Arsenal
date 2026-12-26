@@ -27,8 +27,9 @@ related_tips:
   - stream-user-facing-responses
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: vLLM automatic prefix caching docs confirm shared-prefix reuse and hit-rate metrics. Independent: Databricks reports prefix caching removes up to 90% of cost for agentic coding workloads (https://www.databricks.com/dataaisummit/session/mission-critical-inference-powering-high-scale-ai-production)."
 ---
 
 ## What & Why
@@ -57,4 +58,4 @@ Structure prompts so all stable content leads and all variable content (the user
 
 ## Verification
 
-Community-reported: prefix/prompt caching is a documented feature of major serving runtimes and hosted APIs; the latency and cost reduction depends on prefix-sharing rate and is not benchmarked here.
+Reviewed 2026-12-26: vLLM prefix-caching docs and Databricks production reporting confirm shared-prefix reuse and cost reductions up to 90% for agentic coding workloads. Gains depend on prefix-sharing rate.

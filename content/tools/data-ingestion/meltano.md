@@ -35,7 +35,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Clear code-first ELT model for teams comfortable with Singer plugins and YAML; managed orchestration and support are stronger in competing platforms."
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - "You need event streaming or sub-second delivery; Meltano is built around batch ELT runs."
   - "You want a fully managed ingestion service with no infrastructure ownership; that is a separate Cloud purchase."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified meltano.com/pricing, docs.meltano.com, and github.com/meltano/meltano on 2026-12-26; LICENSE is MIT, ungh.cc reports 2,707 stars and push 2026-12-25. No pipeline run performed."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against docs.meltano.com, meltano.com/pricing and the GitHub repo; independent MakerStack review (https://makerstack.co/reviews/meltano-review) confirms the MIT-licensed, Git-native Singer ELT workflow and connector-quality limits. No pipeline run performed."
 corresponding_project_entry: null
 buzz_sources: []
 ---

@@ -42,8 +42,8 @@ related_benchmarks:
   - simpleqa
   - truthfulqa
   - hal
-enrichment_status: draft
-enrichment_notes: Verified DeepMind FACTS Grounding paper and arXiv:2501.03200, google/FACTS-grounding-public dataset card and Kaggle leaderboard on 2026-12-26. Public/private counts and 32k context limit come from the paper. No hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: DeepMind FACTS Grounding paper and arXiv:2501.03200, Google dataset card and Kaggle leaderboard; public/private counts and 32k context limit confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/facts-grounding). No hands-on run."
 tags:
   - evaluation
   - llm

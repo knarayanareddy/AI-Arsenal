@@ -26,8 +26,8 @@ source_url: "https://gptcache.readthedocs.io/en/latest/configure_it.html"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: GPTCache configuration docs describe L1/L2 cache hits, misses, and configurable similarity thresholds. Instrumentation pattern; no hands-on cache test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GPTCache configuration docs (L1/L2 hits, misses, similarity threshold). Independent: RedisVL semantic-cache observability docs https://docs.redisvl.com/en/stable/user_guide/how_to_guides/observability.html confirm logging hit/miss and nearest-match distance per lookup. No cache test."
 ---
 
 ## What & Why

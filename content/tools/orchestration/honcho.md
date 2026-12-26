@@ -38,7 +38,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Peer-centric reasoning and one context call fit persistent user memory; AGPL licensing, variable reasoning cost and unverified benchmarks make self-hosting and evaluation necessary."
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - "Your organization cannot accept AGPL-3.0 obligations in a self-hosted deployment or wants a permissively licensed library"
   - "You need deterministic, auditable memory retrieval where an LLM-derived representation cannot be tolerated"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched honcho.dev, pricing section, docs.honcho.dev quickstart and GitHub metadata on 2026-12-26. Cloud $5 signup credit and $5/month with card; $2/1M tokens ingested, unlimited reads, reasoning $0.001-$0.50/query. GitHub: 8,608 stars, AGPL-3.0, pushed 2026-12-25. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: honcho.dev pricing/quickstart and plastic-labs/honcho repo (AGPL-3.0). Independent: Techsy re-scored benchmarks (https://techsy.io/en/blog/honcho-memory-review), reproducing LongMemEval S 452/500 and a 6.3-point LoCoMo lead over Haiku. No hands-on run."
 buzz_sources: []
 ---
 

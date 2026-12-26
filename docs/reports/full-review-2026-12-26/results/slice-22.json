@@ -1,0 +1,7 @@
+{
+  "slice": "22",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 tool entries reviewed against official repositories/docs and at least one independent third-party source (heise, Geekflare, InfoQ, PHP News, andrew.ooo, 9bests, gsantana.dev, Zenn, CodiLime, SmartHR Tech Blog, Blocks & Files, PromptQuorum, AIToolMaps, Orange ITS, EuropeanStack, Agent Systems, TrueFoundry). Every added independent URL returned HTTP 200. Corrected Prompt flow status to deprecated and added its official retirement notice (development ended 2026-04-20; full retirement 2027-04-20; migrate to Microsoft Agent Framework). Flagged limitations: PageIndex benchmark gap not statistically significant and high cost; Prompt flow retired; rowboat/neuron-ai reviews are public-source based; aws-bedrock independent review is by a competitor."
+}

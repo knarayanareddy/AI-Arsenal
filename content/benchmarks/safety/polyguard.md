@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [salad-bench, do-not-answer, simple-safety-tests]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub README, HF dataset card, NeurIPS 2025 abstract and arXiv 2506.19054. Confirmed eight domains, 150+ policies, 400+ categories, 100K+ instances and 19 guardrails. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against GitHub README, HF dataset card, NeurIPS 2025 abstract and arXiv 2506.19054. Confirmed eight domains, 150+ policies, 400+ categories, 100K+ instances and 19 guardrails. Independent OpenAlex citation record (28 citations): https://openalex.org/W4415164185. No run."
 tags: [evaluation, security, guardrails]
 ---
 

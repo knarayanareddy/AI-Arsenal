@@ -34,7 +34,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Agentic DevOps layer for Kubernetes in your own cloud with guardrails for AI-agent deploys; best for teams on Kubernetes, since the free plan needs a cluster and paid plans start at $299/month.
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - You do not already have a Kubernetes cluster and want a simple serverless GPU platform; the free plan requires your own cluster.
   - You need a model-serving runtime with token billing; Qovery deploys and operates applications, not inference endpoints.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: qovery.com/pricing and qovery.com/docs. Free plan $0 forever on a cluster you already run; Starter $299/month, Growth $899/month billed yearly with a 14-day free trial; Scale custom. Docs describe agentic DevOps, apps and AI agents on Kubernetes in your cloud or on-prem, GitOps, preview environments, guardrails, audit trail, CLI/API/Terraform. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: qovery.com/pricing and docs confirm free plan on your own Kubernetes cluster, Starter $299/mo, Growth $899/mo, guardrails and agent workflows. Independent: AI Industry Reviews (https://ai-industry-reviews.com/reviews/qovery) rates 8.0/10 for BYOC Kubernetes and agent controls. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -119,4 +119,4 @@ Sign up without a credit card. For the free plan, connect an existing Kubernetes
 
 ## Buzz & Reception
 
-Qovery's site publishes a customer rating and SOC 2 Type II claim; these are vendor-reported and no independent benchmark was verified for this draft on 2026-12-26.
+AI Industry Reviews scores Qovery 8.0/10 and recommends it for BYOC Kubernetes teams; G2 lists 4.7/5 from 70 reviews. No independent performance benchmark was verified.

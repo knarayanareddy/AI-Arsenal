@@ -20,7 +20,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-10-30'
-last_reviewed: '2026-10-30'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: watching
 verdict_rationale: Commonly addresses the critical operational challenge of collaborative agent state management by providing shared pods for local engines (e.g., Claude Code) and cloud agent runtimes.
@@ -35,7 +35,9 @@ avoid_when:
 alternatives: [claude-code]
 github_url: https://github.com/Team-Commonly/commonly
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README. Independent: tomrochette.com review (https://money.tomrochette.com/agents/orchestration/commonly) confirms self-hosted team pod with named agents, shared board and human approvals; notes local-only self-host without TLS and young adoption."
 ---
 
 ## Overview

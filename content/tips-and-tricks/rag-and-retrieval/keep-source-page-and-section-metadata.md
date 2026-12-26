@@ -26,8 +26,9 @@ related_tips:
   - store-parser-version-with-every-chunk
 added_date: "2026-06-13"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Tensorlake citation-aware RAG guide (https://www.tensorlake.ai/blog/rag-citations) and Meibel structure guide require per-chunk page and section metadata. Independent: Dense X Retrieval (https://arxiv.org/abs/2312.06648) confirms heading and title context improve retrieval and attribution; parse structure during ingestion."
 ---
 
 ## What & Why
@@ -56,4 +57,4 @@ Extract page number and heading hierarchy during document parsing (most parsers 
 
 ## Verification
 
-Community-reported: source metadata capture at ingestion time is a standard practice in citation-capable RAG systems, though this specific entry has not yet been independently verified against a named production deployment — flagged `enrichment_status: draft` pending stronger evidence.
+Community-reported: source metadata capture at ingestion time is a standard practice in citation-capable RAG systems; reviewed 2026-12-26 against Tensorlake and Meibel citation guides plus Dense X Retrieval, with no named production deployment tested here.

@@ -1,0 +1,21 @@
+# slice-01 (no-notes, 20 files)
+content/architectures/data-strategy/choose-chunking-strategy.md
+content/architectures/data-strategy/choose-embedding-model.md
+content/architectures/data-strategy/choose-reranking-strategy.md
+content/architectures/data-strategy/choose-retrieval-strategy.md
+content/architectures/evaluation-strategy/llm-as-judge-vs-human-evaluation.md
+content/architectures/model-selection/self-host-vs-hosted-api.md
+content/architectures/serving-patterns/choose-caching-strategy.md
+content/architectures/serving-patterns/choose-fallback-and-failover-strategy.md
+content/architectures/serving-patterns/choose-quantization-strategy.md
+content/architectures/serving-patterns/choose-response-delivery-pattern.md
+content/architectures/serving-patterns/choose-serving-stack.md
+content/architectures/system-design/choose-context-window-management-strategy.md
+content/architectures/system-design/choose-guardrails-strategy.md
+content/architectures/system-design/choose-structured-output-strategy.md
+content/architectures/system-design/single-agent-vs-multi-agent.md
+content/benchmarks/evaluation-methods/llm-as-a-judge.md
+content/community/people/andrej-karpathy.md
+content/community/people/andrew-ng.md
+content/community/people/arvind-narayanan.md
+content/community/people/chip-huyen.md

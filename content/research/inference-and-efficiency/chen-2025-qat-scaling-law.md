@@ -34,8 +34,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Checked 2026-12-26: arXiv:2505.14302 metadata/abstract via arXiv API; abs page HTTP 200. Abstract-level check only; no QAT experiments. No code repository linked in arXiv metadata.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2505.14302 abs/HTML. Independent: OpenAlex https://openalex.org/W4415023098 (28 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

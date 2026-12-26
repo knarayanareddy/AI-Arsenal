@@ -26,8 +26,9 @@ related_tips:
   - slice-eval-metrics-by-input-segment
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. OR-Bench (https://arxiv.org/abs/2405.20947), an ICML 2025 over-refusal benchmark, and Langfuse trace docs confirm refusals can rise on benign traffic without API errors; classify and segment by intent. Community-reported; no named production benchmark."
 ---
 
 ## What & Why

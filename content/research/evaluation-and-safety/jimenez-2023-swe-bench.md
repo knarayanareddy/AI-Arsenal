@@ -33,9 +33,10 @@ tags:
   - "agents"
   - "benchmark"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2310.06770 abstract checked via arXiv API and SWE-bench/SWE-bench repo is live. Independent OpenAlex record https://openalex.org/W4387561453 reports 3,795 citations. Confirmed execution-graded real-issue benchmark scope; no hands-on run."
 ---
 
 ## Overview

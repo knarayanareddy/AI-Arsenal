@@ -33,9 +33,9 @@ integrates_with:
   - openai-agents-python
   - vllm-tool
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Broad model and sandbox catalog with usage-based pricing; evaluate per-token rates and sandbox costs against specialist providers for your workload.
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - You want self-hosted inference or predictable flat monthly pricing, since Novita bills per token and resource with trial credits only when offered.
   - You need a single specialized model provider with contractual latency or capacity guarantees, which requires checking dedicated deployment terms.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: novita.ai/pricing (LLM input/output/cache token billing, serverless and dedicated endpoints, Agent Sandbox, batch inference introductory 50% discount, trial credits if eligible) and novita.ai/docs. No latency or price test. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: novita.ai pricing and docs (token billing, serverless and dedicated endpoints, Agent Sandbox, batch discount). Independent: Artificial Analysis Novita provider page (https://artificialanalysis.ai/providers/novita) reports measured model speed and price. No latency or price test run."
 corresponding_project_entry: null
 buzz_sources: []
 ---

@@ -13,9 +13,10 @@ channels:
     url: https://jalammar.github.io
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: jalammar.github.io plus Open Library record for Hands-On Large Language Models (https://openlibrary.org/books/OL54066277M/Hands-On_Large_Language_Models) confirmed the Illustrated Transformer series and book authorship."
 ---
 
 ## Overview

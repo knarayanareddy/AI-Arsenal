@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 255
 trending_score: 35
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: simplemem
@@ -65,7 +65,7 @@ best_for:
 avoid_if:
   - You need authorization, deletion, and tenant isolation as a finished production subsystem.
   - You cannot separate paper-faithful reproduction from the repository’s convenience APIs and integrations.
-enrichment_notes: Official repository, MIT license, research scope, benchmark/reproduction notes, and 2026-06-23 activity were reviewed on 2026-07-12. Results and production fit remain draft.
+enrichment_notes: 'Reviewed 2026-12-26 against official repo and arXiv 2601.02553; independent Benchmark Almanac (https://www.benchmarkalmanac.com/harnesses/simplemem) compares SimpleMem across 6 benchmarks and reports mixed same-model lifts. Results and production fit remain workload-specific.'
 ---
 
 ## Overview

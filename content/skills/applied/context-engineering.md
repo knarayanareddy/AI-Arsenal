@@ -11,10 +11,11 @@ tags:
   - structured-output
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Effective context engineering for AI agents (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Independent: Lost in the Middle, arXiv:2307.03172 (https://arxiv.org/abs/2307.03172). Checked budgeting, ordering, trust separation and compression guidance; no hands-on test."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -95,4 +96,4 @@ Context template skeleton:
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

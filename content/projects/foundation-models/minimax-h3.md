@@ -40,12 +40,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (13,000 stars, pushed 2026-10-28, Python) and README: 33B dense H3-Omni-Transformer (~13B in AdaLN branches), FL2VA and Ref2VA checkpoints, local 768p, 2K regeneration closed; community licence. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: MiniMax-AI/MiniMax-H3 README. Independent: Benchmark Almanac (https://www.benchmarkalmanac.com/models/minimax-h3) lists 53 independently run benchmarks; Kingy notes public weights are larger than a 33B package and licence is not globally permissive. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -112,4 +112,4 @@ MiniMax H3 sits beside Qwen3-Omni, HunyuanVideo, and LTX-2 in the multimodal fou
 - [MiniMax H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

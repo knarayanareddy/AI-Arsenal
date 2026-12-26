@@ -33,8 +33,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2602.08234 on 2026-12-26 (title, authors, abstract; comments list NeurIPS 2026). Code https://github.com/aiming-lab/SkillRL resolved via ungh.cc on 2026-12-26. Abstract-level check only.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: https://arxiv.org/abs/2602.08234 record (title, authors, abstract). Independent: OpenAlex citation record https://openalex.org/W7128545450 (450 citations; NeurIPS 2026 (per arXiv comments)). Code https://github.com/aiming-lab/SkillRL resolved. Abstract/metadata check; no reproduction.'
 ---
 
 ## Overview

@@ -29,7 +29,7 @@ alternatives:
   - mesop
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -45,7 +45,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for prototyping workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official Streamlit site and GitHub repo checked (Python data apps, open source core, Cloud tiers). Independent Crosstab hands-on review (https://www.crosstab.io/articles/streamlit-review) confirms fast Python-only app building and limits on layout and interaction control versus full frontend frameworks."
 ---
 
 ## Overview

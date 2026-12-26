@@ -21,8 +21,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-11'
-last_reviewed: '2026-11-11'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: NeMo Gym provides a standardized, high-performance interface for connecting reinforcement learning training pipelines like NeMo-Aligner to complex agent environments.
 status: active
@@ -37,7 +38,8 @@ avoid_when:
   - You only require static prompt/response LLM evaluation without environment feedback, or when working strictly within non-Python non-distributed standard web backend stacks.
 github_url: https://github.com/NVIDIA-NeMo/Gym
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official NVIDIA-NeMo/Gym repo checked (environment = dataset + harness + verifier; scored agent runs and RL rollouts). Independent ReviewRamble (https://www.reviewramble.com/github-repos/nemo-gym) confirms the environment model and RL training-data role; built for training pipelines, not single-prompt checks."
 ---
 
 ## Overview

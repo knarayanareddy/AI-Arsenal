@@ -20,7 +20,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-10-29'
-last_reviewed: '2026-10-29'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: best-in-class
 verdict_rationale: Haystack (v2.x) offers an exceptionally explicit, Directed Acyclic Graph (DAG)-based pipeline architecture.
@@ -35,7 +35,9 @@ avoid_when:
 alternatives: [cohere]
 github_url: https://github.com/deepset-ai/haystack
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: deepset-ai/haystack repo/docs. Independent: InfoWorld review (https://www.infoworld.com/article/3506896/haystack-review-build-rag-pipelines-and-llm-apps.html) confirms explicit pipeline components, broad integrations and production focus; more ceremony for simple prototypes."
 corresponding_project_entry: haystack
 ---
 

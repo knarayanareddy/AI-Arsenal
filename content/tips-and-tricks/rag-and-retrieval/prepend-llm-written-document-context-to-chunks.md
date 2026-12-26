@@ -32,8 +32,8 @@ source_url: "https://www.anthropic.com/engineering/contextual-retrieval"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Anthropic Contextual Retrieval post (2026-12-26): prepend chunk-specific context before embedding and BM25 indexing; Anthropic reports top-20 retrieval failure down 49% with contextual embeddings plus BM25, 67% with reranking. Vendor-run benchmark; not independently reproduced here."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Anthropic Contextual Retrieval post (vendor-reported 49% top-20 failure reduction with BM25) and Datapizza independent tests (https://datapizza.tech/en/blog/lessons-from-testing-contextual-retrieval-on-multiple-datasets): consistent gains, larger on hard/low-k queries. Not locally reproduced."
 ---
 
 ## What & Why

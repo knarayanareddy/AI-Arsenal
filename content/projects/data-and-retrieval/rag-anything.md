@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [lightrag, ragflow, illuin-tech-colpali]
 integrates_with: [lightrag]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, arXiv 2510.12323, docs tree and GitHub metadata via ungh.cc: 25,854 stars, MIT, push 2026-12-23, Python. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official README, docs and arXiv 2510.12323; independent andrew.ooo review (https://andrew.ooo/posts/rag-anything-hkuds-multimodal-rag-framework) confirms multimodal parsing, dual-graph retrieval and heavy MinerU install. Repo metadata: 25,854 stars, MIT, push 2026-12-23.'
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

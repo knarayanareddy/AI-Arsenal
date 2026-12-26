@@ -28,7 +28,7 @@ alternatives:
   - pydantic-ai-tool
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -45,7 +45,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: guidance-ai/guidance repo (token-level control, regex/CFG/JSON constraints, llguidance engine). Independent: PyShine source tour (https://pyshine.com/guidance) confirms architecture and v0.3.2 state. Limitation confirmed: constraints are weaker on hosted APIs without token access."
 ---
 
 > **TL;DR:** the structured-output entry for Guidance. Microsoft guidance library for controlling and constraining language model generation — the deciding factor is operational cost and what you have to run, not the feature list.

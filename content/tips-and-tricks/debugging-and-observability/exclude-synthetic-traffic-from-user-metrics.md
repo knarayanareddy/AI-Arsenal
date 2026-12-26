@@ -26,8 +26,8 @@ source_url: "https://opentelemetry.io/docs/specs/semconv/resource/deployment-env
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: OpenTelemetry deployment semantic conventions define deployment.environment.name and resource identity attributes. Instrumentation pattern; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenTelemetry deployment semantic conventions. Independent: Honeycomb blog https://www.honeycomb.io/blog/load-testing-with-fidelity confirms tagging synthetic/load-test traffic so it can be excluded from SLIs and user metrics. No hands-on test."
 ---
 
 ## What & Why

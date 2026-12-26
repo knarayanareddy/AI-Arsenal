@@ -34,10 +34,10 @@ downstream_consumers: []
 alternatives: [onnxruntime, openvino, ultralytics]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: Stars (33.9k), MIT, last push 2026-03-25 verified via the GitHub API on 2026-07-08. The repo is a stable reference release (2021 weights); currency lives in successors, which the entry states plainly. Paper is Radford et al. 2021.
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card, Radford et al. 2021 and independent Arcady Oboukhov technical review (https://oboukhov.com/articles/technical-review-clip-visual-embeddings), confirming zero-shot image-text transfer and its data, label and prompt dependencies. Repo is a stable 2021 release; no hands-on run.'
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

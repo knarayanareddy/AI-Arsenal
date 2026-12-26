@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 911
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: semble
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You need exhaustive, deterministic matches (e.g. security audits) where ranked semantic results can miss occurrences"
   - "Your repository is too dynamic for index refreshes or needs exact symbol-level static analysis"
-enrichment_notes: "The README reports approximately 98% fewer tokens than grep-plus-read and benchmark quality near specialized transformers; these are project benchmarks requiring local validation. Draft pending review."
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/docs and independent TimeToBuildBob test (https://timetobuildbob.com/blog/semble-semantic-code-search-agent-tool), confirming local semantic code search for agents. README token-reduction and quality figures remain vendor benchmarks needing local validation.'
 ---
 
 ## Overview

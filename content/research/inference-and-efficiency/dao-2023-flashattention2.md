@@ -16,7 +16,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 2500
+citation_count_approx: 4206
 
 tldr: "Rewrote FlashAttention to cut non-matmul FLOPs, parallelize across sequence length, and partition work better between GPU warps — roughly 2x faster than v1 and reaching 50-73% of A100 peak, the kernel now underpinning most training and long-context serving."
 key_contribution: "Re-engineered the FlashAttention algorithm around GPU execution realities: minimizing expensive non-matmul operations, adding parallelism over the sequence dimension (not just batch/heads), and improving warp-level work partitioning to reduce shared-memory traffic — closing most of the gap to peak GPU throughput for exact attention."
@@ -33,9 +33,10 @@ tags:
   - "attention"
   - "inference"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2307.08691 (ICLR paper); title and abstract match. Independent: OpenAlex W4384648639 (https://openalex.org/W4384648639) records 4,206 citations and matching title. Reproduction and current status retained; no maintainer run."
 ---
 
 ## Overview

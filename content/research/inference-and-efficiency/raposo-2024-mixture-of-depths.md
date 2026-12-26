@@ -20,7 +20,7 @@ practical_applicability: medium
 reproduction_status: not-reproduced
 result_status: current
 has_code: false
-citation_count_approx: 0
+citation_count_approx: 508
 
 tldr: "Lets a Transformer spend different amounts of compute on different tokens by having a per-layer router send only the top-k tokens through the block and the rest skip via residual -- a compute budget set by capacity, not by every token"
 key_contribution: "A method (MoD) where each layer routes a fixed capacity of tokens through its full computation while others bypass via the residual connection, giving a static compute graph with dynamic per-token depth, so the model can match baseline quality using fewer FLOPs per forward pass"
@@ -33,9 +33,10 @@ tags:
   - efficiency
   - inference
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2404.02258 (arXiv preprint); title and abstract match. Independent: OpenAlex W4393967974 (https://openalex.org/W4393967974) records 508 citations and matching title. No official code release; independent reproduction not identified; not-reproduced status retained."
 ---
 
 ## Overview

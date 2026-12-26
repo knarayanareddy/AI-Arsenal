@@ -25,7 +25,7 @@ github_url: https://github.com/openai/evals
 alternatives: []
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -41,8 +41,9 @@ avoid_when:
 version_tracked: null
 verdict: solid-choice
 verdict_rationale: Useful option for evaluation workflows when it matches your stack and cost constraints
-status: active
-enrichment_status: draft
+status: watching
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official openai/evals repo checked (YAML eval registry, Python templates, MIT; maintenance commits only). Independent AI Evals review (https://www.aievals.co/tools/openai-evals) confirms hosted Evals went read-only 2026-10-31 and shut down 2026-11-30; migration guide points to Promptfoo. Hosted service archived; OSS framework usable."
 ---
 
 ## Overview

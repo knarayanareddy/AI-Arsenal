@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [crewai, langgraph]
 integrates_with: []
 corresponding_tool_entry: copilotkit-tool
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 3311
 trending_score: 55
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: copilotkit
@@ -64,7 +64,7 @@ best_for:
 avoid_if:
   - "You need a backend agent runtime; CopilotKit is the presentation and interaction layer, not the planner or tool executor."
   - "Your product is not React/JS-based, or you require a fully self-contained no-JS assistant."
-enrichment_notes: "Official repository, MIT license, and same-day 2026-07-12 activity were reviewed on 2026-07-12. Production fit and protocol stability remain draft pending hands-on integration testing."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (MIT), docs and README; CopilotKit components and AG-UI protocol. Independent: Hokai review (https://hokai.io/hub/tools/copilotkit) tested react-core 1.93.1; notes headless bundle 237.8 KB vs full chat 3.9 MB. No integration test run."
 ---
 
 ## Overview

@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [lmms-eval, evalscope]
 integrates_with: [lmdeploy, vllm]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, docs Quickstart, license page, and ungh metadata (4,528 stars; pushed 2026-12-25) on 2026-12-26. README covers supported modalities, generation-based scoring, judge retirement, and distributed inference; Quickstart supplies install and run.py commands. No benchmark run was performed."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against open-compass/VLMEvalKit README, Quickstart, license and metadata (4,528 stars; push 2026-12-25). Independent: ACM Multimedia 2024 paper https://dl.acm.org/doi/10.1145/3664647.3685520; no benchmark run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

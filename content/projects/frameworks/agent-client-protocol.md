@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [a2a-protocol, ag-ui]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 4,958 stars, pushed 2026-12-26, Apache-2.0, Rust; metadata rechecked via GitHub API. README confirms schema/runtime crates, schema/v1 and schema/v2 artifacts, and stable protocol version 1. No editor or agent integration test run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub README and API (4,958 stars, pushed 2026-12-26, Apache-2.0): schema/runtime crates, v1 stable, v2 preview. Independent: AgentJournal field report (https://agentjournal.dev/blog/agent-gui-acp-measured) measured 643 runs; notes 10.4 s handshake and resume failures. No integration test run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

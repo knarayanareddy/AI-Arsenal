@@ -34,7 +34,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Fast, scriptable repository-to-prompt conversion with templates and token estimates; it prepares context but does not reason about what belongs in the prompt."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "You need an agent that chooses relevant files automatically, because Code2Prompt packages the files you select and leaves retrieval to you."
   - "Your repository is too large for context even after filtering, since the tool estimates tokens but does not compress or summarise source code."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched github.com/mufeedvh/code2prompt and code2prompt.dev on 2026-12-26. MIT; 7,802 stars, pushed 2026-12-25; Rust CLI, Python SDK, MCP server, Handlebars templates, token estimates, git context. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/mufeedvh/code2prompt and code2prompt.dev. MIT; 7,802 stars; pushed 2026-12-25; Rust CLI, Python SDK, MCP server, Handlebars templates, token estimates, git context. Independent: AI Skill Hack design review (https://aiskillhack.com/code2prompt-cli-codebase-to-llm-prompt). No hands-on test."
 corresponding_project_entry: null
 ---
 

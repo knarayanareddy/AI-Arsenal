@@ -31,8 +31,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/citations"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Anthropic Citations docs (2026-12-26): documents sent with citations.enabled return text blocks with citations containing cited_text, document_index, and char/page/block locations; plain text chunked into sentences. No API test run."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Anthropic Citations docs (citations.enabled returns cited_text, document_index, locations) and Simon Willison review (https://simonwillison.net/2025/Jan/24/anthropics-new-citations-api/); API guarantees valid pointers, not claim support. No API test."
 ---
 
 ## What & Why

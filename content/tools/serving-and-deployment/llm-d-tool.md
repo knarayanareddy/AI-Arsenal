@@ -20,8 +20,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-15'
-last_reviewed: '2026-11-15'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: llm-d directly addresses the operational mismatch between generic Kubernetes ingress controllers and LLM-specific serving traits.
 status: active
@@ -35,7 +36,8 @@ avoid_when:
   - Operating single-instance LLM deployments, CPU-only edge workloads, or simple API gateway topologies without complex model parallel scheduling needs.
 github_url: https://github.com/llm-d/llm-d
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: llm-d/llm-d README. Independent: SiliconANGLE, 2026-03-24 (https://siliconangle.com/2026/03/24/red-hat-bets-big-kubernetes-inference-llm-d-kubeconeu), confirms IBM, Red Hat and Google donated llm-d to the CNCF as a Kubernetes inference project. No hands-on test."
 corresponding_project_entry: llm-d
 ---
 
@@ -113,4 +115,7 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-llm-d has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-15 and last reviewed 2026-11-15; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+SiliconANGLE covered the KubeCon Europe 2026 announcement (2026-03-24) that IBM, Red Hat and Google donated llm-d to the CNCF as a sandbox project for distributed Kubernetes inference ([SiliconANGLE](https://siliconangle.com/2026/03/24/red-hat-bets-big-kubernetes-inference-llm-d-kubeconeu)).
+
+---
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

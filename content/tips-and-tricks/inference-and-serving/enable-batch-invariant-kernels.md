@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/stable/features/batch_invariance"
-enrichment_notes: "Checked vLLM Batch Invariance docs (2026-12-26): VLLM_BATCH_INVARIANT=1 makes outputs deterministic and independent of batch size/order; feature is beta; issue #27433 tracks gaps. No hands-on run."
+enrichment_notes: "Checked vLLM Batch Invariance docs and issue #27433 on 2026-12-26: VLLM_BATCH_INVARIANT=1 makes outputs deterministic across batch size/order; feature is beta. Independent Thinking Machines lab note (https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) covers batch-dependent nondeterminism. No hands-on run."
 ---
 
 ## What & Why

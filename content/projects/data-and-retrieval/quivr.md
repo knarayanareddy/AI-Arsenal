@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [ragflow, onyx, anything-llm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, docs.quivr.thevibecompany.co and GitHub metadata via ungh.cc: 39,728 stars, MIT, push 2026-12-21, Go. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official README/docs and independent PromptQuorum review (https://www.promptquorum.com/power-local-llm/quivr-self-hosted-knowledge-assistant-review), which confirms V2 is a Go search-and-alerts engine rather than a chat app. Repo metadata: 39,728 stars, MIT, push 2026-12-21.'
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

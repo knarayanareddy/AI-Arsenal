@@ -20,7 +20,7 @@ github_url: null
 alternatives: [kimi-k2]
 integrates_with: []
 added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -32,8 +32,8 @@ avoid_when:
   - You require an open-weight model you can self-host or fine-tune
   - You need long-term API stability guarantees verified by extensive third-party production use
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Closed-source hosted model entry sourced from a curated newsletter; best_when/avoid_when not yet backed by third-party production usage reports.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: kimi.com and Moonshot model materials. Independent: Artificial Analysis Kimi K2.5 analysis (https://artificialanalysis.ai/articles/kimi-k2-5-everything-you-need-to-know) reports agentic and MMMU-Pro benchmark results and cost. Hosted model; no hands-on run."
 verdict: watching
 verdict_rationale: Major closed-source model from Moonshot AI; compare on benchmarks before adoption
 status: active

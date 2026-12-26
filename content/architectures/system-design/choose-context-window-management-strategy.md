@@ -73,7 +73,7 @@ decision_tree: |
       Size2 -->|"No"| Both["Keep verbatim in-window; combine with light summarization of the rest"]
 
 confidence: "emerging-consensus"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Truncation / Sliding Window"
@@ -104,10 +104,10 @@ common_mistakes:
   - "Reaching for retrieval on small, always-relevant context — the indexing pipeline and retrieval-miss failure mode are pure overhead when the content fits in the window anyway."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -159,4 +159,4 @@ Context-window management is the mechanical layer beneath [Choosing a Memory Sol
 - [Haystack](../../projects/frameworks/haystack.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

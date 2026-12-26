@@ -36,7 +36,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Strong fit for Tyk API-management shops wanting one control plane across REST, GraphQL, MCP and LLM traffic; Core starts at $2,000/month, so smaller teams should compare lighter gateways.
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - Your gateway budget is far below $2,000/month and a smaller open-source proxy covers your use case.
   - You want a hosted-only service with no infrastructure to operate and no API-management platform requirements.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: tyk.io/ai-gateway, tyk.io/pricing, Tyk AI Studio docs and GitHub LICENSE (MPL-2.0 except ee/). Pricing: Community Edition free/open source, Core from $2,000/month billed annually, 48-hour cloud trial, 14-day self-managed trial. Features checked: routing, guardrails, token quotas, semantic cache, OTel. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: tyk.io/ai-gateway, docs and GitHub confirm MPL-2.0 Community Edition, Core from $2,000/mo, AI routing, guardrails, token budgets and MCP gateway. Independent: Agent Gateway Compare (https://agentgatewaycompare.com/products/tyk) checks AI Studio/MCP docs and notes Enterprise pricing is unpublished. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -121,4 +121,4 @@ Start a Tyk Cloud trial or install AI Studio self-managed using the AI Studio in
 
 ## Buzz & Reception
 
-Tyk's site cites Gartner Peer Insights and G2 ratings, while the pricing page describes plan limits; no independent review was independently checked for this draft on 2026-12-26.
+Agent Gateway Compare (2026-12-10) checks Tyk AI Studio and MCP Gateway docs, noting Enterprise pricing and agent registry features are unpublished; Tyk's own site cites Gartner Peer Insights and G2 ratings.

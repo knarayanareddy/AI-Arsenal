@@ -30,9 +30,10 @@ tags:
   - foundational
   - llm
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked NeurIPS 2014 paper and arXiv 1409.3215; independent OpenAlex record confirms 21334 citing works (https://openalex.org/W2130942839). Encoder-decoder and reversing-source claims match the paper."
 ---
 
 ## Overview

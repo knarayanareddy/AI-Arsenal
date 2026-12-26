@@ -35,7 +35,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Open-source orchestration across GPU clouds, Kubernetes and on-prem for dev environments, tasks and services; strong for portable infrastructure-as-code, but it is not a model server.
 status: active
@@ -51,8 +51,8 @@ avoid_when:
   - You want a ready-made model API with autoscaling and token billing; dstack provisions infrastructure and you still operate the model server.
   - Your team only uses one cloud and has no need for a separate orchestration layer or YAML configuration model.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: dstack.ai/docs, quickstart and installation pages; GitHub API reports MPL-2.0, 2,352 stars, pushed 2026-12-26, not archived. Supports fleets, dev environments, tasks and services across GPU clouds, Kubernetes, VMs and bare metal via dstack apply; installs with pip install 'dstack[all]' and runs dstack server. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: dstack.ai/docs; GitHub MPL-2.0. Independent: MakerStack dstack review (https://makerstack.co/reviews/dstack-review) scores 7.3/10: approachable declarative GPU orchestration, smaller ecosystem and weaker cost arbitrage than SkyPilot. Supports fleets, dev envs, tasks, services across clouds/K8s. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -127,4 +127,4 @@ Configure the cloud or Kubernetes backends in `~/.dstack/server/config.yml`, add
 
 ## Buzz & Reception
 
-dstack publishes documentation, case studies and GitHub activity, but no independent benchmark or third-party review was verified for this draft on 2026-12-26.
+dstack publishes documentation, case studies and GitHub activity; MakerStack's independent review scores it 7.3/10. No hands-on test was run here.

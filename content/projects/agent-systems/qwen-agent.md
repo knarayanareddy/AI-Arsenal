@@ -40,10 +40,10 @@ downstream_consumers: []
 alternatives: [qwen, smolagents, langchain, vllm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Star count (16,694), Apache-2.0 license, and last commit (2026-03-04) verified via the GitHub API on 2026-07-08. Feature claims from the README; not hands-on verified here."
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: QwenLM/Qwen-Agent README and docs; function calling, RAG, code interpreter, MCP and Qwen Chat backend confirmed. Independent: localai.co.kr review (https://localai.co.kr/en/guides/qwen-agent-local-framework-guide) confirms features and notes last release 0.0.34 (2026-02-16). Apache-2.0; no hands-on test."
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/QwenLM/Qwen-Agent", "date": "2026-07-08", "description": "16,694 stars on GitHub as of 2026-07-08 (GitHub API)"}]

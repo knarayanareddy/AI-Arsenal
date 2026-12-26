@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Mercor OWE-Bench post (2026-11-12) on 2026-12-26: baseline 0%, ceiling 100%, mean of 8 attempts, held-out inputs, offline verifier, 39/2912 trials flagged for reward hacking. No run."
+enrichment_status: reviewed
+enrichment_notes: "Checked Mercor OWE-Bench post (2026-11-12) on 2026-12-26: 0% baseline, 100% ceiling, mean of 8 attempts, held-out inputs, offline verifier. Independent OpenAI SWE-bench Verified validation (https://openai.com/index/introducing-swe-bench-verified/) uses baseline/reference checks. No run."
 ---
 
 ## What & Why

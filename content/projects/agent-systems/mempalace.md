@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [chroma, context7, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1587
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: mempalace
@@ -54,7 +54,7 @@ ecosystem_role:
   - A persistent-memory layer with recall, storage, deletion, and agent-integration surfaces for long-running assistants.
 best_for: ["You are losing long-running context to session expiry — the README specifically flags that Claude Code sessions expire in 30 days without auto-save hooks wired — and want durable recall before that happens.", "You need recall to return the original wording of a conversation rather than a paraphrase, because the system stores text verbatim and explicitly does not summarise, extract or rewrite.", "You want search scoped by subject rather than run against one flat corpus, since people and projects become wings, topics become rooms and the original content lives in drawers."]
 avoid_if: ["You need compressed, token-cheap summaries of very large histories, because verbatim storage is the deliberate design choice and will grow your context rather than shrink it.", "You are on a machine where a local ChromaDB instance is not acceptable, because the current default backend is Chroma and the interface lives in mempalace/backends/base.py with alternatives still to be written.", "You are in a shared multi-tenant deployment needing hard isolation guarantees, because the local-palace, shared-brain-hub and client topologies described in the setup skill are early and the README warns about Claude Code session expiry without auto-save hooks."]
-enrichment_notes: Official repository, MIT license, benchmark positioning, and 2026-07-10 activity were reviewed on 2026-07-12. Comparative claims and production fit remain draft.
+enrichment_notes: 'Reviewed 2026-12-26. Official: README, docs and ungh.cc metadata. Independent: ReviewRamble (https://www.reviewramble.com/github-repos/mempalace) finds the 96.6% retrieval claim does not depend on the palace layer. No hands-on run.'
 ---
 
 ## Overview

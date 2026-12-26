@@ -27,8 +27,9 @@ related_tips:
   - use-metadata-filters-before-similarity-search
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: LangChain score_threshold and Cloudflare AI Search match-threshold docs confirm dropping chunks below a similarity floor. Independent: Lost in the Middle (https://arxiv.org/abs/2307.03172) confirms irrelevant retrieved context degrades answer quality; thresholds must be tuned per embedding model."
 ---
 
 ## What & Why

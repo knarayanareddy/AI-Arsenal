@@ -33,8 +33,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2502.11371 on 2026-12-26 (title, authors, abstract). KDD 2026 venue per OpenAlex record; no code link on arXiv page. Abstract-level check only; no full-paper reproduction.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2502.11371 abs/HTML, KDD 2026 record. Independent: OpenAlex https://openalex.org/W4407697889 (193 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

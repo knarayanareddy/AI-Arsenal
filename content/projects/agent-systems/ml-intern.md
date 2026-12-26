@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [hugging-face-hub]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 0
 trending_score: 15
 added_date: "2026-07-19"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: archived
 id: ml-intern
@@ -53,7 +53,7 @@ ecosystem_role:
   - "smolagents reference for end-to-end ML workflow automation"
 best_for: ["You are studying how an autonomous ML-engineering agent was structured and want its historical documentation as a reference for agent loop, tool use and model routing.", "You already have a deployment built against the ml-intern CLI and you need to know precisely what was retired and what to migrate to instead.", "You want to understand the Hugging Face Inference Providers and Hub integration pattern the agent used, since the retained docs still describe the token and routing setup."]
 avoid_if: ["You need a working agent, because the README states the hosted web application and the ml-intern CLI have both been retired.", "You need support, bug fixes, or security updates, because the repository is archived and explicitly promises none of those.", "You are evaluating it as a maintained dependency, because the maintainers redirect all users to HuggingChat instead."]
-enrichment_notes: "The agent uses hosted Inference Providers by default and can use local OpenAI-compatible servers; compute billing and sandbox controls are operator concerns. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: repo, README and Hugging Face blog (10,754 stars; Apache-2.0; repo archived). Independent: andrew.ooo review (https://andrew.ooo/posts/ml-intern-huggingface-autonomous-ml-engineer) confirms the post-training workflow and archived status. No hands-on run."
 ---
 
 ## Overview

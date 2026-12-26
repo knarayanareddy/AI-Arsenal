@@ -1,43 +1,57 @@
 ---
 id: deepchecks
-name: "Deepchecks"
+name: Deepchecks
 type: tool
-job: [evaluation, monitoring]
-description: "Testing-first validation for ML models and LLM apps: prebuilt check suites from data integrity to LLM quality"
-url: "https://www.deepchecks.com"
+job:
+  - evaluation
+  - monitoring
+description: 'Testing-first validation for ML models and LLM apps: prebuilt check suites from data integrity to LLM quality'
+url: https://www.deepchecks.com
 cost_model: freemium
-pricing_detail: "AGPL/Apache mixed OSS; LLM evaluation product is commercial SaaS with free tier"
-tags: [evaluation, monitoring, data]
+pricing_detail: AGPL/Apache mixed OSS; LLM evaluation product is commercial SaaS with free tier
+tags:
+  - evaluation
+  - monitoring
+  - data
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "OSS library free; SaaS free tier limited"
+free_tier_limits: OSS library free; SaaS free tier limited
 self_hostable: true
 open_source: true
-source_url: "https://github.com/deepchecks/deepchecks"
-docs_url: "https://docs.deepchecks.com"
-github_url: "https://github.com/deepchecks/deepchecks"
-alternatives: [evidently, ragas-rag-evaluation, deepeval]
+source_url: https://github.com/deepchecks/deepchecks
+docs_url: https://docs.deepchecks.com
+github_url: https://github.com/deepchecks/deepchecks
+alternatives:
+  - evidently
+  - ragas-rag-evaluation
+  - deepeval
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
-audience: [production]
+audience:
+  - production
 best_when:
-  - "You want opinionated, prebuilt validation suites (train-test leakage, drift, integrity) that run like unit tests before deploy"
-  - "Continuous validation of tabular/vision models alongside newer LLM apps under one vendor"
+  - You want opinionated, prebuilt validation suites (train-test leakage, drift, integrity) that run like unit tests before deploy
+  - Continuous validation of tabular/vision models alongside newer LLM apps under one vendor
 avoid_when:
-  - "Your LLM evaluation must be fully open-source — Deepchecks' LLM product is the commercial arm; use Evidently/DeepEval"
-  - "Trace-level agent debugging; this is validation, not observability plumbing"
+  - Your LLM evaluation must be fully open-source — Deepchecks' LLM product is the commercial arm; use Evidently/DeepEval
+  - Trace-level agent debugging; this is validation, not observability plumbing
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (4,032), license, and last push (2025-12-28) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: docs.deepchecks.com and github.com/deepchecks/deepchecks; 4,032 stars, license and last push 2025-12-28 from GitHub API 2026-07-08. Independent DEV review: https://dev.to/emmanuelthecoder/a-ml-engineer-review-on-deepchecks-llm-evaluation-solution-1782 — LLM eval workflow. No hands-on test.'
 verdict: solid-choice
-verdict_rationale: "Strong testing-mindset framework for classic ML; its LLM story is commercial, where open rivals are closing fast"
+verdict_rationale: Strong testing-mindset framework for classic ML; its LLM story is commercial, where open rivals are closing fast
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/deepchecks/deepchecks", "date": "2026-07-08", "description": "4,032 stars on GitHub as of 2026-07-08 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/deepchecks/deepchecks
+    date: '2026-07-08'
+    description: 4,032 stars on GitHub as of 2026-07-08 (GitHub API)
 ---
 
 ## Overview

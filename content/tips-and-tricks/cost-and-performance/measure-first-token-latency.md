@@ -25,8 +25,9 @@ related_tips:
   - measure-queue-time-separately
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: vLLM per-request metrics separate time_to_first_token_ms from generation_time_ms; AWS Well-Architected lens recommends separate pipeline and model TTFT metrics. Distinct tracking confirmed; no benchmark. https://docs.vllm.ai/en/latest/features/per_request_metrics https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf02-bp04.html"
 ---
 
 ## What & Why

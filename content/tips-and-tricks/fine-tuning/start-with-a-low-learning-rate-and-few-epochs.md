@@ -26,8 +26,9 @@ related_tips:
   - evaluate-checkpoints-on-task-metrics-not-loss
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against Sebastian Raschka's practical LoRA fine-tuning guide (https://magazine.sebastianraschka.com/p/practical-tips-for-finetuning-llms) and Hugging Face PEFT LoRA docs (https://huggingface.co/docs/peft/conceptual_guides/lora). Sources support conservative learning rates and few epochs; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

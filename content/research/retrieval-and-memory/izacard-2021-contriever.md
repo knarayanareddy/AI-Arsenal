@@ -22,7 +22,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 1500
+citation_count_approx: 2108
 
 tldr: "Trained a competitive dense retriever with no labeled query-document pairs, using contrastive learning over automatically-constructed positive pairs — strong zero-shot retrieval and a much better fine-tuning starting point than BM25 or random init."
 key_contribution: "Showed dense retrievers can be pretrained purely unsupervised via contrastive learning (independent cropping / inverse cloze-style positives, MoCo-style negatives), matching or beating BM25 zero-shot and transferring well across domains — removing the labeled-data bottleneck that had made dense retrieval brittle out-of-domain."
@@ -36,9 +36,10 @@ tags:
   - "embeddings"
   - "retrieval"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2112.09118 (arXiv preprint); title and abstract match. Independent: OpenAlex W4320813768 (https://openalex.org/W4320813768) records 2,108 citations and matching title. Reproduction and current status retained; no maintainer run."
 ---
 
 ## Overview

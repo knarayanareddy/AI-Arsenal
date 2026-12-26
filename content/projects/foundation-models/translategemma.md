@@ -38,10 +38,10 @@ downstream_consumers: []
 alternatives: [gemma-3]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: Limited independent third-party coverage found beyond the model's own description; architecture claims (built on Gemma 3, 55-language support) are consistent with Google's Gemma 3 technical report lineage but the translation-specific fine-tuning details have not been independently verified against a technical report or paper.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: google-deepmind/gemma repo and TranslateGemma model cards (4B/12B/27B, Gemma 3 base, 55 languages). Independent: InfoQ (https://www.infoq.com/news/2026/01/google-translategemma-models) confirms sizes, WMT24++ claims and ~500 extra pairs not fully evaluated. No model run."
 added_date: "2026-06-14"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

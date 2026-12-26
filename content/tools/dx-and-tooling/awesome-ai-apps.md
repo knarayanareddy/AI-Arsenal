@@ -21,11 +21,12 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-05'
-last_reviewed: '2026-11-05'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: An exceptional collection of end-to-end runnable AI applications that bridge the gap between high-level framework documentation and production implementation patterns, particularly for multi-agent…
 status: active
+reviewed_by: ai-assisted
 phase: dx-and-tooling
 audience:
   - prototype
@@ -38,7 +39,8 @@ avoid_when:
 alternatives: [langchain-tool, llama-index, crewai]
 github_url: https://github.com/Arindam200/awesome-ai-apps
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked GitHub repo and independent Early Signal profile (https://earlysignal.news/s/arindam200-awesome-ai-apps). Confirms 144 runnable LLM app examples across RAG, agents, voice, MCP and fine-tuning, MIT licence, active maintenance, and no single package/API."
 ---
 
 ## Overview

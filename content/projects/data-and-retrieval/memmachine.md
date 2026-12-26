@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [mem-os, hindsight, supermemory]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, docs.memmachine.ai and GitHub metadata via ungh.cc: 3,102 stars, Apache-2.0, push 2026-12-24, Python. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against MemMachine/MemMachine README, docs and metadata (3,102 stars; push 2026-12-24). Independent: AI Memory Benchmark (https://aimemorybenchmark.com/systems/memmachine); benchmark results are self-reported; no hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

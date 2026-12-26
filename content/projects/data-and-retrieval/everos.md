@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [openviking, hindsight, mem-os]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, docs.evermind.ai and GitHub metadata via ungh.cc: 14,209 stars, Apache-2.0, push 2026-12-25, Python. Benchmarks are project-reported; no independent reproduction verified."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against EverMind-AI/EverOS README, docs and metadata (14,209 stars; push 2026-12-25). Independent: AI Memory Benchmark (https://aimemorybenchmark.com/systems/everos); benchmark scores are self-reported and one LoCoMo run was disputed; no hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

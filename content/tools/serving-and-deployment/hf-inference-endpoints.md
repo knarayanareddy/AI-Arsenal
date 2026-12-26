@@ -32,7 +32,7 @@ alternatives:
   - replicate
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -49,7 +49,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Hugging Face Inference Endpoints docs. Independent: scored.tools review, 2026-10-28 (https://scored.tools/blog/hugging-face-inference-endpoints-review-2026), confirms one-click dedicated endpoints, supported engines (vLLM/SGLang/TGI) and per-GPU-hour pricing premium."
 ---
 
 > **TL;DR:** Hugging Face Inference Endpoints covers the deployment, production-serving leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.
@@ -117,8 +118,7 @@ Follow the official documentation at https://huggingface.co/docs/inference-endpo
 
 ## Buzz & Reception
 
-- Included because this tool appears in current AI engineering tool comparisons for deployment, production-serving.
+scored.tools' Inference Endpoints review (2026-10-28) says deploying Hub models is easy and well documented, with vLLM, SGLang, llama.cpp, TGI or TEI support, but charges a premium GPU-hour markup ([scored.tools](https://scored.tools/blog/hugging-face-inference-endpoints-review-2026)).
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
-
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

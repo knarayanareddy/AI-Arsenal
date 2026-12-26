@@ -24,8 +24,9 @@ related_tips:
   - store-prompt-version-in-every-trace
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. OpenTelemetry Logs Data Model (https://opentelemetry.io/docs/specs/otel/logs/data-model/) and Langfuse trace best practices (https://langfuse.com/docs/observability/best-practices) confirm logs should carry IDs and attributes, not copied source metadata; ID lookup depends on source retention. Community-reported; no production benchmark."
 ---
 
 ## What & Why

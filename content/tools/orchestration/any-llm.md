@@ -20,7 +20,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-21'
-last_reviewed: '2026-11-21'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: solid-choice
 verdict_rationale: any-llm provides a clean, minimal abstraction layer designed to unblock local vs. cloud provider switching without forcing developers to adopt heavyweight framework dependencies like LangChain or…
@@ -35,7 +35,9 @@ avoid_when:
 alternatives: [langchain-tool]
 github_url: https://github.com/mozilla-ai/any-llm
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: mozilla-ai/any-llm repo and docs. Independent: heise online (https://www.heise.de/en/news/One-API-for-all-Mozilla-ends-LLM-chaos-11069204.html) confirms stable Python unified provider API, async clients, and optional gateway. Thin SDK with no proxy."
 ---
 
 ## Overview

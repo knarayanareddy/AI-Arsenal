@@ -29,8 +29,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engine
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Claude prompting best practices (2026-12-26): use 3-5 relevant, diverse, structured examples and wrap them in example tags. No benchmark run; guidance is documentation, not a measured local result."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Claude prompting best practices and GPT-3 paper (https://arxiv.org/abs/2005.14165): 3-5 relevant, diverse, structured examples improve few-shot performance; wrap them in example tags. No local benchmark."
 ---
 
 ## What & Why

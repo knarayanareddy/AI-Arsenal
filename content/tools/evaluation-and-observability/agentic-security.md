@@ -27,7 +27,7 @@ alternatives:
 - pyrit
 integrates_with: []
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -37,9 +37,8 @@ audience:
 best_when: ["You are shipping an LLM feature and need a repeatable adversarial test against your own endpoint before release, rather than manual probing that depends on whoever happens to be available.", "You want the same scanner against a self-hosted model, because the integration is a plain HTTP request template with the prompt substituted in, which is the shape most inference servers expose.", "You need multimodal coverage, because the scanner includes image and audio probes alongside text rather than treating the model as a text-only target."]
 avoid_when: ["You need a hard security guarantee rather than evidence of risk, because a fuzzing pass tells you what a particular suite found today and says nothing about attacks it does not contain.", "You cannot afford unbounded scanning spend, because the tool is explicitly budget-driven and will keep issuing calls until the budget or the failure threshold is reached.", "You need an actively maintained enterprise product with a response process, because this is a compact Apache-licensed scanner whose recorded last commit trails the actively-developed entries in this batch by a wide margin."]
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/msoedov/agentic_security and agentic-security.vercel.app. Apache-2.0; 2,099 stars; pushed 2026-12-26; CLI agesec and web UI for jailbreak, prompt injection, MCP and data-leak scans. Independent: AI PatchLab scan (https://elfrost.github.io/ai-patchlab/scans/msoedov-agentic-security.html) found 2 issues, both fixed. No hands-on test."
 verdict: solid-choice
 verdict_rationale: A focused open scanner for agent-specific attack paths that complements
   model red-team suites

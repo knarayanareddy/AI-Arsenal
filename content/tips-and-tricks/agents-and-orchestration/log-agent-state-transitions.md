@@ -27,8 +27,9 @@ related_tips:
   - trace-tool-inputs-and-outputs
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked OpenTelemetry GenAI observability guidance (https://opentelemetry.io/blog/2026/genai-observability) and GenAI semantic conventions; traces capture agent, model, and tool spans with inputs and results. Confirms structured per-step events; community-reported."
 ---
 
 ## What & Why
@@ -57,4 +58,4 @@ Emit one structured log event per step containing the agent's stated reasoning, 
 
 ## Verification
 
-Community-reported: structured per-step logging is a widely recommended agent-observability practice, though this entry has not yet been independently verified against a named production system — flagged `enrichment_status: draft` pending stronger evidence.
+Community-reported: structured per-step logging is a widely recommended agent-observability practice. Reviewed 2026-12-26 against OpenTelemetry GenAI observability guidance and semantic conventions; no named production system was measured here.

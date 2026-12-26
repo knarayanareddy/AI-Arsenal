@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [khoj, open-webui]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 2073
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: nanobot
@@ -53,7 +53,7 @@ ecosystem_role:
   - "Approachable alternative to heavyweight agent orchestration platforms"
 best_for: ["You want one personal agent reachable from Telegram, Discord, Slack, WeChat, Email and a browser at the same time, and you would rather run it yourself than rent a hosted assistant.", "You are building on top of a small agent core and want an OpenAI-compatible API surface plus MCP tool support without adopting a heavy framework.", "You need long-horizon scheduled goals and cron-driven automation running against a local or hosted model of your choosing."]
 avoid_if: ["You need a battle-tested framework with a large ecosystem behind it, because nanobot's differentiator is a small readable core rather than a broad integration surface.", "You cannot operate a long-running service, because the runtime is designed to be deployed and left running across channels and web clients.", "Your accuracy depends on a very specific agent architecture, because the framework is a general runtime with delegation and tools rather than a typed state machine."]
-enrichment_notes: "The README and metadata identify an actively developed lightweight project; integrations, model providers, and security posture should still be reviewed before production. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: README, docs and ungh.cc metadata (50,720 stars; MIT; repo active). Independent: Rank Agents review (https://rankagents.app/blog/nanobot-review) notes model and access setup stay with the operator and setup effort is real. No hands-on install."
 ---
 
 ## Overview

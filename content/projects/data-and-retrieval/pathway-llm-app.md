@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 0
 trending_score: 15
 added_date: '2026-07-11'
-last_reviewed: "2026-10-24"
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: pathway-llm-app
@@ -65,7 +65,7 @@ best_for:
 avoid_if:
   - You only need a static document index or a small batch RAG script.
   - You cannot define source permissions, connector failure behavior, cost limits, and stale-data SLOs.
-enrichment_notes: Official repository, MIT license, live-source scope, and 2026-07-05 activity were reviewed on 2026-07-12. Template production fit remains workload-specific.
+enrichment_notes: 'Reviewed 2026-12-26 against the official serviette repo and docs (formerly Pathway llm-app); independent Hosted Software review (https://hostedsoftware.org/tools/serviette) confirms no-code RAG server, live indexing, MIT license and 8 vector databases. Production fit stays workload-specific.'
 ---
 
 ## Overview

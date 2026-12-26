@@ -25,8 +25,9 @@ related_tips:
   - version-datasets-and-adapters-together
 added_date: "2026-07-07"
 added_by: maintainer
-last_reviewed: "2026-07-07"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the LoRA paper (https://arxiv.org/abs/2106.09685) and Hugging Face PEFT LoRA docs (https://huggingface.co/docs/peft/conceptual_guides/lora). Both support parameter-efficient adapters as a cheaper first step before full fine-tuning; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

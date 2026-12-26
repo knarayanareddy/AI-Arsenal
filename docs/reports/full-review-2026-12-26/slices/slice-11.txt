@@ -1,0 +1,21 @@
+# slice-11 (no-notes, 20 files)
+content/tips-and-tricks/agents-and-orchestration/checkpoint-agent-state-after-each-tool-call.md
+content/tips-and-tricks/agents-and-orchestration/compact-tool-outputs-before-adding-to-context.md
+content/tips-and-tricks/agents-and-orchestration/define-fallbacks-for-tool-failures.md
+content/tips-and-tricks/agents-and-orchestration/detect-repeated-tool-calls.md
+content/tips-and-tricks/agents-and-orchestration/give-the-agent-a-scratchpad-for-intermediate-results.md
+content/tips-and-tricks/agents-and-orchestration/log-agent-state-transitions.md
+content/tips-and-tricks/agents-and-orchestration/make-tools-idempotent-so-retries-are-safe.md
+content/tips-and-tricks/agents-and-orchestration/return-structured-errors-from-tools-so-the-agent-can-recover.md
+content/tips-and-tricks/agents-and-orchestration/sandbox-code-execution-tools.md
+content/tips-and-tricks/agents-and-orchestration/sandbox-model-generated-code-execution.md
+content/tips-and-tricks/agents-and-orchestration/separate-planner-and-executor-permissions.md
+content/tips-and-tricks/agents-and-orchestration/set-a-token-and-cost-budget-per-agent-run.md
+content/tips-and-tricks/agents-and-orchestration/set-wall-clock-timeouts-for-agent-runs.md
+content/tips-and-tricks/agents-and-orchestration/summarize-long-running-agent-state.md
+content/tips-and-tricks/agents-and-orchestration/validate-tool-arguments-server-side-before-execution.md
+content/tips-and-tricks/agents-and-orchestration/verify-tool-side-effects-instead-of-trusting-the-response.md
+content/tips-and-tricks/agents-and-orchestration/write-tool-descriptions-for-the-model-not-the-codebase.md
+content/tips-and-tricks/cost-and-performance/batch-embedding-requests-during-ingestion.md
+content/tips-and-tricks/cost-and-performance/cache-embeddings-by-content-hash.md
+content/tips-and-tricks/cost-and-performance/cache-stable-system-prompts.md

@@ -33,7 +33,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Unusually cheap crawl and search endpoints with markdown output; young product, and complex targets may need the paid browser tier."
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - "You need to automate social networks or logged-in multi-account workflows; the pricing page lists those as unsupported."
   - "You need a vendor with a long enterprise track record or self-hosted core; Spider is a hosted service with pay-as-you-go and unlimited plans."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified spider.cloud/pricing and spider.cloud/docs on 2026-12-26: endpoints, pricing, plan limits, keyless access, and curl example. No live scrape or crawl test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against spider.cloud/pricing and docs; independent scrapingbench 40-task test (https://www.scrapingbench.com/blog/best-web-scraping-apis) measured 37/40 successful scrape tasks at 0.88 cents each. Endpoints and pricing checked; no live crawl test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

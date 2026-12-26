@@ -26,7 +26,7 @@ github_url: https://github.com/BerriAI/litellm
 alternatives: []
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -43,7 +43,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for production-serving, prompt-management workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: litellm.ai docs and BerriAI/litellm README. Independent: saas.pet review after 8 days of production use, 2026-07-30 (https://saas.pet/reviews/litellm-review), confirms OpenAI-compatible gateway over 100+ providers, spend tracking and self-hosted operation."
 ---
 
 ## Overview
@@ -104,8 +105,7 @@ Requests are made against LiteLLM's unified API; it translates them into the tar
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+saas.pet tested LiteLLM for 8 days in front of four production workloads (2026-07-30), rating it 4.5/5 for its unified API over 100+ providers and cost tracking ([saas.pet](https://saas.pet/reviews/litellm-review)).
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
-
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

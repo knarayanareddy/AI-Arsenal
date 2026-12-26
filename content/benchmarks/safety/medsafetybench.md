@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [harmbench, trustllm]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub README, NeurIPS 2024 paper PDF and arXiv 2403.03744. Confirmed 1,800 demonstrations, 900/900 split, V2 Oct 2024 and five-point harmfulness score. No run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against GitHub README, NeurIPS 2024 paper PDF and arXiv 2403.03744. Confirmed 1,800 demonstrations, 900/900 split, V2 Oct 2024 and five-point harmfulness score. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/medsafetybench)."
 tags: [evaluation, security, llm]
 ---
 

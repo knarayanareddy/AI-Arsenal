@@ -1,0 +1,21 @@
+# slice-19 (no-notes, 20 files)
+content/tools/dx-and-tooling/langfuse-prompts.md
+content/tools/dx-and-tooling/langsmith-hub.md
+content/tools/dx-and-tooling/ml-engineering.md
+content/tools/dx-and-tooling/rtk.md
+content/tools/dx-and-tooling/streamlit.md
+content/tools/dx-and-tooling/zerostack.md
+content/tools/evaluation-and-observability/garak.md
+content/tools/evaluation-and-observability/giskard.md
+content/tools/evaluation-and-observability/guardrails-ai.md
+content/tools/evaluation-and-observability/gym.md
+content/tools/evaluation-and-observability/humanloop.md
+content/tools/evaluation-and-observability/inspect-ai.md
+content/tools/evaluation-and-observability/langsmith.md
+content/tools/evaluation-and-observability/llamaguard.md
+content/tools/evaluation-and-observability/llm-guard.md
+content/tools/evaluation-and-observability/lm-evaluation-harness.md
+content/tools/evaluation-and-observability/nemo-guardrails.md
+content/tools/evaluation-and-observability/nvidia-gpu-exporter.md
+content/tools/evaluation-and-observability/openai-evals.md
+content/tools/evaluation-and-observability/promptfoo.md

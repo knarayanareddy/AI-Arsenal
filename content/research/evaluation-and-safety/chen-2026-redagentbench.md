@@ -34,8 +34,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2608.10669 (abstract and conclusion) on 2026-12-26. Full HTML checked; no official REDAgentBench code repository was linked in the arXiv record."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2608.10669 (abstract and conclusion) on 2026-12-26. Full HTML checked; no official REDAgentBench code repository was linked in the arXiv record. Independent: OpenAlex record https://openalex.org/W7202257196 lists 10 citations; title matched."
 ---
 
 ## Overview

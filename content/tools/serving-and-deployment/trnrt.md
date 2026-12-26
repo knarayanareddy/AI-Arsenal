@@ -19,7 +19,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-20'
-last_reviewed: '2026-11-20'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: watching
 verdict_rationale: trnrt fills a critical gap in the AWS Trainium ecosystem by providing an open-source, highly optimized serving runtime built directly on Neuron Kernel Interface (NKI) megakernels.
@@ -28,13 +28,15 @@ phase: serving-and-deployment
 audience:
   - prototype
 best_when:
-  - Deploying open-weights LLMs (such as GLM or Llama series) directly on AWS Trainium (Trn1/Trn2) instances where high-throughput, low-latency, and custom hardware kernel optimizations via NKI are required without paying third-party SaaS margins.
+  - Deploying supported open-weights LLMs (currently GLM-5.3-Flash, with Qwen3.8-27B preview) on AWS Trainium2 (trn2.48xlarge) instances where high-throughput, low-latency, and custom hardware kernel optimizations via NKI are required without paying third-party SaaS margins.
 avoid_when:
   - Operating exclusively on NVIDIA CUDA or AMD ROCm hardware, or when deploying standard models on AWS Inferentia (Inf2) where pre-compiled AWS Neuron Core runtime graphs (via vLLM-Neuron or standard HuggingFace Optimum Neuron) meet latency SLAs without needing NKI kernel customization.
 alternatives: [vllm-tool, nvidia-tensorrt, tensorrt-llm]
 github_url: https://github.com/RunanywhereAI/trnrt
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official repo (Apache-2.0, 1,658 stars, pushed 2026-12-23): GLM-5.3-Flash on trn2.48xlarge, NKI megakernels, 1M context, OpenAI API. Independent PromptFission (https://promptfission.com/posts/trnrt-llm-inference-engine-aws-trainium) confirms kernel design and notes the attention shortcut is not exact. No hands-on test."
+reviewed_by: ai-assisted
 ---
 
 ## Overview

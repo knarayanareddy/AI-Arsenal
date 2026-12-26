@@ -25,8 +25,8 @@ source_url: "https://platform.openai.com/docs/guides/rate-limits"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: OpenAI rate-limits guide documents exponential backoff, max_retries, Retry-After/retry-after-ms, and x-should-retry. Pattern; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI rate-limits guide (backoff, max_retries, Retry-After, x-should-retry). Independent: AWS exponential backoff and jitter analysis https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/ confirms jitter reduces synchronized retries. No hands-on test."
 ---
 
 ## What & Why

@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [agentharm, agentdojo, toolemu]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the SafeAgentBench project page, GitHub README, Hugging Face dataset card and arXiv 2412.13178. Checked 750-task split, 10 hazards and SafeAgentEnv details; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the SafeAgentBench project page, GitHub README, Hugging Face dataset card and arXiv 2412.13178. Checked 750-task split, 10 hazards and SafeAgentEnv details; Independent OpenAlex citation record (236 citations): https://openalex.org/W4405562840. No run."
 tags: [evaluation, security, agents, tool-use]
 ---
 

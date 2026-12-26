@@ -44,10 +44,10 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Star count (29,172), Apache-2.0 license, and last commit (2026-04-09) verified via the GitHub API on 2026-07-08. Capability claims from the paper/README; not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: hpcaitech/Open-Sora README and arXiv:2412.20404. Independent: Hugging Face Papers community page (https://huggingface.co/papers/2412.20404) indexes the report; capability claims come from the paper/README. Last commit 2026-04-09 is stale; no hands-on run."
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/hpcaitech/Open-Sora", "date": "2026-07-08", "description": "29,172 stars on GitHub as of 2026-07-08 (GitHub API)"}]

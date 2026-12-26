@@ -20,7 +20,7 @@ practical_applicability: medium
 reproduction_status: not-reproduced
 result_status: current
 has_code: false
-citation_count_approx: 0
+citation_count_approx: 3
 tldr: "Uses document- and token-level confidence to suppress conflicting retrieved evidence during training-free RAG decoding."
 key_contribution: "Introduces DCCD and the DRQA conflict benchmark, targeting disagreement among retrieved documents rather than only conflict between model memory and retrieved context."
 superseded_by: null
@@ -35,9 +35,10 @@ tags:
   - research
   - llm
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2607.00570 v2 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W7167132589 reports 3 citations. Confirmed multi-document RAG contrastive decoding scope; no independent replication recorded."
 ---
 
 ## Overview

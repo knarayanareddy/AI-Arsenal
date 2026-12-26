@@ -27,8 +27,9 @@ related_tips:
   - measure-retrieval-recall-before-answer-quality
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI embeddings guide and Qdrant metric docs recommend cosine for their text models. Independent: Weaviate distance-metric analysis (https://weaviate.io/blog/distance-metrics-in-vector-search) confirms matching the model's training metric; cosine and dot product agree only for unit-normalized vectors, so mismatches silently degrade ranking."
 ---
 
 ## What & Why

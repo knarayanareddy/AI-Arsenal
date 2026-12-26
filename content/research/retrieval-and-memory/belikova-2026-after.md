@@ -20,7 +20,7 @@ venue_url: https://arxiv.org/abs/2606.23127
 practical_applicability: high
 reproduction_status: not-reproduced
 result_status: current
-citation_count_approx: 0
+citation_count_approx: 21
 has_code: false
 tldr: "Introduces AFTER, a 382-task benchmark for testing whether procedural skills learned by agents transfer across tasks, roles, and model backbones."
 key_contribution: "Separates local improvement from cross-task, cross-role, and cross-model transfer, showing that multi-model execution traces can produce more portable skills than single-model traces in the reported study."
@@ -36,9 +36,10 @@ tags:
   - research
   - tool-use
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2606.23127 (arXiv preprint); title and abstract match. Independent: OpenAlex W7165652918 (https://openalex.org/W7165652918) records 21 citations and matching title. Preprint; no independent reproduction identified; not-reproduced status retained."
 ---
 
 ## Overview

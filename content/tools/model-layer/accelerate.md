@@ -20,7 +20,7 @@ github_url: "https://github.com/huggingface/accelerate"
 alternatives: [torchtune, megatron-lm]
 integrates_with: [peft, axolotl]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -31,7 +31,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The de facto distribution layer under the Hugging Face training stack; the right abstraction when you own the training loop
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: huggingface/accelerate repo and docs (Accelerator, prepare, mixed precision). Independent: The Agent Post review (https://theagentpost.co/posts/huggingface-accelerate-review) confirms the thin PyTorch-loop wrapper across CPU/GPU/TPU. Kept limitation: DeepSpeed/FSDP/Megatron integrations remain experimental."
 ---
 
 ## Overview

@@ -25,8 +25,8 @@ source_url: "https://docs.litellm.ai/docs/proxy/budgets"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: LiteLLM budgets docs describe per-key/team/user USD caps checked before provider calls, with 422 budget_exceeded and /key/generate max_budget. Pattern; no hands-on proxy test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: LiteLLM budgets docs describe pre-call checks and 422 budget_exceeded. Independent: Portkey budget/rate-limit docs https://docs.portkey.ai/docs/product/administration/enforce-budget-and-rate-limit confirm per-key USD caps block further usage. No hands-on proxy test."
 ---
 
 ## What & Why

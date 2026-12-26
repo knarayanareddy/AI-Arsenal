@@ -88,7 +88,7 @@ decision_tree: |
       Para -->|"No"| Done["Stop — further caching layers won't pay for themselves"]
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Provider Prompt Caching"
@@ -123,10 +123,10 @@ common_mistakes:
   - "Deploying semantic caching without a labeled threshold-calibration set, then discovering the false-hit rate in production through user complaints rather than measurement."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -181,4 +181,4 @@ Caching strategy is downstream of [Choosing a Deployment Target](./choose-deploy
 - [Helicone](../../projects/benchmarks-and-evals/helicone.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

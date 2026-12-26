@@ -27,8 +27,9 @@ related_tips:
   - require-human-approval-for-irreversible-actions
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. OWASP LLM06:2025 Excessive Agency (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) confirms least-privilege tool allowlists and execution-layer enforcement. Community-reported; no production trace run."
 ---
 
 ## What & Why
@@ -57,4 +58,4 @@ Enforce the allowlist at the tool-execution layer (the function that actually di
 
 ## Verification
 
-Community-reported: tool-scoping-per-role is a commonly recommended pattern in multi-agent security discussions, though this specific entry has not yet been independently verified in a named production deployment — flagged `enrichment_status: draft` pending a stronger evidence source.
+Community-reported: tool-scoping-per-role is a commonly recommended pattern in multi-agent security discussions, supported by OWASP guidance on least privilege and excessive agency; no named production deployment was measured in this review. Reviewed 2026-12-26.

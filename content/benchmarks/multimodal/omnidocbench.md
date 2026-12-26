@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [chartqa, mmbench, mmmu]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the OmniDocBench GitHub README, Hugging Face dataset card, OpenDataLab site, CVPR 2025 paper, and arXiv:2412.07626. Checked dataset, leaderboard, and code URLs; v1.6 page count from dataset card; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the OmniDocBench GitHub README, Hugging Face dataset card, OpenDataLab site, CVPR 2025 paper, and arXiv:2412.07626. Checked dataset, leaderboard, and code URLs; v1.6 page count from dataset card; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/omnidocbench)."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 

@@ -33,7 +33,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Simple serverless platform for containers, APIs and GPU inference with scale-to-zero; no free compute tier and the move to Mistral AI are reasons to check long-term fit before standardizing.
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - You need a free compute tier; paid plans begin at $29/month plus usage.
   - You need Kubernetes-level control, custom GPU scheduling or a fully self-hosted platform.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: koyeb.com/pricing and koyeb.com/docs. Banner states Koyeb is joining Mistral AI. Plans: Pro $29/mo + compute, Scale $299/mo + compute, Enterprise from $1,000/mo. GPU A100 $1.60/hr, H100 $2.50/hr; per-second billing, autoscaling, scale-to-zero, Git/Docker deploy, Terraform/Pulumi, sandboxes. No free compute tier shown. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: koyeb.com/pricing and docs; banner states joining Mistral AI. Independent: DevShot Koyeb review (https://devshot.co/reviews/koyeb-review) confirms per-second billing and $29/mo Pro floor for new users, H100 $2.50/hr, scale-to-zero. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -118,4 +118,4 @@ Create a Koyeb account and a project, then create a service from a Git repositor
 
 ## Buzz & Reception
 
-Koyeb's pricing page states that it is joining Mistral AI; no independent benchmark or third-party review was verified for this draft on 2026-12-26.
+Koyeb's pricing page states that it is joining Mistral AI; DevShot's independent review confirms per-second billing and the Pro plan floor. No hands-on test was run here.

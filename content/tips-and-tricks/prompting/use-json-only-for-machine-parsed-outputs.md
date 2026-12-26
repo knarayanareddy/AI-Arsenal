@@ -24,8 +24,9 @@ related_tips:
   - use-json-schema-for-outputs
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI Structured Outputs guide. Independent: Tam et al., EMNLP 2024 format-restriction study (https://arxiv.org/abs/2408.02442) confirms JSON constraints can reduce free-form reasoning quality; reserve JSON for parsed outputs."
 ---
 
 ## What & Why

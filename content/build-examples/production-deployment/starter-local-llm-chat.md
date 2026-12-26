@@ -14,7 +14,7 @@ repo_url: null
 demo_url: null
 added_date: "2026-06-14"
 added_by: "maintainer"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-26"
 status: "active"
 phase: "production-deployment"
 build_status: "untested"
@@ -24,8 +24,8 @@ prerequisites:
   - "Docker and Docker Compose installed"
   - "Enough RAM/VRAM for the model you choose (8GB+ system RAM for a 7-8B quantized model as a rough floor)"
   - "No GPU required, but generation will be slow on CPU-only hardware for anything larger than a small quantized model"
-enrichment_status: "draft"
-enrichment_notes: "Reclassified from rag-systems/agent-systems during the build-examples-vertical audit: this build has no custom application logic, just two connected services, so it lives under production-deployment. docker-compose.yaml below was fetched directly from open-webui/open-webui's current main branch (not fabricated). The full stack was NOT executed end-to-end here (no Docker daemon in this sandbox) -- build_status is honestly untested until a maintainer runs it on real hardware."
+enrichment_status: "reviewed"
+enrichment_notes: "Reviewed 2026-12-26. Official: open-webui/open-webui main-branch compose file (not fabricated) plus Ollama and Open WebUI docs. Independent: TheLocalBench guide to Ollama with Open WebUI in one Compose file (https://thelocalbench.com/guides/ollama-docker, 2026-12-25). Confirmed service names, OLLAMA_BASE_URL and volume layout; the stack was not executed end-to-end, so build_status remains untested."
 ---
 
 ## What You're Building
@@ -153,4 +153,4 @@ Once this works, natural next steps are adding a local vector store (Chroma or L
 - Tip: [Start With a Smaller Quantized Model](../../tips-and-tricks/inference-and-serving/start-with-a-smaller-quantized-model.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-26*

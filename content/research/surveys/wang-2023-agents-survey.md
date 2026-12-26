@@ -28,7 +28,7 @@ practical_applicability: high
 reproduction_status: no-code
 result_status: current
 has_code: true
-citation_count_approx: 2500
+citation_count_approx: 6611
 
 tldr: "The reference taxonomy for LLM agents: a unified four-module framework — profile, memory, planning, action — that organizes agent construction, applications, and evaluation; the profiling/memory/planning/action vocabulary most agent frameworks now use"
 key_contribution: "Proposed the unified agent-architecture decomposition (profiling module, memory module, planning module, action module) and systematically mapped the field's construction strategies, capability-acquisition approaches, applications, and evaluation methods onto it — the organizing frame for agent-system design discussions since"
@@ -41,9 +41,10 @@ tags:
   - "planning"
   - "memory"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2308.11432 v7 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W4393065402 reports 6,611 citations. Confirmed four-module LLM-agent survey scope and published DOI; abstract-level check only."
 ---
 
 ## Overview
@@ -93,4 +94,4 @@ Provides the organizing frame for this catalog's agent coverage: the systems in 
 - [Venue](https://link.springer.com/article/10.1007/s11704-024-40231-1)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by @maintainer; metadata checked via arXiv and OpenAlex.*

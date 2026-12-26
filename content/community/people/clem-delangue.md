@@ -13,9 +13,10 @@ channels:
     url: https://huggingface.co/clem
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: official Hugging Face profile and company about page plus Wikipedia entry (https://en.wikipedia.org/wiki/Hugging_Face) confirmed cofounder/CEO role, Datasets and Transformers work, and open-data advocacy context."
 ---
 
 ## Overview

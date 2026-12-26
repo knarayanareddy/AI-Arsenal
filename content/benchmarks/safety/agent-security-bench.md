@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [toolsword, mcp-security-bench, injecagent, agentdojo]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the ASB GitHub README, project page and ICLR 2025 paper abstract (arXiv 2410.02644). Confirmed 10 scenarios, 400+ tools, attack families and run commands. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the ASB GitHub README, project page and ICLR 2025 paper abstract (arXiv 2410.02644). Confirmed 10 scenarios, 400+ tools, attack families and run commands. No hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/agent-security-bench)."
 tags: [evaluation, security, agents, tool-use]
 ---
 

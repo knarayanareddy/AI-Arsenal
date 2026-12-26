@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 533
 trending_score: 55
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: tesseract-js
@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - "You need maximum throughput on large batches, where native Tesseract or GPU models are faster"
   - "Your documents need advanced layout/table understanding beyond Tesseract's capabilities"
-enrichment_notes: "Repository, Apache-2.0 license, and 2026-05-17 activity verified via the GitHub API on 2026-07-12. Performance is bounded by the WebAssembly Tesseract core."
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/docs and independent Brass Page test (https://brasspage.com/tesseract-js-accuracy), confirming browser/Node OCR accuracy close to the Tesseract command on 55 book pages. Performance stays bounded by the WebAssembly core.'
 ---
 
 ## Overview

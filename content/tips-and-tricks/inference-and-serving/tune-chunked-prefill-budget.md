@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/latest/configuration/optimization.html"
-enrichment_notes: "Checked vLLM Optimization and Tuning (2026-12-26): V1 chunked prefill defaults, decode priority, max_num_batched_tokens tradeoff, and disabled-mode constraint. No hands-on benchmark."
+enrichment_notes: "Checked 2026-12-26: vLLM Optimization and Tuning docs and Sarathi-Serve paper (https://arxiv.org/abs/2403.02310): chunked prefill defaults, decode priority, max_num_batched_tokens tradeoff, disabled-mode constraint. No hands-on benchmark."
 ---
 
 ## What & Why

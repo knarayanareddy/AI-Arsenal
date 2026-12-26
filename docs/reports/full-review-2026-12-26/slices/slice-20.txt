@@ -1,0 +1,21 @@
+# slice-20 (no-notes, 20 files)
+content/tools/evaluation-and-observability/ragas.md
+content/tools/evaluation-and-observability/rebuff.md
+content/tools/evaluation-and-observability/trulens.md
+content/tools/evaluation-and-observability/wandb-weave.md
+content/tools/model-layer/accelerate.md
+content/tools/model-layer/axolotl.md
+content/tools/model-layer/clearml.md
+content/tools/model-layer/guidance.md
+content/tools/model-layer/llamafactory.md
+content/tools/model-layer/llmfit.md
+content/tools/model-layer/megatron-lm.md
+content/tools/model-layer/mlflow.md
+content/tools/model-layer/mlx-lm.md
+content/tools/model-layer/onednn.md
+content/tools/model-layer/oumi-tool.md
+content/tools/model-layer/outlines.md
+content/tools/model-layer/peft.md
+content/tools/model-layer/pytorch-lightning.md
+content/tools/model-layer/unsloth.md
+content/tools/model-layer/weights-biases.md

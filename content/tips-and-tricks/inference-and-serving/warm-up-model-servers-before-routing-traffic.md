@@ -27,8 +27,10 @@ related_tips:
   - tune-batch-size-against-tail-latency
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+source_url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Kubernetes readiness probes (https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes) confirm traffic gates on readiness. Independent: agentbus warm-up guide (https://agentbus.sh/posts/how-to-build-a-model-warmup-pipeline-with-fastapi) confirms shape-matched warm-up before traffic."
 ---
 
 ## What & Why
@@ -59,3 +61,7 @@ Implement the readiness endpoint to run one or more real generations, add a star
 ## Verification
 
 Community-reported: inference-level readiness probes and shape-matched warm-up are standard guidance in inference-server deployment documentation and cold-start analyses; not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Kubernetes readiness docs: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+- Independent: https://agentbus.sh/posts/how-to-build-a-model-warmup-pipeline-with-fastapi and https://cedana.com/blog/llm-cold-start

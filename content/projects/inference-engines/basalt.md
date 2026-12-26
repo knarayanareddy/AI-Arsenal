@@ -52,15 +52,15 @@ alternatives:
   - omlx
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (9,975), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Hardware, model-list, offload, and API claims come from the README; no inference run was performed. Still draft: no completed third-party review recorded.'
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo and GitHub metadata (9,975 stars; pushed 2026-12-25; MIT) plus gshell.dev benchmark on 2x RTX 5060 Ti (https://gshell.dev/blog/llm-engines-benchmark-rtx-5060-ti). Confirms Blackwell-only scope, strong MoE/long-prompt speed and weaker results on dense models. No hands-on run."
 ---
 
 ## Overview

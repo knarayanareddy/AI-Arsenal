@@ -25,8 +25,8 @@ source_url: "https://platform.openai.com/docs/guides/structured-outputs"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: OpenAI structured-outputs guide says schemas constrain output but refusals, incomplete responses, and business-rule validation remain application work. Instrumentation pattern; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI structured-outputs guide (refusals/incomplete/business validation remain app work). Independent: freeCodeCamp guide https://www.freecodecamp.org/news/how-to-get-reliable-structured-data-out-of-an-llm confirms logging validation errors and repair retries with specific issues. No hands-on test."
 ---
 
 ## What & Why

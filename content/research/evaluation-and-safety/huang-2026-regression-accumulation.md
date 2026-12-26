@@ -35,9 +35,10 @@ tags:
   - reasoning
   - research
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2607.01855 abstract and metadata checked via arXiv API. Independent OpenAlex record https://openalex.org/W7167264729 reports 5 citations. Confirmed multi-turn programming regression scope; no independent replication recorded."
 ---
 
 ## Overview

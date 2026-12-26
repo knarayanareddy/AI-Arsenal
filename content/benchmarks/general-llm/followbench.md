@@ -46,8 +46,8 @@ related_benchmarks:
   - ifbench
   - multi-if
   - complexbench
-enrichment_status: draft
-enrichment_notes: Verified YJiangcm/FollowBench README and leaderboard, YuxinJiang/FollowBench dataset card, ACL 2024 paper and arXiv:2310.20410 on 2026-12-26. Instruction count is from the paper; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: YJiangcm/FollowBench README/leaderboard, YuxinJiang dataset card, ACL 2024 paper and arXiv:2310.20410; instruction count confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/followbench). No hands-on run."
 tags:
   - evaluation
   - llm

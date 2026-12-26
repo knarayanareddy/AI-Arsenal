@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mvbench, video-mme, longvideobench, video-mmmu]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the TempCompass project page, GitHub README, Hugging Face dataset card and leaderboard Space, ACL 2024 Findings paper, and arXiv:2403.00476. Checked dataset, leaderboard, code, and paper URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the TempCompass project page, GitHub README, Hugging Face dataset card and leaderboard Space, ACL 2024 Findings paper, and arXiv:2403.00476. Checked dataset, leaderboard, code, and paper URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/tempcompass)."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 

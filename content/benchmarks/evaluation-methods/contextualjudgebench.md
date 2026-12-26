@@ -46,8 +46,8 @@ related_benchmarks:
   - rm-bench
   - rewardbench
   - longjudgebench
-enrichment_status: draft
-enrichment_notes: Verified Salesforce/ContextualJudgeBench dataset card, SalesforceAIResearch GitHub, ACL 2025 paper and arXiv:2503.15620 on 2026-12-26. Split counts and conditional hierarchy are from the paper; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Salesforce dataset, SalesforceAIResearch GitHub, ACL 2025 paper and arXiv:2503.15620; split counts and conditional hierarchy confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/contextualjudgebench). No hands-on run."
 tags:
   - evaluation
   - llm

@@ -50,12 +50,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (38,269), licence (GPL-3.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Engine, MCP, format, and Blender-comparison claims come from the README; no model was generated. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs (38,269 stars, last commit 2026-12-25, GPL-3.0). Independent: Hasan Karli test (https://hasankarli.dev/tests/09-sculta-3d-models) confirms GLB compatibility and gear-overlap limits. No model was generated here."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

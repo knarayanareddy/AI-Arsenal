@@ -30,8 +30,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engine
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Claude prompting best practices (2026-12-26): prompt chaining splits multistep tasks into separate calls; docs describe self-correction draft -> review -> refine and say chaining is for inspecting intermediate output or enforcing pipeline structure. No measured comparison."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Claude prompting best practices and Least-to-Most Prompting paper (https://arxiv.org/abs/2205.10625): chain to simpler subproblems; separate calls give inspection and validation gates. No measured comparison."
 ---
 
 ## What & Why

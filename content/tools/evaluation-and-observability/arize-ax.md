@@ -35,9 +35,9 @@ integrates_with:
   - langchain-tool
   - litellm
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Solid managed observability and eval platform for agent teams; heavier than lightweight tracing tools and its advanced features are proprietary.
 status: active
@@ -51,8 +51,8 @@ avoid_when:
   - You need a fully open-source self-hosted tracing stack from day one, because Arize AX is the managed product and Phoenix is the separate open-source option.
   - Your team only emits a few thousand spans a month and needs a simple trace viewer, where free tools and lighter dashboards are enough.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: arize.com/platform (Signal, Managed Agents, Swarm observability, agentic evaluation, experiments), arize.com/pricing (AX Free and AX Pro $50/mo limits) and arize.com/docs/ax. No hands-on evaluation. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against arize.com/platform, arize.com/pricing and arize.com/docs/ax. Free and AX Pro $50/mo; tracing, evals, Prompt Learning, Signal and Swarm observability. Independent: AI Observability Tools review checked 2026-12-25 (https://aiobservabilitytools.com/arize-ax-review.html). No hands-on evaluation."
 corresponding_project_entry: phoenix
 buzz_sources: []
 ---

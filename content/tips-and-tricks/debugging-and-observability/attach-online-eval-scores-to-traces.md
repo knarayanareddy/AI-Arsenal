@@ -26,8 +26,8 @@ source_url: "https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: Langfuse scores-via-SDK docs confirm score records link to traces through trace_id. Instrumentation pattern; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Langfuse scores-via-SDK docs (score linked by trace_id). Independent: Arize docs https://arize.com/docs/ax/evaluate/online-evals/log-evals-to-traces confirm attaching eval label, score, explanation and span_id to traces. No hands-on test."
 ---
 
 ## What & Why

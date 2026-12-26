@@ -26,8 +26,9 @@ related_tips:
   - cap-agent-tool-retries
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked OpenHands Stuck Detector docs (https://docs.openhands.dev/sdk/guides/agent-stuck-detector) and Pydantic loop detection; repeated action-observation or error cycles trigger halt. Confirms normalized argument comparison and progress checks; community-reported, no benchmark."
 ---
 
 ## What & Why
@@ -56,4 +57,4 @@ Normalize tool arguments (consistent key ordering, whitespace trimming, rounding
 
 ## Verification
 
-Community-reported: repeated-tool-call detection is a commonly discussed debugging and safety pattern in agent-loop writeups, though this entry has not yet been independently verified against a named production deployment — flagged `enrichment_status: draft` pending stronger evidence.
+Community-reported: repeated-tool-call detection is a commonly discussed debugging and safety pattern in agent-loop writeups. Reviewed 2026-12-26 against OpenHands Stuck Detector docs and Pydantic loop-detection behavior; no named production deployment was measured here.

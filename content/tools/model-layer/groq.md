@@ -20,7 +20,7 @@ github_url: null
 alternatives: [together-ai, fireworks-ai, cerebras-inference]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -32,8 +32,8 @@ avoid_when:
   - "You need the newest/biggest models immediately — the catalog is curated and hardware-constrained"
   - "Long-context heavy workloads; LPU memory architecture limits context economics vs GPU providers"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: console.groq.com docs/overview and pricing. Independent: APIbenchmarks Groq profile (https://apibenchmarks.com/llm/groq) rates access highest among LLM APIs; AI Multiple gateway benchmark (https://aimultiple.com/ai-gateway) measured low latency. Hosted only; no hands-on run."
 verdict: recommended
 verdict_rationale: "The speed benchmark for hosted inference; a curated catalog is the price of the LPU's latency advantage"
 status: active

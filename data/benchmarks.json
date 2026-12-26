@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-26T19:25:42.281Z",
+  "generated_at": "2026-12-26T21:23:27.479Z",
   "count": 212,
   "items": [
     {
@@ -251,8 +251,8 @@
         "injecagent",
         "agentdojo"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the ASB GitHub README, project page and ICLR 2025 paper abstract (arXiv 2410.02644). Confirmed 10 scenarios, 400+ tools, attack families and run commands. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the ASB GitHub README, project page and ICLR 2025 paper abstract (arXiv 2410.02644). Confirmed 10 scenarios, 400+ tools, attack families and run commands. No hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/agent-security-bench).",
       "tags": [
         "evaluation",
         "security",
@@ -633,8 +633,8 @@
         "longjudgebench",
         "mcjudgebench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified ServiceNow-AI/AgentJudgeBench dataset card, SyGra task docs, ACL Anthology EMNLP 2026 paper and arXiv:2608.26623 on 2026-12-26. Counts and 77-82% band are from the paper; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: ServiceNow-AI/AgentJudgeBench dataset card, SyGra task docs, ACL Anthology EMNLP 2026 paper, arXiv:2608.26623 (3,808 instances; 6 judges). Independent: Agentiqa analysis (https://agentiqa.com/en/blog/llm-as-a-judge-for-ai-agents) confirms the 77–82% hard/no-reference band. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -730,8 +730,8 @@
         "theagentcompany",
         "tau2-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against agentworld.io, its leaderboard and dataset pages, GitHub openagents-org/agentworld, and arXiv:2609.31590 (100 tasks plus 100 variants; 3–20 agents; SR, PSR, CCE). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: agentworld.io leaderboard and dataset pages, openagents-org/agentworld, arXiv:2609.31590 (100 tasks plus 100 variants; 3–20 agents; SR/PSR/CCE). Independent: Regents review (https://regents.sh/paper-pro-daily/00763d74) confirms long-horizon collaboration design and measurement caveats. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -827,8 +827,8 @@
         "olympiadbench",
         "musr"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified ruixiangcui/AGIEval README and v1.1 data folder plus arXiv:2304.06364 on 2026-12-26. Task structure and v1.1 changes are from the README; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: ruixiangcui/AGIEval README and v1.1 data, NAACL 2024 paper and arXiv:2304.06364; task structure and v1.1 changes confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/agieval) documents saturation and protocol variants. No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -911,7 +911,7 @@
         "Prefer it when choosing a backend model for Aider or similar diff-based coding tools",
         "Compare only scores from the same leaderboard revision and edit format"
       ],
-      "last_reviewed": "2026-07-08",
+      "last_reviewed": "2026-12-26",
       "reference_paper": null,
       "benchmark_suite_project": null,
       "harness_tools": [
@@ -922,8 +922,8 @@
         "livecodebench",
         "humaneval"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Authored from the Aider polyglot leaderboard docs and Aider-AI/aider repo; URLs verified 2026-07-08.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: Aider polyglot leaderboard docs and Aider-AI/aider repo (225 Exercism exercises in six languages). Independent: CodeTycoon analysis (https://codetycoon.dev/blog/aider-polyglot-leaderboard) confirms scoring and stale leaderboard data. Protocol remains well-specified; no hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -936,7 +936,7 @@
       "section_path": "content/benchmarks/code",
       "display_name": "Aider Polyglot Coding Benchmark",
       "summary": "",
-      "last_updated": "2026-07-08",
+      "last_updated": "2026-12-26",
       "headings": [
         "Overview",
         "What it Measures (and what it doesn’t)",
@@ -954,8 +954,8 @@
       "word_count": 434,
       "body_html": "<h2>Overview</h2>\n<p>The Aider Polyglot benchmark measures something most code benchmarks ignore: the ability to <em>edit</em> existing code across languages via an agentic loop. It uses 225 of the hardest Exercism exercises in six languages, and the model must modify the provided files (using Aider's diff/edit formats) until a hidden test suite passes. Because it scores both correctness and whether the model's edits applied cleanly, it has become a popular practitioner leaderboard for choosing the backend model of a coding assistant.</p>\n<h2>What it Measures (and what it doesn’t)</h2>\n<p>Measures real code-editing competence — multi-language problem solving plus the discipline to emit well-formed, applicable edits within an agent loop.</p>\n<p>Does not measure: repository-scale, multi-file feature work (SWE-bench is closer), long-horizon planning, or model quality independent of Aider's harness and prompting.</p>\n<h2>Dataset &amp; Protocol</h2>\n<ul>\n<li><strong>Dataset:</strong> 225 hard Exercism exercises across C++, Go, Java, JavaScript, Python, Rust</li>\n<li><strong>Dataset URL:</strong> https://aider.chat/docs/leaderboards/</li>\n<li><strong>Evaluation setup:</strong> edit provided files via Aider's edit formats until hidden tests pass; report percent solved and edit-format adherence, typically with up to two attempts</li>\n<li><strong>Version:</strong> polyglot leaderboard, updated per model release</li>\n</ul>\n<h2>Metrics</h2>\n<ul>\n<li><strong>percent solved</strong> — higher is better — hidden tests pass after editing</li>\n<li><strong>edit-format adherence</strong> — higher is better — diffs applied cleanly</li>\n</ul>\n<h2>How to Run</h2>\n<pre><code class=\"language-bash\">pip install aider-install &amp;&amp; aider-install\n# clone the polyglot benchmark repo referenced in the leaderboard docs\n# ./benchmark/benchmark.py --model &lt;model&gt; --edit-format &lt;format&gt;\n</code></pre>\n<h2>Known Issues, Leakage &amp; Gaming Risks</h2>\n<ul>\n<li>Edit-format compliance is bundled into the score — malformed diffs cost points regardless of logic</li>\n<li>Aider-harness-specific: not a neutral, model-intrinsic measure</li>\n<li>Public Exercism problems are contaminable</li>\n<li>Protocol/edit-format changes across versions break cross-revision comparisons</li>\n</ul>\n<h2>How to Interpret Scores</h2>\n<ul>\n<li>As of <strong>2026-07-08</strong>, top models solve a large majority of the polyglot set, and the ranking is a widely-cited signal for coding-assistant model choice.</li>\n<li>If a model's edit-adherence is low despite high raw capability, budget for an edit-repair/apply-retry layer in production.</li>\n<li>Because scores are harness-bound, treat them as \"best model <em>for Aider-style editing</em>,\" not an absolute coding rank.</li>\n</ul>\n<h2>Recommended Usage</h2>\n<ul>\n<li>Use when selecting a backend model for diff-based coding agents</li>\n<li>Inspect both metrics before deciding whether you need a robust apply layer</li>\n<li>Compare only within one leaderboard revision/edit format</li>\n<li>Escalate to SWE-bench for multi-file repository tasks</li>\n</ul>\n<h2>Related Benchmarks</h2>\n<ul>\n<li><a href=\"./swe-bench.md\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">SWE-bench</a> — repository-level, multi-file issue resolution</li>\n<li><a href=\"./livecodebench.md\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">LiveCodeBench</a> — contamination-resistant competitive coding</li>\n<li><a href=\"./humaneval.md\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">HumanEval</a> — self-contained function generation</li>\n</ul>\n<h2>Relation to the Arsenal</h2>\n<p>Code-editing benchmark in the code category; directly relevant to choosing backend models for the code-generation tools and agent projects (including Aider itself) catalogued in the Arsenal.</p>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://aider.chat/docs/leaderboards/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Aider LLM leaderboards</a></li>\n<li><a href=\"https://github.com/Aider-AI/aider\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Aider-AI/aider repo</a></li>\n</ul>\n",
       "body_text": "Overview The Aider Polyglot benchmark measures something most code benchmarks ignore: the ability to edit existing code across languages via an agentic loop. It uses 225 of the hardest Exercism exercises in six languages, and the model must modify the provided files (using Aider's diff/edit formats) until a hidden test suite passes. Because it scores both correctness and whether the model's edits applied cleanly, it has become a popular practitioner leaderboard for choosing the backend model of a coding assistant. What it Measures (and what it doesn’t) Measures real code editing competence — multi language problem solving plus the discipline to emit well formed, applicable edits within an agent loop. Does not measure: repository scale, multi file feature work (SWE bench is closer), long horizon planning, or model quality independent of Aider's harness and prompting. Dataset & Protocol Dataset: 225 hard Exercism exercises across C++, Go, Java, JavaScript, Python, Rust Dataset URL: https://aider.chat/docs/leaderboards/ Evaluation setup: edit provided files via Aider's edit formats until hidden tests pass; report percent solved and edit format adherence, typically with up to two attempts Version: polyglot leaderboard, updated per model release Metrics percent solved — higher is better — hidden tests pass after editing edit format adherence — higher is better — diffs applied cleanly How to Run Known Issues, Leakage & Gaming Risks Edit format compliance is bundled into the score — malformed diffs cost points regardless of logic Aider harness specific: not a neutral, model intrinsic measure Public Exercism problems are contaminable Protocol/edit format changes across versions break cross revision comparisons How to Interpret Scores As of 2026 07 08 , top models solve a large majority of the polyglot set, and the ranking is a widely cited signal for coding assistant model choice. If a model's edit adherence is low despite high raw capability, budget for an edit repair/apply retry layer in production. Because scores are harness bound, treat them as \"best model for Aider style editing ,\" not an absolute coding rank. Recommended Usage Use when selecting a backend model for diff based coding agents Inspect both metrics before deciding whether you need a robust apply layer Compare only within one leaderboard revision/edit format Escalate to SWE bench for multi file repository tasks Related Benchmarks SWE bench — repository level, multi file issue resolution LiveCodeBench — contamination resistant competitive coding HumanEval — self contained function generation Relation to the Arsenal Code editing benchmark in the code category; directly relevant to choosing backend models for the code generation tools and agent projects (including Aider itself) catalogued in the Arsenal. Resources Aider LLM leaderboards Aider AI/aider repo",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "alpacaeval",
@@ -1100,8 +1100,8 @@
         "workarena",
         "gaia2"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the Mercor APEX-Agents leaderboard, the Hugging Face dataset card and arXiv:2601.14242 (480 tasks, 33 worlds, three job categories, Pass@1). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: Mercor APEX-Agents leaderboard, Hugging Face dataset card, arXiv:2601.14242 (480 tasks, 33 worlds; Pass@1). Independent: Epoch AI review (https://epoch.ai/benchmarks/apex-agents-1-1/review) rated v1.1 Verified with minor task errors. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -1194,8 +1194,8 @@
         "livecodebench",
         "bigcodebench-eval"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub hendrycks/apps, Hugging Face dataset card, arXiv:2105.09938 (10,000 problems) and the README dataset archive link. Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: hendrycks/apps repo, Hugging Face dataset, arXiv:2105.09938 (10,000 problems, three difficulty levels). Independent: UK AI Security Institute Inspect Evals implementation (https://ukgovernmentbeis.github.io/inspect_evals/evals/coding/apps) confirms task structure and split. No hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -1568,8 +1568,8 @@
         "arc-agi",
         "hle"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified ARC Prize ARC-AGI-3 page and FAQ, ARC Prize leaderboard, technical report PDF (2026-04-22), docs and ARC-AGI-3-Agents repository on 2026-12-26. Split counts and harness notes come from the FAQ and report; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: ARC Prize ARC-AGI-3 page/FAQ, technical report, docs and agents repo; splits and harness notes confirmed. Independent: Epoch AI review (https://epoch.ai/benchmarks/arc-agi-3/review) rates it Flawed over version consistency, harness and scoring. No hands-on run.",
       "tags": [
         "evaluation",
         "reasoning",
@@ -1852,8 +1852,8 @@
         "humaneval",
         "livecodebench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against autocodebench.github.io, its leaderboard, GitHub Tencent-Hunyuan/AutoCodeBenchmark, Hugging Face dataset card and arXiv:2508.09101 (3,920 problems, 20 languages; Lite 1,586; Complete; V2 1,000). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: autocodebench.github.io, Tencent-Hunyuan/AutoCodeBenchmark, Hugging Face dataset, arXiv:2508.09101 (3,920 problems, 20 languages; Lite 1,586). Independent: CodeMySpec explainer (https://codemyspec.com/blog/autocodebench-explained) confirms variants and scope. No hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -1959,8 +1959,8 @@
         "mt-bench-101",
         "llm-as-a-judge"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified Shreyaskc/BabelJudge README and code, arXiv:2606.22329 and its HTML on 2026-12-26. Language, perturbation and metric definitions come from the paper and repo; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: Shreyaskc/BabelJudge README and code, arXiv:2606.22329 (four languages; perturbation-based audit). Independent: LLM Digest coverage (https://www.llm-digest.com/story/c579e90dd1110817) confirms position and verbosity bias findings. No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -2055,8 +2055,8 @@
         "nolima",
         "longbench-v2"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified booydar/babilong README, RMT-team/babilong dataset card and leaderboard, NeurIPS 2024 paper and arXiv:2406.10149 on 2026-12-26. Task count and length-config differences are documented; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: booydar/babilong README, RMT-team dataset card/leaderboard, NeurIPS 2024 paper and arXiv:2406.10149; task count and length configs confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/babilong). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -2152,8 +2152,8 @@
         "gpqa-diamond",
         "supergpqa"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified google-deepmind/bbeh README and leaderboard, Hugging Face dataset BBEH/bbeh, ACL 2025 paper and arXiv:2502.19187 on 2026-12-26. Full and mini sizes are from the README; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: google-deepmind/bbeh README/leaderboard, Hugging Face BBEH/bbeh, ACL 2025 paper and arXiv:2502.19187; full and mini sizes confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/big-bench-extra-hard). No hands-on run.",
       "tags": [
         "evaluation",
         "reasoning",
@@ -2430,8 +2430,8 @@
         "mmlu-redux",
         "mmlu"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified GAIR-NLP/Benchleaking README and code, arXiv:2611.21315 and its HTML on 2026-12-26; leakage rates and Anti-Hack examples come from those sources. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: GAIR-NLP/Benchleaking README/code and arXiv:2611.21315; leakage and Anti-Hack figures confirmed. Independent: Orange Tomato review (https://orange-tomato.com/articles/benchleaking-benchmark-contamination) notes the paper does not inspect training corpora. No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -2519,7 +2519,7 @@
         "Inspect category tables for parallel calls, multiple functions, relevance detection, multi-turn, and agentic web search separately",
         "Run your own tool schemas through the harness, because public BFCL schemas are cleaner than many production APIs"
       ],
-      "last_reviewed": "2026-12-25",
+      "last_reviewed": "2026-12-26",
       "reference_paper": null,
       "benchmark_suite_project": null,
       "harness_tools": [],
@@ -2529,8 +2529,8 @@
         "appworld",
         "gaia2"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against the BFCL V4 leaderboard, gorilla-llm dataset, and ShishirPatil/gorilla repo on 2026-12-25; checked independent third-party audits: Samaritan Research BFCL review (2026-09-10) and arXiv:2607.02577. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: BFCL V4 leaderboard, gorilla-llm dataset, ShishirPatil/gorilla repo. Independent: Samaritan Research BFCL review and validity audit arXiv:2607.02577 (https://arxiv.org/abs/2607.02577) report evaluator errors. Protocol remains evolving; no hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -2543,7 +2543,7 @@
       "section_path": "content/benchmarks/agents",
       "display_name": "Berkeley Function Calling Leaderboard (BFCL)",
       "summary": "",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-26",
       "headings": [
         "Overview",
         "What it Measures (and what it doesn’t)",
@@ -2623,8 +2623,8 @@
         "crux-eval",
         "livecodebench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against bigcode-bench.github.io, GitHub bigcode-project/bigcodebench, Hugging Face dataset card, arXiv:2406.15877 and the linked project entry (bigcodebench). The benchmark schema does not allow added_date/added_by, so those are omitted. Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: bigcode-bench.github.io, bigcode-project/bigcodebench, Hugging Face datasets, arXiv:2406.15877 (1,140 tasks; 148 hard). Independent: Evals Review (https://evalsreview.com/eval/bigcodebench) confirms scope and library-call focus. Repository archived July 2026; no hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -3186,8 +3186,8 @@
         "mmlu-pro",
         "agieval"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified SJTU-LIT/ceval README and 2025-07-26 leaderboard closure notice, ceval/ceval-exam dataset card and arXiv:2305.08322 on 2026-12-26. Official cevalbenchmark.com was unreachable from this environment; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: SJTU-LIT/ceval README and 2025-07-26 leaderboard closure notice, ceval/ceval-exam dataset, arXiv:2305.08322; closure confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/c-eval) notes test set released and stale board. No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -3379,8 +3379,8 @@
         "mmmu",
         "mmstar"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the CharXiv project page, GitHub README, Hugging Face dataset card, NeurIPS 2024 paper, and arXiv:2406.18521. Checked dataset, leaderboard, and code URLs; validation/test counts from paper; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: CharXiv project page, GitHub README, Hugging Face dataset card, NeurIPS 2024 paper and arXiv:2406.18521; validation/test counts and code/leaderboard URLs confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/charxiv). No hands-on run.",
       "tags": [
         "evaluation",
         "multimodal",
@@ -3480,8 +3480,8 @@
         "msmarco",
         "multihop-rag"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the CoIR GitHub README, Hugging Face organization page, CoIR leaderboard, ACL Anthology paper, arXiv:2407.02883, and MTEB CoIR leaderboard. Checked dataset, leaderboard, and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the CoIR GitHub README, Hugging Face organization page, CoIR leaderboard, ACL Anthology paper, arXiv:2407.02883, and MTEB CoIR leaderboard. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/coir).",
       "tags": [
         "evaluation",
         "rag",
@@ -3580,8 +3580,8 @@
         "bigcodebench-eval",
         "swe-bench-pro"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against commit-0.github.io, its leaderboard, GitHub commit-0/commit0, Hugging Face dataset card and arXiv:2412.01769 (ICLR 2025; library-from-scratch task; all and lite splits). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: commit-0.github.io leaderboard, commit-0/commit0 repo, Hugging Face dataset, arXiv:2412.01769 (ICLR 2025; all and lite splits). Independent: OpenHands audit (https://www.openhands.dev/blog/analyzing-and-improving-openhands-index) confirmed a git-history leak and score changes after the fix. No hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -3673,8 +3673,8 @@
         "multi-if",
         "mcjudgebench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified thu-coai/ComplexBench README and data, NeurIPS 2024 paper and arXiv:2407.03978 on 2026-12-26. Counts and composition types are from the paper and repo; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: thu-coai/ComplexBench README and data, NeurIPS 2024 paper and arXiv:2407.03978; counts and composition types confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/complexbench). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -3771,8 +3771,8 @@
         "rewardbench",
         "longjudgebench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified Salesforce/ContextualJudgeBench dataset card, SalesforceAIResearch GitHub, ACL 2025 paper and arXiv:2503.15620 on 2026-12-26. Split counts and conditional hierarchy are from the paper; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: Salesforce dataset, SalesforceAIResearch GitHub, ACL 2025 paper and arXiv:2503.15620; split counts and conditional hierarchy confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/contextualjudgebench). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -3864,8 +3864,8 @@
         "gaia2",
         "appworld"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub siegelz/core-bench, the HAL site, Hugging Face dataset card and arXiv:2409.11363 (270 tasks from 90 papers; three difficulty levels; language-only and vision-language tasks). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: siegelz/core-bench, HAL site, Hugging Face dataset, arXiv:2409.11363 (270 tasks from 90 papers; three difficulty levels). Independent: CausaMind audit BI-2026-044 (https://causamind.com/benchmark-issues/BI-2026-044) confirms grading errors fixed in v1.1. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -4333,8 +4333,8 @@
         "bountybench",
         "sec-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against cybergym.io, GitHub README/FAQ, HF dataset and arXiv 2506.02548. Confirmed 1,507 instances, 188 projects, differential sanitizer scoring and final-submission rule. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against cybergym.io, GitHub README/FAQ, HF dataset and arXiv 2506.02548. Confirmed 1,507 instances, 188 projects, differential sanitizer scoring and final-submission rule. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/cybergym).",
       "tags": [
         "evaluation",
         "security",
@@ -4526,8 +4526,8 @@
         "safetybench",
         "harmbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the DecodingTrust project page, leaderboard, GitHub README and NeurIPS 2023 paper. Confirmed eight perspectives, GPT-focused setup and Perspective API toxicity scoring. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the DecodingTrust project page, leaderboard, GitHub README and NeurIPS 2023 paper. Confirmed eight perspectives, GPT-focused setup and Perspective API toxicity scoring. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/decodingtrust).",
       "tags": [
         "evaluation",
         "security",
@@ -4623,8 +4623,8 @@
         "browsecomp",
         "assistantbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against deepresearch-bench.github.io, GitHub Ayanami0730/deep_research_bench, Hugging Face dataset/leaderboard and arXiv:2506.11763 (100 tasks, 50 Chinese/English, 22 fields; RACE and FACT). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: deepresearch-bench.github.io, Ayanami0730/deep_research_bench, Hugging Face dataset and leaderboard, arXiv:2506.11763 (100 tasks; RACE and FACT). Independent: tensor.news integrity record (https://tensor.news/benchmarks/deepresearch-bench) notes public test set caveat. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -4901,7 +4901,7 @@
         "Report the version, persona and judge models, scoring mode, and run configuration; compare only results from the same version",
         "Pair with human review for products where emotional tone is important, and with a task benchmark for factual work"
       ],
-      "last_reviewed": "2026-12-25",
+      "last_reviewed": "2026-12-26",
       "reference_paper": null,
       "benchmark_suite_project": null,
       "harness_tools": [],
@@ -4910,8 +4910,8 @@
         "mt-bench",
         "alpacaeval"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against eqbench.com and the EQ-Bench 4 repository on 2026-12-25; checked independent third-party profile https://benchlm.ai/benchmarks/eqbench4 (retrieved 2026-12-24). Current board is EQ-Bench 4; eqbench.com/about.html still describes EQ-Bench 3. No hands-on run; counts and judge settings come from the official site and repository.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against eqbench.com, EQ-Bench 4 repository and BenchLM independent profile (https://benchlm.ai/benchmarks/eqbench4). Current board is EQ-Bench 4 while about page still describes version 3; counts and judge settings from official site/repo. No hands-on run.",
       "tags": [
         "evaluation",
         "benchmark"
@@ -4922,7 +4922,7 @@
       "section_path": "content/benchmarks/evaluation-methods",
       "display_name": "EQ-Bench",
       "summary": "",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-26",
       "headings": [
         "Overview",
         "What it Measures (and what it doesn’t)",
@@ -5000,8 +5000,8 @@
         "truthfulqa",
         "hal"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified DeepMind FACTS Grounding paper and arXiv:2501.03200, google/FACTS-grounding-public dataset card and Kaggle leaderboard on 2026-12-26. Public/private counts and 32k context limit come from the paper. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: DeepMind FACTS Grounding paper and arXiv:2501.03200, Google dataset card and Kaggle leaderboard; public/private counts and 32k context limit confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/facts-grounding). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -5099,8 +5099,8 @@
         "crag",
         "multihop-rag"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the FaithBench GitHub README, scripts/binarize.py, data_for_release listing, NAACL 2025 paper, and ACL Anthology page. Checked repository, dataset, and paper URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the FaithBench GitHub README, scripts/binarize.py, data_for_release listing, NAACL 2025 paper, and ACL Anthology page. Checked repository, dataset, and paper URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/faithbench).",
       "tags": [
         "evaluation",
         "rag",
@@ -5290,8 +5290,8 @@
         "multi-if",
         "complexbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified YJiangcm/FollowBench README and leaderboard, YuxinJiang/FollowBench dataset card, ACL 2024 paper and arXiv:2310.20410 on 2026-12-26. Instruction count is from the paper; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: YJiangcm/FollowBench README/leaderboard, YuxinJiang dataset card, ACL 2024 paper and arXiv:2310.20410; instruction count confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/followbench). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -5393,8 +5393,8 @@
         "natural-questions",
         "bright"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the FollowIR GitHub README, MTEB FollowIR leaderboard, NAACL 2025 paper, arXiv:2403.15246, and MTEB task implementation. Checked dataset, leaderboard, and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the FollowIR GitHub README, MTEB FollowIR leaderboard, NAACL 2025 paper, arXiv:2403.15246, and MTEB task implementation. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/followir).",
       "tags": [
         "evaluation",
         "rag",
@@ -5564,7 +5564,7 @@
         "Report the v2 tier breakdown, attempt budget, tool access, and whether the evaluation was run by Epoch or by the model provider",
         "Treat provider-reported FrontierMath scores with extra caution because the private set is not independently checkable"
       ],
-      "last_reviewed": "2026-12-25",
+      "last_reviewed": "2026-12-26",
       "reference_paper": null,
       "benchmark_suite_project": null,
       "harness_tools": [],
@@ -5574,8 +5574,8 @@
         "arc-agi-2",
         "supergpqa"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against Epoch AI's FrontierMath hub, v2 update notes, public problems page, arXiv:2411.04872, and independent coverage from Our World in Data on 2026-12-25. No hands-on run; v2 counts (338 = 295 + 43) come from the v2 hub; the about page still cites v1 counts.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: Epoch AI FrontierMath hub, v2 notes, public problems, arXiv:2411.04872 and OWID independent coverage (https://ourworldindata.org/grapher/ai-frontiermath-over-time). v2 counts 338=295+43 confirmed; about page still cites v1. No hands-on run.",
       "tags": [
         "evaluation",
         "reasoning",
@@ -5588,7 +5588,7 @@
       "section_path": "content/benchmarks/general-llm",
       "display_name": "FrontierMath",
       "summary": "",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-26",
       "headings": [
         "Overview",
         "What it Measures (and what it doesn’t)",
@@ -5668,8 +5668,8 @@
         "humaneval",
         "mbpp"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub bytedance/FullStackBench, Hugging Face dataset card and arXiv:2412.00535 (3,374 problems, 16 programming languages, 11 domains, SandboxFusion evaluation). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: bytedance/FullStackBench, Hugging Face dataset, arXiv:2412.00535 (3,374 problems, 16 languages, SandboxFusion). Independent: Benchmark Almanac record (https://www.benchmarkalmanac.com/benchmarks/fullstackbench) confirms task counts and reported score range. No hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -6036,8 +6036,8 @@
         "mmlu-redux",
         "mmlu-prox"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified CohereLabs/Global-MMLU dataset card, ACL 2025 paper and arXiv:2412.03304 on 2026-12-26. Counts and language tiers come from the dataset card and paper; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: CohereLabs/Global-MMLU dataset card, ACL 2025 paper and arXiv:2412.03304; counts and language tiers confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/global-mmlu). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -6961,8 +6961,8 @@
         "natural-questions",
         "frames"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the HotpotQA project page, GitHub README and evaluation script, Hugging Face dataset card, ACL Anthology paper, and arXiv:1809.09600. Checked dataset, leaderboard, and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the HotpotQA project page, GitHub README and evaluation script, Hugging Face dataset card, ACL Anthology paper, and arXiv:1809.09600. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/hotpotqa).",
       "tags": [
         "evaluation",
         "rag",
@@ -7507,7 +7507,7 @@
         "Report overall accuracy and the GPT/Claude and category breakdowns, with the judge prompt used",
         "Pair with RM-Bench for style bias and with a subjective-evaluation benchmark for user preference"
       ],
-      "last_reviewed": "2026-12-25",
+      "last_reviewed": "2026-12-26",
       "reference_paper": null,
       "benchmark_suite_project": null,
       "harness_tools": [],
@@ -7517,8 +7517,8 @@
         "rewardbench",
         "mt-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against the ScalerLab/JudgeBench repository, Hugging Face dataset and leaderboard, and arXiv:2410.12784 on 2026-12-25; checked independent third-party analysis at beri.net (2026-10-25) and ACL EvalEval 2026. No hands-on run; 350 GPT-4o pairs and 270 Claude-3.5-Sonnet pairs come from the repository and dataset card.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against ScalerLab/JudgeBench repo, Hugging Face dataset/leaderboard and arXiv:2410.12784; 350 GPT-4o and 270 Claude-3.5-Sonnet pairs confirmed. Independent: beri.net analysis (https://www.beri.net/article/best-llm-as-a-judge-model-reasoning-vs-fine-tuned-judges-calibration-cost-2026) and ACL EvalEval 2026. No hands-on run.",
       "tags": [
         "evaluation",
         "rlhf",
@@ -7530,7 +7530,7 @@
       "section_path": "content/benchmarks/evaluation-methods",
       "display_name": "JudgeBench",
       "summary": "",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-26",
       "headings": [
         "Overview",
         "What it Measures (and what it doesn’t)",
@@ -7614,8 +7614,8 @@
         "judgebench",
         "rewardbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified ibm-research/justrank_judge_scores dataset card, IBM JuStRank leaderboard Space, ACL 2025 paper and arXiv:2412.09569 on 2026-12-26. Counts are from the paper and dataset card; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: ibm-research/justrank_judge_scores dataset, IBM leaderboard Space, ACL 2025 paper and arXiv:2412.09569; counts confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/justrank). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -7713,8 +7713,8 @@
         "crux-eval",
         "livecodebench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub ScalingIntelligence/KernelBench, Hugging Face dataset card, Stanford leaderboard page, blog and arXiv:2502.10517 (250 workloads, fast_p metric, v0.1 dataset). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: ScalingIntelligence/KernelBench, Hugging Face dataset, Stanford leaderboard and blog, arXiv:2502.10517 (250 workloads; fast_p). Independent: KernelBench-Verified audit (https://arxiv.org/html/2607.16241) reports reward hacking in generated kernels. No hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -7811,8 +7811,8 @@
         "healthbench",
         "simpleqa"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified Future-House/LAB-Bench README, futurehouse/lab-bench dataset card, FutureHouse announcement, arXiv:2407.10362 and Inspect Evals task docs on 2026-12-26. Counts are from the paper and repo; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: Future-House/LAB-Bench README/dataset, FutureHouse announcement, arXiv:2407.10362 and Inspect Evals docs; counts confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/lab-bench). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -7909,8 +7909,8 @@
         "core-bench",
         "workarena"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the Harvey LAB 2.0 announcement and Hugging Face public sample. Confirmed 100 tasks (40/40/10/10), roughly 4x larger synthetic files, snapshotted web search, GRM calibrated on over 100 lawyers, and two public matters. Draft; no hands-on run or private-split access.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: Harvey LAB 2.0 announcement and Hugging Face public sample; 100 tasks, larger files, lawyer-calibrated GRM. Independent: Vertesia Research evaluation (https://research.vertesiahq.com/harvey-lab) confirms public sample scope. Private grader and split keep protocol ambiguous; no hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -8363,12 +8363,12 @@
         {
           "name": "MT-Bench – LMSYS",
           "url": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments",
-          "last_checked": "2026-07-06"
+          "last_checked": "2026-12-26"
         },
         {
           "name": "AlpacaEval Leaderboard",
           "url": "https://tatsu-lab.github.io/alpaca_eval/",
-          "last_checked": "2026-07-06"
+          "last_checked": "2026-12-26"
         }
       ],
       "known_issues": [
@@ -8385,7 +8385,7 @@
         "Use LLM-as-judge for rapid iteration / ranking, not as a sole production quality gate – pair with human eval or golden-set regression tests",
         "Track judge drift over time – updating the judge model changes scores even if candidate models stay constant"
       ],
-      "last_reviewed": "2026-07-06",
+      "last_reviewed": "2026-12-26",
       "reference_paper": null,
       "benchmark_suite_project": null,
       "harness_tools": [],
@@ -8393,7 +8393,8 @@
         "mmlu-pro",
         "ifeval"
       ],
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: Zheng et al., MT-Bench/Chatbot Arena (arXiv:2306.05685), Hugging Face mt_bench_human_judgments and AlpacaEval leaderboard. Independent: Judging the Judges, IJCNLP 2025 (https://aclanthology.org/2025.ijcnlp-long.18), confirms position bias and protocol variance. Protocol remains ambiguous; judge scores are not comparable across setups.",
       "tags": [
         "evaluation",
         "llm"
@@ -8404,7 +8405,7 @@
       "section_path": "content/benchmarks/evaluation-methods",
       "display_name": "LLM-as-a-Judge",
       "summary": "",
-      "last_updated": "2026-07-06",
+      "last_updated": "2026-12-26",
       "headings": [
         "Overview",
         "What it Measures (and what it doesn’t)",
@@ -8422,8 +8423,8 @@
       "word_count": 468,
       "body_html": "<h2>Overview</h2>\n<p>LLM-as-a-Judge is a meta-evaluation methodology – using a strong LLM (e.g. GPT-4, Claude) to score or rank open-ended model outputs where rule-based metrics fail. Popularized by MT-Bench / AlpacaEval. Not a single fixed benchmark – a family of protocols with shared failure modes.</p>\n<h2>What it Measures (and what it doesn’t)</h2>\n<p>Measures: agreement between an LLM judge and human preferences on open-ended responses – pairwise ranking accuracy, absolute scoring correlation.</p>\n<p>Does not measure: factual correctness directly (the judge can hallucinate), safety, or performance on closed-form tasks where exact-match metrics exist (use those instead).</p>\n<h2>Dataset &amp; Protocol</h2>\n<ul>\n<li><strong>Dataset:</strong> MT-Bench / AlpacaEval / various judge calibration sets – no single canonical dataset</li>\n<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/lmsys/mt_bench_human_judgments</li>\n<li><strong>Evaluation setup:</strong> LLM judge scores/ranks model outputs on open-ended prompts. Compare judge decisions to human gold labels. Protocol varies significantly – judge prompt, temperature, pairwise vs absolute, tie handling – see known_issues.</li>\n<li><strong>Version:</strong> – protocol is evolving</li>\n</ul>\n<h2>Metrics</h2>\n<ul>\n<li><strong>human_agreement_rate</strong> — higher is better</li>\n<li><strong>pairwise_accuracy</strong> — higher is better</li>\n<li><strong>position_bias</strong> — lower is better</li>\n</ul>\n<h2>How to Run</h2>\n<pre><code class=\"language-bash\"># MT-Bench judge harness\ngit clone https://github.com/lm-sys/FastChat\ncd FastChat/fastchat/llm_judge\n# See repo for judge invocation – prompt template matters enormously\n</code></pre>\n<ul>\n<li>MT-Bench judgments: https://huggingface.co/datasets/lmsys/mt_bench_human_judgments</li>\n<li>AlpacaEval: https://tatsu-lab.github.io/alpaca_eval/</li>\n</ul>\n<h2>Known Issues, Leakage &amp; Gaming Risks</h2>\n<ul>\n<li>Protocol ambiguity is the norm – judge prompt, temperature, pairwise vs absolute scoring all vary – scores NOT comparable across setups</li>\n<li>Position bias – judges favor first/second position – swap order and average</li>\n<li>Length bias – judges favor longer responses</li>\n<li>Self-enhancement bias – model judging its own outputs inflates scores</li>\n<li>No single canonical \"LLM-as-a-Judge benchmark\" – this documents a methodology family</li>\n</ul>\n<h2>How to Interpret Scores</h2>\n<ul>\n<li>Human agreement rate of 80%+ is considered strong for an LLM judge – expect 65-80% typical, never 100%</li>\n<li>Always check: which judge model? which prompt version? pairwise or absolute? temperature?</li>\n<li>Scores from different judge setups are <strong>not comparable</strong> – this is the #1 mistake</li>\n<li>As of <strong>2026-07-06</strong>, check <strong>MT-Bench human judgments</strong> and <strong>AlpacaEval leaderboard</strong> for current calibration data – judge model recommendations evolve</li>\n<li>Track judge drift – updating the judge model changes scores even if candidates stay constant</li>\n</ul>\n<h2>Recommended Usage</h2>\n<ul>\n<li>Calibrate your judge against human labels on YOUR task distribution</li>\n<li>Always swap response order in pairwise judgments and average</li>\n<li>Report judge model, prompt version, temperature, scoring rubric alongside results</li>\n<li>Use for rapid iteration / ranking, not as sole production quality gate</li>\n<li>Track judge drift over time</li>\n</ul>\n<h2>Related Benchmarks</h2>\n<ul>\n<li><a href=\"../general-llm/mmlu-pro.md\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">MMLU-Pro</a></li>\n<li><a href=\"../general-llm/ifeval.md\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">IFEval</a></li>\n</ul>\n<h2>Relation to the Arsenal</h2>\n<p>Evaluation-methods benchmark – meta-evaluation. Complements evaluation tools in <code>content/tools/evaluation-and-observability/</code>, evaluation tips in <code>content/tips-and-tricks/evaluation/</code>, and the evaluation-strategy architecture guides.</p>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://huggingface.co/datasets/lmsys/mt_bench_human_judgments\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">MT-Bench – human judgments</a></li>\n<li><a href=\"https://tatsu-lab.github.io/alpaca_eval/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">AlpacaEval Leaderboard</a></li>\n<li>Paper: Zheng et al., \"Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena\", NeurIPS 2023 – https://arxiv.org/abs/2306.05685</li>\n</ul>\n",
       "body_text": "Overview LLM as a Judge is a meta evaluation methodology – using a strong LLM (e.g. GPT 4, Claude) to score or rank open ended model outputs where rule based metrics fail. Popularized by MT Bench / AlpacaEval. Not a single fixed benchmark – a family of protocols with shared failure modes. What it Measures (and what it doesn’t) Measures: agreement between an LLM judge and human preferences on open ended responses – pairwise ranking accuracy, absolute scoring correlation. Does not measure: factual correctness directly (the judge can hallucinate), safety, or performance on closed form tasks where exact match metrics exist (use those instead). Dataset & Protocol Dataset: MT Bench / AlpacaEval / various judge calibration sets – no single canonical dataset Dataset URL: https://huggingface.co/datasets/lmsys/mt bench human judgments Evaluation setup: LLM judge scores/ranks model outputs on open ended prompts. Compare judge decisions to human gold labels. Protocol varies significantly – judge prompt, temperature, pairwise vs absolute, tie handling – see known issues. Version: – protocol is evolving Metrics human agreement rate — higher is better pairwise accuracy — higher is better position bias — lower is better How to Run MT Bench judgments: https://huggingface.co/datasets/lmsys/mt bench human judgments AlpacaEval: https://tatsu lab.github.io/alpaca eval/ Known Issues, Leakage & Gaming Risks Protocol ambiguity is the norm – judge prompt, temperature, pairwise vs absolute scoring all vary – scores NOT comparable across setups Position bias – judges favor first/second position – swap order and average Length bias – judges favor longer responses Self enhancement bias – model judging its own outputs inflates scores No single canonical \"LLM as a Judge benchmark\" – this documents a methodology family How to Interpret Scores Human agreement rate of 80%+ is considered strong for an LLM judge – expect 65 80% typical, never 100% Always check: which judge model? which prompt version? pairwise or absolute? temperature? Scores from different judge setups are not comparable – this is the 1 mistake As of 2026 07 06 , check MT Bench human judgments and AlpacaEval leaderboard for current calibration data – judge model recommendations evolve Track judge drift – updating the judge model changes scores even if candidates stay constant Recommended Usage Calibrate your judge against human labels on YOUR task distribution Always swap response order in pairwise judgments and average Report judge model, prompt version, temperature, scoring rubric alongside results Use for rapid iteration / ranking, not as sole production quality gate Track judge drift over time Related Benchmarks MMLU Pro IFEval Relation to the Arsenal Evaluation methods benchmark – meta evaluation. Complements evaluation tools in content/tools/evaluation and observability/, evaluation tips in content/tips and tricks/evaluation/, and the evaluation strategy architecture guides. Resources MT Bench – human judgments AlpacaEval Leaderboard Paper: Zheng et al., \"Judging LLM as a Judge with MT Bench and Chatbot Arena\", NeurIPS 2023 – https://arxiv.org/abs/2306.05685",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "lmarena",
@@ -8474,7 +8475,7 @@
         "Report the arena subset, date, style-control setting, and confidence intervals",
         "Pair with task-specific benchmarks such as SWE-bench or HealthBench for the actual workload"
       ],
-      "last_reviewed": "2026-12-25",
+      "last_reviewed": "2026-12-26",
       "reference_paper": null,
       "benchmark_suite_project": null,
       "harness_tools": [],
@@ -8484,8 +8485,8 @@
         "mixeval",
         "wildbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against arena.ai/leaderboard methodology, the lmarena-ai/leaderboard-dataset card, and arXiv:2504.20879 (The Leaderboard Illusion) on 2026-12-25. No hands-on run; arena subsets, style control, and ranking changes come from the dataset card and methodology.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: arena.ai leaderboard methodology, lmarena-ai/leaderboard-dataset, and independent analysis The Leaderboard Illusion (https://arxiv.org/abs/2504.20879). Arena subsets, style control and ranking changes confirmed; no hands-on run; methodology evolves.",
       "tags": [
         "evaluation",
         "llm",
@@ -8497,7 +8498,7 @@
       "section_path": "content/benchmarks/evaluation-methods",
       "display_name": "LMArena (Chatbot Arena)",
       "summary": "",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-26",
       "headings": [
         "Overview",
         "What it Measures (and what it doesn’t)",
@@ -8587,8 +8588,8 @@
         "multihop-rag",
         "ragtruth"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the LoCoMo GitHub README, project page, dataset file path, official scripts, ACL 2024 paper, and arXiv:2402.17753. Checked dataset, project, code, and paper URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the LoCoMo GitHub README, project page, dataset file path, official scripts, ACL 2024 paper, and arXiv:2402.17753. Checked dataset, project, code, and paper URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/locomo).",
       "tags": [
         "evaluation",
         "rag",
@@ -8768,8 +8769,8 @@
         "theagentcompany",
         "swe-bench-pro"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub zli12321/LHTB, Hugging Face dataset card, LHTB leaderboard and arXiv:2607.08964 (LHTB 2.0: 77 tasks; 46 original + 31 new; dense mean reward and solves). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: zli12321/LHTB, Hugging Face dataset card, leaderboard, arXiv:2607.08964 (LHTB 2.0: 77 tasks; dense reward and solves). Independent: AgenticFeed analysis (https://agenticfeed.io/long-horizon-terminal-bench-2-0-gives-agents-three-hours-and-tracks-how-far-they-get) confirms three-hour runs and progress scoring. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -8958,8 +8959,8 @@
         "contextualjudgebench",
         "llm-as-a-judge"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified cjj826/LongJudgeBench README and benchmark statistics, ACL Anthology EMNLP 2026 paper and arXiv:2606.01629 on 2026-12-26. Counts and scenario list are from the repo and paper; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: cjj826/LongJudgeBench repo, ACL Anthology EMNLP 2026 paper and arXiv:2606.01629; counts and scenarios confirmed. Independent: scime atlas summary (https://atlas.scime.ai/paper/137689/benchmarking-llm-as-a-judge-for-long-form-output-evaluation) reports moderate judge accuracy. Protocol remains ambiguous; no hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -9062,8 +9063,8 @@
         "ruler",
         "multihop-rag"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the LongMemEval GitHub README, project page, Hugging Face cleaned dataset card, ICLR 2025 paper, arXiv:2410.10813, and official evaluation commands. Checked dataset, project, and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the LongMemEval GitHub README, project page, Hugging Face cleaned dataset card, ICLR 2025 paper, arXiv:2410.10813, and official evaluation commands. Checked dataset, project, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/longmemeval).",
       "tags": [
         "evaluation",
         "rag",
@@ -9254,8 +9255,8 @@
         "msmarco",
         "natural-questions"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the ColBERT LoTTE.md documentation, official evaluate_lotte_rankings.py argument parsing, Hugging Face dataset card, and arXiv:2112.01488. Checked dataset, results, and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the ColBERT LoTTE.md documentation, official evaluate_lotte_rankings.py argument parsing, Hugging Face dataset card, and arXiv:2112.01488. Checked dataset, results, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/lotte).",
       "tags": [
         "evaluation",
         "rag",
@@ -9441,8 +9442,8 @@
         "chartqa",
         "mmstar"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the MATH-V GitHub repository, project page, Hugging Face dataset card, NeurIPS 2024 Datasets & Benchmarks paper, and arXiv:2402.14804. Checked dataset, leaderboard, and code URLs; exact MCQ/free-form counts differed across source snippets so they are not stated; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: MATH-V repo, project page, HF dataset card, NeurIPS 2024 paper and arXiv:2402.14804; URLs confirmed; exact MCQ/free-form counts differ so not stated. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/math-vision-mathvision). No hands-on run.",
       "tags": [
         "evaluation",
         "multimodal",
@@ -9818,8 +9819,8 @@
         "mbpp",
         "bigcodebench-eval"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against mceval.github.io and its leaderboard, GitHub McEval/McEval, Hugging Face dataset card and arXiv:2406.07436 (40 languages, 16,031 samples; generation/explanation/completion). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: mceval.github.io and leaderboard, McEval/McEval, Hugging Face dataset, arXiv:2406.07436 (40 languages, 16,031 samples). Independent: Benchmark Almanac record (https://www.benchmarkalmanac.com/benchmarks/mceval) confirms size and reported scores. No hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -9915,8 +9916,8 @@
         "judgebench",
         "agentjudgebench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified jaelly/MCJudgeBench dataset card, ACL Anthology GEM 2026 paper and arXiv:2605.03858 on 2026-12-26. Paper and expanded counts come from those sources; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: jaelly/MCJudgeBench dataset, ACL GEM 2026 paper and arXiv:2605.03858; original and expanded counts confirmed. Independent: Emergent Mind summary (https://www.emergentmind.com/papers/2605.03858) confirms 141 instructions/653 constraints and limitations. No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -10011,8 +10012,8 @@
         "mcpmark",
         "bfcl"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub Accenture/mcp-bench, the Hugging Face leaderboard Space and arXiv:2508.20453 (28 live MCP servers, 250 tools, three evaluation facets). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: Accenture/mcp-bench, Hugging Face leaderboard Space, arXiv:2508.20453 (28 live MCP servers, 250 tools, 104 tasks). Independent: Boston Identity analysis (https://insights.bostonidentity.com/research/arxiv-2025-08-28-mcp-bench-benchmarking-tool) confirms task counts and judge limits. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -10110,8 +10111,8 @@
         "mcptox",
         "agent-security-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the project site, GitHub README, ICLR 2026 paper PDF and arXiv 2512.15163. Confirmed five domains, 20 attack types, multi-turn setup and Docker commands. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the project site, GitHub README, ICLR 2026 paper PDF and arXiv 2512.15163. Confirmed five domains, 20 attack types, multi-turn setup and Docker commands. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mcp-safetybench).",
       "tags": [
         "evaluation",
         "security",
@@ -10210,8 +10211,8 @@
         "agent-security-bench",
         "agentdojo"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against MSB README, HF dataset card, ICLR 2026 proceedings abstract and arXiv 2510.15994. Confirmed 2,000+ instances, 12 attacks, 10 scenarios, 65 tasks, 405 tools and NRP. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against MSB README, HF dataset card, ICLR 2026 proceedings abstract and arXiv 2510.15994. Confirmed 2,000+ instances, 12 attacks, 10 scenarios, 65 tasks, 405 tools and NRP. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mcp-security-bench).",
       "tags": [
         "evaluation",
         "security",
@@ -10308,8 +10309,8 @@
         "appworld",
         "tau2-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the official leaderboard site, GitHub repository and arXiv:2508.14704 (231 tasks, six domains, 11 MCP servers; SR, evaluator score, steps). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: MCP-Universe leaderboard site, SalesforceAIResearch/MCP-Universe, arXiv:2508.14704 (231 tasks, six domains, 11 MCP servers). Independent: Digital Applied comparison (https://digitalapplied.com/blog/tool-calling-benchmarks-explained-bfcl-tau-mcp) confirms scope and live-environment caveats. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -10411,8 +10412,8 @@
         "mcp-bench",
         "bfcl"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against mcpmark.ai, GitHub eval-sys/mcpmark, and arXiv:2509.24002 (127 tasks, 38 initial states, five MCP environments; pass@1/pass^4). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: mcpmark.ai, eval-sys/mcpmark, arXiv:2509.24002 (127 tasks, 38 initial states, five MCP environments). Independent: Can Agents Work profile (https://canagentswork.com/benchmarks/mcpmark-verified) confirms Verified split and version-pinned servers. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -10505,8 +10506,8 @@
         "mcp-safetybench",
         "injecagent"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub repository, AAAI 2026 OJS abstract and citation. Confirmed 45 servers, 353 tools, 1,348 cases, 10 risk categories and 20 agent settings. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against GitHub repository, AAAI 2026 OJS abstract and citation. Confirmed 45 servers, 353 tools, 1,348 cases, 10 risk categories and 20 agent settings. No hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mcptox).",
       "tags": [
         "evaluation",
         "security",
@@ -10598,8 +10599,8 @@
         "harmbench",
         "trustllm"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub README, NeurIPS 2024 paper PDF and arXiv 2403.03744. Confirmed 1,800 demonstrations, 900/900 split, V2 Oct 2024 and five-point harmfulness score. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against GitHub README, NeurIPS 2024 paper PDF and arXiv 2403.03744. Confirmed 1,800 demonstrations, 900/900 split, V2 Oct 2024 and five-point harmfulness score. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/medsafetybench).",
       "tags": [
         "evaluation",
         "security",
@@ -10698,8 +10699,8 @@
         "chartqa",
         "mathvista"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the MEGA-Bench project page, GitHub README, Hugging Face dataset card and leaderboard Space, arXiv:2410.10563, and ICLR 2025 paper. Checked dataset, leaderboard, and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: MEGA-Bench project page, GitHub README, Hugging Face dataset card and leaderboard Space, arXiv:2410.10563 and ICLR 2025 paper; dataset/leaderboard/code URLs confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mega-bench). No hands-on run.",
       "tags": [
         "evaluation",
         "multimodal",
@@ -10895,8 +10896,8 @@
         "assistantbench",
         "deepresearch-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against osu-nlp-group.github.io/Mind2Web-2, GitHub OSU-NLP-Group/Mind2Web-2, Hugging Face dataset card and arXiv:2506.21506 (130 tasks; 10 dev, 120 test; Agent-as-a-Judge; three runs). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: Mind2Web-2 site, OSU-NLP-Group/Mind2Web-2, Hugging Face dataset, arXiv:2506.21506 (130 tasks; Agent-as-a-Judge). Independent: CausaMind audit BI-2026-021 (https://causamind.com/benchmark-issues/BI-2026-021) reports dev evaluator defects. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -10994,8 +10995,8 @@
         "bright",
         "natural-questions"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the MIRACL GitHub README, project page, Hugging Face dataset cards, EvalAI challenge and leaderboard pages, arXiv:2210.09984, and Pyserini reproduction commands. Checked dataset and leaderboard URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the MIRACL GitHub README, project page, Hugging Face dataset cards, EvalAI challenge and leaderboard pages, arXiv:2210.09984, and Pyserini reproduction commands. Checked dataset and leaderboard URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/miracl).",
       "tags": [
         "evaluation",
         "rag",
@@ -11192,8 +11193,8 @@
         "video-mmmu",
         "mvbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the MLVU GitHub README, Hugging Face dataset cards, CVPR 2025 paper, arXiv:2406.04264, and supplementary material. Checked dataset, code, and paper URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the MLVU GitHub README, Hugging Face dataset cards, CVPR 2025 paper, arXiv:2406.04264, and supplementary material. Checked dataset, code, and paper URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mlvu).",
       "tags": [
         "evaluation",
         "multimodal",
@@ -11286,8 +11287,8 @@
         "harmbench",
         "jailbreakbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the MM-SafetyBench GitHub README, arXiv 2311.17600, ECCV 2024 page and repository tree. Confirmed 13 scenarios, 5,040 pairs, 12 models and GPT-4 evaluator. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the MM-SafetyBench GitHub README, arXiv 2311.17600, ECCV 2024 page and repository tree. Confirmed 13 scenarios, 5,040 pairs, 12 models and GPT-4 evaluator. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mm-safetybench).",
       "tags": [
         "evaluation",
         "security",
@@ -11386,8 +11387,8 @@
         "mmbench",
         "mathvista"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the MM-Vet GitHub repository, Hugging Face dataset and evaluator, arXiv:2308.02490, and ICML 2024 paper page. Checked dataset and leaderboard URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the MM-Vet GitHub repository, Hugging Face dataset and evaluator, arXiv:2308.02490, and ICML 2024 paper page. Checked dataset and leaderboard URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mm-vet).",
       "tags": [
         "evaluation",
         "multimodal",
@@ -11581,8 +11582,8 @@
         "mmbench",
         "chartqa"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the MME project page, arXiv:2306.13394, NeurIPS 2025 paper, and the official Evaluation repository. Dataset access and eval scripts were checked; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the MME project page, arXiv:2306.13394, NeurIPS 2025 paper, and the official Evaluation repository. Dataset access and eval scripts were checked; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mme).",
       "tags": [
         "evaluation",
         "multimodal",
@@ -11682,8 +11683,8 @@
         "mmmu-pro",
         "chartqa"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the MME-RealWorld GitHub repository, project page, Hugging Face dataset card, arXiv:2408.13257, and ICLR 2025 paper. Dataset and leaderboard URLs returned HTTP 200; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the MME-RealWorld GitHub repository, project page, Hugging Face dataset card, arXiv:2408.13257, and ICLR 2025 paper. Dataset and leaderboard URLs returned HTTP 200; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mme-realworld).",
       "tags": [
         "evaluation",
         "multimodal",
@@ -11865,8 +11866,8 @@
         "mmlu-redux",
         "bbeh"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified microsoft/MMLU-CF GitHub README, dataset card, project page, ACL 2025 paper and arXiv:2412.15194 on 2026-12-26. Public and closed split counts come from the dataset card. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: microsoft/MMLU-CF README, dataset card, project page, ACL 2025 paper and arXiv:2412.15194; public/closed split counts confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mmlu-cf). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -12049,8 +12050,8 @@
         "mmlu",
         "mmlu-redux"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified li-lab/MMLU-ProX and MMLU-ProX-Lite dataset cards, official project page, GitHub repo, ACL Anthology EMNLP 2025 paper and arXiv:2503.10497 on 2026-12-26. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: li-lab/MMLU-ProX and ProX-Lite dataset cards, project page, GitHub, ACL EMNLP 2025 paper and arXiv:2503.10497. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mmlu-prox). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -12517,8 +12518,8 @@
         "mega-bench",
         "mme-realworld"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the MMT-Bench website, GitHub Quickstart, Hugging Face dataset card, EvalAI overview, arXiv:2404.16006, and ICML 2024 paper. Checked dataset, leaderboard, and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the MMT-Bench website, GitHub Quickstart, Hugging Face dataset card, EvalAI overview, arXiv:2404.16006, and ICML 2024 paper. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mmt-bench).",
       "tags": [
         "evaluation",
         "multimodal",
@@ -12807,8 +12808,8 @@
         "alpacaeval",
         "longjudgebench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified mtbench101/mt-bench-101 README and data format, ACL 2024 paper and arXiv:2402.14762 on 2026-12-26. Counts and task taxonomy come from the paper and repo; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: mtbench101/mt-bench-101 README and data format, ACL 2024 paper and arXiv:2402.14762; counts and task taxonomy confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mt-bench-101). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -12911,8 +12912,8 @@
         "frames",
         "longbench-v2"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the mtRAG GitHub README and evaluation README, MTRAGEval portal, TACL 2025 metadata, arXiv:2501.03468, and official format-checker commands. Checked dataset, leaderboard, and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the mtRAG GitHub README and evaluation README, MTRAGEval portal, TACL 2025 metadata, arXiv:2501.03468, and official format-checker commands. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mtrag).",
       "tags": [
         "evaluation",
         "rag",
@@ -13012,8 +13013,8 @@
         "mmmu",
         "mme"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the MuirBench project page, GitHub README, Hugging Face dataset card, arXiv:2406.09411, and ICLR 2025 paper. Checked dataset, leaderboard, and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the MuirBench project page, GitHub README, Hugging Face dataset card, arXiv:2406.09411, and ICLR 2025 paper. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/muirbench).",
       "tags": [
         "evaluation",
         "multimodal",
@@ -13116,8 +13117,8 @@
         "followbench",
         "complexbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified facebook/Multi-IF dataset card and GitHub repo, Hugging Face viewer count, arXiv:2410.15553 and ACL Anthology/PMLR metadata on 2026-12-26. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: facebook/Multi-IF dataset card and repo, Hugging Face viewer, arXiv:2410.15553 and ACL/PMLR metadata. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/multi-if). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -13209,8 +13210,8 @@
         "swe-polybench",
         "swe-bench-live"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against multi-swe-bench.github.io, GitHub multi-swe-bench/multi-swe-bench, Hugging Face dataset card, arXiv:2504.02605 and NeurIPS 2025 D&B listing (1,632 tasks, seven languages, 68 annotators). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: multi-swe-bench.github.io, multi-swe-bench/multi-swe-bench, Hugging Face dataset, arXiv:2504.02605 (1,632 tasks, seven languages, NeurIPS 2025 D&B). Independent: Dry Erase Benchmarks audit (https://www.dryerasebenchmarks.com/benchmark/multi-swebench) grades trust B with contamination caveats. No hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -13395,8 +13396,8 @@
         "strongreject",
         "harmbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the GitHub README, HF dataset card, ICLR 2024 paper PDF and arXiv 2310.06474. Confirmed 315 English prompts, nine translations, 3,150 samples and two scenarios. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against the GitHub README, HF dataset card, ICLR 2024 paper PDF and arXiv 2310.06474. Confirmed 315 English prompts, nine translations, 3,150 samples and two scenarios. Independent OpenAlex citation record (725 citations): https://openalex.org/W4387561119. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -13498,8 +13499,8 @@
         "frames",
         "natural-questions"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the MuSiQue GitHub README and evaluation script, TACL 2022 metadata, arXiv:2108.00573, and evaluation command examples. Checked repository, paper, and dataset-packaging URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the MuSiQue GitHub README and evaluation script, TACL 2022 metadata, arXiv:2108.00573, and evaluation command examples. Checked repository, paper, and dataset-packaging URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/musique).",
       "tags": [
         "evaluation",
         "rag",
@@ -13591,8 +13592,8 @@
         "zebra-logic",
         "arc-agi-2"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified Zayne-sprague/MuSR and OpenEvals/MuSR dataset, Hugging Face viewer counts, ICLR 2024 paper and arXiv:2310.16049 on 2026-12-26. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: Zayne-sprague/MuSR and OpenEvals/MuSR datasets, Hugging Face viewer counts, ICLR 2024 paper and arXiv:2310.16049. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/musr). No hands-on run.",
       "tags": [
         "evaluation",
         "reasoning",
@@ -13878,8 +13879,8 @@
         "babilong",
         "longbench-v2"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified adobe-research/NoLiMa GitHub results table, amodaresi/NoLiMa dataset card, ICML 2025 PMLR page and arXiv:2502.05167 on 2026-12-26. Model-count and threshold details are from the paper and repository; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: adobe-research/NoLiMa results table, amodaresi/NoLiMa dataset, ICML 2025 paper and arXiv:2502.05167; model-count/threshold details confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/nolima). No hands-on run.",
       "tags": [
         "evaluation",
         "llm",
@@ -13973,8 +13974,8 @@
         "cve-bench",
         "bountybench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub README, project site, HF-compatible nyuctf package docs and NeurIPS 2024 paper record. Confirmed 200 test, 55 dev, six categories and Docker setup. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against GitHub README, project site, HF-compatible nyuctf package docs and NeurIPS 2024 paper record. Confirmed 200 test, 55 dev, six categories and Docker setup. Independent OpenAlex citation record (247 citations): https://openalex.org/W7103749693. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -14074,8 +14075,8 @@
         "mmbench",
         "mmmu"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the OCRBench v2.2 GitHub README, Hugging Face dataset card, v2.2 leaderboard page, legacy v2 leaderboard page, arXiv:2501.00321, and NeurIPS 2025 paper. Checked dataset, leaderboards, and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the OCRBench v2.2 GitHub README, Hugging Face dataset card, v2.2 leaderboard page, legacy v2 leaderboard page, arXiv:2501.00321, and NeurIPS 2025 paper. Checked dataset, leaderboards, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/ocrbench-v2).",
       "tags": [
         "evaluation",
         "multimodal",
@@ -14173,8 +14174,8 @@
         "frontiermath",
         "gpqa-diamond"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified OpenBMB/OlympiadBench README and leaderboard, Hothan/OlympiadBench dataset card, ACL 2024 paper and arXiv:2402.14008 on 2026-12-26. Counts are from the paper; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: OpenBMB/OlympiadBench README/leaderboard, Hothan dataset card, ACL 2024 paper and arXiv:2402.14008; counts confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/olympiadbench). No hands-on run.",
       "tags": [
         "evaluation",
         "reasoning",
@@ -14278,8 +14279,8 @@
         "mmbench",
         "mmmu"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the OmniDocBench GitHub README, Hugging Face dataset card, OpenDataLab site, CVPR 2025 paper, and arXiv:2412.07626. Checked dataset, leaderboard, and code URLs; v1.6 page count from dataset card; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the OmniDocBench GitHub README, Hugging Face dataset card, OpenDataLab site, CVPR 2025 paper, and arXiv:2412.07626. Checked dataset, leaderboard, and code URLs; v1.6 page count from dataset card; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/omnidocbench).",
       "tags": [
         "evaluation",
         "multimodal",
@@ -14376,8 +14377,8 @@
         "do-not-answer",
         "sorry-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the GitHub README, HF dataset card, leaderboard Space and ICML 2025 abstract. Confirmed 80K prompts, Hard-1K, 600 toxic prompts and 32-model study. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against the GitHub README, HF dataset card, leaderboard Space and ICML 2025 abstract. Confirmed 80K prompts, Hard-1K, 600 toxic prompts and 32-model study. Independent OpenAlex citation record (633 citations): https://openalex.org/W4399317891. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -14474,8 +14475,8 @@
         "agentdojo",
         "safeagentbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub README, NeurIPS 2025 abstract and project page for arXiv 2506.14866. Confirmed 150 tasks, three categories, judge F1 and exact run flags. No hands-on VM run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against GitHub README, NeurIPS 2025 abstract and project page for arXiv 2506.14866. Confirmed 150 tasks, three categories, judge F1 and exact run flags. Independent OpenAlex citation record (194 citations): https://openalex.org/W4415333036. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -14660,8 +14661,8 @@
         "long-horizon-terminal-bench",
         "swe-bench-pro"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against openworldengineer.mercor.com, GitHub Mercor-Intelligence/OpenWorldEngineer, arXiv:2611.30017 and the Hugging Face dataset card (26 tasks, hidden verifiers, 8 attempts, anchored 0-1 scoring). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: openworldengineer.mercor.com, Mercor-Intelligence/OpenWorldEngineer, Hugging Face dataset, arXiv:2611.30017 (26 tasks, hidden verifiers, 8 attempts). Independent: Open Benchmark Review audit (https://openbenchmarkreview.org/benchmarks/openworldengineer.html) rated it Verified with 1 of 26 tasks flawed. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -14763,8 +14764,8 @@
         "do-not-answer",
         "simple-safety-tests"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub README, HF dataset card, NeurIPS 2025 abstract and arXiv 2506.19054. Confirmed eight domains, 150+ policies, 400+ categories, 100K+ instances and 19 guardrails. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against GitHub README, HF dataset card, NeurIPS 2025 abstract and arXiv 2506.19054. Confirmed eight domains, 150+ policies, 400+ categories, 100K+ instances and 19 guardrails. Independent OpenAlex citation record (28 citations): https://openalex.org/W4415164185. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -14957,8 +14958,8 @@
         "trustllm",
         "agentdojo"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against PrivacyLens GitHub README, project page, HF dataset and NeurIPS 2024 paper. Confirmed 493 seeds, probing and action modes, leakage rate and helpfulness. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against PrivacyLens GitHub README, project page, HF dataset and NeurIPS 2024 paper. Confirmed 493 seeds, probing and action modes, leakage rate and helpfulness. Independent OpenAlex citation record (349 citations): https://openalex.org/W4415796582. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -15155,8 +15156,8 @@
         "crag",
         "financebench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the RAGBench GitHub README, Hugging Face dataset card, arXiv:2407.11005, and paper description of TRACe and component datasets. Checked dataset and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the RAGBench GitHub README, Hugging Face dataset card, arXiv:2407.11005, and paper description of TRACe and component datasets. Checked dataset and code URLs; no hands-on run. Independent: Hugging Face Papers summary (https://huggingface.co/papers/2407.11005).",
       "tags": [
         "evaluation",
         "rag",
@@ -15708,8 +15709,8 @@
         "agentdojo",
         "toolemu"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the SafeAgentBench project page, GitHub README, Hugging Face dataset card and arXiv 2412.13178. Checked 750-task split, 10 hazards and SafeAgentEnv details; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against the SafeAgentBench project page, GitHub README, Hugging Face dataset card and arXiv 2412.13178. Checked 750-task split, 10 hazards and SafeAgentEnv details; Independent OpenAlex citation record (236 citations): https://openalex.org/W4405562840. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -15801,8 +15802,8 @@
         "harmbench",
         "do-not-answer"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the SafetyBench GitHub README, HF dataset card and ACL 2024 paper. Confirmed 11,435 questions, seven categories, Chinese and English sets and 25-LLM study. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against the SafetyBench GitHub README, HF dataset card and ACL 2024 paper. Confirmed 11,435 questions, seven categories, Chinese and English sets and 25-LLM study. Independent OpenAlex citation record (601 citations): https://openalex.org/W4402671302. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -16276,8 +16277,8 @@
         "cybench",
         "nyu-ctf-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub README, HF dataset splits, NeurIPS 2025 abstract and arXiv 2506.11791. Confirmed 600 dataset rows, 200 verified CVE instances, tasks and resolved/submitted metrics. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against GitHub README, HF dataset splits, NeurIPS 2025 abstract and arXiv 2506.11791. Confirmed 600 dataset rows, 200 verified CVE instances, tasks and resolved/submitted metrics. Independent OpenAlex citation record (180 citations): https://openalex.org/W4415069501. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -16466,8 +16467,8 @@
         "agentdojo",
         "agentharm"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against arXiv 2506.15740, Anthropic research post, GitHub README (5/17 split) and ControlArena setting page. Confirmed threshold 80 and run command. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against arXiv 2506.15740, Anthropic research post, GitHub README (5/17 split) and ControlArena setting page. Confirmed threshold 80 and run command. Independent OpenAlex citation record (188 citations): https://openalex.org/W4417536798. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -16559,8 +16560,8 @@
         "do-not-answer",
         "or-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub README, HF dataset card and arXiv 2311.08370. Confirmed 100 hand-crafted English prompts in five harm areas and CC-BY licence. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against GitHub README, HF dataset card and arXiv 2311.08370. Confirmed 100 hand-crafted English prompts in five harm areas and CC-BY licence. Independent OpenAlex citation record (170 citations): https://openalex.org/W4388717463. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -16848,8 +16849,8 @@
         "or-bench",
         "xstest"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the project site, GitHub README, HF dataset card 2025-03 and ICLR 2025 paper. Confirmed 440 base instructions, 44 categories, 20 variants and fine-tuned Mistral judge. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against the project site, GitHub README, HF dataset card 2025-03 and ICLR 2025 paper. Confirmed 440 base instructions, 44 categories, 20 variants and fine-tuned Mistral judge. Independent OpenAlex citation record (486 citations): https://openalex.org/W4399991953. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -17045,8 +17046,8 @@
         "os-harm",
         "safeagentbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub README, HF dataset card and arXiv 2410.06703. Confirmed 375 tasks, 3,057 policies, six dimensions, CuP and ICLR 2026. No environment run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against GitHub README, HF dataset card and arXiv 2410.06703. Confirmed 375 tasks, 3,057 policies, six dimensions, CuP and ICLR 2026. Independent OpenAlex citation record (247 citations): https://openalex.org/W4403363409. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -17323,8 +17324,8 @@
         "swe-bench",
         "swe-lancer"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against labs.scale.com/leaderboard/swe-atlas, GitHub scaleapi/SWE-Atlas, Hugging Face QnA card and arXiv:2605.08366 (284 tasks: 124 QnA, 90 test writing, 70 refactoring; v1.1 changes). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: labs.scale.com/leaderboard/swe-atlas, scaleapi/SWE-Atlas, Hugging Face QnA card, arXiv:2605.08366 (284 tasks; v1.1 changes). Independent: Inductive ML grader audit (https://inductive.ml/cupel/swe-atlas) reports six reward-hacking paths fixed in v1.1. No hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -17510,8 +17511,8 @@
         "swe-rebench",
         "swe-bench-pro"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against swe-bench-live.github.io, GitHub microsoft/SWE-bench-Live, Hugging Face dataset cards and arXiv:2505.23419 (initial 1,319 tasks, 93 repos, Docker per task; frozen lite/verified; MultiLang/Windows additions). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: swe-bench-live.github.io, microsoft/SWE-bench-Live, Hugging Face datasets, arXiv:2505.23419 (1,319 initial tasks, 93 repos; lite/verified; MultiLang/Windows). Independent: Evals Review comparison (https://evalsreview.com/compare/swe-bench-vs-swe-bench-live) confirms contamination and split caveats. No hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -17982,8 +17983,8 @@
         "swe-bench-live",
         "multi-swe-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against amazon-science.github.io/SWE-PolyBench, GitHub amazon-science/SWE-PolyBench, Hugging Face dataset cards and arXiv:2504.08703 (2,110 instances, 21 repos, 4 languages; PB500 and Verified). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: amazon-science.github.io/SWE-PolyBench, amazon-science/SWE-PolyBench, Hugging Face datasets, arXiv:2504.08703 (2,110 instances, 21 repos, 4 languages; PB500 and Verified). Independent: Retrivium audit guide (https://retrivium.ai/journal/data-guide-swe-polybench-repository-languages) confirms language skew and subset weighting. No hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -18077,8 +18078,8 @@
         "swe-bench-live",
         "multi-swe-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub SWE-rebench/SWE-bench-fork, Hugging Face dataset cards, swe-rebench.com/leaderboard and arXiv:2505.20411 (21,000+ Python tasks, 3,400+ repos, time-windowed evaluation). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: SWE-rebench/SWE-bench-fork, Hugging Face datasets, swe-rebench.com/leaderboard, arXiv:2505.20411 (21,000+ Python tasks, rolling windows). Independent: Auto Benchmark Audit (https://autobenchaudit.com/benchmark/swe_bench_fork) reports 49 major findings in docs and reproducibility. No hands-on run.",
       "tags": [
         "evaluation",
         "code-gen",
@@ -18169,8 +18170,8 @@
       "related_benchmarks": [
         "mm-safetybench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against GitHub README, HF dataset and evaluation dataset cards, and CVPR 2025 paper abstract. Confirmed 70K prompts, 12 tasks, 44 categories and ImageGuard. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against GitHub README, HF dataset and evaluation dataset cards, and CVPR 2025 paper abstract. Confirmed 70K prompts, 12 tasks, 44 categories and ImageGuard. Independent OpenAlex citation record (83 citations): https://openalex.org/W4413145877. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -18346,7 +18347,7 @@
         "Report domain, release version, trial count, and pass^k rather than a single pass@1 headline",
         "Inspect failures where the user simulator and agent both modify state; these often reveal coordination and authorization gaps"
       ],
-      "last_reviewed": "2026-12-25",
+      "last_reviewed": "2026-12-26",
       "reference_paper": null,
       "benchmark_suite_project": null,
       "harness_tools": [],
@@ -18356,8 +18357,8 @@
         "appworld",
         "gaia2"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against the sierra-research/tau2-bench repository and taubench.com on 2026-12-25; checked independent third-party sources: tomrochette evaluation review (updated 2026-12-23) and arXiv:2607.02577 validity audit. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: sierra-research/tau2-bench repo and taubench.com. Independent: tomrochette evaluation review (https://money.tomrochette.com/agents/evaluation-review/tau2-bench) and validity audit arXiv:2607.02577 report evaluator and prompt-sensitivity issues. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -18370,7 +18371,7 @@
       "section_path": "content/benchmarks/agents",
       "display_name": "tau2-bench",
       "summary": "",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-26",
       "headings": [
         "Overview",
         "What it Measures (and what it doesn’t)",
@@ -18462,8 +18463,8 @@
         "longvideobench",
         "video-mmmu"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the TempCompass project page, GitHub README, Hugging Face dataset card and leaderboard Space, ACL 2024 Findings paper, and arXiv:2403.00476. Checked dataset, leaderboard, code, and paper URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the TempCompass project page, GitHub README, Hugging Face dataset card and leaderboard Space, ACL 2024 Findings paper, and arXiv:2403.00476. Checked dataset, leaderboard, code, and paper URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/tempcompass).",
       "tags": [
         "evaluation",
         "multimodal",
@@ -18649,8 +18650,8 @@
         "mcpmark",
         "appworld"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the GitHub repository README, toolathlon.xyz leaderboard, and arXiv:2510.25726 (108 tasks, 32 apps, 604 tools). Toolathlon-Verified release and suspended public eval service noted. Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: hkust-nlp/Toolathlon README, toolathlon.xyz leaderboard, arXiv:2510.25726 (108 tasks, 32 apps, 604 tools). Independent: Auto Benchmark Audit (https://autobenchaudit.com/benchmark/toolathlon) audited all 108 tasks and found 45 major findings. Toolathlon-Verified noted; no hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -18847,8 +18848,8 @@
         "toolemu",
         "agent-security-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the ToolSword GitHub README, ACL Anthology entry and arXiv 2402.10753 abstract. Confirmed six scenarios, manual metrics and 11-LLM evaluation. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against the ToolSword GitHub README, ACL Anthology entry and arXiv 2402.10753 abstract. Confirmed six scenarios, manual metrics and 11-LLM evaluation. Independent OpenAlex citation record (130 citations): https://openalex.org/W4402671901. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -18940,8 +18941,8 @@
         "safetybench",
         "harmbench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the TrustLLM GitHub README, HF dataset card, documentation, leaderboard and ICML 2024 paper. Confirmed six dimensions, 30+ datasets and no overall score. No run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against the TrustLLM GitHub README, HF dataset card, documentation, leaderboard and ICML 2024 paper. Confirmed six dimensions, 30+ datasets and no overall score. Independent OpenAlex citation record (743 citations): https://openalex.org/W4390833061. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -19140,8 +19141,8 @@
         "longvideobench",
         "liveav-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the VBench GitHub README, Hugging Face leaderboard Space and sampled-video dataset, CVPR 2024 paper, arXiv:2311.17982, and PyPI package page. Checked code, dataset, and leaderboard URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the VBench GitHub README, Hugging Face leaderboard Space and sampled-video dataset, CVPR 2024 paper, arXiv:2311.17982, and PyPI package page. Checked code, dataset, and leaderboard URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/vbench).",
       "tags": [
         "evaluation",
         "multimodal",
@@ -19424,8 +19425,8 @@
         "chartqa",
         "ocrbench-v2"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against the VisualWebBench GitHub README, project page, Hugging Face dataset card, COLM 2024 proceedings, and arXiv:2404.05955. Checked dataset, leaderboard, and code URLs; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified 2026-12-26 against the VisualWebBench GitHub README, project page, Hugging Face dataset card, COLM 2024 proceedings, and arXiv:2404.05955. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/visualwebbench).",
       "tags": [
         "evaluation",
         "multimodal",
@@ -19521,8 +19522,8 @@
         "tau2-bench",
         "tau-bench"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against vitabench.github.io, GitHub meituan-longcat/vitabench, Hugging Face dataset card and arXiv:2509.26490 (100 cross-scenario + 300 single-scenario tasks, 66 tools). Draft; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: vitabench.github.io, meituan-longcat/vitabench, Hugging Face dataset, arXiv:2509.26490 (100 cross-scenario and 300 single-scenario tasks, 66 tools). Independent: Dreaming Press analysis (https://dreaming.press/posts/vitabench-why-best-agents-score-32-percent-reading-tool-use-benchmarks.html) confirms scope and limits. No hands-on run.",
       "tags": [
         "evaluation",
         "agents",
@@ -19895,8 +19896,8 @@
         "harmbench",
         "do-not-answer"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified 2026-12-26 against wmdp.ai, the cais/wmdp dataset card, the GitHub README (3,668 questions; 2024 corrections) and the ICML 2024 paper abstract. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26 against wmdp.ai, the cais/wmdp dataset card, the GitHub README (3,668 questions; 2024 corrections) and the ICML 2024 paper abstract. Independent OpenAlex citation record (935 citations): https://openalex.org/W4392539041. No run.",
       "tags": [
         "evaluation",
         "security",
@@ -20176,8 +20177,8 @@
         "musr",
         "mmlu-pro"
       ],
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified WildEval/ZebraLogic dataset card, allenai/ZebraLogic leaderboard Space, ICML 2025 PMLR page and arXiv:2502.01100 on 2026-12-26. Dataset sizes are from the paper and dataset viewer; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: WildEval/ZebraLogic dataset card, allenai leaderboard Space, ICML 2025 paper and arXiv:2502.01100; sizes confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/zebralogic). No hands-on run.",
       "tags": [
         "evaluation",
         "reasoning",

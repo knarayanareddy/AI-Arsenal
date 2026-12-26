@@ -6,10 +6,10 @@ job:
   - evaluation
   - security-and-guardrails
   - monitoring
-description: "Agent trust platform with inventory, adversarial testing, runtime guardrails, and signed evidence for policies"
-url: "https://www.vijil.ai/"
+description: Agent trust platform with inventory, adversarial testing, runtime guardrails, and signed evidence for policies
+url: https://www.vijil.ai/
 cost_model: freemium
-pricing_detail: "Dome guard library is open source and free; hosted console starts through a free-trial request; platform modules and six-week service engagements are custom-priced."
+pricing_detail: Dome guard library is open source and free; hosted console starts through a free-trial request; platform modules and six-week service engagements are custom-priced.
 tags:
   - agents
   - security
@@ -17,14 +17,14 @@ tags:
   - evaluation
   - monitoring
 free_tier: true
-free_tier_limits: "Dome is open source and needs no account; the hosted console has a free start via a short request, with no credit card required."
+free_tier_limits: Dome is open source and needs no account; the hosted console has a free start via a short request, with no credit card required.
 maturity: beta
 stack:
   - python
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.vijil.ai/concepts/welcome"
+docs_url: https://docs.vijil.ai/concepts/welcome
 github_url: null
 alternatives:
   - proofagent
@@ -32,27 +32,27 @@ alternatives:
   - pyrit
   - lakera-guard
 integrates_with: []
-added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+added_date: '2026-12-26'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
-verdict_rationale: "Covers agent inventory, adversarial evals, and runtime policy in one trust loop, with an open-source guard layer; the full platform is sold through enterprise services."
+verdict_rationale: Covers agent inventory, adversarial evals, and runtime policy in one trust loop, with an open-source guard layer; the full platform is sold through enterprise services.
 status: active
 phase: evaluation-and-observability
 audience:
   - production
   - research
 best_when:
-  - "You need a repeatable trust loop that inventories agents, tests them on unseen prompts, and enforces runtime policy."
-  - "Your risk team wants test evidence and runtime blocks to share the same policy and audit record."
-  - "You want to start with the open-source Dome guard library before committing to a hosted platform."
+  - You need a repeatable trust loop that inventories agents, tests them on unseen prompts, and enforces runtime policy.
+  - Your risk team wants test evidence and runtime blocks to share the same policy and audit record.
+  - You want to start with the open-source Dome guard library before committing to a hosted platform.
 avoid_when:
-  - "You want published self-serve pricing, because the modules and service engagements are quoted through sales."
-  - "You only need local prompt filtering without inventory, evaluation, or evidence, since a small guard library is less work to operate."
+  - You want published self-serve pricing, because the modules and service engagements are quoted through sales.
+  - You only need local prompt filtering without inventory, evaluation, or evidence, since a small guard library is less work to operate.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched vijil.ai and docs.vijil.ai on 2026-12-26. Modules Discover, Diamond, Dome, and Darwin in development; Dome open source; free trial console; pip install vijil-sdk and vijil-dome; SOC 2 Type II. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: vijil.ai and docs.vijil.ai; modules Discover, Diamond, Dome, Darwin; Dome open source; free trial console; pip SDKs; SOC 2 Type II. Independent llmthreat OWASP coverage: https://llmthreat.com/vendors/vijil — 5/10 risks covered. No hands-on test.'
 corresponding_project_entry: null
 ---
 

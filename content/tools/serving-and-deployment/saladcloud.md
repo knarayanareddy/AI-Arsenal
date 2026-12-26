@@ -33,7 +33,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Low-cost RTX GPU capacity for interruptible container, transcription and batch workloads; consumer-grade nodes and priority interruption make it a poor fit for strict low-latency or SLA-bound serving.
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - You need guaranteed latency, uptime or single-region consistency for customer-facing real-time inference.
   - Your workload requires datacenter-class accelerators, strict compliance boundaries or software that cannot handle retries and checkpointing.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: salad.com/pricing and docs.salad.com. Distributed network of consumer GPUs; GPUs from $0.015/GPU-hour at Lowest priority, billed per second; FAQ says no free trial. Products listed: Container Engine, Inference, AI Gateway, Transcription API, Virtual Kubelet, dedicated capacity. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: salad.com/pricing and docs.salad.com confirm a consumer-GPU container network, per-second billing from $0.015/GPU-hour, priority tiers and no free trial. Independent: SemiAnalysis ClusterMAX (https://www.clustermax.ai/cloudreview/saladcloud) rates it Underperforming, citing consumer GPUs and missing high-end parts. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -118,4 +118,4 @@ Build a Docker image that listens on an HTTP port, push it to a container regist
 
 ## Buzz & Reception
 
-SaladCloud documents its network model and migration guides, but no independent benchmark of its GPU reliability or cost claims was verified for this draft on 2026-12-26.
+SemiAnalysis ClusterMAX rates SaladCloud Underperforming, citing consumer-grade GPUs and no high-end SXM parts in Secure Cloud; it notes SOC 2 Type 1 certification and no cold-boot charges.

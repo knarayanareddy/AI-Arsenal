@@ -24,8 +24,9 @@ related_tips:
   - start-with-a-smaller-quantized-model
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: Hugging Face GGUF docs and ggml GGUF spec describe single-file packaging for llama.cpp-family runtimes. Independent: Ultralytics GGUF glossary (https://www.ultralytics.com/glossary/gguf) confirms GGUF as the standard llama.cpp/Ollama format."
 ---
 
 ## What & Why
@@ -54,4 +55,4 @@ Check whether a GGUF release of the target model already exists (common for popu
 
 ## Verification
 
-Community-reported: GGUF as the standard format for llama.cpp/Ollama-style local runtimes is a well-established ecosystem convention, not independently benchmarked here against a named production system.
+Reviewed 2026-12-26: Hugging Face GGUF docs, the ggml GGUF spec and Ultralytics' glossary confirm GGUF is the standard single-file format for llama.cpp/Ollama-style local runtimes.

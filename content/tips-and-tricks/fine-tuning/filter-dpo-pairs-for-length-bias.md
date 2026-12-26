@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/trl/dpo_trainer"
-enrichment_notes: "Checked TRL DPO Trainer docs (2026-12-26): default sigmoid loss, SimPO sigmoid_norm normalises by non-mask token count to address length bias, preference pair format. No training run."
+enrichment_notes: "Checked TRL DPO Trainer docs on 2026-12-26: sigmoid loss, SimPO sigmoid_norm normalizes by non-mask token count to address length bias, pair format. Independent SimPO paper (https://arxiv.org/abs/2405.14734) confirms length-normalized reward. No training run."
 ---
 
 ## What & Why

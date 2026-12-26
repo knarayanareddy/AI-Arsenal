@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 545
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
 added_by: maintainer
 status: active
 id: tanstack-ai
@@ -63,7 +60,10 @@ best_for:
 avoid_if:
   - You need a server-side agent runtime with execution policy rather than an application SDK.
   - You cannot own provider-specific streaming, tool, auth, and sandbox compatibility tests.
-enrichment_notes: Official repository, MIT license, TypeScript scope, and active July 2026 adapter/sandbox work were reviewed on 2026-07-12. API stability and provider parity remain draft.
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (MIT; TypeScript; pushed 2026-12-12) and Hokai hands-on review (https://hokai.io/hub/tools/tanstack-ai). Confirms 1.0 API, resumable streams, provider adapters and larger bundle than Vercel AI SDK; young ecosystem. No hands-on test."
 ---
 
 ## Overview

@@ -1,41 +1,52 @@
 ---
 id: cohere
-name: "Cohere"
+name: Cohere
 type: tool
-job: [production-serving]
-description: "Enterprise AI platform: Command models plus best-in-class Embed and Rerank APIs for search and RAG"
-url: "https://cohere.com"
+job:
+  - production-serving
+description: 'Enterprise AI platform: Command models plus best-in-class Embed and Rerank APIs for search and RAG'
+url: https://cohere.com
 cost_model: usage-based
-pricing_detail: "Free trial keys with rate limits; per-token production pricing; private deployments"
-tags: [llm, embeddings, retrieval, rag]
+pricing_detail: Free trial keys with rate limits; per-token production pricing; private deployments
+tags:
+  - llm
+  - embeddings
+  - retrieval
+  - rag
 maturity: production
-stack: [python, polyglot]
+stack:
+  - python
+  - polyglot
 free_tier: true
-free_tier_limits: "Trial API keys rate-limited for evaluation use"
+free_tier_limits: Trial API keys rate-limited for evaluation use
 self_hostable: true
 open_source: false
 source_url: null
-docs_url: "https://docs.cohere.com"
+docs_url: https://docs.cohere.com
 github_url: null
-alternatives: [voyage-ai]
-integrates_with: [langchain, llamaindex]
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+alternatives:
+  - voyage-ai
+integrates_with:
+  - langchain
+  - llamaindex
+added_date: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
-audience: [production]
+audience:
+  - production
 best_when:
-  - "Your RAG stack needs a strong managed reranker — Cohere Rerank remains the most-adopted drop-in relevance booster"
-  - "Enterprise deployments needing private/VPC or on-prem model hosting with multilingual strength"
+  - Your RAG stack needs a strong managed reranker — Cohere Rerank remains the most-adopted drop-in relevance booster
+  - Enterprise deployments needing private/VPC or on-prem model hosting with multilingual strength
 avoid_when:
-  - "You want frontier general-intelligence chat models — Command sits below GPT/Claude/Gemini tiers on most evals"
-  - "Hobby-scale projects; the platform is enterprise-oriented"
+  - You want frontier general-intelligence chat models — Command sits below GPT/Claude/Gemini tiers on most evals
+  - Hobby-scale projects; the platform is enterprise-oriented
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: docs.cohere.com and cohere.com; hosted Command, Embed, Rerank and Parse models; private deployment. Independent Headless Index scorecard: https://headless-systems.com/the-headless-index/ai-platforms/cohere — 70/100 and API readiness. No hands-on test.'
 verdict: solid-choice
-verdict_rationale: "The embeddings+rerank APIs are the durable assets; generative models are competitive only in enterprise-RAG niches"
+verdict_rationale: The embeddings+rerank APIs are the durable assets; generative models are competitive only in enterprise-RAG niches
 status: active
 buzz_sources: []
 ---

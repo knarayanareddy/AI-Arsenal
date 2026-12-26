@@ -20,7 +20,7 @@ github_url: "https://github.com/pydantic/pydantic-ai"
 alternatives: [guidance, instructor, outlines]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -32,7 +32,8 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 corresponding_project_entry: pydantic-ai
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/pydantic/pydantic-ai and docs checked: MIT typed Python agent framework with validated structured output, dependency injection and provider abstraction. Independent: Geekflare (2026-10-19) https://geekflare.com/open-source/pydantic-ai v2.83.0 confirms typed outputs, broad providers, OpenTelemetry and durable runs via external engines."
 ---
 
 ## Overview

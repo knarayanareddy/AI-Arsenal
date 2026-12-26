@@ -34,7 +34,7 @@ alternatives:
 - litellm
 integrates_with: []
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -52,9 +52,8 @@ avoid_when:
 - Your team cannot operate Redis, plugins, gateway upgrades, and protocol compatibility
   as production infrastructure
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: ibm.github.io/mcp-context-forge and GitHub README. Independent: Geekflare ContextForge review (https://geekflare.com/open-source/contextforge) confirms virtual servers, SSO and plugins, but reports 19 security advisories in 2026 and heavy resource use. No hands-on test."
 verdict: recommended
 verdict_rationale: A substantial open gateway that puts governance and discovery around
   heterogeneous agent tool protocols

@@ -52,9 +52,10 @@ tags:
   - benchmark
   - tool-use
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2607.05174v1; independent OpenAlex record confirms bibliographic match and 2 citing works (https://openalex.org/W7167571282). De-idealized environment benchmarks match abstract; no code repository found."
 ---
 
 ## Overview

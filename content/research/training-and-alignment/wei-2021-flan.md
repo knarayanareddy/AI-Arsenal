@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 5000
+citation_count_approx: 6338
 
 tldr: "The FLAN paper: fine-tuning a 137B model on 60+ NLP tasks phrased as natural-language instructions makes it follow instructions on unseen tasks — the founding demonstration of instruction tuning, the step every modern usable LLM undergoes"
 key_contribution: "Established instruction tuning as a technique: multi-task fine-tuning on instruction-phrased datasets teaches the general skill of following instructions, improving zero-shot performance on held-out task types — with the crucial caveat that the benefit emerges only at sufficient model scale"
@@ -35,9 +35,10 @@ tags:
   - "alignment"
   - "foundational"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2109.01652 and code at github.com/google-research/flan. Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2109.01652, 6,338 citations) and Hugging Face Papers (https://huggingface.co/papers/2109.01652)."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -86,4 +87,4 @@ The first stage of the pipeline completed by `ouyang-2022-instructgpt` (training
 - [Code (google-research/flan)](https://github.com/google-research/flan)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by @maintainer; code links checked 2026-12-26.*

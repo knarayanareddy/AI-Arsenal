@@ -39,15 +39,15 @@ downstream_consumers: []
 alternatives: [litellm, vllm-production-stack, localai]
 integrates_with: [ollama, vllm]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and GitHub API metadata (8,482 stars; pushed 2026-12-26) on 2026-12-26. Verified docs at ogx-ai.github.io/docs. README documents the Llama Stack rename, API endpoints, provider model, and install flow; no server was started."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (MIT; 8,482 stars; pushed 2026-12-26) and InferenceWeekly analysis (https://inferenceweekly.com/news/ogx-formerly-llama-stack-inside-the-open-source-agentic-api-server-that-swaps-models-without-rewriting-code). Confirms Llama Stack rename, OpenAI-compatible agent server, provider model and multi-SDK support. No server run."
 ---
 
 ## Overview

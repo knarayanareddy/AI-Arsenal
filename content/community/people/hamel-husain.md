@@ -15,9 +15,10 @@ channels:
     url: https://github.com/hamelsmu
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: hamel.dev plus Lenny's Newsletter interview (https://www.lennysnewsletter.com/p/why-ai-evals-are-the-hottest-new-skill) confirmed evaluation and error-analysis practice, AI evals teaching and Parlance Labs work."
 ---
 
 ## Overview
@@ -30,7 +31,7 @@ Useful for the argument that most teams' bottleneck is data and error analysis r
 
 ## Notable Work
 
-Free and Open Source AI (FAAIF); the LLM Engineering and prompt-engineering course material; writing on breaking down and labelling your data, and on building evaluation into the development loop.
+Parlance Labs consulting on AI evaluation; the AI evals course co-taught with Shreya Shankar; writing on error analysis, dataset curation and evaluation-driven development.
 
 ## Channels
 

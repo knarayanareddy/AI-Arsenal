@@ -20,7 +20,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-20'
-last_reviewed: '2026-11-20'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: watching
 verdict_rationale: Uzu provides an lightweight, Rust-native alternative for running multimodal (LLM + TTS) pipelines directly on Apple Silicon via Metal.
@@ -35,7 +35,9 @@ avoid_when:
 alternatives: [llama-cpp]
 github_url: https://github.com/trymirai/uzu
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official trymirai/uzu repo and docs.trymirai.com (MIT, 3,702 stars, pushed 2026-12-26): Rust engine on Metal, with experimental Vulkan and CPU. Independent lilting.ch M1 Max benchmark (https://lilting.ch/en/articles/m1-max-llm-engine-benchmark) measured ~55 tok/s generation. No hands-on test."
+reviewed_by: ai-assisted
 ---
 
 ## Overview

@@ -43,8 +43,8 @@ related_benchmarks:
   - mmlu-pro
   - mmlu-redux
   - bbeh
-enrichment_status: draft
-enrichment_notes: Verified microsoft/MMLU-CF GitHub README, dataset card, project page, ACL 2025 paper and arXiv:2412.15194 on 2026-12-26. Public and closed split counts come from the dataset card. No hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: microsoft/MMLU-CF README, dataset card, project page, ACL 2025 paper and arXiv:2412.15194; public/closed split counts confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mmlu-cf). No hands-on run."
 tags:
   - evaluation
   - llm

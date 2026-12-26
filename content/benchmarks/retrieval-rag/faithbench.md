@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [ragtruth, rgb, crag, multihop-rag]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the FaithBench GitHub README, scripts/binarize.py, data_for_release listing, NAACL 2025 paper, and ACL Anthology page. Checked repository, dataset, and paper URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the FaithBench GitHub README, scripts/binarize.py, data_for_release listing, NAACL 2025 paper, and ACL Anthology page. Checked repository, dataset, and paper URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/faithbench)."
 tags: [evaluation, rag, retrieval, benchmark]
 ---
 

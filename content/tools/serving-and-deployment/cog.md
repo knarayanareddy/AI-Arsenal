@@ -29,7 +29,7 @@ alternatives:
 integrates_with:
   - replicate
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -46,7 +46,8 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: The lowest-friction way to turn a Python model into a GPU-served container, especially for Replicate; a focused packaging tool, not a full serving framework
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: cog.run docs and replicate/cog README. Independent: ReviewRamble repo review, 2026-11-14 (https://www.reviewramble.com/github-repos/cog), confirms cog.yaml/Predictor packaging into a typed HTTP API on port 5000; notes prediction API has no built-in auth and interface changed between releases."
 ---
 
 ## Overview
@@ -109,7 +110,7 @@ cog build -t my-model && docker run -p 5000:5000 my-model
 
 ## Buzz & Reception
 
-9.4k GitHub stars (verified via API 2026-07-08); Apache-2.0; actively maintained by Replicate. The de facto packaging format for the Replicate model ecosystem.
+ReviewRamble rates Cog 4.1/5 and calls it the shortest path from a research repo to a container with a typed HTTP API, while warning that the prediction API has no built-in auth and the interface is still changing ([ReviewRamble](https://www.reviewramble.com/github-repos/cog)).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

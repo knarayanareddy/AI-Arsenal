@@ -26,8 +26,9 @@ related_tips:
   - hold-out-an-eval-set-before-any-training
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against 'Scaling Laws for Forgetting during Finetuning with Pretraining Data Injection' (https://proceedings.mlr.press/v267/bethune25a.html) and ACL 2024 work on general-capability mixing (https://aclanthology.org/2024.emnlp-main.429/). Both confirm mixing general data mitigates forgetting; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

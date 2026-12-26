@@ -49,12 +49,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (20,450), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Protocol, renderer, and SDK claims come from the README and a2ui.org links; no renderer integration was built. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (20,450 stars, pushed 2026-12-24, Apache-2.0), README and a2ui.org. Independent: AIAgentInterviews protocol stack (https://aiagentinterviews.com/blog/agent-protocol-stack-late-2026-mcp-a2a-acp-ag-ui) confirms A2UI 1.0 stable since 2026-11-11. No renderer integration built."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

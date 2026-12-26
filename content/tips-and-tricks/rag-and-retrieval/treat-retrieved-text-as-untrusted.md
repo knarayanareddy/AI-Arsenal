@@ -26,8 +26,9 @@ related_tips:
   - keep-instructions-outside-retrieved-context
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OWASP LLM01 prompt-injection guidance (https://genai.owasp.org/llmrisk/llm01-prompt-injection/) treats retrieved content as untrusted input. Independent: Greshake et al. (https://arxiv.org/abs/2302.12173) demonstrates indirect prompt injection via retrieved documents and shows tool arguments need the same input validation."
 ---
 
 ## What & Why

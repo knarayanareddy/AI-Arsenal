@@ -39,12 +39,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (1,999 stars, pushed 2026-12-25, Python) and README: Omni 0.9B/3B/5B/9B/35B-A3B, VL 2B/4B/9B; MMEB-v3 58.1-65.4 and MVEB 63.2-71.3; Matryoshka; Transformers 5.11.0. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub and README (1,999 stars, pushed 2026-12-25): Omni 0.9B-35B-A3B, MMEB-v3/MVEB scores. Independent: AI Insiders (https://www.aiinsiders.net/article/wechats-vision-team-open-sources-unified-embedding-models) notes scores are self-reported and MMEB-v3 audio retrieval scores 0. No hands-on test."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -117,4 +117,4 @@ WeMM-Embedding sits beside BGE embeddings and Mistral Multimodal Embed in the fo
 - [Licence](https://github.com/Tencent/WeMM-Embedding/blob/main/LICENSE)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

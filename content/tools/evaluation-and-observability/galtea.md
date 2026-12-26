@@ -6,10 +6,10 @@ job:
   - evaluation
   - monitoring
   - security-and-guardrails
-description: "Evaluation platform for AI products with specifications, synthetic datasets, metrics, and red-team tests"
-url: "https://galtea.ai/"
+description: Evaluation platform for AI products with specifications, synthetic datasets, metrics, and red-team tests
+url: https://galtea.ai/
 cost_model: freemium
-pricing_detail: "Free: 1,500 monthly credits, 1 user, 2 products, 90-day retention; Enterprise custom with self-hosted or private-tenant deployment."
+pricing_detail: 'Free: 1,500 monthly credits, 1 user, 2 products, 90-day retention; Enterprise custom with self-hosted or private-tenant deployment.'
 tags:
   - llm
   - evaluation
@@ -17,14 +17,14 @@ tags:
   - guardrails
   - monitoring
 free_tier: true
-free_tier_limits: "Free plan includes 1,500 monthly credits, one user, two products, 90-day data retention, and access to the Discord community."
+free_tier_limits: Free plan includes 1,500 monthly credits, one user, two products, 90-day data retention, and access to the Discord community.
 maturity: beta
 stack:
   - python
 self_hostable: true
 open_source: false
 source_url: null
-docs_url: "https://docs.galtea.ai/"
+docs_url: https://docs.galtea.ai/
 github_url: null
 alternatives:
   - galileo
@@ -32,26 +32,26 @@ alternatives:
   - braintrust
   - confident-ai
 integrates_with: []
-added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+added_date: '2026-12-26'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
-verdict_rationale: "Specification-driven evaluation and red teaming are well matched to regulated products, but the platform is young and its credit model needs a real workload before the cost is clear."
+verdict_rationale: Specification-driven evaluation and red teaming are well matched to regulated products, but the platform is young and its credit model needs a real workload before the cost is clear.
 status: active
 phase: evaluation-and-observability
 audience:
   - production
 best_when:
-  - "You want to turn product specifications into generated metrics, synthetic datasets, and repeatable evaluation sessions."
-  - "You need red-team scenarios and conversation simulations in the same platform as quality evaluation."
-  - "You are evaluating a RAG or conversational agent under regulated-industry constraints and may need private deployment."
+  - You want to turn product specifications into generated metrics, synthetic datasets, and repeatable evaluation sessions.
+  - You need red-team scenarios and conversation simulations in the same platform as quality evaluation.
+  - You are evaluating a RAG or conversational agent under regulated-industry constraints and may need private deployment.
 avoid_when:
-  - "You only need low-level tracing with no evaluation harness, because a dedicated tracing tool is simpler."
-  - "Your budget cannot tolerate credit-based pauses, because self-serve evaluations stop when the monthly credit balance is exhausted."
+  - You only need low-level tracing with no evaluation harness, because a dedicated tracing tool is simpler.
+  - Your budget cannot tolerate credit-based pauses, because self-serve evaluations stop when the monthly credit balance is exhausted.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched galtea.ai/pricing, docs.galtea.ai/introduction and homepage on 2026-12-26. Free 1,500 credits/mo, 1 user, 2 products, 90-day retention; enterprise self-host/private tenant; Python SDK, CLI, REST API. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: galtea.ai/pricing, docs.galtea.ai and homepage; free 1,500 credits/mo, 1 user, 2 products, 90-day retention; enterprise self-host/private tenant; Python SDK, CLI, REST. Independent European Purpose review: https://europeanpurpose.com/tool/galtea — ISO 27001 and origin. No hands-on test.'
 corresponding_project_entry: null
 ---
 

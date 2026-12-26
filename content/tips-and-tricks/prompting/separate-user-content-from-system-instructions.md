@@ -26,8 +26,10 @@ related_tips:
   - separate-system-and-task-prompts
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://genai.owasp.org/llm2026/llm012026-prompt-injection
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: OWASP LLM01:2026 (https://genai.owasp.org/llm2026/llm012026-prompt-injection) confirms roles and delimiters are not a security boundary; independent Simon Willison (https://simonwillison.net/2023/May/11/delimiters-wont-save-you) demonstrates delimiter bypass. Pair roles with least privilege and output checks."
 ---
 
 ## What & Why
@@ -57,3 +59,7 @@ Use your provider's native system/user message roles rather than a single concat
 ## Verification
 
 Community-reported: role-based separation plus delimiters is a widely cited baseline mitigation in prompt-injection defense writeups, not independently benchmarked here against a named production incident.
+
+Reviewed against:
+- Primary: https://genai.owasp.org/llm2026/llm012026-prompt-injection
+- Independent: https://simonwillison.net/2023/May/11/delimiters-wont-save-you

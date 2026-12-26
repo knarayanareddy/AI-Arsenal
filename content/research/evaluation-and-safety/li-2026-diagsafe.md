@@ -34,8 +34,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2610.29225 (abstract, discussion, limitations, ethics) and the Tencent-Hunyuan/DiagSafe repository (HTTP 200) on 2026-12-26. Abstract and HTML checked; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2610.29225 (abstract, discussion, limitations, ethics) and the Tencent-Hunyuan/DiagSafe repository (HTTP 200) on 2026-12-26. Abstract and HTML checked; no hands-on run. Independent: OpenAlex record https://openalex.org/W7223222392 lists 1 citation; title matched."
 ---
 
 ## Overview

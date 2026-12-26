@@ -39,9 +39,10 @@ tags:
   - "llm"
   - "research"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2403.04132 abstract/metadata checked via arXiv API; ICML page https://proceedings.mlr.press/v235/chiang24b.html and FastChat repo are live. Independent OpenAlex record https://openalex.org/W4392616695 reports 2,514 citations. Confirmed human-preference arena methodology; no hands-on run."
 ---
 
 ## Overview

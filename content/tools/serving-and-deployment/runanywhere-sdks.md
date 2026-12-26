@@ -20,9 +20,9 @@ github_url: "https://github.com/RunanywhereAI/runanywhere-sdks"
 alternatives: []
 integrates_with: []
 added_date: "2026-10-14"
-last_reviewed: "2026-10-14"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Collapses five native integrations into one runtime with real memory controls; the licence and app-size cost are the things to check before shipping"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "Concurrency and throughput dominate and a server-side engine with batching is the right shape"
   - "The licence terms cannot be cleared for your distribution model before a release date"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Capabilities described from the repository; licence is reported by the repository metadata as non-standard, so verify it directly before planning a release."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/RunanywhereAI/runanywhere-sdks confirms one C++ core across Swift, Kotlin, React Native, Flutter and WebAssembly with llama.cpp, Whisper and ONNX. Independent: PromptQuorum review (https://www.promptquorum.com/power-local-llm/runanywhere-review) checks SDK scope and the custom RunAnywhere License. No hands-on benchmark."
 buzz_sources: []
 ---
 
@@ -107,4 +107,4 @@ Ship without weights and fetch quantised models on first run so the store binary
 
 ## Buzz & Reception
 
-Attention comes from mobile developers tracking on-device inference; no independent performance comparison across platforms is recorded here. The numbers that decide adoption are resident memory and thermal behaviour on your oldest supported device.
+PromptQuorum's 2026 review covers the SDK scope and custom RunAnywhere License and notes preview-stage risk. No independent cross-platform performance benchmark was verified; resident memory and thermal behaviour on your oldest device still decide adoption.

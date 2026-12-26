@@ -1,0 +1,7 @@
+{
+  "slice": "37",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "Reviewed 10 projects and 20 research papers. Projects: official docs/repo checked plus independent sources (Effloow, Ylang Labs, Jacar, Dreaming Press, JXXY, The Context, Archestack, The Decoder, scime atlas, AIToolMaps); all URLs checked live. Research: arXiv records checked plus independent records via Hugging Face Papers (14) or ArXivSignals (6). Abstract-level review only; no hands-on testing or reproduction claimed. check-slice 0 failing; validate-schema passed (2153 entries)."
+}

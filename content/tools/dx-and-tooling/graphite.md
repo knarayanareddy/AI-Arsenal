@@ -32,7 +32,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Begins with stacked pull requests and adds AI review and merge queue; best for GitHub teams willing to adopt its workflow and per-seat pricing."
 status: active
@@ -47,8 +47,8 @@ avoid_when:
   - "You use GitLab or Bitbucket as the primary code host, because Graphite's listed repository support is GitHub and GitHub Enterprise Server."
   - "You need self-hosted code review, since Graphite is a hosted product with no self-host option."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched graphite.com/pricing, /docs/get-started and homepage on 2026-12-26. Hobby free (limited AI); Starter $20 annual, Team $40 annual with unlimited AI reviews, merge queue, automations; Enterprise SAML/audit/GHES; GitHub-centric. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against graphite.com/pricing, /docs/get-started and homepage. Hobby free (limited AI); Starter $20 annual, Team $40 annual with unlimited AI reviews, merge queue, automations; Enterprise SAML/audit/GHES; GitHub-centric. Independent: DBotMaker review (https://dbotmaker.io/review/graphite). No hands-on test."
 corresponding_project_entry: null
 ---
 

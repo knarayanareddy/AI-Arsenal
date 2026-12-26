@@ -33,9 +33,10 @@ tags:
   - "code-gen"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2107.03374 abstract and OpenAI HumanEval repo https://github.com/openai/human-eval checked; independent OpenAlex record https://openalex.org/W3177813494 reports 17,269 citations. HumanEval is widely reused in independent evaluation harnesses; no hands-on run."
 ---
 
 ## Overview

@@ -20,9 +20,9 @@ github_url: "https://github.com/ray-project/ray"
 alternatives: [modal, bentoml]
 integrates_with: [vllm, pytorch]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 phase: serving-and-deployment
 audience: [production, research]
 best_when:
@@ -36,7 +36,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The default distributed-compute substrate for Python AI at cluster scale, but only worth its ops cost once you actually outgrow one machine
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.ray.io and ray-project/ray README. Independent: Ray OSDI 2018 paper (https://www.usenix.org/system/files/osdi18-moritz.pdf) and SiliconANGLE 1.0 coverage, 2020-09-30, confirm task/actor scheduling and distributed AI workloads."
 ---
 
 > **TL;DR:** Distributed compute engine for scaling Python AI workloads — training, tuning, batch inference, and serving. Apache-2.0, self-hostable. Best when your pipeline outgrows one machine.
@@ -103,7 +104,7 @@ ray start --head  # start a local cluster
 
 ## Buzz & Reception
 
-- Included because Ray is the de facto distributed backbone in current AI serving stacks (used by vLLM for multi-node inference) and appears throughout production LLM-platform writeups.
+The peer-reviewed OSDI 2018 paper describes Ray's task/actor programming model and scheduler for distributed AI workloads ([USENIX](https://www.usenix.org/system/files/osdi18-moritz.pdf)); SiliconANGLE covered the Ray 1.0 release (2020-09-30) and its use at Amazon and other firms.
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

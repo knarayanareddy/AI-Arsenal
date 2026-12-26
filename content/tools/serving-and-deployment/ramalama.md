@@ -33,7 +33,7 @@ alternatives:
 - vllm
 integrates_with: []
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -51,9 +51,8 @@ avoid_when:
 - You need a hosted multi-tenant inference service with autoscaling and provider-level
   SLA rather than local container orchestration
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/containers/ramalama and ramalama.ai confirm container-native model runs with Podman/Docker, GPU-aware image selection and REST serving. Independent: InfoWorld (https://www.infoworld.com/article/3853769/how-ramalama-helps-make-ai-model-testing-safer.html) covers its container isolation and local model workflow. No hands-on benchmark."
 verdict: solid-choice
 verdict_rationale: A pragmatic bridge between container operations and local model
   serving, especially for Podman-oriented teams
@@ -105,7 +104,7 @@ Use RamaLama in developer environments and edge nodes, pin the model and runtime
 
 ## Buzz & Reception
 
-2,963 GitHub stars verified during the 2026-07-19 discovery sweep; Containers project with Fedora and macOS distribution paths.
+InfoWorld covered RamaLama's container isolation and local model workflow in 2025; the project remains a Containers effort with Fedora and macOS distribution paths.
 
 ## Resources
 

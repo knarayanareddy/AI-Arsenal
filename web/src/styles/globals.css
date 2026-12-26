@@ -2,6 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Full-entry article view (EntryPage) — mirrors web/ssg/shared.js so the
+   hydrated page keeps the same readable layout as the pre-rendered shell. */
+.ssg-entry {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  font-family: 'Funnel Sans', Inter, system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 16px;
+}
+.ssg-entry h1 {
+  font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+.ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 0.6rem; }
+.ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 0.4rem; }
+.ssg-entry .ssg-lede { color: var(--ink-2); font-size: 1.05rem; margin: 0 0 1.5rem; }
+.ssg-entry a { color: #0369a1; text-decoration: underline; }
+.ssg-entry pre {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.9em; }
+.ssg-entry :not(pre) > code { background: var(--field); padding: 0.1em 0.35em; border-radius: 4px; }
+.ssg-entry blockquote { border-left: 3px solid var(--accent-solid); margin: 1rem 0; padding: 0.2rem 0 0.2rem 1rem; color: var(--ink-2); }
+.ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+.ssg-entry th, .ssg-entry td { border: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; }
+.ssg-entry th { background: var(--field); }
+.ssg-entry img { max-width: 100%; height: auto; }
+.ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+.ssg-entry li { margin: 0.3rem 0; }
+.dark .ssg-entry a { color: #38bdf8; }
+
 :root {
   --white: #ffffff;
   --black: #060608;

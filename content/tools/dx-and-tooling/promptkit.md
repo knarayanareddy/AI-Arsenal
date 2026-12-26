@@ -31,7 +31,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: "A well-structured component model for engineering prompts, but it is a young library rather than a runtime platform and depends on an external coding CLI for interactive use."
 status: active
@@ -47,8 +47,8 @@ avoid_when:
   - "You need a hosted prompt registry with runtime deployments and online evaluation, because PromptKit has no server component."
   - "You need a generic chatbot prompt library; PromptKit is aimed at software and engineering workflows with structured protocols and taxonomies."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched github.com/microsoft/PromptKit on 2026-12-26. MIT; 120 stars, pushed 2026-10-28; 157 components (15 personas, 48 protocols, 21 formats, 5 taxonomies, 64 templates); npx CLI; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/microsoft/PromptKit. MIT; 123 stars; pushed 2026-10-28; 157 components (15 personas, 48 protocols, 21 formats, 5 taxonomies, 64 templates); npx CLI. Independent: taygotech analysis (2026-05-10; https://taygotech.org/content/articles/2026-05-10-promptkit-v061.html). No hands-on test."
 corresponding_project_entry: null
 ---
 

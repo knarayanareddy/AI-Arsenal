@@ -37,15 +37,15 @@ downstream_consumers: []
 alternatives: [burn, candle, jax-ml-jax]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 34,318 stars, pushed 2026-12-26, MIT, Python. README confirms lazy evaluation, IR/compiler, TinyJit, accelerator list and install from source. No build or accelerator test run."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs and ungh metadata (34,318 stars; pushed 2026-12-26; MIT); LinuxLinks overview (https://www.linuxlinks.com/tinygrad-compact-end-to-end-deep-learning-stack). Confirms lazy tensors, IR compiler, TinyJit and multiple backends; small hackable stack with fewer transforms than mainstream frameworks. No accelerator run."
 ---
 
 ## Overview

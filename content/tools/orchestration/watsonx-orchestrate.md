@@ -34,7 +34,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Broad agent lifecycle, tools catalog and governance fit regulated enterprises; entry pricing starts at $578 a month, there is no ongoing free tier and the platform is sales-led beyond trial."
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - "The budget cannot support a minimum Essentials subscription of $578 per month"
   - "You want an open-source runtime, developer-first SDK or cheap experimental sandbox rather than an enterprise control plane"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched IBM watsonx Orchestrate product and pricing pages on 2026-12-26. Pricing: 30-day free trial; Essentials from $578/month; Standard from $6,930/month; Premium contact sales. Features listed: agent building/orchestration, tools catalog, workflow/doc processing, control plane, evaluation/observability. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: IBM watsonx Orchestrate product/pricing; 30-day trial, Essentials from $578/mo, Standard from $6,930/mo. Independent: DBotMaker review (https://dbotmaker.io/review/ibm-watsonx-orchestrate) scored 7.4/10 and noted weak voice support. No hands-on run."
 buzz_sources: []
 ---
 
@@ -110,7 +110,7 @@ Wrap internal systems as custom tools and publish them through the tools catalog
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing and feature lists come from IBM's product and pricing pages read on that date; IBM's analyst mentions were not independently verified, and no trial was run.
+Independent review: [DBotMaker](https://dbotmaker.io/review/ibm-watsonx-orchestrate). Pricing and feature lists come from IBM's product and pricing pages read on that date; IBM's analyst mentions were not independently verified, and no trial was run.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

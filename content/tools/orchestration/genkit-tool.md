@@ -23,7 +23,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-10-30'
-last_reviewed: '2026-10-30'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: Firebase Genkit provides an enterprise-ready, multi-language abstraction for agentic orchestration with first-class local Developer UI tooling and production tracing natively integrated into Google…
@@ -38,7 +38,9 @@ avoid_when:
   - You require a Python-first research environment with deep LangChain/LlamaIndex ecosystem reliance or are targeting purely local embedded C++ deployments without Node/Go runtimes.
 github_url: https://github.com/genkit-ai/genkit
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/docs. Independent: Astek field report (https://pulse.astek.net/blog/field-report-on-genkit) confirms TypeScript/Zod typing, Genkit UI traces, flows, RAG and tool plugins; notes fast-moving APIs and beta agents API."
 corresponding_project_entry: genkit
 ---
 

@@ -25,8 +25,9 @@ related_tips:
   - measure-retrieval-recall-before-answer-quality
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Theoretical limitation confirmed against independent research: IRCoT (https://arxiv.org/abs/2212.10509) and MultiHop-RAG (https://arxiv.org/abs/2401.15391) show single-pass retrieval fails on multi-hop questions, and decomposition or iteration improves answers. Classification-then-route remains unbenchmarked here."
 ---
 
 ## What & Why
@@ -55,4 +56,4 @@ Prompt a small, fast model to classify whether a query requires combining inform
 
 ## Verification
 
-Theoretical: the underlying limitation (single-pass retrieval cannot combine facts from dissimilar documents) is a structural property of the retrieve-then-generate pattern, but this specific classification-then-route technique has not yet been verified against a named production deployment in this catalog — flagged `enrichment_status: draft` pending verification.
+Theoretical: the underlying limitation (single-pass retrieval cannot combine facts from dissimilar documents) is a structural property of the retrieve-then-generate pattern; reviewed 2026-12-26 against IRCoT and MultiHop-RAG, which confirm decomposition or iteration helps, while this catalog has no named production deployment for classification-then-route.

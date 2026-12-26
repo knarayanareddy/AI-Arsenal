@@ -34,7 +34,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Short setup and human-in-the-loop approvals fit business workflows; credit expiry, closed hosting and an operations-first scope make it unsuitable for code-owned agent systems."
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - "The workflow must run inside your VPC, use self-hosted models exclusively or be versioned as code in a repository"
   - "You need deterministic low-latency execution with custom tracing and strict per-request cost ceilings"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched lindy.ai, lindy.ai/pricing and docs.lindy.ai on 2026-12-26. Pricing: Free $0 with $50 credits for 7 days; Team from $49.99/month for 5,000 credits; Enterprise custom. No hands-on run; credit consumption varies by agent activity."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: lindy.ai, pricing and docs; $50 trial credits for 7 days, Team from $49.99/mo for 5,000 credits. Independent: Pondero 11-job test (https://pondero.ai/agents/reviews/lindy-review) found good Slack/research use and one missed reminder. No hands-on run."
 buzz_sources: []
 ---
 
@@ -111,7 +111,7 @@ Keep each agent limited to one business function and a small set of connections.
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. The pricing and product description above come from Lindy's pages read on that date; credit consumption was not measured on a live account.
+Independent review: [Pondero](https://pondero.ai/agents/reviews/lindy-review). The pricing and product description above come from Lindy's pages read on that date; credit consumption was not measured on a live account.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

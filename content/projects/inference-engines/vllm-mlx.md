@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: [qwen, vllm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 227
 trending_score: 33
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
 added_by: maintainer
 status: active
 id: vllm-mlx
@@ -61,7 +58,10 @@ best_for:
 avoid_if:
   - "You need NVIDIA production clusters or broad CUDA model compatibility"
   - "You require a long-established serving API with extensive conformance testing"
-enrichment_notes: "Young community project; Apple-only scope and 400+ tokens/sec claim are repository-reported. Draft pending review."
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 1,673 stars; pushed 2026-12-01) and rajatsadh24 independent 16GB Mac benchmark (https://github.com/rajatsadh24/vllm-mlx-qwen35-benchmark/blob/main/REPORT.md). Confirms continuous batching, MLX backend, ~35 tok/s single-stream and ~86 tok/s aggregate at 8 concurrent streams; alpha project with memory limits. No local run."
 ---
 
 ## Overview

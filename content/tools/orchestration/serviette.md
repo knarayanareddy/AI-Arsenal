@@ -20,8 +20,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-24'
-last_reviewed: '2026-11-24'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: Serviette abstracts the complexity of building real-time data pipelines for RAG by combining Pathway's reactive streaming computation engine with unified target drivers for eight major vector…
 status: active
@@ -34,7 +35,8 @@ avoid_when:
   - You only require static document ingestion or already possess a fully managed ETL pipeline with micro-batch trigger infrastructure.
 github_url: https://github.com/pathwaycom/serviette
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/pathwaycom/serviette checked: MIT no-code RAG server on Pathway with YAML config, chat and REST API, updating answers on document changes across 8 vector databases. Independent: AIToolMaps (2026-12-22) https://aitoolmaps.com/open-source/pathwaycom-serviette confirms live indexing, citations and single-team scope."
 ---
 
 ## Overview

@@ -25,8 +25,8 @@ source_url: "https://github.com/open-telemetry/semantic-conventions-genai"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: OpenTelemetry GenAI semantic-conventions-genai repository and client-inference docs show gen_ai.client.inference spans, token metrics, and Development status. No hands-on OTel export test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenTelemetry GenAI semantic-conventions-genai repo (client inference spans, token metrics, Development status). Independent: Grafana Cloud docs https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/get-started/opentelemetry confirm gen_ai.* attribute instrumentation. No export test."
 ---
 
 ## What & Why

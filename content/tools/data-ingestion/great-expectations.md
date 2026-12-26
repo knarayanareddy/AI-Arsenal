@@ -20,7 +20,7 @@ open_source: true
 alternatives: [dvc]
 integrates_with: [airflow, dagster, prefect]
 added_date: "2026-07-08"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -31,7 +31,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The most widely adopted open data-validation framework, and the piece most AI pipelines are missing — silent upstream data drift is a top cause of model and RAG quality regressions
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked GX Core docs/repo and independent revisit.tech analysis (https://revisit.tech/blog/data-quality-in-2026-revisit-great-expectations-soda-core-and-elementary-before-you-trust-another-dashboard-number). Confirms Expectations validation on pandas/SQL/Spark, Data Docs, Apache-2.0, Fivetran stewardship and GX Cloud closure in June 2026."
 ---
 
 ## Overview

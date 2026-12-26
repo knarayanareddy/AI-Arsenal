@@ -27,8 +27,9 @@ related_tips:
   - tune-batch-size-against-tail-latency
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: vLLM production metrics docs include admission rejections and KV cache usage (https://docs.vllm.ai/en/latest/usage/metrics.html). Independent: AWS Builders' Library load-shedding guidance (https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/) confirms bounded queues and early rejection protect capacity during overload."
 ---
 
 ## What & Why
@@ -57,4 +58,4 @@ Determine the safe max concurrency empirically by loading the server until laten
 
 ## Verification
 
-Community-reported: admission control/backpressure is standard capacity-management practice reflected in GPU-serving incident writeups; the right limit is hardware- and model-specific and is not benchmarked here.
+Reviewed 2026-12-26: vLLM metrics expose admission rejections and KV cache usage, while AWS Builders' Library load-shedding guidance confirms bounded queues and early rejection protect capacity. The right concurrency limit stays hardware- and model-specific.

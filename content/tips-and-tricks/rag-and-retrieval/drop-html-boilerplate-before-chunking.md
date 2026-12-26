@@ -30,8 +30,8 @@ source_url: "https://trafilatura.readthedocs.io/en/stable/extraction-overview.ht
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Trafilatura extraction overview (2026-12-26): pipeline strips script, style, nav, and footer, then extracts main content with readable backups; docs note it is tuned for articles and product/listing pages may return little. No extraction test run."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Trafilatura extraction docs and independent OSTI library evaluation (https://www.osti.gov/servlets/purl/2429881): main-content extraction removes nav/footer/scripts; Trafilatura scored F1 0.937 in that Java/Python comparison. No extraction test run."
 ---
 
 ## What & Why

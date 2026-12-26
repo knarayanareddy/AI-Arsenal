@@ -34,7 +34,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "One credit balance spans browser sessions, web fetch, sandboxes, and managed agents; free concurrency is low and session cleanup is mandatory."
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - "You need self-hosted browser execution; Hyperbrowser is a hosted platform only."
   - "You cannot enforce session cleanup in every error path; docs warn that idle sessions and sandboxes keep billing until stopped."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified hyperbrowser.ai/pricing, docs.hyperbrowser.ai quickstart/llms index on 2026-12-26: plans, credit rates, free limits, SDK and curl examples, session cleanup warning. No hands-on session test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against hyperbrowser.ai/pricing and docs.hyperbrowser.ai; independent Reviews Now 200-run test (https://review-now.com/ai-browser-agents/hyperbrowser) found mixed first-run reliability (108/200) and session caps. Plans and credit rates checked; no hands-on session test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

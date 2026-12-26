@@ -30,7 +30,7 @@ alternatives:
   - replicate
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -46,7 +46,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for deployment, production-serving workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: bentoml.com and GitHub README. Independent: FreakyJolly BentoML 1.4.40 tutorial, 2026-12-17 (https://www.freakyjolly.com/bentoml-tutorial), confirms Python service packaging, Docker build, batching and metrics; notes Modular owns BentoML and BentoCloud is being phased out."
 ---
 
 ## Overview
@@ -106,8 +107,7 @@ A Bento bundles model weights, a Python service definition, and dependencies int
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+FreakyJolly's 2026 BentoML tutorial (2026-12-17) covers BentoML 1.4.40 and notes Modular's February 2026 acquisition, with BentoCloud being phased out in favour of self-hosted Docker deployments ([FreakyJolly](https://www.freakyjolly.com/bentoml-tutorial)).
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
-
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

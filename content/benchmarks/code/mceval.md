@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [autocodebench, humaneval, mbpp, bigcodebench-eval]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against mceval.github.io and its leaderboard, GitHub McEval/McEval, Hugging Face dataset card and arXiv:2406.07436 (40 languages, 16,031 samples; generation/explanation/completion). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: mceval.github.io and leaderboard, McEval/McEval, Hugging Face dataset, arXiv:2406.07436 (40 languages, 16,031 samples). Independent: Benchmark Almanac record (https://www.benchmarkalmanac.com/benchmarks/mceval) confirms size and reported scores. No hands-on run."
 tags: [evaluation, code-gen, benchmark]
 ---
 

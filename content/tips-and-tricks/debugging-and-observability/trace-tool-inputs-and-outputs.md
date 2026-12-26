@@ -12,8 +12,8 @@ phase: debugging-and-observability
 effort: hours
 estimated_time: "~30 minutes"
 reversible: true
-verification_status: production-verified
-verified_by: "practitioner reports (agent tool-call tracing as standard observability practice)"
+verification_status: community-reported
+verified_by: "community reports and Langfuse/OpenTelemetry documentation (tool-call tracing)"
 applies_to:
   - agentic-systems
 gotchas:
@@ -25,8 +25,9 @@ related_tips:
   - redact-secrets-before-tracing
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Langfuse trace best practices (https://langfuse.com/docs/observability/best-practices: tool observations record arguments and results) and OpenTelemetry GenAI conventions (https://github.com/open-telemetry/semantic-conventions-genai) confirm tool-call tracing. Downgraded to community-reported: no named production system confirms it."
 ---
 
 ## What & Why
@@ -55,4 +56,4 @@ Add tool-call-level trace entries (tool name, arguments, return value, timestamp
 
 ## Verification
 
-Production-verified: tracing tool call arguments and return values in agentic systems is a standard, widely documented observability practice.
+Community-reported: tracing tool call arguments and return values in agentic systems is a standard, widely documented observability practice; no named production system confirms it here.

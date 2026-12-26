@@ -47,8 +47,8 @@ related_benchmarks:
   - livebench-2
   - mmlu-redux
   - mmlu
-enrichment_status: draft
-enrichment_notes: Verified GAIR-NLP/Benchleaking README and code, arXiv:2611.21315 and its HTML on 2026-12-26; leakage rates and Anti-Hack examples come from those sources. No hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: GAIR-NLP/Benchleaking README/code and arXiv:2611.21315; leakage and Anti-Hack figures confirmed. Independent: Orange Tomato review (https://orange-tomato.com/articles/benchleaking-benchmark-contamination) notes the paper does not inspect training corpora. No hands-on run."
 tags:
   - evaluation
   - llm

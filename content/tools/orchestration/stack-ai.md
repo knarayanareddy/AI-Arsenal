@@ -36,7 +36,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Deployment flexibility across cloud, VPC and on-premise fits regulated enterprises; the self-serve free tier is thin and the vendor's acquisition by Asana adds ownership uncertainty."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "You need a generous self-serve trial or transparent published pricing before a sales conversation"
   - "You require an open-source runtime or community-maintained codebase rather than a vendor-managed enterprise platform"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched stack-ai.com, stack-ai.com/pricing and docs.stackai.com on 2026-12-26. Free plan: 500 runs/month, 2 projects, 1 seat; Enterprise custom, SSO and on-prem/VPC deployment listed. Homepage states Asana acquired StackAI; docs cover enterprise CLI deployment. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: stack-ai.com pricing/docs; Free 500 runs/mo, Enterprise custom; Asana acquisition noted. Independent: Reviews Now three-agent test (https://review-now.com/ai-agent-builders/stack-ai) scored 38/60 correct runs and long build times. No hands-on run."
 buzz_sources: []
 ---
 
@@ -113,7 +113,7 @@ Use native loaders for common document stores and SaaS apps, and HTTP or API ste
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. The vendor's homepage, pricing page and documentation were read on that date; the acquisition note comes from the vendor banner, and no hands-on deployment was performed.
+Independent review: [Reviews Now](https://review-now.com/ai-agent-builders/stack-ai). The vendor's homepage, pricing page and documentation were read on that date; the acquisition note comes from the vendor banner, and no hands-on deployment was performed.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

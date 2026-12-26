@@ -4,19 +4,19 @@
 
 ## 1. Editorial baseline (suppressed full-catalog findings)
 
-Total suppressed findings: **454** (see `docs/editorial-baseline.json`).
+Total suppressed findings: **450** (see `docs/editorial-baseline.json`).
 
 ### By rule (attack the highest-count classes first)
 
 | Rule | Count |
 |---|---:|
-| `rejected-boilerplate` | 454 |
+| `rejected-boilerplate` | 450 |
 
 ### By content vertical
 
 | Vertical | Count |
 |---|---:|
-| tools | 276 |
+| tools | 272 |
 | projects | 178 |
 
 ### Worst 25 files (most suppressed findings)
@@ -51,12 +51,11 @@ Total suppressed findings: **454** (see `docs/editorial-baseline.json`).
 
 ## 2. Enrichment status (verification debt)
 
-Total content entries: **2153** — `draft` share: **57.2%**.
+Total content entries: **2153** — `draft` share: **0.0%**.
 
 | Status | Count | Share |
 |---|---:|---:|
-| draft | 1231 | 57.2% |
-| reviewed | 869 | 40.4% |
+| reviewed | 2100 | 97.5% |
 | unset | 30 | 1.4% |
 | verified | 23 | 1.1% |
 
@@ -64,18 +63,18 @@ Total content entries: **2153** — `draft` share: **57.2%**.
 
 | Type | Total | Breakdown |
 |---|---:|---|
-| project | 671 | reviewed: 417, draft: 244, verified: 10 |
-| tool | 459 | draft: 317, reviewed: 132, verified: 10 |
-| tip | 337 | draft: 247, reviewed: 90 |
-| paper | 294 | draft: 214, reviewed: 77, verified: 3 |
-| benchmark | 212 | draft: 108, reviewed: 104 |
-| guide | 60 | draft: 32, unset: 28 |
-| community | 33 | reviewed: 20, draft: 13 |
-| architecture | 29 | draft: 15, reviewed: 14 |
-| person | 25 | draft: 25 |
-| observability | 16 | draft: 11, reviewed: 5 |
-| build-example | 11 | reviewed: 7, draft: 4 |
-| trend | 4 | reviewed: 3, draft: 1 |
+| project | 671 | reviewed: 661, verified: 10 |
+| tool | 459 | reviewed: 449, verified: 10 |
+| tip | 337 | reviewed: 337 |
+| paper | 294 | reviewed: 291, verified: 3 |
+| benchmark | 212 | reviewed: 212 |
+| guide | 60 | reviewed: 32, unset: 28 |
+| community | 33 | reviewed: 33 |
+| architecture | 29 | reviewed: 29 |
+| person | 25 | reviewed: 25 |
+| observability | 16 | reviewed: 16 |
+| build-example | 11 | reviewed: 11 |
+| trend | 4 | reviewed: 4 |
 | digest | 2 | unset: 2 |
 
 ## 3. Recommended burn-down order

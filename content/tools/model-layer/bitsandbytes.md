@@ -8,7 +8,7 @@ job:
 description: PyTorch library for 8-bit optimizers, LLM.int8(), and 4-bit QLoRA quantization for inference and training
 url: https://github.com/bitsandbytes-foundation/bitsandbytes
 cost_model: open-source
-pricing_detail: "MIT-licensed open-source library with no paid tier; hardware and model-provider costs are separate."
+pricing_detail: MIT-licensed open-source library with no paid tier; hardware and model-provider costs are separate.
 tags:
   - quantization
   - fine-tuning
@@ -20,7 +20,7 @@ maturity: production
 stack:
   - python
 free_tier: true
-free_tier_limits: "MIT-licensed library; free to use without licence fees or usage limits."
+free_tier_limits: MIT-licensed library; free to use without licence fees or usage limits.
 self_hostable: true
 open_source: true
 source_url: https://github.com/bitsandbytes-foundation/bitsandbytes
@@ -38,23 +38,23 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
-verdict_rationale: "Default quantization layer for PyTorch and Hugging Face fine-tuning workflows; accelerator support and kernel builds are the main practical constraints."
+verdict_rationale: Default quantization layer for PyTorch and Hugging Face fine-tuning workflows; accelerator support and kernel builds are the main practical constraints.
 status: active
 phase: model-layer
 audience:
   - production
   - research
 best_when:
-  - "You are fine-tuning or running a PyTorch model with Transformers, PEFT, or TRL and need 4-bit or 8-bit memory savings."
-  - "You want QLoRA training with low-rank adapters on a quantized base model instead of full-precision fine-tuning."
+  - You are fine-tuning or running a PyTorch model with Transformers, PEFT, or TRL and need 4-bit or 8-bit memory savings.
+  - You want QLoRA training with low-rank adapters on a quantized base model instead of full-precision fine-tuning.
 avoid_when:
-  - "Your target hardware or Python environment lacks supported kernels or prebuilt wheels; verify platform support before standardising."
-  - "You need bit-exact outputs or have no tolerance for quantisation quality loss; benchmark accuracy on your task first."
+  - Your target hardware or Python environment lacks supported kernels or prebuilt wheels; verify platform support before standardising.
+  - You need bit-exact outputs or have no tolerance for quantisation quality loss; benchmark accuracy on your task first.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified Hugging Face bitsandbytes docs, GitHub repository, LICENSE (MIT), and ungh.cc stats on 2026-12-26 (8,580 stars, push 2026-12-14). Features from official docs; no GPU run performed."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: Hugging Face bitsandbytes docs, GitHub repo/LICENSE (MIT), ungh stats (8,580 stars, push 2026-12-14). Independent Belgavi.AI Lab comparison: https://aicassindra.com/blogs/quantization/bnb_vs_autoawq_vs_autogptq.html — LLM.int8() and backends. No GPU run.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

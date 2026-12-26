@@ -24,8 +24,9 @@ related_tips:
   - track-cost-per-feature
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OpenAI cost-optimization guide and Langfuse token/cost tracking docs confirm per-feature usage attribution and budget monitoring; granular tracking needs feature tags. No benchmark run. https://developers.openai.com/api/docs/guides/cost-optimization https://langfuse.com/docs/observability/features/token-and-cost-tracking"
 ---
 
 ## What & Why

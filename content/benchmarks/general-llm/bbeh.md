@@ -45,8 +45,8 @@ related_benchmarks:
   - bbh
   - gpqa-diamond
   - supergpqa
-enrichment_status: draft
-enrichment_notes: Verified google-deepmind/bbeh README and leaderboard, Hugging Face dataset BBEH/bbeh, ACL 2025 paper and arXiv:2502.19187 on 2026-12-26. Full and mini sizes are from the README; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: google-deepmind/bbeh README/leaderboard, Hugging Face BBEH/bbeh, ACL 2025 paper and arXiv:2502.19187; full and mini sizes confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/big-bench-extra-hard). No hands-on run."
 tags:
   - evaluation
   - reasoning

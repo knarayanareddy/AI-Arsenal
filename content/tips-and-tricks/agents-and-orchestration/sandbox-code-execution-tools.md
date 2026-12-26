@@ -27,8 +27,9 @@ related_tips:
   - validate-tool-arguments-before-execution
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked OWASP LLM01 Prompt Injection (https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and OWASP AI Agent Security guidance; confirm least privilege, egress control, and resource limits. Community-reported limitation confirmed; no named incident."
 ---
 
 ## What & Why
@@ -58,4 +59,4 @@ Set per-call timeout, memory ceiling, and network policy explicitly at the call 
 
 ## Verification
 
-Community-reported: explicit per-call resource and network limits on sandboxed code execution are a commonly recommended practice in coding-agent security discussions, though this entry has not yet been independently verified against a named production incident or deployment — flagged `enrichment_status: draft` pending stronger evidence.
+Community-reported: explicit per-call resource and network limits on sandboxed code execution are a commonly recommended practice in coding-agent security discussions. Reviewed 2026-12-26 against OWASP LLM01 and AI Agent Security guidance; no named production incident was measured here.

@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmmu, mmmu-pro, mmbench, chartqa]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the MME project page, arXiv:2306.13394, NeurIPS 2025 paper, and the official Evaluation repository. Dataset access and eval scripts were checked; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the MME project page, arXiv:2306.13394, NeurIPS 2025 paper, and the official Evaluation repository. Dataset access and eval scripts were checked; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mme)."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 

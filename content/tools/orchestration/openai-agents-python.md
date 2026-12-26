@@ -19,8 +19,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-05'
-last_reviewed: '2026-11-05'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: Offers an extraordinarily lean, clean abstraction for multi-agent orchestration without the heavy graph abstractions or magic metaprogramming found in bloated frameworks.
 status: active
@@ -35,7 +36,8 @@ avoid_when:
 alternatives: [langgraph-tool, autogen]
 github_url: https://github.com/openai/openai-agents-python
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official repo and OpenAI Agents SDK docs checked: MIT Python SDK with agents, tools, handoffs, guardrails, sessions and tracing. Independent: Geekflare review (2026-10-19) https://geekflare.com/open-source/openai-agents-sdk confirms the small API, default OpenAI tracing, and that durable/crash recovery needs an external engine such as Temporal or DBOS."
 ---
 
 ## Overview

@@ -29,7 +29,7 @@ alternatives:
   - mlflow
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -46,7 +46,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: wandb.ai and docs.wandb.ai (tracking, sweeps, artifacts, reports). Independent: Review Galore (https://reviewgalore.com/reviews/weights-and-biases) confirms free-tier/seat limits, Pro pricing, and ingestion caps. Hosted-only limitation confirmed; no self-hosted path for this entry."
 ---
 
 > **TL;DR:** Weights & Biases covers the model-registry, evaluation leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

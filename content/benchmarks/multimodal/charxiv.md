@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [chartqa, mathvista, mmmu, mmstar]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the CharXiv project page, GitHub README, Hugging Face dataset card, NeurIPS 2024 paper, and arXiv:2406.18521. Checked dataset, leaderboard, and code URLs; validation/test counts from paper; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: CharXiv project page, GitHub README, Hugging Face dataset card, NeurIPS 2024 paper and arXiv:2406.18521; validation/test counts and code/leaderboard URLs confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/charxiv). No hands-on run."
 tags: [evaluation, multimodal, vision, reasoning, benchmark]
 ---
 

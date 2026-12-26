@@ -38,7 +38,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Fits teams that want managed parsing, embeddings, reranking, and an agent search loop in one product; closed stack and token-metered costs limit portability."
 status: active
@@ -53,8 +53,8 @@ avoid_when:
   - "You must keep all content in your own database and models; only Enterprise offers BYOB or BYOC arrangements."
   - "You want to embed the provider's latest embedding model into your own vector store; Wholembed V3 depends on Mixedbread's Silo engine."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified mixedbread.com homepage, /pricing, and /docs on 2026-12-26: managed retrieval stack, content-token rates, plan limits, SDK snippets, MCP/CLI entry points. Vendor benchmark claims not independently verified; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against mixedbread.com/docs and pricing; independent APIRank review (https://apirank.vip/tutorials/mixedbread-ai-search-api-review-2026) confirms the managed retrieval stack, content-token pricing and Modern ColBERT positioning. Vendor benchmark claims left as vendor-reported; no hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

@@ -26,8 +26,9 @@ related_tips:
   - summarize-repeated-conversation-blocks
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked Anthropic context-engineering guide (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): compaction and summarization preserve recent detail and side-effect records. Confirms threshold-triggered summaries with raw action records; community-reported, no benchmark."
 ---
 
 ## What & Why
@@ -56,4 +57,4 @@ Trigger summarization when the running context exceeds a token threshold (not on
 
 ## Verification
 
-Community-reported: periodic history summarization is a commonly discussed pattern for long-horizon agent memory management, though this entry has not yet been independently verified against a named production deployment — flagged `enrichment_status: draft` pending stronger evidence.
+Community-reported: periodic history summarization is a commonly discussed pattern for long-horizon agent memory management. Reviewed 2026-12-26 against Anthropic context-engineering guidance; no named production deployment was measured here.

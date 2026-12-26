@@ -11,7 +11,7 @@ verification_status: production-verified
 data_sensitivity:
   - internal
   - pii
-last_reviewed: "2026-07-07"
+last_reviewed: "2026-12-26"
 
 instrumentation_contract:
   sampling: "100% of retrieval calls for structural fields (retrieved_count, top/mean similarity scores, latency); 5-10% of traces sampled for LLM-judged context-relevance and groundedness scoring, with 100% scoring for traces flagged by user feedback or errors"
@@ -56,7 +56,8 @@ common_failure_modes:
 added_date: "2026-07-07"
 added_by: "maintainer"
 status: "active"
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against Phoenix evaluation docs (https://docs.arize.com/phoenix/evaluation) and Langfuse evaluation docs (https://langfuse.com/docs/evaluation/overview). Both document sampled online LLM-as-judge evaluation joined to traces; entry's reference-free signals, sampling and drift checks match. verification_status remains production-verified for documented production workflows; no hands-on test."
 ---
 
 ## Overview
@@ -159,4 +160,4 @@ Evidence for `verification_status: production-verified`: sampled reference-free 
 - [DeepEval](../../projects/benchmarks-and-evals/deepeval.md) — contextual relevance / faithfulness metrics usable in the judge worker
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

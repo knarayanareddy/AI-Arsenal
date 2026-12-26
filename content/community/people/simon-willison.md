@@ -15,9 +15,10 @@ channels:
     url: https://simonwillison.net/
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: simonwillison.net plus Wikipedia biography (https://en.wikipedia.org/wiki/Simon_Willison) confirmed the LLM weblog, TIL writing on prompt injection and tooling, and datasette work."
 ---
 
 ## Overview

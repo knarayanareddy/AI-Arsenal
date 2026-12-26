@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [beir, msmarco, bright, natural-questions]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the MIRACL GitHub README, project page, Hugging Face dataset cards, EvalAI challenge and leaderboard pages, arXiv:2210.09984, and Pyserini reproduction commands. Checked dataset and leaderboard URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the MIRACL GitHub README, project page, Hugging Face dataset cards, EvalAI challenge and leaderboard pages, arXiv:2210.09984, and Pyserini reproduction commands. Checked dataset and leaderboard URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/miracl)."
 tags: [evaluation, rag, retrieval, benchmark]
 ---
 

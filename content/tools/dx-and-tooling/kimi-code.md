@@ -32,7 +32,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "A credible multi-surface coding agent tied to Kimi membership, with an Anthropic- and OpenAI-compatible endpoint; the shared quota and subscription lock-in are the main tradeoffs."
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - "You want a free coding agent with no subscription, because Kimi Code access starts at the Plus membership tier."
   - "You must keep all inference on your own hardware, since the Kimi Code service sends model calls to Moonshot's endpoints."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched kimi.com/code/docs, membership docs, CLI getting started, and github.com/MoonshotAI/kimi-code on 2026-12-26. 8,495 stars, MIT repo, last push 2026-12-26. Plus and above plan needed; K3.2 Flash 1M context; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against kimi.com/code docs, membership docs and github.com/MoonshotAI/kimi-code. MIT repo; 8,495 stars; pushed 2026-12-26; Plus plan needed; K3.2 Flash 1M context. Independent: Neural Minute review (https://www.neuralminute.com/reviews/kimi-code) confirms $19 Plus, 1M context lock and Pro $39. No hands-on test."
 corresponding_project_entry: null
 ---
 

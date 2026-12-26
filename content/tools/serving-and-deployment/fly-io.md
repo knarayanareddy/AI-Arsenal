@@ -30,7 +30,7 @@ alternatives:
   - replicate
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -47,7 +47,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: fly.io/docs. Independent: Devshot Fly.io review, updated 2026-12-17 (https://devshot.co/reviews/fly-io-review), confirms per-second Machines, region choice, free allowance and pricing caveats around managed Postgres. No hands-on test."
 ---
 
 > **TL;DR:** Fly.io, for the deployment, production-serving job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.
@@ -113,8 +114,7 @@ Follow the official documentation at https://fly.io/docs/ for the authentication
 
 ## Buzz & Reception
 
-- Included because this tool appears in current AI engineering tool comparisons for deployment, production-serving.
+Devshot's Fly.io review (updated 2026-12-17) highlights per-second Machines, region choice and a $5 monthly usage allowance, while flagging managed Postgres as the main cost floor ([Devshot](https://devshot.co/reviews/fly-io-review)).
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
-
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

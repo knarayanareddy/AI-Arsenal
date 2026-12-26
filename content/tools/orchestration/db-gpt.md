@@ -20,9 +20,9 @@ github_url: "https://github.com/eosphoros-ai/DB-GPT"
 alternatives: [docsgpt, dust]
 integrates_with: []
 added_date: "2026-10-11"
-last_reviewed: "2026-10-11"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Schema indexing, query repair and model routing are the hard parts of text-to-SQL, and DB-GPT ships all three; the cost is a heavyweight stack to operate"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "Queries must complete in well under a second and multi-step deliberation cannot fit the latency budget"
   - "You want a thin client over a hosted model and nothing else to operate"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Capabilities described from the repository and project documentation; the stack was not deployed for this entry and no accuracy benchmark was reproduced."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/eosphoros-ai/DB-GPT repo/docs. Independent: ReviewRamble review (https://www.reviewramble.com/github-repos/db-gpt) scores 3.6/5 and warns default settings are unsafe for production databases; Scopic evaluation compares Text2SQL frameworks. No deployment or benchmark reproduced."
 buzz_sources: []
 ---
 

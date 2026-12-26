@@ -21,7 +21,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-01'
-last_reviewed: '2026-11-01'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: An exceptional design reference and blueprint collection for agentic patterns.
@@ -37,7 +37,9 @@ avoid_when:
   - You need a production-grade, packaged Python SDK with guaranteed semantic versioning and strict backwards compatibility, or when building purely deterministic non-LLM workflows.
 github_url: https://github.com/NirDiamant/GenAI_Agents
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README. Independent: XP812 review (https://www.xp812.cn/genai-agents-review-production-ai-agents/) confirms 50+ runnable tutorial notebooks covering agent patterns; not a production library, notebooks uneven, custom licence (NOASSERTION)."
 ---
 
 ## Overview

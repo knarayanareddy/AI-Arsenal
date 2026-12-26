@@ -39,12 +39,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (253 stars, pushed 2026-11-18, Python, custom Apple licence) and README: FastFrames-S 1.3B and L 14B, 480p two-step generation, 35.4 ms example S latency, VBench, arXiv 2611.23226. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/site, arXiv 2611.23226 and independent 9to5Mac report (https://9to5mac.com/2026/12/08/apples-experimental-ai-model-lets-users-interact-with-video-as-it-is-generated), confirming FastFrames-S 1.3B and L 14B at interactive latency under a research licence. No hands-on run.'
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -112,4 +112,4 @@ FastFrames sits beside LTX-2, Open-Sora, and HunyuanVideo in the multimodal foun
 - [FastFrames-L weights](https://huggingface.co/apple/FastFrames-L)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

@@ -34,8 +34,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Checked 2026-12-26: arXiv:2501.17116 metadata/abstract via arXiv API; abs page HTTP 200. ICML 2025 per arXiv journal reference (PMLR 267). Abstract-level check only; no FP4 training run; no code linked.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2501.17116 abs/HTML, ICML 2025 record. Independent: OpenAlex https://openalex.org/W4406961439 (87 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

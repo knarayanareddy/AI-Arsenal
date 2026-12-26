@@ -15,9 +15,10 @@ channels:
     url: https://fchollet.com
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: fchollet.com, arXiv paper On the Measure of Intelligence and Wikipedia biography (https://en.wikipedia.org/wiki/Fran%C3%A7ois_Chollet) confirmed Keras authorship, ARC-AGI benchmark and writing on generalisation."
 ---
 
 ## Overview

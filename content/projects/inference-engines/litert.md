@@ -39,15 +39,15 @@ downstream_consumers: []
 alternatives: [executorch, onnxruntime, iree]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (3,785 stars; pushed 2026-12-26) on 2026-12-26. Verified docs at ai.google.dev/edge/litert. README covers TensorFlow Lite succession, LiteRT V2, LiteRT-LM, LiteRT.js, conversion paths, and install; no model conversion or device test was run."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 3,785 stars; pushed 2026-12-26) and DEV iPhone benchmark (https://dev.to/john-rocky/on-device-llm-on-iphone-which-runtime-is-fastest-mlx-vs-llamacpp-vs-litert-lm-vs-coreml-1b42). Confirms LiteRT/LiteRT-LM, conversion paths and edge focus; test shows 55 tok/s for Gemma 4 E2B. No local test."
 ---
 
 ## Overview

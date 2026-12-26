@@ -15,7 +15,7 @@ repo_url: null
 demo_url: null
 added_date: "2026-06-14"
 added_by: "maintainer"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-26"
 status: "active"
 phase: "data-pipelines"
 build_status: "untested"
@@ -30,8 +30,8 @@ extended_by:
 related_tips:
   - "store-parser-version-with-every-chunk"
   - "keep-source-page-and-section-metadata"
-enrichment_status: "draft"
-enrichment_notes: "The Docling document_converter.DocumentConverter().convert(source).document API and the pgvector-python Psycopg 3 register_vector/CREATE TABLE/<-> query pattern were both confirmed directly against their current official docs/README during authoring (Docling docs fetched live; pgvector-python README fetched live) -- neither is invented. Neither Docling parsing nor an actual Postgres+pgvector connection was executed end-to-end in this sandboxed pass (no Postgres instance available), so build_status is honestly untested."
+enrichment_status: "reviewed"
+enrichment_notes: "Reviewed 2026-12-26. Official: Docling DocumentConverter docs and pgvector-python README (register_vector, CREATE TABLE, <-> query). Independent: phonemaung.com tutorial on Document RAG with Docling-serve and pgvector (https://phonemaung.com/2026/09/05/document-rag-for-laravel-via-docling-serve-and-pgvector, 2026-09-05). Confirmed API and schema patterns; Docling parsing plus a live Postgres+pgvector connection were not run end-to-end, so build_status remains untested."
 ---
 
 ## What You're Building
@@ -231,4 +231,4 @@ Add row-level security in Postgres if multi-tenant isolation matters — pgvecto
 - Extends into: [Basic RAG Chatbot](../rag-systems/starter-basic-rag-chatbot.md), [Production RAG API](../rag-systems/intermediate-production-rag-api.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-26*

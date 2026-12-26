@@ -17,7 +17,7 @@ practical_applicability: medium
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 2500
+citation_count_approx: 360
 
 tldr: "Introduced late interaction: keep one vector per token and score via MaxSim at query time, capturing term-level matching that single-vector retrieval loses — the architecture behind ColBERTv2/PLAID and modern multi-vector rerankers"
 key_contribution: "Late interaction — encoding queries and documents into per-token embedding bags scored by sum-of-MaxSim — retaining cross-encoder-like term-level expressiveness while preserving the offline-indexable efficiency of bi-encoders; the third point (with bi- and cross-encoders) on the retrieval quality/cost frontier"
@@ -30,9 +30,10 @@ tags:
   - "rag"
   - "embeddings"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2004.12832 abstract and SIGIR 2020 link checked; title and authors match. Independent OpenAlex record https://openalex.org/W3034439313 reports 360 citations. Confirmed late-interaction passage retrieval design and ColBERT code repo; abstract-level check only."
 ---
 
 ## Overview
@@ -82,4 +83,4 @@ The architectural counterpoint to `karpukhin-2020-dpr` (same phase): single-vect
 - [Venue](https://dl.acm.org/doi/10.1145/3397271.3401075)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by @maintainer; metadata checked via arXiv and OpenAlex.*

@@ -25,8 +25,9 @@ related_tips:
   - track-refusal-rates-as-a-regression-signal
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OpenAI deprecations docs confirm dated snapshots and shutdown schedules; endoflife.date OpenAI model tracker corroborates retirement dates. Pinning explicit versions and logging the served model confirmed; no benchmark run. https://developers.openai.com/api/docs/deprecations https://endoflife.date/openai-api-models"
 ---
 
 ## What & Why

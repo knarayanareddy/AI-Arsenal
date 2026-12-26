@@ -20,9 +20,9 @@ github_url: "https://github.com/alvinreal/awesome-opensource-ai"
 alternatives: [awesome-aitools]
 integrates_with: []
 added_date: "2026-10-08"
-last_reviewed: "2026-10-08"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "The useful filter is the licence discipline: it separates genuinely open weights and permissively licensed infrastructure from hosted products wearing the word open"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "You need benchmarks, deployment manifests or compatibility matrices rather than links and descriptions"
   - "The decision hinges on maintenance health, which a list of links cannot tell you"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Inclusion criteria and category structure read from the repository; individual licence claims were not verified project by project."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against alvinreal/awesome-opensource-ai; independent dudarik.com review (https://dudarik.com/en/blog/awesome-opensource-ai) confirms the CC0 licence, 14 categories and production-proven/emerging split. Individual licence claims not audited project by project; no hands-on test."
 buzz_sources: []
 ---
 

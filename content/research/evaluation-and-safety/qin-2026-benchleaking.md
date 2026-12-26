@@ -32,8 +32,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2611.21315 (abstract, conclusion) and the Benchleaking repository (HTTP 200) on 2026-12-26. Full HTML checked; no hands-on run or independent reproduction."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2611.21315 (abstract, conclusion) and the Benchleaking repository (HTTP 200) on 2026-12-26. Full HTML checked; no hands-on run or independent reproduction. Independent: OpenAlex record https://openalex.org/W7234933958 lists 2 citations; title matched."
 ---
 
 ## Overview

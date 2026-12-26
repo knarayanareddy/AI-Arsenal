@@ -28,7 +28,7 @@ alternatives:
   - weights-biases
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -45,7 +45,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: mlflow/mlflow repo (tracking, registry, self-hosting). Independent: ZenML comparison (https://www.zenml.io/blog/clearml-vs-mlflow) confirms MLflow's lightweight tracking/registry role versus ClearML orchestration. Limitation confirmed: stateful server needs a database, artifact store and reverse proxy."
 ---
 
 > **TL;DR:** MLflow covers the model-registry leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

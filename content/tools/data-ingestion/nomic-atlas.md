@@ -20,7 +20,7 @@ github_url: "https://github.com/nomic-ai/nomic"
 alternatives: [argilla, label-studio, spotlight-by-backplanes]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -28,8 +28,8 @@ audience: [prototype, production]
 best_when: ["You need to know whether a corpus has clusterable structure before you tune a retriever, because the map is generated without writing code and the topic model is one click away.", "You want to hand a non-engineer a way to explore and label data, since the point of the hosted UI is that a domain expert can find and tag the interesting regions.", "You need to share an analysis of a dataset with people who will not install anything, because a hosted dataset view is a link rather than a notebook."]
 avoid_when: ["You cannot send your data to a hosted service, because the client is a thin wrapper around a remote platform and the embeddings live there.", "You need a production retrieval path, because Atlas is an exploration and labelling surface rather than the index your application queries.", "You are maintaining a dependency with a quiet licence, because the GitHub API reports the licence as unknown for this repository."]
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Open Python client (nomic-ai/nomic) verified ~1.9k stars, last push 2025-11-11 via GitHub API on 2026-07-08 (license reported NOASSERTION — verify before assuming permissive terms). The Atlas map service itself is a hosted product; free-tier dataset-size limits are directional.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against atlas.nomic.ai and nomic-ai/nomic; independent AI News & Updates review (https://ainewsandupdates.com/nomic-ai-review-2026-features-pricing-verdict) confirms the interactive embedding-map product and public demos. Python client repo and open-weights models checked; no hands-on map run."
 verdict: solid-choice
 verdict_rationale: Distinctive dataset-understanding tool — interactive embedding maps expose structure, duplicates, and outliers, a curation gap annotation and vector-store tools don't fill
 status: active

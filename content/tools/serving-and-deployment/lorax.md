@@ -20,9 +20,9 @@ github_url: "https://loraexchange.ai/"
 alternatives: [bentoml, hf-inference-endpoints]
 integrates_with: [huggingface]
 added_date: "2026-07-08"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 phase: serving-and-deployment
 audience: [production]
 best_when:
@@ -35,7 +35,8 @@ version_tracked: null
 verdict: use-with-caution
 verdict_rationale: "A clear reference for multi-adapter serving, archived in favour of newer engines: read it to understand the technique rather than to deploy it"
 status: archived
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: loraexchange.ai documentation. Independent: PromptQuorum LoRAX review, 2026-09-19 (https://www.promptquorum.com/power-local-llm/lorax-review), confirms Apache-2.0 multi-LoRA server and source-repo removal around December 2026. Archived status confirmed."
 ---
 
 > **TL;DR:** the reference design for multi-LoRA serving, not a deployment target. The repository was archived in October 2026 and has since been removed (404): read its documentation to understand adapter multiplexing, then run vLLM or SGLang multi-LoRA, which absorbed the technique and are still maintained.
@@ -103,7 +104,7 @@ The source repository was archived in October 2026 and has since been removed (4
 
 ## Buzz & Reception
 
-- Included because LoRAX is the reference open-source implementation of multi-LoRA serving, widely cited in fine-tune-serving cost analyses and adapter-multiplexing writeups.
+PromptQuorum's LoRAX review (2026-09-19) describes the Apache-2.0 multi-LoRA server and notes that the GitHub repository was unreachable by December 2026 ([PromptQuorum](https://www.promptquorum.com/power-local-llm/lorax-review)).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

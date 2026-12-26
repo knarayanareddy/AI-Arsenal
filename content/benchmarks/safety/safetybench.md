@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [trustllm, harmbench, do-not-answer]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the SafetyBench GitHub README, HF dataset card and ACL 2024 paper. Confirmed 11,435 questions, seven categories, Chinese and English sets and 25-LLM study. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the SafetyBench GitHub README, HF dataset card and ACL 2024 paper. Confirmed 11,435 questions, seven categories, Chinese and English sets and 25-LLM study. Independent OpenAlex citation record (601 citations): https://openalex.org/W4402671302. No run."
 tags: [evaluation, security, llm]
 ---
 

@@ -20,9 +20,9 @@ github_url: "https://github.com/kvcache-ai/Mooncake"
 alternatives: [sglang]
 integrates_with: []
 added_date: "2026-10-20"
-last_reviewed: "2026-10-20"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "The reference design for splitting prefill from decode when long prompts interfere with active generations; requires RDMA and cluster operations expertise, so not a default"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "Serving runs on one node or a small cluster where chunked prefill inside vLLM or SGLang is already adequate"
   - "The workload is short-prompt request-response, where cache handoff latency dominates any gain"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Design described from the project's documentation and papers; cluster performance numbers were not reproduced for this entry."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/kvcache-ai/Mooncake docs and papers. Independent: Zhongzhu Zhou technical review (https://www.zhongzhuzhou.org/blog/2026-05-28-mooncake-technical-review-en) confirms KV-centric disaggregated design and reports the paper's Kimi production gains. No hands-on reproduction."
 buzz_sources: []
 ---
 

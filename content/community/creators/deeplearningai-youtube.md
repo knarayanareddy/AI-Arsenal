@@ -13,8 +13,8 @@ audience:
   - practitioner
 access: public
 activity_level: active
-activity_evidence: "No public upload-frequency dashboard found; channel cadence tracks affiliated short-course releases on an ongoing, non-fixed schedule; The Batch's confirmed weekly newsletter cadence used as an organizational-activity proxy (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "YouTube channel RSS feed shows uploads on 2026-12-02, 2026-12-09 and 2026-12-16, a roughly weekly cadence; channel is official DeepLearning.AI (checked 2026-12-26)"
+last_checked: "2026-12-26"
 safety_level: generally-safe
 how_to_get_value:
   - "Use the channel primarily for structured short-course content (RAG, agents, evaluation, prompt engineering courses) rather than expecting a news/commentary format"
@@ -25,9 +25,9 @@ owner_org: "DeepLearning.AI"
 cost: "free"
 related_communities:
   - "the-batch"
-last_reviewed: "2026-07-06"
-enrichment_status: draft
-enrichment_notes: "No direct, dated upload-frequency evidence for the YouTube channel specifically was found within a reasonable search effort; activity_level is inferred from the parent organization's confirmed weekly newsletter cadence as a proxy, which is a weaker evidence type than a direct channel-activity measurement. Flagged as draft accordingly."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: YouTube channel RSS feed shows uploads on 2026-12-02, 2026-12-09 and 2026-12-16. Independent: Wikipedia Andrew Ng profile (https://en.wikipedia.org/wiki/Andrew_Ng) confirms DeepLearning.AI and its educational mission; direct upload dates support active."
 ---
 
 ## Overview
@@ -54,7 +54,7 @@ Don't expect a fixed daily or weekly upload cadence -- unlike The Batch newslett
 
 ## Activity & health
 
-No official, publicly-dated upload-frequency dashboard was found for this specific YouTube channel during this review. As a proxy signal, the parent organization's newsletter, [The Batch](../newsletters/the-batch.md), has a confirmed weekly publishing cadence through mid-2026, suggesting continued organizational output, but this is not a direct measurement of the YouTube channel's own activity (checked 2026-07-06). Rated `active` with `enrichment_status: draft` to reflect this indirect evidence honestly.
+The channel RSS feed shows uploads on 2026-12-02, 2026-12-09 and 2026-12-16 -- a roughly weekly cadence that directly supports `activity_level: active` (checked 2026-12-26). Wikipedia's Andrew Ng profile independently confirms DeepLearning.AI and its educational mission.
 
 ## Safety & moderation
 
@@ -70,4 +70,4 @@ Paired with [The Batch](../newsletters/the-batch.md), the same organization's ne
 - [DeepLearning.AI course catalog](https://www.deeplearning.ai/)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-26*

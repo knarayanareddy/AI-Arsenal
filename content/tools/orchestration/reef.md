@@ -20,9 +20,9 @@ github_url: "https://github.com/Human-Agent-Society/reef"
 alternatives: []
 integrates_with: []
 added_date: "2026-10-20"
-last_reviewed: "2026-10-20"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: "Makes closed-loop agent improvement concrete by wiring trajectory capture to off-policy RL, but the reward-shaping and infrastructure burden are research-grade"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "The task has no reliable automated success metric and reward shaping would be guesswork"
   - "You have no dedicated GPU capacity for training alongside serving traffic"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Framework design taken from the repository and accompanying material; no training run was reproduced here, so the reported mechanics are unverified at implementation level."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Human-Agent-Society/reef repo and docs. Independent: andrew.ooo review (https://andrew.ooo/posts/reef-review-open-source-continual-learning-self-improving-agents) checked serving, feedback, learning and release loop. No training run was reproduced here."
 buzz_sources: []
 ---
 

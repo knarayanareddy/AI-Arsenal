@@ -19,7 +19,7 @@ free_tier: true
 self_hostable: false
 open_source: true
 added_date: '2026-11-22'
-last_reviewed: '2026-11-22'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: solid-choice
 verdict_rationale: Serves as a consolidated map of the rapid-evolving LLM agent domain, indexing execution frameworks, memory components, and foundational research papers.
@@ -35,7 +35,9 @@ avoid_when:
   - You need run-time execution engines, code SDKs, or standardized APIs; this repository is an indexed metadata reference, not an execution library.
 github_url: https://github.com/kaushikb11/awesome-llm-agents
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub list README/contributing. Independent: Noureddine Ramdi overview (https://ramdi.fr/github-stars/mapping-the-llm-agent-landscape-with-the-awesome-llm-agents-curated-catalog) confirms categorized framework tables, weekly metrics, CC0 license; it is an index, not a runnable framework."
 ---
 
 ## Overview

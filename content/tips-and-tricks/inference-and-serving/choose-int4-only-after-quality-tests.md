@@ -25,8 +25,9 @@ related_tips:
   - start-with-a-smaller-quantized-model
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Hugging Face 4-bit transformers guide (https://huggingface.co/blog/4bit-transformers-bitsandbytes). Independent: ACL EMNLP 2025 study (https://aclanthology.org/2025.emnlp-main.479) finds 4-bit losses depend on model, method and task, up to 59% on long-context tasks. Confirms task-specific quality evaluation before INT4 adoption."
 ---
 
 ## What & Why
@@ -55,4 +56,4 @@ Quantize the model to INT4, run your existing task-quality eval set (or build a 
 
 ## Verification
 
-Community-reported: gating INT4 adoption on explicit task-quality testing rather than a memory-savings-only decision is a widely repeated recommendation in quantization-tradeoff writeups, not independently benchmarked here against a named production system.
+Reviewed 2026-12-26: Hugging Face's 4-bit guide and the ACL EMNLP 2025 quantization study confirm 4-bit losses depend on model, method and task (up to 59% on long-context tasks). Task-specific quality evaluation remains required.

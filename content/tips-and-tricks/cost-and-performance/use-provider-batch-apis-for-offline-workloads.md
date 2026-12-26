@@ -27,8 +27,9 @@ related_tips:
   - route-simple-tasks-to-smaller-models
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OpenAI Batch API guide confirms 50% discount and 24h window; FrugalAI analysis corroborates the latency tradeoff and custom_id matching. Confirmed for offline workloads only; no benchmark run. https://developers.openai.com/api/docs/guides/batch https://frugalai.io/blog/openai-batch-api-discount-worth-the-latency"
 ---
 
 ## What & Why

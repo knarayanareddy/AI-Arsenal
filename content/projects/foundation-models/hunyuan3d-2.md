@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1539
 trending_score: 55
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: hunyuan3d-2
@@ -59,7 +59,7 @@ best_for:
 avoid_if:
   - "You need production-ready, topology-clean meshes without cleanup, which generated assets rarely provide"
   - "You cannot verify the model's non-standard license for your use case"
-enrichment_notes: "Repository and 2025-10-28 activity verified via the GitHub API on 2026-07-12. License is NOASSERTION (custom terms); verify before use."
+enrichment_notes: "Reviewed 2026-12-26. Official: Tencent-Hunyuan/Hunyuan3D-2 README and site. Independent: TripoSplat 3D Arena ranking (https://triposplat.com/blog/best-3d-ai-generators-2026) lists it #3 at 1298 Elo. GitHub metadata reports NOASSERTION custom terms; no hands-on run."
 ---
 
 ## Overview

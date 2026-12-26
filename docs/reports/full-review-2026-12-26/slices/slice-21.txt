@@ -1,0 +1,21 @@
+# slice-21 (no-notes, 20 files)
+content/tools/orchestration/agenticseek-tool.md
+content/tools/orchestration/airflow.md
+content/tools/orchestration/ante.md
+content/tools/orchestration/any-llm.md
+content/tools/orchestration/anything-llm-tool.md
+content/tools/orchestration/atomic-agent-tool.md
+content/tools/orchestration/autogpt-tool.md
+content/tools/orchestration/awesome-llm-agents.md
+content/tools/orchestration/awesome-prompts.md
+content/tools/orchestration/commonly.md
+content/tools/orchestration/dagster.md
+content/tools/orchestration/genai-agents.md
+content/tools/orchestration/genkit-tool.md
+content/tools/orchestration/haystack-tool.md
+content/tools/orchestration/koog.md
+content/tools/orchestration/langchain-tool.md
+content/tools/orchestration/langgraph-tool.md
+content/tools/orchestration/letta.md
+content/tools/orchestration/llama-index.md
+content/tools/orchestration/mastra-tool.md

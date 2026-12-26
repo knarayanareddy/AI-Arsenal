@@ -51,12 +51,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (877), licence (Apache-2.0) and last commit (2026-12-03) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Model variants, 11B size, 256K context, cross-attention, and streaming claims come from the README; no checkpoint was run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenMOSS/MOSS-VL README and arXiv:2608.15045. Independent: AI Weekly (https://aiweekly.co/alerts/moss-vl-realtime-11b-open-vlm-watches-video-while-it-speaks) confirms 11.3B, 66 vs 37.5 proactive alerting and streaming leads; no thinking mode. No hands-on run."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

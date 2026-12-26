@@ -27,8 +27,9 @@ related_tips:
   - store-parser-version-with-every-chunk
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: LangChain CacheBackedEmbeddings docs (https://docs.langchain.com/oss/python/integrations/embeddings) hash text for keys and namespace by model. Independent: Tuurt engineering guide (https://tuurt.com/en/blog/caching-embeddings-rag-pipeline-does-not-scale) confirms cache keys must combine normalized content hash with embedding model and version."
 ---
 
 ## What & Why

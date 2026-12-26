@@ -84,7 +84,7 @@ decision_tree: |
       Actions -->|"No"| Done["Monitor violations; revisit as capabilities grow"]
 
 confidence: "emerging-consensus"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Prompt Hardening and Output Instructions"
@@ -118,10 +118,10 @@ common_mistakes:
   - "Validating only outputs while an agent has tool access — by the time a bad output is caught, the tool call may already have executed; guardrails for agents must intercept actions (tool calls), not just final text."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -175,4 +175,4 @@ Guardrails composition interacts with [Choosing an Agent Framework](../model-sel
 - [Rebuff](../../tools/evaluation-and-observability/rebuff.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

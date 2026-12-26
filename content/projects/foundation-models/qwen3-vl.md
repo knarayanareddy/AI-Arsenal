@@ -38,10 +38,10 @@ downstream_consumers: []
 alternatives: [qwen, clip]
 integrates_with: [vllm, skyvern]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: Stars (19.6k), Apache-2.0, last push 2026-01-30 verified via the GitHub API on 2026-07-08 — the repo is the model-family cookbook/release hub; weights update on the Hub. Benchmark-leadership claims are stated as the family's track record, not per-checkpoint numbers.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: QwenLM/Qwen3-VL repo and model hub. Independent: Artificial Analysis (https://artificialanalysis.ai/models/qwen3-vl-8b-instruct) benchmarks the 8B checkpoint; repo is a cookbook/release hub with last push 2026-01-30 and weights update on Hub. No hands-on run."
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

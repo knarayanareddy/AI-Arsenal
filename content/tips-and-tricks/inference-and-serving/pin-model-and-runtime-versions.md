@@ -25,8 +25,9 @@ related_tips:
   - benchmark-with-real-context-lengths
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: Hugging Face docs support pinning a model commit hash; Docker docs advise digest-pinned images. Independent: Baseten Inference Engineering ch. 7 (https://www.baseten.co/inference-engineering/book/07-production/containerization) confirms pinned versions keep benchmarks reproducible."
 ---
 
 ## What & Why
@@ -55,4 +56,4 @@ Pin the specific model version and runtime version being benchmarked, record bot
 
 ## Verification
 
-Community-reported: pinning model and runtime versions before benchmarking is a widely repeated recommendation in inference-benchmarking reproducibility writeups, not independently benchmarked here against a named production system.
+Reviewed 2026-12-26: Hugging Face revision pinning and Docker digest pinning, plus Baseten's Inference Engineering chapter 7, confirm pinned model and runtime versions are needed for repeatable benchmarks.

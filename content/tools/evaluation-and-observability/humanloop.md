@@ -27,7 +27,7 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -42,8 +42,9 @@ avoid_when:
 version_tracked: null
 verdict: solid-choice
 verdict_rationale: Useful option for prompt-management, evaluation workflows when it matches your stack and cost constraints
-status: active
-enrichment_status: draft
+status: archived
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official humanloop.com now announces the team joined Anthropic and the platform sunset; independent AI Search Tools (https://ai-search-tools.com/humanloop) confirms shutdown on 2025-09-08 and that Anthropic did not acquire assets/IP. Entry marked archived; features remain historical reference."
 ---
 
 ## Overview

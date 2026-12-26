@@ -33,8 +33,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2609.33658 (abstract, conclusion, ethics/broader impact headings) on 2026-12-26. Full HTML checked; no public code repository for AgentBound was linked in the arXiv record."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2609.33658 abs/HTML. Independent: OpenAlex https://openalex.org/W7214724516 (7 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

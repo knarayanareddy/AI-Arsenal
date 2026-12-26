@@ -18,7 +18,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-07'
-last_reviewed: '2026-11-07'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: Koog provides a robust type-safe runtime for agentic AI on the JVM and Kotlin Multiplatform.
@@ -34,7 +34,9 @@ avoid_when:
 alternatives: [langchain-tool, llama-index, unstructured, dspy]
 github_url: https://github.com/JetBrains/koog
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: JetBrains/koog repo/docs. Independent: Laura Esteves write-up (https://lauraesteves.com/programming/koog-comes-to-java) confirms Kotlin-first JVM agent framework with Java API, @Tool methods, OpenTelemetry and Spring Boot integration; incubator-stage API."
 ---
 
 ## Overview

@@ -36,7 +36,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "BPMN process control, human tasks and an open architecture suit regulated end-to-end workflows; production licensing is enterprise-only and heavier than developer orchestrators."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "You only need a lightweight agent loop or short-lived workflow and do not need process modelling or enterprise governance"
   - "You need a free production licence or an open-source codebase rather than a commercial enterprise platform"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched camunda.com, camunda.com/pricing and docs.camunda.io on 2026-12-26. Pricing: Self-Managed Development free, production requires Enterprise licence; Camunda SaaS sales-led with 30-day free trial. Homepage positions agentic orchestration. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: camunda.com, pricing and docs.camunda.io (Self-Managed Development free, production Enterprise licence; SaaS sales-led with 30-day trial). Independent: Should I Use It review (https://shouldiuse.io/r/camunda) rates fit for large governed deployments and notes limited public pricing. No hands-on run."
 buzz_sources: []
 ---
 

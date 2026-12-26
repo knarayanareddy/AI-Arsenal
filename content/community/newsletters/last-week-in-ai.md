@@ -27,9 +27,9 @@ cost: "free; optional paid Substack tier"
 related_communities:
   - "tldr-ai"
   - "the-batch"
-last_reviewed: "2026-07-08"
-enrichment_status: draft
-enrichment_notes: "Cadence evidence read directly from the publication's RSS feed; the observed gap is stated honestly and drives the intermittent rating."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: lastweekin.ai site and RSS. Independent: newsletters.ltd review (https://newsletters.ltd/newsletters/last-week-in-ai) scores it 7.2/10 and notes the cadence slipped, matching the intermittent rating. Existing 2026-07-08 feed evidence remains recorded."
 ---
 
 ## Overview

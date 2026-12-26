@@ -28,8 +28,9 @@ related_tips:
   - budget-context-before-adding-tools
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked Anthropic context-engineering guide (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and Claude Cookbook memory patterns; confirm external notes keep active context small while preserving references. Community-reported limitation confirmed; no benchmark here."
 ---
 
 ## What & Why

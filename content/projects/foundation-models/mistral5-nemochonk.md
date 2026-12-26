@@ -41,12 +41,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (83 stars, pushed 2026-12-24, Apache-2.0 code, Python) and README; weights licensed Mistral 5 Ecosystem Open-Weight License (HF model card). Nano 95B-A7B, Flash 422B-A24B, 1M context, MXFP4, MTP. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: mistral/Mistral5-NemoChonk-Preview README and HF model card. Independent: ModelDNA test (https://modeldna.ai/blog/nemochonk-nano-pound-for-pound) scored Nano 53.8% on its agentic benchmark; preview status and engine bugs noted. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -119,4 +119,4 @@ Mistral 5 NemoChonk Preview sits beside Mistral Models, Qwen4, and Kimi K2 in th
 - [Mistral AI](https://mistral.ai)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

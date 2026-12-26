@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [lightrag, graphrag]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, arXiv 2606.15971 and GitHub metadata via ungh.cc: 3,163 stars, MIT, push 2026-12-08, Python. Benchmarks are project-reported; no independent reproduction verified."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official README and arXiv 2606.15971; independent 80aj analysis (https://www.80aj.com/2026/06/20/sql-join-rag-graph-database) confirms SQL-join retrieval and that benchmark margins are author-reported. Repo metadata: 3,163 stars, MIT, push 2026-12-08.'
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

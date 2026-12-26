@@ -29,7 +29,7 @@ alternatives:
   - rebuff
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -45,7 +45,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for security-and-guardrails, structured-output workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official guardrails-ai repo and HUB_UPDATE checked: Hub registry and hosted remote inference closed 2026-08-25; validators move to PyPI. Independent ReviewRamble (https://www.reviewramble.com/github-repos/guardrails-ai) confirms Apache-2.0 OSS remains but hosted pieces are gone and maintenance is uncertain."
 ---
 
 ## Overview

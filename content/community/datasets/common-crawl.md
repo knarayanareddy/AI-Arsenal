@@ -13,8 +13,8 @@ audience:
   - practitioner
 access: public
 activity_level: active
-activity_evidence: "The project blog shows posts dated 2026-07-03, 2026-06-30, and 2026-06-29, and the organization continues publishing new monthly-cadence crawl archives (checked 2026-07-08)"
-last_checked: "2026-07-08"
+activity_evidence: "Official blog lists posts dated 2026-11-23, 2026-11-25, 2026-12-08, 2026-12-18 and 2026-12-21; monthly crawl archives continue (checked 2026-12-26)"
+last_checked: "2026-12-26"
 safety_level: caution
 safety_notes:
   - "Raw web-crawl data contains PII, copyrighted text, and toxic content by construction -- any training or analysis use requires your own filtering pipeline and a legal review appropriate to your jurisdiction and use case"
@@ -27,9 +27,9 @@ owner_org: "Common Crawl Foundation"
 cost: "free (AWS Open Data; egress costs outside AWS)"
 related_communities:
   - "laion"
-last_reviewed: "2026-07-08"
-enrichment_status: draft
-enrichment_notes: "Activity evidence from dated blog posts fetched at check time; the derivative-first guidance cross-links to the fineweb entry added in the same batch."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Common Crawl blog shows posts dated 2026-11-23 through 2026-12-21 and ongoing monthly crawl archives. Independent: Wikipedia Common Crawl profile (https://en.wikipedia.org/wiki/Common_Crawl) confirms the nonprofit and dataset mission; dated posts support active."
 ---
 
 ## Overview
@@ -56,7 +56,7 @@ Don't assume completeness -- crawl coverage is broad but shaped by robots.txt an
 
 ## Activity & health
 
-The project blog shows recent posts dated 2026-07-03, 2026-06-30, and 2026-06-29, and new crawl archives continue to be published on the established monthly-style cadence (checked 2026-07-08). This supports `activity_level: active`.
+The official blog lists posts dated 2026-11-23, 2026-11-25, 2026-12-08, 2026-12-18 and 2026-12-21, and new crawl archives continue on the established monthly-style cadence (checked 2026-12-26). Wikipedia independently confirms the Common Crawl Foundation and its dataset mission. This supports `activity_level: active`.
 
 ## Safety & moderation
 

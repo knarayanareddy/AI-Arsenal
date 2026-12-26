@@ -25,8 +25,9 @@ related_tips:
   - log-raw-and-parsed-model-outputs
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OpenAI Structured Outputs guide confirms refusals and incomplete outputs need explicit handling; Langfuse alerts docs support threshold alerts on traces and metrics. Output-validity counters and alerts confirmed; no benchmark run. https://developers.openai.com/api/docs/guides/structured-outputs https://langfuse.com/docs/observability/features/alerts"
 ---
 
 ## What & Why

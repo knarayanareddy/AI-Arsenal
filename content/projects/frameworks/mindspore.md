@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [tensorflow-tensorflow, jax-ml-jax, keras]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 4,745 stars, pushed 2026-12-26, Apache-2.0; metadata rechecked via GitHub API; GitHub language mix C++/Python. README confirms source-transformation autodiff, automatic parallel, Ascend/GPU/CPU builds and pip install example. No package installed or model run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (4,745 stars, pushed 2026-12-26, Apache-2.0, C++/Python). Independent: Francis Okafor review (https://www.francisokafor.com/tools/mindspore) confirms Ascend focus and active Gitee development. No package installed or model run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

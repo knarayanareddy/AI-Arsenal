@@ -31,8 +31,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked OWASP AI Agent Security Cheat Sheet on 2026-12-26: bind approval to exact action including actor, tool, normalized parameters, timestamp, expiry; consume atomically; fail closed. Guidance, no run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OWASP AI Agent Security Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) binds approval to actor, tool, target, parameters, timestamp, expiry; consume atomically. Independent: Vercel AI SDK tool approvals (https://ai-sdk.dev/docs/agents/tool-approvals) sign name, call ID, args. No run."
 ---
 
 ## What & Why

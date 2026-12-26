@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 449
 trending_score: 51
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: glm-ocr
@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - "You need a large general VLM for open-ended visual reasoning beyond documents"
   - "Your documents are simple enough that a lightweight classical OCR already suffices"
-enrichment_notes: "Verified via GitHub API + README; OmniDocBench V1.5 score self-reported (94.62). Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: zai-org/GLM-OCR README and docs.z.ai. Independent: Datalab OmniParseBench (https://www.datalab.to/blog/open-ocr-models-omniparsebench) scored it 81.5 overall; OmniDocBench 94.62 is self-reported on v1.5. No hands-on run."
 ---
 
 ## Overview

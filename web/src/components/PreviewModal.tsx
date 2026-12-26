@@ -328,6 +328,15 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({
               {entryHref && (
                 <a
                   href={entryHref}
+                  onClick={(e) => {
+                    // The modal pushes the entry URL before this click, so
+                    // the href can equal the current pathname. Force a real
+                    // navigation/reload so main.tsx mounts the full entry.
+                    if (window.location.pathname === entryHref) {
+                      e.preventDefault();
+                      window.location.reload();
+                    }
+                  }}
                   className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-sky-700 dark:text-sky-400 hover:underline"
                 >
                   <BookOpen className="size-3.5" />

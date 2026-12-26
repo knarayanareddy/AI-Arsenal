@@ -1,0 +1,7 @@
+{
+  "slice": "02",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 people entries reviewed against official profiles and independent sources (Wikipedia, DataTalks.Club, Lenny's Newsletter, Observer, Latent Space, Open Library, fast.ai/Wikipedia, LlamaIndex/Wikipedia, alphaXiv, Business Insider, Santa Fe Institute/Wikipedia, Turing Post, Microsoft Research/Wikipedia, Interconnects, TWIML, Sequoia). Corrected clearly mismatched body text and resources for Jason Liu, Jerry Liu, Sébastien Bubeck, Logan Kilpatrick, Shreya Shankar, Melanie Mitchell, Hamel Husain, Nathan Lambert, Sebastian Raschka, Lilian Weng, and Thomas Wolf. All new URLs returned HTTP 200; check-slice helper reports 0 failing."
+}

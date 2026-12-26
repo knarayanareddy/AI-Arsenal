@@ -41,8 +41,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mcp-universe, mcpmark, bfcl]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub Accenture/mcp-bench, the Hugging Face leaderboard Space and arXiv:2508.20453 (28 live MCP servers, 250 tools, three evaluation facets). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Accenture/mcp-bench, Hugging Face leaderboard Space, arXiv:2508.20453 (28 live MCP servers, 250 tools, 104 tasks). Independent: Boston Identity analysis (https://insights.bostonidentity.com/research/arxiv-2025-08-28-mcp-bench-benchmarking-tool) confirms task counts and judge limits. No hands-on run."
 tags: [evaluation, agents, tool-use, mcp, benchmark]
 ---
 

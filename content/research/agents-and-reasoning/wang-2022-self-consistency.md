@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: false
-citation_count_approx: 5000
+citation_count_approx: 11212
 
 tldr: "Sample multiple reasoning chains at nonzero temperature and majority-vote the final answers: correct answers are reached by many diverse paths while errors scatter, yielding large accuracy gains at linear compute cost — the founding result of inference-time scaling"
 key_contribution: "Replaced greedy CoT decoding with sample-and-marginalize: draw k diverse chains, take the most frequent answer, exploiting the asymmetry that valid reasoning paths converge while flawed ones diverge — +17.9% absolute on GSM8K over greedy CoT and the conceptual basis of test-time compute scaling"
@@ -34,9 +34,10 @@ tags:
   - "inference"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2203.11171 checked. Independent: OpenAlex W4221161695 (https://openalex.org/W4221161695) records 11,212 citations; sample-and-marginalize method and GSM8K gain confirmed. No public code repo; no maintainer run."
 ---
 
 ## Overview
@@ -86,4 +87,4 @@ Builds directly on `wei-2022-chain-of-thought` and `kojima-2022-zero-shot-cot` (
 - [arXiv](https://arxiv.org/abs/2203.11171)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

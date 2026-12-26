@@ -52,12 +52,12 @@ alternatives:
   - browser-use
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (10,491), licence (MIT) and last commit (2026-12-12) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Phone-control, MCP, and cloud-phone claims come from the README and docs; no device run was performed. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26. Official: repo, README, docs and commits feed (10,491 stars; MIT; last commit 2026-12-12). Independent: UseCarly explainer (https://www.usecarly.com/blog/droidrun) confirms Android/iOS control and the Droidrun to MobileRun rename. No device run performed.'
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

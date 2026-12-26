@@ -15,14 +15,15 @@ channels:
     url: https://huggingface.co/Thomwolf
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Hugging Face profile, arXiv papers and Sequoia podcast (https://www.sequoiacap.com/podcast/training-data-thomas-wolf) confirmed cofounder/CSO role, Transformer/RoFormer work and open-source AI advocacy."
 ---
 
 ## Overview
 
-Co-authored the original Transformer and works on efficient attention and large-scale pretraining, the training-efficiency research that determines what model size is affordable.
+Co-founded Hugging Face and serves as its chief science officer; co-author of the original Transformer and contributor to efficient attention, large-scale pretraining and open-source AI.
 
 ## Why Follow
 
@@ -30,7 +31,7 @@ Useful for the architecture and efficiency lineage behind long-context work, and
 
 ## Notable Work
 
-The original Transformer; RoFormer and rotary position embeddings; large-scale pretraining including the Megatron line; research on efficient attention for long context.
+The original Transformer; RoFormer and rotary position embeddings; Hugging Face Transformers, BigScience/BLOOM and LeRobot; large-scale pretraining research including the Megatron line.
 
 ## Channels
 

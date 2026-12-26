@@ -24,8 +24,10 @@ metrics: []
 related_tips: []
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://arxiv.org/abs/2311.10054
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: Zheng et al. (https://arxiv.org/abs/2311.10054) found audience prompts outperformed role prompts in their evaluation, while generic personas did not reliably improve factual accuracy. Independent: PLOS One study (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0325664) confirms effects vary by persona and task."
 ---
 
 ## What & Why
@@ -55,3 +57,7 @@ Add one explicit sentence naming the target audience and their information need,
 ## Verification
 
 Community-reported: naming the target audience explicitly is a widely repeated prompting recommendation, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Primary: https://arxiv.org/abs/2311.10054
+- Independent: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0325664

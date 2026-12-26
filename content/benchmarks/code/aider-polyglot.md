@@ -34,13 +34,13 @@ recommended_usage:
   - "Read both metrics: a high solve rate with low edit adherence means you'll need a robust apply/repair layer"
   - "Prefer it when choosing a backend model for Aider or similar diff-based coding tools"
   - "Compare only scores from the same leaderboard revision and edit format"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: ["aider"]
 related_benchmarks: ["swe-bench", "livecodebench", "humaneval"]
-enrichment_status: draft
-enrichment_notes: "Authored from the Aider polyglot leaderboard docs and Aider-AI/aider repo; URLs verified 2026-07-08."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Aider polyglot leaderboard docs and Aider-AI/aider repo (225 Exercism exercises in six languages). Independent: CodeTycoon analysis (https://codetycoon.dev/blog/aider-polyglot-leaderboard) confirms scoring and stale leaderboard data. Protocol remains well-specified; no hands-on run."
 tags: [evaluation, code-gen, agents, benchmark]
 ---
 

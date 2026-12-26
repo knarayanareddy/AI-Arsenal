@@ -29,8 +29,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2612.34253 on 2026-12-26 (title, authors, abstract). arXiv preprint; code https://github.com/asmath472/RepeatMem resolved via ungh.cc on 2026-12-26. Abstract-level check only.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2612.34253 abs/HTML, code https://github.com/asmath472/RepeatMem. Independent: OpenAlex https://openalex.org/W7253938177 (0 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

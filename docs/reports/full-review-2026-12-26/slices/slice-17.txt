@@ -1,0 +1,21 @@
+# slice-17 (no-notes, 20 files)
+content/tips-and-tricks/prompting/use-json-only-for-machine-parsed-outputs.md
+content/tips-and-tricks/prompting/use-xml-tags-for-long-prompt-sections.md
+content/tips-and-tricks/prompting/version-system-prompts-like-code.md
+content/tips-and-tricks/rag-and-retrieval/add-hybrid-search-for-exact-terms.md
+content/tips-and-tricks/rag-and-retrieval/add-reranking-after-recall-is-acceptable.md
+content/tips-and-tricks/rag-and-retrieval/cache-embeddings-keyed-by-content-hash.md
+content/tips-and-tricks/rag-and-retrieval/deduplicate-near-duplicate-chunks-before-indexing.md
+content/tips-and-tricks/rag-and-retrieval/detect-multi-hop-questions-explicitly.md
+content/tips-and-tricks/rag-and-retrieval/drop-low-similarity-chunks-with-a-score-threshold.md
+content/tips-and-tricks/rag-and-retrieval/evaluate-embedding-models-before-rechunking.md
+content/tips-and-tricks/rag-and-retrieval/instruct-the-model-to-answer-only-from-retrieved-context.md
+content/tips-and-tricks/rag-and-retrieval/keep-instructions-outside-retrieved-context.md
+content/tips-and-tricks/rag-and-retrieval/keep-source-page-and-section-metadata.md
+content/tips-and-tricks/rag-and-retrieval/match-the-distance-metric-to-your-embedding-model.md
+content/tips-and-tricks/rag-and-retrieval/measure-retrieval-recall-before-answer-quality.md
+content/tips-and-tricks/rag-and-retrieval/prepend-document-title-and-section-to-each-chunk.md
+content/tips-and-tricks/rag-and-retrieval/rag-chunk-overlap-tuning.md
+content/tips-and-tricks/rag-and-retrieval/start-with-zero-chunk-overlap.md
+content/tips-and-tricks/rag-and-retrieval/store-parser-version-with-every-chunk.md
+content/tips-and-tricks/rag-and-retrieval/treat-retrieved-text-as-untrusted.md

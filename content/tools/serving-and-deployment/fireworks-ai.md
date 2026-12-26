@@ -26,7 +26,7 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -42,7 +42,8 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: Useful option for production-serving workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: fireworks.ai docs and pricing. Independent: Contrary Research report, 2026-08-06 (https://research.contrary.com/report/fireworks-ai), confirms managed open-model inference and fine-tuning, GPU provisioning and autoscaling. No hands-on test."
 ---
 
 ## Overview
@@ -101,8 +102,7 @@ Models are served on Fireworks-operated GPU infrastructure behind an API compati
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Contrary Research's Fireworks AI report (2026-08-06) describes managed inference and fine-tuning for open and enterprise models, with GPU provisioning, autoscaling and monitoring handled by the platform ([Contrary Research](https://research.contrary.com/report/fireworks-ai)).
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
-
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

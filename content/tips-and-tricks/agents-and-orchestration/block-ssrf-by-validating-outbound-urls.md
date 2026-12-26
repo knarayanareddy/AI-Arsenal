@@ -30,8 +30,9 @@ related_tips:
   - allowlist-tools-per-agent-role
 added_date: "2026-07-09"
 added_by: maintainer
-last_reviewed: "2026-07-09"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. OWASP SSRF Prevention Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) and PortSwigger SSRF guide (https://portswigger.net/web-security/ssrf) confirm DNS-rebinding, redirect and metadata-endpoint risks and the fetch-layer mitigations. Community-reported; no exploit run."
 ---
 
 ## What & Why
@@ -61,4 +62,4 @@ Wrap all model-triggered outbound fetches in one hardened client that: enforces 
 
 ## Verification
 
-Community-reported: SSRF is a well-documented web vulnerability class (OWASP), and its application to LLM fetch/browse tools is standard agent-security guidance. Not tied to a specific named incident here, so flagged `enrichment_status: draft`.
+Community-reported: SSRF is a well-documented vulnerability class with OWASP and PortSwigger guidance; applying it to LLM fetch tools follows standard agent-security practice. No specific incident was measured here. Reviewed 2026-12-26.

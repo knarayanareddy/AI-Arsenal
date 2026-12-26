@@ -41,12 +41,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (375 stars, pushed 2026-12-02, Apache-2.0, Python) and README: 9B model, 32 layers looped to 56 executions, 512K context, ~15 GiB at 256K with 4-bit weights; GAIA 69.90 and Terminal-Bench 2.1 59.55 (project-reported). No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub and API (375 stars, pushed 2026-12-02, Apache-2.0): 9B, 32 layers looped to 56, 512K context. Independent: InferenceKey tested on an RTX 4000 Ada (https://inferencekey.com/research/sensenova-loop-9b-looped-one-gpu): fits 20 GB, 2-3 tok/s, correct short answers. No hands-on run here."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -111,4 +111,4 @@ SenseNova-Loop-9B sits beside Qwen3-VL, Qwen2.5, and MiniCPM-V in the foundation
 - [SenseTime release note](https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

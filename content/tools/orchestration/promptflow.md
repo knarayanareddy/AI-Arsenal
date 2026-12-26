@@ -29,7 +29,7 @@ alternatives:
 integrates_with:
   - azure-ai-studio
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -45,8 +45,9 @@ avoid_when:
 version_tracked: null
 verdict: solid-choice
 verdict_rationale: The strongest option for Azure-centric teams because the local-to-managed-endpoint path is real; elsewhere a competent but ecosystem-flavored choice
-status: active
-enrichment_status: draft
+status: deprecated
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official microsoft/promptflow docs checked: MIT flow toolkit for prompts, evaluation and deployment; docs state feature development ended 2026-04-20 and full retirement is 2027-04-20, with migration to Microsoft Agent Framework. Independent: SmartHR Tech Blog https://tech.smarthr.jp/entry/2025/02/20/115035 reports production use. Status set to deprecated."
 ---
 
 ## Overview
@@ -90,6 +91,7 @@ pf run create --flow my_flow --data data.jsonl   # batch run for evaluation
 
 ## Limitations / When NOT to Use
 
+- Microsoft ended Prompt flow feature development on 2026-04-20; full retirement is 2027-04-20 (read-only from that date), and Microsoft recommends migrating to Microsoft Agent Framework
 - DAG-shaped: poor fit for dynamic agentic control flow
 - Value concentrates inside Azure; standalone users trade ecosystem coupling for features other stacks match
 

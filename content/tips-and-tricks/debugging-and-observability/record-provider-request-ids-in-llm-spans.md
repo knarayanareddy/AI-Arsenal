@@ -25,8 +25,8 @@ source_url: "https://platform.claude.com/docs/en/api/errors"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: Claude API errors page documents returned request IDs and SDK exception request_id fields. Instrumentation pattern; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Claude API errors docs (request IDs). Independent: Langfuse gateway tracing docs https://langfuse.com/docs/gateway/features/tracing confirm recording upstream provider and gateway request IDs in trace metadata. No hands-on test."
 ---
 
 ## What & Why

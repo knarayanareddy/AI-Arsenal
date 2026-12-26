@@ -24,8 +24,9 @@ related_tips:
   - route-simple-tasks-to-smaller-models
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OpenAI cost-optimization guide and RouteLLM paper (ICLR 2025) confirm routing simpler tasks to smaller models cuts cost while preserving quality on many queries; labelled validation still required. No benchmark run. https://developers.openai.com/api/docs/guides/cost-optimization https://arxiv.org/abs/2406.18665"
 ---
 
 ## What & Why

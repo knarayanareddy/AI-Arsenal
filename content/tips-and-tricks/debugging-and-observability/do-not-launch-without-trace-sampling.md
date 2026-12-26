@@ -25,8 +25,9 @@ related_tips:
   - store-prompt-version-in-every-trace
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OpenTelemetry sampling docs and Langfuse tracing overview confirm sampling traces before launch balances diagnostic coverage and cost; confirmed with docs, no benchmark run. https://opentelemetry.io/docs/concepts/sampling/ https://langfuse.com/docs/observability/overview"
 ---
 
 ## What & Why

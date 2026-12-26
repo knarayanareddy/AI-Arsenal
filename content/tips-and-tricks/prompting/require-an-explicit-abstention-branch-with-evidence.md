@@ -30,8 +30,8 @@ source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-gu
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Anthropic Reduce hallucinations docs (2026-12-26): allow the model to say it does not know, instruct it to use only provided documents, cite quotes per claim, and verify claims. No measured test run."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Anthropic Reduce hallucinations docs and Self-RAG paper (https://arxiv.org/abs/2310.11511): allow saying you do not know, cite supporting passages, verify claims; abstention needs an explicit branch. No measured test run."
 ---
 
 ## What & Why

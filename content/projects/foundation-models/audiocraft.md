@@ -38,10 +38,10 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 23.5k stars, MIT license, last push 2026-03-03 verified via the GitHub API on 2026-07-08. Development cadence is slow (research code post-release); included as the canonical open audio-generation reference. Model weights carry their own non-commercial terms for some checkpoints — verify per model card.
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/model cards and independent themusic.tech review (https://themusic.tech/company/audiocraft), confirming MusicGen, AudioGen and EnCodec scope, MIT code and non-commercial weight terms; repository activity is slow. Check each checkpoint licence.'
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

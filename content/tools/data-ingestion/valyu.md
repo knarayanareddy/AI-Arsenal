@@ -38,7 +38,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Specialist-source search plus a cited DeepResearch API fits knowledge-work agents; credit costs and source coverage need testing on your domain."
 status: active
@@ -54,8 +54,8 @@ avoid_when:
   - "You need a self-hosted search stack with no vendor credits."
   - "You expect every result to come from the open web; specialist sources are gated by credits and availability."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified valyu.ai/pricing, docs.valyu.ai, and quickstart.md on 2026-12-26: Search, Contents and DeepResearch APIs; credit rules; plan prices; curl and Python SDK examples. No live API call."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against valyu.ai/pricing and docs.valyu.ai; independent AI Industry Reviews assessment (https://ai-industry-reviews.com/reviews/valyu) confirms the web plus arXiv/PubMed/SEC-filings search positioning. Credit rules and endpoints checked; no live API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---

@@ -42,8 +42,8 @@ related_benchmarks:
   - bbh
   - zebra-logic
   - arc-agi-2
-enrichment_status: draft
-enrichment_notes: Verified Zayne-sprague/MuSR and OpenEvals/MuSR dataset, Hugging Face viewer counts, ICLR 2024 paper and arXiv:2310.16049 on 2026-12-26. No hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Zayne-sprague/MuSR and OpenEvals/MuSR datasets, Hugging Face viewer counts, ICLR 2024 paper and arXiv:2310.16049. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/musr). No hands-on run."
 tags:
   - evaluation
   - reasoning

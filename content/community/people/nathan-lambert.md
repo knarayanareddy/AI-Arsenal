@@ -13,9 +13,10 @@ channels:
     url: https://www.interconnects.ai
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: interconnects.ai plus Turing Post interview (https://www.turingpost.com/p/nathanlambert) confirmed Interconnects writing, the RLHF book and open-model post-training work with Ai2."
 ---
 
 ## Overview
@@ -28,7 +29,7 @@ Useful as a corrective to launch-day score reporting, and for the clearest publi
 
 ## Notable Work
 
-Ai2's open-model releases (OLMo, OLMo 2) and their evaluation write-ups; the Interconnected AI newsletter on model openness, benchmarks, and policy.
+Ai2's open-model releases (OLMo, OLMo 2) and their evaluation write-ups; the Interconnects newsletter on model openness, benchmarks, and policy.
 
 ## Channels
 
@@ -38,5 +39,5 @@ Ai2's open-model releases (OLMo, OLMo 2) and their evaluation write-ups; the Int
 ## Resources
 
 - [Ai2 open models (OLMo)](https://allenai.org/olmo)
-- [Interconnected AI](https://www.interconnected.ai/)
+- [Interconnects](https://www.interconnects.ai/)
 

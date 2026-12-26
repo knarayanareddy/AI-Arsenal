@@ -25,8 +25,9 @@ related_tips:
   - replay-the-same-trace-with-one-variable-changed
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Thinking Machines Lab, Defeating Nondeterminism in LLM Inference (https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) and provider temperature docs confirm greedy decoding cuts sampling noise, but batch and hardware variance remains at temperature 0. Community-reported; no production benchmark."
 ---
 
 ## What & Why

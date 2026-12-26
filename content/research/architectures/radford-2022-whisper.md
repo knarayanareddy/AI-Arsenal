@@ -33,9 +33,10 @@ tags:
   - "multimodal"
   - "transformers"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: arXiv:2212.04356, official code github.com/openai/whisper, and Hugging Face Papers https://huggingface.co/papers/2212.04356 (title, year, code link match). Reproduction status remains code-available; no hands-on run."
 ---
 
 ## Overview

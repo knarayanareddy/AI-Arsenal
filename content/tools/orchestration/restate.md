@@ -38,7 +38,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Low-latency durable functions, workflows and virtual objects map well to stateful agents; the server uses BSL 1.1 rather than an OSI licence and hosted pricing is action-metered."
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - "Your procurement requires an OSI-approved open-source licence for production self-hosting"
   - "The workflow is a simple scheduled job or queue consumer that an existing job system already handles"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched restate.dev, /pricing and docs.restate.dev on 2026-12-26. Pricing: Cloud Free 100k durable actions/month; paid usage per million actions; BYOC available; self-hosted server free under BSL 1.1. GitHub restatedev/restate: 4,875 stars, pushed 2026-12-24. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: restate.dev pricing/docs and restatedev/restate repo; Cloud Free 100k actions/mo, BSL 1.1. Independent: New Runtime crash test (https://newruntime.com/tested/durable-workflow-engines-2026-12) found jobs finished after restart. No hands-on run."
 buzz_sources: []
 ---
 
@@ -115,7 +115,7 @@ Wrap model calls and external APIs in durable steps, and keep session or convers
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Product and pricing claims come from Restate's website and documentation read on that date; performance and customer statements on the vendor site were not independently verified.
+Independent review: [New Runtime](https://newruntime.com/tested/durable-workflow-engines-2026-12). Product and pricing claims come from Restate's website and documentation read on that date; performance and customer statements on the vendor site were not independently verified.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

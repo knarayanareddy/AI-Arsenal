@@ -27,8 +27,9 @@ related_tips:
   - add-provider-timeout-and-retry-policies
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: RouteLLM paper (https://arxiv.org/abs/2406.18665) trains routers to send easy queries to cheaper models. Independent: LMSYS blog (https://lmsys.org/blog/2024-07-01-routellm/) reports over 85% cost reduction on MT-Bench and 45% on MMLU at about 95% of GPT-4 quality; savings are workload-specific."
 ---
 
 ## What & Why
@@ -57,4 +58,4 @@ Define a routing signal: a lightweight classifier, a confidence/self-check on th
 
 ## Verification
 
-Community-reported: model cascades/routing are a well-documented cost-reduction pattern; the achievable savings and quality tradeoff are workload-specific and are not benchmarked here.
+Reviewed 2026-12-26: the RouteLLM paper and LMSYS blog report large cost savings at near-GPT-4 quality by routing easy queries to cheaper models; savings remain workload-specific.

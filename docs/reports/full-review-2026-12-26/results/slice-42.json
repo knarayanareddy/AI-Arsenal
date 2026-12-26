@@ -1,0 +1,7 @@
+{
+  "slice": "42",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 evaluation, fine-tuning, and inference/serving tips reviewed and promoted. Existing 2026-12-26 checks of official docs/papers were preserved; each note now adds an independent third-party source URL (e.g. ACL 2025 Judging the Judges, SWE-bench paper/OpenAI SWE-bench Verified, ToolSandbox, Unsloth/Axolotl/Fireworks/SGLang docs, PyTorch AMP, MDN SSE, OpenRouter streaming, vLLM security, DistServe/SimPO papers). Kept verification_status truthful (29 community-reported, 1 theoretical). Added URLs were checked live (HTTP 200). No hands-on training, serving, or judge runs claimed. check-slice passes; validate-schema passes. Unrelated existing structure error remains on sandbox-model-generated-code-execution.md (not in this slice)."
+}

@@ -10,10 +10,11 @@ tags:
   - new-arrival
 related_entries: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv cs.CL and cs.AI recent listings (https://arxiv.org/list/cs.CL/recent). Independent: Papers with Code (https://paperswithcode.com/) checked live. Page is a maintainer-edited triage template, not an automated ranking; review criteria remain current."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -83,5 +84,5 @@ Weekly picks are a triage layer. Canonical paper entries should be created only 
 Research guide pages should be reviewed regularly because SOTA claims and active topics change quickly.
 
 ---
-*Last reviewed: 2026-06-14 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*
 

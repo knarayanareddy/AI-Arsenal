@@ -52,12 +52,12 @@ alternatives:
   - claw-orchestrator
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (16,196), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25; the repository redirects from Untrivial-ai/agent-orchestrator to OrchestratorInc/agent-orchestrator. Claims come from the README; no run was performed. Still draft: no completed third-party review recorded.'
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: OrchestratorInc/agent-orchestrator README and docs.orchestrator.inc; local worktree fleet and CI/review routing confirmed (repo redirects from Untrivial-ai). Independent: RankAgents review (https://rankagents.app/blog/agent-orchestrator-review) confirms worktree isolation and setup limits. No hands-on run; GitHub metadata checked 2026-12-25."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

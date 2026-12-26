@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [dify, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, docs site and GitHub metadata via ungh.cc: 8,958 stars, Apache-2.0, push 2026-12-16, Python. Docker Compose commands read from README; no hands-on install."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README, docs site and ungh.cc metadata (8,958 stars; Apache-2.0; push 2026-12-16). Independent: Kingy AI review (https://kingy.ai/ai/astron-agent-review-iflyteks-open-source-enterprise-ai-workflow-platform-is-the-real-deal) notes platform complexity and iFLYTEK ecosystem ties. No install test."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

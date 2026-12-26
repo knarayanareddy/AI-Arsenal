@@ -20,8 +20,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-13'
-last_reviewed: '2026-11-13'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: txtai provides a tightly integrated alternative to combining separate vector stores, relational databases, and orchestration pipelines.
 status: active
@@ -36,7 +37,8 @@ avoid_when:
 alternatives: [langchain-tool, pinecone]
 github_url: https://github.com/neuml/txtai
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/neuml/txtai checked: Apache-2.0 Python embeddings database with sparse/dense vectors, SQLite, graph networks, RAG pipelines, workflows and agents. Independent: PromptQuorum (2026-09-02) https://www.promptquorum.com/power-local-llm/txtai-embedded-vector-database-review confirms embedded Faiss/SQLite design and local-first use."
 corresponding_project_entry: txtai
 ---
 

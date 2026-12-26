@@ -38,10 +38,10 @@ downstream_consumers: []
 alternatives: [deepseek-v3-r1, qwen-2-5, kimi-k2]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Star count (4,392), primary language, license, and last commit (2026-02-01) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: zai-org/GLM-4.5 README and docs.z.ai. Independent: Simon Willison review (https://simonwillison.net/2025/Jul/28/glm-45) confirms MIT weights and notes launch benchmark claims are vendor-reported. Architecture and positioning from official docs; no hands-on run."
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/zai-org/GLM-4.5", "date": "2026-07-08", "description": "4,392 stars on GitHub as of 2026-07-08 (GitHub API)"}]
@@ -102,4 +102,4 @@ As a foundation-model entry this documents GLM-4.5's open weights and MoE archit
 - [Documentation](https://docs.z.ai/guides/overview/quick-start)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer — enrichment_status: draft (4,392 stars, last commit 2026-02-01, verified via GitHub API on 2026-07-08)*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

@@ -30,8 +30,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against the arXiv API record fetched 2026-12-26 (2611.16289; title, two authors, year, abstract). Abstract-level check only; no full-paper, code-repository, or reproduction check."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2611.16289 (title, authors and abstract checked via arXiv API). Independent: ArXivSignals summary (https://arxivsignals.io/papers/2611.16289) confirms paper record; abstract-level review, no reproduction attempted."
 ---
 
 ## Overview

@@ -49,12 +49,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (1,249), licence (Apache-2.0) and last commit (2026-10-01) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Record/replay, fork/compare, integration, and CLI claims come from the README; no agent run was recorded. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against Continuum-AI-Corp/OrcaReplay README and metadata (1,249 stars; push 2026-10-01). Independent: AgentFilter review https://agentfilter.com/agents/orcareplay; confirms local-proxy replay, fork/compare and CLI; no agent run."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

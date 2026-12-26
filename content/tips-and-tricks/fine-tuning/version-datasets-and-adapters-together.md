@@ -26,8 +26,9 @@ related_tips:
   - version-your-eval-datasets
 added_date: "2026-07-07"
 added_by: maintainer
-last_reviewed: "2026-07-07"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against DVC versioning docs (https://dvc.org/doc/use-cases/versioning-data-and-model-files) and Weights & Biases artifacts docs (https://docs.wandb.ai/guides/artifacts). Both confirm pairing dataset and model/adapter versions for reproducibility; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

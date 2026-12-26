@@ -24,8 +24,9 @@ related_tips:
   - use-semantic-cache-for-repeated-questions
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked LangChain CacheBackedEmbeddings docs (https://docs.langchain.com/oss/python/integrations/embeddings): text is hashed as cache key; GPTCache paper (https://aclanthology.org/2023.nlposs-1.24/) covers embedding caching. Confirms normalized content-hash caching; community-reported."
 ---
 
 ## What & Why

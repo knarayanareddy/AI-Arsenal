@@ -79,7 +79,7 @@ decision_tree: |
       Human --> Compose
 
 confidence: "emerging-consensus"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Reference-based / programmatic metrics"
@@ -116,10 +116,10 @@ common_mistakes:
   - "Treating human evaluation as the continuous eval loop: humans are the calibration and audit layer, not the CI gate — trying to human-grade every release doesn't scale and starves the fast feedback loop that automation provides."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -172,4 +172,4 @@ Which tool executes this is [choose-eval-framework](./choose-eval-framework.md);
 - [OpenAI Evals](../../tools/evaluation-and-observability/openai-evals.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

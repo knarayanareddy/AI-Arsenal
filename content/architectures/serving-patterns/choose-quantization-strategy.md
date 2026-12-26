@@ -97,7 +97,7 @@ decision_tree: |
       Eval -->|"Quality drops unacceptably"| StepUp["Step back up one precision level"]
 
 confidence: "emerging-consensus"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Full precision (FP16 / BF16)"
@@ -136,10 +136,10 @@ common_mistakes:
   - "Ignoring the KV cache: quantizing weights frees VRAM, but a long-context, high-batch workload can be KV-cache-bound rather than weight-bound — solve the actual bottleneck (which may call for KV-cache quantization or paged attention) rather than only shrinking weights."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -188,4 +188,4 @@ Quantization is executed by the [serving stack](./choose-serving-stack.md) (whic
 - [AWQ: Activation-aware Weight Quantization](../../research/inference-and-efficiency/lin-2023-awq.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

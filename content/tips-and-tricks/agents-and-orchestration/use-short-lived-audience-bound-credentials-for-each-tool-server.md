@@ -31,8 +31,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked MCP authorization spec (2026-07-28) and OWASP MCP Security Cheat Sheet on 2026-12-26: resource parameter, audience validation, short-lived access tokens, no token passthrough. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: MCP authorization spec (resource parameter, audience validation, short-lived tokens, no token passthrough). Independent: OWASP MCP Security Cheat Sheet https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html confirms the controls. No hands-on test."
 ---
 
 ## What & Why

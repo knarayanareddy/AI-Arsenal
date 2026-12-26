@@ -51,12 +51,12 @@ alternatives:
   - agent-s
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (29,574), licence (Apache-2.0) and last commit (2026-12-20) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Accessibility-tree and platform claims come from the README; no desktop session was driven locally. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26. Official: GitHub repo, README and commits feed (29,574 stars; Apache-2.0; last commit 2026-12-20). Independent: AI Parabellum field test (https://aiparabellum.com/vercel-agent-desktop-claude-code-tested) found clicks work but saving needs the app in front. No hands-on test.'
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

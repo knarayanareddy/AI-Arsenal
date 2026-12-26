@@ -15,9 +15,10 @@ channels:
     url: https://www.langchain.com/
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: LangChain blog and GitHub plus Observer profile (https://observer.com/2026/10/harrison-chase-langchain-ai-agents-enterprise-tools) confirmed LangChain/LangGraph work and context-engineering writing."
 ---
 
 ## Overview
