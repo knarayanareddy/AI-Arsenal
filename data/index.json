@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T19:03:01.970Z",
+    "generated_at": "2026-12-26T19:11:40.351Z",
     "total_projects": 671,
-    "total_tools": 458,
+    "total_tools": 459,
     "total_papers": 294,
     "total_tips": 337,
     "total_people": 25,
@@ -40,7 +40,7 @@
       "id": "2026-12",
       "type": "digest",
       "name": "AI Arsenal Digest — 2026-12",
-      "description": "2026-12 digest: 797 new entries this month — 2 tools on 2026-12-13, 295 on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 892 done / 1260 queued. Catalogue total 2152 entries.",
+      "description": "2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 892 done / 1261 queued. Catalogue total 2153 entries.",
       "tags": [
         "trending",
         "new-arrival"
@@ -17427,6 +17427,26 @@
       "maturity": null,
       "cost_model": null,
       "status": null,
+      "featured": false
+    },
+    {
+      "id": "kunavo",
+      "type": "tool",
+      "name": "Kunavo",
+      "description": "A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key",
+      "tags": [
+        "llm",
+        "inference",
+        "multimodal",
+        "streaming"
+      ],
+      "path": "content/tools/serving-and-deployment/kunavo.md",
+      "url": "content/tools/serving-and-deployment/kunavo",
+      "last_updated": "2026-12-16",
+      "category": null,
+      "maturity": "beta",
+      "cost_model": "usage-based",
+      "status": "active",
       "featured": false
     },
     {

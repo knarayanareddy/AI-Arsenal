@@ -16,7 +16,7 @@
 | [research](./research/) | 298 entries | 2026-12-26 |
 | [skills](./skills/) | 28 entries | 2026-12-26 |
 | [tips and tricks](./tips-and-tricks/) | 337 entries | 2026-12-26 |
-| [tools](./tools/) | 486 entries | 2026-12-26 |
+| [tools](./tools/) | 487 entries | 2026-12-26 |
 | [trending](./trending/) | 4 entries | 2026-12-26 |
 
 ## Recently Added
@@ -48,7 +48,7 @@
 ## Browse All
 
 - [AI Arsenal Digest — 2026-07](./digests/2026-07/digest.md) — July 2026 digest: 15 new benchmark entries across all 7 categories, a formal Trending vertical (5 commits), and a rounded-out Skills curriculum with 4 learning paths and 8 guides.
-- [AI Arsenal Digest — 2026-12](./digests/2026-12/digest.md) — 2026-12 digest: 797 new entries this month — 2 tools on 2026-12-13, 295 on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 892 done / 1260 queued. Catalogue total 2152 entries.
+- [AI Arsenal Digest — 2026-12](./digests/2026-12/digest.md) — 2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 892 done / 1261 queued. Catalogue total 2153 entries.
 - [agent-squad](./projects/frameworks/2fastlabs-agent-squad.md) — Multi-agent framework that routes requests across specialised agents with per-agent model selection
 - [instructor](./projects/frameworks/567-labs-instructor.md) — Library that constrains LLM output to a Pydantic model, validating and retrying until it parses
 - [9router](./projects/inference-engines/9router.md) — Local OpenAI-compatible proxy that tiers provider calls and rewrites tool_result payloads before forwarding them upstream
@@ -948,6 +948,7 @@
 - [KubeAI](./tools/serving-and-deployment/kubeai.md) — Kubernetes operator for serving LLMs and embeddings: an OpenAI-compatible endpoint with autoscaling (scale-from-zero) over vLLM/Ollama backends
 - [Speculative Speculative Decoding](./research/inference-and-efficiency/kumar-2026-speculative-speculative-decoding.md) — Parallelizes drafting with verification: while the target checks draft tokens, the drafter prepares speculations for likely verification outcomes; Saguaro is reported 30% faster than optimized speculative decoding.
 - [Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations](./research/inference-and-efficiency/kumaraswamy-2026-mars-serving-search.md) — Searches cloud instance, serving framework, precision, tensor parallelism and engine settings together using a roofline surrogate corrected by small measured batches; it finds configurations within about 3% of the cheapest measured while measuring under 0.3% of candidates.
+- [Kunavo](./tools/serving-and-deployment/kunavo.md) — A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key
 - [Muffin - A Shared Memory Buffer for Asynchronous AI Agents](./research/agents-and-reasoning/kuo-2026-muffin-shared-memory.md) — Muffin replaces synchronous multi-agent debate with an asynchronous shared memory buffer and an orchestrator that routes only demanding queries to multiple agents, gaining 19.2 accuracy points while using 77.4% fewer tokens in the reported comparison.
 - [Efficient Memory Management for Large Language Model Serving with PagedAttention](./research/inference-and-efficiency/kwon-2023-pagedattention.md) — Applied OS virtual-memory paging to the KV cache: non-contiguous fixed-size blocks eliminate the 60-80% memory waste of contiguous allocation, enabling 2-4x serving throughput — this is the vLLM paper, and paged KV caches are now universal
 - [LAB-Bench](./benchmarks/general-llm/lab-bench.md) — 

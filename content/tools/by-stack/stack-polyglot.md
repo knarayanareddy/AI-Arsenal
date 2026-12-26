@@ -113,6 +113,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Kiro](../dx-and-tooling/kiro.md) | dx and tooling | prototyping | freemium | Yes | No | No | polyglot | solid-choice |
 | [Kong AI Gateway](../serving-and-deployment/kong-ai-gateway.md) | serving and deployment | production-serving, deployment, orchestration | paid | No | Yes | No | polyglot | solid-choice |
 | [Koyeb](../serving-and-deployment/koyeb.md) | serving and deployment | production-serving, deployment | usage-based | No | No | No | polyglot | solid-choice |
+| [Kunavo](../serving-and-deployment/kunavo.md) | serving and deployment | production-serving, prototyping | usage-based | No | No | No | polyglot | watching |
 | [Check Point AI Agent Security (Lakera Guard)](../evaluation-and-observability/lakera-guard.md) | evaluation and observability | security-and-guardrails, evaluation, monitoring | paid | No | No | No | polyglot | solid-choice |
 | [Lambda](../serving-and-deployment/lambda-gpu-cloud.md) | serving and deployment | production-serving, deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Linkup](../data-ingestion/linkup.md) | data ingestion | web-scraping | usage-based | Yes | Yes | No | polyglot | solid-choice |

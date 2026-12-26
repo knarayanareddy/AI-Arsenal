@@ -196,6 +196,7 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [Kimi Code](../dx-and-tooling/kimi-code.md) | dx and tooling | paid | No | No | Yes | typescript | solid-choice |
 | [Kiro](../dx-and-tooling/kiro.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
 | [KiroCrew](../dx-and-tooling/kirocrew.md) | dx and tooling | open-source | Yes | Yes | Yes | python | watching |
+| [Kunavo](../serving-and-deployment/kunavo.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
 | [Langflow](../orchestration/langflow.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [Lindy](../orchestration/lindy.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [LM Studio](../dx-and-tooling/lm-studio.md) | dx and tooling | freemium | Yes | Yes | No | typescript, cpp | recommended |

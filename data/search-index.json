@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-26T19:03:33.462Z",
+  "generated_at": "2026-12-26T19:11:46.714Z",
   "config": {
     "document": {
       "id": "id",
@@ -49,7 +49,7 @@
   "facets": {
     "types": {
       "project": 671,
-      "tool": 458,
+      "tool": 459,
       "paper": 294,
       "tip": 337,
       "person": 25,
@@ -67,18 +67,18 @@
       "routing": 53,
       "orchestration": 163,
       "structured-output": 98,
-      "llm": 661,
+      "llm": 662,
       "tool-use": 305,
       "efficiency": 207,
-      "streaming": 60,
+      "streaming": 61,
       "code-gen": 148,
       "pytorch": 44,
       "local": 141,
       "voice": 82,
-      "inference": 353,
+      "inference": 354,
       "transformers": 55,
       "vision": 115,
-      "multimodal": 253,
+      "multimodal": 254,
       "research": 108,
       "stateful": 46,
       "mcp": 85,
@@ -176,7 +176,7 @@
       "retrieval-rag": 26
     },
     "maturity": {
-      "beta": 469,
+      "beta": 470,
       "production": 595,
       "experimental": 27,
       "alpha": 38
@@ -185,11 +185,11 @@
       "open-source": 849,
       "self-hostable": 24,
       "freemium": 142,
-      "usage-based": 92,
+      "usage-based": 93,
       "paid": 22
     },
     "status": {
-      "active": 1431,
+      "active": 1432,
       "archived": 25,
       "deprecated": 3,
       "watching": 23,
@@ -208,7 +208,7 @@
       "orchestration": 104,
       "dx-and-tooling": 86,
       "data-ingestion": 65,
-      "serving-and-deployment": 90,
+      "serving-and-deployment": 91,
       "evaluation-and-observability": 61,
       "agents-and-reasoning": 49,
       "architectures": 35,
@@ -235,8 +235,8 @@
     },
     "audience": {
       "research": 98,
-      "production": 389,
-      "prototype": 284,
+      "production": 390,
+      "prototype": 285,
       "practitioner": 33,
       "founder": 9,
       "enterprise": 5,
@@ -378,14 +378,14 @@
       "type": "digest",
       "name": "AI Arsenal Digest — 2026-12",
       "title": "AI Arsenal Digest — 2026-12",
-      "description": "2026-12 digest: 797 new entries this month — 2 tools on 2026-12-13, 295 on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 892 done / 1260 queued. Catalogue total 2152 entries.",
+      "description": "2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 892 done / 1261 queued. Catalogue total 2153 entries.",
       "tags": [
         "trending",
         "new-arrival"
       ],
       "path": "content/digests/2026-12/digest.md",
       "url": "content/digests/2026-12/digest",
-      "body": "TL;DR 2026 12 at a glance: 797 new entries this month: 2 tools on 2026 12 13, 295 on 2026 12 25 and 500 on 2026 12 26 295 entries added on 2026 12 25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks 500 entries added on 2026 12 26: 100 projects, 100 tools, 100 papers, 100 tips, 100 benchmarks Trending leader: 9router (55/100 trending score) Enrichment queue: 892 entries done, 1260 still need work Catalogue total: 2152 entries across 13 collections Top Projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent rules books — trending…"
+      "body": "TL;DR 2026 12 at a glance: 798 new entries this month: 2 tools dated 2026 12 13, 1 dated 2026 12 16, 295 on 2026 12 25 and 500 on 2026 12 26 295 entries added on 2026 12 25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks 500 entries added on 2026 12 26: 100 projects, 100 tools, 100 papers, 100 tips, 100 benchmarks Trending leader: 9router (55/100 trending score) Enrichment queue: 892 entries done, 1261 still need work Catalogue total: 2153 entries across 13 collections Top Projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent…"
     },
     {
       "id": "2fastlabs-agent-squad",
@@ -17360,6 +17360,26 @@
       "path": "content/research/inference-and-efficiency/kumaraswamy-2026-mars-serving-search.md",
       "url": "content/research/inference-and-efficiency/kumaraswamy-2026-mars-serving-search",
       "body": "Overview Deploying an LLM cheaply requires choosing a cloud instance, a serving framework, numerical precision, tensor parallel degree and many engine settings. Surrogate Guided Measured Search observes that the first four choices can change cost by up to 4x, while tuning engine settings on a fixed stack usually changes cost by only a few percent. It presents MARS (Model Acceleration and Recommendation Service), which searches those choices together rather than optimizing one engine on a pre selected stack. The arXiv record notes acceptance to the 5th Deployable AI Workshop (DAI) at AAAI 2027…"
+    },
+    {
+      "id": "kunavo",
+      "type": "tool",
+      "name": "Kunavo",
+      "title": "Kunavo",
+      "description": "A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key",
+      "tags": [
+        "llm",
+        "inference",
+        "multimodal",
+        "streaming"
+      ],
+      "maturity": "beta",
+      "cost_model": "usage-based",
+      "status": "active",
+      "phase": "serving-and-deployment",
+      "path": "content/tools/serving-and-deployment/kunavo.md",
+      "url": "content/tools/serving-and-deployment/kunavo",
+      "body": "Overview A chat client may load Kunavo's model list successfully and still send its first message to the wrong endpoint. The gateway serves several model families under a common API root. The application selects a protocol, a model ID and a key. Each choice affects a different part of the request. Why It's in the Arsenal Kunavo gives teams a way to separate costs while comparing clients against the same model. Give each client its own key, record the route it used and compare token counts for the same UTC interval. A desktop client may send an extra request to generate a conversation title. K…"
     },
     {
       "id": "kuo-2026-muffin-shared-memory",

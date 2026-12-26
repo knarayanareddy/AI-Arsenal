@@ -14,7 +14,7 @@
 | [evaluation and observability](./evaluation-and-observability/) | 61 entries | 2026-12-26 |
 | [model layer](./model-layer/) | 52 entries | 2026-12-26 |
 | [orchestration](./orchestration/) | 104 entries | 2026-12-26 |
-| [serving and deployment](./serving-and-deployment/) | 90 entries | 2026-12-26 |
+| [serving and deployment](./serving-and-deployment/) | 91 entries | 2026-12-26 |
 
 ## Recently Added
 
@@ -249,6 +249,7 @@ _No star-tracked entries yet._
 - [KrakenD AI Gateway](./serving-and-deployment/krakend-ai-gateway.md) — Commercially licensed AI add-on to KrakenD's stateless Go gateway, with LLM routing, prompt guards, token budgets and MCP
 - [KServe](./serving-and-deployment/kserve.md) — Kubernetes-native model-inference platform (CNCF) with serverless autoscaling and standardized inference protocol
 - [KubeAI](./serving-and-deployment/kubeai.md) — Kubernetes operator for serving LLMs and embeddings: an OpenAI-compatible endpoint with autoscaling (scale-from-zero) over vLLM/Ollama backends
+- [Kunavo](./serving-and-deployment/kunavo.md) — A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key
 - [Label Studio](./data-ingestion/label-studio.md) — Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling
 - [Check Point AI Agent Security (Lakera Guard)](./evaluation-and-observability/lakera-guard.md) — Runtime guardrails and agent risk assessment for prompt attacks, data leakage and off-policy tool behavior
 - [Lambda](./serving-and-deployment/lambda-gpu-cloud.md) — GPU cloud with on-demand NVIDIA instances, reserved 1-Click Clusters, Managed Kubernetes and Slurm for AI workloads

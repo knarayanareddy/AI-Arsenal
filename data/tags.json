@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-26T18:43:06.965Z",
+  "generated_at": "2026-12-26T19:11:40.351Z",
   "tags": [
     {
       "id": "agents",
@@ -3198,11 +3198,11 @@
     {
       "id": "inference",
       "label": "Inference",
-      "count": 353,
+      "count": 354,
       "types": {
         "project": 148,
         "tip": 58,
-        "tool": 89,
+        "tool": 90,
         "paper": 39,
         "architecture": 11,
         "guide": 6,
@@ -3345,6 +3345,7 @@
         "kubeai",
         "kumar-2026-speculative-speculative-decoding",
         "kumaraswamy-2026-mars-serving-search",
+        "kunavo",
         "kwon-2023-pagedattention",
         "lai-2026-minimax-sparse-attention",
         "lambda-gpu-cloud",
@@ -3664,10 +3665,10 @@
     {
       "id": "llm",
       "label": "Llm",
-      "count": 661,
+      "count": 662,
       "types": {
         "project": 160,
-        "tool": 130,
+        "tool": 131,
         "tip": 116,
         "benchmark": 56,
         "guide": 45,
@@ -3943,6 +3944,7 @@
         "koboldcpp",
         "kojima-2022-zero-shot-cot",
         "kumar-2026-speculative-speculative-decoding",
+        "kunavo",
         "lab-bench",
         "lai-2026-minimax-sparse-attention",
         "lai-2026-minimax-sparse-attention-2",
@@ -4800,11 +4802,11 @@
     {
       "id": "multimodal",
       "label": "Multimodal",
-      "count": 253,
+      "count": 254,
       "types": {
         "project": 163,
         "paper": 29,
-        "tool": 26,
+        "tool": 27,
         "benchmark": 35
       },
       "entries": [
@@ -4893,6 +4895,7 @@
         "jina-serve",
         "kimi-k3",
         "koboldcpp",
+        "kunavo",
         "lai-2026-rft-forgetting",
         "latex-ocr",
         "li-2023-blip2",
@@ -7158,10 +7161,10 @@
     {
       "id": "streaming",
       "label": "Streaming",
-      "count": 60,
+      "count": 61,
       "types": {
         "project": 50,
-        "tool": 2,
+        "tool": 3,
         "tip": 6,
         "guide": 1,
         "benchmark": 1
@@ -7190,6 +7193,7 @@
         "huggingface-datasets",
         "index-tts",
         "inference-optimization",
+        "kunavo",
         "liveav-bench",
         "livekit-agents",
         "log-stream-abort-reason-and-partial-output",

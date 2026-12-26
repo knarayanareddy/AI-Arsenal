@@ -106,6 +106,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Hyperbrowser](../data-ingestion/hyperbrowser.md) | data ingestion | web-scraping | usage-based | Yes | No | No | python, typescript | solid-choice |
 | [Inferless](../serving-and-deployment/inferless.md) | serving and deployment | production-serving, deployment | usage-based | Yes | No | No | python | solid-choice |
 | [Koyeb](../serving-and-deployment/koyeb.md) | serving and deployment | production-serving, deployment | usage-based | No | No | No | polyglot | solid-choice |
+| [Kunavo](../serving-and-deployment/kunavo.md) | serving and deployment | production-serving, prototyping | usage-based | No | No | No | polyglot | watching |
 | [Lambda](../serving-and-deployment/lambda-gpu-cloud.md) | serving and deployment | production-serving, deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Linkup](../data-ingestion/linkup.md) | data ingestion | web-scraping | usage-based | Yes | Yes | No | polyglot | solid-choice |
 | [Microsoft Copilot Studio](../orchestration/microsoft-copilot-studio.md) | orchestration | orchestration, deployment | usage-based | No | No | No | polyglot | solid-choice |

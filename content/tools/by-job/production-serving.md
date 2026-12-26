@@ -196,6 +196,7 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [KrakenD AI Gateway](../serving-and-deployment/krakend-ai-gateway.md) | serving and deployment | paid | No | Yes | No | go | solid-choice |
 | [KServe](../serving-and-deployment/kserve.md) | serving and deployment | open-source | Yes | Yes | Yes | go, python | solid-choice |
 | [KubeAI](../serving-and-deployment/kubeai.md) | serving and deployment | open-source | Yes | Yes | Yes | go | solid-choice |
+| [Kunavo](../serving-and-deployment/kunavo.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
 | [Lambda](../serving-and-deployment/lambda-gpu-cloud.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [LiteLLM](../serving-and-deployment/litellm.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [llm-d](../serving-and-deployment/llm-d-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | python, go | recommended |

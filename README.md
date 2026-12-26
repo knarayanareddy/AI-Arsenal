@@ -91,7 +91,7 @@ Current generated stats:
 | Type | Count |
 |---|---:|
 | Projects | 671 |
-| Tools | 458 |
+| Tools | 459 |
 | Papers | 294 |
 | Tips | 337 |
 | Guides | 60 |
@@ -103,7 +103,7 @@ Current generated stats:
 | Observability | 16 |
 | Trends | 4 |
 | Digests | 2 |
-| Total content entries | 2152 |
+| Total content entries | 2153 |
 <!-- /AUTO-GENERATED STATS TABLE -->
 
 Browse the generated statistics in [`data/stats.json`](./data/stats.json). The table above is regenerated from that file by `pnpm run generate:readme-stats`; do not hand-edit it.
@@ -494,7 +494,7 @@ Useful docs:
 
 | Tool | What it does |
 |---|---|
-| `search_arsenal` | Keyword search across all 2,152 entries (optional `vertical` and `phase` filters) |
+| `search_arsenal` | Keyword search across all 2,153 entries (optional `vertical` and `phase` filters) |
 | `get_entry_dossier` | Full dossier for an entry id, with its canonical site URL |
 | `list_architectures` | The 29 architecture decision trees (optional `category` filter) |
 | `compare_entries` | Side-by-side comparison of two entries |

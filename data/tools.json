@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-26T19:06:49.080Z",
-  "count": 458,
+  "generated_at": "2026-12-26T19:13:42.845Z",
+  "count": 459,
   "items": [
     {
       "id": "accelerate",
@@ -17827,6 +17827,91 @@
       "body_text": "Overview KubeAI is a Kubernetes operator for serving LLMs and embedding models. It exposes an OpenAI compatible API in front of inference backends (vLLM, Ollama), manages them as native Kubernetes resources, and adds LLM aware autoscaling — including scaling to zero when idle and back up on demand — so self hosting on a cluster requires far less bespoke glue. Why It's in the Arsenal It earns a place because self hosting LLMs on Kubernetes usually means hand assembling serving, autoscaling, and an OpenAI compatible shim; KubeAI packages that as an operator. It is a comparison point against other serving platforms in the serving and deployment phase, not an unconditional recommendation — see Strengths / Limitations. Key Features OpenAI compatible /v1 endpoint for chat and embeddings Model as CRD: declare models, KubeAI provisions backends LLM aware autoscaling with scale from zero Manages vLLM and Ollama backends; no per model plumbing Architecture / How It Works KubeAI installs as an operator watching Model custom resources. For each model it schedules the appropriate backend (e.g. a vLLM deployment) with GPU requests, routes requests through an OpenAI compatible proxy, and scales replicas based on load — spinning pods down to zero when idle and cold starting them when traffic returns. Getting Started Use Cases 1. Scenario : serve open weight LLMs on your own GPU cluster behind an OpenAI compatible API 2. Scenario : cut idle GPU cost with scale from zero for bursty internal workloads 3. Scenario where this is NOT the right fit : single node or non K8s deployment — run vLLM/Ollama directly instead Strengths Turns K8s into an LLM serving platform with minimal glue Autoscaling incl. scale to zero for cost control Drop in OpenAI API compatibility Limitations / When NOT to Use Requires and assumes Kubernetes expertise Scoped to LLM/embedding backends, not arbitrary models Cold starts from zero add first request latency Verified for KubeAI: stars, license and last commit come from the GitHub API as of 2026 07 08; the feature list and integration surface are read from the project's own documentation. The best when/avoid when judgement above is documentation derived and has not been re confirmed against hands on production use in this environment, so treat the cost, limits and failure modes as claims to check against your workload. Integration Patterns Compare against kserve, ray serve, and bentoml before adopting — they compete for the same deployment job. Link this tool from job guides using its canonical ID kubeai. Record cluster, GPU, and cold start assumptions before production adoption. Resources Official Site & Docs GitHub Buzz & Reception 1,221 stars on GitHub as of 2026 07 08 (verified via the GitHub API). Last reviewed: 2026 07 08 by @maintainer; both verified via the GitHub API.",
       "quality_grade": "C",
       "quality_score": 76
+    },
+    {
+      "id": "kunavo",
+      "name": "Kunavo",
+      "type": "tool",
+      "job": [
+        "production-serving",
+        "prototyping"
+      ],
+      "description": "A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key",
+      "url": "content/tools/serving-and-deployment/kunavo",
+      "cost_model": "usage-based",
+      "pricing_detail": "Prepaid in US dollars. Chat rates depend on input and output tokens. Media jobs have separate units and prices.",
+      "tags": [
+        "llm",
+        "inference",
+        "multimodal",
+        "streaming"
+      ],
+      "maturity": "beta",
+      "stack": [
+        "polyglot"
+      ],
+      "free_tier": false,
+      "self_hostable": false,
+      "open_source": false,
+      "source_url": null,
+      "docs_url": "https://kunavo.com/docs",
+      "github_url": null,
+      "alternatives": [
+        "openrouter",
+        "litellm",
+        "portkey"
+      ],
+      "integrates_with": [],
+      "added_date": "2026-12-16",
+      "last_reviewed": "2026-12-16",
+      "added_by": "cooldk",
+      "reviewed_by": null,
+      "verdict": "watching",
+      "verdict_rationale": "A local replay confirms how a client chooses its API path. Independent reports comparing live requests with settled charges would strengthen the evidence.",
+      "status": "active",
+      "phase": "serving-and-deployment",
+      "audience": [
+        "prototype",
+        "production"
+      ],
+      "best_when": [
+        "A desktop assistant and a batch worker share one prepaid balance but need separate budgets and usage histories.",
+        "Your client can set both the API base URL and the chat protocol."
+      ],
+      "avoid_when": [
+        "Prompts must remain on a private network or the gateway must run on your own servers.",
+        "Your billing job needs one application key to read every other key's usage."
+      ],
+      "version_tracked": null,
+      "enrichment_status": "draft",
+      "enrichment_notes": "Operator submission with AI assistance. The maturity label is a conservative catalog assessment. Public documentation and a synthetic client replay informed this entry. Independent production evidence is pending.",
+      "buzz_sources": [],
+      "entry_type": "tool",
+      "path": "content/tools/serving-and-deployment/kunavo.md",
+      "slug": "kunavo",
+      "section_path": "content/tools/serving-and-deployment",
+      "display_name": "Kunavo",
+      "summary": "A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key",
+      "last_updated": "2026-12-16",
+      "headings": [
+        "Overview",
+        "Why It's in the Arsenal",
+        "Key Features",
+        "Architecture / How It Works",
+        "Getting Started",
+        "Use Cases",
+        "Strengths",
+        "Limitations / When NOT to Use",
+        "Integration Patterns",
+        "Resources",
+        "Buzz & Reception"
+      ],
+      "reading_time_minutes": 3,
+      "word_count": 559,
+      "body_html": "<h2>Overview</h2>\n<p>A chat client may load Kunavo's model list successfully and still send its\nfirst message to the wrong endpoint. The gateway serves several model families\nunder a common API root. The application selects a protocol, a model ID and a\nkey. Each choice affects a different part of the request.</p>\n<h2>Why It's in the Arsenal</h2>\n<p>Kunavo gives teams a way to separate costs while comparing clients against\nthe same model. Give each client its own key, record the route it used and\ncompare token counts for the same UTC interval. A desktop client may send an\nextra request to generate a conversation title.</p>\n<h2>Key Features</h2>\n<ul>\n<li>Chat Completions with streaming, plus a separate Anthropic Messages route.</li>\n<li>A model catalog with endpoint metadata for distinguishing chat from media.</li>\n<li>Monthly limits per API key and usage totals grouped by day, hour or model.</li>\n</ul>\n<h2>Architecture / How It Works</h2>\n<p>The client sends a bearer token to the gateway. A model picker reads\n<code>GET /v1/models</code>. For a Chat Completions picker, retain the entries whose\n<code>kunavo.endpoint</code> is <code>chat</code> and pass the exact <code>id</code> to\n<code>POST /v1/chat/completions</code>. Kunavo translates the upstream event stream into\nOpenAI deltas for Claude requests. An image generation job uses a different\nrequest body and route even when its ID came from the same list.</p>\n<h2>Getting Started</h2>\n<p>Set <code>KUNAVO_API_KEY</code> in the environment of a trusted local process. This\nPython example reads the catalog without generating a completion.</p>\n<pre><code class=\"language-python\">import json\nimport os\nfrom urllib.request import Request, urlopen\n\nrequest = Request(\n    \"https://api.kunavo.com/v1/models\",\n    headers={\"Authorization\": \"Bearer \" + os.environ[\"KUNAVO_API_KEY\"]},\n)\nwith urlopen(request, timeout=15) as response:\n    models = json.load(response)[\"data\"]\n\nfor model in models:\n    if (model.get(\"kunavo\") or {}).get(\"endpoint\") == \"chat\":\n        print(model[\"id\"])\n</code></pre>\n<p>If the list is empty, inspect the returned metadata before enabling a model.\nA live chat request sends the prompt to the service and can incur charges.</p>\n<h2>Use Cases</h2>\n<ol>\n<li>Test a custom provider in a desktop assistant. Record the model ID and\nfinal POST path so a failed send can be reproduced independently of the UI.</li>\n<li>Give a batch summarizer its own monthly cap. Compare the worker's job log\nwith daily model totals from the same key.</li>\n</ol>\n<h2>Strengths</h2>\n<ul>\n<li>A client can build a chat picker from endpoint metadata even when new\nimage or video models appear in the catalog.</li>\n<li>A worker can query its own spend without needing access to the account\ndashboard or another application's credentials.</li>\n</ul>\n<h2>Limitations / When NOT to Use</h2>\n<ul>\n<li>Requests pass through an external service. An installation that requires\nlocal processing needs a different deployment model.</li>\n<li><code>GET /v1/usage</code> covers only the calling key. Sharing a key between workers\nloses the per-worker breakdown. The API uses UTC day boundaries, so a\nlocal billing day can cross two reporting buckets.</li>\n</ul>\n<h2>Integration Patterns</h2>\n<p>In DeepChat v1.1.5, add a custom provider and set the base URL to\n<code>https://api.kunavo.com/v1</code>. Choose <strong>OpenAI Completions</strong> for\n<code>/v1/chat/completions</code>. The <strong>OpenAI</strong> option selects <code>/v1/responses</code>.\nBoth settings can load the same model list. To diagnose an unexpected 404,\ncheck the preview and compare the path with the route your selected model\nsupports before changing keys.</p>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://kunavo.com/docs/authentication\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Authentication and spending limits</a></li>\n<li><a href=\"https://kunavo.com/llms.txt\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Model discovery and endpoint metadata</a></li>\n<li><a href=\"https://kunavo.com/docs/chat\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Chat request and streaming formats</a></li>\n<li><a href=\"https://kunavo.com/docs/usage\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Usage query parameters</a></li>\n<li><a href=\"https://kunavo.com/pricing\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Model rates and billing units</a></li>\n<li><a href=\"https://github.com/ThinkInAIXYZ/deepchat/blob/v1.1.5/src/renderer/settings/components/AddProviderFlow.vue\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">DeepChat v1.1.5 custom provider form</a></li>\n<li><a href=\"https://github.com/cooldk/kunavo-examples/blob/main/deepchat-routing/README.md\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Operator's local route replay</a></li>\n</ul>\n<h2>Buzz &amp; Reception</h2>\n<p>The operator tested a locally built DeepChat host against a synthetic server.\nThe server accepted model discovery for both settings and deliberately\nrejected the Responses path. That exercise checks client routing only.\nIndependent measurements of live reliability and billing accuracy remain open.</p>\n<hr />\n<p><em>Catalog draft prepared 2026-12-16 by @cooldk with AI assistance. Human review pending.</em></p>\n",
+      "body_text": "Overview A chat client may load Kunavo's model list successfully and still send its first message to the wrong endpoint. The gateway serves several model families under a common API root. The application selects a protocol, a model ID and a key. Each choice affects a different part of the request. Why It's in the Arsenal Kunavo gives teams a way to separate costs while comparing clients against the same model. Give each client its own key, record the route it used and compare token counts for the same UTC interval. A desktop client may send an extra request to generate a conversation title. Key Features Chat Completions with streaming, plus a separate Anthropic Messages route. A model catalog with endpoint metadata for distinguishing chat from media. Monthly limits per API key and usage totals grouped by day, hour or model. Architecture / How It Works The client sends a bearer token to the gateway. A model picker reads GET /v1/models. For a Chat Completions picker, retain the entries whose kunavo.endpoint is chat and pass the exact id to POST /v1/chat/completions. Kunavo translates the upstream event stream into OpenAI deltas for Claude requests. An image generation job uses a different request body and route even when its ID came from the same list. Getting Started Set KUNAVO API KEY in the environment of a trusted local process. This Python example reads the catalog without generating a completion. If the list is empty, inspect the returned metadata before enabling a model. A live chat request sends the prompt to the service and can incur charges. Use Cases 1. Test a custom provider in a desktop assistant. Record the model ID and final POST path so a failed send can be reproduced independently of the UI. 2. Give a batch summarizer its own monthly cap. Compare the worker's job log with daily model totals from the same key. Strengths A client can build a chat picker from endpoint metadata even when new image or video models appear in the catalog. A worker can query its own spend without needing access to the account dashboard or another application's credentials. Limitations / When NOT to Use Requests pass through an external service. An installation that requires local processing needs a different deployment model. GET /v1/usage covers only the calling key. Sharing a key between workers loses the per worker breakdown. The API uses UTC day boundaries, so a local billing day can cross two reporting buckets. Integration Patterns In DeepChat v1.1.5, add a custom provider and set the base URL to https://api.kunavo.com/v1. Choose OpenAI Completions for /v1/chat/completions. The OpenAI option selects /v1/responses. Both settings can load the same model list. To diagnose an unexpected 404, check the preview and compare the path with the route your selected model supports before changing keys. Resources Authentication and spending limits Model discovery and endpoint metadata Chat request and streaming formats Usage query parameters Model rates and billing units DeepChat v1.1.5 custom provider form Operator's local route replay Buzz & Reception The operator tested a locally built DeepChat host against a synthetic server. The server accepted model discovery for both settings and deliberately rejected the Responses path. That exercise checks client routing only. Independent measurements of live reliability and billing accuracy remain open. Catalog draft prepared 2026 12 16 by @cooldk with AI assistance. Human review pending.",
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "label-studio",

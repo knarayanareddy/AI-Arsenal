@@ -5,7 +5,7 @@ The PR #174 branch (`pr-174`, commit `65f13ad`) is separate and not included in 
 
 ## Catalog snapshot
 
-`data/stats.json` records 1,652 entries on this base: 571 projects, 359 tools, 194 papers,
+`data/stats.json` records 1,652 entries on this base: 571 projects, 358 tools, 194 papers,
 237 tips, 112 benchmarks, 60 guides (including skills), 33 community entries, 29
 architectures, 25 people, 16 observability entries, 11 build examples, 4 trending entries,
 and 2 digests. The 2026-12-25 expansion added roughly 300–360 entries across projects,
@@ -19,7 +19,7 @@ refresh across all verticals.
    with 0 invalid dates. The tracked `docs/freshness-worklist.md` is older
    (2026-10-24, 1,022 entries) and still includes generated routing pages. A re-triage is
    needed, but it is an update task rather than an addition task.
-2. **Five verticals can support 100+ non-padded additions.** Projects (571), tools (359),
+2. **Five verticals can support 100+ non-padded additions.** Projects (571), tools (358),
    research (194), tips (237), and benchmarks (112) all have active primary-source supply
    and thin sub-areas. Four slices of 25 entries each gives 100 per vertical.
 3. **Thin verticals should not be expanded by 100+ just to hit a count.** Architectures
@@ -62,22 +62,24 @@ refresh across all verticals.
 
 All 20 slices completed 25 new entries. Per-slice results and verification notes are in `docs/reports/freshness-expansion-2026-12-26/` (20 reports plus the shared brief).
 
-| Vertical | Before | Added | After |
+| Vertical | Before expansion | Added | After merge with main |
 |---|---:|---:|---:|
 | projects | 571 | 100 | 671 |
-| tools | 359 | 100 | 458 |
+| tools | 358 | 100 | 459 |
 | research | 194 | 100 | 294 |
 | tips | 237 | 100 | 337 |
 | benchmarks | 112 | 100 | 212 |
-| **Total catalog** | **1,652** | **500** | **2,152** |
+| **Total catalog** | **1,652** | **500** | **2,153** |
+
+The +1 tool in the final column is the Kunavo gateway from PR #174, which was merged into `main` while this branch was in review. The expansion itself adds 500 entries.
 
 All 500 new entries are `enrichment_status: draft` (benchmark schema has no `added_date`/`added_by` fields; those entries use `last_reviewed: 2026-12-26` and `enrichment_notes`). Promotion to `reviewed` remains a separate maintainer pass with live checks.
 
 Checks on the final tree:
 
-- `pnpm run ci` exited 0 at 2,152 entries: all 8 validation gates, duplicates, counts, tool facets, by-job tables, migration gates, Node and web tests, and `generate:all`.
+- `pnpm run ci` exited 0 at 2,153 entries after merging PR #174: all 8 validation gates, duplicates, counts, tool facets, by-job tables, migration gates, Node and web tests, and `generate:all`.
 - `validate-schema`, `validate-taxonomy`, `validate-structure`, `validate-paths`, `validate-references`, `validate-internal-links`, `validate-editorial-quality --all`, and `check-duplicates` all passed.
-- `generate:all` rebuilt the data layer, search index, 94 index files, stats, README stats, facet guides, by-job tables and RSS feed for 2,152 entries.
+- `generate:all` rebuilt the data layer, search index, index files, stats, README stats, facet guides, by-job tables and RSS feed for 2,153 entries.
 - `data/stale-report.json` (2026-12-26) still records 978 entries past the 90-day review threshold; this expansion did not attempt the separate stale-review backlog.
 - Work branch: `content/freshness-expansion-2026-12-26`.
 
