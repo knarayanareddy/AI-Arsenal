@@ -56,14 +56,14 @@ avoid_when:
   - "Your requests routinely exceed 200k tokens on Grok 4.7; long-context requests use doubled input and output rates."
 version_tracked: null
 enrichment_status: draft
-enrichment_notes: "Verified docs.x.ai models, pricing table, quickstart, and billing notes on 2026-12-26: base URL https://api.grok.com/v1, grok-4.7 rates, long-context pricing, search tools, no free API tier. No API call."
+enrichment_notes: "Verified docs.x.ai models, pricing table, quickstart, and billing notes on 2026-12-26: base URL api.x.ai/v1 (per quickstart), grok-4.7 rates, long-context pricing, search tools, no free API tier. No API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---
 
 ## Overview
 
-The Grok API from xAI exposes text and reasoning models, together with voice, image, and video generation APIs. The official documentation fetched on 2026-12-26 is branded as SpaceXSI Docs and documents a model catalog led by `grok-4.7` with a 500k-token context, configurable reasoning, tool calling, and an OpenAI-compatible Responses endpoint at `https://api.grok.com/v1`. Billing is prepaid per token, with separate rates for long context.
+The Grok API from xAI exposes text and reasoning models, together with voice, image, and video generation APIs. The official documentation fetched on 2026-12-26 is branded as SpaceXSI Docs and documents a model catalog led by `grok-4.7` with a 500k-token context, configurable reasoning, tool calling, and an OpenAI-compatible Responses endpoint at `https://api.x.ai/v1`. Billing is prepaid per token, with separate rates for long context.
 
 ## Why It's in the Arsenal
 
@@ -79,7 +79,7 @@ xAI's differentiator is not only the Grok model family but the built-in server-s
 
 ## Architecture / How It Works
 
-Clients call `https://api.grok.com/v1/responses` with a bearer key, or use the `xai-sdk` in Python or JavaScript. Requests name a Grok model and may enable server-side search tools; the model returns text or structured tool results. Pricing follows context length: for models with long-context tiers, a prompt at or above the threshold bills all tokens at the higher long-context rate. Grok chat models always return encrypted reasoning content on the Responses API, even when the `include` list does not request it. Model aliases point to the latest stable version, while dated IDs pin a release.
+Clients call `https://api.x.ai/v1/responses` with a bearer key, or use the `xai-sdk` in Python or JavaScript. Requests name a Grok model and may enable server-side search tools; the model returns text or structured tool results. Pricing follows context length: for models with long-context tiers, a prompt at or above the threshold bills all tokens at the higher long-context rate. Grok chat models always return encrypted reasoning content on the Responses API, even when the `include` list does not request it. Model aliases point to the latest stable version, while dated IDs pin a release.
 
 ## Getting Started
 
@@ -87,7 +87,7 @@ The quickstart uses the Responses endpoint with `grok-4.7`:
 
 ```bash
 export XAI_API_KEY="your_api_key"
-curl https://api.grok.com/v1/responses \
+curl https://api.x.ai/v1/responses \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -96,7 +96,7 @@ curl https://api.grok.com/v1/responses \
   }'
 ```
 
-The Python OpenAI SDK can call the same endpoint by setting `base_url="https://api.grok.com/v1"`.
+The Python OpenAI SDK can call the same endpoint by setting `base_url="https://api.x.ai/v1"`.
 
 ## Use Cases
 

@@ -50,7 +50,7 @@ avoid_when:
   - Your procurement requires proven independent audits of network providers before any sensitive data is processed.
 version_tracked: null
 enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: chutes.ai/pricing, chutes.ai/docs and first-api-request guide. Base URL https://llm.chutes.ai/v1; OpenAI-compatible chat, embeddings, images, audio, video, reasoning, tool calling and streaming; TEE encrypted inference, custom chutes, containers/VMs and sandboxes listed. Prepaid credits; no free tier shown. No hands-on test."
+enrichment_notes: "Verified 2026-12-26: chutes.ai/pricing, chutes.ai/docs and first-api-request guide. Base URL llm.chutes.ai/v1; OpenAI-compatible chat, embeddings, images, audio, video, reasoning, tool calling and streaming; TEE encrypted inference, custom chutes, containers/VMs and sandboxes listed. Prepaid credits; no free tier shown. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

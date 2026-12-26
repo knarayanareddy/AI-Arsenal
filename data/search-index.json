@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-26T19:11:46.714Z",
+  "generated_at": "2026-12-26T19:20:29.692Z",
   "config": {
     "document": {
       "id": "id",
@@ -39721,7 +39721,7 @@
       "phase": "model-layer",
       "path": "content/tools/model-layer/xai.md",
       "url": "content/tools/model-layer/xai",
-      "body": "Overview The Grok API from xAI exposes text and reasoning models, together with voice, image, and video generation APIs. The official documentation fetched on 2026 12 26 is branded as SpaceXSI Docs and documents a model catalog led by grok 4.7 with a 500k token context, configurable reasoning, tool calling, and an OpenAI compatible Responses endpoint at https://api.grok.com/v1. Billing is prepaid per token, with separate rates for long context. Why It's in the Arsenal xAI's differentiator is not only the Grok model family but the built in server side tools: Web Search and X Search let a model…"
+      "body": "Overview The Grok API from xAI exposes text and reasoning models, together with voice, image, and video generation APIs. The official documentation fetched on 2026 12 26 is branded as SpaceXSI Docs and documents a model catalog led by grok 4.7 with a 500k token context, configurable reasoning, tool calling, and an OpenAI compatible Responses endpoint at https://api.x.ai/v1. Billing is prepaid per token, with separate rates for long context. Why It's in the Arsenal xAI's differentiator is not only the Grok model family but the built in server side tools: Web Search and X Search let a model gro…"
     },
     {
       "id": "xerj",

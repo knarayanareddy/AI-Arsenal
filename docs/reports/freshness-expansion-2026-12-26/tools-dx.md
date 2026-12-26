@@ -37,10 +37,10 @@ No existing entries, generated files, scripts, schemas, or other agents' files w
 ## Rejected or deferred candidates
 
 - **Evalite** (https://www.evalite.dev/) — rejected: GitHub repository is marked "Deprecated and no longer maintained. Langfuse is the recommended replacement"; repo push 2026-11-09.
-- **Langtrace** (https://langtrace.ai/) — rejected: primary site and pricing URL return 404; only docs remain live.
-- **Athina** (https://athina.ai/) — rejected: primary site fails TLS/connection; only docs.athina.ai resolves.
-- **Freeplay** (https://freeplay.ai/) — rejected: primary site and pricing return 404; docs only.
-- **Pezzo** (https://www.pezzo.ai/) — rejected: site connection fails and GitHub repo returns 404.
+- **Langtrace** (langtrace.ai) — rejected: primary site and pricing URL return 404; only docs remain live.
+- **Athina** (athina.ai) — rejected: primary site fails TLS/connection; only docs.athina.ai resolves.
+- **Freeplay** (freeplay.ai) — rejected: primary site and pricing return 404; docs only.
+- **Pezzo** (pezzo.ai) — rejected: site connection fails and GitHub repo returns 404.
 - **Patronus AI** (https://www.patronus.ai/) — rejected: current site describes a behavioural research lab with contact/research pages only; no evaluation product or pricing found.
 - **Traceloop** (https://www.traceloop.com/) — deferred: hosted platform overlaps the existing `openllmetry` project entry from the same vendor (umbrella duplicate risk).
 - **Roo Code** (https://roocode.com/) — rejected: repository last push 2026-05-15 (older than 6 months) and the site redirects to Roomote; treated as stale/rebranded.
