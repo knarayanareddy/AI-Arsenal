@@ -153,6 +153,8 @@ Confidence is `emerging-consensus` because the tradeoff arithmetic tracks model 
 - [LangGraph](../../projects/frameworks/langgraph.md)
 - [CrewAI](../../projects/frameworks/crewai.md)
 - [AutoGen](../../projects/frameworks/autogen.md)
+- [Cognition: Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents)
+- [Anthropic: Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

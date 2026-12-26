@@ -1,0 +1,26 @@
+# spot-09 (tips, 25 files)
+content/tips-and-tricks/fine-tuning/filter-overlong-sft-examples.md
+content/tips-and-tricks/fine-tuning/merge-qlora-into-fp16-base.md
+content/tips-and-tricks/fine-tuning/set-max-lora-rank-for-multi-lora-serving.md
+content/tips-and-tricks/fine-tuning/train-in-bf16-on-modern-gpus.md
+content/tips-and-tricks/inference-and-serving/add-provider-timeout-and-retry-policies.md
+content/tips-and-tricks/inference-and-serving/choose-int4-only-after-quality-tests.md
+content/tips-and-tricks/inference-and-serving/keep-model-files-out-of-git.md
+content/tips-and-tricks/inference-and-serving/pin-model-and-runtime-versions.md
+content/tips-and-tricks/inference-and-serving/redact-pii-before-sending-to-third-party-apis.md
+content/tips-and-tricks/inference-and-serving/separate-offline-batch-jobs-from-chat-serving.md
+content/tips-and-tricks/inference-and-serving/set-stable-model-aliases.md
+content/tips-and-tricks/inference-and-serving/use-int8-for-safer-compression.md
+content/tips-and-tricks/prompting/ask-for-search-replace-blocks-for-code-edits.md
+content/tips-and-tricks/prompting/keep-real-role-messages-instead-of-flattening-the-transcript.md
+content/tips-and-tricks/prompting/put-task-inputs-after-instructions.md
+content/tips-and-tricks/prompting/set-strict-undefined-variables-in-prompt-templates.md
+content/tips-and-tricks/prompting/summarize-repeated-conversation-blocks.md
+content/tips-and-tricks/prompting/use-xml-tags-for-long-prompt-sections.md
+content/tips-and-tricks/rag-and-retrieval/add-recursive-summaries-for-broad-questions.md
+content/tips-and-tricks/rag-and-retrieval/detect-multi-hop-questions-explicitly.md
+content/tips-and-tricks/rag-and-retrieval/flag-low-confidence-ocr-pages-before-indexing.md
+content/tips-and-tricks/rag-and-retrieval/measure-retrieval-recall-before-answer-quality.md
+content/tips-and-tricks/rag-and-retrieval/rank-chunks-with-maximal-marginal-relevance-for-diversity.md
+content/tips-and-tricks/rag-and-retrieval/use-hyde-for-short-queries-without-relevance-labels.md
+content/tips-and-tricks/rag-and-retrieval/validate-retrieval-quality-before-generating-an-answer.md

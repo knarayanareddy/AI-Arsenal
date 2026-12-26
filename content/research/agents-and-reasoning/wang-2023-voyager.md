@@ -23,7 +23,7 @@ practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 1800
+citation_count_approx: 5126
 
 tldr: "First LLM-powered lifelong-learning agent in Minecraft: an automatic curriculum, an ever-growing skill library of verified executable code, and iterative environment-feedback prompting — the origin of the 'skill library' pattern now reappearing in agent skill systems"
 key_contribution: "Showed an agent can accumulate competence without weight updates by writing, verifying, and storing reusable code skills retrieved via embeddings for later composition — plus a GPT-4-driven automatic curriculum — achieving 3.3x more Minecraft discoveries than prior SOTA and zero-shot transfer of the skill library to new worlds"
@@ -40,7 +40,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2305.16291 title/abstract, official code github.com/MineDojo/Voyager, and Hugging Face Papers record https://huggingface.co/papers/2305.16291 (title, year, code link match). Reproduction status remains code-available; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2305.16291 title/abstract, official code github.com/MineDojo/Voyager, and OpenAlex record https://openalex.org/W4378505261 (title, year match; 5,126 citations). Reproduction status remains code-available; no hands-on run."
 ---
 
 ## Overview

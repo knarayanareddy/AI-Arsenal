@@ -26,7 +26,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against Tutti AI tool-call caching guide (https://tutti-ai.com/blog/cache-llm-tool-results): cache read-only deterministic tools keyed on normalized arguments and identity; writes and side effects stay uncached. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26 against Tutti AI tool-call caching guide (https://tutti-ai.com/blog/cache-llm-tool-results) and independent Dreaming Press guide (https://dreaming.press/posts/how-to-cache-tool-results-agent-loop.html): cache read-only deterministic tools keyed on normalized arguments and identity; writes/side effects stay uncached. No run."
 ---
 
 ## What & Why

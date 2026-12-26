@@ -5,7 +5,7 @@
     "generate": "pnpm run editorial:baseline",
     "prune": "pnpm run editorial:baseline:prune",
     "warning": "Do not edit by hand. CI fails on findings not listed here and on stale (resolved) entries.",
-    "count": 450
+    "count": 449
   },
   "entries": [
     {
@@ -1303,12 +1303,6 @@
       "file": "content/tools/dx-and-tooling/jan.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
-      "fingerprint": "content/tools/dx-and-tooling/langfuse-prompts.md::rejected-boilerplate::0739acd23a073b89",
-      "file": "content/tools/dx-and-tooling/langfuse-prompts.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
     },
     {
       "fingerprint": "content/tools/dx-and-tooling/langfuse-prompts.md::rejected-boilerplate::6a836538e6d6c7ca",

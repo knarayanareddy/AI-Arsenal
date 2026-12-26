@@ -35,7 +35,7 @@ avoid_when:
 github_url: https://github.com/rowboatlabs/rowboat
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official github.com/rowboatlabs/rowboat checked: Apache-2.0 AI coworker workspace with local Markdown knowledge graph, email/meeting indexing and shared Spaces. Independent: PromptQuorum (2026-12-03) https://www.promptquorum.com/power-local-llm/rowboat-review covers v1.0.9 and hybrid local/hosted limits; a public-source review, not hands-on."
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/rowboatlabs/rowboat checked: Apache-2.0 AI coworker with local Markdown knowledge graph, email/meeting indexing and Google-first integrations. Independent: MCP.Directory deep dive (https://mcp.directory/blog/rowboat-local-first-mcp-assistant-2026) confirms the local-first Markdown graph and local or hosted model choice; no hands-on test."
 ---
 
 ## Overview
@@ -110,4 +110,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-rowboat has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-05 and last reviewed 2026-11-05; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+MCP.Directory's deep dive covers Rowboat's local Markdown knowledge graph, Ollama/LM Studio or hosted model choice, and Google-first integrations ([MCP.Directory](https://mcp.directory/blog/rowboat-local-first-mcp-assistant-2026)). No hands-on test was run here; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow.

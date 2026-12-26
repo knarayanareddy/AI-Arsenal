@@ -59,7 +59,7 @@ best_for:
 avoid_if:
   - "You need real-time generation on ordinary x86 CPU hardware"
   - "Your product requires speech synthesis, lyrics alignment, or a general-purpose audio model"
-enrichment_notes: "Reviewed 2026-12-26. Official: magenta/magenta-realtime repo and project page. Independent: ai-opensource.com profile (https://ai-opensource.com/models/magenta-realtime-2) confirms Apple Silicon streaming, MIDI/text control and CC BY 4.0; fine-tuning not yet available. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: magenta/magenta-realtime repo and project page. Independent: ghchinoy build log (https://ghc.wtf/writing/frame-by-frame-lessons-building-on-magenta-realtime-2) documents Apple Silicon streaming players, text/audio/MIDI control and mrt2_base Pro/Max needs. No hands-on run."
 ---
 
 ## Overview

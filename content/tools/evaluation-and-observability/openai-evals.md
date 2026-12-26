@@ -43,7 +43,7 @@ verdict: solid-choice
 verdict_rationale: Useful option for evaluation workflows when it matches your stack and cost constraints
 status: watching
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official openai/evals repo checked (YAML eval registry, Python templates, MIT; maintenance commits only). Independent AI Evals review (https://www.aievals.co/tools/openai-evals) confirms hosted Evals went read-only 2026-10-31 and shut down 2026-11-30; migration guide points to Promptfoo. Hosted service archived; OSS framework usable."
+enrichment_notes: "Reviewed 2026-12-26. Official openai/evals repo checked (YAML eval registry, Python templates, MIT; maintenance commits only). Independent TechRepublic report (https://www.techrepublic.com/article/news-openai-evals-shutdown-promptfoo-migration) confirms hosted Evals went read-only 2026-10-31, shut down 2026-11-30, and pointed users to Promptfoo. OSS framework remains usable."
 ---
 
 ## Overview

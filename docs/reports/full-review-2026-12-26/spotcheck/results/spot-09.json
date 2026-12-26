@@ -1,0 +1,36 @@
+{
+  "slice": "09",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/tips-and-tricks/fine-tuning/merge-qlora-into-fp16-base.md",
+      "reason": "Added a real URL and stronger third-party source (Unsloth QLoRA guide) for the merge claim; the prior note said Unsloth notes were checked without a link and relied on the same vendor's issue tracker as independent evidence."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/keep-model-files-out-of-git.md",
+      "reason": "Added the official GitHub Docs URL for large files and tightened wording; verified live."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/set-stable-model-aliases.md",
+      "reason": "Replaced Retrivium's short SEO-style article with the community vLLM forum thread on --served-model-name; checked live and relevant."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/use-xml-tags-for-long-prompt-sections.md",
+      "reason": "Added the verified OpenAI GPT-4.1 guide URL and tightened the Rewire benchmark finding to match the measured result (~16% more tokens, no accuracy gain)."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/add-recursive-summaries-for-broad-questions.md",
+      "reason": "Replaced Hugging Face Papers mirror (not independent evidence) with DeepLearning.AI The Batch overview; verified live and supports the tree/QASPER result."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/use-hyde-for-short-queries-without-relevance-labels.md",
+      "reason": "Replaced Hugging Face Papers mirror with Elastic Search Labs' independent HyDE implementation and measured 50% precision/recall gain on short queries; verified live."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/validate-retrieval-quality-before-generating-an-answer.md",
+      "reason": "Replaced Hugging Face Papers mirror with the independent LlamaIndex CRAG workflow docs; verified live and supports evaluator plus web fallback."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "All 25 tip sources were checked. The main weakness was treating Hugging Face Papers pages as independent third-party evidence for three research-derived tips; replaced with independent articles/implementations. Two other notes had weak or missing citations (Retrivium SEO-style guide, unlinked Unsloth claim), and one note omitted the official GitHub URL. Remaining notes have live official sources plus genuinely separate third-party or academic sources; all URLs in the slice returned HTTP 200."
+}

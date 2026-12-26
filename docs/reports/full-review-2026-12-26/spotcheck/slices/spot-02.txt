@@ -1,0 +1,25 @@
+# spot-02 (projects, 24 files)
+content/projects/foundation-models/magenta-realtime.md
+content/projects/foundation-models/moss-tts-nano.md
+content/projects/foundation-models/olmo.md
+content/projects/foundation-models/qwen3-tts.md
+content/projects/foundation-models/sam-audio.md
+content/projects/foundation-models/sophon-realtime.md
+content/projects/foundation-models/visual-autoregressive.md
+content/projects/frameworks/a2ui.md
+content/projects/frameworks/anthropic-python-sdk.md
+content/projects/frameworks/context-mode.md
+content/projects/frameworks/eino.md
+content/projects/frameworks/genai-processors.md
+content/projects/frameworks/langchaingo.md
+content/projects/frameworks/microsoft-mcp-gateway.md
+content/projects/frameworks/openshell.md
+content/projects/frameworks/sandbox-runtime.md
+content/projects/frameworks/txtai.md
+content/projects/inference-engines/dynamo.md
+content/projects/inference-engines/koboldcpp.md
+content/projects/inference-engines/nixl.md
+content/projects/inference-engines/sonar-engine.md
+content/projects/inference-engines/vllm-production-stack.md
+content/projects/training-and-alignment/mlx-tune.md
+content/projects/training-and-alignment/xtuner.md

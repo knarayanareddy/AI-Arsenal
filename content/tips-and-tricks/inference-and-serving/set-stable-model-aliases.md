@@ -29,7 +29,7 @@ added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/stable/cli/serve"
-enrichment_notes: "Checked 2026-12-26: vLLM CLI docs (--served-model-name defaults to --model; multiple aliases; first used in responses/metrics) and Retrivium guide (https://retrivium.ai/journal/vllm-served-model-name) on separating checkpoint and API aliases. No local API test."
+enrichment_notes: "Checked 2026-12-26: vLLM CLI docs (--served-model-name defaults to --model; multiple aliases; first used in responses/metrics). Independent vLLM forum thread (https://discuss.vllm.ai/t/served-model-name-and-model/2277) confirms it remains the way to set API-visible names. No local API test."
 ---
 
 ## What & Why

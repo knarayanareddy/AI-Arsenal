@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - "You need maximum throughput on large batches, where native Tesseract or GPU models are faster"
   - "Your documents need advanced layout/table understanding beyond Tesseract's capabilities"
-enrichment_notes: 'Reviewed 2026-12-26 against official repo/docs and independent Brass Page test (https://brasspage.com/tesseract-js-accuracy), confirming browser/Node OCR accuracy close to the Tesseract command on 55 book pages. Performance stays bounded by the WebAssembly core.'
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/docs and Brass Page test (https://brasspage.com/tesseract-js-accuracy): accuracy matched the Tesseract command on 55 book pages, with tesseract.js about 1.7x slower as installed in Node. No browser or hands-on run.'
 ---
 
 ## Overview

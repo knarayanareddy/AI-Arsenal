@@ -18,7 +18,7 @@ practical_applicability: high
 reproduction_status: code-available
 result_status: foundational
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 4178
 tldr: HELM established a reproducible evaluation framework that compares language
   models across scenarios and multiple quality, robustness, fairness, and efficiency
   metrics rather than relying on one accuracy leaderboard.

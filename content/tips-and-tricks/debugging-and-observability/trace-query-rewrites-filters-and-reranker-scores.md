@@ -27,7 +27,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against MLflow RAG tracing guide https://mlflow.org/articles/rag-tracing: trace query rewrite, filters, retriever candidates, rerank scores and final context as child spans while keeping chunk bodies out of logs. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against MLflow RAG tracing guide (https://mlflow.org/articles/rag-tracing) and independent guide (https://sarangk90.github.io/awesome-agent-evals-and-guardrails/03-online-evals-and-observability/02-observability-and-tracing/): trace rewritten queries, filters, reranker scores and final context as child spans; keep chunk bodies out of logs. No run."
 ---
 
 ## What & Why

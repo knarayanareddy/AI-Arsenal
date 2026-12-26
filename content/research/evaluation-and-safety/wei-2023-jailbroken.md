@@ -18,7 +18,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: false
-citation_count_approx: 1500
+citation_count_approx: 3199
 
 tldr: "Explained why jailbreaks work via two failure modes — competing objectives (helpfulness vs safety) and mismatched generalization (safety training doesn't cover what pretraining can do) — and showed scale alone won't fix them; the conceptual framework behind LLM red-teaming"
 key_contribution: "Provided the first principled taxonomy of jailbreak root causes: safety objectives competing with capability objectives (prefix-injection, refusal-suppression) and safety training failing to generalize across domains pretraining covers (base64, ciphers) — validated by new attacks succeeding on 96%+ of harmful prompts against GPT-4 and Claude v1.3"

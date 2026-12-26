@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-26T21:23:27.479Z",
+  "generated_at": "2026-12-26T22:12:39.358Z",
   "count": 212,
   "items": [
     {
@@ -15157,7 +15157,7 @@
         "financebench"
       ],
       "enrichment_status": "reviewed",
-      "enrichment_notes": "Verified 2026-12-26 against the RAGBench GitHub README, Hugging Face dataset card, arXiv:2407.11005, and paper description of TRACe and component datasets. Checked dataset and code URLs; no hands-on run. Independent: Hugging Face Papers summary (https://huggingface.co/papers/2407.11005).",
+      "enrichment_notes": "Verified 2026-12-26 against the RAGBench GitHub README, Hugging Face dataset card, arXiv:2407.11005, and paper description of TRACe and component datasets. Checked dataset and code URLs; no hands-on run. Independent: OpenAlex citation record (250 citations): https://openalex.org/W4403753183.",
       "tags": [
         "evaluation",
         "rag",

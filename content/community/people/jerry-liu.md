@@ -10,7 +10,7 @@ tags:
   - llamaindex
 channels:
   - type: github
-    url: https://www.llamaindex.ai
+    url: https://github.com/run-llama/llama_index
   - type: website
     url: https://www.llamaindex.ai/
 added_date: '2026-06-14'
@@ -18,7 +18,7 @@ added_by: maintainer
 last_reviewed: '2026-12-26'
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: llamaindex.ai plus Wikipedia entry on LlamaIndex (https://en.wikipedia.org/wiki/LlamaIndex) confirmed cofounder/CEO role and the LlamaIndex data framework for RAG and agents."
+enrichment_notes: "Reviewed 2026-12-26: llamaindex.ai and Wikipedia (https://en.wikipedia.org/wiki/LlamaIndex) confirm cofounder role and LlamaIndex data framework for RAG/agents; Databricks Data+AI Summit speaker page (https://www.databricks.com/dataaisummit/speaker/jerry-liu) confirms co-founder and CEO. GitHub link checked."
 ---
 
 ## Overview
@@ -36,7 +36,7 @@ LlamaIndex and LlamaIndex Workflows; LlamaCloud and LlamaParse for document pars
 ## Channels
 
 - [Primary profile](https://www.llamaindex.ai)
-- [github](https://www.llamaindex.ai)
+- [github](https://github.com/run-llama/llama_index)
 - [website](https://www.llamaindex.ai/)
 
 ## Resources

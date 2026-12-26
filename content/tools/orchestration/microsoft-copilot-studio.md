@@ -51,7 +51,7 @@ avoid_when:
   - "Your engineers want to own the agent loop in code with open-source libraries, custom tracing and portable deployment"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Microsoft Copilot Studio product, pricing and Learn docs; $200 per 25,000 credits or pay-as-you-go, trial cannot publish. Independent: DBotMaker review (https://dbotmaker.io/review/microsoft-copilot-studio) scored 8.1/10 and noted Microsoft 365 dependence. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: Microsoft Learn, product and pricing pages: $200 per 25,000 credits ($250 for new purchases from 2027-01-01), pay-as-you-go, trial cannot publish. Independent: Deployment Labs licensing guide (https://deploymentlabs.ai/articles/microsoft-copilot-studio) confirms credit-pack terms and Microsoft 365 Copilot licence route. No hands-on run."
 buzz_sources: []
 ---
 
@@ -113,7 +113,7 @@ Use Dataverse and Power Platform connectors for Microsoft data, and MCP or REST 
 
 ## Buzz & Reception
 
-Independent review: [DBotMaker](https://dbotmaker.io/review/microsoft-copilot-studio). Pricing, trial terms and orchestration features come from Microsoft's pages and documentation read on that date; no tenant was configured and no cost measurement was performed.
+Independent review: [Deployment Labs](https://deploymentlabs.ai/articles/microsoft-copilot-studio). Pricing, trial terms and orchestration features come from Microsoft's pages and documentation read on that date; no tenant was configured and no cost measurement was performed.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

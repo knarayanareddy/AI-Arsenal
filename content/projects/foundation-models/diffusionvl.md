@@ -39,7 +39,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26 against official repo, arXiv 2512.15713 and independent scime atlas summary (https://atlas.scime.ai/paper/125802/diffusionvl-translating-any-autoregressive-models-into-diffusion-vision-language), confirming ECCV 2026 and AR-to-diffusion translation. Performance gains are author-reported; no hands-on run.'
+enrichment_notes: 'Reviewed 2026-12-26 against official repo and arXiv 2512.15713. Independent: OpenAlex citation record (https://openalex.org/W7116074063) lists 28 citations. Confirms ECCV 2026 and AR-to-diffusion translation; performance gains are author-reported; no hands-on run.'
 added_date: "2026-12-26"
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

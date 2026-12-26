@@ -25,7 +25,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26. Official: GitHub Docs on large files advise LFS or releases, not committed binaries. Independent: Hugging Face Hub upload guide (https://huggingface.co/docs/hub/models-uploading) stores model weights with Git LFS. Confirmed keeping weights in a cache or artifact store."
+enrichment_notes: "Checked 2026-12-26. Official: GitHub Docs on large files (https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) advise LFS or releases, not committed binaries. Independent: Hugging Face Hub upload guide (https://huggingface.co/docs/hub/models-uploading) stores weights with Git LFS. Keep weights in a cache or artifact store."
 ---
 
 ## What & Why

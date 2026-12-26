@@ -50,7 +50,7 @@ avoid_when:
   - Your integration needs are limited to one internal API, where a direct SDK and your own OAuth client are simpler than adding a connector platform.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: pipedream.com/connect, docs and pricing; Startup $99/mo annual or $150/mo monthly. Independent: DBotMaker review (https://dbotmaker.io/review/pipedream-connect) scored 8.9/10 and flagged per-user fees above 100 users. No hands-on OAuth flow."
+enrichment_notes: "Reviewed 2026-12-26. Official: pipedream.com/connect, docs and pricing: Startup $99/mo annual or $150/mo monthly, 100 external users then $2 each. Independent: Zapier pricing analysis (https://zapier.com/blog/pipedream-pricing) confirms the tier, credit rules and per-user fee above 100 users. No hands-on OAuth flow."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -111,4 +111,4 @@ Connect is a hosted commercial dependency, so customer data and API calls pass t
 
 ## Buzz & Reception
 
-Pipedream documents Connect as a production integration layer with managed auth and usage pricing. Its pricing page lists a Startup production tier at $99/month billed annually or $150/month billed monthly; verify current terms before budgeting. No independent security audit was reviewed.
+Pipedream documents Connect as a production integration layer with managed auth and usage pricing. Its pricing page lists a Startup production tier at $99/month billed annually or $150/month billed monthly; Zapier's pricing analysis confirms the tier and the $2 per-user fee above 100 included users ([Zapier](https://zapier.com/blog/pipedream-pricing)). Verify current terms before budgeting; no independent security audit was reviewed.

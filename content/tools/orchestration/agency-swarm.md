@@ -51,7 +51,7 @@ avoid_when:
   - "You want a managed hosting platform, visual builder or scheduler rather than a library you deploy yourself"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: agency-swarm.ai overview and GitHub repo (MIT, 4,664 stars, push 2026-12-23). Independent: AgentBoards review (https://agentboards.org/agent/agency-swarm) scores 6.3/10 and notes directional communication and OpenAI Agents SDK dependency. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: agency-swarm.ai overview and GitHub repo (MIT, 4,664 stars, push 2026-12-23). Independent: AI Multiple agent-swarm comparison (https://aimultiple.com/agent-swarm) confirms directional communication flows, Pydantic tools, callbacks, and OpenAI Agents SDK dependency (v1.x; LiteLLM for non-OpenAI models). No hands-on run."
 buzz_sources: []
 ---
 

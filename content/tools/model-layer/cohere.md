@@ -44,7 +44,7 @@ avoid_when:
   - Hobby-scale projects; the platform is enterprise-oriented
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: docs.cohere.com and cohere.com; hosted Command, Embed, Rerank and Parse models; private deployment. Independent Headless Index scorecard: https://headless-systems.com/the-headless-index/ai-platforms/cohere — 70/100 and API readiness. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: docs.cohere.com and cohere.com; hosted Command, Embed, Rerank and Parse models; private deployment. Independent: Artificial Analysis Cohere provider page (https://artificialanalysis.ai/providers/cohere) reports measured model performance, price and providers. No hands-on test.'
 verdict: solid-choice
 verdict_rationale: The embeddings+rerank APIs are the durable assets; generative models are competitive only in enterprise-RAG niches
 status: active

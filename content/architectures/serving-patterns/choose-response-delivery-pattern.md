@@ -159,6 +159,7 @@ The delivery pattern rides on top of [choose-serving-stack](./choose-serving-sta
 - [Text Generation Inference (TGI)](../../projects/inference-engines/text-generation-inference.md)
 - [Measure First-Token Latency Separately](../../tips-and-tricks/cost-and-performance/measure-first-token-latency.md)
 - [Alert on Streaming Latency SLOs](../../observability/monitoring-alerting/alert-on-streaming-latency-slos.md)
+- [MDN: Server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

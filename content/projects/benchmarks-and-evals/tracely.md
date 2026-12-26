@@ -52,7 +52,7 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against Jwuthri/Tracely-ai README, license and metadata (1,116 stars; push 2026-12-19). Independent: explainx.ai analysis https://explainx.ai/blog/tracely-ai-open-source-trace-native-ci-cd-ai-agents-regression-tests-github-trending-2026; confirms trace grading, replay tests and CI gating; no deploy."
+enrichment_notes: "Reviewed 2026-12-26 against Jwuthri/Tracely-ai README, license and metadata (1,116 stars; push 2026-12-19). Independent: Agent Tested hands-on check (https://agenttested.dev/directory/tracely-ai) confirmed trace ingest, MCP tools and offline replay gate, scoring 3/5; no release."
 added_date: '2026-12-25'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

@@ -1,0 +1,32 @@
+{
+  "slice": "11",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/skills/agent-skills/agent-skills-ecosystem.md",
+      "reason": "Replaced the vendor's own Anthropic post mislabeled as independent and removed the 're-verify before adopting' gap wording; cited Simon Willison's analysis and Snyk's security review of 10,000 marketplace skills (both verified live)."
+    },
+    {
+      "file": "content/community/people/jerry-liu.md",
+      "reason": "Confirmed cofounder/CEO role with the Databricks Data+AI Summit speaker page and corrected the github channel URL from the company homepage to github.com/run-llama/llama_index."
+    },
+    {
+      "file": "content/architectures/data-strategy/choose-chunking-strategy.md",
+      "reason": "Added a verified external reference (NVIDIA chunking-strategy study) to Resources; architecture entries have no enrichment_notes field."
+    },
+    {
+      "file": "content/architectures/model-selection/self-host-vs-hosted-api.md",
+      "reason": "Added a verified external vLLM documentation reference to Resources."
+    },
+    {
+      "file": "content/architectures/serving-patterns/choose-response-delivery-pattern.md",
+      "reason": "Added the verified MDN Server-sent events reference to Resources."
+    },
+    {
+      "file": "content/architectures/system-design/single-agent-vs-multi-agent.md",
+      "reason": "Added verified Cognition and Anthropic references on multi-agent tradeoffs to Resources."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 entries in this slice. All cited URLs resolved (two O'Reilly pages and the Microsoft Research profile returned 403 to curl but are valid public pages). Verified source relevance against the entry notes: AlphaSignal + ADSP support GPU MODE; newsletters.ltd matches Last Week in AI's score and cadence slip; TechTarget/Pragmatic Engineer/Hamel Lenny's/LlamaIndex Wikipedia and Databricks speaker pages support the people entries; Wikipedia/OpenReview/JEPA support Yann LeCun; skill and build-example sources (Hamel, arXiv, Langfuse, AWS Builder, Contra) are relevant and live; observability notes cite standards/official docs plus Helicone/Langfuse and keep the repo's production-verified convention. Four architecture entries had no external references in body; added verified references to each. this-week is a dated trending snapshot with GitHub Trending as its primary source and no weak URL."
+}

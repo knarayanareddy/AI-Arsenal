@@ -25,7 +25,7 @@ venue_url: https://arxiv.org/abs/2605.17380
 practical_applicability: high
 reproduction_status: not-reproduced
 result_status: current
-citation_count_approx: 0
+citation_count_approx: 10
 has_code: false
 tldr: "Describes an enterprise agent-security detection and response system combining high-fidelity telemetry, red-team exploration, and two-tier online detection."
 key_contribution: "Combines an ADR Sensor, Explorer, and Detector, then evaluates the system on ADR-Bench and AgentDojo while reporting deployment experience and explicitly scoped claims."

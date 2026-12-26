@@ -105,4 +105,4 @@ Run it inside a disposable container or VM that holds a copy of the repository, 
 
 ## Buzz & Reception
 
-Reception for this entry comes from repository activity and the maintainers' own documentation; no independent production usage report is recorded here. The claim worth checking is durability of the loop against long tasks, which depends on the context-truncation policy more than on the model.
+Hlido's independent hands-on test scored gptme 75/100 and passed 3 of 5 public claims on 2026-07-21 (https://hlido.eu/reviews/gptme-gptme). No independent production usage report is recorded; the claim worth checking is durability of the loop against long tasks, which depends on the context-truncation policy more than on the model.

@@ -29,7 +29,7 @@ added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/trl/sft_trainer"
-enrichment_notes: "Checked TRL SFT Trainer docs and source on 2026-12-26: eos_token defaults to tokenizer EOS; trainer adds EOS to non-conversational completions and mirrors it to generation config. Independent write-up (https://datasetfinder.co/blog/unsloth-fine-tuning-dataset) confirms missing EOS causes nonstop generation. No training run."
+enrichment_notes: "Checked TRL SFT Trainer docs and source on 2026-12-26: eos_token defaults to tokenizer EOS; trainer adds EOS to non-conversational completions and mirrors it to generation config. Independent: TRL issue #1623 (https://github.com/huggingface/trl/issues/1623) confirms missing EOS causes nonstop generation. No training run."
 ---
 
 ## What & Why

@@ -51,7 +51,7 @@ avoid_when:
   - Your budget cannot tolerate credit-based pauses, because self-serve evaluations stop when the monthly credit balance is exhausted.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: galtea.ai/pricing, docs.galtea.ai and homepage; free 1,500 credits/mo, 1 user, 2 products, 90-day retention; enterprise self-host/private tenant; Python SDK, CLI, REST. Independent European Purpose review: https://europeanpurpose.com/tool/galtea — ISO 27001 and origin. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: official galtea.ai/pricing and docs.galtea.ai checked (free 1,500 credits/mo, 1 user, 2 products, 90-day retention; enterprise self-host/private tenant; Python SDK, CLI, REST). Independent The Next Web report (2026-03-25; https://thenextweb.com/news/galtea-3-2m-ai-evaluation-platform) confirms BSC spin-out and synthetic test scenarios. No hands-on test.'
 corresponding_project_entry: null
 ---
 
@@ -118,4 +118,4 @@ The self-serve model is credit-metered, and unused credits do not roll over; whe
 
 ## Buzz & Reception
 
-Galtea's public materials emphasise regulated industries, private deployment, and a Discord community; no independent review was fetched for this draft on 2026-12-26. The pricing and docs pages were the only sources used.
+The Next Web's independent funding report (2026-03-25) confirms Galtea's Barcelona Supercomputing Center spin-out and synthetic test-scenario platform: https://thenextweb.com/news/galtea-3-2m-ai-evaluation-platform. Pricing and deployment details come from the official pricing and docs pages; no hands-on test.

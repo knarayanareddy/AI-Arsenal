@@ -13,7 +13,7 @@ added_date: '2026-07-07'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_notes: "Reviewed 2026-12-26. Official: anthropics/skills repository and Agent Skills spec (https://agentskills.io/). Independent: Anthropic engineering post (https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) and listed community repositories checked live. Star and activity figures remain dated 2026-07-07; re-verify before adopting."
+enrichment_notes: "Reviewed 2026-12-26. Official: anthropics/skills repository and Agent Skills spec (https://agentskills.io/). Independent: Simon Willison's Claude Skills analysis (https://simonwillison.net/2025/Oct/16/claude-skills/) and Snyk's security review of agent-skill marketplaces (https://research.snyk.io/blog/skill-analysis), which found over 64% of 10,000 sampled skills vulnerable. Star/activity figures are point-in-time (2026-07-07)."
 enrichment_status: reviewed
 ---
 

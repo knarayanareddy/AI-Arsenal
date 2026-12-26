@@ -42,7 +42,7 @@ alternatives: [langfuse, langsmith-platform, phoenix, helicone]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: 'reviewed'
-enrichment_notes: "Reviewed 2026-12-26. Official: Agenta-AI/agenta README and agenta.ai docs; MIT self-host, prompt/agent workspace, evals and tracing confirmed. Independent: MakerStack review (https://makerstack.co/reviews/agenta-review/) confirms LLMOps features and open-source fit. No hands-on install."
+enrichment_notes: "Reviewed 2026-12-26. Official: Agenta-AI/agenta README, LICENSE and agenta.ai docs; MIT core (website/ee exclusions), self-host, prompt/agent workspace, evals and tracing confirmed. Independent: MakerStack review (https://makerstack.co/reviews/agenta-review/) confirms LLMOps features and open-source fit; site discloses affiliate funding. No hands-on install."
 added_date: "2026-06-13"
 last_reviewed: "2026-12-26"
 added_by: maintainer

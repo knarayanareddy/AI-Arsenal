@@ -50,7 +50,7 @@ avoid_when:
   - You need Kubernetes-level control, custom GPU scheduling or a fully self-hosted platform.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: koyeb.com/pricing and docs; banner states joining Mistral AI. Independent: DevShot Koyeb review (https://devshot.co/reviews/koyeb-review) confirms per-second billing and $29/mo Pro floor for new users, H100 $2.50/hr, scale-to-zero. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: koyeb.com/pricing and docs; banner states joining Mistral AI. Independent: C9 Group review (https://c9group.dev/en/articles/koyeb-european-cloud-review) confirms per-second billing, $29/mo Pro floor for new users, H100 $2.50/hr and scale-to-zero. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -118,4 +118,4 @@ Create a Koyeb account and a project, then create a service from a Git repositor
 
 ## Buzz & Reception
 
-Koyeb's pricing page states that it is joining Mistral AI; DevShot's independent review confirms per-second billing and the Pro plan floor. No hands-on test was run here.
+Koyeb's pricing page states that it is joining Mistral AI; C9 Group's independent review confirms per-second billing, the Pro plan floor, H100 pricing and scale-to-zero ([C9 Group](https://c9group.dev/en/articles/koyeb-european-cloud-review)). No hands-on test was run here.

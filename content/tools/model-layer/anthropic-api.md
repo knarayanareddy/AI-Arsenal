@@ -57,7 +57,7 @@ avoid_when:
   - Your workload requires open-weight or on-premises models; this is a hosted, closed API.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: platform.claude.com docs (pricing, models, get-started) and anthropic.com/pricing; no free tier, $5 minimum, per-MTok prices. Independent AnchorTerminal comparison: https://www.anchorterminal.com/compare/anthropic-api-vs-vercel-ai-gateway — docs, security and agent readiness scores. No API call.'
+enrichment_notes: 'Reviewed 2026-12-26: platform.claude.com docs (pricing, models, get-started) and anthropic.com/pricing; no free tier, $5 minimum, per-MTok prices. Independent: Artificial Analysis Anthropic provider page (https://artificialanalysis.ai/providers/anthropic) tracks measured Claude performance, price and providers. No API call.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

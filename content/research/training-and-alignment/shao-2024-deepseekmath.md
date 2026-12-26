@@ -37,7 +37,7 @@ tags:
 added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2402.03300 and code at github.com/deepseek-ai/DeepSeek-Math. Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2402.03300, 14,906 citations) and Hugging Face Papers (https://huggingface.co/papers/2402.03300)."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2402.03300 and code at github.com/deepseek-ai/DeepSeek-Math. Independent: OpenAlex citation record (14,906 citations; https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2402.03300) and Hugging Face Papers (https://huggingface.co/papers/2402.03300)."
 enrichment_status: reviewed
 ---
 

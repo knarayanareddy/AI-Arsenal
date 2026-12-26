@@ -67,7 +67,7 @@ best_for:
 avoid_if:
   - You need a managed training service or a turnkey workflow that hides distributed-systems choices.
   - You cannot audit checkpoint provenance, data licenses, optimizer state, and failure recovery.
-enrichment_notes: "Reviewed 2026-12-26. Official: InternLM/xtuner repo, license and docs. Independent: AIToolMaps profile (https://aitoolmaps.com/open-source/internlm-xtuner) confirms the large MoE training focus and hardware-dependent parallelism; no training run performed."
+enrichment_notes: "Reviewed 2026-12-26. Official: InternLM/xtuner repo, license and docs. Independent: Zhou Ruolin guide (https://zhouruolin.cn/archives/xtuner-internlm-llm-finetuning-toolkit) confirms the V1 large-MoE focus, 200B–1T scale and hardware/parallelism constraints; no training run performed."
 ---
 
 ## Overview

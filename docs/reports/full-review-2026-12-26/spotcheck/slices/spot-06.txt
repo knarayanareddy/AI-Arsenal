@@ -1,0 +1,23 @@
+# spot-06 (research, 22 files)
+content/research/agents-and-reasoning/abuzakuk-2026-agent-workflow-meta-tools.md
+content/research/agents-and-reasoning/han-2026-skill-use.md
+content/research/agents-and-reasoning/kuo-2026-muffin-shared-memory.md
+content/research/agents-and-reasoning/park-2023-generative-agents.md
+content/research/agents-and-reasoning/shinn-2023-reflexion.md
+content/research/agents-and-reasoning/wang-2023-voyager.md
+content/research/agents-and-reasoning/yang-2026-ares-adaptive-reasoning.md
+content/research/architectures/agrawal-2025-atlas.md
+content/research/architectures/fedus-2021-switch-transformer.md
+content/research/architectures/jiang-2024-mixtral.md
+content/research/architectures/lu-2025-regla.md
+content/research/architectures/radford-2022-whisper.md
+content/research/architectures/zhang-2025-spargeattention.md
+content/research/evaluation-and-safety/chen-2021-codex.md
+content/research/evaluation-and-safety/chiang-2024-chatbot-arena.md
+content/research/evaluation-and-safety/helm.md
+content/research/evaluation-and-safety/kc-2026-babeljudge.md
+content/research/evaluation-and-safety/li-2026-adr-agentic-security.md
+content/research/evaluation-and-safety/lin-2021-truthfulqa.md
+content/research/evaluation-and-safety/philipp-2026-medqade.md
+content/research/evaluation-and-safety/rizzuto-2026-judge-assurance.md
+content/research/evaluation-and-safety/wei-2023-jailbroken.md

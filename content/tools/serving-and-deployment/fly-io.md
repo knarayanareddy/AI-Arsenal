@@ -48,7 +48,7 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: fly.io/docs. Independent: Devshot Fly.io review, updated 2026-12-17 (https://devshot.co/reviews/fly-io-review), confirms per-second Machines, region choice, free allowance and pricing caveats around managed Postgres. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official: fly.io/docs. Independent: SaaS Critique review (https://saascritique.com/reviews/fly-io) confirms per-second Machines, multi-region choice, the $5 monthly Free plan allowance and managed Postgres pricing. No hands-on test."
 ---
 
 > **TL;DR:** Fly.io, for the deployment, production-serving job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.
@@ -114,7 +114,7 @@ Follow the official documentation at https://fly.io/docs/ for the authentication
 
 ## Buzz & Reception
 
-Devshot's Fly.io review (updated 2026-12-17) highlights per-second Machines, region choice and a $5 monthly usage allowance, while flagging managed Postgres as the main cost floor ([Devshot](https://devshot.co/reviews/fly-io-review)).
+SaaS Critique's Fly.io review highlights per-second Machines, multi-region choice, the $5 monthly Free plan allowance and managed Postgres pricing ([SaaS Critique](https://saascritique.com/reviews/fly-io)).
 
 ---
 *Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

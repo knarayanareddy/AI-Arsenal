@@ -18,7 +18,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 5838
 
 tldr: "A benchmark of questions engineered to trigger common human misconceptions, revealing that larger models can be *less* truthful because they better imitate popular false beliefs in their training data -- truthfulness is not a free byproduct of scale"
 key_contribution: "A 817-question adversarial benchmark spanning many categories designed so that imitating training-text patterns yields false answers, empirically demonstrating inverse scaling on truthfulness and providing an evaluation (with automated 'GPT-judge' scoring) for the imitative-falsehood failure mode"

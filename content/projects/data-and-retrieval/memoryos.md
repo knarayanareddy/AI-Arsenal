@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - "Your application cannot retain user data under a clear consent and deletion policy"
   - "You need deterministic stateless responses with no memory side effects"
-enrichment_notes: "Reviewed 2026-12-26 against BAI-LAB/MemoryOS README and metadata (1,635 stars; push 2026-07-07), plus EMNLP 2025 paper https://aclanthology.org/2025.emnlp-main.1318/; independent summaries confirm three-tier memory design; no reproduction attempted."
+enrichment_notes: "Reviewed 2026-12-26 against BAI-LAB/MemoryOS README and metadata (1,635 stars; push 2026-07-07), plus EMNLP 2025 paper (https://aclanthology.org/2025.emnlp-main.1318/); independent summaries confirm three-tier memory design; no reproduction attempted."
 ---
 
 ## Overview

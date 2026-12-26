@@ -43,7 +43,7 @@ avoid_when:
   - Trace-level agent debugging; this is validation, not observability plumbing
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: docs.deepchecks.com and github.com/deepchecks/deepchecks; 4,032 stars, license and last push 2025-12-28 from GitHub API 2026-07-08. Independent DEV review: https://dev.to/emmanuelthecoder/a-ml-engineer-review-on-deepchecks-llm-evaluation-solution-1782 — LLM eval workflow. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: docs.deepchecks.com and github.com/deepchecks/deepchecks checked. Independent AI Industry Reviews (https://ai-industry-reviews.com/reviews/deepchecks) confirms CI eval and production-monitoring posture and notes Check Point acquired the team and IP in May 2026. No hands-on test.'
 verdict: solid-choice
 verdict_rationale: Strong testing-mindset framework for classic ML; its LLM story is commercial, where open rivals are closing fast
 status: active
@@ -116,6 +116,7 @@ pip install deepchecks
 ## Buzz & Reception
 
 - 4,032 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- AI Industry Reviews independently profiles Deepchecks as a CI-evaluation and production-monitoring platform and notes Check Point's May 2026 acquisition of the team and IP (https://ai-industry-reviews.com/reviews/deepchecks).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26; GitHub metrics snapshot from 2026-07-08.*

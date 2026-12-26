@@ -13,7 +13,7 @@ added_date: '2026-06-14'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv cs.CL and cs.AI recent listings (https://arxiv.org/list/cs.CL/recent). Independent: Papers with Code (https://paperswithcode.com/) checked live. Page is a maintainer-edited triage template, not an automated ranking; review criteria remain current."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv cs.CL and cs.AI recent listings (https://arxiv.org/list/cs.CL/recent). Independent: Mnzes guide on keeping up with AI research (https://mnzes.com/en/guide/ai-research) supports title/abstract triage and one full read per week. Page is a maintainer-edited triage template, not an automated ranking."
 enrichment_status: reviewed
 ---
 
@@ -77,7 +77,7 @@ Weekly picks are a triage layer. Canonical paper entries should be created only 
 
 - [arXiv cs.CL](https://arxiv.org/list/cs.CL/recent)
 - [arXiv cs.AI](https://arxiv.org/list/cs.AI/recent)
-- [Papers with Code](https://paperswithcode.com/)
+- [Keeping up with AI research without drowning](https://mnzes.com/en/guide/ai-research)
 
 ## Buzz & Reception
 

@@ -27,7 +27,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. NIST/SEMATECH OFAT guidance (https://www.itl.nist.gov/div898/handbook/pri/section2/pri212.htm: vary one factor while holding others fixed) and Langfuse trace docs (https://langfuse.com/docs/observability/overview) support single-variable replay; OFAT misses interactions. Community-reported; no benchmark."
+enrichment_notes: "Reviewed 2026-12-26. NIST/SEMATECH OFAT guidance (https://www.itl.nist.gov/div898/handbook/pri/section2/pri212.htm) supports varying one factor while holding others fixed; Langfuse trace docs (https://langfuse.com/docs/observability/overview) record full spans for comparing runs. OFAT misses interactions. Community-reported; no benchmark."
 ---
 
 ## What & Why

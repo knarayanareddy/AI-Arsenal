@@ -70,7 +70,7 @@ Architecturally, Ante decouples the execution engine from model provider impleme
 
 ## Getting Started
 
-ante is developed at https://github.com/AntigmaLabs/ante. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is rust; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+ante is developed at (https://github.com/AntigmaLabs/ante). No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is rust; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases

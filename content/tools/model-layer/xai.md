@@ -56,7 +56,7 @@ avoid_when:
   - "Your requests routinely exceed 200k tokens on Grok 4.7; long-context requests use doubled input and output rates."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: docs.x.ai models, pricing, quickstart and billing (base URL api.x.ai/v1, grok-4.7 rates, no free tier). Independent: APIbenchmarks xAI Grok API profile (https://apibenchmarks.com/llm/xai-grok-api) rates docs, reliability and ecosystem; its LLM report scores the API 77.9. No API call."
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.x.ai models, pricing, quickstart and billing (base URL api.x.ai/v1, grok-4.7 rates, no free tier). Independent: Artificial Analysis Grok 4.7 benchmark (https://artificialanalysis.ai/articles/benchmarking-grok-4-7) measured +2 Intelligence Index over Grok 4.6 and 1,657 Elo on AA-Briefcase. No API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---

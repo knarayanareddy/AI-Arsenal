@@ -27,7 +27,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Promptfoo CI/CD integration docs (https://www.promptfoo.dev/docs/integrations/ci-cd) and standard test-pyramid practice support a fast per-change eval plus a full scheduled suite. Community-reported; no production benchmark; cadence and set sizes are context-dependent."
+enrichment_notes: "Reviewed 2026-12-26. Promptfoo CI/CD docs (https://www.promptfoo.dev/docs/integrations/ci-cd) and MLflow continuous-evaluation guide (https://mlflow.org/articles/continuous-llm-evaluation) support a fast smoke subset per change plus the full suite on merge or nightly. Community-reported; no production benchmark; cadence and set sizes are context-dependent."
 ---
 
 ## What & Why

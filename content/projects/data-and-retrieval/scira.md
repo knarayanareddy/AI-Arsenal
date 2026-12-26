@@ -40,7 +40,7 @@ alternatives: [open-webui]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26 against official README/site and independent DeepQA test (https://deepqa.app/r/external/scira.ai/runs/1), confirming cited AI search modes and hosted use. Repo metadata: 11,994 stars, AGPL-3.0, push 2026-08-12; tool counts from README.'
+enrichment_notes: 'Reviewed 2026-12-26 against official README/site and DeepQA hosted run (https://deepqa.app/r/external/scira.ai/runs/1), which passed 11 of 12 UI/search checks and blocked model-selector login tests. Repo metadata: 11,994 stars, AGPL-3.0, push 2026-08-12; tool counts from README.'
 added_date: "2026-12-26"
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

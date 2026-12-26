@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-26T21:23:27.479Z",
+  "generated_at": "2026-12-26T22:12:39.358Z",
   "count": 25,
   "items": [
     {
@@ -617,7 +617,7 @@
       "channels": [
         {
           "type": "github",
-          "url": "https://www.llamaindex.ai"
+          "url": "https://github.com/run-llama/llama_index"
         },
         {
           "type": "website",
@@ -629,7 +629,7 @@
       "last_reviewed": "2026-12-26",
       "status": "active",
       "enrichment_status": "reviewed",
-      "enrichment_notes": "Reviewed 2026-12-26: llamaindex.ai plus Wikipedia entry on LlamaIndex (https://en.wikipedia.org/wiki/LlamaIndex) confirmed cofounder/CEO role and the LlamaIndex data framework for RAG and agents.",
+      "enrichment_notes": "Reviewed 2026-12-26: llamaindex.ai and Wikipedia (https://en.wikipedia.org/wiki/LlamaIndex) confirm cofounder role and LlamaIndex data framework for RAG/agents; Databricks Data+AI Summit speaker page (https://www.databricks.com/dataaisummit/speaker/jerry-liu) confirms co-founder and CEO. GitHub link checked.",
       "entry_type": "person",
       "path": "content/community/people/jerry-liu.md",
       "slug": "jerry-liu",
@@ -646,7 +646,7 @@
       ],
       "reading_time_minutes": 1,
       "word_count": 85,
-      "body_html": "<h2>Overview</h2>\n<p>Co-founded LlamaIndex, an open-source data framework and platform that connects private data to LLMs for retrieval-augmented generation (RAG) and agent workflows.</p>\n<h2>Why Follow</h2>\n<p>Useful for the applied retrieval layer: indexing heterogeneous data, query engines, agents over documents, and the engineering trade-offs of moving RAG from prototype to production.</p>\n<h2>Notable Work</h2>\n<p>LlamaIndex and LlamaIndex Workflows; LlamaCloud and LlamaParse for document parsing and managed retrieval; writing on RAG architecture and agentic retrieval.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://www.llamaindex.ai\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://www.llamaindex.ai\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://www.llamaindex.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://www.llamaindex.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">LlamaIndex website</a></li>\n<li><a href=\"https://github.com/run-llama/llama_index\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">LlamaIndex GitHub</a></li>\n</ul>\n",
+      "body_html": "<h2>Overview</h2>\n<p>Co-founded LlamaIndex, an open-source data framework and platform that connects private data to LLMs for retrieval-augmented generation (RAG) and agent workflows.</p>\n<h2>Why Follow</h2>\n<p>Useful for the applied retrieval layer: indexing heterogeneous data, query engines, agents over documents, and the engineering trade-offs of moving RAG from prototype to production.</p>\n<h2>Notable Work</h2>\n<p>LlamaIndex and LlamaIndex Workflows; LlamaCloud and LlamaParse for document parsing and managed retrieval; writing on RAG architecture and agentic retrieval.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://www.llamaindex.ai\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/run-llama/llama_index\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://www.llamaindex.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://www.llamaindex.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">LlamaIndex website</a></li>\n<li><a href=\"https://github.com/run-llama/llama_index\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">LlamaIndex GitHub</a></li>\n</ul>\n",
       "body_text": "Overview Co founded LlamaIndex, an open source data framework and platform that connects private data to LLMs for retrieval augmented generation (RAG) and agent workflows. Why Follow Useful for the applied retrieval layer: indexing heterogeneous data, query engines, agents over documents, and the engineering trade offs of moving RAG from prototype to production. Notable Work LlamaIndex and LlamaIndex Workflows; LlamaCloud and LlamaParse for document parsing and managed retrieval; writing on RAG architecture and agentic retrieval. Channels Primary profile github website Resources LlamaIndex website LlamaIndex GitHub",
       "quality_grade": "A",
       "quality_score": 94

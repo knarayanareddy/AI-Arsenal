@@ -4,19 +4,19 @@
 
 ## 1. Editorial baseline (suppressed full-catalog findings)
 
-Total suppressed findings: **450** (see `docs/editorial-baseline.json`).
+Total suppressed findings: **449** (see `docs/editorial-baseline.json`).
 
 ### By rule (attack the highest-count classes first)
 
 | Rule | Count |
 |---|---:|
-| `rejected-boilerplate` | 450 |
+| `rejected-boilerplate` | 449 |
 
 ### By content vertical
 
 | Vertical | Count |
 |---|---:|
-| tools | 272 |
+| tools | 271 |
 | projects | 178 |
 
 ### Worst 25 files (most suppressed findings)

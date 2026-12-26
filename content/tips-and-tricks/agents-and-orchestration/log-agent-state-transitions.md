@@ -29,7 +29,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked OpenTelemetry GenAI observability guidance (https://opentelemetry.io/blog/2026/genai-observability) and GenAI semantic conventions; traces capture agent, model, and tool spans with inputs and results. Confirms structured per-step events; community-reported."
+enrichment_notes: "Reviewed 2026-12-26. Checked OpenTelemetry GenAI observability guidance (https://opentelemetry.io/blog/2026/genai-observability) and GenAI semantic conventions (https://opentelemetry.io/docs/specs/semconv/gen-ai/); traces capture agent, model, and tool spans with inputs and results. Confirms structured per-step events; community-reported."
 ---
 
 ## What & Why

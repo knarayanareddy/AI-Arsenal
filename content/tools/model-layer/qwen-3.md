@@ -4,7 +4,7 @@ name: Qwen 3
 type: tool
 job: [production-serving]
 description: Alibaba open-weight model family with multimodal and coding variants
-url: "https://github.com/search?q=qwen.alibaba.com"
+url: "https://github.com/QwenLM/Qwen3"
 cost_model: freemium
 pricing_detail: Hosted free with paid upgrades; weights open
 tags: [llm, multimodal]
@@ -33,7 +33,7 @@ avoid_when:
   - You require a hosted-only deployment with no self-hosting (most cloud inference providers support it, but check terms)
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: github.com/QwenLM/Qwen3 repo and model cards. Independent: Benchmark Almanac Qwen3-Max page (https://benchmarkalmanac.com/models/qwen3-max) aggregates 186 benchmark results, 184 from independent runs; Artificial Analysis Qwen3-Max page (https://artificialanalysis.ai/models/qwen3-max) reports measured scores. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/QwenLM/Qwen3 repo and model cards. Independent: Artificial Analysis Qwen3-Max page (https://artificialanalysis.ai/models/qwen3-max) reports measured intelligence, speed and price for Qwen3-Max. No hands-on run."
 verdict: watching
 verdict_rationale: Hosted Qwen interface listed on Techpresso; open weights at github.com/QwenLM/Qwen3
 status: active
@@ -65,7 +65,7 @@ A request is transformed into the exact payload the provider expects — message
 
 ```bash
 # Open the project page and follow the documented onboarding.
-# https://github.com/search?q=qwen.alibaba.com
+# https://github.com/QwenLM/Qwen3
 ```
 
 ## Use Cases
@@ -95,7 +95,7 @@ A request is transformed into the exact payload the provider expects — message
 
 ## Resources
 
-- [Qwen 3](https://github.com/search?q=qwen.alibaba.com)
+- [Qwen 3](https://github.com/QwenLM/Qwen3)
 
 ## Buzz & Reception
 

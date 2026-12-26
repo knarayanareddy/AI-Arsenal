@@ -150,6 +150,7 @@ Once self-hosting is chosen, [choose-serving-stack](../serving-patterns/choose-s
 - [Ollama](../../projects/inference-engines/ollama.md)
 - [Together AI](../../tools/model-layer/together-ai.md)
 - [OpenRouter](../../tools/model-layer/openrouter.md)
+- [vLLM documentation](https://docs.vllm.ai/)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

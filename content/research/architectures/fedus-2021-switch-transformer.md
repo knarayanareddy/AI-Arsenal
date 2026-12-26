@@ -18,7 +18,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 4000
+citation_count_approx: 5889
 
 tldr: "Simplified mixture-of-experts to top-1 routing (one expert per token), showing sparse models reach the same quality as dense ones up to 7× faster per FLOP — the recipe that made MoE the standard architecture for frontier-scale efficiency"
 key_contribution: "Proved that MoE routing can be radically simple: route each token to a single expert, stabilize with an auxiliary load-balancing loss, selective float32 in the router, and expert dropout — decoupling parameter count from per-token compute and setting the template DeepSeek-V3, Mixtral, and frontier MoEs elaborate"
@@ -35,7 +35,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2101.03961, JMLR https://jmlr.org/papers/v23/21-0998.html, and Hugging Face Papers https://huggingface.co/papers/2101.03961 (title, year match). Reproduction status remains reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2101.03961, JMLR (https://jmlr.org/papers/v23/21-0998.html), and OpenAlex record https://openalex.org/W3119866685 (title, year match; 5,889 citations). Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview

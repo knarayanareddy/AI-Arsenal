@@ -48,7 +48,7 @@ verdict: recommended
 verdict_rationale: The best tool in this phase for model-in-the-loop NLP annotation by one or two experts, if a lifetime licence and Python fluency are acceptable
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked official docs and independent European Purpose review (https://europeanpurpose.com/tool/prodigy). Confirms self-hosted Python annotation, active-learning recipes, 23 interfaces, lifetime licence pricing ($390 personal / $490 per seat in packs of 5); no free tier."
+enrichment_notes: "Reviewed 2026-12-26. Official prodi.gy docs and buy page checked: self-hosted Python annotation, active-learning recipes, 23 interfaces, $390 personal / $490 per seat in packs of 5, no free tier. Independent Hacker News discussion (2017; https://news.ycombinator.com/item?id=14929223) covers active learning, custom recipes and paid-licence tradeoffs. No hands-on test."
 ---
 
 > **TL;DR:** Prodigy is a Python package with a bundled web app that runs entirely on your own machines - no cloud, air-gap capable, lifetime licence. Its distinguishing idea is that a recipe script decides what the annotator sees next, so a model's uncertainty picks the examples and each pass retrains. It is a developer tool for a small expert team, not a managed platform for a crowd of annotators.

@@ -36,7 +36,7 @@ avoid_when:
   - "Token spend is capped tightly enough that a five-call strategy per request is unaffordable"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: github.com/algorithmicsuperintelligence/optillm README. Independent: Heatdrop audit (https://heatdrop.ai/repo/algorithmicsuperintelligence/optillm) confirms 20+ inference-time techniques but notes self-reported benchmarks and extra token/latency cost. No hands-on benchmark."
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/algorithmicsuperintelligence/optillm README. Independent: LocalLLaMA Aider benchmark (https://www.reddit.com/r/LocalLLaMA/comments/1h0sf96/qwen25coder32binstructawq_benchmarking_with) found techniques varied widely, some slow or ineffective; README gains are self-reported. No hands-on benchmark here."
 buzz_sources: []
 ---
 
@@ -106,4 +106,4 @@ Put the proxy behind your existing gateway so budgets and rate limits apply to t
 
 ## Buzz & Reception
 
-Interest comes from the inference-scaling literature and repository activity; published accuracy figures belong to the underlying papers, not to this proxy's implementation. The comparison worth running is accuracy per thousand tokens on your own evaluation set.
+Interest comes from the inference-scaling literature and repository activity; published accuracy figures belong to the underlying papers, not to this proxy's implementation. A LocalLLaMA Aider benchmark found techniques varied widely, with some slow or ineffective ([Reddit](https://www.reddit.com/r/LocalLLaMA/comments/1h0sf96/qwen25coder32binstructawq_benchmarking_with)). The comparison worth running is accuracy per thousand tokens on your own evaluation set.

@@ -33,7 +33,7 @@ avoid_when:
   - "Cost-sensitive high volume on one model: direct provider contracts beat aggregator fees at scale"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: openrouter.ai docs/quickstart and pricing. Independent: AI Multiple AI-gateway benchmark (https://aimultiple.com/ai-gateway) measured OpenRouter latency; The Continuity Layer comparison (https://thecontinuitylayer.com/inference-apis/openrouter) rates routing, rate limits and retention. Hosted only; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: openrouter.ai docs/quickstart and pricing. Independent: AI Multiple 300-test AI-gateway benchmark (https://aimultiple.com/ai-gateway) measured OpenRouter first-token latency and total latency, noting routing overhead versus direct providers. Hosted only; no hands-on run."
 verdict: recommended
 verdict_rationale: "The de facto model aggregator; unbeatable for model-shopping and resilience, at a small routing premium"
 status: active

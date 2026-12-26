@@ -1,0 +1,23 @@
+# spot-05 (tools, 22 files)
+content/tools/orchestration/microsoft-copilot-studio.md
+content/tools/orchestration/openagents.md
+content/tools/orchestration/pipedream-connect.md
+content/tools/orchestration/redis-memory.md
+content/tools/orchestration/rowboat.md
+content/tools/orchestration/stack-ai.md
+content/tools/orchestration/voltagent.md
+content/tools/serving-and-deployment/apache-apisix-ai-gateway.md
+content/tools/serving-and-deployment/bentoml.md
+content/tools/serving-and-deployment/cog.md
+content/tools/serving-and-deployment/fly-io.md
+content/tools/serving-and-deployment/inference-optimisation-skill.md
+content/tools/serving-and-deployment/koyeb.md
+content/tools/serving-and-deployment/llm-d-tool.md
+content/tools/serving-and-deployment/mcp-context-forge.md
+content/tools/serving-and-deployment/mooncake.md
+content/tools/serving-and-deployment/optillm.md
+content/tools/serving-and-deployment/qovery.md
+content/tools/serving-and-deployment/requesty.md
+content/tools/serving-and-deployment/semantic-router-tool.md
+content/tools/serving-and-deployment/trnrt.md
+content/tools/serving-and-deployment/vllm-tool.md

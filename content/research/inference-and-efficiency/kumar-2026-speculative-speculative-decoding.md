@@ -31,7 +31,7 @@ added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2603.03251 abs/HTML, ICLR 2026 record. Independent: OpenAlex https://openalex.org/W7133563540 (24 citations) confirms indexing. Abstract-level review; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2603.03251 abs/HTML, ICLR 2026 record. Independent: OpenAlex https://openalex.org/W7133563540 (24 citations); Hugging Face Papers (https://huggingface.co/papers/2603.03251). Abstract-level review; no hands-on run."
 ---
 
 ## Overview

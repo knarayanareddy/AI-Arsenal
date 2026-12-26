@@ -1,0 +1,64 @@
+{
+  "slice": "06",
+  "checked": 22,
+  "fixed": [
+    {
+      "file": "content/research/agents-and-reasoning/abuzakuk-2026-agent-workflow-meta-tools.md",
+      "reason": "Replaced auto-generated Hugging Face Papers mirror with OpenAlex record W7126224343 (13 citations) in notes and Resources."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/han-2026-skill-use.md",
+      "reason": "Replaced auto-generated Hugging Face Papers mirror with OpenAlex record W7196957808 (19 citations) in notes and Resources."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/kuo-2026-muffin-shared-memory.md",
+      "reason": "Replaced AI-generated ArXivSignals summary and Hugging Face Papers body link with OpenAlex record W7223310535 (0 citations; title matched)."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/wang-2023-voyager.md",
+      "reason": "Replaced Hugging Face Papers record with OpenAlex W4378505261 (5,126 citations); updated citation_count_approx from 1800 to 5126."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/yang-2026-ares-adaptive-reasoning.md",
+      "reason": "Replaced auto-generated Hugging Face Papers mirror with OpenAlex record W7134818674 (23 citations) in notes and Resources."
+    },
+    {
+      "file": "content/research/architectures/fedus-2021-switch-transformer.md",
+      "reason": "Replaced Hugging Face Papers with OpenAlex W3119866685 (5,889 citations); fixed JMLR URL punctuation and updated citation_count_approx from 4000 to 5889."
+    },
+    {
+      "file": "content/research/architectures/jiang-2024-mixtral.md",
+      "reason": "Replaced Hugging Face Papers with OpenAlex W4390723197 (5,333 citations); updated citation_count_approx from 3500 to 5333."
+    },
+    {
+      "file": "content/research/architectures/radford-2022-whisper.md",
+      "reason": "Replaced Hugging Face Papers with OpenAlex W4311000453 (10,947 citations); updated citation_count_approx from 6000 to 10947."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/chen-2021-codex.md",
+      "reason": "Updated citation_count_approx from 5000 to 17269 to match the cited OpenAlex record."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/chiang-2024-chatbot-arena.md",
+      "reason": "Updated citation_count_approx from 1200 to 2514 to match the cited OpenAlex record."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/helm.md",
+      "reason": "Updated citation_count_approx from 0 to 4178 to match the cited OpenAlex record."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/li-2026-adr-agentic-security.md",
+      "reason": "Updated citation_count_approx from 0 to 10 to match the cited OpenAlex record."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/lin-2021-truthfulqa.md",
+      "reason": "Updated citation_count_approx from 0 to 5838 to match the cited OpenAlex record."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/wei-2023-jailbroken.md",
+      "reason": "Updated citation_count_approx from 1500 to 3199 to match the cited OpenAlex record."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "All 22 entries checked: official arXiv records and every cited source URL resolve (HTTP 200). Replaced 8 weak independent sources: Hugging Face Papers metadata mirrors (7 entries) and the AI-generated ArXivSignals summary (1) with live OpenAlex records verified for title, year, and citation count. No needs_followup. The shared check-notes.mjs currently fails with ERR_MODULE_NOT_FOUND because its import path is ../../../scripts/utils/safe-matter.js from docs/reports/full-review-2026-12-26/spotcheck/ (it needs one more ../). Equivalent inline checks passed all 22 entries; max notes length 340; schema validation passes globally."
+}

@@ -59,7 +59,7 @@ best_for:
 avoid_if:
   - "You need production-ready, topology-clean meshes without cleanup, which generated assets rarely provide"
   - "You cannot verify the model's non-standard license for your use case"
-enrichment_notes: "Reviewed 2026-12-26. Official: Tencent-Hunyuan/Hunyuan3D-2 README and site. Independent: TripoSplat 3D Arena ranking (https://triposplat.com/blog/best-3d-ai-generators-2026) lists it #3 at 1298 Elo. GitHub metadata reports NOASSERTION custom terms; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: Tencent-Hunyuan/Hunyuan3D-2 README and site. Independent: 3D Arena paper (https://arxiv.org/abs/2506.18787) lists it 7th of 19 models at 1,298 Elo. GitHub metadata reports NOASSERTION custom terms; no hands-on run."
 ---
 
 ## Overview

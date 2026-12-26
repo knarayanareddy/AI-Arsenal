@@ -50,7 +50,7 @@ avoid_when:
   - You need a model-serving runtime with token billing; Qovery deploys and operates applications, not inference endpoints.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: qovery.com/pricing and docs confirm free plan on your own Kubernetes cluster, Starter $299/mo, Growth $899/mo, guardrails and agent workflows. Independent: AI Industry Reviews (https://ai-industry-reviews.com/reviews/qovery) rates 8.0/10 for BYOC Kubernetes and agent controls. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: qovery.com/pricing and docs confirm Free on your own Kubernetes cluster, Starter $299/mo, Growth $899/mo, guardrails and agent workflows. Independent: Railyard analysis (https://railyard.run/blog/qovery-multicloud-devops) confirms the Free own-cluster tier, paid tiers, BYOC clouds and agent MCP/skill. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -119,4 +119,4 @@ Sign up without a credit card. For the free plan, connect an existing Kubernetes
 
 ## Buzz & Reception
 
-AI Industry Reviews scores Qovery 8.0/10 and recommends it for BYOC Kubernetes teams; G2 lists 4.7/5 from 70 reviews. No independent performance benchmark was verified.
+Railyard's analysis covers Qovery's Free own-cluster tier, paid tiers, BYOC clouds and agent-facing MCP/skill ([Railyard](https://railyard.run/blog/qovery-multicloud-devops)). No independent performance benchmark was verified.

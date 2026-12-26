@@ -39,7 +39,7 @@ alternatives: [gemma, qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: allenai/OLMo repo, allenai.org/olmo and arXiv:2501.00656. Independent: Hugging Face Papers community page (https://huggingface.co/papers/2501.00656) indexes OLMo 2; GitHub metadata shows last commit 2025-11-24, so active maintenance is not claimed. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: allenai/OLMo repo, allenai.org/olmo and arXiv:2501.00656. Independent: Tim Frenzel analysis (https://tim-frenzel.com/insights/olmo-2) covers open data/checkpoints and capability limits; GitHub metadata shows last commit 2025-11-24, so active maintenance is not claimed. No hands-on run."
 added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer

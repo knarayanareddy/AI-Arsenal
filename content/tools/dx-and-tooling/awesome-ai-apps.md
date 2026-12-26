@@ -73,7 +73,7 @@ awesome-ai-apps is a curated catalog of reference architectures, functional code
 
 ## Getting Started
 
-awesome-ai-apps is developed at https://github.com/Arindam200/awesome-ai-apps. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your DX & Tooling tooling.
+awesome-ai-apps is developed at (https://github.com/Arindam200/awesome-ai-apps). No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your DX & Tooling tooling.
 
 
 ## Use Cases

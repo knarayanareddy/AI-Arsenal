@@ -39,7 +39,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26 against official repo/site, arXiv 2601.16148 and independent scime atlas summary (https://atlas.scime.ai/paper/98241/actionmesh-animated-3d-mesh-generation-with-temporal-3d-diffusion), confirming CVPR 2026, temporal 3D diffusion and research licence. No hands-on run.'
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/site and arXiv 2601.16148. Independent: OpenAlex citation record (https://openalex.org/W7125502799) lists 35 citations. Confirms CVPR 2026, temporal 3D diffusion and research licence; no hands-on run.'
 added_date: "2026-12-26"
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

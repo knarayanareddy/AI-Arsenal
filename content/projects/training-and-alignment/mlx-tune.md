@@ -65,7 +65,7 @@ best_for:
 avoid_if:
   - "You need CUDA multi-node training or a model unsupported by the current MLX adapters"
   - "Your project requires official Unsloth support or identical numerical behavior"
-enrichment_notes: "Reviewed 2026-12-26. Official: arahim3.github.io/mlx-tune docs and README. Independent: JXXY review of mlx-tune (https://www.jxxy.net/ai/articles/mlx-tune-unsloth-compatible-api-mac-finetuning) confirms the Unsloth-compatible MLX API, unofficial project status and prototype focus; no Mac training run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arahim3.github.io/mlx-tune docs and README. Independent: IT Araiguma guide (https://it-araiguma.com/unsloth-mlx-macbook-local-llm-guide) confirms the unofficial Unsloth-compatible API, rename to mlx-tune and Apple Silicon memory limits; no Mac training run."
 ---
 
 ## Overview

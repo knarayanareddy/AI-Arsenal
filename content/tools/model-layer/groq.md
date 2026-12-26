@@ -33,7 +33,7 @@ avoid_when:
   - "Long-context heavy workloads; LPU memory architecture limits context economics vs GPU providers"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: console.groq.com docs/overview and pricing. Independent: APIbenchmarks Groq profile (https://apibenchmarks.com/llm/groq) rates access highest among LLM APIs; AI Multiple gateway benchmark (https://aimultiple.com/ai-gateway) measured low latency. Hosted only; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official docs: console.groq.com docs/overview and pricing. Independent: AI Multiple 300-test benchmark (https://aimultiple.com/ai-gateway) found Groq lowest first-token and total latency; Artificial Analysis Groq provider page (https://artificialanalysis.ai/providers/groq) tracks measured model performance and pricing. Hosted only; no hands-on run."
 verdict: recommended
 verdict_rationale: "The speed benchmark for hosted inference; a curated catalog is the price of the LPU's latency advantage"
 status: active

@@ -110,8 +110,8 @@ Wraps a standard LLM API call, asking the model to produce output matching a Pyd
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Tools Worth Trying's independent hands-on test (2026-11-10) confirms validated Pydantic retries and notes repeated full model calls on each retry: https://toolsworthtrying.com/tools/instructor.
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26*
 

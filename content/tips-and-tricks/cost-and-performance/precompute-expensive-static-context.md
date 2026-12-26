@@ -25,7 +25,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: OpenAI and Anthropic prompt-caching docs confirm reusing stable prompt prefixes cuts repeated prefill cost and latency, with invalidation on prefix changes. Precompute and invalidation confirmed; no benchmark. https://developers.openai.com/api/docs/guides/prompt-caching https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+enrichment_notes: "Reviewed 2026-12-26: OpenAI prompt-caching docs (https://developers.openai.com/api/docs/guides/prompt-caching) and Anthropic docs confirm stable-prefix reuse cuts prefill cost/latency. Independent devops-daily test (https://devops-daily.com/posts/digitalocean-inference-prompt-caching-measured) measured ~5x lower input cost; a leading timestamp broke the cache. No benchmark."
 ---
 
 ## What & Why

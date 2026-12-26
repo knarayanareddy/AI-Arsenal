@@ -103,4 +103,4 @@ Deploy it as an internal service behind the same authentication as your other AP
 
 ## Buzz & Reception
 
-Reception is inferred from repository activity; no independent production deployment is recorded here, and the beta label means the provider catalogue is still being built out. The property to verify before adopting is how the gateway behaves when refresh fails mid-session.
+Fervor AI analysed the approval-gate mechanism and its database-backed permissions on 2026-08-12 (https://fervorai.dev/articles/corsair-approval-gate-is-a-database-row). No independent production deployment is recorded here, and the beta label means the provider catalogue is still being built out. The property to verify before adopting is how the gateway behaves when refresh fails mid-session.

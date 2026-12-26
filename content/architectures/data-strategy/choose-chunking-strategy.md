@@ -176,6 +176,7 @@ Downstream of [RAG vs Fine-Tuning](../system-design/rag-vs-fine-tuning.md) — c
 - [Start With Zero Chunk Overlap](../../tips-and-tricks/rag-and-retrieval/start-with-zero-chunk-overlap.md)
 - [Choose Chunk Size by Answer Span Length](../../tips-and-tricks/rag-and-retrieval/choose-chunk-size-by-answer-span-length.md)
 - [Use Parent-Child Chunking for Long Documents](../../tips-and-tricks/rag-and-retrieval/use-parent-child-chunking-for-long-documents.md)
+- [NVIDIA: Finding the Best Chunking Strategy for Accurate AI Responses](https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses/)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

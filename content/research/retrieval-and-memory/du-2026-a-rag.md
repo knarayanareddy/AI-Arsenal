@@ -33,7 +33,7 @@ added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2602.03442 abs/HTML, code https://github.com/Ayanami0730/arag. Independent: OpenAlex https://openalex.org/W7127612489 (55 citations) confirms indexing. Abstract-level review; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2602.03442 abs/HTML, code (https://github.com/Ayanami0730/arag). Independent: OpenAlex https://openalex.org/W7127612489 (55 citations); Hugging Face Papers (https://huggingface.co/papers/2602.03442). Abstract-level review; no hands-on run."
 ---
 
 ## Overview

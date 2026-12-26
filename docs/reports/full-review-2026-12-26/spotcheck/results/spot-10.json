@@ -1,0 +1,12 @@
+{
+  "slice": "10",
+  "checked": 22,
+  "fixed": [
+    {
+      "file": "content/benchmarks/retrieval-rag/ragbench.md",
+      "reason": "Replaced the Hugging Face Papers page (a repost of the paper abstract, not an independent third-party source) with the independent OpenAlex citation record (W4403753183, 250 citations) after checking the record matches RAGBench."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 22 benchmark entries and all cited URLs. Independent sources were live and relevant: Benchmark Almanac profiles exist for 10 benchmarks and are a data-backed independent aggregator (verified methodology/about page and page titles for every cited profile); Regents review, Vertesia Research, CausaMind audit, CodeTycoon, Evals Review, Epoch AI review, The Leaderboard Illusion paper, and four OpenAlex citation records are substantive and support the notes; OpenAlex counts match exactly (247, 236, 486, 935). All URLs in the 22 files returned 200 except arena.ai/leaderboard, which returns 403 to curl as an anti-bot block (official site). No remaining weak sources found."
+}

@@ -1,0 +1,25 @@
+# spot-01 (projects, 24 files)
+content/projects/agent-systems/agent-desktop.md
+content/projects/agent-systems/decepticon.md
+content/projects/agent-systems/feynman.md
+content/projects/agent-systems/maxkb.md
+content/projects/agent-systems/nanobot.md
+content/projects/agent-systems/openai-swarm.md
+content/projects/agent-systems/redamon.md
+content/projects/agent-systems/tensorzero.md
+content/projects/benchmarks-and-evals/agenta.md
+content/projects/benchmarks-and-evals/claw-eval.md
+content/projects/benchmarks-and-evals/inspect-evals.md
+content/projects/benchmarks-and-evals/opik.md
+content/projects/benchmarks-and-evals/tracely.md
+content/projects/data-and-retrieval/claude-context.md
+content/projects/data-and-retrieval/docext.md
+content/projects/data-and-retrieval/langextract.md
+content/projects/data-and-retrieval/morphic.md
+content/projects/data-and-retrieval/quivr.md
+content/projects/data-and-retrieval/scira.md
+content/projects/data-and-retrieval/tesseract-js.md
+content/projects/foundation-models/actionmesh.md
+content/projects/foundation-models/diffusionvl.md
+content/projects/foundation-models/flito.md
+content/projects/foundation-models/hunyuan3d-2.md

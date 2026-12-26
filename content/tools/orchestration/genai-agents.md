@@ -39,7 +39,7 @@ github_url: https://github.com/NirDiamant/GenAI_Agents
 docs_url: null
 enrichment_status: reviewed
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README. Independent: XP812 review (https://www.xp812.cn/genai-agents-review-production-ai-agents/) confirms 50+ runnable tutorial notebooks covering agent patterns; not a production library, notebooks uneven, custom licence (NOASSERTION)."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README. Independent: Uriel Papa's repo guide (https://urielpapa.com/blog/free-github-repos-to-learn-ai-agents) lists about 24,700 stars, 57 tutorials, custom non-commercial licence, and notes it is a learning resource. README has 55+ tutorials; notebooks uneven; custom licence (NOASSERTION); not a production library."
 ---
 
 ## Overview

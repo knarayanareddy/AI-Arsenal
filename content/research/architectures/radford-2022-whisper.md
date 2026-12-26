@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 6000
+citation_count_approx: 10947
 
 tldr: "Whisper: a plain encoder-decoder transformer trained on 680K hours of weakly-labeled web audio achieves human-competitive, zero-shot-robust speech recognition across 96+ languages — and its released weights became the default open ASR component"
 key_contribution: "Demonstrated that scale and diversity of weak supervision beat dataset-specific training for ASR robustness: one multitask model (transcribe, translate, detect language, timestamp) generalizes zero-shot across domains where supervised models overfit their benchmarks — with fully released open weights"
@@ -36,7 +36,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2212.04356, official code github.com/openai/whisper, and Hugging Face Papers https://huggingface.co/papers/2212.04356 (title, year, code link match). Reproduction status remains code-available; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2212.04356, official code github.com/openai/whisper, and OpenAlex record https://openalex.org/W4311000453 (title, year, code link match; 10,947 citations). Reproduction status remains code-available; no hands-on run."
 ---
 
 ## Overview

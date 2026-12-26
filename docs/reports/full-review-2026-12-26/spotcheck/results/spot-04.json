@@ -1,0 +1,52 @@
+{
+  "slice": "04",
+  "checked": 21,
+  "fixed": [
+    {
+      "file": "content/tools/evaluation-and-observability/llm-guard.md",
+      "reason": "Replaced Greenlit Books field note (book-marketing field note) with StationX independent hands-on review covering the archive flag, last release, MIT license and unmaintained models."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/openai-evals.md",
+      "reason": "Replaced AI Evals tool-directory page with TechRepublic report on the hosted Evals read-only/shutdown dates and Promptfoo migration."
+    },
+    {
+      "file": "content/tools/model-layer/anthropic-api.md",
+      "reason": "Replaced AnchorTerminal agent-graded comparison with Artificial Analysis Anthropic provider page for independent measured performance, price and provider tracking."
+    },
+    {
+      "file": "content/tools/model-layer/cohere.md",
+      "reason": "Replaced Headless Index scorecard with Artificial Analysis Cohere provider page for independent measured model performance, price and providers."
+    },
+    {
+      "file": "content/tools/model-layer/groq.md",
+      "reason": "Removed APIbenchmarks score directory and unsupported access ranking; kept AI Multiple 300-test latency benchmark and added Artificial Analysis Groq provider page."
+    },
+    {
+      "file": "content/tools/model-layer/openrouter.md",
+      "reason": "Removed The Continuity Layer auto-generated scorecard; kept AI Multiple 300-test benchmark and tightened note to measured latency and routing overhead."
+    },
+    {
+      "file": "content/tools/model-layer/qwen-3.md",
+      "reason": "Replaced Benchmark Almanac aggregator with Artificial Analysis Qwen3-Max page; fixed bogus GitHub search URL in frontmatter/body/resources to the official Qwen3 repo."
+    },
+    {
+      "file": "content/tools/model-layer/xai.md",
+      "reason": "Replaced APIbenchmarks score directory and 77.9 score with Artificial Analysis Grok 4.7 benchmark article; tightened note to measured AA results."
+    },
+    {
+      "file": "content/tools/orchestration/agency-swarm.md",
+      "reason": "Replaced AgentBoards AI panel score with AI Multiple agent-swarm comparison supporting communication flows, Pydantic tools, callbacks and OpenAI Agents SDK/LiteLLM dependency."
+    },
+    {
+      "file": "content/tools/orchestration/beeai-framework.md",
+      "reason": "Replaced Tekenza generic listicle with The New Stack report on IBM donating BeeAI to the Linux Foundation and its Python/TypeScript libraries."
+    },
+    {
+      "file": "content/tools/orchestration/genai-agents.md",
+      "reason": "Replaced XP812 review with Uriel Papa repo guide (57 tutorials, ~24,700 stars, custom non-commercial licence, learning-resource caveats)."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "8 sources were accepted after reading the cited pages: Balazs Csorba (Ragas, Mastra), ADaSci (UpTrain), Better Stack (llmfit), TadadakCode real M2 Max benchmark (MLX-LM), andrew.ooo hands-on Ante review, Wikipedia AutoGPT, Shirokoff Architecture Radar (Dagster), Techsy re-scored Honcho benchmark, Agent Systems Letta review. All 11 weak or auto-generated sources were replaced with live, independent pages; TechRepublic and The New Stack return 403 to curl but loaded via read_url. The shared spotcheck/check-notes.mjs helper has a broken safe-matter import path (resolves to docs/scripts instead of repo scripts); I ran the same checks inline and all 21 files pass."
+}

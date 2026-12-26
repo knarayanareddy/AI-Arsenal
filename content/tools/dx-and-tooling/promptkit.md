@@ -48,7 +48,7 @@ avoid_when:
   - "You need a generic chatbot prompt library; PromptKit is aimed at software and engineering workflows with structured protocols and taxonomies."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against github.com/microsoft/PromptKit. MIT; 123 stars; pushed 2026-10-28; 157 components (15 personas, 48 protocols, 21 formats, 5 taxonomies, 64 templates); npx CLI. Independent: taygotech analysis (2026-05-10; https://taygotech.org/content/articles/2026-05-10-promptkit-v061.html). No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against github.com/microsoft/PromptKit and releases. MIT; 157 components (15 personas, 48 protocols, 21 formats, 5 taxonomies, 64 templates); npx CLI; v0.6.0 hardware workflow. Independent Sashiko issue #313 (https://github.com/sashiko-dev/sashiko/issues/313) records a PromptKit PR informed by its review skill. No hands-on test."
 corresponding_project_entry: null
 ---
 
@@ -116,4 +116,4 @@ PromptKit is a library and workflow pattern, not a service; it provides no hoste
 
 ## Buzz & Reception
 
-The PromptKit repository had 120 stars and a push on 2026-10-28 (ungh.cc snapshot). It is a Microsoft-published open-source project; no independent third-party review was fetched for this draft on 2026-12-26.
+The PromptKit repository had 120 stars and a push on 2026-10-28 (ungh.cc snapshot). Microsoft-published open-source project; external adoption is still thin, though an unrelated Sashiko issue records a PromptKit PR informed by its review skill (2026-07-08): https://github.com/sashiko-dev/sashiko/issues/313. No independent outcome evaluation found.

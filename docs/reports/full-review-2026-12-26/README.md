@@ -26,6 +26,10 @@ Reviews were source-based, not hands-on tests. Limitation fields stay truthful: 
 - Refreshed the digest and enrichment queue: 2,123 done / 30 queued; the 30 queue items are the generated structural pages listed above, not draft entries.
 - `c-eval` still emits the pre-existing non-fatal reference warning (deprecated with no alternatives field).
 
+## Independent spot-check
+
+A second pass used 11 fresh agents on a stratified sample of 252 promoted entries (about 20%) covering every vertical. They reopened official and third-party sources and fixed 98 weak or misleading entries; 0 needed follow-up. Main issues: auto-generated directory profiles and scorecards, Hugging Face Papers mirrors treated as independent evidence, vendor pages labeled as independent, stale citation counts, and URLs with trailing punctuation. Changed-link checking found 16 punctuation-glued URLs after the pass; all were cleaned and returned HTTP 200. One further resolved baseline entry was pruned (449 remain). Details: [SPOTCHECK.md](./SPOTCHECK.md).
+
 ## Website fix
 
 Root cause: entry URLs are pre-rendered with the full article, but React replaced the pre-rendered article with the catalogue and opened `PreviewModal`. That modal only contains verdict fields (best when, avoid when, pricing, review). Its "Read the full entry — Getting Started, use cases, strengths" link pointed at the same URL, which reopened the same modal. The full article was therefore unreachable through the normal UI.

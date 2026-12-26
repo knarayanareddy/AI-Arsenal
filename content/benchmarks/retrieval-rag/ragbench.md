@@ -46,7 +46,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [ragtruth, rgb, crag, financebench]
 enrichment_status: reviewed
-enrichment_notes: "Verified 2026-12-26 against the RAGBench GitHub README, Hugging Face dataset card, arXiv:2407.11005, and paper description of TRACe and component datasets. Checked dataset and code URLs; no hands-on run. Independent: Hugging Face Papers summary (https://huggingface.co/papers/2407.11005)."
+enrichment_notes: "Verified 2026-12-26 against the RAGBench GitHub README, Hugging Face dataset card, arXiv:2407.11005, and paper description of TRACe and component datasets. Checked dataset and code URLs; no hands-on run. Independent: OpenAlex citation record (250 citations): https://openalex.org/W4403753183."
 tags: [evaluation, rag, retrieval, benchmark]
 ---
 

@@ -33,7 +33,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:1911.02150 (arXiv preprint); title and abstract match. Independent: OpenAlex W2988394319 (https://openalex.org/W2988394319) records 1,209 citations and matching title. Superseded status retained; independent reproduction recorded."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:1911.02150 (arXiv preprint); title and abstract match. Independent: OpenAlex W2988394319 (https://openalex.org/W2988394319) records 1,209 citations. Entry adds descriptive '(Multi-Query Attention)' suffix. Superseded status retained; independent reproduction recorded."
 ---
 
 ## Overview

@@ -31,7 +31,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: CRAG paper (retrieval evaluator routes Correct/Incorrect/Ambiguous with web fallback) and Hugging Face Papers record (https://huggingface.co/papers/2401.15884). Uses simplified gates, not the paper fine-tuned evaluator; no local run."
+enrichment_notes: "Checked 2026-12-26: CRAG paper (retrieval evaluator routes Correct/Incorrect/Ambiguous with web fallback) and independent LlamaIndex CRAG workflow (https://developers.llamaindex.ai/python/examples/workflow/corrective_rag_pack) implements evaluator plus web fallback. Uses simplified gates, not the paper fine-tuned evaluator; no local run."
 ---
 
 ## What & Why

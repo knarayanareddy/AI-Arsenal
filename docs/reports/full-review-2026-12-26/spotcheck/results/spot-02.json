@@ -1,0 +1,36 @@
+{
+  "slice": "02",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/projects/foundation-models/magenta-realtime.md",
+      "reason": "Replaced ai-opensource.com profile (derived directory-style summary) with the independent ghchinoy build log covering Apple Silicon streaming, text/audio/MIDI control and mrt2_base hardware needs."
+    },
+    {
+      "file": "content/projects/foundation-models/olmo.md",
+      "reason": "Replaced the Hugging Face Papers index (citation index only) as the independent source with Tim Frenzel's independent OLMo 2 analysis covering open data/checkpoints and capability limits."
+    },
+    {
+      "file": "content/projects/foundation-models/qwen3-tts.md",
+      "reason": "Corrected attribution: TextToLab compares 1.7B/0.6B quality; OrcaBot is the source for the 6% WER and 0.74x RTF 0.6B benchmark figures."
+    },
+    {
+      "file": "content/projects/frameworks/eino.md",
+      "reason": "Replaced AI-Chain article (did not support the note's eino-ext split or version-pinning claims) with QubitTool's independent architecture review, which documents typed graph composition, eino-ext separation and pre-v1 module pinning."
+    },
+    {
+      "file": "content/projects/frameworks/microsoft-mcp-gateway.md",
+      "reason": "Corrected the note to match Permit's comparison: it confirms Kubernetes routing and Entra ID application roles, but says per-tool-call policy beyond app roles is not documented."
+    },
+    {
+      "file": "content/projects/training-and-alignment/mlx-tune.md",
+      "reason": "Replaced JXXY summary page (README restatement/content-farm style) with the independent IT Araiguma guide covering the unofficial Unsloth-compatible API, renaming and Apple Silicon memory limits."
+    },
+    {
+      "file": "content/projects/training-and-alignment/xtuner.md",
+      "reason": "Replaced AIToolMaps directory profile with the independent Zhou Ruolin guide covering XTuner V1 MoE scale and hardware/parallelism constraints."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 entries' official repos via GitHub API and all cited third-party URLs. The helper check-notes.mjs currently fails with ERR_MODULE_NOT_FOUND because its import path is ../../../scripts/utils/safe-matter.js; from docs/reports/full-review-2026-12-26/spotcheck it needs ../../../../scripts/utils/safe-matter.js. I validated all 24 files with an equivalent inline check: 0 failing, all notes within the 400-character cap. One cited benchmark (OrcaBot, used for MOSS-TTS-Nano and Qwen3-TTS) returns 403 to curl but loaded through read_url with matching data."
+}

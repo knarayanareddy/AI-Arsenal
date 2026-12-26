@@ -52,7 +52,7 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README (948 stars, last commit 2026-12-22, MIT, Csharp/.NET). Independent: Permit comparison (https://www.permit.io/blog/open-source-mcp-gateways-compared-2026) confirms Kubernetes routing, Entra ID roles and slim per-tool governance. Requires MCP 2026-07-28; no deployment run."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README (948 stars, last commit 2026-12-22, MIT, Csharp/.NET). Independent: Permit comparison (https://www.permit.io/blog/open-source-mcp-gateways-compared-2026) confirms Kubernetes routing and Entra ID app roles, but notes per-tool-call policy beyond them is not documented. Requires MCP 2026-07-28; no deployment run."
 added_date: '2026-12-25'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

@@ -30,7 +30,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked Anthropic multi-agent research analysis (https://www.anthropic.com/engineering/multi-agent-research-system): token usage explains 80% of performance variance and multi-agent runs use ~15x chat tokens. Also AI SDK loop control. Confirms per-run budget checks; community-reported."
+enrichment_notes: "Reviewed 2026-12-26. Checked Anthropic multi-agent analysis (https://www.anthropic.com/engineering/multi-agent-research-system): token usage explains 80% of performance variance and multi-agent runs use ~15x chat tokens; AI SDK loop control (https://ai-sdk.dev/docs/agents/loop-control) documents explicit step stops. Confirms per-run budget checks; community-reported."
 ---
 
 ## What & Why

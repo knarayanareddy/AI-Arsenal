@@ -71,7 +71,7 @@ Atomic Agent (AtomicBot-ai/atomic-agent) is a local-first, TypeScript-native fra
 
 ## Getting Started
 
-Atomic Agent is developed at https://github.com/AtomicBot-ai/atomic-agent. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+Atomic Agent is developed at (https://github.com/AtomicBot-ai/atomic-agent). No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases

@@ -36,7 +36,7 @@ avoid_when:
   - "A single ReAct loop is the whole design, where an explicit driver, tools and agent triple is more ceremony than the task deserves"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: github.com/i-am-bee/beeai-framework docs. Independent: Tekenza comparison (https://tekenza.com/blog/best-multi-agent-ai-frameworks) covers BeeAI's constraint-first design, Python/TypeScript parity, Linux Foundation hosting and smaller ecosystem. Cross-runtime parity not run here."
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/i-am-bee/beeai-framework docs. Independent: The New Stack report (https://thenewstack.io/ibm-to-donate-three-ai-related-projects-to-the-cncf) covers IBM donating BeeAI to the Linux Foundation and its Python/TypeScript agent libraries interoperating with CrewAI, LangGraph and AutoGen. Cross-runtime parity not run here."
 buzz_sources: []
 ---
 

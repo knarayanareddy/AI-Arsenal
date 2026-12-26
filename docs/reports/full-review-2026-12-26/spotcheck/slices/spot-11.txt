@@ -1,0 +1,25 @@
+# spot-11 (small-verticals, 24 files)
+content/community/chat/gpu-mode-discord.md
+content/community/creators/huggingface-youtube.md
+content/community/newsletters/last-week-in-ai.md
+content/community/people/chip-huyen.md
+content/community/people/hamel-husain.md
+content/community/people/jerry-liu.md
+content/community/people/sebastian-bubeck.md
+content/community/people/yann-lecun.md
+content/skills/agent-skills/agent-skills-ecosystem.md
+content/skills/applied/evals-in-production.md
+content/skills/by-role/ml-engineer-role.md
+content/skills/core-concepts/evaluation-methodology.md
+content/skills/learning-paths/agent-builder.md
+content/skills/prompt-engineering/prompt-patterns-catalog.md
+content/architectures/data-strategy/choose-chunking-strategy.md
+content/architectures/model-selection/self-host-vs-hosted-api.md
+content/architectures/serving-patterns/choose-response-delivery-pattern.md
+content/architectures/system-design/single-agent-vs-multi-agent.md
+content/observability/cost-usage/monitor-cache-hit-rate-and-token-savings.md
+content/observability/instrumentation/capture-context-window-utilization-and-truncation.md
+content/observability/tracing/propagate-trace-context-across-services-and-streaming.md
+content/build-examples/agent-systems/intermediate-multi-tool-agent.md
+content/build-examples/rag-systems/intermediate-production-rag-api.md
+content/trending/this-week.md

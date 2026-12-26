@@ -26,7 +26,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 1200
+citation_count_approx: 2514
 
 tldr: "Formalized the crowdsourced pairwise-battle leaderboard: anonymous side-by-side model comparisons on live user prompts, ranked with Bradley-Terry statistics — the methodology behind LMArena, the de facto public preference ranking for frontier models"
 key_contribution: "Built and validated the open evaluation platform where users vote between two anonymous model responses to their own prompts, with a rigorous statistical pipeline (Bradley-Terry estimation, confidence intervals, efficient sampling) — establishing live human preference as a first-class benchmark complementary to static test sets"
