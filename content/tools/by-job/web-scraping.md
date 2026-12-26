@@ -156,27 +156,39 @@ This table is exhaustive for tools tagged with job = web-scraping.
 | [Airbyte](../data-ingestion/airbyte.md) | data ingestion | open-source | Yes | Yes | Yes | java, python | solid-choice |
 | [Apify](../data-ingestion/apify.md) | data ingestion | freemium | Yes | No | No | polyglot | solid-choice |
 | [Brave Search API](../data-ingestion/brave-search-api.md) | data ingestion | usage-based | Yes | No | No | polyglot | recommended |
+| [Bright Data](../data-ingestion/bright-data.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Browserbase](../data-ingestion/browserbase.md) | data ingestion | open-source | Yes | No | No | typescript | watching |
+| [Browserless](../data-ingestion/browserless.md) | data ingestion | freemium | Yes | Yes | No | typescript, python, polyglot | solid-choice |
 | [Cloudflare AI Search](../data-ingestion/cloudflare-ai-search.md) | data ingestion | freemium | Yes | No | No | typescript | solid-choice |
 | [Crawl4AI](../data-ingestion/crawl4ai-tool.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
 | [Exa](../data-ingestion/exa.md) | data ingestion | usage-based | Yes | No | No | python | recommended |
 | [Firecrawl](../data-ingestion/firecrawl-tool.md) | data ingestion | freemium | Yes | Yes | Yes | typescript | recommended |
 | [Gitingest](../data-ingestion/gitingest.md) | data ingestion | open-source | Yes | Yes | Yes | python | solid-choice |
+| [Hyperbrowser](../data-ingestion/hyperbrowser.md) | data ingestion | usage-based | Yes | No | No | python, typescript | solid-choice |
 | [Jina AI Reader](../data-ingestion/jina-reader.md) | data ingestion | freemium | Yes | No | No | polyglot | recommended |
 | [Linkup](../data-ingestion/linkup.md) | data ingestion | usage-based | Yes | Yes | No | polyglot | solid-choice |
 | [MarkItDown](../data-ingestion/markitdown.md) | data ingestion | open-source | Yes | Yes | Yes | python | solid-choice |
+| [Meltano](../data-ingestion/meltano.md) | data ingestion | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Nimble](../data-ingestion/nimbleway.md) | data ingestion | usage-based | No | No | No | polyglot | solid-choice |
 | [Octen](../data-ingestion/octen.md) | data ingestion | freemium | Yes | No | No | polyglot | solid-choice |
+| [Oxylabs](../data-ingestion/oxylabs.md) | data ingestion | usage-based | No | No | No | polyglot | solid-choice |
 | [Parallel](../data-ingestion/parallel.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Playwright](../data-ingestion/playwright.md) | data ingestion | open-source | Yes | Yes | Yes | typescript, python | recommended |
 | [Puppeteer](../data-ingestion/puppeteer.md) | data ingestion | open-source | Yes | Yes | Yes | typescript | recommended |
 | [ScrapeGraphAI](../data-ingestion/scrapegraphai.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| [Scrapfly](../data-ingestion/scrapfly.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
+| [ScrapingBee](../data-ingestion/scrapingbee.md) | data ingestion | usage-based | Yes | No | No | python, polyglot | solid-choice |
+| [SearXNG](../data-ingestion/searxng.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
 | [Serper](../data-ingestion/serper.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
+| [Spider](../data-ingestion/spider.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
+| [Steel](../data-ingestion/steel.md) | data ingestion | usage-based | Yes | Yes | Yes | typescript, python | solid-choice |
 | [Tabstack](../data-ingestion/tabstack.md) | data ingestion | freemium | Yes | No | No | typescript | watching |
 | [Taste Lab](../data-ingestion/taste-lab.md) | data ingestion | freemium | Yes | No | No | python | watching |
 | [Tavily](../data-ingestion/tavily.md) | data ingestion | freemium | Yes | No | No | python | recommended |
 | [Trafilatura](../data-ingestion/trafilatura.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| [Valyu](../data-ingestion/valyu.md) | data ingestion | usage-based | Yes | No | No | python, typescript, go, rust | solid-choice |
 | [Xquik](../data-ingestion/xquik.md) | data ingestion | usage-based | No | No | No | typescript | use-with-caution |
+| [Zyte](../data-ingestion/zyte.md) | data ingestion | usage-based | Yes | No | No | python, polyglot | recommended |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 
 ## Use Cases

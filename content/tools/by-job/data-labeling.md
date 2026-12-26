@@ -136,6 +136,7 @@ This table is exhaustive for tools tagged with job = data-labeling.
 | [Argilla](../data-ingestion/argilla.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
 | [dlt](../data-ingestion/dlt.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
 | [Extend](../data-ingestion/extend-ai.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
+| [FiftyOne](../data-ingestion/fiftyone.md) | data ingestion | freemium | Yes | Yes | Yes | python | recommended |
 | [Label Studio](../data-ingestion/label-studio.md) | data ingestion | freemium | Yes | Yes | Yes | python | recommended |
 | [MarkItDown](../data-ingestion/markitdown.md) | data ingestion | open-source | Yes | Yes | Yes | python | solid-choice |
 | [MCP Console](../data-ingestion/mcp-console.md) | data ingestion | open-source | Yes | Yes | Yes | rust | watching |

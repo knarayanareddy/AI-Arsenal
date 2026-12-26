@@ -174,12 +174,14 @@ This table is exhaustive for tools tagged with job = fine-tuning.
 |---|---|---|---|---|---|---|---|
 | [Hugging Face Accelerate](../model-layer/accelerate.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [Axolotl](../model-layer/axolotl.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| [bitsandbytes](../model-layer/bitsandbytes.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [DeepSpeed](../model-layer/deepspeed.md) | model layer | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [Liger Kernel](../model-layer/liger-kernel.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [LLaMA-Factory](../model-layer/llamafactory.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [llmfit](../model-layer/llmfit.md) | model layer | open-source | Yes | Yes | Yes | rust | recommended |
 | [Megatron-LM](../model-layer/megatron-lm.md) | model layer | open-source | Yes | Yes | Yes | python | solid-choice |
 | [MLX-LM](../model-layer/mlx-lm.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| [Nebius Token Factory](../model-layer/nebius.md) | model layer | usage-based | Yes | No | No | python, polyglot | solid-choice |
 | [oneDNN](../model-layer/onednn.md) | model layer | open-source | Yes | Yes | Yes | cpp | best-in-class |
 | [OpenPipe ART](../model-layer/openpipe-art.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [OrchestraML](../orchestration/orchestraml.md) | orchestration | freemium | Yes | No | No | python | watching |

@@ -78,6 +78,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Mooncake](../serving-and-deployment/mooncake.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | cpp, python | recommended |
 | [NVIDIA NIM](../serving-and-deployment/nvidia-nim.md) | serving and deployment | production-serving, deployment | paid | Yes | Yes | No | python, cpp | solid-choice |
 | [oneDNN](../model-layer/onednn.md) | model layer | fine-tuning, production-serving | open-source | Yes | Yes | Yes | cpp | best-in-class |
+| [OpenVINO Model Server (OVMS)](../serving-and-deployment/openvino-model-server.md) | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | cpp | solid-choice |
 | [rtp-llm](../serving-and-deployment/rtp-llm.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [RunAnywhere SDKs](../serving-and-deployment/runanywhere-sdks.md) | serving and deployment | deployment | open-source | Yes | Yes | Yes | cpp | solid-choice |
 | [SGLang](../serving-and-deployment/sglang-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
@@ -88,3 +89,4 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Vespa](../data-ingestion/vespa.md) | data ingestion | vector-search | open-source | Yes | Yes | Yes | java, cpp | solid-choice |
 | [vLLM Ascend Plugin](../serving-and-deployment/vllm-ascend.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [vLLM](../serving-and-deployment/vllm-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
+| [XGrammar](../model-layer/xgrammar.md) | model layer | structured-output | open-source | Yes | Yes | Yes | python, cpp | recommended |

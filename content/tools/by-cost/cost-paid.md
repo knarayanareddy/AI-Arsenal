@@ -71,14 +71,21 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 |---|---|---|---|---|---|---|---|---|
 | [AGNT.Hub](../orchestration/agnt-hub.md) | orchestration | orchestration, security-and-guardrails | paid | No | No | No | python | watching |
 | [Astra Autonomous Pentest](../evaluation-and-observability/astra-autonomous-pentest.md) | evaluation and observability | security-and-guardrails, evaluation | paid | No | No | No | python | watching |
+| [Augment Code](../dx-and-tooling/augment-code.md) | dx and tooling | prototyping | paid | No | No | No | polyglot | solid-choice |
 | [Basedash](../dx-and-tooling/basedash.md) | dx and tooling | structured-output | paid | No | No | No | typescript | watching |
+| [Bito](../dx-and-tooling/bito.md) | dx and tooling | evaluation, monitoring, security-and-guardrails | paid | No | Yes | No | polyglot | solid-choice |
 | [Cloudskill](../orchestration/cloudskill.md) | orchestration | orchestration, prompt-management | paid | No | No | No | python | watching |
 | [Conan](../evaluation-and-observability/conan.md) | evaluation and observability | monitoring, tracing | paid | No | No | No | python | watching |
 | [Humanloop](../evaluation-and-observability/humanloop.md) | evaluation and observability | prompt-management, evaluation | paid | No | No | No | python, typescript | solid-choice |
+| [Kimi Code](../dx-and-tooling/kimi-code.md) | dx and tooling | prototyping | paid | No | No | Yes | typescript | solid-choice |
+| [Kong AI Gateway](../serving-and-deployment/kong-ai-gateway.md) | serving and deployment | production-serving, deployment, orchestration | paid | No | Yes | No | polyglot | solid-choice |
+| [KrakenD AI Gateway](../serving-and-deployment/krakend-ai-gateway.md) | serving and deployment | production-serving, deployment, orchestration | paid | No | Yes | No | go | solid-choice |
 | [Check Point AI Agent Security (Lakera Guard)](../evaluation-and-observability/lakera-guard.md) | evaluation and observability | security-and-guardrails, evaluation, monitoring | paid | No | No | No | polyglot | solid-choice |
 | [Manus](../orchestration/manus.md) | orchestration | prototyping, orchestration | paid | No | No | No | python | watching |
 | [Monako Glass](../evaluation-and-observability/monako-glass.md) | evaluation and observability | monitoring, evaluation | paid | No | No | No | python | watching |
 | [NVIDIA NIM](../serving-and-deployment/nvidia-nim.md) | serving and deployment | production-serving, deployment | paid | Yes | Yes | No | python, cpp | solid-choice |
 | [Prodigy](../data-ingestion/prodigy.md) | data ingestion | data-labeling | paid | No | Yes | No | python | recommended |
 | [PromptArmor](../evaluation-and-observability/promptarmor.md) | evaluation and observability | security-and-guardrails, evaluation, monitoring | paid | No | No | No | polyglot | solid-choice |
+| [Relevance AI](../orchestration/relevance-ai.md) | orchestration | orchestration, prototyping | paid | No | No | No | typescript | solid-choice |
 | [Scale AI](../data-ingestion/scale-ai.md) | data ingestion | data-labeling | paid | No | No | No | polyglot | solid-choice |
+| [IBM watsonx Orchestrate](../orchestration/watsonx-orchestrate.md) | orchestration | orchestration, deployment | paid | No | No | No | polyglot | solid-choice |

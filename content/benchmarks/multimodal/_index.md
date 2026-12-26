@@ -12,14 +12,14 @@
 
 - [BLINK](./blink.md)
 - [ChartQA](./chartqa.md)
+- [CharXiv](./charxiv.md)
 - [HallusionBench](./hallusionbench.md)
 - [LiveAV-Bench](./liveav-bench.md)
 - [LongVideoBench](./longvideobench.md)
+- [MATH-Vision (MATH-V)](./math-vision.md)
 - [MathVista](./mathvista.md)
-- [MMBench](./mmbench.md)
-- [MMMU](./mmmu.md)
-- [MMMU-Pro](./mmmu-pro.md)
-- [MMStar](./mmstar.md)
+- [MEGA-Bench](./mega-bench.md)
+- [MLVU](./mlvu.md)
 
 ## Most Popular
 
@@ -29,18 +29,32 @@ _No star-tracked entries yet._
 
 - [BLINK](./blink.md) — 
 - [ChartQA](./chartqa.md) — 
+- [CharXiv](./charxiv.md) — 
 - [HallusionBench](./hallusionbench.md) — 
 - [LiveAV-Bench](./liveav-bench.md) — 
 - [LongVideoBench](./longvideobench.md) — 
+- [MATH-Vision (MATH-V)](./math-vision.md) — 
 - [MathVista](./mathvista.md) — 
+- [MEGA-Bench](./mega-bench.md) — 
+- [MLVU](./mlvu.md) — 
+- [MM-Vet](./mm-vet.md) — 
 - [MMBench](./mmbench.md) — 
+- [MME](./mme.md) — 
+- [MME-RealWorld](./mme-realworld.md) — 
 - [MMMU](./mmmu.md) — 
 - [MMMU-Pro](./mmmu-pro.md) — 
 - [MMStar](./mmstar.md) — 
+- [MMT-Bench](./mmt-bench.md) — 
+- [MuirBench](./muirbench.md) — 
 - [MVBench](./mvbench.md) — 
+- [OCRBench v2](./ocrbench-v2.md) — 
+- [OmniDocBench](./omnidocbench.md) — 
 - [POPE](./pope.md) — 
 - [ScreenSpot-Pro](./screenspot-pro.md) — 
 - [SEED-Bench](./seed-bench.md) — 
+- [TempCompass](./tempcompass.md) — 
+- [VBench](./vbench.md) — 
 - [Video-MME](./video-mme.md) — 
 - [Video-MMMU](./video-mmmu.md) — 
+- [VisualWebBench](./visualwebbench.md) — 
 - [VSI-Bench](./vsi-bench.md) — 

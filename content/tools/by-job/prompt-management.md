@@ -136,7 +136,10 @@ This table is exhaustive for tools tagged with job = prompt-management.
 | [Langfuse Prompts](../dx-and-tooling/langfuse-prompts.md) | dx and tooling | freemium | Yes | Yes | Yes | python, typescript | recommended |
 | [LangSmith Hub](../dx-and-tooling/langsmith-hub.md) | dx and tooling | freemium | Yes | No | No | python, typescript | recommended |
 | [LiteLLM](../serving-and-deployment/litellm.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
+| [POML](../dx-and-tooling/poml.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
 | [Portkey](../serving-and-deployment/portkey.md) | serving and deployment | freemium | Yes | No | No | python, typescript | recommended |
+| [PromptBranch](../dx-and-tooling/promptbranch.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | watching |
+| [PromptKit](../dx-and-tooling/promptkit.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | watching |
 | [PromptLayer](../dx-and-tooling/promptlayer.md) | dx and tooling | freemium | Yes | Yes | No | python, typescript | solid-choice |
 | [Prompty](../dx-and-tooling/prompty.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
 | [Vellum](../dx-and-tooling/vellum.md) | dx and tooling | freemium | Yes | No | No | python | solid-choice |

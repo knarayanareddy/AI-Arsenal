@@ -28,16 +28,16 @@ A tip about batching, caching, or quantization at the serving/inference-engine l
 
 ### Recently Added
 
-- [Alarm on Agent Sessions That Never Reach a Terminal State](./alarm-on-agent-sessions-without-terminal-state.md)
-- [Choose Prompt-Cache TTL by Your Prefix Reuse Interval](./choose-prompt-cache-ttl-by-reuse-interval.md)
-- [Measure p50, p95, and p99 Task Profiles Before Sizing Agent Capacity](./measure-p50-p95-p99-task-profiles.md)
-- [Pair Smaller Models With Curated Skills Before Paying for Larger Models](./pair-smaller-models-with-curated-skills.md)
-- [Route Alerts Through a Triage Gate Before Starting an Agent](./route-alerts-through-a-triage-gate.md)
-- [Start Reasoning at Low Effort and Escalate Only After a Failed Check](./start-reasoning-low-and-escalate-after-failed-check.md)
-- [Tune Serving Stack Choices Before Engine Knobs](./tune-serving-stack-choices-before-engine-knobs.md)
-- [Batch Embedding Requests During Ingestion Instead of Embedding One Chunk at a Time](./batch-embedding-requests-during-ingestion.md)
-- [Set an Explicit max_tokens Cap Per Request Type Instead of Using Defaults](./cap-max-output-tokens-per-request.md)
-- [Use Provider Batch APIs for Offline Workloads to Halve Token Costs](./use-provider-batch-apis-for-offline-workloads.md)
+- [Test a Cheaper Model on Sampled Production Traces First](./backtest-a-cheaper-model-on-sampled-traces.md)
+- [Cache Deterministic Tool Results by Arguments and Tool Version](./cache-deterministic-tool-results-by-arguments.md)
+- [Cache Document Parsing Output by File Content Hash](./cache-document-parsing-output-by-file-hash.md)
+- [Cap Retries and Respect Retry-After to Avoid Duplicate Spend](./cap-retries-and-add-jitter-to-prevent-duplicate-spend.md)
+- [Cap Tool Result Size Before Appending It to Context](./cap-tool-result-size-before-appending-to-context.md)
+- [Deduplicate Retrieved Chunks Before Building the Final Prompt](./deduplicate-retrieved-chunks-before-building-prompt.md)
+- [Enforce Per-Tenant Spend Limits at the Model Gateway](./enforce-per-tenant-spend-limits-at-the-gateway.md)
+- [Order Prompt Sections Static First to Preserve Cache Prefixes](./order-prompt-sections-static-first-for-cache-reuse.md)
+- [Record Cached and Uncached Input Tokens as Separate Fields](./record-cached-and-uncached-input-tokens-separately.md)
+- [Summarize Older Conversation Turns With a Cheaper Model](./summarize-older-turns-with-a-cheaper-model.md)
 
 ### Most Popular
 
@@ -46,26 +46,38 @@ _No star-tracked entries yet._
 ### Browse All
 
 - [Alarm on Agent Sessions That Never Reach a Terminal State](./alarm-on-agent-sessions-without-terminal-state.md) — 
+- [Test a Cheaper Model on Sampled Production Traces First](./backtest-a-cheaper-model-on-sampled-traces.md) — 
 - [Batch Embedding Requests During Ingestion Instead of Embedding One Chunk at a Time](./batch-embedding-requests-during-ingestion.md) — 
+- [Cache Deterministic Tool Results by Arguments and Tool Version](./cache-deterministic-tool-results-by-arguments.md) — 
+- [Cache Document Parsing Output by File Content Hash](./cache-document-parsing-output-by-file-hash.md) — 
 - [Cache Embeddings Keyed by Content Hash to Avoid Duplicate Calls](./cache-embeddings-by-content-hash.md) — 
 - [Use Prompt Caching for Long, Stable System Prompt Prefixes](./cache-stable-system-prompts.md) — 
 - [Set an Explicit max_tokens Cap Per Request Type Instead of Using Defaults](./cap-max-output-tokens-per-request.md) — 
+- [Cap Retries and Respect Retry-After to Avoid Duplicate Spend](./cap-retries-and-add-jitter-to-prevent-duplicate-spend.md) — 
+- [Cap Tool Result Size Before Appending It to Context](./cap-tool-result-size-before-appending-to-context.md) — 
 - [Choose Prompt-Cache TTL by Your Prefix Reuse Interval](./choose-prompt-cache-ttl-by-reuse-interval.md) — 
 - [Compress or Filter Retrieved Chunks When Context Cost Dominates](./compress-retrieved-context-before-generation.md) — 
+- [Deduplicate Retrieved Chunks Before Building the Final Prompt](./deduplicate-retrieved-chunks-before-building-prompt.md) — 
 - [Keep Only Relevant Conversation History, Not the Whole Transcript](./drop-unused-conversation-history.md) — 
+- [Enforce Per-Tenant Spend Limits at the Model Gateway](./enforce-per-tenant-spend-limits-at-the-gateway.md) — 
 - [Measure Time-to-First-Token Separately From Total Generation Time](./measure-first-token-latency.md) — 
 - [Measure p50, p95, and p99 Task Profiles Before Sizing Agent Capacity](./measure-p50-p95-p99-task-profiles.md) — 
 - [Measure Queue Time Separately From Model Generation Time](./measure-queue-time-separately.md) — 
+- [Order Prompt Sections Static First to Preserve Cache Prefixes](./order-prompt-sections-static-first-for-cache-reuse.md) — 
 - [Pair Smaller Models With Curated Skills Before Paying for Larger Models](./pair-smaller-models-with-curated-skills.md) — 
 - [Run Independent Retrieval or Tool Calls Concurrently, Not Sequentially](./parallelize-independent-retrieval-calls.md) — 
 - [Precompute Summaries, Embeddings, and Metadata Offline Instead of at Request Time](./precompute-expensive-static-context.md) — 
+- [Record Cached and Uncached Input Tokens as Separate Fields](./record-cached-and-uncached-input-tokens-separately.md) — 
 - [Route Alerts Through a Triage Gate Before Starting an Agent](./route-alerts-through-a-triage-gate.md) — 
 - [Classify Task Difficulty and Route Easy Requests to Cheaper Models](./route-simple-tasks-to-smaller-models.md) — 
 - [Set a Maximum Input/Output Token Budget Per Feature and Alert on Overruns](./set-token-budgets-per-feature.md) — 
 - [Start Reasoning at Low Effort and Escalate Only After a Failed Check](./start-reasoning-low-and-escalate-after-failed-check.md) — 
+- [Summarize Older Conversation Turns With a Cheaper Model](./summarize-older-turns-with-a-cheaper-model.md) — 
 - [Track LLM Cost Broken Down Per Feature, Not Only in Aggregate](./track-cost-per-feature.md) — 
 - [Track Cost Per Successful Outcome, Not Just Cost Per Model Call](./track-cost-per-successful-outcome.md) — 
+- [Truncate Matryoshka Embeddings and Renormalize Before Indexing](./truncate-matryoshka-embeddings-and-renormalize.md) — 
 - [Tune Serving Stack Choices Before Engine Knobs](./tune-serving-stack-choices-before-engine-knobs.md) — 
 - [Use Provider Batch APIs for Offline Workloads to Halve Token Costs](./use-provider-batch-apis-for-offline-workloads.md) — 
 - [Cache Answers for Semantically Similar Repeated Questions](./use-semantic-cache-for-repeated-questions.md) — 
 - [Use Small Models or Rules for Routing, Classification, and Extraction Sub-Steps](./use-smaller-models-for-classification-steps.md) — 
+- [Wrap Model Streams With a Client-Disconnect Abort](./wrap-model-streams-with-client-disconnect-abort.md) — 

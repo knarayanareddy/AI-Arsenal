@@ -71,5 +71,9 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 |---|---|---|---|---|---|---|---|---|
 | [ADK for Java (Agent Development Kit)](../orchestration/adk-java.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | java | recommended |
 | [Airbyte](../data-ingestion/airbyte.md) | data ingestion | data-labeling, web-scraping | open-source | Yes | Yes | Yes | java, python | solid-choice |
+| [Camunda](../orchestration/camunda.md) | orchestration | orchestration, deployment | freemium | Yes | Yes | No | java | solid-choice |
 | [Elasticsearch](../data-ingestion/elasticsearch.md) | data ingestion | vector-search | freemium | Yes | Yes | Yes | java | solid-choice |
+| [Gemini API](../model-layer/gemini-api.md) | model layer | production-serving, prototyping, structured-output | usage-based | Yes | No | No | python, typescript, java, go | recommended |
+| [OpenSearch](../data-ingestion/opensearch.md) | data ingestion | vector-search | open-source | Yes | Yes | Yes | java, polyglot | recommended |
+| [Restate](../orchestration/restate.md) | orchestration | orchestration, deployment | freemium | Yes | Yes | No | rust, typescript, java | solid-choice |
 | [Vespa](../data-ingestion/vespa.md) | data ingestion | vector-search | open-source | Yes | Yes | Yes | java, cpp | solid-choice |

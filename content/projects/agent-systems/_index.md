@@ -32,16 +32,16 @@ Before selecting an agent system:
 
 ### Recently Added
 
-- [Agensh](./agensh.md)
-- [Agent Browser](./agent-browser.md)
-- [Agent Desktop](./agent-desktop.md)
-- [Agent S](./agent-s.md)
-- [ARTEX](./artex.md)
-- [Claw Orchestrator](./claw-orchestrator.md)
-- [Decepticon](./decepticon.md)
-- [Feynman](./feynman.md)
-- [Freefall](./freefall.md)
-- [Omega](./future-agi-omega.md)
+- [Astron Agent](./astron-agent.md)
+- [AutoResearchClaw](./autoresearchclaw.md)
+- [DeepTutor](./deeptutor.md)
+- [Eigent](./eigent.md)
+- [FAROS](./faros.md)
+- [Freehand](./freehand.md)
+- [LoopX](./loopx.md)
+- [Octop](./octop.md)
+- [Paperclip](./paperclip.md)
+- [QuantDinger](./quantdinger.md)
 
 ### Most Popular
 
@@ -52,9 +52,9 @@ Before selecting an agent system:
 - [Hermes Agent](./hermes-agent.md) — ⭐ 271052
 - [opencode](./anomalyco-opencode.md) — ⭐ 232645
 - [opencode](./opencode.md) — ⭐ 232645
+- [Paperclip](./paperclip.md) — ⭐ 124414
 - [Browser Use](./browser-use.md) — ⭐ 123313
 - [Open Design](./open-design.md) — ⭐ 113526
-- [T3 Code](./t3-code.md) — ⭐ 112020
 
 ### Browse All
 
@@ -70,7 +70,9 @@ Before selecting an agent system:
 - [AnythingLLM](./anythingllm.md) — All-in-one desktop and Docker chat workspace bundling document RAG, agents and multi-user access
 - [ARTEX](./artex.md) — Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence
 - [AstrBot](./astrbot.md) — Python IM-platform bot framework that fronts many LLM providers, a plugin marketplace, MCP servers and a code sandbox behind chat adapters
+- [Astron Agent](./astron-agent.md) — Enterprise agentic workflow platform from iFlytek with model management, MCP tools, RPA automation and high-availability deployment
 - [atomic-agent](./atomic-agent.md) — TypeScript terminal agent whose control loop runs on a TurboQuant-patched llama.cpp, with SQLite FTS5 memory and Playwright browser control
+- [AutoResearchClaw](./autoresearchclaw.md) — Autonomous research pipeline that moves a topic through 23 gated stages from literature search and experiments to LaTeX paper
 - [BISHENG](./bisheng.md) — Enterprise LLM devops platform pairing a flowchart workflow canvas with RAG pipelines, agent tools and model management in one console
 - [browser-harness](./browser-harness.md) — Python harness that attaches a coding agent to your real Chrome over an editable CDP websocket and lets the agent write reusable helpers
 - [Browser Use](./browser-use.md) — Open-source browser agent that drives Chrome for LLM, available as a Python library, a CLI, or hosted cloud browsers
@@ -88,10 +90,14 @@ Before selecting an agent system:
 - [deepcode-cli](./deepcode-cli.md) — TypeScript terminal assistant tuned specifically for DeepSeek V4, exposing thinking mode, reasoning effort and agent skills
 - [DeepSeek Harness](./deepseek-harness.md) — DeepSeek's open agent harness (dsh): every component — model adapter, tool registry, agent loop — is a replaceable plugin on the Cordis framework
 - [DeepSeek-Reasonix](./deepseek-reasonix.md) — Single-binary Go coding agent organised around prefix-cache stability, with plan mode, checkpoints and one engine reachable four ways
+- [DeepTutor](./deeptutor.md) — Agent-native tutoring workspace with multiple learning modes, retrievable libraries and inspectable L1–L3 memory
 - [ECC](./ecc.md) — MIT-licensed harness layer installing 68 agents, 286 skills, hooks, memory and AgentShield scanning into Claude Code, Codex and others
+- [Eigent](./eigent.md) — Apache-licensed desktop AI workspace for single- and multi-agent tasks with local folders, skills, automations and MCP tools
 - [big-AGI](./enricoros-big-agi.md) — Browser-and-server AI workbench bundling multi-provider chat, personas, image generation, voice, and sandboxed code execution behind one local interface
+- [FAROS](./faros.md) — Blueprint-driven multi-agent research runtime that links research contracts, experiments, ReviewX evidence audits and revisions
 - [Feynman](./feynman.md) — Open-source terminal research agent for planned investigations, literature reviews, paper audits, and citation checks
 - [Freefall](./freefall.md) — Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model
+- [Freehand](./freehand.md) — Minimal shell-only agent harness that gives the model bash, self-managed context and timeouts instead of preset workflows
 - [Omega](./future-agi-omega.md) — TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops
 - [gini-agent](./gini-agent.md) — Bun-runtime personal agent whose gateway is the system of record, serving web, CLI, mobile, MCP and messaging clients over one API contract
 - [GPT Engineer](./gpt-engineer.md) — Archived Python CLI that specified software in natural language and let a model write and execute it
@@ -112,6 +118,7 @@ Before selecting an agent system:
 - [Fooocus](./lllyasviel-fooocus.md) — GPL-3.0 minimal UI over SDXL and Flux that reduces image generation to prompt, style, aspect ratio, and advanced knobs
 - [LobeChat (LobeHub)](./lobe-chat.md) — Self-hostable chat and agent workspace that hires, schedules and reports on a fleet of configured agents
 - [loop-engineering](./loop-engineering.md) — Pattern library and npx CLI for running recurring agent loops around a codebase, with autonomy levels, cost tiers and a Loop Ready score
+- [LoopX](./loopx.md) — Control plane for long-running agents that keeps goals, todos, leases, evidence and stop conditions across harnesses
 - [MaxKB](./maxkb.md) — Open-source knowledge-base agent platform with built-in RAG chunking, a workflow engine and MCP tool use in one Docker image
 - [meetily](./meetily.md) — Tauri desktop app that captures meetings, transcribes locally with Parakeet or Whisper and summarises through Ollama or a hosted provider
 - [MemPalace](./mempalace.md) — Local-first memory system that stores conversation history verbatim and retrieves it with scoped semantic search
@@ -124,6 +131,7 @@ Before selecting an agent system:
 - [nanobot](./nanobot.md) — Lightweight self-hosted Python agent runtime with WebUI, chat channels, MCP tools, memory and an OpenAI-compatible API in one small core
 - [NVIDIA Open Computer Agent (NOCA)](./noca.md) — NVIDIA tool for running computer-use agent experiments across isolated desktops, browsers, and terminals with recorded actions
 - [nono](./nono.md) — Rust sandbox from the Sigstore team that confines coding agents with least-privilege policy and no daemon or container
+- [Octop](./octop.md) — Self-hosted multi-user AI assistant that serves a web UI, CLI, chat channels and scheduled jobs from one Python control plane
 - [omnigent](./omnigent.md) — Python meta-harness giving one orchestration, policy and sandboxing layer over Claude Code, Codex, Cursor, OpenCode, Hermes and custom agents
 - [Open-AutoGLM](./open-autoglm.md) — Z.ai's Phone Agent framework that uses AutoGLM, VLM screen perception, planning, and ADB to control Android applications with confirmation and takeover paths
 - [Open Code Review](./open-code-review.md) — Alibaba's open-sourced code review CLI that pairs deterministic rules pipelines with an LLM agent emitting line-level review comments
@@ -139,16 +147,20 @@ Before selecting an agent system:
 - [opensquilla](./opensquilla.md) — Python microkernel agent whose local SquillaRouter picks the cheapest capable model per turn, with tool compression and one shared runtime
 - [Orchestrator](./orchestrator-ao.md) — Local desktop workspace that runs fleets of coding agents with isolated branches, worktrees, review, and CI feedback
 - [PageAgent](./page-agent.md) — JavaScript in-page GUI agent from Alibaba that controls web interfaces with natural language
+- [Paperclip](./paperclip.md) — Open-source control plane that organizes AI agents into roles, tasks, budgets, approvals and heartbeats
 - [parlor](./parlor.md) — Python FastAPI voice stack giving a browser full-duplex-feel conversation with Gemma 4 via llama.cpp, Kokoro TTS and smart-turn detection
 - [Photo-agents](./photo-agents.md) — Python package with a perceive-reason-act loop, layered memory and CDP browser control, shipped with Streamlit, PyQt and IM bot clients
 - [Portkey AI Gateway](./portkey-gateway.md) — Open-source AI gateway routing to 1,600+ language, vision, audio and image models with retries, fallbacks, guardrails and load balancing
 - [PR-Agent](./pr-agent.md) — Open-source pull-request reviewer that summarises, reviews, and suggests changes from the diff
+- [QuantDinger](./quantdinger.md) — Self-hosted agentic trading OS with a Python strategy API, backtesting, paper and live broker execution and an MCP gateway
 - [Qwen-Agent](./qwen-agent.md) — Alibaba's agent framework for Qwen models with RAG, code interpreter, MCP and a Gradio demo application
 - [QwenPaw](./qwenpaw.md) — AgentScope-based personal assistant with three-layer memory, kernel sandboxing, sub-agents and channels from DingTalk to Discord
 - [RD-Agent](./rd-agent.md) — Microsoft agent framework that automates R&D — proposing ideas, writing and running code, and iterating on data-science/quant modeling and factor mining
 - [re_gent](./re-gent.md) — Go CLI that version-controls agent activity in .regent/, so any line can be blamed to the prompt that wrote it
 - [REA](./rea.md) — MCP server and agent skill pack that lets coding agents reverse engineer binaries, apps, games, and websites with evidence
+- [RedAmon](./redamon.md) — Self-hosted AI penetration-testing platform that maps attack surfaces in Neo4j and runs LangGraph agents behind approval gates
 - [Refact.ai](./refact.md) — Archived Rust coding agent that planned, executed and iterated on engineering tasks inside the IDE
+- [Ruflo](./ruflo.md) — Open-source agent meta-harness that adds swarm coordination, memory, hooks and MCP tools to Claude Code and Codex
 - [screenshot-to-code](./screenshot-to-code.md) — Converts screenshots, mockups, and Figma designs into working frontend code (HTML/Tailwind, React, Vue) using multimodal LLMs — with video-to-prototype support
 - [SillyTavern](./sillytavern.md) — Local LLM front end unifying text, image and TTS backends with lorebooks, Visual Novel mode and a large extension ecosystem
 - [Skyvern](./skyvern.md) — Vision-LLM browser automation with a Playwright-compatible SDK and a no-code workflow builder

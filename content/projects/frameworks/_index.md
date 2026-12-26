@@ -33,16 +33,16 @@ Before selecting a framework:
 
 ### Recently Added
 
-- [A2UI](./a2ui.md)
-- [Context Mode](./context-mode.md)
-- [Gemini API Skills](./gemini-skills.md)
-- [Harness²](./harness2.md)
-- [Microsoft MCP Gateway](./microsoft-mcp-gateway.md)
-- [Playwright MCP](./playwright-mcp.md)
-- [Reverse API Engineer](./reverse-api-engineer.md)
-- [Anthropic Sandbox Runtime (srt)](./sandbox-runtime.md)
-- [Sculta](./sculta.md)
-- [agent-squad](./2fastlabs-agent-squad.md)
+- [Agent2Agent (A2A) Protocol](./a2a-protocol.md)
+- [AG-UI](./ag-ui.md)
+- [Agent Client Protocol (ACP)](./agent-client-protocol.md)
+- [Anthropic Python SDK](./anthropic-python-sdk.md)
+- [assistant-ui](./assistant-ui.md)
+- [Burn](./burn.md)
+- [Claude Agent SDK for Python](./claude-agent-sdk.md)
+- [Cloudflare Agents](./cloudflare-agents.md)
+- [Dapr Agents](./dapr-agents.md)
+- [Eino](./eino.md)
 
 ### Most Popular
 
@@ -61,7 +61,10 @@ Before selecting a framework:
 
 - [agent-squad](./2fastlabs-agent-squad.md) — Multi-agent framework that routes requests across specialised agents with per-agent model selection
 - [instructor](./567-labs-instructor.md) — Library that constrains LLM output to a Pydantic model, validating and retrying until it parses
+- [Agent2Agent (A2A) Protocol](./a2a-protocol.md) — Open protocol and SDK family for agent discovery, task delegation and streaming over JSON-RPC 2.0
 - [A2UI](./a2ui.md) — Open generative-UI protocol and renderers that let agents stream native interface layouts instead of text-only replies
+- [AG-UI](./ag-ui.md) — Open event protocol that streams agent tokens, shared state, tools and human-in-the-loop actions between agents and apps
+- [Agent Client Protocol (ACP)](./agent-client-protocol.md) — Open JSON-RPC protocol with Rust schema and runtime crates that connects code editors to coding agents
 - [Agent_Memory_Techniques](./agent-memory-techniques.md) — Thirty executable notebooks that rebuild one chat assistant on progressively richer memory backends, then score them against the LoCoMo benchmark
 - [agent-rules-books](./agent-rules-books.md) — AGENTS.md rule sets distilled from Clean Code, Clean Architecture, DDD, and DDIA, each shipped in mini, nano, and full sizes
 - [agents-best-practices](./agents-best-practices.md) — A provider-neutral Agent Skill covering harness design, permission ladders, typed tool contracts, and production-readiness audits
@@ -69,15 +72,20 @@ Before selecting a framework:
 - [aim](./aimhubio-aim.md) — Self-hostable experiment tracker with a fast comparison UI, a terminal client for diffing runs, and RocksDB-backed metric storage
 - [Amphion](./amphion.md) — An open toolkit for audio, music, and speech generation that gathers reproducible implementations of TTS, singing-voice, vocoder, and audio-generation models
 - [Anthropic-Cybersecurity-Skills](./anthropic-cybersecurity-skills.md) — Eight hundred eighteen agent skills across thirty-four security domains, each mapped to the frameworks that apply to its type
+- [Anthropic Python SDK](./anthropic-python-sdk.md) — Official Python client for the Claude API with sync and async clients, streaming, tool use and typed responses
 - [antigravity-sdk-python](./antigravity-sdk-python.md) — Google's Python SDK that wraps the Antigravity runtime so one Agent object owns binary discovery, tools, hooks, and policy
 - [ArkFlow](./arkflow.md) — High-performance Rust stream-processing engine integrating messaging, databases, SQL/DataFusion, and machine-learning model execution
+- [assistant-ui](./assistant-ui.md) — TypeScript and React library for AI chat interfaces with composable primitives, streaming, generative UI and backend adapters
 - [AutoGen](./autogen.md) — Microsoft multi-agent framework now maintained as legacy after Agent Framework convergence
 - [autogluon](./autogluon-autogluon.md) — AutoML that fits, tunes, and ensembles models behind a few lines and returns a fitted predictor
 - [AutoGPT](./autogpt.md) — Autonomous agent platform and classic agent project for accessible AI automation
+- [Burn](./burn.md) — Rust deep learning framework with pluggable GPU and CPU backends, autodiff, fusion and ONNX and PyTorch model interop
 - [CAMEL](./camel-ai.md) — Apache-2.0 multi-agent research framework with ChatAgent, agent societies, synthetic data generation and benchmark suites for studying agent behaviour at scale
 - [catboost](./catboost-catboost.md) — Gradient-boosting library with native categorical features and ordered target statistics
 - [caveman](./caveman.md) — A prompt-shrinking skill and proxy that rewrites agent output into clipped caveman grammar to cut billed tokens
 - [Cherry Studio](./cherry-studio.md) — AGPL-3.0 Electron desktop client for many LLM providers, with 300+ preset assistants, local Ollama and LM Studio support, MCP and an enterprise tier
+- [Claude Agent SDK for Python](./claude-agent-sdk.md) — Anthropic's Python SDK that drives the Claude Code agent runtime with async queries, in-process MCP tools and hooks
+- [Cloudflare Agents](./cloudflare-agents.md) — TypeScript framework for stateful agents on Cloudflare Durable Objects with chat, MCP, scheduling and workflows
 - [ComfyUI](./comfy-org-comfyui.md) — GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay
 - [ComfyUI](./comfyui.md) — Node-graph engine for visual generative AI: the standard open-source interface for building diffusion and video-generation pipelines
 - [Context Mode](./context-mode.md) — Local plugin for coding agents that keeps large tool output out of the context window and reduces transcript size
@@ -86,6 +94,7 @@ Before selecting a framework:
 - [Coqui TTS](./coqui-tts.md) — A deep-learning toolkit for text-to-speech with dozens of pretrained models, training recipes, and the XTTS multilingual voice-cloning model
 - [CrewAI](./crewai.md) — Role-based framework for orchestrating collaborative AI agent crews and flows
 - [Fabric](./danielmiessler-fabric.md) — MIT-licensed Go binary that runs named AI patterns against piped text from any shell, with a crowdsourced strategy library
+- [Dapr Agents](./dapr-agents.md) — Python framework on Dapr for durable, stateful multi-agent workflows with messaging, state and Kubernetes deployment
 - [presidio](./data-privacy-stack-presidio.md) — PII detection and redaction framework with NLP and pattern recognizers plus context-aware scoring
 - [dbt](./dbt-labs-dbt.md) — SQL-first transformation tool that compiles a project of models into a warehouse DAG with tests and lineage
 - [DeerFlow](./deer-flow.md) — Open-source deep-research multi-agent framework built on LangChain/LangGraph that plans, searches, codes, and synthesizes long-horizon tasks into reports
@@ -93,10 +102,14 @@ Before selecting a framework:
 - [Dify](./dify.md) — Self-hosted LLM app platform — visual workflow canvas, RAG pipeline, sandboxed agents, model routing and observability behind one API
 - [xgboost](./dmlc-xgboost.md) — Apache-2.0 gradient-boosted decision tree library with a scikit-learn API, GPU support, and distributed training
 - [DSPy](./dspy.md) — A framework for programming and optimizing language model pipelines
+- [Eino](./eino.md) — Go LLM application framework with typed components, graph composition, streaming and interrupt handling for agents
+- [Embabel Agent Framework](./embabel-agent.md) — JVM agent framework combining typed domain models with dynamic goal-driven planning and Spring-based execution
+- [Equinox](./equinox.md) — JAX library for neural networks and PyTrees with PyTorch-like modules, filtered transforms and runtime checking
 - [ESPnet](./espnet.md) — An end-to-end speech-processing toolkit covering ASR, TTS, speech translation, and enhancement, with Kaldi-style data pipelines and PyTorch models
 - [spaCy](./explosion-spacy.md) — MIT-licensed industrial NLP library with Cython pipelines for tokenization, tagging, NER, parsing, and entity linking
 - [MMF](./facebook-mmf.md) — Facebook AI Research's modular PyTorch framework for vision-and-language multimodal research, with datasets, pretrained models, and reproducible task pipelines
 - [Gymnasium](./farama-foundation-gymnasium.md) — Standard API for reinforcement-learning environments with spaces, vectorisation, and a curated env registry
+- [FastMCP](./fastmcp.md) — Prefect's Python framework for building MCP servers, clients and interactive tools with generated schemas and built-in auth
 - [flue](./flue.md) — A TypeScript agent harness where an agent is a function that composes its own model, sandbox, skills, tools, and durability
 - [Flyte](./flyte.md) — Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced
 - [FunASR](./funasr.md) — An industrial speech-recognition toolkit from Alibaba DAMO offering ASR, VAD, punctuation, diarization
@@ -106,6 +119,7 @@ Before selecting a framework:
 - [Google ADK](./google-adk.md) — Google code-first Python toolkit for building, evaluating, and deploying AI agents
 - [brax](./google-brax.md) — Massively parallel rigid-body simulation library where entire environments are vmapped and jitted on TPU or GPU
 - [flax](./google-flax.md) — JAX neural network library whose Linen and nnx module systems keep parameters as explicit pytrees for jit-compatible training
+- [Google Gen AI SDK](./google-genai-sdk.md) — Google's Python SDK for Gemini models, covering Interactions API, streaming, tools, structured output and multimodal input
 - [scenic](./google-research-scenic.md) — JAX vision research library that expresses data loading, model, loss, and metrics as whole composable functions rather than mutable modules
 - [h2o-3](./h2oai-h2o-3.md) — Distributed ML platform spanning AutoML, GLM, GBM, and model serving across data frames and Spark
 - [Harness²](./harness2.md) — Research framework for recursive agent harnessing that optimizes prompts, tools, memory, and orchestration while keeping model weights fixed
@@ -117,11 +131,13 @@ Before selecting a framework:
 - [Jina-serve](./jina-serve.md) — A cloud-native framework for building and serving multimodal AI services and pipelines as scalable microservices with gRPC/HTTP/WebSocket APIs and Kubernetes
 - [micrograd](./karpathy-micrograd.md) — Tiny scalar autograd engine plus neural-network layers with a PyTorch-shaped API, in a few hundred lines
 - [Kedro](./kedro.md) — A Python framework that applies software-engineering best practices to data science, structuring reproducible, maintainable
+- [Keras](./keras.md) — Multi-backend deep learning API that runs the same Keras 3 models on JAX, TensorFlow, PyTorch or OpenVINO
 - [kestra](./kestra-io-kestra.md) — Apache-2.0 Java orchestration platform with event-driven triggers, durable execution, and a UI for data and AI pipelines
 - [Kiln](./kiln.md) — A desktop and library toolkit to build, evaluate, and optimize AI systems, covering evals, synthetic data, fine-tuning, RAG
 - [kornia](./kornia-kornia.md) — Differentiable geometric computer-vision library of batched PyTorch operators for warps, homographies, and pose
 - [LangChain](./langchain.md) — The Python (and JS) framework that standardised LLM component interfaces — now positioned as an agent-engineering layer above LangGraph
 - [LangChain4j](./langchain4j.md) — An idiomatic Java library for building LLM applications on the JVM, with a unified API over providers and vector stores plus tool calling, MCP, agents, and RAG
+- [LangChain Go](./langchaingo.md) — Go port of LangChain providing composable LLM chains, agents, prompts, memory, tools and retrieval components
 - [LangGraph](./langgraph.md) — Graph-based framework for building stateful, durable LLM agents and workflows
 - [learn-claude-code](./learn-claude-code.md) — A from-scratch teaching build of a coding-agent harness, arguing that agency comes from training and the harness is the vehicle
 - [LightAgent](./lightagent.md) — A compact Python agent framework with hooks, durable sessions, graph memory, MCP adapters, and SQLite FTS5 retrieval
@@ -130,23 +146,30 @@ Before selecting a framework:
 - [LlamaIndex](./llamaindex.md) — Data framework for building document agents, retrieval pipelines, and production RAG systems
 - [Ludwig](./ludwig.md) — A declarative, low-code framework for building custom models and fine-tuning LLMs from a YAML config, without writing training code
 - [Mastra](./mastra.md) — TypeScript framework for building AI agents, workflows, evals, and application backends
+- [MCP Go SDK](./mcp-go-sdk.md) — Official Go SDK for MCP clients, servers, transports, OAuth helpers and Skills extension support
+- [MCP Python SDK](./mcp-python-sdk.md) — Official Python SDK for building Model Context Protocol servers and clients, with tools, resources, prompts and auth helpers
 - [MCP Reference Servers](./mcp-servers.md) — Reference implementations of Model Context Protocol servers that expose files, search, and APIs to agents
+- [MCP TypeScript SDK](./mcp-typescript-sdk.md) — Official TypeScript SDK for MCP servers and clients, with split v2 packages, Standard Schema validation and middleware adapters
 - [Metaflow](./metaflow.md) — Netflix's human-centric framework for building and managing real-life ML/AI systems, structuring workflows as DAGs with versioning, scaling to cloud
 - [MetaGPT](./metagpt.md) — Research framework encoding software-team SOPs as role-based agents that turn a one-line requirement into specs and code; last pushed January 2026
 - [Microsoft Agent Framework](./microsoft-agent-framework.md) — Microsoft framework for Python and .NET agents, workflows, and production orchestration
 - [Microsoft MCP Gateway](./microsoft-mcp-gateway.md) — Kubernetes-oriented MCP reverse proxy and control plane for stateless request routing, authorization, and server lifecycle management
 - [NNI (Neural Network Intelligence)](./microsoft-nni.md) — Microsoft's AutoML toolkit automating hyperparameter tuning, neural architecture search, and model compression across training frameworks and compute
+- [MindSpore](./mindspore.md) — Open-source deep learning framework with source-transformation autodiff and automatic parallel training for cloud, edge and device
 - [mlx](./ml-explore-mlx.md) — MIT-licensed array framework with a NumPy-like API and lazy evaluation built on Apple silicon's unified memory
 - [MMagic](./mmagic.md) — OpenMMLab's multimodal generative toolbox for AIGC, covering text-to-image, image/video super-resolution, inpainting, matting
 - [MMDetection](./mmdetection.md) — OpenMMLab's PyTorch object-detection toolbox with modular components and hundreds of reproducible detector/segmentation model implementations and pretrained
+- [MONAI](./monai.md) — PyTorch-based medical imaging AI toolkit with domain transforms, networks, losses, metrics, Model Zoo and tutorials
 - [NVIDIA NeMo](./nvidia-nemo.md) — NVIDIA's scalable generative-AI framework for building, training, and fine-tuning speech (ASR/TTS), LLM, and multimodal models with GPU-optimized pipelines
 - [NeMo-Agent-Toolkit](./nvidia-nemo-agent-toolkit.md) — NVIDIA's library for connecting LLMs to tools and data, with profiling, guardrails, and evaluation built into the agent workflow
 - [mmcv](./open-mmlab-mmcv.md) — Vision operator library and config-runner stack that the OpenMMLab detection and segmentation projects are built on
 - [OpenAI Agents SDK](./openai-agents-sdk.md) — Lightweight Python framework for OpenAI-style agents, tools, handoffs, guardrails, and tracing
+- [OpenAI Python SDK](./openai-python-sdk.md) — Official OpenAI Python library for Responses, Realtime, streaming, vision and typed API access with sync and async clients
 - [opencv](./opencv-opencv.md) — Apache-2.0 C++/Python computer-vision library covering decode, filtering, geometry, calibration, and DNN inference
 - [OpenHands](./openhands.md) — Self-hosted Agent Canvas that runs OpenHands, Claude Code, Codex or any ACP agent across local, Docker, VM and cloud backends, with Slack/GitHub automations
 - [openscience](./openscience.md) — A local-first research agent with a visible trace, real Python and R kernels, and bundled domain skills across biology and chemistry
 - [OpenShell](./openshell.md) — NVIDIA's Rust sandboxed runtime for autonomous agents, governed by declarative YAML policies for files, network, and data exfiltration
+- [Optax](./optax.md) — Composable gradient processing and optimisation library for JAX, with optimisers, schedules, losses and update transforms
 - [PaddleDetection](./paddlepaddle-paddledetection.md) — PaddlePaddle object-detection toolkit covering detection, instance segmentation, tracking, and pose
 - [PaddleNLP](./paddlepaddle-paddlenlp.md) — PaddlePaddle library of pretrained NLP and multimodal models with LLM and SLM training and serving paths
 - [PaddleSpeech](./paddlespeech.md) — An easy-to-use speech toolkit on PaddlePaddle covering streaming ASR with punctuation, streaming TTS, speaker verification, speech translation
@@ -162,6 +185,7 @@ Before selecting a framework:
 - [PyOD](./pyod.md) — A comprehensive Python library for anomaly and outlier detection with 60+ algorithms spanning classical, ensemble
 - [pyspur](./pyspur.md) — A visual playground for agentic workflows with trace capture, evals, RAG tooling, and one-click deployment as an API
 - [audio](./pytorch-audio.md) — TorchAudio's audio I/O, transforms, and metrics, covering backends, effects, and functional DSP for PyTorch pipelines
+- [PyTorch Ignite](./pytorch-ignite.md) — Lightweight PyTorch library for training and evaluation loops built around engines, events and reusable metrics
 - [vision](./pytorch-vision.md) — Torchvision's datasets, image transforms, and reference vision models built directly on torch tensors
 - [repoprompt-ce](./repoprompt-ce.md) — A native macOS app that assembles reviewable CodeMaps, file selections, and Git diffs, then hands that context to agents via MCP
 - [Rerun](./rerun.md) — Visualize, query, and stream multimodal and robotics data for AI development
@@ -183,6 +207,7 @@ Before selecting a framework:
 - [Taipy](./taipy.md) — A Python framework for turning data and AI algorithms into production-ready web applications, pairing an interactive GUI layer with a pipeline/scenario
 - [TanStack AI](./tanstack-ai.md) — Type-safe provider-agnostic TypeScript SDK for streaming chat, tool calling, agents, and multimodal apps
 - [tensorflow](./tensorflow-tensorflow.md) — Apache-2.0 tensor and autodiff framework with graph execution, distributed strategies, and the broadest export surface of any DL stack
+- [tinygrad](./tinygrad.md) — Compact Python deep learning stack with autograd, a hackable IR and compiler, and backends for many accelerators
 - [toon](./toon.md) — A compact serialization of the JSON data model using CSV-style tabular rows, with a spec, TypeScript SDK, CLI, and benchmarks
 - [txtai](./txtai.md) — All-in-one framework for semantic search, LLM orchestration, embeddings, and workflows
 - [Ultralytics YOLO](./ultralytics.md) — The YOLO family framework — train, validate, and deploy real-time detection, segmentation, pose, and classification models with a three-line API
