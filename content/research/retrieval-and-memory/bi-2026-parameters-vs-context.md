@@ -33,8 +33,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2503.15888 on 2026-12-26 (title, authors, abstract). ICLR 2026 venue per OpenAlex record; code https://github.com/byronBBL/CK-PLUG resolved via ungh.cc on 2026-12-26. Abstract-level check only.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2503.15888 abs/HTML, ICLR 2026 record, code https://github.com/byronBBL/CK-PLUG. Independent: OpenAlex https://openalex.org/W4415287470 (73 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

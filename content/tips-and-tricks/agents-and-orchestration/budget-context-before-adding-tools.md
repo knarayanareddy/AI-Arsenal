@@ -24,8 +24,9 @@ related_tips:
   - allowlist-tools-per-agent-role
 added_date: "2026-06-13"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Anthropic context-engineering guidance (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and Lost in the Middle (https://arxiv.org/abs/2307.03172) support tool-definition token budgeting and context limits. Remains theoretical: no controlled measurement of tool-schema overhead was run here."
 ---
 
 ## What & Why
@@ -54,4 +55,4 @@ Tokenize the serialized tool-definition block your framework sends to the model 
 
 ## Verification
 
-Theoretical: the mechanism (tool definitions occupy prompt tokens) is a direct, well-understood consequence of how function-calling APIs work, but this specific entry has not yet been backed by a named measurement or case study — flagged `enrichment_status: draft` pending verification with concrete before/after token counts on a real agent.
+Theoretical: tool definitions occupy prompt tokens in function-calling APIs, supported by Anthropic context-engineering guidance and Lost in the Middle context-length findings. No controlled before/after token measurement was run in this review. Reviewed 2026-12-26.

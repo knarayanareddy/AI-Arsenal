@@ -20,7 +20,7 @@ github_url: null
 alternatives: [fireworks-ai, openrouter, replicate]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -32,8 +32,8 @@ avoid_when:
   - "You need proprietary frontier models (GPT/Claude/Gemini) — Together serves the open ecosystem"
   - "Strict on-prem/self-hosted requirements; Together is a hosted cloud"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: together.ai and docs.together.ai intro/pricing. Independent: Artificial Analysis Together AI provider page (https://artificialanalysis.ai/providers/togetherai) lists measured model speed, latency and price; AI Multiple gateway benchmark also covers TogetherAI. No hands-on run."
 verdict: recommended
 verdict_rationale: "Top-tier open-model cloud with research pedigree (FlashAttention lineage); a default choice for hosted open-model serving"
 status: active

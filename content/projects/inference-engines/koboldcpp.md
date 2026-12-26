@@ -39,15 +39,15 @@ downstream_consumers: []
 alternatives: [llama-cpp, localai, ollama]
 integrates_with: [llama-cpp]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (12,631 stars; pushed 2026-12-25) on 2026-12-26. README covers supported platforms, the GGUF workflow, the bundled UI, and multimodal features; no binary was downloaded or run."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/README (AGPL-3.0; 12,631 stars; pushed 2026-12-25) and Brethof Linux review (https://brethof.ai/reviews/koboldcpp). Confirms single-file GGUF runner, bundled KoboldAI Lite UI and multimodal features; reviewer measured ~38 tok/s but found PDF handling and default network exposure limits. No local run."
 ---
 
 ## Overview

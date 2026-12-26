@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 5000
+citation_count_approx: 17269
 
 tldr: "Introduced Codex (the model behind GitHub Copilot) and HumanEval with the pass@k metric — establishing execution-based functional correctness, not text similarity, as the way to evaluate code generation"
 key_contribution: "Two exports that outlived the model: HumanEval, 164 hand-written programming problems evaluated by running unit tests, and the unbiased pass@k estimator — replacing BLEU-style text matching with 'does the code actually work' as the field's code-eval standard"
@@ -33,9 +33,10 @@ tags:
   - "code-gen"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2107.03374 abstract and OpenAI HumanEval repo https://github.com/openai/human-eval checked; independent OpenAlex record https://openalex.org/W3177813494 reports 17,269 citations. HumanEval is widely reused in independent evaluation harnesses; no hands-on run."
 ---
 
 ## Overview

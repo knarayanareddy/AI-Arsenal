@@ -50,12 +50,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (8,577), licence (Apache-2.0) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Isolation, platform, proxy, and preview-status claims come from the README; no sandboxed process was run. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs (8,577 stars, last commit 2026-12-23, Apache-2.0). Independent: Kartikay Dhar test (https://www.kartikaydhar.com/blog/sandbox-runtime-srt-tested) confirms default read exposure and strict config denials. No sandboxed process was run here."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

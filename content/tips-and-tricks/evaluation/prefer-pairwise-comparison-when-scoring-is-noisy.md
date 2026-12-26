@@ -25,8 +25,9 @@ related_tips:
   - validate-llm-judges-against-human-labels
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. MT-Bench and Chatbot Arena (https://arxiv.org/abs/2306.05685) document LLM-judge position, verbosity and self-enhancement biases and pairwise preference evaluation; randomized order and win rates are reasonable. Community-reported; no production benchmark."
 ---
 
 ## What & Why

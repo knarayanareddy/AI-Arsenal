@@ -20,9 +20,9 @@ github_url: "https://github.com/Mesh-LLM/mesh-llm"
 alternatives: []
 integrates_with: []
 added_date: "2026-10-10"
-last_reviewed: "2026-10-10"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: "Interesting answer to a real constraint — no single machine fits the model — but WAN latency limits what splitting a generation across peers can achieve"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "The workload has a latency target, since spanning a decode step across a wide-area link adds per-token delay"
   - "Nodes are untrusted third parties, which turns a peer mesh into an adversarial input problem"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Claims taken from repository documentation; peer compute sharing over public networks was not exercised, and the project's protocol is still changing."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/Mesh-LLM/mesh-llm docs. Independent: AIFoss Mesh LLM review (https://aifoss.dev/blog/mesh-llm-iroh-p2p-distributed-inference-guide-2026) confirms iroh P2P pooling of mixed GPUs and notes experimental, no-SLA status. No hands-on benchmark."
 buzz_sources: []
 ---
 
@@ -104,4 +104,4 @@ Confine a mesh to one broadcast domain or a private network with low, predictabl
 
 ## Buzz & Reception
 
-Interest is concentrated in decentralised-inference circles; no independent production deployment report is recorded here, and public-mesh performance claims are hard to verify. The measurement that decides fitness is split-node token latency on your own network.
+Interest is concentrated in decentralised-inference circles; AIFoss's independent review covers two-node setup and notes the experimental status, while public-mesh performance claims remain hard to verify. The measurement that decides fitness is split-node token latency on your own network.

@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [swe-bench, swe-bench-pro, swe-bench-live, multi-swe-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub SWE-rebench/SWE-bench-fork, Hugging Face dataset cards, swe-rebench.com/leaderboard and arXiv:2505.20411 (21,000+ Python tasks, 3,400+ repos, time-windowed evaluation). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: SWE-rebench/SWE-bench-fork, Hugging Face datasets, swe-rebench.com/leaderboard, arXiv:2505.20411 (21,000+ Python tasks, rolling windows). Independent: Auto Benchmark Audit (https://autobenchaudit.com/benchmark/swe_bench_fork) reports 49 major findings in docs and reproducibility. No hands-on run."
 tags: [evaluation, code-gen, agents, benchmark]
 ---
 

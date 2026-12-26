@@ -33,8 +33,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2605.16282 (abstract, conclusions, broader impact) on 2026-12-26. Full HTML checked; no public code repository for the metadata and codings was linked in the arXiv record."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2605.16282 (abstract, conclusions, broader impact) on 2026-12-26. Full HTML checked; no public code repository for the metadata and codings was linked in the arXiv record. Independent: OpenAlex record https://openalex.org/W7161719727 lists 24 citations; title matched."
 ---
 
 ## Overview

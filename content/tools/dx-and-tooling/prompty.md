@@ -33,7 +33,7 @@ alternatives:
 - dspy
 integrates_with: []
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -51,9 +51,8 @@ avoid_when:
 - You require provider-neutral semantics for every advanced feature; adapter behavior
   still follows the selected provider
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/microsoft/prompty and PyPI/npm packages. MIT; 1,290 stars; pushed 2026-12-26; .prompty YAML+Markdown format, Python/TypeScript runtimes, VS Code extension. Independent: InfoWorld guide (https://www.infoworld.com/article/3477435/build-and-manage-llm-prompts-with-prompty.html). No hands-on test."
 verdict: solid-choice
 verdict_rationale: A concrete prompt-file format and multi-language runtime for teams
   that need portability and debuggability

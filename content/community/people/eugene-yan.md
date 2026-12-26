@@ -15,9 +15,10 @@ channels:
     url: https://github.com/eugeneyan
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: eugeneyan.com writing index plus DataTalks.Club guest profile (https://datatalks.club/people/eugeneyan.html) confirmed applied ML writing on production systems, retrieval, agents and evaluation."
 ---
 
 ## Overview

@@ -25,8 +25,9 @@ related_tips:
   - version-your-eval-datasets
 added_date: "2026-07-07"
 added_by: maintainer
-last_reviewed: "2026-07-07"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against Together AI's fine-tune vs prompt guide (https://docs.together.ai/learn/finetune-vs-prompt) and OpenAI's model optimization guide (https://developers.openai.com/api/docs/guides/model-optimization). Both recommend a strong prompt-only baseline before fine-tuning; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

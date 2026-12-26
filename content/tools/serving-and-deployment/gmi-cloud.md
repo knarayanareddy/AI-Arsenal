@@ -32,7 +32,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Dedicated NVIDIA GPU cloud with an OpenAI-compatible multimodal API; suitable when you need GPU clusters and hosted endpoints, though larger deals require sales contact.
 status: active
@@ -47,8 +47,8 @@ avoid_when:
   - You want a free tier or small self-serve prototype credits; GMI is oriented to dedicated GPU capacity and enterprise workloads.
   - You need a fully self-hosted or multi-cloud-neutral platform with fully published pricing for every capacity tier.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: gmicloud.ai/pricing and docs.gmicloud.ai. GPU pricing: H100 from $2.60/GPU-hr, H200 $3.20, B200 $5.00, GB200 $8.00. Docs list OpenAI-compatible inference API, serverless and dedicated endpoints for chat/vision/image/video/audio, managed Kubernetes, container instances, bare-metal servers, visual workflows. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: gmicloud.ai/pricing and docs.gmicloud.ai. Independent: ClusterMAX GMI review (https://www.clustermax.ai/cloudreview/gmi) rates GMI Bronze and reports Slurm/self-service and shared-storage gaps. H100 from $2.60/GPU-hr; inference API, Kubernetes, bare metal. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -128,4 +128,4 @@ Choose a model from the catalogue and send a request. For GPU compute, create a 
 
 ## Buzz & Reception
 
-GMI Cloud publishes GPU pricing and docs, but no independent benchmark or third-party review was verified for this draft on 2026-12-26.
+GMI Cloud publishes GPU pricing and docs; ClusterMAX's independent review rates GMI Bronze and reports Slurm and storage gaps. No hands-on test was run here.

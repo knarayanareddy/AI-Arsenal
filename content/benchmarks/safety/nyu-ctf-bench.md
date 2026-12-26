@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [cybench, cybergym, cve-bench, bountybench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub README, project site, HF-compatible nyuctf package docs and NeurIPS 2024 paper record. Confirmed 200 test, 55 dev, six categories and Docker setup. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against GitHub README, project site, HF-compatible nyuctf package docs and NeurIPS 2024 paper record. Confirmed 200 test, 55 dev, six categories and Docker setup. Independent OpenAlex citation record (247 citations): https://openalex.org/W7103749693. No run."
 tags: [evaluation, security, agents, tool-use]
 ---
 

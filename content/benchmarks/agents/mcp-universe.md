@@ -41,8 +41,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [bfcl, appworld, tau2-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the official leaderboard site, GitHub repository and arXiv:2508.14704 (231 tasks, six domains, 11 MCP servers; SR, evaluator score, steps). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: MCP-Universe leaderboard site, SalesforceAIResearch/MCP-Universe, arXiv:2508.14704 (231 tasks, six domains, 11 MCP servers). Independent: Digital Applied comparison (https://digitalapplied.com/blog/tool-calling-benchmarks-explained-bfcl-tau-mcp) confirms scope and live-environment caveats. No hands-on run."
 tags: [evaluation, agents, tool-use, mcp, benchmark]
 ---
 

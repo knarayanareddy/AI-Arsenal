@@ -34,8 +34,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2507.20526 (abstract, section 5 conclusion, HTML appendix headings) on 2026-12-26. Full HTML checked; no ART benchmark code URL was linked in the arXiv record."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2507.20526 abs/HTML. Independent: OpenAlex https://openalex.org/W7197037656 (62 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

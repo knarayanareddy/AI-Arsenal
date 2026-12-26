@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [mastra, vercel-ai-sdk, openai-agents-sdk]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 6,327 stars, pushed 2026-12-25, MIT, TypeScript; docs reachable. README checked for Durable Objects, callable RPC, scheduling, WebSockets, MCP, workflows, code mode and packages. No Worker deploy or local run tested."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (6,327 stars, pushed 2026-12-25, MIT), README and Cloudflare docs: Durable Objects, RPC, scheduling, WebSockets, MCP, workflows. Independent: Agentic Weekly review (https://theagenticweekly.com/tools/cloudflare-agents) notes durable state and frequent breaking changes. No Worker deploy run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

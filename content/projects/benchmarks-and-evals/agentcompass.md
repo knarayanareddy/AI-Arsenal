@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [harbor, inspect-evals, terminal-bench]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, ungh metadata (244 stars; pushed 2026-12-25), and arXiv paper link on 2026-12-26. Verified docs at agent-compass.mintlify.app. README covers composable architecture, 50+ benchmarks, 10+ harnesses, sandbox modes, quick start, and PyPI release; no evaluation was run."
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: open-compass/AgentCompass README, docs and arXiv:2607.13705; composable benchmark/harness/environment design and 50+ benchmarks confirmed. Independent: AI Weekly alert (https://aiweekly.co/alerts/agentcompass-unifies-20-agent-benchmarks-under-one-runtime) confirms modular design and scope. No evaluation was run; metadata via ungh 2026-12-26."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

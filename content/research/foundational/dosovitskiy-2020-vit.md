@@ -33,9 +33,10 @@ tags:
   - multimodal
   - transformers
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2010.11929 and official Google code; independent OpenAlex record confirms 74846 citing works (https://openalex.org/W3094502228). Patch-based ViT claims match the paper."
 ---
 
 ## Overview

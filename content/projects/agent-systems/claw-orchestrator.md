@@ -53,12 +53,12 @@ alternatives:
   - agensh
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (679), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Engine compatibility, API, and check-gate claims come from the README; no run was performed. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26. Official: README, npm package and commits feed (679 stars; MIT; last commit 2026-12-24). Independent: dosa.dev review (https://ai.dosa.dev/tools/claw-orchestrator) calls it an ambitious open control plane for heterogeneous coding agents, not a managed SaaS. No run performed.'
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

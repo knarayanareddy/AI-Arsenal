@@ -25,8 +25,9 @@ related_tips:
   - track-cost-per-successful-outcome
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Langfuse token/cost tracking docs and OpenAI cost-optimization guide confirm tagging calls by feature or use case enables per-feature spend breakdown; requires instrumentation. No benchmark run. https://langfuse.com/docs/observability/features/token-and-cost-tracking https://developers.openai.com/api/docs/guides/cost-optimization"
 ---
 
 ## What & Why

@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [spring-ai, semantic-kernel, langchain4j]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 4,594 stars, pushed 2026-12-26, Apache-2.0; language mix Kotlin/Java. README confirms actions, goals, conditions, dynamic planning, Spring/JVM base, template repos and MCP server mode. No Maven build or agent run tested."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (4,594 stars, pushed 2026-12-26, Apache-2.0, Kotlin/Java). Independent: InfoQ (https://www.infoq.com/news/2026/08/embabel-1) confirms GOAP planner, typed domain actions, Spring base and 1.0 GA. No Maven build or agent run tested."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

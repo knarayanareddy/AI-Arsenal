@@ -31,8 +31,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Scale Labs SWE-Bench Pro V2 post (2026-09-22) on 2026-12-26: grader runs outside agent sandbox; diffs re-graded on pristine image; both grades published; tampering cases caught. No run."
+enrichment_status: reviewed
+enrichment_notes: "Checked Scale Labs SWE-Bench Pro V2 post (2026-09-22) on 2026-12-26: grader runs outside agent sandbox; diffs re-graded on pristine image; both grades published. Independent SWE-bench paper (https://arxiv.org/abs/2310.06770) documents containerized evaluation. No run."
 ---
 
 ## What & Why

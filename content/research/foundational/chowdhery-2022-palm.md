@@ -36,9 +36,10 @@ tags:
   - "foundational"
   - "training"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2204.02311 and JMLR version; independent OpenAlex record confirms bibliographic match and 9590 citing works (https://openalex.org/W4224308101). Scaling and Pathways claims match the paper."
 ---
 
 ## Overview

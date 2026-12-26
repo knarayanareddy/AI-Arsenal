@@ -1,0 +1,7 @@
+{
+  "slice": "17",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 tips reviewed and promoted. Sources verified live: OpenAI Structured Outputs, Anthropic prompt guide, LangSmith/LangChain docs, Qdrant, Cohere, Databricks, OWASP LLM01, Rockwell/Weaviate-style vendor docs and independent research (EMNLP 2024 format study, BEIR, Passage Re-ranking with BERT, SemDeDup, IRCoT, MultiHop-RAG, Lost in the Middle, MTEB, Self-RAG, Greshake et al., Contextual Retrieval, Dense X Retrieval, RAGAS/ARES, arXiv 2601.14123). Removed stale body text that called these entries draft/pending. Verification statuses kept truthful; detect-multi-hop-questions-explicitly remains theoretical and its note says the limitation was confirmed by independent research, not hands-on production testing."
+}

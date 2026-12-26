@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [context7, gpt-engineer, openhands, sglang]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 606
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: mistral-vibe
@@ -53,7 +53,7 @@ ecosystem_role:
   - "Terminal alternative for delegated repository work and voice interaction"
 best_for: ["You want a terminal coding agent from a model vendor so the default model and the agent harness are developed and versioned together rather than assembled from parts.", "You are running a parallel job — migrations, refactors, test sweeps — and want the agent to delegate chunks to subagents through the task tool instead of blocking on one sequential loop.", "You want to bring your own external tools, because MCP server configuration and a skills system for custom slash commands are both first-class in the README."]
 avoid_if: ["You need to work offline, because the agent is powered by Mistral's hosted models and the install path assumes an API key rather than pointing at a local server.", "You are on Windows and want first-class support, because the README states plainly that it works there but that UNIX environments are officially supported and targeted.", "You need to read or modify files outside the project, because the trust-folder system exists precisely to keep the agent inside directories you have granted."]
-enrichment_notes: "The CLI is an active open-source project, but coding-agent quality and tool permissions remain model- and repository-dependent. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: repo, docs and Mistral site (5,622 stars; Apache-2.0 CLI). Independent: Useful AI review digest (https://usefulai.com/tools/mistral-vibe/reviews) reports mixed reviews: fine for scoped fixes but behind Claude Code on architecture, speed and quality. No hands-on run."
 ---
 
 ## Overview

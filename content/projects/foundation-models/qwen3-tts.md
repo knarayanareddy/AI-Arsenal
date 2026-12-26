@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [vllm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 2577
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: qwen3-tts
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - "You need strict speaker-consent and provenance controls not supplied by the model"
   - "Your product cannot provision GPU inference or review generated speech"
-enrichment_notes: "Verified against the cached README and GitHub metadata; model quality and voice similarity claims remain workload-dependent. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: QwenLM/Qwen3-TTS repo and HF collection. Independent: TextToLab review (https://texttolab.com/blog/qwen3-tts-review) compares 1.7B/0.6B quality; OrcaBot benchmark (https://orcabot.com/benchmarks/open-weight-tts) reports 6% WER and 0.74x RTF for 0.6B. Quality is workload-dependent; no hands-on run."
 ---
 
 ## Overview

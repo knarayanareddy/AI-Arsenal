@@ -32,8 +32,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Checked 2026-12-26: arXiv:2608.28444 metadata and abstract via arXiv API; abs page HTTP 200. Abstract-level check only; no full paper or hands-on test. No code repository linked in the arXiv metadata.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv:2608.28444 metadata and abstract via arXiv API; abs page HTTP 200. Abstract and metadata checked; no full paper or hands-on test. No code repository linked in the arXiv metadata. Independent: OpenAlex record https://openalex.org/W7204843739 lists 10 citations; title matched."
 ---
 
 ## Overview

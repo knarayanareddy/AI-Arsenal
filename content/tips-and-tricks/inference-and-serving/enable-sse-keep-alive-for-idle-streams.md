@@ -27,9 +27,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/stable/cli/serve"
-enrichment_notes: "Checked vLLM serve CLI reference (2026-12-26): --sse-keep-alive-interval sends SSE comment lines during idle streaming responses; default 0 disables. No hands-on proxy test."
+enrichment_notes: "Checked vLLM serve CLI reference on 2026-12-26: --sse-keep-alive-interval sends SSE comment lines during idle streaming responses; default 0 disables. Independent MDN Server-Sent Events guide (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) covers comments and heartbeats. No hands-on proxy test."
 ---
 
 ## What & Why

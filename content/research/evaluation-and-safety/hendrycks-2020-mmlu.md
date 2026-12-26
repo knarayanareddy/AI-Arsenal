@@ -35,9 +35,10 @@ tags:
   - "llm"
   - "research"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2009.03300 abstract checked via arXiv API; Hendrycks test repo is live. Independent OpenAlex record https://openalex.org/W3083410900 reports 6,988 citations. Confirmed MMLU scope and widespread reuse in evaluation harnesses; no hands-on run."
 ---
 
 ## Overview

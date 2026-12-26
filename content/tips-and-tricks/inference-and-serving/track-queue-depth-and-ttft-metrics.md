@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/latest/design/metrics.html"
-enrichment_notes: "Checked vLLM Metrics design page (2026-12-26): TTFT and inter-token latency histograms, waiting/running gauges, kv-cache usage and Prometheus Grafana queries. No live Prometheus test."
+enrichment_notes: "Checked 2026-12-26: vLLM Metrics design page and Prometheus histogram docs (https://prometheus.io/docs/practices/histograms/): TTFT and inter-token latency histograms, waiting/running gauges, KV-cache usage; histogram quantiles approximate. No live Prometheus test."
 ---
 
 ## What & Why

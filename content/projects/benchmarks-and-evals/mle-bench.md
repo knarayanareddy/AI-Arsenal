@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [swe-bench-swe-bench, harbor, terminal-bench]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license file, ungh metadata (1,829 stars; pushed 2026-12-22), and arXiv link on 2026-12-26. README covers the 75 Kaggle competitions, grading, low-complexity split size, leaderboard pause, and setup; no benchmark run was performed."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against openai/mle-bench README, license, arXiv:2410.07095 and GitHub metadata (1,829 stars; push 2026-12-22). Independent: DeepLearning.AI The Batch coverage https://www.deeplearning.ai/the-batch/openais-mle-bench-tests-ai-coding-agents; no benchmark run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

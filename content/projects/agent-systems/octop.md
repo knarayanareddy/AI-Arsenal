@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [openclaw, librechat, astrbot]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, PyPI page and GitHub metadata via ungh.cc: 14,050 stars, MIT, push 2026-12-26, Python. No hands-on install."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README, PyPI and ungh.cc metadata (14,050 stars; MIT; push 2026-12-26). Independent: Wavect review (https://wavect.io/blog/tencent-octop-ai-assistant-review) calls it a broad self-hosted starting point but warns builds are beta and maintenance is not free. No hands-on install."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

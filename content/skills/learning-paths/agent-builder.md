@@ -11,10 +11,11 @@ tags:
   - memory
 related_entries: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary guidance: Anthropic, Building Effective Agents (https://www.anthropic.com/engineering/building-effective-agents). Independent survey: LLM-Based Agents survey (https://arxiv.org/abs/2308.11472). Confirmed workflow patterns, tool use, memory and evaluation progression; no course completion."
 ---
 
 ## Overview
@@ -78,5 +79,5 @@ Agent building is a control-systems problem. The learning order is tools → sta
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-06-14 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*
 

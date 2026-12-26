@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [tinygrad, candle, jax-ml-jax]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 16,514 stars, pushed 2026-12-25, Rust, MIT/Apache-2.0. README confirms CubeCL backends, Flex CPU/no_std, burn-onnx, burn-store, autodiff/fusion, LibTorch removal in 0.22 and active breaking changes. No cargo build run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub API (16,514 stars, pushed 2026-12-25, MIT/Apache-2.0) and docs; README confirms CubeCL backends, Flex, burn-onnx/store, 0.22 LibTorch removal. Independent: Wren Learns Rust (https://wrenlearnsrust.com/posts/2026-03-18-burn-rust-deep-learning-0-20.html) reviews 0.20. No cargo build."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

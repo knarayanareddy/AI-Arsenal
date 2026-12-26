@@ -34,13 +34,13 @@ recommended_usage:
   - "Use tau2-bench to test policy adherence, tool state changes, and reliability under repeated trials in a tool-using assistant"
   - "Report domain, release version, trial count, and pass^k rather than a single pass@1 headline"
   - "Inspect failures where the user simulator and agent both modify state; these often reveal coordination and authorization gaps"
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [tau-bench, bfcl, appworld, gaia2]
-enrichment_status: draft
-enrichment_notes: "Verified against the sierra-research/tau2-bench repository and taubench.com on 2026-12-25; checked independent third-party sources: tomrochette evaluation review (updated 2026-12-23) and arXiv:2607.02577 validity audit. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: sierra-research/tau2-bench repo and taubench.com. Independent: tomrochette evaluation review (https://money.tomrochette.com/agents/evaluation-review/tau2-bench) and validity audit arXiv:2607.02577 report evaluator and prompt-sensitivity issues. No hands-on run."
 tags: [evaluation, agents, tool-use, benchmark]
 ---
 

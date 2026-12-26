@@ -28,7 +28,7 @@ alternatives:
   - playwright
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -44,7 +44,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked official GitHub/docs and Wikipedia overview (https://en.wikipedia.org/wiki/Puppeteer_%28software%29). Confirms Node.js Chrome/Chromium automation, CDP control, and absence of first-class Firefox/WebKit support compared with Playwright."
 ---
 
 > **TL;DR:** Puppeteer, for the web-scraping job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.

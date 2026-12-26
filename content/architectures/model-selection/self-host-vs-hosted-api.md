@@ -68,7 +68,7 @@ decision_tree: |
       Ops -->|"Yes"| SelfHost["Self-host open weights — amortized cost + control win here"]
 
 confidence: "context-dependent"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Hosted model API"
@@ -98,10 +98,10 @@ common_mistakes:
   - "Underestimating the open-vs-frontier quality gap for the specific task: open weights are excellent and closing fast, but the decision should be made against a task-specific eval, not a general leaderboard, before betting the product on them."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -150,6 +150,7 @@ Once self-hosting is chosen, [choose-serving-stack](../serving-patterns/choose-s
 - [Ollama](../../projects/inference-engines/ollama.md)
 - [Together AI](../../tools/model-layer/together-ai.md)
 - [OpenRouter](../../tools/model-layer/openrouter.md)
+- [vLLM documentation](https://docs.vllm.ai/)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

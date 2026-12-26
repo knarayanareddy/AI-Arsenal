@@ -20,9 +20,9 @@ github_url: "https://github.com/gpustack/gpustack"
 alternatives: [mooncake]
 integrates_with: []
 added_date: "2026-10-24"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Sits between raw Kubernetes GPU operators and a full cloud control plane: hardware discovery, engine flags and an OpenAI-compatible endpoint without writing scheduler CRDs"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "Kubernetes with a GPU operator and a GitOps pipeline is already the standard, so a second control plane duplicates the model"
   - "The job is distributed training or non-LLM batch compute, which the engine integration does not target"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Architecture summarised from project documentation; multi-vendor behaviour across CUDA, ROCm and Ascend was not tested on hardware here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/gpustack/gpustack docs. Independent: DEV production report (https://dev.to/dave_mille/gpustack-with-vllm-in-production-pinning-kv-cache-before-the-oom-finds-you-84m) confirms multi-node scheduling works but records OOM and throughput-decay pitfalls from default max-model-len. No hands-on run."
 buzz_sources: []
 ---
 
@@ -106,4 +106,4 @@ Treat the server as tier-one: run it with a backed-up database, put it behind yo
 
 ## Buzz & Reception
 
-Attention comes from repository activity and from teams operating mixed-vendor clusters; no independent benchmark of its scheduling under contention is recorded here. The number to measure is model cold-start time on your shared storage, which decides whether autoscaling is useful or merely noisy.
+Attention comes from repository activity and from teams operating mixed-vendor clusters; a DEV production report documents a four-node mixed-GPU deployment and its OOM/throughput pitfalls. The number to measure is model cold-start time on your shared storage, which decides whether autoscaling is useful or merely noisy.

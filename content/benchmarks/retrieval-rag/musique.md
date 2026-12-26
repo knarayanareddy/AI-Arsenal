@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [hotpotqa, multihop-rag, frames, natural-questions]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the MuSiQue GitHub README and evaluation script, TACL 2022 metadata, arXiv:2108.00573, and evaluation command examples. Checked repository, paper, and dataset-packaging URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the MuSiQue GitHub README and evaluation script, TACL 2022 metadata, arXiv:2108.00573, and evaluation command examples. Checked repository, paper, and dataset-packaging URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/musique)."
 tags: [evaluation, rag, retrieval, llm, benchmark]
 ---
 

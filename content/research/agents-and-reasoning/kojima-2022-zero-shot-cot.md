@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 6000
+citation_count_approx: 10923
 
 tldr: "Appending the single trigger phrase 'Let's think step by step' elicits chain-of-thought reasoning zero-shot — no exemplars needed — showing that reasoning behavior in LLMs is latent and can be unlocked by prompt format alone"
 key_contribution: "Demonstrated that chain-of-thought reasoning does not require few-shot exemplars: a two-stage prompt (reasoning trigger, then answer extraction) lifts InstructGPT from 17.7% to 78.7% on MultiArith zero-shot, establishing that CoT is a decodable latent capability rather than in-context imitation"
@@ -34,9 +34,10 @@ tags:
   - "research"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2205.11916 and code https://github.com/kojima-takeshi188/zero_shot_cot checked. Independent: OpenAlex W7133231369 (https://openalex.org/W7133231369) records 10,923 citations; Let's think step by step prompt and benchmark gains confirmed. No maintainer run."
 ---
 
 ## Overview
@@ -85,4 +86,4 @@ Companion to `wei-2022-chain-of-thought` (agents-and-reasoning/) — few-shot an
 - [Code](https://github.com/kojima-takeshi188/zero_shot_cot)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

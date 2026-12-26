@@ -20,7 +20,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-02'
-last_reviewed: '2026-11-02'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: best-in-class
 verdict_rationale: SGLang delivers top-tier throughput and low latency for complex LLM and VLM workloads by pioneering automatic KV cache reuse across requests via RadixAttention, co-designing the programming…
@@ -34,7 +34,9 @@ avoid_when:
   - Hosting lightweight edge models on CPU-only infrastructure, deploying simple single-turn models where standard vLLM or Hugging Face TGI setups are already integrated, or operating in environments without modern NVIDIA or AMD GPU hardware support.
 github_url: https://github.com/sgl-project/sglang
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official sgl-project/sglang repo and docs.sglang.ai (Apache-2.0, 40,229 stars, pushed 2026-12-26). Independent Zhongzhu Zhou review (https://www.zhongzhuzhou.org/blog/2026-05-21-sglang-technical-review-en) confirms RadixAttention prefix reuse and Chatbot Arena cache-hit evidence. No hands-on test."
+reviewed_by: ai-assisted
 corresponding_project_entry: sglang
 ---
 

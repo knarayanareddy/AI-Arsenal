@@ -27,9 +27,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/stable/cli/serve"
-enrichment_notes: "Checked vLLM serve CLI reference (2026-12-26): --served-model-name defaults to --model, accepts several names, first name used in responses and metrics. No hands-on run."
+enrichment_notes: "Checked 2026-12-26: vLLM CLI docs (--served-model-name defaults to --model; multiple aliases; first used in responses/metrics). Independent vLLM forum thread (https://discuss.vllm.ai/t/served-model-name-and-model/2277) confirms it remains the way to set API-visible names. No local API test."
 ---
 
 ## What & Why

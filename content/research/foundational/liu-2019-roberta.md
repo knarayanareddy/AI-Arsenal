@@ -33,9 +33,10 @@ tags:
   - transformers
   - foundational
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 1907.11692 and fairseq code; independent OpenAlex record confirms 44728 citing works (https://openalex.org/W2965373594). Training-recipe and benchmark claims match the paper."
 ---
 
 ## Overview

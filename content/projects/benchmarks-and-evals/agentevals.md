@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [openevals, agentcompass, inspect-evals]
 integrates_with: [openevals, langgraph]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (777 stars; pushed 2026-12-14) on 2026-12-26. README covers trajectory matching modes, LLM-as-judge, graph trajectories, and Python/TypeScript installation; no evaluator run was executed."
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: langchain-ai/agentevals README; trajectory match modes, LLM-as-judge, graph trajectories and Python/TypeScript packages confirmed (MIT, 777 stars). Independent: AIToolMaps overview (https://aitoolmaps.com/open-source/langchain-ai-agentevals) confirms scope and limits vs openevals. No evaluator run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

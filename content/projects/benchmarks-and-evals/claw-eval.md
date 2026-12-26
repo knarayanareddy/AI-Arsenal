@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [agentcompass, harbor, inspect-evals]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, ungh metadata (979 stars; pushed 2026-12-26; rechecked via GitHub API), arXiv link, and dataset links on 2026-12-26. Verified docs at claw-eval.github.io. README covers 300 tasks, 2,159 rubrics, nine categories, Pass^3 rules, grader models, and quick start; no evaluation was run."
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: claw-eval/claw-eval README, site, arXiv:2604.06132 and dataset; 300 tasks, 2,159 rubrics, nine categories and Pass^3 confirmed. Independent: AlphaSignal summary (https://alphasignal.ai/paper/claw-eval-catches-44-of-safety-violations-that-standard-ai-benchmarks-miss) confirms findings and scope. No evaluation run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

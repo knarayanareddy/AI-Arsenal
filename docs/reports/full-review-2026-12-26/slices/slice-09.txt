@@ -1,0 +1,21 @@
+# slice-09 (no-notes, 20 files)
+content/research/training-and-alignment/liang-2026-mipi.md
+content/research/training-and-alignment/meng-2024-simpo.md
+content/research/training-and-alignment/schulman-2017-ppo.md
+content/research/training-and-alignment/shao-2024-deepseekmath.md
+content/research/training-and-alignment/wei-2021-flan.md
+content/research/training-and-alignment/yang-2024-qwen25-math.md
+content/research/training-and-alignment/yuan-2024-self-rewarding.md
+content/research/weekly-arxiv-picks.md
+content/skills/agent-skills/agent-skills-ecosystem.md
+content/skills/agent-skills/agent-skills-overview.md
+content/skills/applied/agent-design.md
+content/skills/applied/building-rag-systems.md
+content/skills/applied/context-engineering.md
+content/skills/applied/evals-in-production.md
+content/skills/applied/llm-observability.md
+content/skills/applied/structured-output-and-tool-use.md
+content/skills/by-role/agent-builder-role.md
+content/skills/by-role/ai-engineer-role.md
+content/skills/by-role/llm-researcher-role.md
+content/skills/by-role/ml-engineer-role.md

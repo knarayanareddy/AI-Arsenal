@@ -25,7 +25,7 @@ practical_applicability: high
 reproduction_status: no-code
 result_status: current
 has_code: true
-citation_count_approx: 3000
+citation_count_approx: 10254
 
 tldr: "The standard map of the RAG landscape: organizes the field into Naive, Advanced, and Modular RAG paradigms and systematizes retrieval, generation, and augmentation techniques — the orientation document for anyone building retrieval systems"
 key_contribution: "Established the Naive → Advanced → Modular RAG progression as the field's shared taxonomy, decomposing the space into pre-retrieval (query rewriting, routing), retrieval (embedding choice, chunking), post-retrieval (reranking, compression), and generation stages, plus an evaluation-framework synthesis"
@@ -38,9 +38,10 @@ tags:
   - "retrieval"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2312.10997 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W4389984066 reports 10,254 citations. Confirmed Naive/Advanced/Modular RAG survey scope and RAG-Survey repo; abstract-level check only."
 ---
 
 ## Overview
@@ -89,4 +90,4 @@ The map for the territory this catalog covers in depth: `lewis-2020-rag` (founda
 - [Code](https://github.com/Tongji-KGLLM/RAG-Survey)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by @maintainer; metadata checked via arXiv and OpenAlex.*

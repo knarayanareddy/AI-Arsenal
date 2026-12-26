@@ -34,9 +34,9 @@ integrates_with:
   - pydantic-ai-tool
   - prefect
 added_date: '2026-12-26'
-last_reviewed: '2026-12-26'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Ergonomic typed extraction and task API for Python teams already using Pydantic AI; younger than Instructor and its API is still evolving."
 status: active
@@ -51,8 +51,8 @@ avoid_when:
   - "You need a non-Python stack or cannot add Pydantic as a core dependency."
   - "You need durable workflow guarantees across services; use a workflow engine such as Prefect or Temporal rather than a library-level task runner."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified github.com/PrefectHQ/marvin README, askmarvin.ai docs, LICENSE (Apache-2.0), and ungh.cc stats on 2026-12-26 (6,227 stars, push 2026-12-23); Python 3.11+ and Pydantic AI dependency. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: PrefectHQ/marvin README, askmarvin.ai docs, Apache-2.0 LICENSE, ungh.cc stats (6,227 stars, push 2026-12-23). Independent: tomrochette.com Marvin analysis (https://www.tomrochette.com/agents/hybrid-execution/marvin) confirms the typed extraction and task API. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---

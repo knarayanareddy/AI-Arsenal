@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [agentdojo, agentharm]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against arXiv 2506.15740, Anthropic research post, GitHub README (5/17 split) and ControlArena setting page. Confirmed threshold 80 and run command. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against arXiv 2506.15740, Anthropic research post, GitHub README (5/17 split) and ControlArena setting page. Confirmed threshold 80 and run command. Independent OpenAlex citation record (188 citations): https://openalex.org/W4417536798. No run."
 tags: [evaluation, security, agents, tool-use]
 ---
 

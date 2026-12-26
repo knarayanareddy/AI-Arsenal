@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [ray]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 104
 trending_score: 23
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: daft
@@ -54,7 +54,7 @@ ecosystem_role:
   - A dataframe/dataflow engine for multimodal AI preparation, UDF execution, and distributed data processing.
 best_for: ["You are building an ETL or scoring pipeline over a mix of structured records and media files, because Daft processes images, audio, video and embeddings alongside structured data in one framework.", "You want inference to run inside your data pipeline rather than as a separate batch job, because prompts, embedding generation and classification are built-in operations using OpenAI, Transformers or a custom model.", "You are in Python and want distributed execution without a JVM, since Daft is Python at the API and Rust under the hood, scaling to Ray or Kubernetes."]
 avoid_if: ["Your workload is purely relational SQL analytics, because Daft is built for AI and multimodal data rather than as a SQL engine replacement.", "You cannot add a dependency that shells into Rust binaries, because the performance story depends on the compiled engine rather than being a pure-Python library.", "You need a fully mature production history across many distributed deployments, because the project is young and its scaling story is built on Ray or Kubernetes rather than its own scheduler."]
-enrichment_notes: Official repository, Apache-2.0 license, Rust implementation, and 2026-07-10 activity were reviewed on 2026-07-12. Multimodal performance and production fit remain draft.
+enrichment_notes: "Reviewed 2026-12-26 against Eventual-Inc/Daft docs and metadata (5,893 stars; push 2026-12-09). Independent: Anyscale benchmark https://www.anyscale.com/blog/ray-data-daft-benchmarking-multimodal-ai-workloads reports Ray Data ahead on multimodal workloads; no hands-on run."
 ---
 
 ## Overview

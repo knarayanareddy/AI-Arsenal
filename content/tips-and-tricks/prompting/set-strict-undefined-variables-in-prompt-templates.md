@@ -28,8 +28,8 @@ source_url: "https://jinja.palletsprojects.com/en/stable/api/#undefined-types"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Jinja docs on undefined types (2026-12-26): default Undefined prints as empty string; StrictUndefined raises on print, iteration, boolean tests and comparisons. No runtime test run in this batch."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Jinja undefined-type docs and Adam Johnson Django/Jinja guide (https://adamj.eu/tech/2022/03/30/how-to-make-django-error-for-undefined-template-variables): default Undefined prints empty; StrictUndefined raises. No runtime test run."
 ---
 
 ## What & Why

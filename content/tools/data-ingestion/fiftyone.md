@@ -38,7 +38,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Strong open-source workspace for visual dataset curation, embedding exploration, and model evaluation; cloud collaboration lives in the paid Voxel51 platform."
 status: active
@@ -54,8 +54,8 @@ avoid_when:
   - "You need a fully managed labelling workforce or enterprise annotation governance today; those are platform engagements, not the open-source core."
   - "A simple file-based dataset loader is enough; FiftyOne adds a dataset app and query layer you may not need."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified voxel51.com/pricing, docs.voxel51.com, and github.com/voxel51/fiftyone on 2026-12-26; ungh.cc reports 11,441 stars, push 2026-12-25; LICENSE is Apache-2.0. No hands-on dataset run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against docs.voxel51.com and voxel51/fiftyone; independent scored.tools review (https://scored.tools/blog/fiftyone-review-2026) confirms the open-source CV dataset toolkit, plugin ecosystem and paid Enterprise tier. No hands-on dataset run."
 corresponding_project_entry: null
 buzz_sources: []
 ---

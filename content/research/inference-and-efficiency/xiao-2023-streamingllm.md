@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 1500
+citation_count_approx: 3623
 
 tldr: "Discovered 'attention sinks': models dump attention mass on the first few tokens regardless of content, so evicting them collapses windowed attention — keeping just 4 initial tokens plus a sliding window enables stable million-token streaming with no retraining"
 key_contribution: "Diagnosed why sliding-window KV eviction fails (softmax must put its probability mass somewhere, and models learn to park it on initial positions) and turned the diagnosis into a zero-training fix: retain the first ~4 tokens' KV alongside the recent window — 22× faster than recomputation with stable perplexity over 4M+ tokens"
@@ -34,9 +34,10 @@ tags:
   - "efficiency"
   - "attention"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2309.17453 (ICLR 2024); title and abstract match. Independent: OpenAlex W4387294617 (https://openalex.org/W4387294617) records 3,623 citations and matching title. Reproduction and current status retained; no maintainer run."
 ---
 
 ## Overview
@@ -85,4 +86,4 @@ Complements `kwon-2023-pagedattention` (inference-and-efficiency/) — paging ma
 - [Code](https://github.com/mit-han-lab/streaming-llm)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

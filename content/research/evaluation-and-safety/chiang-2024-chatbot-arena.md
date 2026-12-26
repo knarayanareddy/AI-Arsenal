@@ -26,7 +26,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 1200
+citation_count_approx: 2514
 
 tldr: "Formalized the crowdsourced pairwise-battle leaderboard: anonymous side-by-side model comparisons on live user prompts, ranked with Bradley-Terry statistics — the methodology behind LMArena, the de facto public preference ranking for frontier models"
 key_contribution: "Built and validated the open evaluation platform where users vote between two anonymous model responses to their own prompts, with a rigorous statistical pipeline (Bradley-Terry estimation, confidence intervals, efficient sampling) — establishing live human preference as a first-class benchmark complementary to static test sets"
@@ -39,9 +39,10 @@ tags:
   - "llm"
   - "research"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2403.04132 abstract/metadata checked via arXiv API; ICML page https://proceedings.mlr.press/v235/chiang24b.html and FastChat repo are live. Independent OpenAlex record https://openalex.org/W4392616695 reports 2,514 citations. Confirmed human-preference arena methodology; no hands-on run."
 ---
 
 ## Overview

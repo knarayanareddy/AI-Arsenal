@@ -46,8 +46,8 @@ related_benchmarks:
   - c-eval
   - olympiadbench
   - musr
-enrichment_status: draft
-enrichment_notes: Verified ruixiangcui/AGIEval README and v1.1 data folder plus arXiv:2304.06364 on 2026-12-26. Task structure and v1.1 changes are from the README; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: ruixiangcui/AGIEval README and v1.1 data, NAACL 2024 paper and arXiv:2304.06364; task structure and v1.1 changes confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/agieval) documents saturation and protocol variants. No hands-on run."
 tags:
   - evaluation
   - llm

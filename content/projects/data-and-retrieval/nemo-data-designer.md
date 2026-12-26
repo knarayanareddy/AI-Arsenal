@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 370
 trending_score: 45
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: nemo-data-designer
@@ -63,7 +63,7 @@ best_for:
 avoid_if:
   - You need real-world coverage or factuality that synthetic generation cannot provide.
   - You cannot audit prompts, model providers, generated-data retention, and leakage from seed data.
-enrichment_notes: Official repository, Apache-2.0 license, NVIDIA NeMo ownership, and 2026-07-10 activity were reviewed on 2026-07-12. Data quality and privacy benefits remain workload-specific.
+enrichment_notes: 'Reviewed 2026-12-26 against the official NVIDIA-NeMo/DataDesigner repo and docs; independent Frontier AI Review analysis (https://frontieraireview.com/articles/nemo-data-designer-dataset-specification) confirms column-based synthetic-data specs, samplers, validators and LLM judges. Fit and privacy benefits stay workload-specific.'
 ---
 
 ## Overview

@@ -39,15 +39,15 @@ downstream_consumers: []
 alternatives: [vllm, sglang, tensorrt-llm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (28,241 stars; pushed 2026-12-16) on 2026-12-26. README lists the single supported model, features, hardware, missing production pieces, build prerequisites, and offline inference command; no GPU/NPU build or run was performed."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/README (Apache-2.0; 28,241 stars; pushed 2026-12-16) and warmctl benchmark on 8xB300 (https://warmctl.io/blog/deepseek-b300-vllm-vs-deepinfer). Confirms single-model DeepSeek-V4.1-Flash focus, offline engine limits and lower single-node throughput than vLLM in that test. No production serving test."
 ---
 
 ## Overview

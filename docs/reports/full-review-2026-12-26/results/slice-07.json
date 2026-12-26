@@ -1,0 +1,7 @@
+{
+  "slice": "07",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "Reviewed 19 research papers against arXiv records and independent OpenAlex citation records (W-IDs in notes), plus the must-read-papers guide against arXiv and Hugging Face Papers. All titles/abstracts matched the cited sources; refreshed citation_count_approx for the 19 papers from live OpenAlex counts; updated review footers. All 20 added OpenAlex/Hugging Face URLs returned HTTP 200. Kept existing reproduction/result statuses; no hands-on reproduction claimed. Minor QA note: shazeer-2019-mqa keeps the descriptive '(Multi-Query Attention)' suffix in its title; arXiv title is 'Fast Transformer Decoding: One Write-Head is All You Need'."
+}

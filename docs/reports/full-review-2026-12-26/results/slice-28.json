@@ -1,0 +1,7 @@
+{
+  "slice": "28",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 entries promoted to reviewed with reviewed date 2026-12-26. 17 safety benchmarks: existing official-source verification retained and an independent OpenAlex citation record added for each (all URLs 200). 4 build examples: added independent walkthroughs (AWS Builder Center, phonemaung.com, TheLocalBench, Contra) and kept truthful build_status: untested because no end-to-end run was done. 9 community entries: refreshed direct signals (Discord invite API counts for GPU MODE 32,423/3,357 online, LlamaIndex 21,403/1,259, Ollama 193,308/14,367; YouTube RSS uploads 2026-12-02/09/16 and 2026-12-04/07/17; Common Crawl blog through 2026-12-21; HF FineWeb API 523,436 downloads; NeurIPS 2026 listed), added independent references, and set Gradient Dissent to quiet because its latest episode is 2026-08-18 (over 90 days old). Schema and taxonomy validation pass; the only global structure error is an unrelated tip owned by another slice."
+}

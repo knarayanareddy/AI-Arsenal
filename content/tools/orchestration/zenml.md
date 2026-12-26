@@ -17,8 +17,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-20'
-last_reviewed: '2026-11-20'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: ZenML bridges local python experimentation and heterogeneous remote execution backends without requiring code rewrites.
 status: active
@@ -33,7 +34,8 @@ avoid_when:
 alternatives: [mlflow, weights-biases]
 github_url: https://github.com/zenml-io/zenml
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/zenml-io/zenml checked: Apache-2.0 Python ML pipeline framework with portable stacks for local, Kubernetes, Airflow, Kubeflow, Vertex AI and SageMaker. Independent: EuropeanStack (2026-08) https://europeanstack.com/software/zenml confirms portability; the visual Model Control Plane, RBAC and multi-user workspaces are paid."
 ---
 
 ## Overview

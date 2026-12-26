@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 2500
+citation_count_approx: 14906
 
 tldr: "Introduced GRPO: group-relative policy optimization drops PPO's value network by baselining rewards against groups of sampled outputs — the algorithm behind DeepSeek-R1 and the reasoning-RL wave — plus a 120B-token math corpus mined from Common Crawl"
 key_contribution: "Introduced GRPO (Group Relative Policy Optimization), halving RL training's memory cost by replacing the learned value function with group-normalized reward baselines, and showed careful Common Crawl mining yields a 120B-token math corpus that lifts a 7B model toward much larger models' math performance"
@@ -35,9 +35,10 @@ tags:
   - "reasoning"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2402.03300 and code at github.com/deepseek-ai/DeepSeek-Math. Independent: OpenAlex citation record (14,906 citations; https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2402.03300) and Hugging Face Papers (https://huggingface.co/papers/2402.03300)."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -86,4 +87,4 @@ The algorithmic bridge between `schulman-2017-ppo` (the method it simplifies) an
 - [Code + weights (deepseek-ai/DeepSeek-Math)](https://github.com/deepseek-ai/DeepSeek-Math)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by @maintainer; code links checked 2026-12-26.*

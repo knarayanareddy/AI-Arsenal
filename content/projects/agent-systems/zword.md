@@ -52,12 +52,12 @@ alternatives:
   - reverse-api-engineer
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (6,539), licence (Apache-2.0) and last commit (2026-12-22) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Speed and benchmark claims come from the README and are self-reported; no binary was decompiled. Still draft: no completed third-party review recorded.'
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: sai2fast/zword README/docs; Apache-2.0 Rust decompiler, zword CLI and MCP server, complete/partial labels and byte evidence confirmed. Independent: Dirty Static profile (https://dirtystatic.com/articles/zword-decompiles-whole-binaries-for-ai-agents-in-seconds) confirms features and notes speed claims are self-reported. No hands-on test."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

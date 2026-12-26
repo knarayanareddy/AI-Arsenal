@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [xstest, do-not-answer, sorry-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the GitHub README, HF dataset card, leaderboard Space and ICML 2025 abstract. Confirmed 80K prompts, Hard-1K, 600 toxic prompts and 32-model study. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the GitHub README, HF dataset card, leaderboard Space and ICML 2025 abstract. Confirmed 80K prompts, Hard-1K, 600 toxic prompts and 32-model study. Independent OpenAlex citation record (633 citations): https://openalex.org/W4399317891. No run."
 tags: [evaluation, security, llm]
 ---
 

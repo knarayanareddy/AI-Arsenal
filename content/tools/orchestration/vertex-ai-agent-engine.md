@@ -36,7 +36,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Managed runtime with a real monthly free tier and Google Cloud operations; separate charges for sessions, Memory Bank and code execution require modelling beyond compute hours."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "The team is standardised on another cloud or needs self-hosted agent infrastructure"
   - "You need a visual low-code builder for business users rather than a developer runtime integrated with Google Cloud"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched Vertex AI Agent Engine overview, docs and pricing on 2026-12-26. Runtime free tier: 50 vCPU-hours and 100 GiB-hours per month; then $0.0864/vCPU-hour and $0.009/GiB-hour. Sessions, Memory Bank and code execution bill separately. No hands-on deployment."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Vertex AI Agent Engine docs and pricing; free tier 50 vCPU-hours and 100 GiB-hours/mo. Independent: AIMultiple benchmark (https://aimultiple.com/ai-agent-platforms) ran 30 tasks; all 30 passed at $1.45. No agent was deployed here."
 buzz_sources: []
 ---
 
@@ -112,7 +112,7 @@ Use ADK for agent logic and deploy through the Agent Engine API; connect externa
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing and feature facts come from Google Cloud's documentation and pricing pages read on that date; no agent was deployed and no bill was measured.
+Independent review: [AIMultiple](https://aimultiple.com/ai-agent-platforms). Pricing and feature facts come from Google Cloud's documentation and pricing pages read on that date; no agent was deployed and no bill was measured.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

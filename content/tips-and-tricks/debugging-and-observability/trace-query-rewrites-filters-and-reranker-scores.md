@@ -26,8 +26,8 @@ source_url: null
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Community-reported retrieval instrumentation pattern; no external source cited. No controlled test run; designed to avoid storing full chunk text or unredacted queries."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against MLflow RAG tracing guide (https://mlflow.org/articles/rag-tracing) and independent guide (https://sarangk90.github.io/awesome-agent-evals-and-guardrails/03-online-evals-and-observability/02-observability-and-tracing/): trace rewritten queries, filters, reranker scores and final context as child spans; keep chunk bodies out of logs. No run."
 ---
 
 ## What & Why

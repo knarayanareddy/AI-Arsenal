@@ -27,7 +27,7 @@ alternatives:
   - openai-evals
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -44,7 +44,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The strongest open framework for authoring bespoke agentic and safety evals, from a serious institutional author (UK AISI); choose it when you're building evals, not just running benchmarks
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official inspect.aisi.org.uk docs and UKGovernmentBEIS/inspect_ai repo checked (Python evals, agents, tools, sandboxing, log viewer, MIT). Independent AI Evals review (https://www.aievals.co/tools/inspect-ai) confirms UK AISI and Meridian Labs stewardship and the inspect_ai/inspect_evals split; no hands-on run."
 ---
 
 ## Overview

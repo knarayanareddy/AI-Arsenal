@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/trl/reducing_memory_usage"
-enrichment_notes: "Checked TRL Reducing Memory Usage and SFTConfig docs (2026-12-26): max_length default 1024, keep_start truncation, packing bfd/bfd_split/wrapped, multimodal max_length None. No training run."
+enrichment_notes: "Checked TRL Reducing Memory Usage and SFTConfig docs on 2026-12-26: max_length default 1024, keep_start truncation, BFD packing, multimodal max_length None. Independent Unsloth packing guide (https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/faster-fine-tuning) covers sequence packing and max length. No training run."
 ---
 
 ## What & Why

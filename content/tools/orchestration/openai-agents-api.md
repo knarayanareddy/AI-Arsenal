@@ -37,7 +37,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: "Managed Codex harness with durable sessions and hosted sandboxes removes runtime work for long-running agents; the API is beta, OpenAI-hosted and billed across model, tool and sandbox meters."
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - "You need a generally available API with stable schemas; the Agents API is in public beta"
   - "The agent must run entirely on your own orchestration infrastructure or outside OpenAI's managed harness"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched OpenAI Agents API overview, architecture, quickstart, hosted sandbox docs and pricing notes on 2026-12-26. Public beta launched 2026-09-10. Billing uses model API rates plus standard tool and container rates. Existing Agents SDK is a separate in-app runtime. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI Agents API docs, launch post and pricing; public beta 2026-09-10, model/tool/container billing. Independent: Hermes Agent review (https://hermes-agent.ai/blog/openai-agents-api-review) checked pricing, limits and beta constraints. No hands-on run."
 buzz_sources: []
 ---
 
@@ -117,7 +117,7 @@ Use the API for long-running sessions where the application handles events and f
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Features, beta status and billing facts come from OpenAI's documentation and launch post read on that date; no session was created and no tool or sandbox billing was measured.
+Independent review: [Hermes Agent](https://hermes-agent.ai/blog/openai-agents-api-review). Features, beta status and billing facts come from OpenAI's documentation and launch post read on that date; no session was created and no tool or sandbox billing was measured.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

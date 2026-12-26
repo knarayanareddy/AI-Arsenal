@@ -20,7 +20,7 @@ practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 2711
 
 tldr: "Generalizes chain- and tree-of-thought by modeling reasoning as an arbitrary graph, where thoughts can be aggregated, refined, and looped -- enabling operations like merging partial solutions that a tree cannot express"
 key_contribution: "A reasoning framework (GoT) that represents LLM thoughts as vertices in a graph with edges as dependencies, supporting aggregation (combining thoughts), refinement (looping on a thought), and generation, which subsumes chain-of-thought and tree-of-thought as special cases and improves quality/cost on tasks with mergeable sub-solutions"
@@ -33,9 +33,10 @@ tags:
   - reasoning
   - llm
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2308.09687 and code https://github.com/spcl/graph-of-thoughts checked. Independent: OpenAlex W4393160302 (https://openalex.org/W4393160302) records 2,711 citations; GoT operations and results claims match. No maintainer run."
 ---
 
 ## Overview

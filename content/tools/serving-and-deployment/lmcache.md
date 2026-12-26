@@ -20,9 +20,9 @@ github_url: "https://github.com/LMCache/LMCache"
 alternatives: [mooncake]
 integrates_with: []
 added_date: "2026-10-20"
-last_reviewed: "2026-10-20"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Makes prefix reuse a cluster property rather than a per-instance accident, which is the cheapest latency win available for agent loops and long system prompts"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "Prompts are short and rarely repeat, so there is no prefix worth keeping"
   - "The serving engine is not vLLM or lacks the hooks the integration patches into"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Behaviour described from documentation and the project's published benchmarks; gains on a specific cluster depend on interconnect and were not measured here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/LMCache/LMCache docs and project benchmarks. Independent: Wavect analysis (https://wavect.io/blog/shared-kv-cache-llm-inference-latency) reviews the reported 13.7x TTFT gain and confirms it is author-reported and workload-specific. No hands-on benchmark."
 buzz_sources: []
 ---
 

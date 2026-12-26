@@ -17,7 +17,7 @@ reproduction_status: reproduced
 result_status: superseded
 superseded_by: "ainslie-2023-gqa"
 has_code: false
-citation_count_approx: 1200
+citation_count_approx: 1209
 
 tldr: "Multi-query attention: share one key/value head across all query heads, shrinking the KV cache by the head count and making incremental decoding memory-bandwidth-cheap — the idea GQA later refined and every modern serving stack depends on"
 key_contribution: "Identified KV-cache memory bandwidth as the true bottleneck of incremental transformer decoding and fixed it structurally: keys and values get a single shared head while queries keep many, cutting KV-cache size ~h× with minor quality loss"
@@ -30,9 +30,10 @@ tags:
   - "efficiency"
   - "transformers"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:1911.02150 (arXiv preprint); title and abstract match. Independent: OpenAlex W2988394319 (https://openalex.org/W2988394319) records 1,209 citations. Entry adds descriptive '(Multi-Query Attention)' suffix. Superseded status retained; independent reproduction recorded."
 ---
 
 ## Overview
@@ -82,4 +83,4 @@ Direct ancestor of `ainslie-2023-gqa` and complementary to `kwon-2023-pagedatten
 - [arXiv](https://arxiv.org/abs/1911.02150)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

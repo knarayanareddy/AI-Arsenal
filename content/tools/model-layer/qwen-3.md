@@ -4,7 +4,7 @@ name: Qwen 3
 type: tool
 job: [production-serving]
 description: Alibaba open-weight model family with multimodal and coding variants
-url: "https://github.com/search?q=qwen.alibaba.com"
+url: "https://github.com/QwenLM/Qwen3"
 cost_model: freemium
 pricing_detail: Hosted free with paid upgrades; weights open
 tags: [llm, multimodal]
@@ -20,7 +20,7 @@ github_url: "https://github.com/QwenLM/Qwen3"
 alternatives: [qwen]
 integrates_with: []
 added_date: "2026-06-14"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -32,8 +32,8 @@ avoid_when:
   - You need a model with the deepest English-language-specific RLHF tuning track record (verify on your eval set)
   - You require a hosted-only deployment with no self-hosting (most cloud inference providers support it, but check terms)
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: best_when/avoid_when based on general open-weight model characteristics, not on a dedicated benchmark run by this catalog.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/QwenLM/Qwen3 repo and model cards. Independent: Artificial Analysis Qwen3-Max page (https://artificialanalysis.ai/models/qwen3-max) reports measured intelligence, speed and price for Qwen3-Max. No hands-on run."
 verdict: watching
 verdict_rationale: Hosted Qwen interface listed on Techpresso; open weights at github.com/QwenLM/Qwen3
 status: active
@@ -65,7 +65,7 @@ A request is transformed into the exact payload the provider expects — message
 
 ```bash
 # Open the project page and follow the documented onboarding.
-# https://github.com/search?q=qwen.alibaba.com
+# https://github.com/QwenLM/Qwen3
 ```
 
 ## Use Cases
@@ -95,7 +95,7 @@ A request is transformed into the exact payload the provider expects — message
 
 ## Resources
 
-- [Qwen 3](https://github.com/search?q=qwen.alibaba.com)
+- [Qwen 3](https://github.com/QwenLM/Qwen3)
 
 ## Buzz & Reception
 

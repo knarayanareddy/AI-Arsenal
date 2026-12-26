@@ -38,10 +38,10 @@ downstream_consumers: []
 alternatives: [langgraph, crewai]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: Limited independent third-party production case studies found beyond OpenAI's own documentation and examples repo; architecture description reflects the publicly documented agents/handoffs/guardrails model rather than an academic source.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs. Independent: Fastero review (https://fastero.com/blog/openai-agents-sdk) confirms agents/handoffs/guardrails/sessions primitives, 10-turn default cap and MCP support. Production case studies remain thin; no hands-on test."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [jailbreakbench, strongreject, or-bench, xstest]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the project site, GitHub README, HF dataset card 2025-03 and ICLR 2025 paper. Confirmed 440 base instructions, 44 categories, 20 variants and fine-tuned Mistral judge. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the project site, GitHub README, HF dataset card 2025-03 and ICLR 2025 paper. Confirmed 440 base instructions, 44 categories, 20 variants and fine-tuned Mistral judge. Independent OpenAlex citation record (486 citations): https://openalex.org/W4399991953. No run."
 tags: [evaluation, security, guardrails, llm]
 ---
 

@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [whisper, whisper-cpp]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 901
 trending_score: 55
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: mlx-audio
@@ -63,7 +63,7 @@ best_for:
 avoid_if:
   - "You need cross-platform (NVIDIA/CPU) deployment; MLX targets Apple Silicon specifically."
   - "You require guaranteed accuracy for a regulated transcription workload without your own evaluation."
-enrichment_notes: "Official repository, MIT license, and 2026-07-10 activity were reviewed on 2026-07-12. On-device performance varies by chip and model and remains draft."
+enrichment_notes: "Reviewed 2026-12-26. Official: Blaizzy/mlx-audio README. Independent: PromptQuorum review (https://www.promptquorum.com/power-local-llm/mlx-audio-review) confirms MIT licence, Apple Silicon requirement and TTS/STT server; performance varies by chip and model. No hands-on run."
 ---
 
 ## Overview

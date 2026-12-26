@@ -20,9 +20,9 @@ github_url: "https://github.com/arc53/DocsGPT"
 alternatives: [db-gpt, dust]
 integrates_with: []
 added_date: "2026-10-02"
-last_reviewed: "2026-10-02"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Removes the ingestion-and-UI boilerplate that stalls most internal RAG projects; the trade is that deep retrieval customisation fights its abstractions"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "Retrieval quality depends on custom chunking, graph traversal or a reranker the platform does not expose cleanly"
   - "Serving capacity is tight and adding Redis, Celery and a metadata database is not affordable"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Behaviour described from the repository and documentation; retrieval quality on a third-party corpus was not measured for this entry."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arc53/DocsGPT repository and docs. Independent: PromptQuorum review (https://www.promptquorum.com/power-local-llm/docsgpt-review) checked self-hosting, formats, connectors and default hosted model; retrieval quality was not benchmarked."
 buzz_sources: []
 ---
 

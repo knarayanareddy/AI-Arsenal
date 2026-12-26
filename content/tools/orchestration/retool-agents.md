@@ -34,7 +34,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Existing Retool shops can automate work over their apps and resources with hourly agent billing; Retool Agents remain in public beta and Retool now promotes the separate RetoolOS assistant."
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - "You need a stable, generally available agent product with a long-term API commitment; Retool Agents are in public beta"
   - "You want an open-source agent runtime or a simple consumer-style automation builder without enterprise seat and resource complexity"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched retool.com/agents, retool.com/pricing and docs.retool.com/agents and billing docs on 2026-12-26. Docs list Agents as public beta on cloud and self-hosted; $50 free usage and up to 20 free hours per month, then hourly billing. RetoolOS is documented as a separate product. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: retool.com/agents, pricing and docs; Agents public beta, $50 free usage and up to 20 free hours/mo then hourly. Independent: Agent Finder review (https://agent-finder.co/reviews/retool-agents) rated 8/10 for Retool shops and noted the pay-per-hour model. No hands-on run."
 buzz_sources: []
 ---
 
@@ -113,7 +113,7 @@ Wrap existing Retool apps and queries as agent tools and keep permission checks 
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Product status, feature and billing facts come from Retool's documentation and pricing page read on that date; no agent was run on a Retool account.
+Independent review: [Agent Finder](https://agent-finder.co/reviews/retool-agents). Product status, feature and billing facts come from Retool's documentation and pricing page read on that date; no agent was run on a Retool account.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

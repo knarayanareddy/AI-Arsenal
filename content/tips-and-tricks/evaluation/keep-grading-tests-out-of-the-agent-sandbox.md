@@ -31,8 +31,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Scale Labs SWE-Bench Pro V2 post (2026-09-22) on 2026-12-26: sanitised bundle excludes fixing commit, refs, stashes, hooks, tests; hidden tests restored before verifier; in-sandbox probe. No run."
+enrichment_status: reviewed
+enrichment_notes: "Checked Scale Labs SWE-Bench Pro V2 post (2026-09-22) on 2026-12-26: sanitised bundle excludes fixing commit, refs, stashes, hooks and tests; hidden tests restored before grading. Independent SWE-bench paper (https://arxiv.org/abs/2310.06770) documents isolated evaluation. No run."
 ---
 
 ## What & Why

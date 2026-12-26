@@ -1,0 +1,7 @@
+{
+  "slice": "45",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 tool entries reviewed against official docs/repos plus a live independent third-party source (each URL checked HTTP 200). Source-confirmed corrections: Jules set deprecated (Google wind-down), Tabby set archived (GitHub repo archived, last push 2026-06-30, 33,917 stars), Vellum set deprecated (hosted LLMOps platform shut down 2026-11-02). Noted third-party-reported renames for Cursor (Grok Build) and Windsurf (Devin Desktop) without changing entry names. GitHub metadata refreshed via API for open-source repos. No hands-on testing claimed."
+}

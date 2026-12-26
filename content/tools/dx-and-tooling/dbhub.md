@@ -18,11 +18,12 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-16'
-last_reviewed: '2026-11-16'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: 'dbhub directly addresses one of the primary friction points of database-connected LLM agents: context window bloat caused by naive schema dumping.'
 status: active
+reviewed_by: ai-assisted
 phase: dx-and-tooling
 audience:
   - prototype
@@ -33,7 +34,8 @@ avoid_when:
   - You require non-relational database support (e.g., Vector DBs, MongoDB, Redis) or need write-heavy transaction orchestration without safety confirmation layers.
 github_url: https://github.com/bytebase/dbhub
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked official repo and independent ReviewRamble review (https://www.reviewramble.com/mcp-tools/dbhub). Confirms token-efficient MCP SQL server for seven databases, MIT licence, read-only guardrail caveat, and default write-capable setup; read-only database user is advised."
 ---
 
 ## Overview

@@ -24,8 +24,10 @@ related_tips:
   - use-context-budgets-per-section
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://arxiv.org/abs/2307.03172
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: Lost in the Middle (https://arxiv.org/abs/2307.03172) shows position strongly affects use of long context; independent RankGPT (https://arxiv.org/abs/2304.09542) shows relevance-based re-ranking improves context ordering. Benefit here is workload-specific; theoretical verification_status retained."
 ---
 
 ## What & Why
@@ -55,3 +57,7 @@ Attach a relevance score to each context section at assembly time (retrieval sim
 ## Verification
 
 Theoretical: this entry describes a plausible mechanism (positional/attention bias toward earlier or later context) without independent verification against a named production system or benchmark — flagged `enrichment_status: draft` pending stronger evidence.
+
+Reviewed against:
+- Primary: https://arxiv.org/abs/2307.03172
+- Independent: https://arxiv.org/abs/2304.09542

@@ -32,9 +32,9 @@ integrates_with:
   - openai-agents-python
   - langchain-tool
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Good fit for research-heavy agents that need search controls and an MCP option; the Scale commitment and hosted-only delivery favor funded teams.
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - You need a low-cost general scraper or browser automation tool, because Parallel is a search API rather than a page-action or crawling platform.
   - You cannot commit to a $1,000/month Scale plan and need high-volume paid API search outside the free MCP tier, so compare pay-as-you-go providers first.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: parallel.ai/pricing (Launch free via Parallel MCP; Scale $1,000/mo or $10,000/yr for $12,000 credits at standard API rates) and docs.parallel.ai. No hands-on search test; vendor performance quotes were not used as facts. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against parallel.ai and docs.parallel.ai; independent pipe0 review (https://pipe0.com/reviews/parallel) confirms strong known-company research but slower list-building than peers. API and pricing checked; no live API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---

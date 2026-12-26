@@ -51,12 +51,12 @@ alternatives:
   - agentgateway
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (948), licence (MIT) and last commit (2026-12-22) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Control/data plane, Kubernetes, .NET, and protocol claims come from the README; no deployment was run. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README (948 stars, last commit 2026-12-22, MIT, Csharp/.NET). Independent: Permit comparison (https://www.permit.io/blog/open-source-mcp-gateways-compared-2026) confirms Kubernetes routing and Entra ID app roles, but notes per-tool-call policy beyond them is not documented. Requires MCP 2026-07-28; no deployment run."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

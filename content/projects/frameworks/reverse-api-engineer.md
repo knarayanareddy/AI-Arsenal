@@ -49,12 +49,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (11,283), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Workflow, language, and CLI claims come from the README; no client was generated. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs (11,283 stars, last commit 2026-12-24, MIT). Independent: AI Frontier Post test (https://aifrontierpost.com/articles/reverse-api-engineer-har-typed-client-hands-on-tutorial) confirms isolated HAR flow and secret-scan limits. No client was generated here."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

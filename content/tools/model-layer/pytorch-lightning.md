@@ -27,7 +27,7 @@ alternatives:
   - torchtune
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -44,7 +44,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: The most mature general PyTorch training framework; the right layer for custom-model teams, one layer too general for pure LLM fine-tuning
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Lightning-AI/pytorch-lightning repo and docs (LightningModule/Trainer, DDP/FSDP/DeepSpeed, callbacks). Independent: The Agent Post review (https://theagentpost.co/posts/pytorch-lightning-review) confirms organization-layer benefits and learning curve. No hands-on run; domain recipe knowledge still needed for LLM tuning."
 ---
 
 > **TL;DR:** The standard general-purpose PyTorch training framework. Open source. Best for custom-model training discipline; recipe frameworks beat it for pure LLM fine-tuning.

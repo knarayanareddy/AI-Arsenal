@@ -1,0 +1,7 @@
+{
+  "slice": "15",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 inference-and-serving tips reviewed against official docs and independent third-party sources. Notes include dated evidence and live URLs (all returned HTTP 200). Existing verification_status values were kept truthful (community-reported/production-verified), and each body Verification section now states the reviewed evidence. check-slice: 0 failing; validate-schema and validate-taxonomy pass."
+}

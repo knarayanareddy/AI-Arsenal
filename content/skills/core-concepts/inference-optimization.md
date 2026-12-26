@@ -12,10 +12,11 @@ tags:
   - efficiency
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: Speculative Decoding (https://arxiv.org/abs/2211.17192), PagedAttention/vLLM (https://arxiv.org/abs/2309.06180). Independent implementation docs: vLLM (https://docs.vllm.ai/). Confirmed TTFT and throughput levers plus batching and caching tradeoffs; no latency benchmark run."
 ---
 
 ## Overview
@@ -95,4 +96,4 @@ Optimization order (do not skip ahead):
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

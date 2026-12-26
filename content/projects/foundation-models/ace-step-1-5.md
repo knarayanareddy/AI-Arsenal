@@ -39,12 +39,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (16,696 stars, pushed 2026-12-14, MIT, Python) and README: LM planner plus DiT, 10 s-10 min, 50+ languages, XL 4B needs >=12 GB VRAM, uv run acestep; arXiv 2602.00744. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card, arXiv 2602.00744 and independent Neomanex test (https://neomanex.com/models/ace-step-1-5), confirming full songs with vocals on consumer GPUs under MIT code/weights. Quality varies by seed and variant; no hands-on run by Arsenal.'
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -111,4 +111,4 @@ ACE-Step 1.5 sits beside Audiocraft and Magenta Realtime in the voice-audio foun
 - [Technical report](https://arxiv.org/abs/2602.00744)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

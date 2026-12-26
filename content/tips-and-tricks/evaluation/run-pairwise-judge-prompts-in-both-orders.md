@@ -29,8 +29,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked MT-Bench LLM-as-a-judge paper (arXiv:2306.05685) Table 2 and LMSYS summary on 2026-12-26: judges show position bias; swapping order and counting inconsistency as a tie mitigates it. No judge run."
+enrichment_status: reviewed
+enrichment_notes: "Checked MT-Bench judge paper (arXiv:2306.05685) Table 2 on 2026-12-26: position bias; swap order and count inconsistency as a tie. Independent ACL 2025 survey Judging the Judges (https://aclanthology.org/2025.ijcnlp-long.18/) confirms position bias. No judge run."
 ---
 
 ## What & Why

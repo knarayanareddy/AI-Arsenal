@@ -10,10 +10,11 @@ tags:
   - retrieval
 related_entries: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: MTEB benchmark paper (https://arxiv.org/abs/2210.07316) and leaderboard (https://huggingface.co/spaces/mteb/leaderboard). Independent explainer: Sentence Transformers docs (https://www.sbert.net/). Confirmed embedding quality varies by task, language and domain and should be evaluated before rechunking."
 ---
 
 ## Overview
@@ -77,5 +78,5 @@ results = vector_db.search(query_vector, top_k=8)
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-06-14 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*
 

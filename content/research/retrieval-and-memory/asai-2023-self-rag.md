@@ -20,7 +20,7 @@ practical_applicability: medium
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 2000
+citation_count_approx: 4202
 
 tldr: "Trains an LM to emit reflection tokens deciding when to retrieve and whether retrieved passages support its output — making retrieval adaptive and self-critiqued instead of always-on, and improving factuality over standard RAG"
 key_contribution: "Introduced trainable reflection tokens ([Retrieve], ISREL, ISSUP, ISUSE) that let one model control retrieval timing, grade passage relevance, and verify its own grounding during generation — with inference-time control over the factuality/fluency trade-off via token-probability thresholds"
@@ -34,9 +34,10 @@ tags:
   - "retrieval"
   - "reasoning"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2310.11511 (ICLR 2024); title and abstract match. Independent: OpenAlex W4387800173 (https://openalex.org/W4387800173) records 4,202 citations and matching title. Reproduction and current status retained; no maintainer run."
 ---
 
 ## Overview
@@ -85,4 +86,4 @@ Extends `lewis-2020-rag` (retrieval-and-memory/) with learned control; its groun
 - [Code & checkpoints](https://github.com/AkariAsai/self-rag)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

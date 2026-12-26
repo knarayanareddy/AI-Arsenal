@@ -3,22 +3,20 @@ id: openjudge
 name: OpenJudge
 type: tool
 job:
-- evaluation
-description: AgentScope framework for reusable LLM graders, benchmark-backed evaluation,
-  and judge-model training
+  - evaluation
+description: AgentScope framework for reusable LLM graders, benchmark-backed evaluation, and judge-model training
 url: https://agentscope-ai.github.io/OpenJudge/
 cost_model: open-source
-pricing_detail: Apache-2.0 software; hosted OpenJudge and model/provider usage may
-  incur separate costs
+pricing_detail: Apache-2.0 software; hosted OpenJudge and model/provider usage may incur separate costs
 tags:
-- evaluation
-- agents
-- llm
-- benchmark
-- research
+  - evaluation
+  - agents
+  - llm
+  - benchmark
+  - research
 maturity: beta
 stack:
-- python
+  - python
 free_tier: true
 free_tier_limits: Local package is open source; an online grader service is also available
 self_hostable: true
@@ -27,36 +25,30 @@ source_url: https://github.com/agentscope-ai/OpenJudge
 docs_url: https://agentscope-ai.github.io/OpenJudge/
 github_url: https://github.com/agentscope-ai/OpenJudge
 alternatives:
-- evalscope
-- promptfoo
+  - evalscope
+  - promptfoo
 integrates_with:
-- agentscope
+  - agentscope
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
 audience:
-- prototype
-- research
-- production
+  - prototype
+  - research
+  - production
 best_when:
-- You need reusable rubric-based graders and datasets for evaluating agent, RAG, reference,
-  or paper-review outputs
-- You want grader validation and leaderboard-style comparison rather than a single
-  uncalibrated LLM-as-judge prompt
+  - You need reusable rubric-based graders and datasets for evaluating agent, RAG, reference, or paper-review outputs
+  - You want grader validation and leaderboard-style comparison rather than a single uncalibrated LLM-as-judge prompt
 avoid_when:
-- You need a deterministic metric for a high-stakes decision and cannot provide human
-  labels or calibrate the judge
-- Your evaluation is a simple unit test where a full grader registry, benchmark dataset,
-  and judge-model workflow adds more machinery than value
+  - You need a deterministic metric for a high-stakes decision and cannot provide human labels or calibrate the judge
+  - Your evaluation is a simple unit test where a full grader registry, benchmark dataset, and judge-model workflow adds more machinery than value
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: agentscope-ai.github.io/OpenJudge and repo; Apache-2.0 grader library with 50+ graders and rubric generation. Independent AIToolMaps profile: https://aitoolmaps.com/open-source/agentscope-ai-openjudge — docs, license and grader workflow. No hands-on run.'
 verdict: solid-choice
-verdict_rationale: A broad grader and benchmark framework with explicit validation
-  and a judge-model training path
+verdict_rationale: A broad grader and benchmark framework with explicit validation and a judge-model training path
 status: active
 ---
 

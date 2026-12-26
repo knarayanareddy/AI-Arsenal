@@ -1,0 +1,7 @@
+{
+  "slice": "34",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 project entries reviewed and promoted. Official repos/docs and independent sources checked per entry: Treza Labs, The Register, Simon Willison, heise, Beetlix Swarm, InferenceKey, Dasha, Wikipedia Stable Diffusion, Mictoo, InfoQ, DataMeister, Yifan Zhou, AI Insiders, Neurohive, Neural Brew, InfoWorld, AIAgentInterviews, AgentJournal, FDEInterviews, Bright Coding, SU8 Codes, Console, Hokai, Wren Learns Rust, Brandefense, Agentic Weekly, Developers Codex, Few Servers. Updated ArkFlow metadata from live GitHub API (1,325 stars, push 2026-12-26) and corrected its stale last-commit limitation; refreshed Stability AI star count from API. Updated stale draft status footers in six foundation-model bodies. No hands-on testing claimed. One independent source is an encyclopedia (Wikipedia) for Stability AI; all other entries use independent reviews, benchmarks, tutorials, audits or news coverage."
+}

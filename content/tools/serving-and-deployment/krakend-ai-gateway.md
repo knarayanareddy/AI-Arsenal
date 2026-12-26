@@ -35,7 +35,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Natural upgrade for KrakenD teams wanting AI routing and MCP in the same high-throughput Go gateway; AI features are a commercial add-on with quote-only pricing, not open source.
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - You require an open-source AI gateway, because KrakenD Community Edition does not include AI Router, Prompt Guard, AI governance or the MCP Server.
   - You need published self-serve pricing; the AI Gateway is sold as a commercial license through sales.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: krakend.io/ai-gateway and krakend.io/docs. Page states AI Gateway is commercially licensed and not open source; Community Edition is Apache-2.0 and includes only basic MCP proxying. Features listed: provider integrations, AI Router, Prompt Guard, AI governance, MCP Server, token metrics. Pricing is quote-based. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: krakend.io/ai-gateway and docs; AI Gateway is commercially licensed, Community Edition Apache-2.0 with basic MCP only. Independent: DeployOpen KrakenD vs APISIX (https://deployopen.com/comparisons/api-and-integration/krakend/krakend-vs-apache-apisix) confirms AI governance features target Enterprise. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -119,4 +119,4 @@ The Community Edition can be started from the KrakenD Docker image and configure
 
 ## Buzz & Reception
 
-KrakenD publishes a customer quote from Coop Atlantique about its enterprise license, but no independent AI Gateway benchmark was verified for this draft on 2026-12-26.
+KrakenD publishes a customer quote from Coop Atlantique about its enterprise license; DeployOpen's independent comparison confirms AI governance features target Enterprise. No hands-on test was run here.

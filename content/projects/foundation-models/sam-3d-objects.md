@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 696
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: sam-3d-objects
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You need editable 3D assets from cluttered natural images"
   - "You require a permissive standard license and turnkey production serving"
-enrichment_notes: "NOASSERTION was normalized to Other; the README points to a non-standard SAM License and gated model checkpoints. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: Meta SAM 3D project page and GitHub README (SAM License, gated checkpoints, GPU). Independent: Treza Labs test (https://www.trezalabs.com/blog/sam-3d-objects-vs-trellis-2-photo-to-3d-models) found it splits scene objects cleanly at ~$0.03/object; TRELLIS.2 gives finer single-object detail. No hands-on run."
 ---
 
 ## Overview

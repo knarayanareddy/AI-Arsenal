@@ -24,8 +24,9 @@ related_tips:
   - put-task-inputs-after-instructions
 added_date: "2026-06-13"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked Anthropic prompt-caching docs (https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and arXiv:2311.04934 on prompt-cache attention reuse; byte-identical stable prefixes enable cache hits. Community-reported limitation confirmed; no production savings measured."
 ---
 
 ## What & Why

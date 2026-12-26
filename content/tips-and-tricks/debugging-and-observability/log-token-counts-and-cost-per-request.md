@@ -26,8 +26,9 @@ related_tips:
   - correlate-llm-traces-with-request-ids
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: vLLM per-request metrics expose prompt and completion usage plus per-request timing; Langfuse token/cost tracking docs confirm logging provider usage and cost per generation. Per-request logging confirmed; no benchmark run. https://docs.vllm.ai/en/latest/features/per_request_metrics https://langfuse.com/docs/observability/features/token-and-cost-tracking"
 ---
 
 ## What & Why

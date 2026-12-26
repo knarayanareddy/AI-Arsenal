@@ -30,8 +30,8 @@ source_url: "https://docs.langchain.com/oss/python/langchain/retrieval-optimizat
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked LangChain retrieval optimization docs (2026-12-26): reciprocal rank fusion example sums 1/(smoothing + rank) with smoothing=60 and combines dense and sparse result lists. No local benchmark run."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: LangChain retrieval docs (RRF sums 1/(60+rank)) and Cormack et al. RRF paper (https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf): rank fusion combines result lists without score calibration. No local benchmark run."
 ---
 
 ## What & Why

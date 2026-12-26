@@ -1,0 +1,23 @@
+# spot-07 (research, 22 files)
+content/research/evaluation-and-safety/zhang-2026-relgraph-judge.md
+content/research/foundational/he-2015-resnet.md
+content/research/foundational/openai-2023-gpt4.md
+content/research/foundational/touvron-2023-llama2.md
+content/research/inference-and-efficiency/dao-2023-flashattention2.md
+content/research/inference-and-efficiency/kumar-2026-speculative-speculative-decoding.md
+content/research/inference-and-efficiency/shazeer-2019-mqa.md
+content/research/inference-and-efficiency/xu-2025-butterflyquant.md
+content/research/retrieval-and-memory/an-2026-repeatmem.md
+content/research/retrieval-and-memory/du-2026-a-rag.md
+content/research/retrieval-and-memory/hu-2026-memoryagentbench.md
+content/research/retrieval-and-memory/karpukhin-2020-dpr.md
+content/research/retrieval-and-memory/loison-2026-vidore-v3.md
+content/research/retrieval-and-memory/reimers-2019-sentence-bert.md
+content/research/retrieval-and-memory/yang-2026-mag.md
+content/research/surveys/jiang-2026-agentic-memory-anatomy.md
+content/research/training-and-alignment/christiano-2017-rlhf.md
+content/research/training-and-alignment/lai-2026-rft-forgetting.md
+content/research/training-and-alignment/liu-2026-gdpo.md
+content/research/training-and-alignment/shao-2024-deepseekmath.md
+content/research/training-and-alignment/xia-2026-skillrl.md
+content/research/weekly-arxiv-picks.md

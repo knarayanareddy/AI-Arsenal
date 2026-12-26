@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 93
 trending_score: 22
 added_date: '2026-07-11'
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: pipelock
@@ -63,7 +63,7 @@ best_for:
 avoid_if:
   - You need a complete sandbox or an application-level authorization system rather than an egress firewall.
   - You cannot route all relevant tool traffic through the mediator or review false-positive handling.
-enrichment_notes: Official repository, Apache-2.0 license, Go implementation, and same-day security/egress work were reviewed on 2026-07-11. Detection coverage and operational effectiveness remain draft.
+enrichment_notes: "Reviewed 2026-12-26 against pipelab-org/pipelock docs and metadata (1,052 stars; push 2026-12-12). Independent: Help Net Security article https://www.helpnetsecurity.com/2026/05/04/pipelock-open-source-ai-agent-firewall; confirms Go proxy, capability separation and scanning; no hands-on test."
 ---
 
 ## Overview

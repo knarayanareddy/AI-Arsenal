@@ -26,8 +26,9 @@ related_tips:
   - measure-retrieval-recall-before-answer-quality
 added_date: "2026-06-13"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: MTEB benchmark and paper (https://arxiv.org/abs/2210.07316) show embedding-model choice strongly changes retrieval scores. Independent: chunking evaluation (https://arxiv.org/abs/2410.13070) finds semantic-chunking gains are inconsistent; compare embedding models on a labeled retrieval set before re-chunking."
 ---
 
 ## What & Why
@@ -56,4 +57,4 @@ Keep chunking fixed, re-embed the same chunk set with each candidate embedding m
 
 ## Verification
 
-Community-reported: comparing embedding models before committing to a chunking rewrite is a commonly recommended diagnostic order in RAG-tuning discussions, though this entry has not yet been independently verified against a named production case — flagged `enrichment_status: draft` pending stronger evidence.
+Community-reported: comparing embedding models before committing to a chunking rewrite is a commonly recommended diagnostic order in RAG-tuning discussions; reviewed 2026-12-26 against MTEB and chunking-evaluation research, with no named production case tested here.

@@ -10,10 +10,11 @@ tags:
   - benchmark
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: LLM-as-a-Judge (https://arxiv.org/abs/2306.05685), Ragas (https://arxiv.org/abs/2309.15217). Independent: Judging the Judges, IJCNLP 2025 (https://aclanthology.org/2025.ijcnlp-long.18/). Confirmed judge bias, calibration and eval-design guidance; no hands-on benchmark run."
 ---
 
 ## Overview
@@ -92,4 +93,4 @@ Minimum viable eval stack:
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

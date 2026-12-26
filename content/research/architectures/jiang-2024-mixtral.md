@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 3500
+citation_count_approx: 5333
 
 tldr: "Proved sparse mixture-of-experts works at open-weights scale: Mixtral 8x7B matched or beat Llama 2 70B while activating only 13B parameters per token, making MoE the default architecture for efficient frontier models"
 key_contribution: "Demonstrated a production-quality sparse MoE decoder (8 experts, top-2 routing per layer) whose open release validated that MoE delivers dense-model quality at a fraction of inference FLOPs — the architectural template most subsequent open frontier models (DeepSeek-V3, Qwen3-MoE, Kimi K2, GLM-4.5) adopted and extended"
@@ -36,9 +36,10 @@ tags:
   - "efficiency"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: arXiv:2401.04088, official code github.com/mistralai/mistral-inference, and OpenAlex record https://openalex.org/W4390723197 (title, year, code link match; 5,333 citations). Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview

@@ -38,9 +38,9 @@ integrates_with:
   - llama-index
   - openai-agents-python
 added_date: '2026-12-26'
-last_reviewed: '2026-12-26'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Distinctive for Grok reasoning plus server-side web/X search and voice/media APIs; no free API tier and long-context calls cost double."
 status: active
@@ -55,8 +55,8 @@ avoid_when:
   - "You need a free API allowance; xAI documents the Playground for testing but API usage is billed per token."
   - "Your requests routinely exceed 200k tokens on Grok 4.7; long-context requests use doubled input and output rates."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified docs.x.ai models, pricing table, quickstart, and billing notes on 2026-12-26: base URL api.x.ai/v1 (per quickstart), grok-4.7 rates, long-context pricing, search tools, no free API tier. No API call."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.x.ai models, pricing, quickstart and billing (base URL api.x.ai/v1, grok-4.7 rates, no free tier). Independent: Artificial Analysis Grok 4.7 benchmark (https://artificialanalysis.ai/articles/benchmarking-grok-4-7) measured +2 Intelligence Index over Grok 4.6 and 1,657 Elo on AA-Briefcase. No API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---

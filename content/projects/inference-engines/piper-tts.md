@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 42
 trending_score: 18
 added_date: "2026-07-12"
-last_reviewed: "2026-10-24"
 added_by: maintainer
 status: archived
 id: piper-tts
@@ -60,7 +57,10 @@ best_for:
 avoid_if:
   - "You need zero-shot voice cloning or highly expressive prosody, which larger models provide"
   - "You want to train new voices without an ML pipeline; Piper focuses on running exported voices"
-enrichment_notes: "Repository, MIT license, and 2025-08-26 activity verified via the GitHub API on 2026-10-24. Widely used in the Home Assistant/Rhasspy ecosystem."
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo and GitHub metadata (MIT; 11,349 stars; last commit 2025-08-26) plus Home Assistant Piper integration page (https://www.home-assistant.io/integrations/piper/). Confirms Piper serves as the Wyoming TTS engine in Home Assistant with broad voice-assistant integration; repo has slower recent commit cadence. No hands-on run."
 ---
 
 ## Overview

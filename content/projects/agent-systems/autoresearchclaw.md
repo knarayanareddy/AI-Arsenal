@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [gpt-researcher, stanford-oval-storm]
 integrates_with: [opencode]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, arXiv 2605.20025 and GitHub metadata via ungh.cc: 15,124 stars, MIT, push 2026-08-19, Python. No hands-on run; pipeline claims from README."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README, arXiv 2605.20025 and ungh.cc (15,124 stars; MIT; push 2026-08-19). Independent: tomrochette.com review (https://www.tomrochette.com/agents/automated-research/autoresearchclaw) notes dormant development and self-reported 54.7% benchmark. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

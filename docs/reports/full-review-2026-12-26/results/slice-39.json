@@ -1,0 +1,7 @@
+{
+  "slice": "39",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 research entries reviewed and promoted. Each entry checked against its arXiv abs/HTML and an independent OpenAlex record (title match confirmed for 29; MiniRAG OpenAlex record carries an earlier title variant for the same arXiv DOI). Existing code/venue links checked live. Notes record OpenAlex citation counts as of 2026-12-26; no hands-on reproduction claimed."
+}

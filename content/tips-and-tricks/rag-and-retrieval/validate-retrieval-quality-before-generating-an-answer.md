@@ -30,8 +30,8 @@ source_url: "https://arxiv.org/abs/2401.15884"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked CRAG paper abstract (2026-12-26): a lightweight retrieval evaluator scores retrieved documents and triggers Correct, Incorrect, or Ambiguous actions, with web search as a fallback. The implementation here is a simplified gates pattern, not the paper's fine-tuned evaluator."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: CRAG paper (retrieval evaluator routes Correct/Incorrect/Ambiguous with web fallback) and independent LlamaIndex CRAG workflow (https://developers.llamaindex.ai/python/examples/workflow/corrective_rag_pack) implements evaluator plus web fallback. Uses simplified gates, not the paper fine-tuned evaluator; no local run."
 ---
 
 ## What & Why

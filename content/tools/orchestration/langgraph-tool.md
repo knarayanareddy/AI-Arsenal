@@ -21,7 +21,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-02'
-last_reviewed: '2026-11-02'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: best-in-class
 verdict_rationale: LangGraph solves the fundamental fragility of linear DAG execution frameworks by introducing first-class state machines with cyclical paths, granular time-travel checkpointing, and native…
@@ -36,7 +36,9 @@ avoid_when:
 alternatives: [airflow, prefect]
 github_url: https://github.com/langchain-ai/langgraph
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: langchain-ai/langgraph repo/docs. Independent: Tools Worth Trying hands-on test (https://toolsworthtrying.com/tools/langgraph) confirms stateful graph agents, checkpoints, human approval and tool calls on local models; prebuilt-agent deprecation churn."
 corresponding_project_entry: langgraph
 ---
 

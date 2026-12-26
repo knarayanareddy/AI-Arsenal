@@ -20,9 +20,9 @@ github_url: "https://github.com/openagents-org/openagents"
 alternatives: [langroid, agents-anywhere]
 integrates_with: []
 added_date: "2026-10-18"
-last_reviewed: "2026-10-18"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: "Takes agent-to-agent networking seriously, with discovery and task routing built in; the distributed failure modes and beta protocols are the open risk"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "One process and one model already deliver the behaviour, so a network protocol adds failure modes without adding capability"
   - "You need protocol stability guarantees before shipping, given that the contracts are still evolving"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Architecture summarised from the repository README; no multi-node cluster was deployed for this entry and the beta protocols were not exercised."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: openagents-org/openagents repo. Independent: Noticias.ai Docker test (https://noticias.ai/openagents-workspace-docker-prueba-espacio-trabajo-agentes-ia) launched Workspace in about 4s and 245 MiB, finding it limited without connected agents. No multi-node cluster was deployed here."
 buzz_sources: []
 ---
 

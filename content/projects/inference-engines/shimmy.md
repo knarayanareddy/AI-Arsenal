@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: [llama-cpp, ollama, vllm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 401
 trending_score: 47
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
 added_by: maintainer
 status: active
 id: shimmy
@@ -63,7 +60,10 @@ best_for:
 avoid_if:
   - "You need broad model-format coverage or mature multi-GPU serving"
   - "Your team requires an enterprise-backed inference SLA"
-enrichment_notes: "Shimmy is community-driven and sponsor-funded under a solo-maintainer model; verify supported architectures and performance for production. Draft pending review."
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo (Apache-2.0; 6,053 stars; pushed 2026-11-12) and CCM WSL2/Intel GPU test (https://cncsmonster.github.io/en/posts/shimmy-ollama-rust-alternative-wsl2-intel-en). Confirms Rust single-binary server, OpenAI compatibility, v1 limitations and newer v2 Airframe engine; solo-maintainer risk remains. No hands-on test."
 ---
 
 ## Overview

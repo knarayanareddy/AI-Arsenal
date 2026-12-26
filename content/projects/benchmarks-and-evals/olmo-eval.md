@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [inspect-evals, harbor, gbench]
 integrates_with: [vllm, sglang]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (84 stars; pushed 2026-12-25) on 2026-12-26. README covers task/suite/harness/formatter/scorer abstractions, vLLM/SGLang/LiteLLM providers, mock runs, sandboxed agent evals, and uv commands; no eval run was performed."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against allenai/olmo-eval README, license and metadata (84 stars; push 2026-12-25). Independent: AIToolMaps profile (https://aitoolmaps.com/open-source/allenai-olmo-eval); confirms OLMES successor, task/suite/harness abstractions and uv workflow; no eval run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

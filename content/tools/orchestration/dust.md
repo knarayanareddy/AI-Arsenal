@@ -20,9 +20,9 @@ github_url: null
 alternatives: [docsgpt, db-gpt]
 integrates_with: []
 added_date: "2026-10-21"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "A polished hosting story with permission-aware retrieval and 20+ connectors, but the platform is closed: no self-hosting, and credit-based seats get expensive for chatty agents"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "Data residency or procurement rules require the platform to run inside your own infrastructure and network boundary"
   - "Usage is dominated by high-volume, low-value calls where per-credit pricing is the wrong shape"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Pricing and plan structure read from the vendor's pricing page on 2026-10-24. The former dust-tt/dust repository now returns 404, so self-hosting claims from earlier cataloguing were removed rather than re-described."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: dust.tt and docs.dust.tt pricing/features; former dust-tt/dust repo returns 404. Independent: Reviews Now eight-tool test (https://review-now.com/ai-agent-builders/dust) scored Dust 42/60 correct runs and noted connector limits. No hands-on run."
 buzz_sources: []
 ---
 

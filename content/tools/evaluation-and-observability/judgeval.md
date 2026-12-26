@@ -35,9 +35,9 @@ integrates_with:
   - langchain-tool
   - litellm
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Designed for long-horizon agent traces and offline fixes; credits, ingest costs and 14-day free retention require active cost management.
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - You need a free plan with long retention for production traces, since the Beginner tier keeps data for 14 days and bills ingest beyond 1 GB.
   - Your needs are basic latency and token dashboards rather than agent trace search and failure investigations.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: judgmentlabs.ai and judgmentlabs.ai/pricing (Beginner $0 with credits, Pro $250/mo, ingest and evaluator run rates, retention) and docs.judgmentlabs.ai. No hands-on trace run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: judgmentlabs.ai/pricing, docs.judgmentlabs.ai and judgeval repo; Beginner free, Pro $250/mo, ingest/evaluator rates, Apache-2.0 SDK. Independent CheckOps profile: https://checkops.com/tools/judgeval — tracing, evaluators and pricing. No hands-on trace run.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

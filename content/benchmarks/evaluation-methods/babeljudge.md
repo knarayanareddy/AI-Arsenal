@@ -52,8 +52,8 @@ related_benchmarks:
   - contextualjudgebench
   - mt-bench-101
   - llm-as-a-judge
-enrichment_status: draft
-enrichment_notes: Verified Shreyaskc/BabelJudge README and code, arXiv:2606.22329 and its HTML on 2026-12-26. Language, perturbation and metric definitions come from the paper and repo; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Shreyaskc/BabelJudge README and code, arXiv:2606.22329 (four languages; perturbation-based audit). Independent: LLM Digest coverage (https://www.llm-digest.com/story/c579e90dd1110817) confirms position and verbosity bias findings. No hands-on run."
 tags:
   - evaluation
   - llm

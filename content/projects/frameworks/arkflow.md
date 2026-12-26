@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 22
 trending_score: 17
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: arkflow
@@ -41,8 +41,8 @@ tags:
   - "efficiency"
 maturity: alpha
 cost_model: open-source
-github_stars: 1318
-last_commit: "2026-12-12"
+github_stars: 1325
+last_commit: "2026-12-26"
 docs_url: https://arkflow-rs.com/docs/intro/
 phase: framework
 domain:
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - "You need a mature connector ecosystem with long-term compatibility guarantees"
   - "Your workload is batch ETL and does not benefit from Rust streaming or in-process inference"
-enrichment_notes: "Young Apache-2.0 ecosystem with a broad connector surface; default-branch last commit is 2026-06-20. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub API (1,325 stars, pushed 2026-12-26, Apache-2.0) and arkflow-rs docs. Independent: Console review (https://console.dev/tools/arkflow) notes Tokio single-binary design and fewer connectors than Bento. Young ecosystem; no run."
 ---
 
 ## Overview
@@ -94,7 +94,7 @@ Rust performance, multiple messaging/database connectors, SQL and DataFusion sup
 
 ## Limitations
 
-The project is young and the connector surface is broad relative to its community. The default-branch last commit is 2026-06-20; durability, exactly-once behavior, state recovery, schema evolution, and model failure semantics need validation before production claims.
+The project is young and the connector surface is broad relative to its community. The default-branch last commit is 2026-12-26; durability, exactly-once behavior, state recovery, schema evolution, and model failure semantics need validation before production claims.
 
 ## Relation to the Arsenal
 

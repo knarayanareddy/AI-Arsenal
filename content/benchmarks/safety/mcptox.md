@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mcp-security-bench, mcp-safetybench, injecagent]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub repository, AAAI 2026 OJS abstract and citation. Confirmed 45 servers, 353 tools, 1,348 cases, 10 risk categories and 20 agent settings. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against GitHub repository, AAAI 2026 OJS abstract and citation. Confirmed 45 servers, 353 tools, 1,348 cases, 10 risk categories and 20 agent settings. No hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mcptox)."
 tags: [evaluation, security, agents, tool-use, mcp]
 ---
 

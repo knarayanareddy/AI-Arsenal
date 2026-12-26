@@ -20,7 +20,7 @@ github_url: "https://github.com/redis/redis"
 alternatives: [letta, mem0, zep]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -31,7 +31,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official repo and redis.io docs checked: in-memory store with hashes, TTLs, streams, Query Engine and vector search for memory, caching and RAG. Independent: Blocks & Files (2026-05-18) https://www.blocksandfiles.com/ai-ml/2026/05/18/redis-agentic-ai-flowers-with-iris/5241795 covers Redis Iris, Agent Memory and RAG. Memory remains a hard capacity ceiling."
 ---
 
 ## Overview

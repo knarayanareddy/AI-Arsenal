@@ -39,12 +39,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (6,667 stars, pushed 2026-12-25, C++, custom licence) and README: Mini 1 ~37M speech parameters, 9 languages, 22 built-in voices, 80 MB download, pip install neutts; median benchmarks over 43 Android phones. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: neuphonic/neutts README. Independent: Jiazhuang AI (https://jiazhuangai.com/articles/neutts-mini-1-open-source-on-device-tts-20261222-en) covers Mini 1's 80MB, nine languages and notes speed figures are vendor-reported; Gradium benchmark lists NeuTTS Air/Nano. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -115,4 +115,4 @@ NeuTTS is the on-device member of the voice-audio foundation-model group, alongs
 - [Licence](https://github.com/neuphonic/neutts/blob/main/LICENSE)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

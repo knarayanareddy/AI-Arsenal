@@ -26,8 +26,9 @@ related_tips:
   - prefer-reranking-before-rechunking
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Cohere Rerank overview (https://docs.cohere.com/docs/rerank-overview) confirms reranking reorders a first-stage candidate list. Independent: Nogueira and Cho, Passage Re-ranking with BERT (https://arxiv.org/abs/1901.04085), confirms reranking can only reorder candidates already retrieved, not recover missing answers."
 ---
 
 ## What & Why
@@ -56,4 +57,4 @@ Build or reuse a labeled set of (query, correct-source-passage) pairs, measure w
 
 ## Verification
 
-Community-reported: "fix recall before reranking" is a commonly cited diagnostic ordering in RAG optimization discussions, though this specific entry has not yet been independently verified against a named production case — flagged `enrichment_status: draft` pending stronger evidence.
+Community-reported: "fix recall before reranking" is a commonly cited diagnostic ordering in RAG optimization discussions; reviewed 2026-12-26 against Cohere reranking documentation and Passage Re-ranking with BERT, with no named production case tested here.

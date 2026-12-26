@@ -39,12 +39,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (611 stars, pushed 2026-12-21, Python, Apple licences) and README: ICLR 2027, one-step image-to-3D, 0.2 s on B200 and 3.2 s on M5 Max, LiTo tokenizer, arXiv 2612.29504. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: apple-aiml-research/ml-flito README and arXiv:2612.29504 (one-step image-to-3D, ICLR 2027, 0.2 s B200 / 3.2 s M5 Max). Independent: mere.run M5 Max benchmark (https://docs.mere.run/qualification/flito-native-20261219/README) found 1-step fastest in 24 trials; Apple research licence; no hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -112,4 +112,4 @@ FLiTo sits beside TRELLIS 2 and Hunyuan3D 2 in the computer-vision foundation-mo
 - [FLiTo weights](https://huggingface.co/apple/FLiTo)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

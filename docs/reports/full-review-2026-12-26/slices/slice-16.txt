@@ -1,0 +1,21 @@
+# slice-16 (no-notes, 20 files)
+content/tips-and-tricks/inference-and-serving/set-max-tokens-to-bound-tail-latency-and-cost.md
+content/tips-and-tricks/inference-and-serving/start-with-a-smaller-quantized-model.md
+content/tips-and-tricks/inference-and-serving/use-int8-for-safer-compression.md
+content/tips-and-tricks/inference-and-serving/use-local-models-for-sensitive-prototyping.md
+content/tips-and-tricks/inference-and-serving/warm-up-model-servers-before-routing-traffic.md
+content/tips-and-tricks/prompting/ask-for-missing-inputs-before-solving.md
+content/tips-and-tricks/prompting/ask-for-quotes-before-answers-in-rag-prompts.md
+content/tips-and-tricks/prompting/name-the-audience-in-the-prompt.md
+content/tips-and-tricks/prompting/order-few-shot-examples-by-similarity.md
+content/tips-and-tricks/prompting/pin-model-versions-in-prompt-regression-tests.md
+content/tips-and-tricks/prompting/put-task-inputs-after-instructions.md
+content/tips-and-tricks/prompting/rank-context-by-expected-usefulness.md
+content/tips-and-tricks/prompting/reserve-output-tokens-before-adding-context.md
+content/tips-and-tricks/prompting/separate-user-content-from-system-instructions.md
+content/tips-and-tricks/prompting/set-temperature-by-decision-risk.md
+content/tips-and-tricks/prompting/state-negative-constraints-as-testable-rules.md
+content/tips-and-tricks/prompting/store-prompts-with-release-versions.md
+content/tips-and-tricks/prompting/summarize-repeated-conversation-blocks.md
+content/tips-and-tricks/prompting/use-context-budgets-per-section.md
+content/tips-and-tricks/prompting/use-delimiters-around-retrieved-context.md

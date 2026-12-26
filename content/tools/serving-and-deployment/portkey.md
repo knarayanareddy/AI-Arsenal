@@ -27,7 +27,7 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -43,7 +43,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for prompt-management, monitoring workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: portkey.ai docs. Independent: Geekflare gateway review, updated 2026-10-22 (https://geekflare.com/open-source/portkey-gateway), confirms MIT TypeScript gateway with retries, fallbacks, load balancing, guardrails; notes last release January 2026 and Portkey now part of Palo Alto Networks."
 ---
 
 ## Overview
@@ -104,8 +105,7 @@ Application traffic is routed through Portkey's gateway, which applies configure
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Geekflare's review (updated 2026-10-22) praises the MIT TypeScript gateway's retries, fallbacks, load balancing and guardrails, but notes no release since January 2026 and no merges since May; Portkey is now part of Palo Alto Networks ([Geekflare](https://geekflare.com/open-source/portkey-gateway)).
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
-
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

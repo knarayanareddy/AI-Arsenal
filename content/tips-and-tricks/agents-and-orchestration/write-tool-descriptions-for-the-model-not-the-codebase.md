@@ -28,8 +28,9 @@ related_tips:
   - budget-context-before-adding-tools
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked Anthropic tool-design guide (https://www.anthropic.com/engineering/writing-tools-for-agents) and Claude tool-definition docs; names, use-when boundaries, and parameter docs drive selection accuracy. Confirms model-facing descriptions over codebase jargon; community-reported."
 ---
 
 ## What & Why

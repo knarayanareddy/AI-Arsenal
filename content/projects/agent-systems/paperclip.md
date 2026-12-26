@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [omnigent, orchestrator-ao]
 integrates_with: [openclaw]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, docs.paperclip.ing and GitHub metadata via ungh.cc: 124,414 stars, MIT, push 2026-12-26, TypeScript. No hands-on install."
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: paperclipai/paperclip README and docs.paperclip.ing; org chart, budgets, approvals and heartbeats confirmed (MIT, 124k+ stars, push 2026-12-26). Independent: LanceTek pilot (https://lancetek.com/journal/paperclip-ai-orchestration-platform) confirms controls and budget/recovery caveats. No hands-on install."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

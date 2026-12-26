@@ -51,12 +51,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (43,705), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Skills, data, backtesting, shadow-account, and broker claims come from the README; no trading run was performed. Still draft: no completed third-party review recorded.'
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: HKUDS/Vibe-Trading README and vibetrading.wiki; MIT, research/backtesting, paper accounts, opt-in broker orders and MCP tools confirmed (43.7k stars, push 2026-12-24). Independent: ReviewRamble review (https://www.reviewramble.com/github-repos/vibe-trading) confirms capabilities and beta limits. No trading test; funds not held."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

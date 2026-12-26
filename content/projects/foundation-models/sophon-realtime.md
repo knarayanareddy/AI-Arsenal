@@ -41,12 +41,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (914 stars, pushed 2026-12-22, Apache-2.0, Python) and README: v2 29B full-duplex, 0.25 s first word, 97.1 Big Bench Audio self-run on one H100, Apache-2.0 code and weights, arXiv 2612.12517. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (914 stars, pushed 2026-12-22, Apache-2.0), README and arXiv:2612.12517: v2 29B full-duplex. Independent: Dasha tested v1 over phone calls (https://dasha.ai/blog/sophon-realtime-v1-test-calls): 31.8% task success, 61% false confirmations. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -110,4 +110,4 @@ Sophon-Realtime sits alongside Moshi and Qwen3-Omni in the voice foundation-mode
 - [Paper on arXiv](https://arxiv.org/abs/2612.12517)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

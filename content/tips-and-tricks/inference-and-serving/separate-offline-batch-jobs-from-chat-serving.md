@@ -24,8 +24,9 @@ related_tips:
   - tune-batch-size-against-tail-latency
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: OpenAI Batch API docs describe asynchronous batch workloads with separate limits. Independent: Azure Queue-Based Load Leveling pattern (https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) confirms buffering batch work separately protects interactive responsiveness; isolation is workload-specific."
 ---
 
 ## What & Why
@@ -54,4 +55,4 @@ Provision a separate deployment or queue for batch workloads, route batch traffi
 
 ## Verification
 
-Community-reported: isolating offline batch workloads from interactive serving is a widely repeated recommendation in mixed-workload serving writeups, not independently benchmarked here against a named production system.
+Reviewed 2026-12-26: OpenAI Batch API docs and Azure's Queue-Based Load Leveling pattern confirm isolating batch work from interactive serving protects responsiveness; the right split depends on traffic mix.

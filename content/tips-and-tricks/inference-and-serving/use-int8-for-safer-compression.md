@@ -24,8 +24,10 @@ related_tips:
   - choose-int4-only-after-quality-tests
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://arxiv.org/abs/2208.07339
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: LLM.int8() paper (https://arxiv.org/abs/2208.07339) documents near-lossless 8-bit inference at scale. Independent: low-bit LLM survey (https://arxiv.org/abs/2409.16694) shows INT4 methods usually trade more accuracy for memory; keep task-specific evals for quality-sensitive use."
 ---
 
 ## What & Why
@@ -55,3 +57,7 @@ Quantize to INT8 as the default choice for a new deployment, and only move to IN
 ## Verification
 
 Community-reported: preferring INT8 over INT4 as the lower-risk default quantization choice is a widely repeated recommendation in quantization-tradeoff writeups, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Primary: https://arxiv.org/abs/2208.07339
+- Independent survey: https://arxiv.org/abs/2409.16694

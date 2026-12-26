@@ -51,12 +51,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (10,089), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Model family, SANA-Video 2.5 size/audio/dimensions, Sol-RL, and integration claims come from the README; no model was run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub NVlabs/Sana (10,089 stars, Apache-2.0, push 2026-12-24) and README (SANA-Video 2.5, Sol-RL). Independent: Beetlix Swarm review (https://swarm.beetlix.com/reviews/sana-review-2026) rates 3.8/5 and confirms open weights and linear diffusion design. No model run."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [openenv]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 6704
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: skillopt
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You need to change model weights or guarantee skill transfer across providers"
   - "You lack reliable task feedback or enough representative trajectories"
-enrichment_notes: "SkillOpt is a research release whose optimizer behavior depends on trajectory quality and task rubric; arXiv claims need replication. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: microsoft.github.io/SkillOpt docs and README. Independent: The Decoder report (https://the-decoder.com/microsofts-skillopt-boosts-gpt-5-5-by-using-nothing-but-a-trained-markdown-file) confirms validation-gated Markdown skill edits with a frozen model; results depend on task rubric and trajectory quality."
 ---
 
 ## Overview

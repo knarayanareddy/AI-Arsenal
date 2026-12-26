@@ -44,15 +44,15 @@ downstream_consumers: []
 alternatives: [sglang, vllm, internlm-internlm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: Limited independent third-party production evidence found beyond the project's own documentation and its association with InternLM's model releases; architecture claims are based on the public repository structure.
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
 added_by: maintainer
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 8,176 stars; pushed 2026-12-11) and gcube Lab RTX 5090 benchmark (https://lab.gcube.ai/en/blog/vllm-lmdeploy-ollama-concurrency-benchmark). Confirms TurboMind engine, AWQ quantization and strong low-concurrency throughput; benchmark shows LMDeploy leads at 8 requests but trails vLLM at 64. No local test."
 ---
 
 ## Overview

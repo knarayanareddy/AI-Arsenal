@@ -19,7 +19,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-10-29'
-last_reviewed: '2026-10-29'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: solid-choice
 verdict_rationale: AutoGPT pioneered consumer-grade autonomous LLM loops and has evolved from a CLI script into a structured agent ecosystem.
@@ -36,7 +36,9 @@ avoid_when:
 alternatives: [langchain-tool]
 github_url: https://github.com/Significant-Gravitas/AutoGPT
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo and docs. Independent: Wikipedia AutoGPT (https://en.wikipedia.org/wiki/AutoGPT) confirms autonomous GPT-4 agent lineage and the broader current platform/workflow scope. Active project."
 corresponding_project_entry: autogpt
 ---
 

@@ -24,8 +24,10 @@ related_tips:
   - add-output-examples-for-edge-cases
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://arxiv.org/abs/2101.06804
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: KATE (https://arxiv.org/abs/2101.06804) shows semantically similar in-context examples improve GPT-3; independent code-intelligence study (https://arxiv.org/abs/2304.07575) finds placing more similar examples closer to the task often performs best. Order effects remain task-dependent."
 ---
 
 ## What & Why
@@ -55,3 +57,7 @@ Compute a similarity score (embedding distance or category match) between the cu
 ## Verification
 
 Community-reported: similarity-based few-shot example ordering leveraging recency effects is a commonly discussed pattern in prompting writeups, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Primary: https://arxiv.org/abs/2101.06804
+- Independent: https://arxiv.org/abs/2304.07575

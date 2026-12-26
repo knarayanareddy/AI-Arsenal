@@ -26,7 +26,7 @@ github_url: https://github.com/truera/trulens
 alternatives: []
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -43,7 +43,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for evaluation, tracing workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: trulens.org and truera/trulens repo (feedback functions, tracing, RAG triad, version comparison). Independent: AI Evals review (https://www.aievals.co/tools/trulens) confirms Snowflake stewardship, OpenTelemetry export, and community-driven open-source status."
 ---
 
 ## Overview

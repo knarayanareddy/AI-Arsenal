@@ -30,7 +30,7 @@ alternatives:
   - unsloth
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -48,7 +48,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: axolotl-ai-cloud/axolotl repo (YAML-driven LoRA/QLoRA/full fine-tuning). Independent: Nodus comparison (https://nodus-compute.ai/blog/unsloth-vs-axolotl) confirms YAML workflow, multi-GPU/multi-node support, and single-machine tradeoffs. No hands-on run."
 ---
 
 > **TL;DR:** the fine-tuning entry for Axolotl. Configuration-driven fine-tuning framework for many open-weight LLM families — the deciding factor is operational cost and what you have to run, not the feature list.

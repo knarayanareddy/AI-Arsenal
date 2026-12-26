@@ -35,7 +35,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Fits organizations already standardizing APIs on Kong Konnect that need LLM, MCP and A2A governance in one control plane; it is commercial and Konnect-managed.
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - You need a fully self-contained open-source gateway with no control-plane subscription, or cannot send configuration and telemetry to a vendor.
   - Your only requirement is simple provider fallback and you will not use API lifecycle, MCP registry or consumer-group features.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: developer.konghq.com/ai-gateway, konghq.com/products/kong-ai-gateway and konghq.com/pricing. AI Gateway 2.x is managed through Konnect; data planes can run on-prem or dedicated cloud. Docs list LLM/MCP/A2A entities, semantic cache, guardrails and token metrics. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: developer.konghq.com/ai-gateway and Kong pricing. Independent: LLMOps Guide gateway comparison (https://llmopsguide.com/articles/open-source-ai-gateways) reports Kong suits existing Kong estates; MCP/A2A and semantic caching need Enterprise. Data planes run on-prem or dedicated cloud. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -125,4 +125,4 @@ The script creates a control plane and starts a local Docker data plane. Add a m
 
 ## Buzz & Reception
 
-Kong's product page cites enterprise adoption and startup credits, but no independent third-party review was verified for this draft as of 2026-12-26. No hands-on test was run.
+Kong's product page cites enterprise adoption and startup credits; LLMOps Guide's independent gateway comparison covers Kong AI Gateway. No hands-on test was run here.

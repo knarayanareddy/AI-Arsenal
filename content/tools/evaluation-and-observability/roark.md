@@ -5,10 +5,10 @@ type: tool
 job:
   - evaluation
   - monitoring
-description: "Voice and chat AI quality platform for simulated calls, production call monitoring, and audio-native scoring"
-url: "https://roark.ai/"
+description: Voice and chat AI quality platform for simulated calls, production call monitoring, and audio-native scoring
+url: https://roark.ai/
 cost_model: usage-based
-pricing_detail: "Pay as you go after $50 work-email credit: $0.15/min simulation plus provider costs and $0.04/metric/min; Team $500/mo; Enterprise from $4,000/mo."
+pricing_detail: 'Pay as you go after $50 work-email credit: $0.15/min simulation plus provider costs and $0.04/metric/min; Team $500/mo; Enterprise from $4,000/mo.'
 tags:
   - voice
   - evaluation
@@ -16,7 +16,7 @@ tags:
   - monitoring
   - multimodal
 free_tier: true
-free_tier_limits: "$50 of free credit with a work email and no card; pay-as-you-go after the credit is used, with provider costs passed through."
+free_tier_limits: $50 of free credit with a work email and no card; pay-as-you-go after the credit is used, with provider costs passed through.
 maturity: beta
 stack:
   - typescript
@@ -24,33 +24,33 @@ stack:
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.roark.ai/"
+docs_url: https://docs.roark.ai/
 github_url: null
 alternatives:
   - cekura
   - ultraeval-audio
   - braintrust
 integrates_with: []
-added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+added_date: '2026-12-26'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
-verdict_rationale: "Strong fit for voice agents that need realistic simulated calls and production call scoring; usage charges include telephony and speech provider costs, so unit economics need modelling."
+verdict_rationale: Strong fit for voice agents that need realistic simulated calls and production call scoring; usage charges include telephony and speech provider costs, so unit economics need modelling.
 status: active
 phase: evaluation-and-observability
 audience:
   - production
 best_when:
-  - "You run a voice or chat agent over telephony or WebRTC and need synthetic callers to test flows before launch."
-  - "You want production call monitoring and the same audio-native metrics across simulated and live conversations."
-  - "You prefer defining agents, flows, and checks as YAML or TypeScript in git and running them from CI."
+  - You run a voice or chat agent over telephony or WebRTC and need synthetic callers to test flows before launch.
+  - You want production call monitoring and the same audio-native metrics across simulated and live conversations.
+  - You prefer defining agents, flows, and checks as YAML or TypeScript in git and running them from CI.
 avoid_when:
-  - "You only evaluate text prompts or RAG answers, because Roark is specialised for voice and conversational call quality."
-  - "You need an on-premises deployment with unlimited seats on a low budget, since self-serve plans cap projects and seats and enterprise starts at $4,000 per month."
+  - You only evaluate text prompts or RAG answers, because Roark is specialised for voice and conversational call quality.
+  - You need an on-premises deployment with unlimited seats on a low budget, since self-serve plans cap projects and seats and enterprise starts at $4,000 per month.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched roark.ai/pricing and docs.roark.ai on 2026-12-26. $50 work-email credit; $0.15/min simulation + provider costs and $0.04/metric/min; Team $500/mo; Enterprise from $4,000/mo; 500+ metrics; SOC 2 II and HIPAA BAA. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: roark.ai/pricing and docs.roark.ai; $50 work-email credit; $0.15/min simulation plus provider costs and $0.04/metric/min; Team $500/mo; Enterprise from $4,000/mo; SOC 2 II and HIPAA BAA. Independent Stork voice testing comparison: https://www.stork.ai/blog/voice-agent-testing-tools-compared — entry limits. No hands-on test.'
 corresponding_project_entry: null
 ---
 

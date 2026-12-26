@@ -1,0 +1,21 @@
+# slice-02 (no-notes, 20 files)
+content/community/people/clem-delangue.md
+content/community/people/dario-amodei.md
+content/community/people/eugene-yan.md
+content/community/people/francois-chollet.md
+content/community/people/hamel-husain.md
+content/community/people/harrison-chase.md
+content/community/people/jason-liu.md
+content/community/people/jay-alammar.md
+content/community/people/jeremy-howard.md
+content/community/people/jerry-liu.md
+content/community/people/lilian-weng.md
+content/community/people/logankilpatrick.md
+content/community/people/melanie-mitchell.md
+content/community/people/nathan-lambert.md
+content/community/people/noam-shazeer.md
+content/community/people/sebastian-bubeck.md
+content/community/people/sebastian-raschka.md
+content/community/people/shreya-shankar.md
+content/community/people/simon-willison.md
+content/community/people/thomas-wolf.md

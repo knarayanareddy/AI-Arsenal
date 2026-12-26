@@ -51,12 +51,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (10,272), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Commands, workflows, and install claims come from the README and docs links; no research run was performed. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26. Official: README, docs and commits feed (10,272 stars; MIT; last commit 2026-12-24). Independent: Wavect review (https://wavect.io/blog/feynman-open-source-ai-research-agent) finds a strong pilot candidate but fully local is not default and 126 external hosts appear. No research run.'
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

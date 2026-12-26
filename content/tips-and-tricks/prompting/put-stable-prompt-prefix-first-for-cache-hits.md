@@ -29,8 +29,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-cachin
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Anthropic prompt caching docs (2026-12-26): prefixes render in tools -> system -> messages order, cache_control marks a breakpoint, and byte changes in the prefix rewrite the cache. No live API latency or cost test."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Anthropic prompt caching docs and Fireworks caching guide (https://docs.fireworks.ai/guides/prompt-caching): caches match exact token prefixes; static content first, variable last; any prefix change invalidates. No latency/cost test."
 ---
 
 ## What & Why

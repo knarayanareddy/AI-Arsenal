@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 146
 trending_score: 27
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: omnilingual-asr
@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - "You need mature accuracy guarantees for a narrow high-stakes language"
   - "Your product cannot test language-specific CER and transcription bias"
-enrichment_notes: "The December 2025 commit is stale relative to this catalog date, so health intentionally omits actively-maintained. License metadata is Other and the project includes research-oriented model families. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: facebookresearch/omnilingual-asr README and Meta blog. Independent: ReviewRamble profile (https://www.reviewramble.com/models/omnilingual-asr) confirms 1,600+ languages under Apache-2.0 and notes English lags Whisper. NOASSERTION repo metadata; research families included; no hands-on run."
 ---
 
 ## Overview

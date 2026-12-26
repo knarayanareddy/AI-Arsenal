@@ -26,7 +26,7 @@ practical_applicability: high
 reproduction_status: no-code
 result_status: current
 has_code: true
-citation_count_approx: 2000
+citation_count_approx: 8452
 
 tldr: "The reference taxonomy for hallucination: splits it into factuality vs faithfulness, traces causes through data, training, and inference, and catalogs detection benchmarks and mitigation strategies — the structured map behind grounding and guardrail engineering"
 key_contribution: "Defined the now-standard factuality-hallucination (output contradicts or fabricates world knowledge) versus faithfulness-hallucination (output contradicts provided context or instructions) distinction, with a causal analysis spanning data, training, and inference stages and a systematic review of detection benchmarks and mitigations per cause"
@@ -39,9 +39,10 @@ tags:
   - "guardrails"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2311.05232 abstract checked and ACM TOIS DOI confirmed; title and authors match. Independent OpenAlex record https://openalex.org/W4404534210 reports 8,452 citations. Confirmed hallucination taxonomy scope; abstract-level check only."
 ---
 
 ## Overview
@@ -93,4 +94,4 @@ Supplies the risk taxonomy behind this catalog's evaluation and guardrails cover
 - [Venue](https://dl.acm.org/doi/10.1145/3703155)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by @maintainer; metadata checked via arXiv and OpenAlex.*

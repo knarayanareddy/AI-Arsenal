@@ -3,21 +3,20 @@ id: evalscope
 name: EvalScope
 type: tool
 job:
-- evaluation
-description: ModelScope framework for LLM, VLM, AIGC, agent evaluation, stress testing,
-  and reports
+  - evaluation
+description: ModelScope framework for LLM, VLM, AIGC, agent evaluation, stress testing, and reports
 url: https://evalscope.readthedocs.io/en/latest/
 cost_model: open-source
 pricing_detail: Apache-2.0 software; model/API, GPU, and dataset costs are separate
 tags:
-- evaluation
-- benchmark
-- llm
-- multimodal
-- inference
+  - evaluation
+  - benchmark
+  - llm
+  - multimodal
+  - inference
 maturity: production
 stack:
-- python
+  - python
 free_tier: true
 free_tier_limits: Fully open source; you pay for models, endpoints, and compute
 self_hostable: true
@@ -26,35 +25,29 @@ source_url: https://github.com/modelscope/evalscope
 docs_url: https://evalscope.readthedocs.io/en/latest/
 github_url: https://github.com/modelscope/evalscope
 alternatives:
-- lm-evaluation-harness
-- openjudge
+  - lm-evaluation-harness
+  - openjudge
 integrates_with: []
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
 audience:
-- prototype
-- research
-- production
+  - prototype
+  - research
+  - production
 best_when:
-- You need one runner for capability benchmarks, OpenAI-compatible endpoint checks,
-  agent traces, and inference performance metrics
-- You are comparing LLM or VLM candidates across GSM8K, MMLU-style suites, custom
-  datasets, or service-level TTFT and TPOT targets
+  - You need one runner for capability benchmarks, OpenAI-compatible endpoint checks, agent traces, and inference performance metrics
+  - You are comparing LLM or VLM candidates across GSM8K, MMLU-style suites, custom datasets, or service-level TTFT and TPOT targets
 avoid_when:
-- Your acceptance decision depends on a private domain distribution that the built-in
-  benchmarks do not represent
-- You need a low-overhead production monitor rather than an offline evaluator that
-  records and visualizes test runs
+  - Your acceptance decision depends on a private domain distribution that the built-in benchmarks do not represent
+  - You need a low-overhead production monitor rather than an offline evaluator that records and visualizes test runs
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: evalscope.readthedocs.io and github.com/modelscope/evalscope; one CLI for LLM/VLM/agent benchmarks and perf tests. Independent Morning Commit profile: https://themorningcommit.com/research/2026-12-12/2026-12-12-evalscope-tool-profile — workflow and limits. No hands-on run.'
 verdict: recommended
-verdict_rationale: A broad, extensible evaluation runner with both model-quality and
-  serving-performance paths
+verdict_rationale: A broad, extensible evaluation runner with both model-quality and serving-performance paths
 status: active
 ---
 

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-26T19:20:29.692Z",
+  "generated_at": "2026-12-26T21:21:14.369Z",
   "config": {
     "document": {
       "id": "id",
@@ -189,12 +189,11 @@
       "paid": 22
     },
     "status": {
-      "active": 1432,
-      "archived": 25,
-      "deprecated": 3,
-      "watching": 23,
-      "reviewed": 3,
-      "draft": 1
+      "active": 1426,
+      "archived": 27,
+      "deprecated": 6,
+      "watching": 24,
+      "reviewed": 4
     },
     "phase": {
       "framework": 156,
@@ -285,8 +284,8 @@
       "day": 37
     },
     "verification_status": {
-      "community-reported": 307,
-      "production-verified": 42,
+      "community-reported": 309,
+      "production-verified": 40,
       "theoretical": 4
     },
     "impact": {
@@ -347,10 +346,10 @@
       "public": 31
     },
     "activity_level": {
-      "active": 13,
+      "active": 12,
       "very-active": 16,
       "intermittent": 3,
-      "quiet": 1
+      "quiet": 2
     },
     "safety_level": {
       "generally-safe": 27,
@@ -378,14 +377,14 @@
       "type": "digest",
       "name": "AI Arsenal Digest — 2026-12",
       "title": "AI Arsenal Digest — 2026-12",
-      "description": "2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 892 done / 1261 queued. Catalogue total 2153 entries.",
+      "description": "2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 2123 done / 30 queued (30 generated hub/digest pages lack an enrichment field). Catalogue total 2153 entries.",
       "tags": [
         "trending",
         "new-arrival"
       ],
       "path": "content/digests/2026-12/digest.md",
       "url": "content/digests/2026-12/digest",
-      "body": "TL;DR 2026 12 at a glance: 798 new entries this month: 2 tools dated 2026 12 13, 1 dated 2026 12 16, 295 on 2026 12 25 and 500 on 2026 12 26 295 entries added on 2026 12 25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks 500 entries added on 2026 12 26: 100 projects, 100 tools, 100 papers, 100 tips, 100 benchmarks Trending leader: 9router (55/100 trending score) Enrichment queue: 892 entries done, 1261 still need work Catalogue total: 2153 entries across 13 collections Top Projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent…"
+      "body": "TL;DR 2026 12 at a glance: 798 new entries this month: 2 tools dated 2026 12 13, 1 dated 2026 12 16, 295 on 2026 12 25 and 500 on 2026 12 26 295 entries added on 2026 12 25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks 500 entries added on 2026 12 26: 100 projects, 100 tools, 100 papers, 100 tips, 100 benchmarks Trending leader: 9router (55/100 trending score) Enrichment queue: 2123 entries done, 30 still need work (28 generated tools hub pages and 2 digest pages lack an enrichment status field) Catalogue total: 2153 entries across 13 collections Top Projects 1. 9router — trending…"
     },
     {
       "id": "2fastlabs-agent-squad",
@@ -13918,7 +13917,7 @@
       "status": "active",
       "path": "content/community/people/hamel-husain.md",
       "url": "content/community/people/hamel-husain",
-      "body": "Overview Works on the tooling and process layer of applied AI: dataset curation, evaluation harnesses, and prompt engineering as an engineering discipline rather than an art. Why Follow Useful for the argument that most teams' bottleneck is data and error analysis rather than modelling, and for the most pragmatic public treatment of prompt engineering for applications. Notable Work Free and Open Source AI (FAAIF); the LLM Engineering and prompt engineering course material; writing on breaking down and labelling your data, and on building evaluation into the development loop. Channels Primary…"
+      "body": "Overview Works on the tooling and process layer of applied AI: dataset curation, evaluation harnesses, and prompt engineering as an engineering discipline rather than an art. Why Follow Useful for the argument that most teams' bottleneck is data and error analysis rather than modelling, and for the most pragmatic public treatment of prompt engineering for applications. Notable Work Parlance Labs consulting on AI evaluation; the AI evals course co taught with Shreya Shankar; writing on error analysis, dataset curation and evaluation driven development. Channels Primary profile website github R…"
     },
     {
       "id": "han-2026-rag-vs-graphrag",
@@ -15104,7 +15103,7 @@
       ],
       "maturity": "production",
       "cost_model": "paid",
-      "status": "active",
+      "status": "archived",
       "phase": "evaluation-and-observability",
       "path": "content/tools/evaluation-and-observability/humanloop.md",
       "url": "content/tools/evaluation-and-observability/humanloop",
@@ -16075,7 +16074,7 @@
       "status": "active",
       "path": "content/community/people/jason-liu.md",
       "url": "content/community/people/jason-liu",
-      "body": "Overview Works on applied computer vision and multimodal inference, particularly on deploying and optimising vision models rather than training them. Why Follow Useful for reproducible inference optimisation work on vision models, and for the engineering view of where a vision pipeline's cost actually sits at serving time. Notable Work OpenVINO's multimodal and vision tooling; essays on deploying and optimising vision models; the open vision toolbox repository of practical recipes. Channels Primary profile website github Resources OpenVINO documentation OpenVINO notebooks"
+      "body": "Overview Builds Instructor, an open source library that turns LLM responses into typed Pydantic objects with validation and retries, and writes about structured outputs and systematic RAG improvement. Why Follow Useful for moving LLM apps from fragile text parsing to typed contracts, and for a measured, test first approach to retrieval and evaluation. Notable Work Instructor (Pydantic based structured outputs); writing and courses on RAG evaluation and applied LLMs; consulting for AI product teams. Channels Primary profile website github Resources Instructor documentation Instructor GitHub La…"
     },
     {
       "id": "jax-ml-jax",
@@ -16143,7 +16142,7 @@
       "status": "active",
       "path": "content/community/people/jerry-liu.md",
       "url": "content/community/people/jerry-liu",
-      "body": "Overview Writes about the vector search infrastructure layer: how index design, recall, filtering and latency actually trade off, and what a specialised vector engine costs you to run. Why Follow Useful for the retrieval infrastructure counterpart to the RAG framework writing, and for benchmarking evidence on when a dedicated vector store is worth its operational cost over brute force search. Notable Work Writing and benchmarks on vector database performance and recall; Qdrant's engineering and index design material; essays on hybrid search, filtering, and the cost of retrieval at scale. Chan…"
+      "body": "Overview Co founded LlamaIndex, an open source data framework and platform that connects private data to LLMs for retrieval augmented generation (RAG) and agent workflows. Why Follow Useful for the applied retrieval layer: indexing heterogeneous data, query engines, agents over documents, and the engineering trade offs of moving RAG from prototype to production. Notable Work LlamaIndex and LlamaIndex Workflows; LlamaCloud and LlamaParse for document parsing and managed retrieval; writing on RAG architecture and agentic retrieval. Channels Primary profile github website Resources LlamaIndex we…"
     },
     {
       "id": "ji-2026-mragent",
@@ -16374,7 +16373,7 @@
       ],
       "maturity": "production",
       "cost_model": "freemium",
-      "status": "active",
+      "status": "deprecated",
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/jules.md",
       "url": "content/tools/dx-and-tooling/jules",
@@ -18717,7 +18716,7 @@
       "status": "active",
       "path": "content/community/people/lilian-weng.md",
       "url": "content/community/people/lilian-weng",
-      "body": "Overview Writes long, citation dense surveys of one subfield at a time, on a schedule, covering agents, self critique, hallucination, reward modelling, and LLM internals. Why Follow Useful as the best single document entry point into a subfield you are entering: each essay is a careful walk through the literature with the open problems left explicitly open rather than smoothed over. Notable Work “Large Language Model's Friendly Intro”; “Self Critique”; “Hallucination”; “Agent”; “Why Do Large Language Models Hallucinate”; and the recurring series on LLMs' internal mechanisms and tool use. Chan…"
+      "body": "Overview Writes long, citation dense surveys of one subfield at a time, on a schedule, covering agents, self critique, hallucination, reward modelling, and LLM internals. Why Follow Useful as the best single document entry point into a subfield you are entering: each essay is a careful walk through the literature with the open problems left explicitly open rather than smoothed over. Notable Work Lil'Log essays including Why Do Large Language Models Hallucinate and LLM Powered Autonomous Agents; research leadership in AI safety and applied research at OpenAI. Channels Primary profile website R…"
     },
     {
       "id": "lin-2021-truthfulqa",
@@ -20032,7 +20031,7 @@
       "status": "active",
       "path": "content/community/people/logankilpatrick.md",
       "url": "content/community/people/logankilpatrick",
-      "body": "Overview Writes and builds around fine tuning open models on limited hardware, with attention to the resource arithmetic being realistic rather than aspirational. Why Follow Useful if you are trying to adapt an open model instead of calling a hosted one, and want guidance that accounts for the VRAM and time budget you actually have. Notable Work FineTuning, a practical guide to parameter efficient fine tuning; the Autotrain and Accelerate tooling; writing on running and fine tuning open models on limited hardware. Channels Primary profile github Resources FineTuning guide Autotrain Advanced"
+      "body": "Overview Leads product for Google AI Studio and the Gemini API at Google DeepMind, after serving as OpenAI's first developer advocate and helping grow the Julia programming community. Why Follow Useful for how a frontier lab turns models into developer products: API design, documentation, rate limits, AI Studio tooling and practical guidance for building with Gemini. Notable Work Google AI Studio and Gemini API product work; OpenAI developer relations and documentation; Julia community and scientific computing advocacy. Channels Primary profile github Resources Google AI Studio Gemini API doc…"
     },
     {
       "id": "loison-2026-vidore-v3",
@@ -21596,7 +21595,7 @@
       "status": "active",
       "path": "content/community/people/melanie-mitchell.md",
       "url": "content/community/people/melanie-mitchell",
-      "body": "Overview Does mechanistic interpretability and writes about what these networks do internally, from a position of scepticism about what scale alone buys. Why Follow Useful as the clearest public counter to the assumption that scale yields understanding, and for the interpretability work itself: MiniGPT and ConceptARC are evidence, not argument. Notable Work MiniGPT as a from scratch interpretability model; the “AI and I” column; “Mapping the Mind of a Large Language Model” (Mechanistic Interpretability, MIT Press); the Anima approach to interpreting networks. Channels Primary profile website…"
+      "body": "Overview Professor at the Santa Fe Institute whose work spans analogy making, complex systems and the limits of AI; writes sceptically about claims that scale alone produces general intelligence. Why Follow Useful as a clear public counter to scale only narratives, and for research on analogy, abstraction and evaluation that tests whether systems generalise beyond their training data. Notable Work Books Artificial Intelligence: A Guide for Thinking Humans, Complexity: A Guided Tour and An Introduction to Genetic Algorithms; research on analogy making and complex systems. Channels Primary prof…"
     },
     {
       "id": "meltano",
@@ -24014,7 +24013,7 @@
       "status": "active",
       "path": "content/community/people/nathan-lambert.md",
       "url": "content/community/people/nathan-lambert",
-      "body": "Overview Works on open model evaluation and release policy, writing about what a benchmark release does and does not reveal about a model. Why Follow Useful as a corrective to launch day score reporting, and for the clearest public argument about model openness and distribution as policy questions rather than purely technical ones. Notable Work Ai2's open model releases (OLMo, OLMo 2) and their evaluation write ups; the Interconnected AI newsletter on model openness, benchmarks, and policy. Channels Primary profile newsletter Resources Ai2 open models (OLMo) Interconnected AI"
+      "body": "Overview Works on open model evaluation and release policy, writing about what a benchmark release does and does not reveal about a model. Why Follow Useful as a corrective to launch day score reporting, and for the clearest public argument about model openness and distribution as policy questions rather than purely technical ones. Notable Work Ai2's open model releases (OLMo, OLMo 2) and their evaluation write ups; the Interconnects newsletter on model openness, benchmarks, and policy. Channels Primary profile newsletter Resources Ai2 open models (OLMo) Interconnects"
     },
     {
       "id": "natural-questions",
@@ -25536,7 +25535,7 @@
       ],
       "maturity": "production",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "watching",
       "phase": "evaluation-and-observability",
       "path": "content/tools/evaluation-and-observability/openai-evals.md",
       "url": "content/tools/evaluation-and-observability/openai-evals",
@@ -27231,8 +27230,8 @@
     {
       "id": "philipp-2026-medqade",
       "type": "paper",
-      "name": "Clinician-Level Agreement Without Clinical Caution: LLM Evaluator Limits in Medical AI Benchmarking",
-      "title": "Clinician-Level Agreement Without Clinical Caution: LLM Evaluator Limits in Medical AI Benchmarking",
+      "name": "Evaluating Large Language Model Raters for German Open-Response Clinical Questions: A Physician-Annotated Benchmark Study of Agreement, Evaluator Bias, and Abstention",
+      "title": "Evaluating Large Language Model Raters for German Open-Response Clinical Questions: A Physician-Annotated Benchmark Study of Agreement, Evaluator Bias, and Abstention",
       "description": "A German open-response clinical benchmark showing LLM judges match physician agreement while abstaining far less often.",
       "tags": [
         "evaluation",
@@ -27553,8 +27552,8 @@
     {
       "id": "pita-2026-amalia-authority",
       "type": "paper",
-      "name": "Validity of LLMs as Data Annotators: AMALIA on Authority",
-      "title": "Validity of LLMs as Data Annotators: AMALIA on Authority",
+      "name": "Trusting sovereign language models as scientific instruments: evidence from Portugal's AMALIA",
+      "title": "Trusting sovereign language models as scientific instruments: evidence from Portugal's AMALIA",
       "description": "Tests whether agreement between the Portuguese AMALIA model and human authority annotations reflects valid construct reasoning or surface-correlated shortcuts.",
       "tags": [
         "evaluation",
@@ -28283,7 +28282,7 @@
       ],
       "maturity": "production",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "deprecated",
       "phase": "orchestration",
       "path": "content/tools/orchestration/promptflow.md",
       "url": "content/tools/orchestration/promptflow",
@@ -31988,7 +31987,7 @@
       "status": "active",
       "path": "content/community/people/sebastian-bubeck.md",
       "url": "content/community/people/sebastian-bubeck",
-      "body": "Overview Works on model evaluation and responsible release from the Hugging Face side, including the tooling for model cards and open leaderboards. Why Follow Useful for applied work on evaluating and shipping open models responsibly, and for the evaluation dataset and leaderboard infrastructure behind public model comparisons. Notable Work Open LLM Leaderboard v2; model cards and the Hugging Face model card tooling; contributions to open model release practice. Channels Primary profile website Resources Open LLM Leaderboard v2 Model cards guide"
+      "body": "Overview French American computer scientist known for convex optimisation, bandit theory and large language model research; former Microsoft Research vice president who joined OpenAI in 2024. Why Follow Useful for the research lineage behind frontier language model capabilities, and for a rigorous view of optimisation and evaluation beyond benchmark headlines. Notable Work Large language model reasoning and capability research; the book Convex Optimization: Algorithms and Complexity; prior leadership of Microsoft Research Redmond's Machine Learning Foundations group. Channels Primary profile…"
     },
     {
       "id": "sebastian-raschka",
@@ -32004,7 +32003,7 @@
       "status": "active",
       "path": "content/community/people/sebastian-raschka.md",
       "url": "content/community/people/sebastian-raschka",
-      "body": "Overview Writes the most systematic public treatment of modern LLM architecture and post training that exists as a book, working through implementation rather than survey. Why Follow Useful if you want attention variants, pretraining, LoRA, DPO and quantization understood at the implementation level, and the chapter by chapter repo is runnable code rather than diagrams. Notable Work “LLMs from Scratch” (Murphy, 2025) and its chapter by chapter companion repo; the Ahead of AI newsletter and Ahead of AI Weekly; the Explainable AI and machine learning with python repositories. Channels Primary p…"
+      "body": "Overview Writes the most systematic public treatment of modern LLM architecture and post training that exists as a book, working through implementation rather than survey. Why Follow Useful if you want attention variants, pretraining, LoRA, DPO and quantization understood at the implementation level, and the chapter by chapter repo is runnable code rather than diagrams. Notable Work “Build a Large Language Model (From Scratch)” (Manning, 2024) and its chapter by chapter companion repo; the Ahead of AI newsletter and Ahead of AI Weekly; the Explainable AI and machine learning with python repos…"
     },
     {
       "id": "sec-bench",
@@ -33060,7 +33059,7 @@
       "status": "active",
       "path": "content/community/people/shreya-shankar.md",
       "url": "content/community/people/shreya-shankar",
-      "body": "Overview Works across applied and academic ML, with a strong focus on teaching: prompting as a method, and ML systems as something that breaks in specific ways in production. Why Follow Useful for the prompt engineering research done properly rather than anecdotally, and for the full stack course material on what breaks when a model meets production. Notable Work “The Prompt Report”; the Full Stack Deep Learning course and its LLM Bootcamp; “A Recipe for Attention”; the ZeroShot and CS229 lecture material. Channels Primary profile website Resources Full Stack Deep Learning The Prompt Report"
+      "body": "Overview AI systems researcher at UC Berkeley working at the intersection of data management, human computer interaction and evaluation; builds tools that align LLM powered data analysis with human judgment. Why Follow Useful for rigorous thinking about LLM evaluation, criteria drift and document processing pipelines, and for research that turns evaluation ideas into usable systems. Notable Work DocETL and DocWrangler for LLM powered document processing; EvalGen and Who Validates the Validators? on aligning LLM judges with human criteria; The Prompt Report and co taught AI evals courses. Chan…"
     },
     {
       "id": "sie",
@@ -34663,7 +34662,7 @@
       "phase": "data-and-retrieval",
       "path": "content/projects/data-and-retrieval/supabase.md",
       "url": "content/projects/data-and-retrieval/supabase",
-      "body": "Overview Supabase is an open source backend platform built around Postgres, providing authentication, storage, realtime subscriptions, and edge functions. This is a stub entry added to resolve a dangling cross reference; it has not yet been fully evaluated against the Arsenal's review rubric. Why it's in the Arsenal Listed as an alternative backend/platform for AI coding agents and AI native apps that need a managed or self hostable data layer. Referenced by other entries (e.g. InsForge) as a comparable platform. Architecture A hosted and self hostable control plane around a Postgres database…"
+      "body": "Overview Supabase is an open source backend platform built around Postgres, providing authentication, storage, realtime subscriptions, and edge functions. This entry was reviewed on 2026 12 26 against the official docs and repository plus an independent review. Why it's in the Arsenal Listed as an alternative backend/platform for AI coding agents and AI native apps that need a managed or self hostable data layer. Referenced by other entries (e.g. InsForge) as a comparable platform. Architecture A hosted and self hostable control plane around a Postgres database, exposing Auth, Storage, Realti…"
     },
     {
       "id": "superagi",
@@ -35215,7 +35214,7 @@
       ],
       "maturity": "production",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "archived",
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/tabby-ml.md",
       "url": "content/tools/dx-and-tooling/tabby-ml",
@@ -35866,10 +35865,10 @@
       "tags": [
         "trending"
       ],
-      "status": "draft",
+      "status": "reviewed",
       "path": "content/trending/this-week.md",
       "url": "content/trending/this-week",
-      "body": "Overview This weekly draft summarizes notable project movement and ecosystem signals for maintainer review. What this snapshot covers Top projects by trending score (GitHub star velocity, recency, and buzz sources) over the trailing 7 day window (2026 06 29 → 2026 07 06). Method (signals + caveats) Trending scores are computed by scripts/calculate trending.js from structured project metadata. Star velocity is noisy and community buzz is anecdotal; scores are only as good as source metadata and must be human verified before publishing. Ranked entries (with why) 1. DeepEval — An open source eva…"
+      "body": "Overview This weekly snapshot summarizes notable project movement and ecosystem signals. What this snapshot covers Top projects by trending score (GitHub star velocity, recency, and buzz sources) over the trailing 7 day window (2026 06 29 → 2026 07 06). Method (signals + caveats) Trending scores are computed by scripts/calculate trending.js from structured project metadata. Star velocity is noisy and community buzz is anecdotal; scores are only as good as source metadata and must be human verified before publishing. Ranked entries (with why) 1. DeepEval — An open source evaluation framework f…"
     },
     {
       "id": "thomas-wolf",
@@ -35885,7 +35884,7 @@
       "status": "active",
       "path": "content/community/people/thomas-wolf.md",
       "url": "content/community/people/thomas-wolf",
-      "body": "Overview Co authored the original Transformer and works on efficient attention and large scale pretraining, the training efficiency research that determines what model size is affordable. Why Follow Useful for the architecture and efficiency lineage behind long context work, and for a technical view of why training cost constrains the model sizes that are reachable. Notable Work The original Transformer; RoFormer and rotary position embeddings; large scale pretraining including the Megatron line; research on efficient attention for long context. Channels Primary profile github website Resourc…"
+      "body": "Overview Co founded Hugging Face and serves as its chief science officer; co author of the original Transformer and contributor to efficient attention, large scale pretraining and open source AI. Why Follow Useful for the architecture and efficiency lineage behind long context work, and for a technical view of why training cost constrains the model sizes that are reachable. Notable Work The original Transformer; RoFormer and rotary position embeddings; Hugging Face Transformers, BigScience/BLOOM and LeRobot; large scale pretraining research including the Megatron line. Channels Primary profil…"
     },
     {
       "id": "tian-2026-looptitan",
@@ -37983,7 +37982,7 @@
       ],
       "maturity": "production",
       "cost_model": "freemium",
-      "status": "active",
+      "status": "deprecated",
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/vellum.md",
       "url": "content/tools/dx-and-tooling/vellum",

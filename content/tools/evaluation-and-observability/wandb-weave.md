@@ -27,7 +27,7 @@ alternatives:
   - weights-biases
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -44,7 +44,8 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: Useful option for tracing, evaluation workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: wandb.ai/site/weave (tracing, evaluation, shared W&B dashboards). Independent: AI Evals review (https://www.aievals.co/tools/w-and-b-weave) confirms CoreWeave Forge ownership, usage-based ingestion billing, and strongest value for existing W&B teams."
 ---
 
 ## Overview

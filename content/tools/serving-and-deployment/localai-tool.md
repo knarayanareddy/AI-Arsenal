@@ -20,8 +20,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-01'
-last_reviewed: '2026-11-01'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: LocalAI is a exceptionally versatile self-hosted AI engine.
 status: active
@@ -35,7 +36,8 @@ avoid_when:
 alternatives: [vllm-tool, llama-cpp, whisper]
 github_url: https://github.com/mudler/LocalAI
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: mudler/LocalAI README and docs. Independent: Brethof hands-on Docker review v4.11.0, 2026-10-22 (https://brethof.ai/reviews/localai), confirms MIT license, OpenAI/Anthropic/Ollama-compatible APIs and CUDA GPU inference; no telemetry found. No hands-on test by catalog."
 corresponding_project_entry: localai
 ---
 
@@ -111,4 +113,7 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-LocalAI has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-01 and last reviewed 2026-11-01; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Brethof's hands-on Docker review of LocalAI v4.11.0 (2026-10-22) confirms MIT licensing, OpenAI/Anthropic/Ollama-compatible APIs and full-GPU CUDA inference with no account or telemetry ([Brethof](https://brethof.ai/reviews/localai)).
+
+---
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

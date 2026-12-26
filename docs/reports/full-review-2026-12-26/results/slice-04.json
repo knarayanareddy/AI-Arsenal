@@ -1,0 +1,7 @@
+{
+  "slice": "04",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 research papers checked: arXiv title/abstract, official code/venue links where recorded, and independent Hugging Face Papers pages returned 200 with matching titles. Corrected next-gpt citation_count_approx from 0 to 1016 using its Semantic Scholar record. No hands-on reproduction claimed; existing reproduction_status values retained."
+}

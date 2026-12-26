@@ -20,7 +20,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-10-29'
-last_reviewed: '2026-10-29'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: Mastra brings native end-to-end type safety, structured graph execution, and standard evaluation harnesses to Node.js/TypeScript environments, bridging the gap between raw LLM API wrappers and heavy…
@@ -36,7 +36,9 @@ avoid_when:
 alternatives: [unstructured]
 github_url: https://github.com/mastra-ai/mastra
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: mastra-ai/mastra repo/docs. Independent: Balazs Csorba review (https://balazscsorba.com/blog/mastra) confirms TypeScript agents, workflows, memory, evals and tracing; Apache-2.0 with source-available ee/, rapid releases."
 corresponding_project_entry: mastra
 ---
 

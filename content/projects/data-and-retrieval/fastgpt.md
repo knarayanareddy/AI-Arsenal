@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [langflow]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 426
 trending_score: 49
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: fastgpt
@@ -53,7 +53,7 @@ ecosystem_role:
   - "A self-hostable RAG platform that combines document ingestion, chunking, vector retrieval, and a visual flow builder for QA and agent pipelines."
 best_for: ["You are building a Chinese-language or bilingual knowledge-base assistant and want a platform whose defaults match that corpus and UI ecosystem.", "You want RAG with configurable chunking and retrieval assembled through a visual flow rather than a Python script.", "You need one self-hostable deployment covering document processing, model routing and application flow instead of stitching three services together."]
 avoid_if: ["You need the graph to be reviewable in version control, because the Flow canvas is the authoring surface and the JSON is the artefact.", "You cannot accept a Node and MongoDB stack, which is the typical deployment shape behind the Docker Compose path.", "You are building on a Python-only stack, because this is a TypeScript platform with its own API rather than a library you import."]
-enrichment_notes: "Official repository and 2026-07-10 activity were reviewed on 2026-07-12; the license is a modified open-source license (verify terms before commercial redeployment). Retrieval quality claims remain draft."
+enrichment_notes: "Reviewed 2026-12-26 against labring/FastGPT docs and metadata (30,191 stars; push 2026-12-12). Independent: Serchai review https://serchai.com/en/reviews/fastgpt; notes modified open-source license and Chinese-market docs; retrieval claims remain project-reported; no hands-on run."
 ---
 
 ## Overview

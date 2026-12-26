@@ -1,6 +1,6 @@
 ---
 id: pita-2026-amalia-authority
-title: 'Validity of LLMs as Data Annotators: AMALIA on Authority'
+title: "Trusting sovereign language models as scientific instruments: evidence from Portugal's AMALIA"
 phase: evaluation-and-safety
 venue: arxiv-preprint
 year: 2026
@@ -28,9 +28,10 @@ tags:
   - llm
   - reasoning
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2607.08731v2 (retitled from Validity of LLMs as Data Annotators) and abstract; independent coverage at https://alanhou.org/blog/arxiv-validity-of-llms-as-data-annotators confirms the recovery-gap findings and limitations."
 ---
 
 ## Overview
@@ -75,4 +76,4 @@ AMALIA on Authority complements evaluator calibration, benchmark design, and str
 ## Resources
 
 - [Primary source](https://arxiv.org/abs/2607.08731)
-- [HTML paper](https://arxiv.org/html/2607.08731v1)
+- [HTML paper](https://arxiv.org/html/2607.08731v2)

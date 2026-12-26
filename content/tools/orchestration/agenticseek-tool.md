@@ -19,7 +19,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-15'
-last_reviewed: '2026-11-15'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: watching
 verdict_rationale: Offers an ambitious local-first architecture for autonomous web browsing and execution, but relies heavily on high-end local GPU resources and local LLM reasoning capabilities that remain fragile…
@@ -34,7 +34,9 @@ avoid_when:
   - Requiring enterprise-grade SLA stability, multi-tenant cloud scale, low VRAM consumption, or zero-maintenance production deployments.
 github_url: https://github.com/Fosowl/agenticSeek
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README. Independent: Grafsoul hands-on (https://grafsoul.com/en/ai-tech/agenticseek) confirms local multi-agent browsing/coding via Ollama/Docker plus GPU limits. GPL-3.0; preview-stage harness."
 corresponding_project_entry: agenticseek
 ---
 

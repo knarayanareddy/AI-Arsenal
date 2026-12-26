@@ -27,9 +27,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/trl/sft_trainer"
-enrichment_notes: "Checked TRL SFT Trainer docs (2026-12-26): pad token required, defaults to eos when unset; padding token labels ignored with -100; pad_token arg deprecated in favor of tokenizer.pad_token. No training run."
+enrichment_notes: "Checked TRL SFT Trainer docs on 2026-12-26: pad token required, defaults to EOS when unset; padding labels ignored with -100; pad_token arg deprecated. Independent Axolotl dataset docs (https://docs.axolotl.ai/docs/dataset-formats/index.html) cover -100 padding masks and BOS/EOS. No training run."
 ---
 
 ## What & Why

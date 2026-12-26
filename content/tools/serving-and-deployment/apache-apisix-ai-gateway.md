@@ -35,7 +35,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Mature Apache-2.0 gateway that adds AI proxy and token-control plugins to an existing plugin ecosystem; best when you already run APISIX or need self-hosted gateway primitives.
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - You need a managed SaaS control plane, vendor SLA or turnkey hosted gateway without running APISIX yourself.
   - Your team has no APISIX or Lua/plugin operations experience and wants a minimal single-purpose proxy.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: apisix.apache.org/ai-gateway and ai-proxy plugin docs; Apache-2.0 LICENSE; apache/apisix GitHub (17,474 stars, pushed 2026-12-25). AI page lists multi-provider proxying, load balancing, retries, token limits, prompt controls, RAG and gateway observability; plugin docs cover token usage and time-to-first-token logging. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: apisix.apache.org AI gateway and ai-proxy docs; Apache-2.0 LICENSE. Independent: Geekflare APISIX review (https://geekflare.com/open-source/apisix-ai-gateway) confirms fallbacks, token limits and semantic cache; notes no dollar spend tracking and team audit logs need API7 Enterprise. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -119,4 +119,4 @@ Install APISIX with the official Docker, Helm or package instructions, then defi
 
 ## Buzz & Reception
 
-The ASF project has a large user base and plugin ecosystem, but no independent benchmark of the AI Gateway plugins was verified for this draft on 2026-12-26.
+The ASF project has a large user base and plugin ecosystem; Geekflare's independent review confirms fallbacks, token limits and semantic cache. No hands-on test was run here.

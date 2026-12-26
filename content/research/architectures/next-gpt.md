@@ -18,7 +18,7 @@ practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 1016
 tldr: NExT-GPT combines a language model with modality encoders and diffusion decoders
   so one instruction-tuned system can perceive and generate text, images, video, and
   audio in arbitrary combinations.
@@ -36,9 +36,10 @@ tags:
 - llm
 - research
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: arXiv:2309.05519, official code github.com/NExT-GPT/NExT-GPT, Hugging Face Papers https://huggingface.co/papers/2309.05519, and Semantic Scholar record https://www.semanticscholar.org/paper/fa75a55760e6ea49b39b83cb85c99a22e1088254 (1,016 citations). Citation estimate updated; no hands-on run."
 ---
 
 ## Overview

@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [comfy-org-comfyui, tabby, openrouter, lm-studio]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: 'reviewed'
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 2807
 trending_score: 55
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: sillytavern
@@ -53,7 +53,7 @@ ecosystem_role:
   - "A locally hosted conversation frontend that manages personas, prompt assembly, context budgeting, and connections to many local or hosted model backends."
 best_for: ["You are running a local text model and you want prompt templates, sampling parameters and lorebook-driven world context that a bare completion endpoint does not give you.", "You want one interface over many backends, because the README lists KoboldAI/CPP, Horde, NovelAI, Ooba, Tabby, OpenAI, OpenRouter, Claude and Mistral as supported connections.", "You want to couple text generation with images and speech, since Automatic1111 and ComfyUI image generation plus TTS voice models are integrated into the same session."]
 avoid_if: ["You need an embeddable library or a multi-user service, because this is a locally installed user interface for a single operator rather than a component you build on.", "You need a turnkey chat product with no learning curve, because the project's stated vision explicitly includes a steep learning curve as part of the appeal.", "You need a supported commercial product, because it is a community passion project that is always free and open source with no hosted service."]
-enrichment_notes: "Official repository, AGPL-3.0 license, and 2026-07-11 activity were reviewed on 2026-07-12. Suitability beyond single-user/local use remains draft."
+enrichment_notes: "Reviewed 2026-12-26. Official: SillyTavern/SillyTavern README and docs.sillytavern.app; AGPL-3.0, local front-end, character cards, lorebooks and model-backend choice confirmed. Independent: Brethof review (https://brethof.ai/reviews/sillytavern) tested Docker+Ollama and confirms setup friction and 300-token default. Best for local single-user use; no hands-on test."
 ---
 
 ## Overview

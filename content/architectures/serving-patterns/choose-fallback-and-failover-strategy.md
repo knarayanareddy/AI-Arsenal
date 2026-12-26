@@ -72,7 +72,7 @@ decision_tree: |
       Many -->|"Yes"| GW["Managed gateway/router centralizes it"]
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Retry with Backoff"
@@ -103,10 +103,10 @@ common_mistakes:
   - "Introducing a gateway as an un-replicated single point of failure — centralizing resilience behind one hop that is not itself highly available moves the outage rather than removing it."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -157,4 +157,4 @@ Failover strategy sits alongside [Choosing a Serving Stack](./choose-serving-sta
 - [Portkey](../../tools/serving-and-deployment/portkey.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

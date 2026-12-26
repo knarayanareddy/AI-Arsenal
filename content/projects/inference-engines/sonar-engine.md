@@ -39,15 +39,15 @@ downstream_consumers: []
 alternatives: [vllm, sglang, tabbyapi]
 integrates_with: [nixl]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh repo metadata (1,922 stars; pushed 2026-12-26) on 2026-12-26. Verified docs at sonar.dphn.ai. README documents the vLLM-derived lineage, served features, and Dolphin/Pygmalion workloads; no hands-on serving test was run."
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (AGPL-3.0; 1,922 stars; pushed 2026-12-26) and Greenlit Books self-hosting safety note (https://greenlitbooks.com/field-notes/is-aphrodite-engine-safe). Confirms vLLM lineage, extra quantization/serving features and rename from Aphrodite; reviewer warns of default network exposure and API-key gaps. No serving test."
 ---
 
 ## Overview

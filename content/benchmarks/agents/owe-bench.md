@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [core-bench, long-horizon-terminal-bench, swe-bench-pro]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against openworldengineer.mercor.com, GitHub Mercor-Intelligence/OpenWorldEngineer, arXiv:2611.30017 and the Hugging Face dataset card (26 tasks, hidden verifiers, 8 attempts, anchored 0-1 scoring). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: openworldengineer.mercor.com, Mercor-Intelligence/OpenWorldEngineer, Hugging Face dataset, arXiv:2611.30017 (26 tasks, hidden verifiers, 8 attempts). Independent: Open Benchmark Review audit (https://openbenchmarkreview.org/benchmarks/openworldengineer.html) rated it Verified with 1 of 26 tasks flawed. No hands-on run."
 tags: [evaluation, agents, code-gen, benchmark]
 ---
 

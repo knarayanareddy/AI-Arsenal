@@ -41,8 +41,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mind2web, browsecomp, assistantbench, deepresearch-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against osu-nlp-group.github.io/Mind2Web-2, GitHub OSU-NLP-Group/Mind2Web-2, Hugging Face dataset card and arXiv:2506.21506 (130 tasks; 10 dev, 120 test; Agent-as-a-Judge; three runs). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Mind2Web-2 site, OSU-NLP-Group/Mind2Web-2, Hugging Face dataset, arXiv:2506.21506 (130 tasks; Agent-as-a-Judge). Independent: CausaMind audit BI-2026-021 (https://causamind.com/benchmark-issues/BI-2026-021) reports dev evaluator defects. No hands-on run."
 tags: [evaluation, agents, rag, benchmark]
 ---
 

@@ -22,11 +22,11 @@ github_url: "https://github.com/browserbase"
 alternatives: [browser-use, skyvern, stagehand]
 integrates_with: []
 added_date: "2026-07-06"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
-verdict_rationale: "Stub entry added to resolve a dangling reference; full catalog evaluation pending"
+verdict_rationale: "Stagehand splits observe, act and extract so your code keeps credentials while the model handles brittle selectors; worth watching for agent teams that want Playwright control."
 status: active
 phase: data-ingestion
 audience:
@@ -34,8 +34,8 @@ audience:
   - production
 best_when: ["You want an LLM to drive a browser but still need to control the credential step yourself, because observe returns real selectors you fill directly instead of typing secrets into a model.", "You have scripts that break when a site redesigns its form, and you want act to re-derive the target instead of patching a stale selector.", "You need schema-validated extraction from a page, because extract takes a Zod or Pydantic schema and returns typed records rather than prose."]
 avoid_when: ["You need a fully autonomous agent that logs in for you, because the security model deliberately keeps credentials on your side of the observe call.", "You are committed to Python only and do not want two SDKs, since Stagehand publishes TypeScript, Python and Go surfaces with parity.", "You want zero model cost, because every observe, act and extract call is a model invocation even when the page has not changed."]
-enrichment_status: draft
-enrichment_notes: "Stub added 2026-07-06 to resolve a dangling 'integrates_with' reference from content/projects/agent-systems/stagehand.md. Full evaluation pending human review."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against Stagehand docs, Browserbase docs and the browserbase GitHub org; independent Balazs Csorba review (https://balazscsorba.com/blog/browserbase-stagehand) covers managed Chrome plus Stagehand observe/act/extract and Playwright trade-offs. No hands-on run."
 version_tracked: null
 corresponding_project_entry: null
 buzz_sources: []

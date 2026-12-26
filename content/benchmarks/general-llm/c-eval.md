@@ -45,8 +45,8 @@ related_benchmarks:
   - mmlu
   - mmlu-pro
   - agieval
-enrichment_status: draft
-enrichment_notes: Verified SJTU-LIT/ceval README and 2025-07-26 leaderboard closure notice, ceval/ceval-exam dataset card and arXiv:2305.08322 on 2026-12-26. Official cevalbenchmark.com was unreachable from this environment; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: SJTU-LIT/ceval README and 2025-07-26 leaderboard closure notice, ceval/ceval-exam dataset, arXiv:2305.08322; closure confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/c-eval) notes test set released and stale board. No hands-on run."
 tags:
   - evaluation
   - llm

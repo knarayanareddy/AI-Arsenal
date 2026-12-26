@@ -33,7 +33,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Agent Script, CRM actions and deterministic subagent routing fit Salesforce customers; value depends on an existing CRM licence and Flex Credit modelling, and the platform is closed and hosted."
 status: active
@@ -47,8 +47,8 @@ avoid_when:
   - "You are not a Salesforce customer or do not need CRM-grounded agents; the licence and consumption overhead outweigh the value"
   - "You want an open-source runtime, self-hosting or a low-cost sandbox with no CRM edition requirements"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched Salesforce Agentforce product, pricing and help documentation on 2026-12-26; developer guide details read via search results. Pricing page lists Flex Credits at $500 per 100,000 with 20 credits per action ($0.10) and $2 per conversation; Salesforce Foundations is $0 with 100,000 Flex Credits for Enterprise Edition and above. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Salesforce Agentforce product, pricing and help docs; Flex Credits $500/100k, $2/conversation, Foundations $0. Independent: SaaS Critique review (https://saascritique.com/reviews/salesforce-agentforce) scored 7.6/10 and noted lock-in and pricing complexity. No hands-on run."
 buzz_sources: []
 ---
 
@@ -111,7 +111,7 @@ Keep business rules in Agent Script expressions and Flows rather than relying on
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing and feature facts come from Salesforce's pages and developer documentation read on that date; no Salesforce org was configured and no credit consumption was measured.
+Independent review: [SaaS Critique](https://saascritique.com/reviews/salesforce-agentforce). Pricing and feature facts come from Salesforce's pages and developer documentation read on that date; no Salesforce org was configured and no credit consumption was measured.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

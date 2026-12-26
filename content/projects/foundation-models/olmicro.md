@@ -39,12 +39,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (361 stars, pushed 2026-12-01, Apache-2.0, Python) and README: 275M-2.7B models, 1,707 checkpoints, three training stages, 64K context, Gated DeltaNet; public data at olmo-data.org. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: allenai/olmicro README and docs. Independent: MLQ.ai report (https://mlq.ai/news/ai2-releases-olmicro-five-fully-open-hybrid-models-from-275m-to-27b) confirms five models 275M-2.7B, 1,707 checkpoints and 56.5 OlmoBaseEval for 2.7B. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -111,4 +111,4 @@ Olmicro sits near OLMo in the foundation-model phase and is a smaller, more gran
 - [Training and checkpoint docs](https://github.com/allenai/olmicro/tree/main/docs)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

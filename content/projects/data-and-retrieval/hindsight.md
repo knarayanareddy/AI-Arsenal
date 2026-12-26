@@ -53,12 +53,12 @@ alternatives:
   - claude-mem
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (76,410), licence (MIT) and last commit (2026-12-23) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Retain/recall/reflect, server, client, and benchmark claims come from the README and links; no memory workload was run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against hindsightai/hindsight docs and metadata (76,410 stars; push 2026-12-23). Independent: Geekflare review (https://geekflare.com/open-source/hindsight); confirms single-container memory server, LLM cost per write and auth default caveat; no hands-on run."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

@@ -5,7 +5,7 @@
     "generate": "pnpm run editorial:baseline",
     "prune": "pnpm run editorial:baseline:prune",
     "warning": "Do not edit by hand. CI fails on findings not listed here and on stale (resolved) entries.",
-    "count": 454
+    "count": 449
   },
   "entries": [
     {
@@ -1305,12 +1305,6 @@
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
     },
     {
-      "fingerprint": "content/tools/dx-and-tooling/langfuse-prompts.md::rejected-boilerplate::0739acd23a073b89",
-      "file": "content/tools/dx-and-tooling/langfuse-prompts.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
-    },
-    {
       "fingerprint": "content/tools/dx-and-tooling/langfuse-prompts.md::rejected-boilerplate::6a836538e6d6c7ca",
       "file": "content/tools/dx-and-tooling/langfuse-prompts.md",
       "rule": "rejected-boilerplate",
@@ -2379,12 +2373,6 @@
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
     },
     {
-      "fingerprint": "content/tools/serving-and-deployment/azure-ai-studio.md::rejected-boilerplate::0c41780747d60336",
-      "file": "content/tools/serving-and-deployment/azure-ai-studio.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
-    },
-    {
       "fingerprint": "content/tools/serving-and-deployment/baseten.md::rejected-boilerplate::6de828e3507da7c2",
       "file": "content/tools/serving-and-deployment/baseten.md",
       "rule": "rejected-boilerplate",
@@ -2421,12 +2409,6 @@
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
     },
     {
-      "fingerprint": "content/tools/serving-and-deployment/fly-io.md::rejected-boilerplate::c6c5fce6e04e78cc",
-      "file": "content/tools/serving-and-deployment/fly-io.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
-    },
-    {
       "fingerprint": "content/tools/serving-and-deployment/fly-io.md::rejected-boilerplate::dbd2581c1b977ddb",
       "file": "content/tools/serving-and-deployment/fly-io.md",
       "rule": "rejected-boilerplate",
@@ -2437,12 +2419,6 @@
       "file": "content/tools/serving-and-deployment/hf-inference-endpoints.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /the choice between them is a deployment and cost decision before it is a capability one/i"
-    },
-    {
-      "fingerprint": "content/tools/serving-and-deployment/hf-inference-endpoints.md::rejected-boilerplate::546edfcb2ffccf99",
-      "file": "content/tools/serving-and-deployment/hf-inference-endpoints.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
     },
     {
       "fingerprint": "content/tools/serving-and-deployment/inference-optimisation-skill.md::rejected-boilerplate::825d04a2cea5e3f4",
@@ -2551,12 +2527,6 @@
       "file": "content/tools/serving-and-deployment/openllm.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
-      "fingerprint": "content/tools/serving-and-deployment/railway.md::rejected-boilerplate::5015f5be628e0ae7",
-      "file": "content/tools/serving-and-deployment/railway.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
     },
     {
       "fingerprint": "content/tools/serving-and-deployment/railway.md::rejected-boilerplate::ce9fac883a10710f",

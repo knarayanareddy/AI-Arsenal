@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [pytorch-vision, kornia-kornia, detectron2]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 8,935 stars, pushed 2026-12-20, Apache-2.0, Python; docs at monai.readthedocs.io reachable. README confirms multi-dimensional medical imaging preprocessing, domain networks/losses/metrics, multi-GPU/multi-node support, Model Zoo and tutorials. No model run tested."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (8,935 stars, pushed 2026-12-20, Apache-2.0, Python). Independent: HVALabs tutorial (https://hvalabs.com/train-your-first-medical-ai-model-with-monai) confirms medical-imaging transforms and training workflow. No model run tested."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

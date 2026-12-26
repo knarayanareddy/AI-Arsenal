@@ -46,8 +46,8 @@ related_benchmarks:
   - gpqa-diamond
   - healthbench
   - simpleqa
-enrichment_status: draft
-enrichment_notes: Verified Future-House/LAB-Bench README, futurehouse/lab-bench dataset card, FutureHouse announcement, arXiv:2407.10362 and Inspect Evals task docs on 2026-12-26. Counts are from the paper and repo; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Future-House/LAB-Bench README/dataset, FutureHouse announcement, arXiv:2407.10362 and Inspect Evals docs; counts confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/lab-bench). No hands-on run."
 tags:
   - evaluation
   - llm

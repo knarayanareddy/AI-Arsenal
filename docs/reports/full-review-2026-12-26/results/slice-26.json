@@ -1,0 +1,7 @@
+{
+  "slice": "26",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 benchmark entries reviewed and promoted with last_reviewed 2026-12-26. Official papers/repos/datasets/leaderboards checked, plus an independent third-party source per entry: Benchmark Almanac profiles for 23 benchmarks; Epoch AI review for ARC-AGI-3; Orange Tomato review for BenchLeaking; BenchLM profile for EQ-Bench; beri.net analysis for JudgeBench; arXiv:2504.20879 (The Leaderboard Illusion) for LMArena; scime atlas summary for LongJudgeBench; Emergent Mind summary for MCJudgeBench; Our World in Data for FrontierMath. All 30 independent URLs returned HTTP 200. Scope fields kept truthful: ambiguous protocols remain ambiguous, evolving protocols remain evolving, and no hands-on testing claimed. Helper reports 30/30, schema validation passes."
+}

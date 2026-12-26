@@ -27,9 +27,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/trl/speeding_up_training"
-enrichment_notes: "Checked TRL Speeding Up Training docs (2026-12-26): mixed precision with bf16=True on Ampere (A100, RTX 30xx) or newer, fp16=True for older GPUs. No training run."
+enrichment_notes: "Checked TRL Speeding Up Training docs on 2026-12-26: bf16=True on Ampere (A100, RTX 30xx) or newer, fp16=True on older GPUs. Independent PyTorch AMP docs (https://pytorch.org/docs/stable/amp.html) cover bfloat16 autocast. No training run."
 ---
 
 ## What & Why

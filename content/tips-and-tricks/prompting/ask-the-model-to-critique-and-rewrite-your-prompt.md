@@ -28,8 +28,8 @@ source_url: "https://platform.claude.com/cookbook/misc-metaprompt"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Anthropic Claude Cookbook Metaprompt notebook page (2026-12-26): generates a starting prompt template from a task description and variables; page says output is not guaranteed optimal and is for single-turn prompts. No benchmark run."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Anthropic Metaprompt cookbook and Self-Refine paper (https://arxiv.org/abs/2303.17651): critique-and-rewrite improves outputs iteratively; cookbook output is a starting point, not guaranteed optimal. No benchmark run."
 ---
 
 ## What & Why

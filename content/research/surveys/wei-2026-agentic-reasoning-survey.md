@@ -33,8 +33,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against the arXiv API record fetched 2026-12-26 (2601.12538; title, 29 authors, TMLR acceptance comment and abstract); companion GitHub URL returned HTTP 200 on 2026-12-26. Venue enum has no TMLR value, so venue is other; abstract-level check only."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: https://arxiv.org/abs/2601.12538 record (title, authors, abstract). Independent: OpenAlex citation record https://openalex.org/W7125263063 (117 citations; TMLR 2026). Abstract/metadata check; no reproduction.'
 ---
 
 ## Overview

@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [nvidia-tensorrt]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1709
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: rf-detr
@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - "You require a fully permissive license for every Plus model variant"
   - "Your target device lacks the CUDA or TensorRT path used by the published latency comparisons"
-enrichment_notes: "Core package is Apache-2.0; RF-DETR Plus uses PML 1.0 and benchmarks are Roboflow-reported. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: roboflow/rf-detr repo and docs. Independent: Vision Analysis (https://www.visionanalysis.org/articles/rfdetr-vs-rtdetr) measured 1.6 mAP higher than RT-DETR at matched compute on RTX 5070 Ti; core Apache-2.0, Plus PML 1.0; no hands-on run."
 ---
 
 ## Overview

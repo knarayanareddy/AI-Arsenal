@@ -29,7 +29,7 @@ alternatives:
   - mesop
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -45,7 +45,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for prototyping workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official Streamlit site and GitHub repo checked (Python data apps, open-source core, Cloud tiers). Independent practitioner account by Joshua Pham (2026-01-20; https://www.jpham.space/build/leaving-streamlit) confirms fast prototyping but rerun-model limits on async widgets, overlays and responsive layouts. No hands-on test."
 ---
 
 ## Overview
@@ -107,8 +108,8 @@ The integration happens in the developer's loop rather than at runtime, through 
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Joshua Pham's independent 2026 build log confirms fast prototyping but rerun-model limits on async widgets, overlays and responsive layouts: https://www.jpham.space/build/leaving-streamlit.
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26*
 

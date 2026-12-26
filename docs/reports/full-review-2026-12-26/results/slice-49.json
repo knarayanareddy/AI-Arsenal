@@ -1,0 +1,7 @@
+{
+  "slice": "49",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 serving-and-deployment tool entries reviewed and promoted. Added independent third-party sources for every entry (gateway benchmarks/reviews, GPU cloud reviews, serving-framework papers/reviews, and embedding/runtime reviews). Updated stale body sentences that said no independent review was verified. All chosen URLs return HTTP 200. No hands-on testing claimed; expired/deprecated facts noted in entry notes."
+}

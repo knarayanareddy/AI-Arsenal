@@ -30,8 +30,8 @@ source_url: "https://huggingface.co/intfloat/multilingual-e5-small"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked intfloat/multilingual-e5-small model card (2026-12-26): each text should start with 'query: ' or 'passage: ', including non-English text; card FAQ says prefixes are required for retrieval and warns of performance degradation without them. No benchmark rerun."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: intfloat/multilingual-e5-small model card (query:/passage: prefixes required) and MTEB benchmark paper (https://arxiv.org/abs/2210.07316) on embedding evaluation. No benchmark rerun."
 ---
 
 ## What & Why

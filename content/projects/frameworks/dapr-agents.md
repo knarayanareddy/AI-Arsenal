@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [langgraph, microsoft-agent-framework, autogen]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 788 stars, pushed 2026-12-23, Apache-2.0, Python; docs reachable. README confirms Dapr Workflow and actor model, durable retries, Kubernetes support, MCP auto-discovery and install steps. No cluster or agent run tested."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Dapr Agents README/docs (788 stars, pushed 2026-12-23, Apache-2.0, Python). Independent: RUBINLAKE technology radar (https://rubinlake.com/en/technology-radar/ai-and-data-engineering/dapr-agents) confirms Dapr sidecar and state-store prerequisites and post-1.0 API changes. No cluster or agent run tested."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

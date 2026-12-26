@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [scicode, ds-1000, crux-eval, livecodebench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub ScalingIntelligence/KernelBench, Hugging Face dataset card, Stanford leaderboard page, blog and arXiv:2502.10517 (250 workloads, fast_p metric, v0.1 dataset). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: ScalingIntelligence/KernelBench, Hugging Face dataset, Stanford leaderboard and blog, arXiv:2502.10517 (250 workloads; fast_p). Independent: KernelBench-Verified audit (https://arxiv.org/html/2607.16241) reports reward hacking in generated kernels. No hands-on run."
 tags: [evaluation, code-gen, efficiency, benchmark]
 ---
 

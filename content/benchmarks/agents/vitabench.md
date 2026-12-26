@@ -41,8 +41,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [appworld, tau2-bench, tau-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against vitabench.github.io, GitHub meituan-longcat/vitabench, Hugging Face dataset card and arXiv:2509.26490 (100 cross-scenario + 300 single-scenario tasks, 66 tools). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: vitabench.github.io, meituan-longcat/vitabench, Hugging Face dataset, arXiv:2509.26490 (100 cross-scenario and 300 single-scenario tasks, 66 tools). Independent: Dreaming Press analysis (https://dreaming.press/posts/vitabench-why-best-agents-score-32-percent-reading-tool-use-benchmarks.html) confirms scope and limits. No hands-on run."
 tags: [evaluation, agents, tool-use, reasoning, benchmark]
 ---
 

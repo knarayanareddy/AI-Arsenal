@@ -11,10 +11,11 @@ tags:
   - data
 related_entries: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. External references checked: Hugging Face Learn (https://huggingface.co/learn), LoRA paper (https://arxiv.org/abs/2106.09685), vLLM/PagedAttention paper (https://arxiv.org/abs/2309.06180). Confirmed the path covers RAG, serving and LLMOps transition from ML; no hands-on project run."
 ---
 
 ## Overview
@@ -104,5 +105,5 @@ pnpm run generate:all
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-06-14 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*
 

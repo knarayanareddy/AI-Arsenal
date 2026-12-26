@@ -34,13 +34,13 @@ recommended_usage:
   - "Use JudgeBench to evaluate judges or reward models on cases where correctness is verifiable"
   - "Report overall accuracy and the GPT/Claude and category breakdowns, with the judge prompt used"
   - "Pair with RM-Bench for style bias and with a subjective-evaluation benchmark for user preference"
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [llm-as-a-judge, rm-bench, rewardbench, mt-bench]
-enrichment_status: draft
-enrichment_notes: "Verified against the ScalerLab/JudgeBench repository, Hugging Face dataset and leaderboard, and arXiv:2410.12784 on 2026-12-25; checked independent third-party analysis at beri.net (2026-10-25) and ACL EvalEval 2026. No hands-on run; 350 GPT-4o pairs and 270 Claude-3.5-Sonnet pairs come from the repository and dataset card."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against ScalerLab/JudgeBench repo, Hugging Face dataset/leaderboard and arXiv:2410.12784; 350 GPT-4o and 270 Claude-3.5-Sonnet pairs confirmed. Independent: beri.net analysis (https://www.beri.net/article/best-llm-as-a-judge-model-reasoning-vs-fine-tuned-judges-calibration-cost-2026) and ACL EvalEval 2026. No hands-on run."
 tags: [evaluation, rlhf, benchmark]
 ---
 

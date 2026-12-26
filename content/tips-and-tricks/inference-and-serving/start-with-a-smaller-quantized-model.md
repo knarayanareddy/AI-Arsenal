@@ -25,8 +25,10 @@ related_tips:
   - prefer-gguf-for-llama-cpp-workflows
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://huggingface.co/docs/transformers/main/en/quantization/overview
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Docs: Hugging Face quantization overview (https://huggingface.co/docs/transformers/main/en/quantization/overview). Independent: Grootendorst visual guide (https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization) confirms small quantized models cheaply validate pipelines; quality must be checked at target size."
 ---
 
 ## What & Why
@@ -56,3 +58,7 @@ Set up and test the full local-model pipeline (loading, inference call, output p
 ## Verification
 
 Community-reported: validating with a small model before downloading the target model is a widely repeated recommendation in local-model onboarding writeups, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Hugging Face quantization docs: https://huggingface.co/docs/transformers/main/en/quantization/overview
+- Independent: https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization and https://chikewa.com/2026/09/16/gguf-quantization-explained

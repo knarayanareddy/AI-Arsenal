@@ -20,7 +20,7 @@ github_url: null
 alternatives: [vllm, text-generation-inference, triton-inference-server]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -32,8 +32,8 @@ avoid_when:
   - "You're license-averse: production use requires AI Enterprise per-GPU licensing that can exceed raw compute costs"
   - "You want maximum engine control/customization — direct vLLM/TensorRT-LLM gives more knobs"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.nvidia.com/nim. Independent: ToolFreebie NIM API test (https://toolfreebie.com/nvidia-nim-free-api) found many listed models stale or gone; 13 of 80 called models answered in October 2026. Hosted NVIDIA service; no hands-on test."
 verdict: solid-choice
 verdict_rationale: "The enterprise easy button for self-hosted optimized inference; the licensing cost is the decision point"
 status: active

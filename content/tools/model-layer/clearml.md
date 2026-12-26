@@ -20,9 +20,9 @@ github_url: "https://github.com/clearml/clearml"
 alternatives: [mlflow, weights-biases, dvc]
 integrates_with: [pytorch, huggingface]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 phase: model-layer
 audience: [production, research]
 best_when: ["You already have training scripts written as plain Python and you want run tracking, artifacts and hyperparameter logging added without restructuring the code around a framework.", "You need experiments to leave your laptop, because a clearml-agent on a GPU host or Kubernetes cluster picks queued tasks up and runs them with the same configuration you validated locally.", "You want one system for experiment tracking, dataset versioning, pipelines and serving rather than four tools, and you accept running the ClearML Server yourself or using the hosted tier."]
@@ -31,7 +31,8 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: The strongest self-hostable all-in-one MLOps suite; chooses breadth and residency control over the polish and mindshare of managed rivals
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: clearml/clearml and clear.ml/docs (tracking, datasets, pipelines, agent, serving). Independent: AI Industry Reviews (https://ai-industry-reviews.com/reviews/clearml) confirms the self-hosted open-core option, hosted pricing, and orchestration breadth. Two-line instrumentation verified in docs."
 ---
 
 ## Overview

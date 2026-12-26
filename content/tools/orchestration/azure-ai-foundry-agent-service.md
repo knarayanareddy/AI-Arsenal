@@ -38,7 +38,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Hosted agents let Azure teams run LangGraph or Microsoft Agent Framework agents on managed infrastructure; costs span compute, models, tools and storage meters and require active cost governance."
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - "You need a standalone agent builder with a simple flat price; billing spans model, compute, tools and supporting resources"
   - "You must run the agent platform itself outside Azure or without an Azure subscription"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched Azure Foundry Agent Service product, pricing and Microsoft Learn overview pages on 2026-12-26. Prompt agents carry no agent surcharge; hosted agents bill container compute per vCPU-hour and GiB-hour; models, tools, storage and dependent services bill separately. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Azure Foundry Agent Service product, pricing and Microsoft Learn overview (prompt agents no surcharge; hosted agents bill compute). Independent: Armature analysis (https://armature.tech/library/do-coding-agents-recommend-azure-ai-foundry-agent-service) found 1% choice share in 681 sessions. No hands-on run."
 buzz_sources: []
 ---
 

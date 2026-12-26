@@ -33,7 +33,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Broad review surface with a real free path for open source and strong pre-merge checks; private-repo costs and enterprise-only controls need planning."
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - "You need the review engine inside your own network, because CodeRabbit is a hosted SaaS product."
   - "You want a permanent free tier for private repositories, since private use requires a paid plan after the 14-day trial."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched coderabbit.ai/pricing, homepage and docs.coderabbit.ai on 2026-12-26. Free public repos; private trial 14 days; per-review Carrots or legacy Essentials $30/Advanced $90 per dev/mo; Advanced adds security/architecture; file caps 25-100. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against coderabbit.ai/pricing, homepage and docs.coderabbit.ai. Free public repos; private trial 14 days; per-review Carrots or legacy Essentials $30/Advanced $90 per dev/mo; file caps 25-100. Independent: DecideNavigator test, 10 PRs/40 bugs (https://decidenavigator.com/guides/best-ai-code-review-tools); found 38/40. No hands-on test."
 corresponding_project_entry: null
 ---
 

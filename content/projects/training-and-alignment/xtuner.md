@@ -16,14 +16,14 @@ integrates_with:
   - pytorch
   - huggingface
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 22
 trending_score: 17
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: xtuner
@@ -67,7 +67,7 @@ best_for:
 avoid_if:
   - You need a managed training service or a turnkey workflow that hides distributed-systems choices.
   - You cannot audit checkpoint provenance, data licenses, optimizer state, and failure recovery.
-enrichment_notes: Official repository, Apache-2.0 license, Python stack, and 2026-07-09 activity were checked on 2026-07-11. Hardware support and reproducibility remain workload-specific.
+enrichment_notes: "Reviewed 2026-12-26. Official: InternLM/xtuner repo, license and docs. Independent: Zhou Ruolin guide (https://zhouruolin.cn/archives/xtuner-internlm-llm-finetuning-toolkit) confirms the V1 large-MoE focus, 200B–1T scale and hardware/parallelism constraints; no training run performed."
 ---
 
 ## Overview

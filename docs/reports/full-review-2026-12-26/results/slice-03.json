@@ -1,0 +1,7 @@
+{
+  "slice": "03",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 slice-03 entries reviewed. Added enrichment_notes with official and independent source URLs for the person, 9 observability patterns, and 10 research papers; set last_reviewed to 2026-12-26 and enrichment_status to reviewed. No reviewed_by added (these schemas reject it). Refreshed 8 research citation_count_approx values from OpenAlex live counts and updated body review footers where present. Verified note URLs return live pages (200). check-slice passes 20/20; validate-schema, validate-taxonomy, and validate-structure pass. Newer 2026 papers use OpenAlex plus Hugging Face/Emergent Mind summaries and note no maintainer run."
+}

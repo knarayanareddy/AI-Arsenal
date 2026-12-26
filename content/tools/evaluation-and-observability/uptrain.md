@@ -1,43 +1,56 @@
 ---
 id: uptrain
-name: "UpTrain"
+name: UpTrain
 type: tool
-job: [evaluation]
-description: "Open-source LLM evaluation toolkit with 20+ prebuilt checks for RAG quality, safety, and conversation metrics"
-url: "https://github.com/uptrain-ai/uptrain"
+job:
+  - evaluation
+description: Open-source LLM evaluation toolkit with 20+ prebuilt checks for RAG quality, safety, and conversation metrics
+url: https://github.com/uptrain-ai/uptrain
 cost_model: open-source
-pricing_detail: "Apache-2.0 open source"
-tags: [evaluation, rag, observability]
+pricing_detail: Apache-2.0 open source
+tags:
+  - evaluation
+  - rag
+  - observability
 maturity: beta
-stack: [python]
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Open-source software; no imposed usage limits"
+free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
-source_url: "https://github.com/uptrain-ai/uptrain"
-docs_url: "https://docs.uptrain.ai/getting-started/introduction"
-github_url: "https://github.com/uptrain-ai/uptrain"
-alternatives: [ragas-rag-evaluation, deepeval, evidently]
+source_url: https://github.com/uptrain-ai/uptrain
+docs_url: https://docs.uptrain.ai/getting-started/introduction
+github_url: https://github.com/uptrain-ai/uptrain
+alternatives:
+  - ragas-rag-evaluation
+  - deepeval
+  - evidently
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-10-24"
+added_date: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
-audience: [prototype]
+audience:
+  - prototype
 best_when:
-  - "You want a quick, broad battery of RAG/response checks (context relevance, factual accuracy, tone, jailbreak) without building judges yourself"
-  - "Evaluating with locally hosted judge models via Ollama for cost/privacy"
+  - You want a quick, broad battery of RAG/response checks (context relevance, factual accuracy, tone, jailbreak) without building judges yourself
+  - Evaluating with locally hosted judge models via Ollama for cost/privacy
 avoid_when:
-  - "You need an actively maintained project for long-term production reliance — commit activity has slowed markedly since 2024"
-  - "Pytest-style eval-in-CI workflows; DeepEval's testing ergonomics are stronger"
+  - You need an actively maintained project for long-term production reliance — commit activity has slowed markedly since 2024
+  - Pytest-style eval-in-CI workflows; DeepEval's testing ergonomics are stronger
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (2,367), license, and last push (2024-08-18) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: uptrain repo and docs; 2,367 stars, last push 2024-08-18 per GitHub API 2026-10-24; Apache-2.0. Independent ADaSci hands-on guide: https://adasci.org/blog/uptrain-a-hands-on-guide-to-llm-evaluation — metrics and operators. No hands-on run.'
 verdict: use-with-caution
-verdict_rationale: "Good breadth of prebuilt checks, but maintenance has visibly slowed; prefer Ragas/DeepEval for new builds"
+verdict_rationale: Good breadth of prebuilt checks, but maintenance has visibly slowed; prefer Ragas/DeepEval for new builds
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/uptrain-ai/uptrain", "date": "2026-07-08", "description": "2,367 stars on GitHub as of 2026-10-24 (GitHub API)"}]
+buzz_sources:
+  - source: github-trending
+    url: https://github.com/uptrain-ai/uptrain
+    date: '2026-07-08'
+    description: 2,367 stars on GitHub as of 2026-10-24 (GitHub API)
 ---
 
 ## Overview

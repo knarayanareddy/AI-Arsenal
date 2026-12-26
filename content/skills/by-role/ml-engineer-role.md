@@ -11,10 +11,11 @@ tags:
   - quantization
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: LoRA arXiv:2106.09685 (https://arxiv.org/abs/2106.09685), QLoRA arXiv:2305.14314 and PagedAttention arXiv:2309.06180. Independent: efficient LLM inference survey arXiv:2404.14294 (https://arxiv.org/abs/2404.14294). Role routing for fine-tuning, quantization and serving checked."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -77,4 +78,4 @@ ML Engineers own the model layer of the stack: adaptation (SFT/LoRA), compressio
 Role-based routing is evergreen; review quarterly as the learning paths and tool landscape change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

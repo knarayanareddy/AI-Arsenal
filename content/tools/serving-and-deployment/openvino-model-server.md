@@ -33,7 +33,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Strong for Intel CPU, GPU and NPU deployments needing OpenAI-compatible LLM endpoints or KServe serving; narrower than vLLM or Triton on non-Intel accelerators and broad Python workloads.
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - You serve large models on NVIDIA data-center GPUs where vLLM, TensorRT-LLM or Triton have deeper CUDA optimization.
   - You need a Python-native multi-framework server; MLServer or BentoML may fit custom Python runtimes better.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: GitHub README and Apache-2.0 LICENSE; openvinotoolkit/model_server has 984 stars, pushed 2026-12-23. Serves generative AI and classic ML via OpenAI-compatible and KServe APIs on Docker, Linux, Windows, Kubernetes/OpenShift; Intel CPU/GPU/NPU acceleration; quickstart commands verified from README. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/openvinotoolkit/model_server README; Apache-2.0. Independent: Hyscaler OpenVINO tutorial (https://hyscaler.com/insights/openvino-tutorial) tested 2026.4.1 on AMD hardware and confirmed Model Server starts serving an OpenAI-style chat endpoint quickly. No hands-on run here."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -130,4 +130,4 @@ Query it with an OpenAI-compatible client using `base_url="http://localhost:8000
 
 ## Buzz & Reception
 
-OVMS is backed by OpenVINO documentation and an active repository, but no independent benchmark of this server was verified for this draft on 2026-12-26.
+OVMS is backed by OpenVINO documentation and an active repository; Hyscaler's independent OpenVINO tutorial tested version 2026.4.1 on AMD hardware. No hands-on test was run here.

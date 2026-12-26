@@ -39,12 +39,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (12,613 stars, pushed 2026-12-18, Python, SAM License) and README: SAM 3 has 848M parameters, SA-Co has 270K concepts, 75-80% human performance, SAM 3.1 object multiplex (2026-03-27), arXiv 2511.16719. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (12,613 stars, pushed 2026-12-18, SAM License), README and arXiv:2511.16719 (848M params, SA-Co, 75-80% human). Independent: heise (https://www.heise.de/en/background/Metas-SAM-3-The-Eyes-for-Language-Models-11125444.html) covers SAM 3 text/video segmentation. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -111,4 +111,4 @@ SAM 3 sits beside SAM 2, Segment Anything, and Grounding DINO in the computer-vi
 - [SAM License](https://github.com/facebookresearch/sam3/blob/main/LICENSE)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

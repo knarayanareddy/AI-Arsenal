@@ -1,0 +1,26 @@
+# spot-08 (tips, 25 files)
+content/tips-and-tricks/agents-and-orchestration/add-a-dry-run-mode-to-agent-write-tools.md
+content/tips-and-tricks/agents-and-orchestration/cap-parallel-subagent-fan-out-with-a-semaphore-and-shared-budget.md
+content/tips-and-tricks/agents-and-orchestration/drop-in-flight-tool-calls-when-an-agent-run-is-cancelled.md
+content/tips-and-tricks/agents-and-orchestration/log-agent-state-transitions.md
+content/tips-and-tricks/agents-and-orchestration/run-parallel-coding-agents-in-separate-git-worktrees.md
+content/tips-and-tricks/agents-and-orchestration/set-a-token-and-cost-budget-per-agent-run.md
+content/tips-and-tricks/agents-and-orchestration/validate-tool-arguments-server-side-before-execution.md
+content/tips-and-tricks/cost-and-performance/cache-deterministic-tool-results-by-arguments.md
+content/tips-and-tricks/cost-and-performance/cap-retries-and-add-jitter-to-prevent-duplicate-spend.md
+content/tips-and-tricks/cost-and-performance/enforce-per-tenant-spend-limits-at-the-gateway.md
+content/tips-and-tricks/cost-and-performance/precompute-expensive-static-context.md
+content/tips-and-tricks/cost-and-performance/truncate-matryoshka-embeddings-and-renormalize.md
+content/tips-and-tricks/debugging-and-observability/attach-online-eval-scores-to-traces.md
+content/tips-and-tricks/debugging-and-observability/inspect-retrieved-chunks-beside-the-answer.md
+content/tips-and-tricks/debugging-and-observability/log-stream-abort-reason-and-partial-output.md
+content/tips-and-tricks/debugging-and-observability/record-agent-loop-exit-reason-and-iteration-count.md
+content/tips-and-tricks/debugging-and-observability/replay-the-same-trace-with-one-variable-changed.md
+content/tips-and-tricks/debugging-and-observability/trace-query-rewrites-filters-and-reranker-scores.md
+content/tips-and-tricks/debugging-and-observability/wrap-each-retry-in-a-child-attempt-span.md
+content/tips-and-tricks/evaluation/detect-context-truncation-in-tests.md
+content/tips-and-tricks/evaluation/log-judge-rationales-not-only-scores.md
+content/tips-and-tricks/evaluation/run-a-fast-eval-per-commit-and-a-full-eval-nightly.md
+content/tips-and-tricks/evaluation/run-prompt-injection-regression-tests.md
+content/tips-and-tricks/evaluation/test-prompts-with-adversarial-inputs.md
+content/tips-and-tricks/fine-tuning/append-eos-to-completion-labels.md

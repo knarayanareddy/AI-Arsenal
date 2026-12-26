@@ -39,12 +39,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (11,986 stars, pushed 2026-11-02, DINOv3 License) and README: backbones and adapters, dense features, Transformers 4.56+, timm 1.0.20+, CHMv2 and FINO updates. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/site, arXiv 2508.10104 and independent ReviewRamble review (https://www.reviewramble.com/models/dinov3), confirming 21M-7B backbones, frozen-feature results and DINOv3 commercial licence restrictions. No hands-on run.'
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -115,4 +115,4 @@ DINOv3 sits beside DINOv2 and CLIP in the computer-vision foundation-model group
 - [DINOv3 License](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

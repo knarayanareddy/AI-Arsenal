@@ -25,8 +25,9 @@ related_tips:
   - log-raw-and-parsed-model-outputs
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Langfuse observability docs (https://langfuse.com/docs/observability/overview: traces capture the exact prompt sent, response, model, token usage and tool steps) and OTel GenAI spans (https://github.com/open-telemetry/semantic-conventions-genai) confirm full rendered input is standard tracing data. Community-reported; no benchmark."
 ---
 
 ## What & Why

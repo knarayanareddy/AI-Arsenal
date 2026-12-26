@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 7371
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: context7
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - You require a fully self-hosted documentation corpus with controlled ingestion and no hosted dependency.
   - You need guaranteed coverage or freshness for private libraries without maintaining and evaluating your own corpus.
-enrichment_notes: Official repository, MIT license, and active development were reviewed on 2026-07-11. Hosted limits, corpus coverage, and version-selection behavior require workload-specific review.
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (MIT, push 2026-07-11) and hosted service. Independent: Few Servers test (https://www.fewservers.com/posts/context7-mcp-explained-tested) ran MCP 4.1.1 without key: 2 tools, 1.6-2.4 s calls, 2 of 3 answers correct. No workload test here."
 ---
 
 ## Overview

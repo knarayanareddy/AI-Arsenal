@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [mcp-python-sdk, mcp-typescript-sdk, mcp-go-sdk]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against README and ungh.cc metadata: 29,123 stars, pushed 2026-12-26, Apache-2.0, Python; docs reachable. README confirms origin of FastMCP 1.0 in the MCP Python SDK, Prefect maintenance and TypeScript counterpart. No install or server run tested."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (29,123 stars, pushed 2026-12-26, Apache-2.0, Python). Independent: Stackscape review (https://stackscape.org/en/p/fastmcp) confirms official SDK lineage, broad use and single-vendor/spec-churn caveats. No install or server run tested."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

@@ -1,0 +1,7 @@
+{
+  "slice": "14",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 evaluation and fine-tuning tips promoted to reviewed with last_reviewed 2026-12-26 and enrichment_notes citing primary guidance plus independent papers/docs (Hamel, fast.ai, Anthropic, OWASP, ACL/arXiv papers, HF docs, Microsoft/OpenAI/AWS guides). verification_status kept community-reported; no hands-on testing claimed. All notes <= 374 chars; all cited URLs checked live (HTTP 200)."
+}

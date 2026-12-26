@@ -6,10 +6,10 @@ job:
   - evaluation
   - tracing
   - monitoring
-description: "Agent observability platform with OpenTelemetry tracing, online and offline evals, prompt management, and datasets"
-url: "https://www.honeyhive.ai/"
+description: Agent observability platform with OpenTelemetry tracing, online and offline evals, prompt management, and datasets
+url: https://www.honeyhive.ai/
 cost_model: freemium
-pricing_detail: "Free Developer: 10,000 events/mo, up to 5 users, 30-day retention; Enterprise custom with optional self-hosted or hybrid deployment."
+pricing_detail: 'Free Developer: 10,000 events/mo, up to 5 users, 30-day retention; Enterprise custom with optional self-hosted or hybrid deployment.'
 tags:
   - llm
   - observability
@@ -22,11 +22,11 @@ stack:
   - python
   - typescript
 free_tier: true
-free_tier_limits: "Free Developer plan: 10,000 events per month, up to 5 users, one workspace, 30-day data retention, and community support."
+free_tier_limits: 'Free Developer plan: 10,000 events per month, up to 5 users, one workspace, 30-day data retention, and community support.'
 self_hostable: true
 open_source: false
 source_url: null
-docs_url: "https://docs.honeyhive.ai/"
+docs_url: https://docs.honeyhive.ai/
 github_url: null
 alternatives:
   - langfuse
@@ -36,27 +36,27 @@ alternatives:
 integrates_with:
   - openllmetry
   - openlit
-added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+added_date: '2026-12-26'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
-verdict_rationale: "Broad agent observability and evaluation workspace with a real free tier and OpenTelemetry-based ingestion; enterprise hosting and compliance are the paid upgrade path."
+verdict_rationale: Broad agent observability and evaluation workspace with a real free tier and OpenTelemetry-based ingestion; enterprise hosting and compliance are the paid upgrade path.
 status: active
 phase: evaluation-and-observability
 audience:
   - production
   - prototype
 best_when:
-  - "You need one workspace for tracing, online evals, datasets, and annotation queues across multi-step agents."
-  - "Your stack already emits OpenTelemetry and you want to send spans without adopting a proprietary instrumentation SDK."
-  - "You must keep evaluation data in a self-hosted or hybrid deployment under enterprise controls."
+  - You need one workspace for tracing, online evals, datasets, and annotation queues across multi-step agents.
+  - Your stack already emits OpenTelemetry and you want to send spans without adopting a proprietary instrumentation SDK.
+  - You must keep evaluation data in a self-hosted or hybrid deployment under enterprise controls.
 avoid_when:
-  - "You want a fully open-source observability stack you can audit and modify, because the platform itself is closed source."
-  - "You only need prompt versioning and a playground, because a lighter prompt tool avoids the event-volume pricing model."
+  - You want a fully open-source observability stack you can audit and modify, because the platform itself is closed source.
+  - You only need prompt versioning and a playground, because a lighter prompt tool avoids the event-volume pricing model.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched honeyhive.ai/pricing, docs.honeyhive.ai and homepage on 2026-12-26. Free plan 10k events/mo, 5 users, 30-day retention; Enterprise offers self-hosted/hybrid; OTel and Python/TypeScript SDKs. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: honeyhive.ai/pricing, docs.honeyhive.ai and homepage; free 10k events/mo, 5 users, 30-day retention; Enterprise self-hosted/hybrid; OTel and Python/TypeScript SDKs. Independent AI Industry Reviews: https://ai-industry-reviews.com/reviews/honeyhive — scores 8.3/10. No hands-on test.'
 corresponding_project_entry: null
 ---
 

@@ -39,9 +39,9 @@ integrates_with:
   - langchain-tool
   - llama-index
 added_date: '2026-12-26'
-last_reviewed: '2026-12-26'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Broad first-party platform with current GPT models and built-in tools; hosted-only, token-metered, and pricing changes require active cost tracking."
 status: active
@@ -56,8 +56,8 @@ avoid_when:
   - "You need open-weight or self-hosted models; the API is hosted and closed-source."
   - "Your workload needs predictable low per-token cost; model tiers and tool fees vary widely, and data-residency or priority options add surcharges."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified platform.openai.com/docs/pricing, /docs/quickstart, and openai.com/api/ on 2026-12-26: model prices, Responses API, tools and tier fees, regional and batch notes. No API call made."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: platform.openai.com docs/pricing and quickstart, openai.com/api. Independent: APIbenchmarks OpenAI API profile (https://apibenchmarks.com/llm/openai-api) ranks it highest LLM API at 91.9/100 for docs, reliability and ecosystem. No API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---

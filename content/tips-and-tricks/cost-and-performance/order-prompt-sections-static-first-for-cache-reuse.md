@@ -25,8 +25,8 @@ source_url: "https://platform.openai.com/docs/guides/prompt-caching"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: OpenAI prompt-caching docs explain prefix matching and static-before-dynamic content with breakpoints. Ordering pattern; no hands-on provider test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI prompt-caching guide (prefix matching, static-before-dynamic, breakpoints). Independent: Anthropic prompt caching docs https://platform.claude.com/docs/en/build-with-claude/prompt-caching confirm stable-prefix ordering and cache breakpoints. No hands-on provider test."
 ---
 
 ## What & Why

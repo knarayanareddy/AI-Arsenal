@@ -21,7 +21,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: false
-citation_count_approx: 4500
+citation_count_approx: 8538
 
 tldr: "The origin of RLHF: learn a reward model from human comparisons of trajectory pairs, then optimize a policy against it — solving tasks where the objective is easier to recognize than to specify, with under 1% of interactions needing human feedback"
 key_contribution: "Established the two-model pattern behind all modern alignment training: fit a Bradley–Terry reward model to pairwise human preferences, train the policy against the learned reward asynchronously — demonstrating that scalable human oversight of RL is possible at ~0.1% feedback density"
@@ -33,9 +33,10 @@ tags:
   - "alignment"
   - "training"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:1706.03741 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W2626804490 reports 8,538 citations. Confirmed preference-based reward-model training design; no hands-on run."
 ---
 
 ## Overview
@@ -83,4 +84,4 @@ Direct ancestor of `ouyang-2022-instructgpt`, `bai-2022-constitutional-ai`, and 
 - [arXiv](https://arxiv.org/abs/1706.03741)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by @maintainer; metadata checked via arXiv and OpenAlex.*

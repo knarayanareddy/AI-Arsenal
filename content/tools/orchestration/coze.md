@@ -32,7 +32,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Low-cost entry and simple bot and workflow building suit prototypes and small teams; daily credit expiry, collaboration caps and closed hosting limit serious production agent workloads."
 status: active
@@ -47,8 +47,8 @@ avoid_when:
   - "You need high-volume production traffic with predictable costs or self-hosting"
   - "Your team needs versioned code, automated tests, custom tracing or an API-first orchestration runtime"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched coze.com, coze.com/premium and docs.coze.com on 2026-12-26. Official premium page lists Free $0 (10 credits/day, 5 collaborators, 3 bots/workflows), Premium Lite $9, Premium $19 and Premium Plus $39 per month with 3-day trials. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: coze.com, coze.com/premium, docs.coze.com (Free 10 credits/day, 5 collaborators; Premium Lite $9, Premium $19, Plus $39/month; 3-day trials). Independent: AI Tools Recap review (https://aitoolsrecap.com/Reviews/coze-review) scores 8.3/10 and covers plugins/workflows. No hands-on run."
 buzz_sources: []
 ---
 

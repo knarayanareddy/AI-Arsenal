@@ -33,7 +33,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: "A thoughtful local-first prompt workflow with agent proposal approval, but the README labels it work in progress and adoption is very small."
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - "You need a mature, team-wide prompt platform with SSO and central administration, because PromptBranch is an alpha desktop tool with no account system."
   - "You need automatic internet sync between remote devices, since multi-device sync only works when devices share a local network or VPN."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched github.com/PromptBranch/promptbranch on 2026-12-26. MIT; 12 stars, pushed 2026-12-16, created 2026-08-27; desktop/CLI/MCP share SQLite; up to 6 models; agents propose and humans approve; work in progress. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/PromptBranch/promptbranch. MIT; 12 stars; pushed 2026-12-16; desktop/CLI/MCP share SQLite; up to 6 models; humans approve agent changes. Independent: Serverdex health check (2026-12-18; https://serverdex.io/server/io-github-promptbranch-promptbranch) confirms registry listing and maintenance. Early-stage project; no hands-on test."
 corresponding_project_entry: null
 ---
 

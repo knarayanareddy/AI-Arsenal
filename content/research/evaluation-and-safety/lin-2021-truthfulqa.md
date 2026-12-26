@@ -18,7 +18,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 5838
 
 tldr: "A benchmark of questions engineered to trigger common human misconceptions, revealing that larger models can be *less* truthful because they better imitate popular false beliefs in their training data -- truthfulness is not a free byproduct of scale"
 key_contribution: "A 817-question adversarial benchmark spanning many categories designed so that imitating training-text patterns yields false answers, empirically demonstrating inverse scaling on truthfulness and providing an evaluation (with automated 'GPT-judge' scoring) for the imitative-falsehood failure mode"
@@ -31,9 +31,10 @@ tags:
   - llm
   - research
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2109.07958 abstract checked via arXiv API and TruthfulQA repo is live. Independent OpenAlex record https://openalex.org/W3201174429 reports 5,838 citations. Confirmed falsehood-benchmark scope and widespread use in independent evaluations; no hands-on run."
 ---
 
 ## Overview

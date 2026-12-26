@@ -33,7 +33,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Free open-source reviews and a clear per-seat ladder make it easy to start; deeper security scans and bring-your-own-LLM need the Team or Enterprise tier."
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - "You need unlimited daily security scans on a low budget, because Pro scans 10 repos biweekly and daily scans start on Team."
   - "You want a multi-repository code graph or autonomous project agent, because Sourcery focuses on review, security, and issue fixes."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched sourcery.ai/pricing, homepage and docs.sourcery.ai on 2026-12-26. Free OSS; Pro $12/seat/mo; Team $24/seat/mo with BYOK; Enterprise self-host; Sentry fixes free 20 issues/mo, Resilience Plus $200/mo. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against sourcery.ai/pricing, homepage and docs.sourcery.ai. Free OSS; Pro $12/seat/mo; Team $24/seat/mo with BYOK; Enterprise self-host; Sentry fixes free 20 issues/mo, Resilience Plus $200/mo. Independent: Martin Pitt test (https://piware.de/post/2025-05-09-sourcery) found many noise comments. No hands-on test."
 corresponding_project_entry: null
 ---
 

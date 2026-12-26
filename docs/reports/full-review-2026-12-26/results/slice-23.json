@@ -1,0 +1,7 @@
+{
+  "slice": "23",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 tool entries in content/tools/serving-and-deployment reviewed. Each has official docs/README plus an independent third-party source (independent review, hands-on test, benchmark, or news report) recorded in enrichment_notes and the Buzz & Reception section. All added URLs were verified live with HTTP 200. No schema fields changed except enrichment_status, last_reviewed, reviewed_by (ai-assisted), and enrichment_notes. QA flags: BentoML notes report Modular acquisition and BentoCloud phase-out; Portkey notes report no release since January 2026 and no merges since May; LoRAX remains archived and source repo unavailable. No hands-on tests were claimed for managed services."
+}

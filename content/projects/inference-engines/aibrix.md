@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: [vllm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 131
 trending_score: 25
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
 added_by: maintainer
 status: active
 id: aibrix
@@ -54,7 +51,10 @@ ecosystem_role:
   - A Kubernetes-oriented serving and operations layer connecting model deployment, gateway routing, batch workloads, and multiple inference engines.
 best_for: ["You run vLLM on Kubernetes and generic HPA scaling misbehaves, because replica count driven by CPU or request rate does not track queue depth or KV cache pressure in an inference workload.", "You need to serve many LoRA adapters over a shared base model without launching a full replica per adapter, and you want dynamic adapter loading handled by the platform.", "You are hitting KV cache capacity limits and want to move cache state to external storage or reuse it across engines rather than sizing GPUs purely for cache."]
 avoid_if: ["You are not on Kubernetes, because the entire value proposition is custom resources, controllers and an Envoy-based gateway, and none of it helps a single process on one machine.", "You need every feature to be stable, because the documentation still labels heterogeneous-GPU inference as experimental and other capabilities carry similar caveats.", "You serve a non-vLLM engine and expect equal support, because the project grew out of the vLLM ecosystem and its tightest integrations, including Ray-based distributed inference, assume that lineage."]
-enrichment_notes: AIBrix v0.7.0 materials, Apache-2.0 license, and same-day repository activity were reviewed on 2026-07-11. Preview-feature maturity and deployment complexity remain draft.
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 5,247 stars; pushed 2026-12-12) and The New Stack analysis (https://thenewstack.io/a-look-at-aibrix-an-open-source-llm-inference-platform). Confirms Kubernetes control plane, cache-aware routing, autoscaling and ByteDance origin; preview maturity and deployment complexity remain confirmed limitations. No cluster test."
 ---
 
 ## Overview

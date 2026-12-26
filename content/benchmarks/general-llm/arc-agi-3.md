@@ -46,8 +46,8 @@ related_benchmarks:
   - arc-agi-2
   - arc-agi
   - hle
-enrichment_status: draft
-enrichment_notes: Verified ARC Prize ARC-AGI-3 page and FAQ, ARC Prize leaderboard, technical report PDF (2026-04-22), docs and ARC-AGI-3-Agents repository on 2026-12-26. Split counts and harness notes come from the FAQ and report; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: ARC Prize ARC-AGI-3 page/FAQ, technical report, docs and agents repo; splits and harness notes confirmed. Independent: Epoch AI review (https://epoch.ai/benchmarks/arc-agi-3/review) rates it Flawed over version consistency, harness and scoring. No hands-on run."
 tags:
   - evaluation
   - reasoning

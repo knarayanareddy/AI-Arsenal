@@ -21,7 +21,7 @@ practical_applicability: medium
 reproduction_status: no-code
 result_status: current
 has_code: false
-citation_count_approx: 0
+citation_count_approx: 4
 
 tldr: "LLM RL optimizes the training-engine policy, but you deploy the inference-engine policy -- and the two disagree on trajectory probabilities even with synced weights. Proposes MIPI/MIPU to make the deployed policy the optimization objective"
 key_contribution: "Identifies an objective misalignment underlying training-inference mismatch in LLM RL -- improving the training-engine policy does not necessarily improve the inference-engine policy actually deployed -- and proposes Monotonic Inference Policy Improvement (MIPI) with a two-step update framework (MIPU) that targets the inference policy directly"
@@ -34,9 +34,10 @@ tags:
   - training
   - inference
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2606.29526 (title and abstract). Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2606.29526, 4 citations) and Hugging Face Papers discussion (https://huggingface.co/papers/2606.29526). No code release; preprint claims only."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -57,7 +58,7 @@ What liang-2026-mipi contributes is a method change rather than a scale change i
 ## Key Results
 
 - Demonstrates that trajectory probabilities from training and inference engines diverge even with synchronized parameters — the empirical footing for the objective-misalignment claim (a phenomenon independently documented in the community's numerics work on rollout-training mismatch)
-- Reports that MIPU improves stability and end-task performance of LLM RL relative to standard mismatch-handling baselines (consult the paper for benchmark specifics; no official code is available to verify against as of `last_reviewed: 2026-07-08`)
+- Reports that MIPU improves stability and end-task performance of LLM RL relative to standard mismatch-handling baselines (consult the paper for benchmark specifics; no official code is available to verify against as of `last_reviewed: 2026-12-26`)
 
 ## Methodology
 
@@ -69,11 +70,11 @@ If you run RL post-training: first, measure the mismatch — log per-trajectory 
 
 ## Limitations & Critiques
 
-An arXiv preprint without peer review, and no official code release identified as of `last_reviewed: 2026-07-08` — reproduction currently requires reimplementation, which raises the verification bar for its empirical claims. The mismatch magnitude (and thus the payoff of MIPI over simpler corrections) depends on engine/numerics specifics that evolve quickly; results tied to particular engine pairs may age fast. The monotonic-improvement guarantee inherits the usual gap between RL theory assumptions and LLM-scale practice.
+An arXiv preprint without peer review, and no official code release identified as of `last_reviewed: 2026-12-26` — reproduction currently requires reimplementation, which raises the verification bar for its empirical claims. The mismatch magnitude (and thus the payoff of MIPI over simpler corrections) depends on engine/numerics specifics that evolve quickly; results tied to particular engine pairs may age fast. The monotonic-improvement guarantee inherits the usual gap between RL theory assumptions and LLM-scale practice.
 
 ## Reproductions & Follow-up Work
 
-No official code and no independent reproductions identified as of `last_reviewed: 2026-07-08`. The paper drew unusually strong attention for a training-methods preprint (157 upvotes on Hugging Face Papers, the top paper of its week) — expect follow-up work and framework implementations; revisit at next review.
+No official code and no independent reproductions identified as of `last_reviewed: 2026-12-26`. The paper drew unusually strong attention for a training-methods preprint (157 upvotes on Hugging Face Papers, the top paper of its week) — expect follow-up work and framework implementations; revisit at next review.
 
 ## Relation to the Arsenal
 

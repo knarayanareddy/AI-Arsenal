@@ -11,7 +11,7 @@ signal_types:
 verification_status: production-verified
 data_sensitivity:
   - internal
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 
 instrumentation_contract:
   sampling: "100% of provider call outcomes for the fields that drive failover (provider, model, outcome, http_status, latency_ms) -- outage detection is only as fast as your worst-sampled signal, so provider health must be measured on every call, not a sample; incident timeline events (declared, failed_over, recovered) are singletons and always captured"
@@ -72,7 +72,8 @@ common_failure_modes:
 added_date: "2026-07-08"
 added_by: "maintainer"
 status: "active"
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against LiteLLM reliability docs (https://docs.litellm.ai/docs/proxy/reliability) and OpenRouter provider-routing docs (https://openrouter.ai/docs/features/provider-routing). Both document provider health checks, fallbacks and outage handling; entry's detection, failover and rate-limit distinction match. verification_status remains production-verified for documented gateway features; no hands-on test."
 ---
 
 ## Overview
@@ -194,4 +195,4 @@ Evidence for `verification_status: production-verified`: provider-level health m
 - [Portkey](../../tools/serving-and-deployment/portkey.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

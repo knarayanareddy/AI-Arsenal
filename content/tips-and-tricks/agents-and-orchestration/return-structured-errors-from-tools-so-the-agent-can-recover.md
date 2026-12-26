@@ -28,8 +28,9 @@ related_tips:
   - validate-tool-arguments-before-execution
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked Anthropic tool-design guide (https://www.anthropic.com/engineering/writing-tools-for-agents) and MCP tools specification; actionable error messages with categories and retryability steer recovery better than opaque codes. Confirms structured error fields; community-reported, no benchmark."
 ---
 
 ## What & Why

@@ -1,0 +1,22 @@
+# spot-03 (tools, 21 files)
+content/tools/data-ingestion/aisheets.md
+content/tools/data-ingestion/crawl4ai-tool.md
+content/tools/data-ingestion/hyperbrowser.md
+content/tools/data-ingestion/olmocr.md
+content/tools/data-ingestion/prodigy.md
+content/tools/data-ingestion/scrapfly.md
+content/tools/data-ingestion/steel.md
+content/tools/dx-and-tooling/aider.md
+content/tools/dx-and-tooling/bito.md
+content/tools/dx-and-tooling/corsair.md
+content/tools/dx-and-tooling/gptme.md
+content/tools/dx-and-tooling/instructor.md
+content/tools/dx-and-tooling/langfuse-prompts.md
+content/tools/dx-and-tooling/ml-engineering.md
+content/tools/dx-and-tooling/promptkit.md
+content/tools/dx-and-tooling/streamlit.md
+content/tools/evaluation-and-observability/agentic-security.md
+content/tools/evaluation-and-observability/deepchecks.md
+content/tools/evaluation-and-observability/galtea.md
+content/tools/evaluation-and-observability/gym.md
+content/tools/evaluation-and-observability/judgeval.md

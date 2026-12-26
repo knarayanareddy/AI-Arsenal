@@ -31,8 +31,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2612.23642 (abstract, conclusion, limitations) on 2026-12-26. Full HTML checked; no code repository was linked in the arXiv record."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2612.23642 abs/HTML. Independent: Grafy News coverage of the relational-hallucination method (https://grafy.ai/news/new-relgraph-judge-framework-targets-relational-hallucinations) and OpenAlex https://openalex.org/W7252496189 (0 citations). Abstract-level review; no hands-on run."
 ---
 
 ## Overview

@@ -35,7 +35,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Graph flows with per-node evaluation and retry loops fit production process automation; the jump from $50 to $3,990 per month makes pricing fit only a narrow band of workloads."
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - "Your monthly task volume sits between the 200-task Pro limit and the $3,990 Scale plan, where the pricing tiers leave a large gap"
   - "You need an open-source engine or a purely usage-based price with granular per-token billing"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched beam.ai/pricing, docs.beam.ai core concepts and flow configuration on 2026-12-26. Pricing: Free 20 tasks/month; Pro $50/month for 200 tasks; Scale $3,990/month; custom. Docs describe graph flows, evaluation per node and self-hosted/managed deployment. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: beam.ai pricing and docs.beam.ai concepts/flow setup (Free 20 tasks/mo, Pro $50/mo 200 tasks, Scale $3,990/mo). Independent: The AI Agent Index review (https://theaiagentindex.com/agents/beam-ai) scores 3.9/5 and notes few public reviews. No hands-on run."
 buzz_sources: []
 ---
 

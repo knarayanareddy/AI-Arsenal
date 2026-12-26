@@ -20,9 +20,9 @@ github_url: "https://github.com/looplj/axonhub"
 alternatives: []
 integrates_with: []
 added_date: "2026-10-11"
-last_reviewed: "2026-10-11"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "A small Go proxy that covers the three gateway jobs that matter — schema translation, failover and per-key budgets — without the operational weight of a Python-sidecar design"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "A managed gateway's compliance posture is the deciding factor and you cannot operate the proxy yourself"
   - "The requirement is enterprise identity federation or policy engines, which a routing proxy does not provide"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Features summarised from the repository and documentation; failover and streaming behaviour under load were not benchmarked here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub looplj/axonhub README and docs; Apache-2.0. Independent: Nite first-hand review (https://nite07.com/en/posts/axonhub) confirms fast multi-provider routing and model-name mapping; beta-stage project, no load test here."
 buzz_sources: []
 ---
 

@@ -34,8 +34,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2606.18356 (abstract, conclusion, limitations) and the public SafeClawBench dataset page (HTTP 200) on 2026-12-26. Full HTML checked; no standalone code repo linked."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2606.18356 abs/HTML. Independent: OpenAlex https://openalex.org/W7165183485 (5 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

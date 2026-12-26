@@ -26,8 +26,9 @@ related_tips:
   - version-datasets-and-adapters-together
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the QLoRA paper (https://arxiv.org/abs/2305.14314) and Hugging Face's 4-bit quantization guide (https://huggingface.co/blog/4bit-transformers-bitsandbytes). Both confirm 4-bit quantized adapters reduce GPU memory for larger models; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

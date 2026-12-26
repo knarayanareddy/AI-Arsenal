@@ -20,9 +20,9 @@ github_url: "https://github.com/google/adk-python"
 alternatives: [adk-go, adk-java]
 integrates_with: []
 added_date: "2026-10-03"
-last_reviewed: "2026-10-03"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Plain-Python agent definitions with strong Gemini integration and no proprietary graph DSL; lighter than most orchestration frameworks and correspondingly less batteries-included"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "Non-engineers need to assemble or inspect agent flows visually and a drag-and-drop canvas is part of the requirement"
   - "Your existing investment in another orchestration stack already encodes state management you would have to reproduce"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Behaviour described from the ADK repository and documentation; no independent benchmark of the runtime was run for this entry."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/google/adk-python repo/docs; workflow agents, tools, MCP/A2A, evaluation. Independent: InfoWorld hands-on with Google ADK (https://www.infoworld.com/article/4153857/hands-on-with-the-google-agent-development-kit.html) tested the Python SDK and multi-agent features. No independent runtime benchmark run."
 buzz_sources: []
 ---
 

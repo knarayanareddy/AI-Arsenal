@@ -1,0 +1,21 @@
+# slice-06 (no-notes, 20 files)
+content/research/evaluation-and-safety/pita-2026-amalia-authority.md
+content/research/evaluation-and-safety/ren-2026-gatemem.md
+content/research/evaluation-and-safety/sun-2026-agent-planning-benchmark.md
+content/research/evaluation-and-safety/wei-2023-jailbroken.md
+content/research/evaluation-and-safety/xi-2026-agentgym2.md
+content/research/evaluation-and-safety/xiang-2026-memsyco-bench.md
+content/research/evaluation-and-safety/xu-2026-evoarena.md
+content/research/foundational/chowdhery-2022-palm.md
+content/research/foundational/dosovitskiy-2020-vit.md
+content/research/foundational/he-2015-resnet.md
+content/research/foundational/hoffmann-2022-chinchilla.md
+content/research/foundational/kaplan-2020-scaling-laws.md
+content/research/foundational/liu-2019-roberta.md
+content/research/foundational/mikolov-2013-word2vec.md
+content/research/foundational/openai-2023-gpt4.md
+content/research/foundational/radford-2019-gpt2.md
+content/research/foundational/raffel-2019-t5.md
+content/research/foundational/sutskever-2014-seq2seq.md
+content/research/foundational/touvron-2023-llama.md
+content/research/foundational/touvron-2023-llama2.md

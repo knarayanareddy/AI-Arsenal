@@ -24,8 +24,9 @@ related_tips:
   - use-context-budgets-per-section
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. RULER (https://arxiv.org/abs/2404.06654) documents effective context limits below nominal windows; OpenAI and Anthropic token-counting docs confirm pre-call checks. Assert assembled token counts against the window in tests. Community-reported; no production benchmark."
 ---
 
 ## What & Why

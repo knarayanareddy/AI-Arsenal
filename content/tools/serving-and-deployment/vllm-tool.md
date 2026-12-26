@@ -19,7 +19,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-10-27'
-last_reviewed: '2026-10-27'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: best-in-class
 verdict_rationale: vLLM remains the gold standard for open-source LLM serving, setting the baseline for high-throughput inference via PagedAttention, continuous batching, and broad hardware accelerator compatibility.
@@ -33,7 +33,9 @@ avoid_when:
   - You are deploying ultra-low parameter models on edge/mobile devices or running single-sequence batch size 1 CPU inference where C++ engines like llama.cpp are more suitable.
 github_url: https://github.com/vllm-project/vllm
 docs_url: "https://docs.vllm.ai"
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official docs.vllm.ai and vllm-project/vllm repo (Apache-2.0, 99,652 stars, pushed 2026-12-26). Independent Balazs Csorba review (https://balazscsorba.com/blog/vllm) confirms PagedAttention cut KV cache waste from 60-80% to under 4%; notes preemption capacity failure mode. No hands-on test."
+reviewed_by: ai-assisted
 corresponding_project_entry: vllm
 ---
 

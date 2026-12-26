@@ -32,7 +32,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Adds persistent memory, checkpointed context, subagents, and goal judging to the OpenCode base; it is young and some self-improvement features remain experimental."
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - "You rely on macOS Terminal.app, which the README says is unsupported and shows rendering problems."
   - "You need a stable long-term interface with minimal churn, because MiMo Code is a young fork with fast-moving experimental features."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched github.com/XiaomiMiMo/MiMo-Code and mimo.xiaomi.com/coder on 2026-12-26. MIT repo, 13,799 stars, pushed 2026-12-26; forked from OpenCode; persistent memory via SQLite FTS5; workflows; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/XiaomiMiMo/MiMo-Code and mimo.xiaomi.com/coder. MIT; 13,800 stars; pushed 2026-12-26; OpenCode fork with SQLite FTS5 memory, workflows. Independent: Asep Alazhari hands-on review (https://asepalazhari.com/blog/xiaomi-mimo-code-review); Xiaomi benchmark claims are self-reported. No hands-on test."
 corresponding_project_entry: null
 ---
 

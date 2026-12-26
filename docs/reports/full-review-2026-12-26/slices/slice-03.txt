@@ -1,0 +1,21 @@
+# slice-03 (no-notes, 20 files)
+content/community/people/yann-lecun.md
+content/observability/cost-usage/monitor-cache-hit-rate-and-token-savings.md
+content/observability/evaluation-quality/monitor-guardrail-trip-rate-in-production.md
+content/observability/evaluation-quality/monitor-retrieval-quality-in-production.md
+content/observability/incident-response/runbook-for-model-provider-outage-and-failover.md
+content/observability/instrumentation/capture-context-window-utilization-and-truncation.md
+content/observability/instrumentation/capture-user-feedback-events.md
+content/observability/monitoring-alerting/alert-on-streaming-latency-slos.md
+content/observability/monitoring-alerting/alert-on-tool-call-error-and-retry-rate.md
+content/observability/tracing/propagate-trace-context-across-services-and-streaming.md
+content/research/agents-and-reasoning/besta-2023-graph-of-thoughts.md
+content/research/agents-and-reasoning/cheng-2026-agenticsts.md
+content/research/agents-and-reasoning/kojima-2022-zero-shot-cot.md
+content/research/agents-and-reasoning/nakano-2021-webgpt.md
+content/research/agents-and-reasoning/park-2023-generative-agents.md
+content/research/agents-and-reasoning/patil-2023-gorilla.md
+content/research/agents-and-reasoning/potapov-2026-agi-maze.md
+content/research/agents-and-reasoning/shinn-2023-reflexion.md
+content/research/agents-and-reasoning/tewari-2026-ensemble-qsp.md
+content/research/agents-and-reasoning/wang-2022-self-consistency.md

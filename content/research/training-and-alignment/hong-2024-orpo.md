@@ -18,7 +18,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 700
+citation_count_approx: 1034
 
 tldr: "Folds preference alignment into supervised fine-tuning in a single stage by adding an odds-ratio penalty to the SFT loss — no separate reference model and no separate DPO/RLHF phase, cutting alignment to one training run."
 key_contribution: "Showed that a small odds-ratio-based penalty appended to the standard SFT cross-entropy loss suffices to align a base model to preferences in one monolithic stage — removing both the reference model and the separate preference-optimization phase that SFT-then-DPO/RLHF pipelines require."
@@ -35,9 +35,10 @@ tags:
   - "fine-tuning"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2403.07691 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W4404782689 reports 1,034 citations. Confirmed reference-free odds-ratio SFT alignment scope and xfactlab/orpo code; abstract-level check only."
 ---
 
 ## Overview

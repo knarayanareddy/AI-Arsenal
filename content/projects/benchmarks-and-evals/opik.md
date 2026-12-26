@@ -45,10 +45,10 @@ downstream_consumers: []
 alternatives: [langfuse, langsmith-platform, phoenix, helicone]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: Limited independent third-party production case studies found beyond Comet's own marketing; org-backing signal (Comet ML, an established experiment-tracking company) is solid, but a genuine named third-party production deployment specifically for Opik was not confirmed.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against comet-ml/opik docs and metadata (23,608 stars; push 2026-12-12). Independent: FDEInterviews hands-on review (https://fdeinterviews.com/blog/opik-llm-evaluation-observability-review); confirms Apache-2.0 self-hosting and SDK telemetry caveat; no production test."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

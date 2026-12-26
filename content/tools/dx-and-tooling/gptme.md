@@ -20,9 +20,9 @@ github_url: "https://github.com/gptme/gptme"
 alternatives: [open-swe]
 integrates_with: []
 added_date: "2026-10-10"
-last_reviewed: "2026-10-10"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "A thin, readable agent loop you can audit line by line, with the whole toolbox in your own shell; the lack of sandboxing is the trade and it is a serious one"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "Commands will be generated from untrusted input such as a public issue tracker or scraped page content"
   - "Several people or tenants share the environment and need isolation between them by default"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Behaviour described from the repository README and CLI documentation; tool permissioning was reviewed by reading the code paths, not audited."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/gptme/gptme and gptme.org/docs. Independent: Hlido hands-on review (2026-07-21; https://hlido.eu/reviews/gptme-gptme) scored 75/100, passed 3 of 5 public claims; terminal agent, local-first, MIT. Tool permissioning was read from code paths, not audited."
 buzz_sources: []
 ---
 
@@ -105,4 +105,4 @@ Run it inside a disposable container or VM that holds a copy of the repository, 
 
 ## Buzz & Reception
 
-Reception for this entry comes from repository activity and the maintainers' own documentation; no independent production usage report is recorded here. The claim worth checking is durability of the loop against long tasks, which depends on the context-truncation policy more than on the model.
+Hlido's independent hands-on test scored gptme 75/100 and passed 3 of 5 public claims on 2026-07-21 (https://hlido.eu/reviews/gptme-gptme). No independent production usage report is recorded; the claim worth checking is durability of the loop against long tasks, which depends on the context-truncation policy more than on the model.

@@ -20,7 +20,7 @@ github_url: null
 alternatives: [modal, replicate, fireworks-ai]
 integrates_with: [vllm]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -32,8 +32,8 @@ avoid_when:
   - "Strict compliance/enterprise SLAs on every workload — community-cloud tiers trade guarantees for price"
   - "You prefer code-native serverless (decorate a Python function) — Modal's DX is stronger there"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.runpod.io confirms per-second GPU pods, serverless scale-to-zero, FlashBoot and vLLM templates. Independent: Percio Castelo hands-on test (https://perciocastelo.com.br/en/reviews/runpod-review-gpu-cloud-llm-worth-it.html) tested RTX 4090/B300 on 2026-12-24; notes capacity and context limits. No production test."
 verdict: solid-choice
 verdict_rationale: "Consistently among the best price/performance GPU clouds; the default budget choice for indie and mid-scale inference"
 status: active
@@ -103,7 +103,7 @@ pip install runpod
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Percio Castelo's hands-on review (2026-12-24) tested RTX 4090 and B300 pods and scored RunPod 8/10, noting cheap-GPU availability limits and Ollama context behaviour.
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by AI-assisted editorial pipeline.*

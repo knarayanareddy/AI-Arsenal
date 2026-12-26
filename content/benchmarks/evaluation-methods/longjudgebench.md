@@ -46,8 +46,8 @@ related_benchmarks:
   - agentjudgebench
   - contextualjudgebench
   - llm-as-a-judge
-enrichment_status: draft
-enrichment_notes: Verified cjj826/LongJudgeBench README and benchmark statistics, ACL Anthology EMNLP 2026 paper and arXiv:2606.01629 on 2026-12-26. Counts and scenario list are from the repo and paper; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: cjj826/LongJudgeBench repo, ACL Anthology EMNLP 2026 paper and arXiv:2606.01629; counts and scenarios confirmed. Independent: scime atlas summary (https://atlas.scime.ai/paper/137689/benchmarking-llm-as-a-judge-for-long-form-output-evaluation) reports moderate judge accuracy. Protocol remains ambiguous; no hands-on run."
 tags:
   - evaluation
   - llm

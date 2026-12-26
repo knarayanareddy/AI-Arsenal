@@ -10,10 +10,11 @@ tags:
   - llm
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: LoRA (https://arxiv.org/abs/2106.09685), QLoRA (https://arxiv.org/abs/2305.14314). Independent implementation docs: Hugging Face PEFT (https://huggingface.co/docs/peft/index). Confirmed adapter and quantized training tradeoffs and when to choose RAG versus fine-tuning; no training run."
 ---
 
 ## Overview
@@ -91,4 +92,4 @@ Minimal viable fine-tune:
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

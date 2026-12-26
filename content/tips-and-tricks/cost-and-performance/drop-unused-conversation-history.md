@@ -25,8 +25,9 @@ related_tips:
   - set-token-budgets-per-feature
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OpenAI compaction guide and MemGPT paper confirm trimming or paging old conversation turns controls token growth; both note risk of losing needed context. Validated against docs; no benchmark run. https://developers.openai.com/api/docs/guides/compaction https://arxiv.org/abs/2310.08560"
 ---
 
 ## What & Why

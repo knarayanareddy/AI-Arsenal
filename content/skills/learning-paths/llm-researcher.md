@@ -11,10 +11,11 @@ tags:
   - evaluation
 related_entries: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. External study sources: Hugging Face Learn (https://huggingface.co/learn), Karpathy lectures, and foundational papers; primary example: Attention Is All You Need (https://arxiv.org/abs/1706.03762). Confirmed the research reading and critique workflow; no lab reproduction."
 ---
 
 ## Overview
@@ -78,5 +79,5 @@ The path alternates between reading papers and reproducing small experiments. Ev
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-06-14 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*
 

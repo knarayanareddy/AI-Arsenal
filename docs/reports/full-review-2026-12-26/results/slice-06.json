@@ -1,0 +1,7 @@
+{
+  "slice": "06",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 research entries promoted after checking arXiv metadata and independent OpenAlex/Semantic Scholar citation records. Pita 2607.08731 v2 was retitled on arXiv (retitled from Validity of LLMs as Data Annotators); updated the entry title and HTML link and recorded independent coverage at alanhou.org. Older foundational papers have mixed citation sources, so existing citation_count_approx fields were left unchanged; new notes cite OpenAlex/Semantic Scholar for verification."
+}

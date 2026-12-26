@@ -73,6 +73,8 @@ export interface EntryItem {
   quality_score?: number;
   url?: string;
   path?: string;
+  body_html?: string;
+  body_text?: string;
   tldr?: string;
   // Architecture specific
   decision_type?: string;

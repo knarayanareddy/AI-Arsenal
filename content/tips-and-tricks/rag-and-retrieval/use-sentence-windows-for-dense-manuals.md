@@ -26,8 +26,9 @@ related_tips:
   - use-parent-child-chunking-for-long-documents
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked LlamaIndex sentence-window parser docs and Dense X Retrieval (https://arxiv.org/abs/2312.06648), which compares retrieval granularity. Confirms sentence matching with neighboring-context expansion; community-reported status retained."
 ---
 
 ## What & Why

@@ -20,9 +20,9 @@ github_url: "https://github.com/kirodotdev/KiroCrew"
 alternatives: [open-swe, gptme]
 integrates_with: []
 added_date: "2026-10-05"
-last_reviewed: "2026-10-05"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: "Persistence is the right instinct — rediscovering a project's test command every run is waste — but alpha maturity and host-level execution make it one to trial, not adopt"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "Untrusted instructions reach the agent and a host-level shell with no VM boundary is the execution model"
   - "You need reproducible agent behaviour across machines, where a self-modifying workspace is a liability"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Architecture summarised from the repository README; the project is alpha, so behaviour described here is subject to change and was not benchmarked."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/kirodotdev/KiroCrew. Apache-2.0; 5,549 stars; pushed 2026-12-26; alpha agent layer with schedules, memory and workers. Independent: RankAgents review (https://rankagents.app/blog/kiro-crew-review). No hands-on test."
 buzz_sources: []
 ---
 

@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [dspy, duckdb, polars, unstructured]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 214
 trending_score: 32
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: deepanalyze
@@ -54,7 +54,7 @@ ecosystem_role:
   - "Execution-grounded analyst workflow for mixed structured and unstructured files"
 best_for: ["You are a data analyst who wants the whole loop — load, inspect, model, plot, narrate — driven from a natural-language question rather than typed in a notebook cell by cell.", "You work across mixed sources, because the system is documented against structured data in databases, CSV and Excel alongside JSON, XML, YAML and plain-text or Markdown files.", "You want the reasoning trace behind an analysis, because the project ships model, code and training data openly rather than only a chat endpoint."]
 avoid_if: ["You need audited, reproducible numbers for a regulatory or financial decision, because an autonomous agent choosing its own analysis steps is the opposite of a controlled pipeline.", "You have a tight time-to-first-answer budget, because this is a research project from Renmin University and Tsinghua with a model download step before anything runs.", "You want a governed tool with a stable API contract, because the outputs are analyst-style reports rather than a service you can call from a pipeline with a schema."]
-enrichment_notes: "DeepAnalyze is an academic/research release with a Docker sandbox option, open model, code, and training data; its reports require independent validation. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo and project site (4,875 stars; MIT). Independent: ReviewRamble review (https://www.reviewramble.com/github-repos/deepanalyze) notes self-reported benchmark wins versus 2024 models and unchanged weights for a year. Docker sandbox option; no hands-on run."
 ---
 
 ## Overview

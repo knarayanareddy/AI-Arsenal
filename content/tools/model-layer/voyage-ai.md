@@ -20,7 +20,7 @@ github_url: null
 alternatives: [cohere]
 integrates_with: [langchain, llamaindex, pinecone]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -32,8 +32,8 @@ avoid_when:
   - "Vendor consolidation matters and you're not on MongoDB — it's another API dependency in your critical path"
   - "Self-hosted requirements; weights are not open (use BGE/GTE family instead)"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.voyageai.com introduction and pricing. Independent: AI Multiple embedding-model benchmark (https://aimultiple.com/embedding-models) reports Voyage 4 Large retrieval nDCG@10; MTEB/RTEB leaderboards compare Voyage models with rivals. No API call."
 verdict: recommended
 verdict_rationale: "Currently the strongest managed embedding quality per dollar; the MongoDB acquisition secures its runway"
 status: active

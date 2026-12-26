@@ -1,0 +1,21 @@
+# slice-10 (no-notes, 20 files)
+content/skills/core-concepts/alignment-and-rlhf.md
+content/skills/core-concepts/attention.md
+content/skills/core-concepts/context-windows.md
+content/skills/core-concepts/embeddings.md
+content/skills/core-concepts/evaluation-methodology.md
+content/skills/core-concepts/fine-tuning-methods.md
+content/skills/core-concepts/inference-optimization.md
+content/skills/core-concepts/quantization.md
+content/skills/core-concepts/tokenization.md
+content/skills/core-concepts/transformers.md
+content/skills/learning-paths/agent-builder.md
+content/skills/learning-paths/ai-engineer.md
+content/skills/learning-paths/llm-researcher.md
+content/skills/learning-paths/ml-engineer.md
+content/skills/prompt-engineering/fundamentals.md
+content/skills/prompt-engineering/prompt-patterns-catalog.md
+content/tips-and-tricks/agents-and-orchestration/allowlist-tools-per-agent-role.md
+content/tips-and-tricks/agents-and-orchestration/block-ssrf-by-validating-outbound-urls.md
+content/tips-and-tricks/agents-and-orchestration/budget-context-before-adding-tools.md
+content/tips-and-tricks/agents-and-orchestration/cache-idempotent-tool-results-within-a-run.md

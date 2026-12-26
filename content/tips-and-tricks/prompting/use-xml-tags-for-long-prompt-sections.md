@@ -24,8 +24,9 @@ related_tips:
   - use-delimiters-around-retrieved-context
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Anthropic guide recommends XML tags for mixed prompts. Independent: OpenAI GPT-4.1 guide (https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide) reports XML did well in long context; Rewire benchmark (https://rewirenow.com/en/resources/blog/should-you-write-your-prompts-in-xml-we-measured-it) found ~16% more tokens, no accuracy gain."
 ---
 
 ## What & Why

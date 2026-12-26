@@ -1,0 +1,7 @@
+{
+  "slice": "19",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 tool entries reviewed against official docs/repos plus an independent review, benchmark or guide (all cited URLs returned HTTP 200). Added reviewed_by: ai-assisted and dated notes; no hands-on runs claimed. Corrections confirmed by sources: humanloop status active -> archived (platform sunset and team joined Anthropic); openai-evals status active -> watching (hosted Evals shut down 2026-11-30; OSS repo maintenance-only). Guardrails AI Hub closure (2026-08-25) documented in notes; LLM Guard archive already reflected in status. validate-schema.js passed for all 2,153 entries."
+}

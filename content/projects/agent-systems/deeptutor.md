@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [gpt-researcher, khoj]
 integrates_with: [lightrag, graphrag, pageindex]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, deeptutor.info, arXiv 2604.26962 and GitHub metadata via ungh.cc: 69,240 stars, Apache-2.0, push 2026-12-26, Python. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README, deeptutor.info, arXiv 2604.26962 and ungh.cc (69,240 stars; Apache-2.0; push 2026-12-26). Independent: AI Ferryman Alex teardown (https://blog.go5.si/posts/deeptutor-teardown) notes self-built TutorBench results are not learning outcomes. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

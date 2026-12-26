@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/trl/reducing_memory_usage"
-enrichment_notes: "Checked TRL Reducing Memory Usage and SFT Trainer/chat templates docs (2026-12-26): packing requires FlashAttention for SFT, BFD strategies, mask requirement, context parallelism incompatibility. No training run."
+enrichment_notes: "Checked TRL Reducing Memory Usage and SFT Trainer docs on 2026-12-26: packing requires FlashAttention, BFD strategies, mask and context-parallel limits. Independent Unsloth packing guide (https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/faster-fine-tuning) confirms attention-aware packing. No training run."
 ---
 
 ## What & Why

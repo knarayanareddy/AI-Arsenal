@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked LatentEval benchmark-contamination guide (2026-08-24) on 2026-12-26: exact/duplicate ID/near-dup/cross-split/n-gram/semantic checks, per-split rates, 13-gram default. Also checked ACL 2025 contamination survey. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: LatentEval contamination guide (exact/ID/near-dup/cross-split/n-gram/semantic checks, 13-gram default). Independent: EMNLP 2025 contamination survey https://aclanthology.org/2025.emnlp-main.511/ confirms split overlap inflates scores. No hands-on run."
 ---
 
 ## What & Why

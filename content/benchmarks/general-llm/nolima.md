@@ -45,8 +45,8 @@ related_benchmarks:
   - ruler
   - babilong
   - longbench-v2
-enrichment_status: draft
-enrichment_notes: Verified adobe-research/NoLiMa GitHub results table, amodaresi/NoLiMa dataset card, ICML 2025 PMLR page and arXiv:2502.05167 on 2026-12-26. Model-count and threshold details are from the paper and repository; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: adobe-research/NoLiMa results table, amodaresi/NoLiMa dataset, ICML 2025 paper and arXiv:2502.05167; model-count/threshold details confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/nolima). No hands-on run."
 tags:
   - evaluation
   - llm

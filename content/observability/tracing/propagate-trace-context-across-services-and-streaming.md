@@ -11,7 +11,7 @@ signal_types:
 verification_status: production-verified
 data_sensitivity:
   - internal
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 
 instrumentation_contract:
   sampling: "Trace-context propagation headers are attached to 100% of inter-service calls (propagation is metadata, not payload, and must be unconditional or traces fracture); the sampling decision itself is made once at the entry point and encoded in the propagated context so every downstream hop honors the same head-based decision rather than each service sampling independently"
@@ -79,7 +79,8 @@ common_failure_modes:
 added_date: "2026-07-08"
 added_by: "maintainer"
 status: "active"
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against W3C Trace Context (https://www.w3.org/TR/trace-context/) and OpenTelemetry context-propagation docs (https://opentelemetry.io/docs/concepts/context-propagation/). Both specify traceparent/tracestate propagation and head sampling across services and streaming; entry's span-per-request and stream-finalization design matches. verification_status remains production-verified for documented OTel-compatible tools; no hands-on test."
 ---
 
 ## Overview
@@ -210,4 +211,4 @@ Evidence for `verification_status: production-verified`: cross-service context p
 - [Phoenix](../../projects/benchmarks-and-evals/phoenix.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

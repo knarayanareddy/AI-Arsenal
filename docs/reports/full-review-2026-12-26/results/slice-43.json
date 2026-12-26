@@ -1,0 +1,7 @@
+{
+  "slice": "43",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 tips promoted from draft to reviewed. Each note now cites the checked official source plus an independent third-party source URL (checked live with HTTP 200), and retains truthful community-reported verification_status with no hands-on claims. Added sources cover vLLM/Kubernetes/FP8 benchmarks, Claude/OpenAI/Microsoft reasoning guidance, prompt-template and injection research, RAPTOR/E5/MTEB/temporal RAG papers, Trafilatura evaluation, OCR confidence guidance, RRF/MMR/contextual retrieval, Anthropic Citations coverage, HyDE, Late Chunking, and CRAG. No body changes were needed. check-slice reports 0 failing."
+}

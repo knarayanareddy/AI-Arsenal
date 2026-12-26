@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [inspect-evals, vlmevalkit, lmms-eval]
 integrates_with: [vllm, ollama]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, and ungh metadata (360 stars; pushed 2026-12-26; rechecked via GitHub API) on 2026-12-26. Verified docs at google-deepmind.github.io/gbench. README documents serving performance, the three capability tiers, remote endpoints, PyPI install, and CLI examples; no gBench run was performed."
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: google-deepmind/gbench README and docs; serving performance, 86 academic suites, 16-case Golden Set, agent quality and OpenAI-compatible endpoints confirmed (360 stars, push 2026-12-26). Independent: SpringPrompt review (https://springprompt.com/blog/google-deepmind-gbench-review) confirms scope and judge-cascade limit. No gBench run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

@@ -16,14 +16,14 @@ integrates_with:
   - pytorch
   - huggingface
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: 'reviewed'
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 228
 trending_score: 33
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: lmms-eval
@@ -67,7 +67,7 @@ best_for:
 avoid_if:
   - You need a single production-quality signal that is independent of prompt, task, contamination, and metric choices.
   - You cannot reproduce model weights, dataset access, preprocessing, or evaluator configuration.
-enrichment_notes: Official repository, MIT license, Python implementation, and 2026-07-06 activity were checked on 2026-07-11. Benchmark comparability remains sensitive to task and adapter configuration.
+enrichment_notes: "Reviewed 2026-12-26. Official: EvolvingLMMs-Lab/lmms-eval README; MIT multimodal harness, 100+ tasks, 30+ model families, confidence intervals and paired tests confirmed. Independent: AIToolMaps overview (https://aitoolmaps.com/open-source/evolvinglmms-lab-lmms-eval) confirms features and scope. No benchmark run."
 ---
 
 ## Overview

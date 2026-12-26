@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv:2306.05685): examines self-enhancement, name, position, and verbosity bias. Source checked 2026-12-26; no judge run."
+enrichment_status: reviewed
+enrichment_notes: "Checked Zheng et al. MT-Bench judge paper (arXiv:2306.05685) on 2026-12-26: self-enhancement, model-name, position and verbosity biases. Independent ACL 2025 survey Judging the Judges (https://aclanthology.org/2025.ijcnlp-long.18/) confirms judge bias. No judge run."
 ---
 
 ## What & Why

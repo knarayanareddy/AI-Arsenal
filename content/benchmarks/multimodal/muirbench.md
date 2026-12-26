@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmbench, mmstar, mmmu, mme]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the MuirBench project page, GitHub README, Hugging Face dataset card, arXiv:2406.09411, and ICLR 2025 paper. Checked dataset, leaderboard, and code URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the MuirBench project page, GitHub README, Hugging Face dataset card, arXiv:2406.09411, and ICLR 2025 paper. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/muirbench)."
 tags: [evaluation, multimodal, vision, reasoning, benchmark]
 ---
 

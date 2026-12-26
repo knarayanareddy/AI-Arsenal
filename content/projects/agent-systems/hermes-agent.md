@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [nono, openhands, modal, cline]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 21284
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: hermes-agent
@@ -55,7 +55,7 @@ ecosystem_role:
   - A general-purpose agent runtime that combines provider access, persistent context, tools, skills, and channel adapters in one deployable system.
 best_for: ["You want one agent reachable from Telegram, Discord, Slack, WhatsApp, Signal and a terminal at the same time, from a single gateway process on a small VPS.", "You are spending money on idle GPU or VM capacity and want the execution environment to hibernate between sessions, which the Modal and Daytona backends support directly.", "You want the agent to write and then refine its own SKILL.md playbooks from experience, with FTS5 session search giving it recall of past conversations."]
 avoid_if: ["You need a governed agent runtime with an approval chain and a compliance story, because this is a personal-agent product rather than a managed platform.", "You must not have the agent able to write files outside a boundary you define, because local, Docker and SSH backends are chosen for flexibility rather than confinement.", "You need a hard SLA on tool latency, because a large part of the runtime is LLM-driven and the gateway can queue behind long tool calls."]
-enrichment_notes: Official repository, MIT license, and same-day repository activity were reviewed on 2026-07-11. Installation, permission defaults, and production suitability still require hands-on review.
+enrichment_notes: 'Reviewed 2026-12-26. Official: repository, docs and README (MIT). Independent: VantaSoft review (https://www.vantasoft.com/insights/hermes-agent-review) reports scheduled jobs work but notes upkeep needs a named owner. Installation and permission defaults not retested.'
 ---
 
 ## Overview

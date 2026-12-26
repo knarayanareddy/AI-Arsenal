@@ -54,12 +54,12 @@ alternatives:
   - freefall
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (13,339), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. OSWorld and local-sandbox claims come from the README; no hands-on run was performed. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26. Official: GitHub README and commits feed (13,339 stars; Apache-2.0; last commit 2026-12-25). Independent: AI Agents List review (https://www.aiagentslist.io/agents/agent-s) notes the 72.6% OSWorld figure depends on Behavior Best-of-N, absent from the CLI. No hands-on run.'
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

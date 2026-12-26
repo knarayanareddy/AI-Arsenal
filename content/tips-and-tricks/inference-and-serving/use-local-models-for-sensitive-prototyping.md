@@ -25,8 +25,10 @@ metrics: []
 related_tips: []
 added_date: "2026-06-13"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://docs.ollama.com/faq
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Ollama FAQ (https://docs.ollama.com/faq) confirms local models run on your machine. Independent: OWASP LLM02:2026 (https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure) documents disclosure risk from hosted inference context; local use lowers hosted exposure, not endpoint risk."
 ---
 
 ## What & Why
@@ -56,3 +58,7 @@ Identify which specific prototyping steps touch genuinely sensitive data, swap t
 ## Verification
 
 Community-reported: defaulting to local models for sensitive-data prototyping is a commonly cited pattern in data-sensitivity discussions, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Ollama FAQ: https://docs.ollama.com/faq
+- Independent: https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure

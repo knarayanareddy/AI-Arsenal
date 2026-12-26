@@ -23,8 +23,9 @@ metrics: []
 related_tips: []
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OpenAI prompt-caching docs (https://developers.openai.com/api/docs/guides/prompt-caching) and Anthropic docs confirm stable-prefix reuse cuts prefill cost/latency. Independent devops-daily test (https://devops-daily.com/posts/digitalocean-inference-prompt-caching-measured) measured ~5x lower input cost; a leading timestamp broke the cache. No benchmark."
 ---
 
 ## What & Why

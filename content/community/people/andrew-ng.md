@@ -15,9 +15,10 @@ channels:
     url: https://www.youtube.com/@Deeplearningai
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: deeplearning.ai and course pages. Independent: IEEE Spectrum profile (https://spectrum.ieee.org/andrew-ng-data-centric-ai) and TIME100 AI 2023 (https://time.com/collection/time100-ai/6310614/andrew-ng) confirm Google Brain, Baidu, Coursera and DeepLearning.AI roles. Channel and resource links checked live."
 ---
 
 ## Overview

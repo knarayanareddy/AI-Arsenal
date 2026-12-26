@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked OpenAI Agents SDK handoffs docs on 2026-12-26: input_filter shapes HandoffInputData, default forwards entire history, helpers like remove_all_tools; nested history is not redaction. Docs checked; no run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI Agents SDK handoffs docs (HandoffInputData, input_filter, remove_all_tools; default forwards full history). Independent: Biegao tutorial https://biegao.ai/en/openai-agents-sdk-handoffs-triage-tutorial confirms filtering and that nested history is not redaction. No hands-on test."
 ---
 
 ## What & Why

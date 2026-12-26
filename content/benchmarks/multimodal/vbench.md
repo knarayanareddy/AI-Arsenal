@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [video-mme, video-mmmu, longvideobench, liveav-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the VBench GitHub README, Hugging Face leaderboard Space and sampled-video dataset, CVPR 2024 paper, arXiv:2311.17982, and PyPI package page. Checked code, dataset, and leaderboard URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the VBench GitHub README, Hugging Face leaderboard Space and sampled-video dataset, CVPR 2024 paper, arXiv:2311.17982, and PyPI package page. Checked code, dataset, and leaderboard URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/vbench)."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 

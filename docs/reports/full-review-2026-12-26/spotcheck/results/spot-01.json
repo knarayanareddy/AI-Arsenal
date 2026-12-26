@@ -1,0 +1,48 @@
+{
+  "slice": "01",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/projects/benchmarks-and-evals/inspect-evals.md",
+      "reason": "Replaced vendor SEO blog (TestMu) with the independent arXiv:2507.06893 study of maintaining inspect_evals; removed the unsupported '200+ tasks' count."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/tracely.md",
+      "reason": "Replaced AI-content explainer (explainx.ai) with Agent Tested's independent hands-on check (trace ingest, MCP tools, offline replay gate, 3/5)."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/agenta.md",
+      "reason": "Clarified license as MIT core with website/ee exclusions; recorded MakerStack's disclosed affiliate funding while keeping the substantive review."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/docext.md",
+      "reason": "Replaced auto-generated AIToolMaps directory profile with TextDet's independent analysis of the Nanonets-run IDP Leaderboard and vendor re-runs."
+    },
+    {
+      "file": "content/projects/foundation-models/actionmesh.md",
+      "reason": "Replaced AI-extracted scime atlas summary with the OpenAlex citation record (35 citations) for the CVPR 2026 paper."
+    },
+    {
+      "file": "content/projects/foundation-models/diffusionvl.md",
+      "reason": "Replaced AI-extracted scime atlas summary with the OpenAlex citation record (28 citations) for the ECCV 2026 paper."
+    },
+    {
+      "file": "content/projects/foundation-models/hunyuan3d-2.md",
+      "reason": "Replaced a TripoSplat vendor page that did not contain the claimed ranking with the 3D Arena paper; corrected the claim from #3 to 7th of 19 at 1,298 Elo."
+    },
+    {
+      "file": "content/projects/agent-systems/tensorzero.md",
+      "reason": "Replaced the weak scored.tools review with the Hacker News thread and co-founder comment confirming the shutdown and archive."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/scira.md",
+      "reason": "Tightened the DeepQA claim to what the run showed: 11 of 12 UI/search checks passed and model-selector login tests were blocked."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/tesseract-js.md",
+      "reason": "Replaced the unsupported 'bounded by WebAssembly' line with the measured Brass Page result: accuracy matched on 55 book pages and Node runtime was about 1.7x slower as installed."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "All 24 entries checked against official repos/docs, live GitHub metadata and third-party sources. Every promoted source URL (65 total) returned HTTP 200, and the notes checker reports 0 failing. Weak-source patterns: AI-extracted paper summaries (scime atlas), auto-generated tool directories (AIToolMaps), AI/affiliate content sites (explainx.ai, MakerStack), vendor SEO posts (TestMu, TripoSplat), and a promotional review (scored.tools). GitHub metadata matched or drifted only marginally (star counts/commit dates), except Agenta's license is a custom MIT-core file with website/ee exclusions."
+}

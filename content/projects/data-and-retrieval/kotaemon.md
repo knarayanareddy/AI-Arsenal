@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [onyx, anything-llm, ragflow]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, docs site and GitHub metadata via ungh.cc: 25,978 stars, Apache-2.0, push 2026-07-14, Python. No hands-on run; last push is within the 6-month window but slower than peers."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against Cinnamon/kotaemon README, docs and metadata (25,978 stars; push 2026-07-14). Independent: brethof.ai hands-on review https://brethof.ai/reviews/kotaemon and bestin-it benchmark; no hands-on run by Arsenal."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

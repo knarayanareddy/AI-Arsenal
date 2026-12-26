@@ -33,8 +33,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against the arXiv API record fetched 2026-12-26 (2602.03955; title, nine authors, NeurIPS 2026 acceptance comment, abstract) and the linked code URL returned HTTP 200 on 2026-12-26. Abstract-level check; no reproduction."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2602.03955 (title, authors, NeurIPS 2026 acceptance comment and abstract checked via arXiv API). Independent: Hugging Face Papers (https://huggingface.co/papers/2602.03955) confirms paper record; abstract-level review, no reproduction attempted."
 ---
 
 ## Overview

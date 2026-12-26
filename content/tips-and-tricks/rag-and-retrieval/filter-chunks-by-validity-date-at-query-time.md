@@ -31,8 +31,8 @@ source_url: null
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Design pattern from temporal document QA practice; no external source fetched and no benchmark run. Validated by inspecting existing RAG metadata tips and adding explicit valid_from/valid_to fields. Community-reported only."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: temporal RAG design from Reading Between the Timelines (https://arxiv.org/abs/2507.22917) and Tacnode temporal RAG glossary (https://tacnode.io/glossary/temporal-rag): attach valid_from/valid_to metadata and filter before similarity ranking. No local benchmark run."
 ---
 
 ## What & Why

@@ -36,7 +36,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Gives any MCP client IDE-level symbol tools and works with 40+ languages; the GPL licence and optional paid JetBrains backend are the main adoption tradeoffs."
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - "You need an all-in-one coding agent, because Serena supplies tools to an LLM client rather than its own model loop."
   - "Your organisation cannot accept GPL-3.0-or-later obligations for the application code, since only SolidLSP is MIT licensed."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched github.com/oraios/serena and docs on 2026-12-26. 32,538 stars, pushed 2026-12-23. GPL-3.0-or-later application; MIT SolidLSP; LSP backend 40+ languages; optional paid JetBrains plugin; MCP stdio/HTTP. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/oraios/serena and oraios.github.io/serena. 32,545 stars; pushed 2026-12-23; GPL-3.0-or-later app, MIT SolidLSP; LSP backend 40+ languages; optional paid JetBrains plugin; MCP stdio/HTTP. Independent: paired 550-task test (https://tianhuil.github.io/blog/does-serena-improve-efficiency). No hands-on test."
 corresponding_project_entry: null
 ---
 

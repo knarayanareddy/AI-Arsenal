@@ -24,8 +24,10 @@ related_tips:
   - add-output-examples-for-edge-cases
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://arxiv.org/abs/2311.07911
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: IFEval (https://arxiv.org/abs/2311.07911) shows verifiable negative constraints such as forbidden words can be checked by code. Independent: Google prompt design strategies (https://ai.google.dev/gemini-api/docs/prompting-strategies) recommends precise, testable instructions and consistent structure."
 ---
 
 ## What & Why
@@ -55,3 +57,7 @@ Rewrite each vague negative instruction into a specific, checkable condition nam
 ## Verification
 
 Community-reported: phrasing negative constraints as testable rules rather than vague warnings is a commonly repeated prompting recommendation, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Primary: https://arxiv.org/abs/2311.07911
+- Independent: https://ai.google.dev/gemini-api/docs/prompting-strategies

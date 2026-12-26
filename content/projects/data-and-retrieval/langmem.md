@@ -51,12 +51,12 @@ alternatives:
   - basic-memory
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (1,831), licence (MIT) and last commit (2026-12-14) were read from the GitHub repository page and commits Atom feed on 2026-12-25. API, hot-path tools, background manager, and LangGraph-store claims come from the README; no agent memory test was run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against langchain-ai/langmem README and metadata (1,831 stars; push 2026-12-14). Independent: Agent Systems review (https://agentsystems.blog/langmem-review); notes Python-only package, no release since 2025 and README-sourced memory claims; no agent memory test."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

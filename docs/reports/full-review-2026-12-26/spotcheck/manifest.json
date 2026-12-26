@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-26T21:34:35.109Z",
+  "total_sampled": 252,
+  "groups": [
+    {
+      "slice": "01",
+      "label": "projects",
+      "count": 24
+    },
+    {
+      "slice": "02",
+      "label": "projects",
+      "count": 24
+    },
+    {
+      "slice": "03",
+      "label": "tools",
+      "count": 21
+    },
+    {
+      "slice": "04",
+      "label": "tools",
+      "count": 21
+    },
+    {
+      "slice": "05",
+      "label": "tools",
+      "count": 22
+    },
+    {
+      "slice": "06",
+      "label": "research",
+      "count": 22
+    },
+    {
+      "slice": "07",
+      "label": "research",
+      "count": 22
+    },
+    {
+      "slice": "08",
+      "label": "tips",
+      "count": 25
+    },
+    {
+      "slice": "09",
+      "label": "tips",
+      "count": 25
+    },
+    {
+      "slice": "10",
+      "label": "benchmarks",
+      "count": 22
+    },
+    {
+      "slice": "11",
+      "label": "small-verticals",
+      "count": 24
+    }
+  ]
+}

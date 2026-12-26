@@ -12,7 +12,7 @@ signal_types:
 verification_status: community-reported
 data_sensitivity:
   - internal
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-26"
 
 instrumentation_contract:
   sampling: "100% of incidents (every declared incident gets a full record); the underlying trace/metric data an incident investigation draws on is captured per the sampling rules of instrumentation/, tracing/, and monitoring-alerting/ entries, not re-specified here"
@@ -53,8 +53,8 @@ common_failure_modes:
 added_date: "2026-07-06"
 added_by: "maintainer"
 status: "active"
-enrichment_status: draft
-enrichment_notes: "verification_status is honestly community-reported: the runbook structure and kill-switch/severity conventions below follow widely documented incident-response/SRE practice adapted to AI-specific failure modes, but this adaptation has not been independently confirmed against one named production AI incident by an Arsenal maintainer."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Community-reported status confirmed: Levy Street AI incident response runbook (https://levystreet.com/engineering/ai-incident-response) and Google SRE practice support graded kill switches, evidence preservation and named owners; no named production AI incident confirmed by an Arsenal maintainer. No hands-on test."
 ---
 
 ## Overview
@@ -156,4 +156,4 @@ This is the response layer for incidents surfaced by [Alert on Quality and Cost 
 - [Require Human Approval for Irreversible Actions](../../tips-and-tricks/agents-and-orchestration/require-human-approval-for-irreversible-actions.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

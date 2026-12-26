@@ -20,7 +20,7 @@ github_url: "https://github.com/Aider-AI/aider"
 alternatives: [claude-code, openai-codex-cli, continue-dev]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -28,8 +28,8 @@ audience: [prototype, production]
 best_when: ["You want an AI assistant that works in the terminal alongside your own editor rather than in a chat window where you paste files back and forth manually.", "You are reviewing AI changes in a codebase you must understand, because aider commits each edit separately and you can diff, revert or branch on them with tools you already use.", "You want to work with a model you host yourself, because it connects to local models as well as hosted ones, so the same session runs against a local server or a frontier API."]
 avoid_when: ["You cannot accept API spend, because aider is a client for models you pay for and the local-model path still costs you hardware and much lower-quality edits.", "You need an agent that plans and executes multi-step tasks autonomously, because this is an interactive pair-programming loop you drive turn by turn rather than a delegated harness.", "Your repository is enormous with heavy generated code, because the repository map is built by ranking symbols and will cost tokens on a tree full of them, and the README's own claim to handle large projects is about the map, not about unbounded scale."]
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Star count (47,184), license, and last push (2026-05-22) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against aider.chat docs and Aider-AI/aider; independent Balazs Csorba review (https://balazscsorba.com/blog/aider) confirms git-first terminal editing, polyglot benchmark and stalled releases (last 0.86.2 Feb 2026). No hands-on run here."
 verdict: recommended
 verdict_rationale: "The most mature model-agnostic coding CLI; its repo-map + git-commit workflow remains the safest editing loop"
 status: active

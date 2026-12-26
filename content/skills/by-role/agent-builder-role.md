@@ -11,10 +11,11 @@ tags:
   - evaluation
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Building effective agents (https://www.anthropic.com/engineering/building-effective-agents). Independent: ReAct arXiv:2210.03629 (https://arxiv.org/abs/2210.03629); linked learning path and internal entries checked. Role routing and production-discipline framing remain current; no hands-on test."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -78,4 +79,4 @@ Agent Builders sit at the intersection of application engineering and orchestrat
 Role-based routing is evergreen; review quarterly as the learning paths and tool landscape change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

@@ -18,7 +18,7 @@ reproduction_status: reproduced
 result_status: superseded
 superseded_by: "liu-2023-lost-in-the-middle"
 has_code: true
-citation_count_approx: 2500
+citation_count_approx: 3123
 
 tldr: "Fusion-in-Decoder: encode each retrieved passage independently, concatenate the encodings, and let the decoder attend across all of them — scaling QA accuracy monotonically with passage count at linear (not quadratic) encoding cost"
 key_contribution: "Showed that the winning way to combine many retrieved passages is architectural, not selective: independent encoding + joint decoder attention lets a T5 reader aggregate evidence from 100 passages, beating RAG and extractive readers and revealing that accuracy keeps climbing as you add passages"
@@ -33,9 +33,10 @@ tags:
   - "rag"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2007.01282 (ACL 2020); title and abstract match. Independent: OpenAlex W3039017601 (https://openalex.org/W3039017601) records 3,123 citations and matching title. Superseded status retained; no maintainer run."
 ---
 
 ## Overview
@@ -84,4 +85,4 @@ Completes the classical RAG trilogy with `karpukhin-2020-dpr` and `lewis-2020-ra
 - [Code](https://github.com/facebookresearch/FiD)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

@@ -10,10 +10,11 @@ tags:
   - guardrails
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI structured outputs guide (https://platform.openai.com/docs/guides/structured-outputs). Independent: Efficient Guided Generation for LLMs arXiv:2307.09702 (https://arxiv.org/abs/2307.09702) and Grammar-Constrained Decoding arXiv:2311.09735. Confirmed schemas, constrained decoding, semantic validation and bounded retries."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -94,4 +95,4 @@ Boundary-layer checklist:
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

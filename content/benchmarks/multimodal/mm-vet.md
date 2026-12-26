@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmmu, mmbench, mathvista]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the MM-Vet GitHub repository, Hugging Face dataset and evaluator, arXiv:2308.02490, and ICML 2024 paper page. Checked dataset and leaderboard URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the MM-Vet GitHub repository, Hugging Face dataset and evaluator, arXiv:2308.02490, and ICML 2024 paper page. Checked dataset and leaderboard URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mm-vet)."
 tags: [evaluation, multimodal, vision, reasoning, benchmark]
 ---
 

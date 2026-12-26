@@ -20,7 +20,7 @@ github_url: "https://github.com/dagster-io/dagster"
 alternatives: [prefect]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -31,7 +31,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.dagster.io and repo. Independent: Shirokoff Architecture Radar (https://shirokoff.ca/architecture-radar/orchestration) confirms asset-based orchestration, local testing and lineage, with smaller ecosystem than Airflow; compared with Prefect. Active project."
 ---
 
 ## Overview

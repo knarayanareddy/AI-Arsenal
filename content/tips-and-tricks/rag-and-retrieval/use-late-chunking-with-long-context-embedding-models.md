@@ -30,8 +30,8 @@ source_url: "https://arxiv.org/abs/2409.04701"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Late Chunking paper and Jina announcement (2026-12-26): encode the long text first, then mean-pool token vectors over each chunk span; needs boundary cues after the transformer pass. No local implementation run."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Late Chunking paper (encode long text first, then mean-pool token vectors over each chunk span; needs boundary cues) and Hugging Face Papers record (https://huggingface.co/papers/2409.04701). No local implementation run."
 ---
 
 ## What & Why

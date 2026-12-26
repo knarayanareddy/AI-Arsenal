@@ -52,15 +52,15 @@ alternatives:
   - llama-cpp
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (903), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Training/serving features, formats, and benchmark claims come from the README; no model was trained or served. Still draft: no completed third-party review recorded.'
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
 added_by: repo-maintainer
-reviewed_by: null
 buzz_sources: []
 featured: false
 status: active
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo (Apache-2.0; 903 stars; pushed 2026-12-24) and porsync independent RTX 5060 Ti benchmark (https://www.porsync.com/research/surogate-llama-cpp-9b-16gb-wsl-comparison). Confirms README training/serving claims and shows Surogate 1.5.15 at ~78% of llama.cpp correct answers/hour on a 9B model; no local run."
 ---
 
 ## Overview

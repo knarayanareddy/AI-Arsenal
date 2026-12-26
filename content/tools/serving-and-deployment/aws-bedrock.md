@@ -30,7 +30,7 @@ alternatives:
   - replicate
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -46,7 +46,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official AWS Bedrock docs checked: managed multi-provider model service with IAM/VPC controls, Agents, Guardrails and usage-based pricing. Independent: TrueFoundry (2026-12-14) https://www.truefoundry.com/blog/our-honest-review-of-amazon-bedrock-2026-edition reports strengths plus throttling, quota and cost limits. Competitor author; pricing may be dated."
 ---
 
 > **TL;DR:** AWS Bedrock, for the deployment job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.

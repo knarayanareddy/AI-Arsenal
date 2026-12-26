@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [omnigent, orchestrator-ao]
 integrates_with: [claude-code, opencode]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README and GitHub metadata via ungh.cc: 85,263 stars, MIT, push 2026-12-25, TypeScript. Includes a Rust component; no hands-on install."
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: ruvnet/ruflo README and guide; MIT, swarm/memory/hooks and push 2026-12-25 confirmed (85k+ stars). Independent: andrew.ooo review (https://andrew.ooo/posts/ruflo-review-agent-harness-claude-code-codex) confirms repo facts and reports cost/quality caveats. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

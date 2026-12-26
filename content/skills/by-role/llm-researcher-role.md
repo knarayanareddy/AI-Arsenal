@@ -11,10 +11,11 @@ tags:
   - benchmark
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: Attention Is All You Need arXiv:1706.03762 (https://arxiv.org/abs/1706.03762) and DPO arXiv:2305.18290. Independent: LLM-as-a-Judge arXiv:2306.05685 (https://arxiv.org/abs/2306.05685); linked paper entries checked. Applied-research triage and reproduction guidance remains current."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -77,4 +78,4 @@ Applied researchers sit upstream of ML and AI engineers: they validate methods (
 Role-based routing is evergreen; review quarterly as the learning paths and tool landscape change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

@@ -30,8 +30,8 @@ source_url: "https://arxiv.org/abs/2212.10496"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked HyDE paper abstract and ACL Anthology record (2026-12-26): LLM writes a hypothetical passage; an unsupervised contrastive encoder embeds it; paper reports gains over Contriever and strength comparable to fine-tuned retrievers. No local rerun."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: HyDE paper (LLM writes hypothetical passage; contrastive encoder embeds it; gains over Contriever) and independent Elastic Search Labs implementation (https://www.elastic.co/search-labs/blog/hyde-semantic-search-elasticsearch) reports ~50% precision/recall gain on short queries. No local rerun."
 ---
 
 ## What & Why

@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [unstructured, docling]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, docs.chonkie.ai and GitHub metadata via ungh.cc: 4,874 stars, MIT, push 2026-12-26, Python. Speed and size comparisons are project-reported; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against feyninc/chonkie README, docs and metadata (4,874 stars; push 2026-12-26). Independent benchmark: Crio.Do test https://resources.criodo.com/tested/chonkie-benchmark found 9.2x vs LlamaIndex (not 33x) and LangChain token splitter faster; no hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

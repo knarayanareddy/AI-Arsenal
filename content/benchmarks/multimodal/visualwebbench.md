@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [screenspot-pro, mmbench, chartqa, ocrbench-v2]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the VisualWebBench GitHub README, project page, Hugging Face dataset card, COLM 2024 proceedings, and arXiv:2404.05955. Checked dataset, leaderboard, and code URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the VisualWebBench GitHub README, project page, Hugging Face dataset card, COLM 2024 proceedings, and arXiv:2404.05955. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/visualwebbench)."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 

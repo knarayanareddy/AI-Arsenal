@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: pageindex-tool
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 7077
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: pageindex
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - You need predictable low-latency nearest-neighbor retrieval at very large scale.
   - You cannot measure index construction, model-call cost, context growth, and answer grounding on your corpus.
-enrichment_notes: Official repository, MIT license, active July 2026 development, and recent retry/context fixes were reviewed on 2026-07-11. Comparative retrieval quality and cost remain draft.
+enrichment_notes: 'Reviewed 2026-12-26 against the official VectifyAI/PageIndex repo and docs; independent gsantana.dev benchmark (https://gsantana.dev/en-us/blog/pageindex-vs-vector-rag-benchmark) confirms tree-based retrieval on FinanceBench and reports higher cost and token use. Vendor benchmark claims remain author-reported.'
 ---
 
 ## Overview

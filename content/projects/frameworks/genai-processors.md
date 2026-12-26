@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [langgraph]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 23
 trending_score: 17
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: genai-processors
@@ -65,7 +65,7 @@ best_for:
 avoid_if:
   - "You only make single, synchronous model calls where a streaming pipeline abstraction is overkill."
   - "You need a full agent orchestration framework with planning and memory rather than a stream-processing primitive."
-enrichment_notes: "Official Google Gemini repository, Apache-2.0 license, and 2026-07-08 activity were reviewed on 2026-07-12. API is early and may change; production fit remains draft."
+enrichment_notes: "Reviewed 2026-12-26. Official: Google repo/docs (Apache-2.0, Python). Independent: Analytics Vidhya tutorial (https://www.analyticsvidhya.com/blog/2025/07/genai-processors-for-real-time-ai-applications) confirms async Processor streams, multimodal support and pipeline composition limits. API is early and may change; no hands-on test."
 ---
 
 ## Overview

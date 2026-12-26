@@ -34,10 +34,10 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 11.6k stars, AGPL-3.0, last push 2026-01-13 verified via the GitHub API on 2026-07-08. Cadence has slowed as the company focuses on its commercial platform; the library remains the reference confident-learning implementation. Backed by the peer-reviewed confident-learning paper (Northcutt et al.).
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against cleanlab/cleanlab repo and metadata (11,779 stars; push 2026-01-13). Independent: DiscoverAI review https://discoverai.tools/articles/cleanlab-review-2026 and peer-reviewed confident-learning work; AGPL-3.0; release cadence has slowed; no hands-on benchmark."
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

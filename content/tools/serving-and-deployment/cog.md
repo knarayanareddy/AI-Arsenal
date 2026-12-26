@@ -29,7 +29,7 @@ alternatives:
 integrates_with:
   - replicate
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -46,7 +46,8 @@ version_tracked: null
 verdict: solid-choice
 verdict_rationale: The lowest-friction way to turn a Python model into a GPU-served container, especially for Replicate; a focused packaging tool, not a full serving framework
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: cog.run docs and replicate/cog README. Independent: Codeworlds Replicate guide (https://www.codeworlds.com/en/collections/replicate) confirms cog.yaml packaging, port 5000 HTTP server and 0.22.0 Predictor deprecation; the HTTP docs list no auth. Interface still changes between releases."
 ---
 
 ## Overview
@@ -109,7 +110,7 @@ cog build -t my-model && docker run -p 5000:5000 my-model
 
 ## Buzz & Reception
 
-9.4k GitHub stars (verified via API 2026-07-08); Apache-2.0; actively maintained by Replicate. The de facto packaging format for the Replicate model ecosystem.
+Codeworlds' Replicate guide notes Cog builds a standard Docker image with an HTTP server on port 5000, generates a schema from the Python interface and deprecated the older Predictor class by 0.22.0 ([Codeworlds](https://www.codeworlds.com/en/collections/replicate)). The HTTP docs describe no authentication for the prediction API.
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

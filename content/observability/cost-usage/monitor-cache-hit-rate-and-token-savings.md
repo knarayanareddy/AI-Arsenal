@@ -11,7 +11,7 @@ signal_types:
 verification_status: production-verified
 data_sensitivity:
   - internal
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 
 instrumentation_contract:
   sampling: "100% of cache lookups for the outcome fields (cache_layer, result, tokens_saved, latency_saved_ms) -- hit rate is only meaningful with an exact denominator of total lookups, and a sampled hit rate can drift far from the true value; the optional similarity_score on semantic-cache hits is captured on 100% of hits since it is the field that reveals a mis-tuned threshold"
@@ -59,7 +59,8 @@ common_failure_modes:
 added_date: "2026-07-08"
 added_by: "maintainer"
 status: "active"
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against OpenAI prompt-caching guide (https://platform.openai.com/docs/guides/prompt-caching), Anthropic prompt-caching docs (https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching), and Helicone source/docs (https://github.com/Helicone/helicone). External docs confirm provider cache-hit metrics and cost fields; entry's per-layer hit-rate, realized-savings and stale-serve checks match. verification_status remains production-verified for documented production features; no hands-on test."
 ---
 
 ## Overview
@@ -179,4 +180,4 @@ Evidence for `verification_status: production-verified`: per-layer cache hit-rat
 - [Helicone](../../projects/benchmarks-and-evals/helicone.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

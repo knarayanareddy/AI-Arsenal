@@ -30,8 +30,9 @@ related_tips:
   - use-local-models-for-sensitive-prototyping
 added_date: "2026-07-09"
 added_by: maintainer
-last_reviewed: "2026-07-09"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Microsoft Presidio docs provide PII detection and redaction (https://microsoft.github.io/presidio/). Independent: OWASP LLM02:2026 Sensitive Information Disclosure (https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure) confirms pre-send redaction and output/log controls for hosted LLM data. Confirmed as standard DLP practice."
 ---
 
 ## What & Why
@@ -61,4 +62,4 @@ Insert a redaction step in the request path that runs a PII detector (regex for 
 
 ## Verification
 
-Community-reported: pre-send PII redaction / DLP for hosted LLM calls is standard data-privacy practice, offered by several LLM gateways and guardrail libraries. Not tied to a specific named deployment here, so flagged `enrichment_status: draft`.
+Reviewed 2026-12-26: Microsoft Presidio and OWASP LLM02:2026 confirm pre-send PII redaction plus output and log controls are standard data-privacy practice for hosted LLM calls.

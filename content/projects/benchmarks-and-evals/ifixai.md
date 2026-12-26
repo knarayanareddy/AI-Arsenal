@@ -51,12 +51,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (47,334), licence (Apache-2.0) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Simulation, judging, command, SDK, and demo claims come from the README; no agent audit was run. Still draft: no completed third-party review recorded.'
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: ifixai-ai/iFixAi README and PyPI; Apache-2.0 synthetic-business audit, 61 checks, A-F grade and multi-provider judge confirmed (47.3k stars, push 2026-12-24). Independent: andrew.ooo review (https://andrew.ooo/posts/ifixai-review-open-source-ai-agent-auditing) confirms design and fixture burden. No agent audited."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

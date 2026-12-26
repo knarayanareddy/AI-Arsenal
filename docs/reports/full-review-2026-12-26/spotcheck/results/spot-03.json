@@ -1,0 +1,48 @@
+{
+  "slice": "03",
+  "checked": 21,
+  "fixed": [
+    {
+      "file": "content/tools/data-ingestion/prodigy.md",
+      "reason": "Replaced AI-drafted European Purpose directory citation with official pricing/docs plus an independent Hacker News discussion."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/galtea.md",
+      "reason": "Replaced AI-drafted European Purpose citation with The Next Web's independent funding/product report; updated stale Reception body text."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/ml-engineering.md",
+      "reason": "Replaced README-derived Archestack citation with an independent Hacker News discussion; updated stale Buzz & Reception text."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/langfuse-prompts.md",
+      "reason": "Replaced promotional AltJS article with Marouane Mighri's independent hands-on prompt-lifecycle walkthrough; updated body and review footer."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/streamlit.md",
+      "reason": "Replaced a 2021 review with Joshua Pham's 2026 practitioner build log on fast prototyping and rerun-model limits; updated body and footer."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/deepchecks.md",
+      "reason": "Replaced a 2024 dev.to post with AI Industry Reviews' 2026 independent profile, including the Check Point acquisition; updated body and footer."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/promptkit.md",
+      "reason": "Replaced a taygotech 'Content Research' article with official release notes plus an independent Sashiko issue thread recording PromptKit use; updated stale reception text."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/gptme.md",
+      "reason": "Kept the independent Hlido hands-on test but updated stale Reception text that said no independent review existed."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/instructor.md",
+      "reason": "Source was already strong (Tools Worth Trying hands-on test); updated stale Reception placeholder and review footer."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/corsair.md",
+      "reason": "Source was already strong (Fervor AI analysis); updated Reception text to cite it while retaining the no-production-deployment caveat."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 21 tool entries. Replaced 7 weak or stale citations (AI-drafted directory pages, README-derived directory entries, a promotional SEO article, and outdated reviews) with live independent sources and tightened notes to match what each source supports. Kept quantitative hands-on sources (Reviews Now, ScrapingTest, Tools Worth Trying, Hlido) and detailed independent analyses (Geekflare, InfoQ, Sulat, Balazs Csorba, CodeToolPilot, Fervor AI, CheckOps, AI Industry Reviews, ReviewRamble). All replacement URLs returned 200; the HF Spaces app returns 401 to curl but is linked from the official repo. All notes are <=380 chars (longest 376)."
+}

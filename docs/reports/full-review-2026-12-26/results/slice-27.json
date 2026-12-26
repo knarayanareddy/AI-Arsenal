@@ -1,0 +1,7 @@
+{
+  "slice": "27",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 benchmark entries (11 multimodal, 11 retrieval-rag, 8 safety) reviewed against their existing official source checks (GitHub/paper/HF dataset/leaderboard) and independently confirmed via live Benchmark Almanac profiles for 29 entries and the Hugging Face Papers page for RAGBench. Added the independent source URL to each enrichment_notes, kept truthful protocol_confidence values (including 3 ambiguous: decodingtrust, medsafetybench, mm-safetybench), updated last_reviewed to 2026-12-26, and set enrichment_status to reviewed. All 30 slice helper checks and global schema validation pass; no hands-on runs claimed."
+}

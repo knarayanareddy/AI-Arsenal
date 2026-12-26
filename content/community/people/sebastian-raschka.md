@@ -15,9 +15,10 @@ channels:
     url: https://sebastianraschka.com
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: sebastianraschka.com, LLMs-from-scratch repo and Interconnects interview (https://www.interconnects.ai/p/interviewing-sebastian-raschka) confirmed Build a Large Language Model authorship, Ahead of AI and open LLM education."
 ---
 
 ## Overview
@@ -30,7 +31,7 @@ Useful if you want attention variants, pretraining, LoRA, DPO and quantization u
 
 ## Notable Work
 
-“LLMs from Scratch” (Murphy, 2025) and its chapter-by-chapter companion repo; the Ahead of AI newsletter and Ahead of AI Weekly; the Explainable AI and machine-learning-with-python repositories.
+“Build a Large Language Model (From Scratch)” (Manning, 2024) and its chapter-by-chapter companion repo; the Ahead of AI newsletter and Ahead of AI Weekly; the Explainable AI and machine-learning-with-python repositories.
 
 ## Channels
 

@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [multihop-rag, ragtruth, frames, longbench-v2]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the mtRAG GitHub README and evaluation README, MTRAGEval portal, TACL 2025 metadata, arXiv:2501.03468, and official format-checker commands. Checked dataset, leaderboard, and code URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the mtRAG GitHub README and evaluation README, MTRAGEval portal, TACL 2025 metadata, arXiv:2501.03468, and official format-checker commands. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mtrag)."
 tags: [evaluation, rag, retrieval, benchmark]
 ---
 

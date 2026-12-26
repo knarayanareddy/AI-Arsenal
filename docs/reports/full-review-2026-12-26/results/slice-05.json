@@ -1,0 +1,7 @@
+{
+  "slice": "05",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 entries reviewed. Research papers checked against live arXiv API metadata and abstracts, with independent OpenAlex citation records (or GSM-Symbolic for GSM8K) recorded in enrichment_notes; all added URLs returned HTTP 200. Guide links for emerging-techniques checked and cross-checked against InfoQ 2026 trends report. QA finding: philipp-2026-medqade used an older/different title; corrected to current arXiv v3 title and fixed the matching body reference. No independent reproductions recorded for the 2026 preprints; notes state author-reported results."
+}

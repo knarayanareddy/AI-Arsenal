@@ -33,8 +33,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Checked 2026-12-26: arXiv:2607.01520 metadata/abstract via arXiv API; abs page HTTP 200. arXiv comment says accepted at NeurIPS 2026. Abstract-level check only; no proof or algorithm reproduction; no code linked.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2607.01520 abs/HTML, NeurIPS 2026 record. Independent: OpenAlex https://openalex.org/W7167257601 (13 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

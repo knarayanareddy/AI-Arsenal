@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [humaneval, mbpp, livecodebench, bigcodebench-eval]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against GitHub hendrycks/apps, Hugging Face dataset card, arXiv:2105.09938 (10,000 problems) and the README dataset archive link. Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: hendrycks/apps repo, Hugging Face dataset, arXiv:2105.09938 (10,000 problems, three difficulty levels). Independent: UK AI Security Institute Inspect Evals implementation (https://ukgovernmentbeis.github.io/inspect_evals/evals/coding/apps) confirms task structure and split. No hands-on run."
 tags: [evaluation, code-gen, benchmark]
 ---
 

@@ -24,7 +24,7 @@ practical_applicability: medium
 reproduction_status: not-reproduced
 result_status: current
 has_code: false
-citation_count_approx: 0
+citation_count_approx: 10
 tldr: "Tests a bounded-memory contract in which a long-horizon agent receives typed retrieval in a fresh prompt instead of an ever-growing raw transcript."
 key_contribution: "Separates memory and skill interventions from transcript growth, then evaluates the contract on a reproducible Slay the Spire 2 testbed with recorded trajectories and prompt conditions."
 superseded_by: null
@@ -39,9 +39,10 @@ tags:
   - reasoning
   - research
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2607.02255 and project page https://alayalab.github.io/AgenticSTS/ checked. Independent: OpenAlex W7167282465 (https://openalex.org/W7167282465) records 10 citations; Hugging Face paper page https://huggingface.co/papers/2607.02255 confirms bounded-memory design and 298 trajectories. No maintainer run."
 ---
 
 ## Overview

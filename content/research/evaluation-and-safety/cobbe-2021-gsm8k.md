@@ -34,9 +34,10 @@ tags:
   - "benchmark"
   - "training"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2110.14168 abstract/metadata checked via arXiv API and OpenAI grade-school-math repo is live. Independent critique GSM-Symbolic (arXiv:2410.05229, https://arxiv.org/abs/2410.05229) examines GSM8K limitations; widely reproduced in eval harnesses. No hands-on run."
 ---
 
 ## Overview

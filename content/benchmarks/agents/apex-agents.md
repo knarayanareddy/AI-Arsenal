@@ -35,8 +35,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [theagentcompany, workarena, gaia2]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the Mercor APEX-Agents leaderboard, the Hugging Face dataset card and arXiv:2601.14242 (480 tasks, 33 worlds, three job categories, Pass@1). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Mercor APEX-Agents leaderboard, Hugging Face dataset card, arXiv:2601.14242 (480 tasks, 33 worlds; Pass@1). Independent: Epoch AI review (https://epoch.ai/benchmarks/apex-agents-1-1/review) rated v1.1 Verified with minor task errors. No hands-on run."
 tags: [evaluation, agents, tool-use, benchmark]
 ---
 

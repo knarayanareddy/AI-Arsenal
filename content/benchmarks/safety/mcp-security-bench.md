@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mcptox, mcp-safetybench, agent-security-bench, agentdojo]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against MSB README, HF dataset card, ICLR 2026 proceedings abstract and arXiv 2510.15994. Confirmed 2,000+ instances, 12 attacks, 10 scenarios, 65 tasks, 405 tools and NRP. No run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against MSB README, HF dataset card, ICLR 2026 proceedings abstract and arXiv 2510.15994. Confirmed 2,000+ instances, 12 attacks, 10 scenarios, 65 tasks, 405 tools and NRP. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mcp-security-bench)."
 tags: [evaluation, security, agents, tool-use, mcp]
 ---
 

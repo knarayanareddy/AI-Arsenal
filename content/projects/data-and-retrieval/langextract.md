@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 2588
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: langextract
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - You only need schema validation after a trusted deterministic parser has already identified the source spans.
   - You require domain accuracy without owning annotation, abstention, and malformed-input handling.
-enrichment_notes: Official repository, Apache-2.0 license, Google ownership, and 2026-07-02 activity were reviewed on 2026-07-11. Provider coverage and extraction accuracy remain draft.
+enrichment_notes: "Reviewed 2026-12-26 against google/langextract README, license and metadata (39,688 stars; push 2026-12-11). Independent: Sulat eight-model test https://news.sulat.com/2026/12/11/langextract; confirms source-grounded extraction and reports weaker small-model recall; no hands-on run."
 ---
 
 ## Overview

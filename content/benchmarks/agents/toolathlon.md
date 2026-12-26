@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mcp-universe, mcpmark, appworld]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the GitHub repository README, toolathlon.xyz leaderboard, and arXiv:2510.25726 (108 tasks, 32 apps, 604 tools). Toolathlon-Verified release and suspended public eval service noted. Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: hkust-nlp/Toolathlon README, toolathlon.xyz leaderboard, arXiv:2510.25726 (108 tasks, 32 apps, 604 tools). Independent: Auto Benchmark Audit (https://autobenchaudit.com/benchmark/toolathlon) audited all 108 tasks and found 45 major findings. Toolathlon-Verified noted; no hands-on run."
 tags: [evaluation, agents, tool-use, mcp, benchmark]
 ---
 

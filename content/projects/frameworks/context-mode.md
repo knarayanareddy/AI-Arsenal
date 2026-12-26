@@ -48,12 +48,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (44,468), licence (Elastic-2.0, verified from LICENSE), and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Plugin, benchmark, and Gateway claims come from the README; no plugin install was run. Still draft: no credible third-party source.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (44,468 stars, push 2026-12-25, Elastic-2.0) and docs. Independent: Developers Codex audit (https://developerscodex.com/context-mode-mcp) audited v2.2.16, reproduced benchmark; notes own-test cost +15.5%, sandbox and licence caveats. No plugin install run."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

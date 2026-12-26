@@ -25,8 +25,9 @@ related_tips:
   - start-with-a-smaller-quantized-model
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: llama.cpp llama-bench docs (https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench). Independent: arXiv:2603.23640 sustained-load tests show iPhone 16 Pro loses ~40% throughput and Galaxy S24 ~15% under thermal limits (https://arxiv.org/html/2603.23640). Confirms benchmarking on target hardware with sustained runs."
 ---
 
 ## What & Why
@@ -55,4 +56,4 @@ Identify the actual hardware class your target users or deployment environment w
 
 ## Verification
 
-Community-reported: benchmarking on representative user hardware rather than development hardware is a widely repeated recommendation in local-model deployment writeups, not independently benchmarked here against a named production system.
+Reviewed 2026-12-26: llama.cpp llama-bench docs and arXiv:2603.23640 sustained-load tests support benchmarking on target hardware with sustained runs. Thermal limits cut mobile throughput by roughly 15-40% in that study; hardware-specific results remain community-reported.

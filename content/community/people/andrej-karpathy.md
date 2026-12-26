@@ -15,9 +15,10 @@ channels:
     url: https://github.com/karpathy
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: karpathy.ai and github.com/karpathy (nanoGPT, minbpe, llm.c). Independent: TIME100 AI 2024 profile (https://time.com/7012851/andrej-karpathy) confirms Stanford CS231n, OpenAI, Tesla and AI education work. Site describes AI researcher and educator; channels and repositories checked live."
 ---
 
 ## Overview

@@ -29,8 +29,8 @@ source_url: "https://aider.chat/docs/more/edit-formats.html"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Aider edit formats docs (2026-12-26): diff format uses SEARCH/REPLACE blocks; whole format returns a full file and costs more tokens; docs note model-fit varies by edit format. No edit-apply test run."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Aider edit formats docs (diff uses SEARCH/REPLACE; whole returns full file) and Codetycoon review (https://codetycoon.dev/blog/aider-review): model fit varies by format and failed matches fail loudly. No edit-apply test run."
 ---
 
 ## What & Why

@@ -20,7 +20,7 @@ practical_applicability: medium
 reproduction_status: not-reproduced
 result_status: foundational
 has_code: false
-citation_count_approx: 1500
+citation_count_approx: 3002
 
 tldr: "Trained GPT-3 to operate a text-based web browser — searching, clicking, quoting — and answer questions with citations, using imitation learning plus human-preference RL; the first serious tool-using LLM agent and the origin of citation-grounded answers"
 key_contribution: "Established the recipe for tool-using assistants before 'agents' existed as a category: represent tool use as text commands in an environment, bootstrap with human demonstrations, optimize with preference-based rejection sampling/RL — and make the model collect quoted evidence so humans can verify answers they can't fact-check themselves"
@@ -34,9 +34,10 @@ tags:
   - "tool-use"
   - "rlhf"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2112.09332 checked; browser-assisted QA and human-feedback training claims confirmed. Independent: OpenAlex W4226227340 (https://openalex.org/W4226227340) records 3,002 citations. No public code repo; no maintainer run."
 ---
 
 ## Overview
@@ -84,4 +85,4 @@ Bridges `christiano-2017-rlhf` (training-and-alignment/) and the agents lineage 
 - [arXiv](https://arxiv.org/abs/2112.09332)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

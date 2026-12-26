@@ -20,7 +20,7 @@ github_url: "https://github.com/Orkas-AI/Orkas"
 alternatives: [anything-llm-tool, autogpt-tool, agno]
 integrates_with: [claude-code]
 added_date: "2026-12-13"
-last_reviewed: "2026-12-13"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -34,8 +34,8 @@ avoid_when:
   - You cannot accept agents acting with auto-advance without per-step approval, because the team takes the next to-do by itself and review happens after the work lands
   - You require independent production evidence for multi-agent coordination — this entry comes from a vendor submission and the coordination claims have not been reproduced outside the project
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Vendor submission (issue #143) verified independently via GitHub API on 2026-12-13: Orkas-AI/Orkas, MIT, 7,432 stars, last push 2026-12-12, not archived; agent roster, provider list and scheduling features taken from the README. No hands-on run of the app; coordination quality and auto-advance behaviour are unverified."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: orkas.ai and Orkas-AI/Orkas repo (MIT, 7,432 stars). Independent: RankAgents review (https://rankagents.app/blog/orkas-review) checked Commander-led specialist teams, cloud-sync boundaries and credit costs. No hands-on run of the app; output quality was not benchmarked."
 verdict: solid-choice
 verdict_rationale: A real, actively shipped open-source desktop product that packages multi-agent project work — but young, desktop-only, and backed only by vendor-supplied claims so far
 status: active

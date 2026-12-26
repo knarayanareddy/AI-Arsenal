@@ -13,8 +13,8 @@ audience:
   - researcher
 access: public
 activity_level: very-active
-activity_evidence: "Discord invite API reports ~28,600 members with ~3,500 concurrently online at check time; the community also runs an ongoing recorded lecture series and public kernel-writing competitions (checked 2026-07-08)"
-last_checked: "2026-07-08"
+activity_evidence: "Discord invite API reports 32,423 members with 3,357 concurrently online; the community also runs a recorded lecture series and public kernel-writing competitions (checked 2026-12-26)"
+last_checked: "2026-12-26"
 safety_level: generally-safe
 how_to_get_value:
   - "Start with the lecture archive (recorded talks by practitioners from major labs on CUDA, Triton, and inference optimization) before diving into channels -- it is the most structured on-ramp to GPU programming available for free"
@@ -26,9 +26,9 @@ region: "global (English-dominant)"
 cost: "free"
 related_communities:
   - "eleutherai-discord"
-last_reviewed: "2026-07-08"
-enrichment_status: draft
-enrichment_notes: "Member and concurrent-online counts fetched directly from the Discord invite API with with_counts=true at check time."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Discord invite API (32,423 members, 3,357 online) and GPU MODE lecture/competition pages. Independent: AlphaSignal profile of the 100+ episode lecture series and ADSP podcast episode 302 with Mark Saroufim (https://alphasignal.ai/news/gpu-mode-s-free-100-episode-series-closes-the-gap-between-pytorch-and-real; https://adspthepodcast.com/2026/09/04/Episode-302.html)."
 ---
 
 ## Overview
@@ -55,7 +55,7 @@ Don't bring application-level LLM questions (prompting, RAG, agent frameworks) h
 
 ## Activity & health
 
-The Discord invite API reported approximately 28,600 members with approximately 3,500 concurrently online at check time (checked 2026-07-08) -- a very high online ratio for a technical server, alongside an ongoing lecture series and competitions. This supports `activity_level: very-active`.
+The Discord invite API reports 32,423 members with 3,357 concurrently online (checked 2026-12-26) -- a very high online ratio for a technical server, alongside an ongoing lecture series and competitions. Independent profiles (AlphaSignal, ADSP podcast) confirm the community and its lecture series. This supports `activity_level: very-active`.
 
 ## Safety & moderation
 

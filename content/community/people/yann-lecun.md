@@ -13,9 +13,10 @@ channels:
     url: https://en.wikipedia.org/wiki/Yann_LeCun
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: "2026-12-26"
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked Wikipedia profile (https://en.wikipedia.org/wiki/Yann_LeCun), OpenReview record for A Path Towards Autonomous Machine Intelligence (https://openreview.net/forum?id=BZ5a1r-kVsf), and Meta JEPA code (https://github.com/facebookresearch/jepa). Sources confirm his role as an AI researcher, representation-learning focus and notable work; profile is active."
 ---
 
 ## Overview

@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [jailbreakbench, strongreject, harmbench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the GitHub README, HF dataset card, ICLR 2024 paper PDF and arXiv 2310.06474. Confirmed 315 English prompts, nine translations, 3,150 samples and two scenarios. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the GitHub README, HF dataset card, ICLR 2024 paper PDF and arXiv 2310.06474. Confirmed 315 English prompts, nine translations, 3,150 samples and two scenarios. Independent OpenAlex citation record (725 citations): https://openalex.org/W4387561119. No run."
 tags: [evaluation, security, llm]
 ---
 

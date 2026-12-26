@@ -20,8 +20,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-06'
-last_reviewed: '2026-11-06'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: VoltAgent delivers a TypeScript-native framework tailored for teams building agentic workflows, natively supporting state management, observability, and the Model Context Protocol (MCP).
 status: active
@@ -35,7 +36,8 @@ avoid_when:
   - Working exclusively within Python-centric data science environments with heavy dependencies on PyTorch, LangChain-Python ecosystem primitives, or low-level C++ AI runtimes.
 github_url: https://github.com/VoltAgent/voltagent
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/VoltAgent/voltagent checked: MIT TypeScript agent framework with tools, memory, RAG, MCP, sub-agents, workflows and VoltOps console. Independent: Orange ITS (2026-05-27) https://www.orange-its.ch/en/insights/voltagent-review confirms TypeScript-first fit, built-in dev console and fewer production references than LangGraph/CrewAI."
 ---
 
 ## Overview

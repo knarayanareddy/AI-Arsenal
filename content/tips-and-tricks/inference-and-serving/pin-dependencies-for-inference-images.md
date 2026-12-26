@@ -24,8 +24,9 @@ related_tips:
   - pin-model-and-runtime-versions
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: Docker docs recommend digest-pinned base images. Independent: Baseten Inference Engineering ch. 7 (https://www.baseten.co/inference-engineering/book/07-production/containerization) documents pinned CUDA, framework, engine and package versions for reproducible inference images."
 ---
 
 ## What & Why
@@ -54,4 +55,4 @@ Audit the full inference image build (base OS/CUDA image, driver assumptions, in
 
 ## Verification
 
-Production-verified: pinning the full dependency stack (base image, CUDA/driver, runtime, model) in ML inference containers is a standard, widely documented reproducibility practice.
+Reviewed 2026-12-26 as production-verified: Docker build best practices and Baseten's Inference Engineering chapter 7 confirm pinning base-image digests, CUDA, frameworks, engines and packages keeps inference images reproducible.

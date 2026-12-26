@@ -31,9 +31,9 @@ integrates_with:
   - litellm
   - openai-agents-python
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: Beta serverless GPU service with an attractive flat Chat plan; model saturation and beta status make it better for experiments until capacity is proven.
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - You need guaranteed capacity on the most popular models, because the pricing page says popular models saturate first and suggests switching to a sibling model.
   - You need production SLAs and stable dedicated capacity from day one, since the service is labeled Beta and dedicated GPUs require a custom contract.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: featherless.ai/pricing (Serverless GPU Cloud Beta; pay-as-you-go prepaid credits from $5, per-model input/output rates, failed requests not billed, credits never expire, popular models saturate; Chat $25/mo unlimited tokens/32K context/4 concurrent units; dedicated GPUs custom) and featherless.ai/docs.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: featherless.ai/pricing and docs; serverless beta, prepaid credits from $5, failed requests not billed, Chat $25/mo limits, dedicated GPUs custom. Independent Vynaris review: https://vynaris.com/blog/featherless-ai-review — plan limits and API eligibility. No hands-on test.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

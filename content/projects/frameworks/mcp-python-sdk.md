@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [fastmcp, mcp-typescript-sdk, mcp-go-sdk]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README, LICENSE and ungh.cc metadata: 25,258 stars, pushed 2026-12-23, MIT, Python; docs reachable. README confirms server/client primitives, CLI, OAuth, OpenTelemetry, extensions and pytest support. No MCP server or host run tested."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README/LICENSE (25,258 stars, pushed 2026-12-23, MIT, Python). Independent: Aditya Sharma guide (https://adityaarsharma.com/how-to-build-an-mcp-server-in-python) confirms SDK 2.4.1 behavior over stdio and HTTP. No MCP server or host run tested."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

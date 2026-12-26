@@ -20,7 +20,7 @@ github_url: "https://github.com/mem0ai/mem0"
 alternatives: [letta, redis-memory, zep]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -31,7 +31,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official repo and docs.mem0.ai checked: open-source memory layer (Apache-2.0) and managed platform with add/search APIs; 2.2.1 release. Independent: Geekflare review (2026-12-20) https://geekflare.com/open-source/mem0 tested self-hosting and reports ADD-only memory with no graph memory in open source. Benchmarks remain vendor-run."
 ---
 
 ## Overview

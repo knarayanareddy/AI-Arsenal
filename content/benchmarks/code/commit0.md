@@ -41,8 +41,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [humaneval, mbpp, bigcodebench-eval, swe-bench-pro]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against commit-0.github.io, its leaderboard, GitHub commit-0/commit0, Hugging Face dataset card and arXiv:2412.01769 (ICLR 2025; library-from-scratch task; all and lite splits). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: commit-0.github.io leaderboard, commit-0/commit0 repo, Hugging Face dataset, arXiv:2412.01769 (ICLR 2025; all and lite splits). Independent: OpenHands audit (https://www.openhands.dev/blog/analyzing-and-improving-openhands-index) confirmed a git-history leak and score changes after the fix. No hands-on run."
 tags: [evaluation, code-gen, agents, benchmark]
 ---
 

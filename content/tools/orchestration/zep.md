@@ -20,7 +20,7 @@ github_url: "https://github.com/getzep/zep"
 alternatives: [letta, mem0, redis-memory]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -31,7 +31,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/getzep/zep and help.getzep.com checked: repo holds Zep Cloud examples, integrations, zep-ingest and benchmark harnesses; OSS engine is Graphiti. Independent: Agent Systems (2026-10-17) https://agentsystems.blog/zep-review tested Zep Cloud temporal memory; notes vendor-run benchmarks and ingestion latency. Community Edition is deprecated."
 ---
 
 ## Overview

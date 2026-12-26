@@ -19,7 +19,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-27'
-last_reviewed: '2026-11-27'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: Ante provides a clean, dependency-free Rust implementation of an autonomous terminal agent harness.
@@ -35,7 +35,9 @@ avoid_when:
 alternatives: [claude-code]
 github_url: https://github.com/AntigmaLabs/ante
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README. Independent: andrew.ooo hands-on review (https://andrew.ooo/posts/ante-offline-coding-agent-single-binary-review) confirms 15MB Rust single-binary agent, embedded llama.cpp offline mode, and beta/closed-source core caveats."
 ---
 
 ## Overview
@@ -68,7 +70,7 @@ Architecturally, Ante decouples the execution engine from model provider impleme
 
 ## Getting Started
 
-ante is developed at https://github.com/AntigmaLabs/ante. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is rust; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+ante is developed at (https://github.com/AntigmaLabs/ante). No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is rust; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases

@@ -38,10 +38,10 @@ downstream_consumers: []
 alternatives: [langgraph, crewai]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: Limited independent third-party production case studies were found beyond Google's own documentation and sample repos (adk-python, adk-samples); architecture claims are based on the official GitHub repo structure rather than a technical paper.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: adk-python repo and Google ADK docs. Independent: InfoWorld hands-on review (https://www.infoworld.com/article/4153857/hands-on-with-the-google-agent-development-kit.html) confirms multi-agent support, MCP client/server and learning curve. Tuned for Gemini/Google Cloud; no hands-on test."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

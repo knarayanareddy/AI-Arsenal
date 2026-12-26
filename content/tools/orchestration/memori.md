@@ -37,7 +37,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Memory built from execution traces and tool failures addresses repeated agent mistakes; the open-source core is usable, but managed production pricing starts at $60,000 a year."
 status: active
@@ -51,8 +51,8 @@ avoid_when:
   - "You need a low-cost managed service; production cloud plans start at $60,000 per year"
   - "You require a mature self-serve cloud free tier, published hands-on reviews or a Visual memory editor"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched memorilabs.ai, /pricing, /docs and GitHub metadata on 2026-12-26. Pricing: open-source library free to self-host; managed Team from $60K/year, Business from $150K/year, Enterprise custom. GitHub MemoriLabs/Memori: 19,034 stars, Apache-2.0, pushed 2026-10-03. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: memorilabs.ai pricing/docs and MemoriLabs/Memori repo (Apache-2.0). Independent: MakerStack review (https://makerstack.co/reviews/memori-review) rated 6.3/10, noting a differentiated relational memory model and early product risk. No hands-on run."
 buzz_sources: []
 ---
 
@@ -114,7 +114,7 @@ Attach Memori to agents through its proxy or trace hooks so tool calls and outco
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing, deployment and feature claims come from Memori's website, documentation and repository read on that date; memory behaviour and ROI claims were not tested here.
+Independent review: [MakerStack](https://makerstack.co/reviews/memori-review). Pricing, deployment and feature claims come from Memori's website, documentation and repository read on that date; memory behaviour and ROI claims were not tested here.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

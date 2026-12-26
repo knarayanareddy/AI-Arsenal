@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/latest/usage/disagg_prefill.html"
-enrichment_notes: "Checked vLLM Disaggregated Prefilling (experimental) docs on 2026-12-26: split instances, independent TTFT/ITL tuning, tail ITL control, no throughput gain. No hands-on run."
+enrichment_notes: "Checked vLLM Disaggregated Prefilling docs (experimental) on 2026-12-26: split instances, independent TTFT/ITL tuning, tail ITL control, no throughput gain. Independent DistServe paper (https://arxiv.org/abs/2401.09670) evaluates prefill/decode disaggregation. No hands-on run."
 ---
 
 ## What & Why

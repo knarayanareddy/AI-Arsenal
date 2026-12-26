@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mathvista, mmmu, chartqa, mmstar]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the MATH-V GitHub repository, project page, Hugging Face dataset card, NeurIPS 2024 Datasets & Benchmarks paper, and arXiv:2402.14804. Checked dataset, leaderboard, and code URLs; exact MCQ/free-form counts differed across source snippets so they are not stated; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: MATH-V repo, project page, HF dataset card, NeurIPS 2024 paper and arXiv:2402.14804; URLs confirmed; exact MCQ/free-form counts differ so not stated. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/math-vision-mathvision). No hands-on run."
 tags: [evaluation, multimodal, vision, reasoning, benchmark]
 ---
 

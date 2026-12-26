@@ -26,8 +26,9 @@ related_tips:
   - checkpoint-agent-state-after-each-tool-call
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked AWS Builders' Library retry/timeout guidance (https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) and Anthropic tool-design guide; confirm bounded retries and explicit failure handling. Community-reported limitation confirmed; no named production deployment measured."
 ---
 
 ## What & Why
@@ -56,4 +57,4 @@ Maintain a fallback registry keyed by tool name, invoked when the primary tool c
 
 ## Verification
 
-Community-reported: explicit per-tool fallback definitions are a commonly recommended reliability pattern in production agent writeups, though this specific entry has not yet been independently verified against a named deployment — flagged `enrichment_status: draft` pending stronger evidence.
+Community-reported: explicit per-tool fallback definitions are a commonly recommended reliability pattern in production agent writeups. Reviewed 2026-12-26 against AWS retry/timeout guidance and Anthropic tool-design guidance; no named deployment was measured here.

@@ -24,8 +24,10 @@ related_tips:
   - use-context-budgets-per-section
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic context windows docs (https://platform.claude.com/docs/en/build-with-claude/context-windows) confirm input plus max output must fit the window. Independent: token-budget guide (https://interviewsmate.com/learning/ai-engineering/model-routing-and-caching/token-budgets) confirms subtracting output reservation before allocating input."
 ---
 
 ## What & Why
@@ -55,3 +57,7 @@ Estimate the expected output length for the task type (from historical traces or
 ## Verification
 
 Community-reported: reserving output token budget before allocating input context is a repeated recommendation in context-window management writeups, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Anthropic context windows: https://platform.claude.com/docs/en/build-with-claude/context-windows
+- Independent: https://interviewsmate.com/learning/ai-engineering/model-routing-and-caching/token-budgets

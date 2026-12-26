@@ -34,7 +34,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Broad scraping API with published credit costs and a usable free allowance; measure per-site success and proxy spend before production."
 status: active
@@ -49,8 +49,8 @@ avoid_when:
   - "Your workload needs a self-hosted browser on private infrastructure; this is a hosted-only API."
   - "You expect every request to cost one credit; JavaScript rendering, premium proxies, and AI extraction consume extra credits."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Pricing, credit costs, free allowance, and curl/Python examples fetched from scrapingbee.com/pricing and /documentation on 2026-12-26. No hands-on scrape test; site-specific success rates not measured."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against scrapingbee.com/pricing and docs; independent ScrapingTest benchmark (https://scrapingtest.com/review/scrapingbee) found joint-best results on 8/20 sites at $2.66 per 1,000 with 19.2s average latency. No hands-on scrape test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

@@ -84,7 +84,7 @@ decision_tree: |
       Measure -->|"Both good"| Done["Stop — chunking is not your bottleneck"]
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-07"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Fixed-size with overlap"
@@ -122,10 +122,10 @@ common_mistakes:
   - "Not versioning the chunking pipeline — chunker type, parameters, and parser version must be stored with every chunk, because mixed-generation indexes after an unversioned chunking change produce retrieval bugs that are nearly impossible to diagnose post hoc."
 
 added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -176,6 +176,7 @@ Downstream of [RAG vs Fine-Tuning](../system-design/rag-vs-fine-tuning.md) — c
 - [Start With Zero Chunk Overlap](../../tips-and-tricks/rag-and-retrieval/start-with-zero-chunk-overlap.md)
 - [Choose Chunk Size by Answer Span Length](../../tips-and-tricks/rag-and-retrieval/choose-chunk-size-by-answer-span-length.md)
 - [Use Parent-Child Chunking for Long Documents](../../tips-and-tricks/rag-and-retrieval/use-parent-child-chunking-for-long-documents.md)
+- [NVIDIA: Finding the Best Chunking Strategy for Accurate AI Responses](https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses/)
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

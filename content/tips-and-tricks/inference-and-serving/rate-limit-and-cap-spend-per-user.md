@@ -30,8 +30,9 @@ related_tips:
   - cap-concurrent-requests-with-admission-control
 added_date: "2026-07-09"
 added_by: maintainer
-last_reviewed: "2026-07-09"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: OpenAI rate-limit and spend-limit guides recommend project limits and hard spend caps. Independent: OWASP API Security Top 10 API4 (https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/) confirms rate limits, quotas and spend caps protect public APIs from abuse and cost blowouts."
 ---
 
 ## What & Why
@@ -61,4 +62,4 @@ Track usage per authenticated principal (user/API key/tenant) in a fast store (e
 
 ## Verification
 
-Community-reported: per-user rate limiting and spend caps are standard abuse-prevention and cost-control practice for metered APIs, applied here to token-denominated LLM cost; LLM gateways expose these controls. Not tied to a specific named incident here, so flagged `enrichment_status: draft`.
+Reviewed 2026-12-26: OpenAI rate-limit and spend-limit guides plus OWASP API Security Top 10 API4 confirm per-caller rate limits and spend caps protect public endpoints from abuse and cost blowouts.

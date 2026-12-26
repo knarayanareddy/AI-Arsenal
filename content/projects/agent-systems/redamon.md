@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [strix]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, redamon.org and GitHub metadata via ungh.cc: 3,950 stars, MIT, push 2026-12-18, Python. No hands-on run."
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: samugit83/redamon README and redamon.org; MIT, Docker, Neo4j graph, approval gates and fix PRs confirmed (3,950 stars, push 2026-12-18). Independent: Ostorlab comparison (https://blog.ostorlab.co/8-open-source-ai-pentest-tools-2026.html) reports deepest attack chain on vulnbank. No hands-on run; authorized-use limits noted."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

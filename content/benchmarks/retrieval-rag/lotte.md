@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [beir, bright, msmarco, natural-questions]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the ColBERT LoTTE.md documentation, official evaluate_lotte_rankings.py argument parsing, Hugging Face dataset card, and arXiv:2112.01488. Checked dataset, results, and code URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the ColBERT LoTTE.md documentation, official evaluate_lotte_rankings.py argument parsing, Hugging Face dataset card, and arXiv:2112.01488. Checked dataset, results, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/lotte)."
 tags: [evaluation, rag, retrieval, benchmark]
 ---
 

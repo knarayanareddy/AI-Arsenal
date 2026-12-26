@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [swe-bench-swe-bench, swe-smith, harbor]
 integrates_with: [harbor, swe-bench-swe-bench]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Fetched the GitHub README, license page, ungh metadata (585 stars; pushed 2026-11-25), and dataset/leaderboard links on 2026-12-26. README documents the V2 642-task split, HARD-51, Harbor format, locked protocol, v1 config, and Docker/Harbor commands; no task was run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against scaleapi/SWE-bench_Pro-os README, V2 docs and metadata (585 stars; push 2026-11-25). Independent: Epoch AI review https://epoch.ai/benchmarks/swe-bench-pro/review rates it Flawed (30%+ tasks broken); no task run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

@@ -21,7 +21,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-01'
-last_reviewed: '2026-11-01'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: An exceptional design reference and blueprint collection for agentic patterns.
@@ -37,7 +37,9 @@ avoid_when:
   - You need a production-grade, packaged Python SDK with guaranteed semantic versioning and strict backwards compatibility, or when building purely deterministic non-LLM workflows.
 github_url: https://github.com/NirDiamant/GenAI_Agents
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README. Independent: Uriel Papa's repo guide (https://urielpapa.com/blog/free-github-repos-to-learn-ai-agents) lists about 24,700 stars, 57 tutorials, custom non-commercial licence, and notes it is a learning resource. README has 55+ tutorials; notebooks uneven; custom licence (NOASSERTION); not a production library."
 ---
 
 ## Overview

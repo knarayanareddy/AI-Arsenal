@@ -33,7 +33,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Mature proxy and web-access platform with a search-plus-scrape Web API; self-serve pricing is less transparent than smaller rivals."
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - "You need a free self-serve tier to evaluate the API before paying; the public pricing page lists paid plans only."
   - "A single lightweight scraper library covers your workload without a proxy account or monthly minimum."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified oxylabs.io/pricing and developers.oxylabs.io (introduction and Web API quickstart) on 2026-12-26: POST /v1/search and /v1/scrape endpoints, proxy network claims, plan prices. No hands-on request test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against oxylabs.io/pricing and developers.oxylabs.io; independent ScrapingTest benchmark (https://scrapingtest.com/review/oxylabs) recorded 93.4% success across 20 sites for Web Unblocker. Endpoints and proxy limits checked; no hands-on request test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

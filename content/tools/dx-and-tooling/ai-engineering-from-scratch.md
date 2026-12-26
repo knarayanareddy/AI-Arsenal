@@ -20,9 +20,9 @@ github_url: "https://github.com/rohitg00/ai-engineering-from-scratch"
 alternatives: []
 integrates_with: []
 added_date: "2026-10-04"
-last_reviewed: "2026-10-04"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "The rare educational codebase that is worth reading before debugging a framework, because it shows the actual tensor shapes and control flow rather than an API surface"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "You need distributed training, kernel fusion or multi-GPU throughput, none of which readability-oriented code provides"
   - "Adopting the implementations as production dependencies, which transfers maintenance of every edge case to your team"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Scope and examples described from the repository layout; the pedagogical quality of individual chapters was sampled, not reviewed exhaustively."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the GitHub repo and lesson layout; independent scored.tools review (https://scored.tools/blog/ai-engineering-from-scratch-review-2026) confirms the math-first curriculum, 20 phases and planned-lesson gaps. No hands-on course run."
 buzz_sources: []
 ---
 

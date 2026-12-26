@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked LangChain store-auth docs on 2026-12-26: default store namespaces shared; auth handler rewrites namespace with authenticated identity. Also checked LangGraph stores docs for (user_id, 'memories') namespace. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: LangChain store-auth docs (https://docs.langchain.com/langsmith/store-auth) note shared default namespaces and auth-handler namespace rewriting; LangGraph store docs cover (user_id, memories). Independent: OWASP ASI06 (https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning) requires isolation between users and domains. No run."
 ---
 
 ## What & Why

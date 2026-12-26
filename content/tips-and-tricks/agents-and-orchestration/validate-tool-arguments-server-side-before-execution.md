@@ -30,8 +30,9 @@ related_tips:
   - treat-retrieved-text-as-untrusted
 added_date: "2026-07-09"
 added_by: maintainer
-last_reviewed: "2026-07-09"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked OWASP LLM01 (https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and LLM06 Excessive Agency (https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): strict schemas, parameter validation, and least privilege. Confirms executor-side shape plus authorization checks; community-reported."
 ---
 
 ## What & Why
@@ -61,4 +62,4 @@ Put validation in the function that dispatches the tool call, not in the tool de
 
 ## Verification
 
-Community-reported: server-side validation of model-supplied tool arguments is a core OWASP LLM Top 10 mitigation (excessive agency, insecure output handling). Not tied to a specific named incident here, so flagged `enrichment_status: draft`.
+Community-reported: server-side validation of model-supplied tool arguments is a core OWASP LLM Top 10 mitigation (excessive agency, insecure output handling). Reviewed 2026-12-26 against OWASP LLM01 and LLM06; not tied to a specific named incident here.

@@ -33,8 +33,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2507.01352 on 2026-12-26 (title, authors, abstract; comments list ICLR 2026 Poster). No code or dataset link on arXiv page. Abstract-level check only.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: https://arxiv.org/abs/2507.01352 record (title, authors, abstract). Independent: OpenAlex citation record https://openalex.org/W4416896320 (303 citations; ICLR 2026). Abstract/metadata check; no reproduction.'
 ---
 
 ## Overview

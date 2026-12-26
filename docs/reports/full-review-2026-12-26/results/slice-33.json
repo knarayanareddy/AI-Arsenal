@@ -1,0 +1,7 @@
+{
+  "slice": "33",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 foundation-model project entries reviewed and promoted with enrichment_notes citing official repos/docs plus independent third-party reviews, benchmarks, or analysis pages (Artificial Analysis, Vals AI, Benchmark Almanac, ModelDNA, Datalab, mere.run, TripoSplat, Curious Refuge, ReviewRamble, AI Weekly, and others). All cited URLs returned 200 except orcabot.com and mlq.ai, which returned 403 to curl but were verified through search snippets. Vendor-reported headline benchmarks are explicitly marked as such; no hands-on runs claimed. Existing licence/status limitations kept (NOASSERTION on hunyuan3d-2, ltx-2, omnilingual-asr; stale OLMo/Open-Sora commits; gated LTX-2 weights)."
+}

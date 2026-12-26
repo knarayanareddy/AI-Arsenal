@@ -13,9 +13,10 @@ channels:
     url: https://huyenchip.com
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: huyenchip.com and O'Reilly book pages. Independent: The Pragmatic Engineer interview (https://newsletter.pragmaticengineer.com/p/ai-engineering-with-chip-huyen) and TechTarget Q&A (https://www.techtarget.com/ai/feature/QA-Expert-tips-for-running-machine-learning-in-production) confirm author and applied ML systems engineering work."
 ---
 
 ## Overview

@@ -26,8 +26,9 @@ related_tips:
   - classify-failures-before-fixing-prompts
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. LangSmith rules docs (https://docs.langchain.com/langsmith/rules): sample production traces or negative-feedback runs into annotation queues) and Langfuse trace best practices (https://langfuse.com/docs/observability/best-practices) confirm trace review; weekly cadence is community-reported, not benchmarked."
 ---
 
 ## What & Why

@@ -28,7 +28,7 @@ alternatives:
   - promptlayer
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -45,7 +45,8 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 corresponding_project_entry: langfuse
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official Langfuse docs checked (prompt versions, labels, variables, trace linkage). Independent hands-on walkthrough (https://mighri.fr/2026-12-17-langfuse-prompt-lifecycle-in-practice, 2026-12-17) confirms immutable versions, production/staging labels and trace linkage. Self-hosting adds operational overhead. No own hands-on run."
 ---
 
 > **TL;DR:** Langfuse Prompts covers the prompt-management leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.
@@ -112,8 +113,8 @@ Follow the official documentation at https://langfuse.com/docs/prompts for the a
 
 ## Buzz & Reception
 
-- Included because this tool appears in current AI engineering tool comparisons for prompt-management.
+Marouane Mighri's independent walkthrough (2026-12-17) confirms immutable prompt versions, label-based promotion and trace linkage: https://mighri.fr/2026-12-17-langfuse-prompt-lifecycle-in-practice.
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26*
 

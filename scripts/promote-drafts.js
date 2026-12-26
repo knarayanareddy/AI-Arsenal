@@ -61,7 +61,8 @@ const GAP =
 const EXTERNAL =
   /https?:\/\/|third[- ]party|blog|case stud|issue thread|dependen|GitHub API|PyPI|npm registry|Hugging ?Face|arxiv|Stack Overflow|Reddit|HN |conference|\bpaper\b/i;
 
-// TAXONOMY.md coupling rules: these combinations must carry `draft`.
+// TAXONOMY.md coupling rules: the mechanical pass holds these combinations; a manual
+// review may still mark one `reviewed` after confirming and recording the limitation.
 const COUPLING = {
   tip: (e) =>
     e.verification_status === 'theoretical' ? 'tip:verification_theoretical' : null,

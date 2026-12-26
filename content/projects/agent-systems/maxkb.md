@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [qwen, pgvector, dify, langchain]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 417
 trending_score: 48
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: maxkb
@@ -54,7 +54,7 @@ ecosystem_role:
   - "A self-hosted platform that combines document RAG, an agent/workflow engine, and model-backend abstraction for building internal knowledge assistants."
 best_for: ["You are building an internal customer-service or enterprise knowledge assistant and you need document upload, chunking and retrieval working on the first deploy rather than assembled from parts.", "You want retrieval plus a visual workflow plus MCP tool use in one product, because those three usually mean three services you now have to integrate and secure.", "You need the assistant to reach private models such as DeepSeek, Llama and Qwen alongside hosted ones such as OpenAI, Claude and Gemini from a single provider list."]
 avoid_if: ["You want to build retrieval logic in code, because this is a deployable application with a UI and an opinionated pipeline rather than a library you import.", "You cannot run containers in your environment, because the documented quick start is a docker run with a persistent volume on port 8080.", "You need multi-tenant isolation or an identity model, because the README's enterprise claims are about application scope rather than documented per-tenant security boundaries."]
-enrichment_notes: "Official repository, GPL-3.0 license, and 2026-07-10 activity were reviewed on 2026-07-12. Enterprise-grade claims remain draft pending your own security and scale testing."
+enrichment_notes: "Reviewed 2026-12-26. Official: repo, docs and site (GPL-3.0). Independent: ReviewRamble (https://www.reviewramble.com/github-repos/maxkb) rates it a capable Dify alternative but flags its security track record as an operational cost. No security or scale testing performed."
 ---
 
 ## Overview

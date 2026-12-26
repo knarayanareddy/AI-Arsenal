@@ -20,7 +20,7 @@ github_url: "https://github.com/PrefectHQ/prefect"
 alternatives: [dagster]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -31,7 +31,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/PrefectHQ/prefect checked: Apache-2.0 Python workflow framework with @flow/@task, retries, schedules and cloud or self-hosted control plane. Independent: CodiLime https://codilime.com/blog/built-same-pipeline-twice-temporal-prefect-comparison builds one pipeline in Prefect and Temporal, confirming Python-native behavior."
 ---
 
 ## Overview

@@ -12,8 +12,8 @@ phase: debugging-and-observability
 effort: minutes
 estimated_time: "~20 minutes"
 reversible: true
-verification_status: production-verified
-verified_by: "practitioner reports (prompt-version-in-trace as standard practice)"
+verification_status: community-reported
+verified_by: "community reports and Langfuse documentation (prompt version linked to traces)"
 applies_to:
   - production-tracing
 gotchas:
@@ -25,8 +25,9 @@ related_tips:
   - separate-model-errors-from-app-errors
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Langfuse prompt versioning and link-to-traces docs (https://langfuse.com/docs/prompt-management/features/link-to-traces and https://langfuse.com/docs/prompt-management/features/prompt-version-control) confirm traces should record prompt version for per-version metrics. Downgraded to community-reported: no named production system confirms it."
 ---
 
 ## What & Why
@@ -55,4 +56,4 @@ Add a `prompt_version` field to your trace schema, populate it from your prompt 
 
 ## Verification
 
-Production-verified: recording prompt version on every trace is a standard, widely documented practice for reproducible LLM application debugging.
+Community-reported: recording prompt version on every trace is a standard, widely documented practice for reproducible LLM application debugging; no named production system confirms it here.

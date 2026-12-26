@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [chartqa, screenspot-pro, mmbench, mmmu]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the OCRBench v2.2 GitHub README, Hugging Face dataset card, v2.2 leaderboard page, legacy v2 leaderboard page, arXiv:2501.00321, and NeurIPS 2025 paper. Checked dataset, leaderboards, and code URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the OCRBench v2.2 GitHub README, Hugging Face dataset card, v2.2 leaderboard page, legacy v2 leaderboard page, arXiv:2501.00321, and NeurIPS 2025 paper. Checked dataset, leaderboards, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/ocrbench-v2)."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 

@@ -20,8 +20,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-22'
-last_reviewed: '2026-11-22'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Provides a clean TypeScript-native abstraction layer for normalizing multi-provider LLM calls, handling rate limits, API key rotation, and telemetry overhead without cloud vendor lock-in.
 status: active
@@ -36,7 +37,8 @@ avoid_when:
 alternatives: [redis-memory]
 github_url: https://github.com/theopenco/llmgateway
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: theopenco/llmgateway README. Independent: DeployCue review, 2026-09-28 (https://deploycue.com/providers/llm-gateway/review), confirms one OpenAI-compatible endpoint across providers, bring-your-own-key and self-hosting; rating 8/10."
 ---
 
 ## Overview
@@ -113,4 +115,7 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-LLM Gateway has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-22 and last reviewed 2026-11-22; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+DeployCue's independent review (2026-09-28) scores LLM Gateway 8/10, citing one OpenAI-compatible endpoint across providers, bring-your-own-key routing and self-hosting ([DeployCue](https://deploycue.com/providers/llm-gateway/review)).
+
+---
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

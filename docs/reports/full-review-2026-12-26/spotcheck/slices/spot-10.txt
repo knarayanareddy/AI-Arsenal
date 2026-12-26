@@ -1,0 +1,23 @@
+# spot-10 (benchmarks, 22 files)
+content/benchmarks/agents/agentworld.md
+content/benchmarks/agents/legal-agent-benchmark-2.md
+content/benchmarks/agents/mind2web-2.md
+content/benchmarks/code/aider-polyglot.md
+content/benchmarks/code/fullstackbench.md
+content/benchmarks/code/swe-bench-live.md
+content/benchmarks/evaluation-methods/contextualjudgebench.md
+content/benchmarks/evaluation-methods/lmarena.md
+content/benchmarks/general-llm/arc-agi-3.md
+content/benchmarks/general-llm/facts-grounding.md
+content/benchmarks/general-llm/mmlu-cf.md
+content/benchmarks/general-llm/olympiadbench.md
+content/benchmarks/multimodal/mlvu.md
+content/benchmarks/multimodal/muirbench.md
+content/benchmarks/multimodal/visualwebbench.md
+content/benchmarks/retrieval-rag/locomo.md
+content/benchmarks/retrieval-rag/ragbench.md
+content/benchmarks/safety/mcp-security-bench.md
+content/benchmarks/safety/nyu-ctf-bench.md
+content/benchmarks/safety/safeagentbench.md
+content/benchmarks/safety/sorry-bench.md
+content/benchmarks/safety/wmdp.md

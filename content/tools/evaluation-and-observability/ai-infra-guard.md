@@ -27,7 +27,7 @@ alternatives:
 - agentic-security
 integrates_with: []
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -37,9 +37,8 @@ audience:
 best_when: ["You run agents that load third-party skills and MCP servers, and need a supply-chain assessment of what those components are permitted to do before trusting them with real data.", "You have no dedicated AI security team and need one platform covering prompt injection, jailbreak evaluation, infrastructure fingerprinting and component scanning rather than assembling four separate tools.", "You want skill and MCP scanning usable in a CI job without deploying a platform, because the standalone CLIs exist separately from the web product."]
 avoid_when: ["You need something safe to expose beyond localhost, because the README is explicit that the platform ships without an authentication mechanism and must not be deployed on public networks.", "You want a lightweight library to embed in a service, because this is a deployable platform with a web interface and a Docker Compose footprint, not an import you add to a build.", "You are evaluating detection quality on a model you will ship, because the published skill-scanner F1 figures are the project's own benchmark against its own taxonomy and do not transfer automatically to your corpus."]
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/Tencent/AI-Infra-Guard and tencent.github.io/AI-Infra-Guard. Apache-2.0; 8,092 stars; pushed 2026-12-11; AI service, agent, MCP, skill and jailbreak scans. Independent: Help Net Security (2026-09-09; https://www.helpnetsecurity.com/2026/09/09/ai-infra-guard-open-source-security-scanner-ai-systems) covers 1,600+ CVEs. No hands-on test."
 verdict: use-with-caution
 verdict_rationale: Unusually broad AI red-team coverage, but attack breadth and vendor-associated
   claims require local validation

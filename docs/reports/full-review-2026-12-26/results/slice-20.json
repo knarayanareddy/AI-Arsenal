@@ -1,0 +1,7 @@
+{
+  "slice": "20",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 tool entries reviewed and promoted from draft to reviewed. Each enrichment_notes entry cites the official docs/repo plus one independent third-party review, comparison, guide or benchmark, with the URL checked live. No hands-on testing claimed; limitation text kept where sources confirm it (Ragas activity slowdown, Rebuff archive/prototype status, W&B Weave hosted-only/ingestion billing, Guidance/Outlines backend limits, etc.)."
+}

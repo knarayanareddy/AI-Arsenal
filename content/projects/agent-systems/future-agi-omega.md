@@ -53,12 +53,12 @@ alternatives:
   - crewai
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (5,760), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Behavioural claims come from the README and linked docs; no hands-on run was performed. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26. Official: README, docs and commits feed (5,760 stars; Apache-2.0; last commit 2026-12-25). Independent: i10X test (https://i10x.ai/news/future-agi-omega-open-source-agent-framework-test-claims-exactly-once) finds recovery is not exactly-once and spend caps off by default. No hands-on run.'
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

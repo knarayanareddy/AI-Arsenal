@@ -1,0 +1,21 @@
+# slice-05 (no-notes, 20 files)
+content/research/emerging-techniques.md
+content/research/evaluation-and-safety/attarde-2026-k9-bench.md
+content/research/evaluation-and-safety/beaty-2026-agc-bench.md
+content/research/evaluation-and-safety/chen-2021-codex.md
+content/research/evaluation-and-safety/chen-2026-uniclawbench.md
+content/research/evaluation-and-safety/chiang-2024-chatbot-arena.md
+content/research/evaluation-and-safety/cobbe-2021-gsm8k.md
+content/research/evaluation-and-safety/helm.md
+content/research/evaluation-and-safety/hendrycks-2020-mmlu.md
+content/research/evaluation-and-safety/huang-2026-regression-accumulation.md
+content/research/evaluation-and-safety/hudson-2026-financial-llm-metabench.md
+content/research/evaluation-and-safety/jimenez-2023-swe-bench.md
+content/research/evaluation-and-safety/le-2026-pair-bench.md
+content/research/evaluation-and-safety/leung-2026-citation-verifier.md
+content/research/evaluation-and-safety/li-2026-adr-agentic-security.md
+content/research/evaluation-and-safety/lin-2021-truthfulqa.md
+content/research/evaluation-and-safety/liu-2026-mcp-execution-control.md
+content/research/evaluation-and-safety/mazaheri-2026-agentatlas.md
+content/research/evaluation-and-safety/muennighoff-2022-mteb.md
+content/research/evaluation-and-safety/philipp-2026-medqade.md

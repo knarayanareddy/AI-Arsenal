@@ -25,8 +25,9 @@ related_tips:
   - test-prompts-with-adversarial-inputs
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. OWASP LLM01:2025 Prompt Injection (https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and Promptfoo CI/CD docs (https://www.promptfoo.dev/docs/integrations/ci-cd) confirm known injection payloads belong in automated regression gates; static suites miss novel attacks. Community-reported; no benchmark."
 ---
 
 ## What & Why

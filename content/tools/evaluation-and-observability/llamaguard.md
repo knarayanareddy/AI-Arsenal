@@ -28,7 +28,7 @@ alternatives:
   - rebuff
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -44,7 +44,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official Llama Guard 3 model card and PurpleLlama repo checked. Independent Kodo Digital EN/FR benchmark (https://kodo-digital.fr/en/llama-guard-3-benchmark) confirms 1B/8B sizes and finds Guard 3 stops only about half of jailbreaks and almost no indirect injection; validate on own traffic."
 ---
 
 > **TL;DR:** the security-and-guardrails entry for Llama Guard. Meta safety model family for classifying and moderating LLM inputs and outputs — the deciding factor is operational cost and what you have to run, not the feature list.

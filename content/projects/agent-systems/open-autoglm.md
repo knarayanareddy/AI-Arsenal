@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: 'reviewed'
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 939
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: open-autoglm
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You need unattended control over banking or sensitive mobile workflows"
   - "You cannot provision ADB-enabled devices and manual takeover"
-enrichment_notes: "The March 2026 commit is intentionally not labeled actively-maintained; the README limits use to research and learning and includes privacy/legal warnings. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: zai-org/Open-AutoGLM README and autoglm.z.ai blog; ADB+VLM phone agent, research/learning limits and privacy warnings confirmed. Independent: AI CAKE overview (https://aiwebcool.com/en/posts/open-autoglm-resource) confirms architecture and stars. No hands-on phone test."
 ---
 
 ## Overview

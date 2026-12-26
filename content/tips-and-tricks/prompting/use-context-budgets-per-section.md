@@ -25,8 +25,10 @@ related_tips:
   - rank-context-by-expected-usefulness
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: Anthropic context-engineering guide (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) recommends budgeting context and trimming low-value sections. Independent: token-budget guide (https://interviewsmate.com/learning/ai-engineering/model-routing-and-caching/token-budgets) confirms explicit per-section budgets."
 ---
 
 ## What & Why
@@ -56,3 +58,7 @@ Define an explicit token budget for each prompt section based on total context w
 ## Verification
 
 Community-reported: explicit per-section token budgeting is a widely documented pattern in context-window management writeups, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Primary: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- Independent: https://interviewsmate.com/learning/ai-engineering/model-routing-and-caching/token-budgets and https://arxiv.org/abs/2307.03172

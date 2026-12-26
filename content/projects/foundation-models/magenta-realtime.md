@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 495
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: magenta-realtime
@@ -59,7 +59,7 @@ best_for:
 avoid_if:
   - "You need real-time generation on ordinary x86 CPU hardware"
   - "Your product requires speech synthesis, lyrics alignment, or a general-purpose audio model"
-enrichment_notes: "Real-time streaming requires Apple Silicon; offline inference also supports NVIDIA GPUs. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: magenta/magenta-realtime repo and project page. Independent: ghchinoy build log (https://ghc.wtf/writing/frame-by-frame-lessons-building-on-magenta-realtime-2) documents Apple Silicon streaming players, text/audio/MIDI control and mrt2_base Pro/Max needs. No hands-on run."
 ---
 
 ## Overview

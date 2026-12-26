@@ -2,32 +2,45 @@
 id: fastembed
 name: FastEmbed
 type: tool
-job: [vector-search]
+job:
+  - vector-search
 description: A lightweight ONNX Runtime library for embedding and reranking without PyTorch
-url: "https://qdrant.github.io/fastembed/"
+url: https://qdrant.github.io/fastembed/
 cost_model: open-source
 pricing_detail: Open source (Apache-2.0); model downloads and compute are your responsibility
-tags: [embeddings, retrieval, efficiency, inference, onnx, local, serverless]
+tags:
+  - embeddings
+  - retrieval
+  - efficiency
+  - inference
+  - onnx
+  - local
+  - serverless
 maturity: production
-stack: [python]
+stack:
+  - python
 free_tier: true
 free_tier_limits: The library is free; model downloads, storage, and compute are not
 self_hostable: true
 open_source: true
-source_url: "https://github.com/qdrant/fastembed"
-docs_url: "https://qdrant.github.io/fastembed/"
-github_url: "https://github.com/qdrant/fastembed"
-alternatives: [sentence-transformers]
-integrates_with: [qdrant]
-added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+source_url: https://github.com/qdrant/fastembed
+docs_url: https://qdrant.github.io/fastembed/
+github_url: https://github.com/qdrant/fastembed
+alternatives:
+  - sentence-transformers
+integrates_with:
+  - qdrant
+added_date: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: A practical low-dependency embedding path for CPU, serverless, and Qdrant-backed retrieval workloads
 status: active
 phase: model-layer
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
   - You need embedding generation in a CPU-oriented service or serverless function without pulling the full PyTorch stack
   - Your retrieval pipeline needs dense, sparse, or late-interaction encoders behind one Python API
@@ -37,8 +50,8 @@ avoid_when:
   - You need PyTorch-native fine-tuning or gradient access; FastEmbed is an inference library
   - Your quality decision depends on a vendor-reported speed claim without benchmarking your model, hardware, and batch size
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "README and official documentation reviewed 2026-07-19; ONNX Runtime, model coverage, and Qdrant integration caveats retained."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: qdrant.github.io/fastembed and GitHub; ONNX Runtime, model coverage and Qdrant integration caveats retained. Independent Crio.Do CPU benchmark: https://resources.criodo.com/tested/fastembed-benchmark — smaller install, slower ARM embedding. No hands-on run.'
 ---
 
 ## Overview

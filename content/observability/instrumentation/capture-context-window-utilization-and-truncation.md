@@ -11,7 +11,7 @@ signal_types:
 verification_status: production-verified
 data_sensitivity:
   - internal
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 
 instrumentation_contract:
   sampling: "100% of calls for the numeric utilization fields (prompt_tokens, context_window, utilization_ratio, was_truncated) -- these are cheap integers and truncation is exactly the rare, high-impact event a sample would miss; 5-10% of calls for capturing the full component breakdown (per-section token counts) which is more verbose"
@@ -62,7 +62,8 @@ common_failure_modes:
 added_date: "2026-07-08"
 added_by: "maintainer"
 status: "active"
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against OpenTelemetry GenAI metrics conventions (https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/) and Langfuse observability docs (https://langfuse.com/docs/observability/overview). Sources confirm token-usage telemetry and trace-level fields; entry's utilization/truncation event design matches. verification_status remains production-verified for documented platform features; no hands-on test."
 ---
 
 ## Overview
@@ -201,4 +202,4 @@ Evidence for `verification_status: production-verified`: token-usage and context
 - [Helicone](../../projects/benchmarks-and-evals/helicone.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

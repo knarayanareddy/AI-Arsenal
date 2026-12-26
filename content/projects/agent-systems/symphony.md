@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: 'reviewed'
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 940
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: symphony
@@ -53,7 +53,7 @@ ecosystem_role:
   - "Proof-of-work workflow for monitored coding-agent operations"
 best_for: ["You already run coding agents per ticket and want the loop moved up a level, so a board item becomes an isolated implementation run with a pull request at the end.", "You want to read a specification and build your own orchestrator in your preferred language, because the repository ships a SPEC.md and explicitly invites implementation by any coding agent.", "You are experimenting with harness engineering practices and want a reference implementation in Elixir to read alongside the specification."]
 avoid_if: ["You need a supported production tool, because the README carries an explicit warning that Symphony is a low-key engineering preview for testing in trusted environments.", "You need agents to work without repository and tracker write access, because the design has agents completing tasks and landing pull requests, which implies real write credentials.", "You are not already using harness engineering practices, because the README states it works best in codebases that have adopted them."]
-enrichment_notes: "Symphony is explicitly an engineering preview; the Elixir reference implementation and Codex coupling make maturity and portability important caveats. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: openai/symphony README, SPEC.md and launch post; issue-tracker control plane, Codex coupling and engineering-preview status confirmed. Independent: InfoWorld analysis (https://www.infoworld.com/article/4164173/openais-symphony-spec-pushes-coding-agents-from-prompts-to-orchestration.html) confirms spec scope. No hands-on run."
 ---
 
 ## Overview

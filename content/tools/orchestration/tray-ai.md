@@ -36,7 +36,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Combines iPaaS, agents, MCP gateway and governance under credit pricing; entry plans are expensive and hosted-only, so it fits enterprises standardising agent infrastructure."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "You need a low-cost self-serve plan or self-hosting; Pro starts at $500 per month and the platform is hosted only"
   - "The workflow is a small developer automation that n8n, Activepieces or a code framework can run for far less"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched tray.ai, tray.ai/pricing and docs.tray.ai on 2026-12-26. Pricing: Free $0 with one-time $100 starter credit, Pro $500/month, Team from $2,000/month, Enterprise custom; no seats, usage credits. Homepage lists Agents, MCP Gateway and governance. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: tray.ai pricing/docs; Free one-time $100 credit, Pro $500/mo, Team from $2,000/mo. Independent: DBotMaker review (https://dbotmaker.io/review/tray-ai) scored 8.0/10 and flagged the $500 entry for small teams. No hands-on run."
 buzz_sources: []
 ---
 
@@ -113,7 +113,7 @@ Use Tray's native connectors for SaaS systems and reserve agent steps for classi
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing and product capabilities come from Tray.ai's website and documentation read on that date; the platform was not tested on a live account.
+Independent review: [DBotMaker](https://dbotmaker.io/review/tray-ai). Pricing and product capabilities come from Tray.ai's website and documentation read on that date; the platform was not tested on a live account.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

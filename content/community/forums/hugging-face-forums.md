@@ -27,9 +27,9 @@ region: "global (English-dominant)"
 cost: "free"
 related_communities:
   - "hugging-face-discord"
-last_reviewed: "2026-07-08"
-enrichment_status: draft
-enrichment_notes: "Activity evidence fetched directly from the forum's public latest.json feed at check time."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: discuss.huggingface.co forum. Independent: ToolPotion community guide (https://toolpotion.ai/en/blog/top-ai-communities) describes it as the discussion layer for 700k+ Hugging Face models, datasets and Spaces. Existing very-active rating from the 2026-07-08 feed remains recorded."
 ---
 
 ## Overview

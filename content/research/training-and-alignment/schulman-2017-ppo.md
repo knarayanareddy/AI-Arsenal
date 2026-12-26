@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: false
-citation_count_approx: 25000
+citation_count_approx: 44894
 
 tldr: "PPO: a clipped surrogate objective that keeps policy updates safely small using only first-order optimization — the RL algorithm that, five years later, became the engine of RLHF and thus of ChatGPT-style alignment"
 key_contribution: "Replaced trust-region policy optimization's expensive second-order constraint with a simple clipped-ratio objective achieving comparable stability at a fraction of the implementation cost — becoming deep RL's default policy-gradient method and later the standard RLHF optimizer"
@@ -33,9 +33,10 @@ tags:
   - "alignment"
   - "foundational"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:1707.06347 paper checked. Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.1707.06347, 44,894 citations) and Hugging Face Papers (https://huggingface.co/papers/1707.06347); confirms PPO's clipped objective and standard RLHF use."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -87,4 +88,4 @@ The algorithmic core of `ouyang-2022-instructgpt` and the alignment pipeline in 
 - [arXiv](https://arxiv.org/abs/1707.06347)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by @maintainer; citation and paper links checked 2026-12-26.*

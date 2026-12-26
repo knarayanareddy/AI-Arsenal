@@ -41,12 +41,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (1,306 stars, pushed 2026-12-25, Python) and README: WePM 1.0 2B/4B, embedding/generation/decision, Apache-2.0, GGUF/MLX/Transformers, arXiv 2611.27365; 4B BF16 weights about 8.5 GiB. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub README and arXiv:2611.27365 (1,306 stars, pushed 2026-12-25): WePM 1.0 2B/4B, GGUF/MLX, Apache-2.0. Independent: Neurohive (https://neurohive.io/en/news/wepocketmodel-tencent-on-device-multimodal-model) notes no independent evals yet and 0.03-0.58 point leads. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -111,4 +111,4 @@ WePocketModel sits beside Qwen3-VL and MiniCPM-V in the foundation-model phase, 
 - [Licence](https://github.com/Tencent/WePocketModel/blob/main/LICENSE)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

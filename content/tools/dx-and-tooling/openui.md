@@ -20,9 +20,9 @@ github_url: "https://github.com/thesysdev/openui"
 alternatives: [langchain-tool, mastra-tool, ollama]
 integrates_with: []
 added_date: "2026-10-11"
-last_reviewed: "2026-10-11"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Keeps design-to-code generation open and self-hostable, with real React and Tailwind output; component quality still tracks whichever model you attach"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "You expect generated components to include routing, data fetching and application state rather than presentation"
   - "Visual fidelity matters more than control, and a frontier hosted model is already acceptable for the task"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Capabilities described from the repository and documentation; generated output quality was not systematically evaluated across models here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/thesysdev/openui. MIT; 26,701 stars; pushed 2026-12-26; OpenUI Lang DSL, streaming renderers, React/Vue/Svelte/Angular. Independent: andrew.ooo review (2026-12-06; https://andrew.ooo/posts/openui-review-open-standard-generative-ui-lang) ran lang-core 1.2.1 and checked token claims. No hands-on test."
 buzz_sources: []
 ---
 

@@ -30,7 +30,7 @@ alternatives:
   - unsloth
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -47,7 +47,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: hiyouga/LlamaFactory repo (Web UI/CLI, broad model coverage, SFT/DPO/PPO). Independent: AI CAKE framework comparison (https://aiwebcool.com/en/posts/open-finetuning-frameworks-comparison-review) confirms breadth and UI. No hands-on fine-tune run; VRAM and config sizing are the user's responsibility."
 ---
 
 > **TL;DR:** the fine-tuning entry for LLaMA-Factory. Unified fine-tuning framework and UI for many LLMs and training methods — the deciding factor is operational cost and what you have to run, not the feature list.

@@ -25,8 +25,9 @@ related_tips:
   - log-raw-and-parsed-model-outputs
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. OpenTelemetry GenAI semantic conventions (https://github.com/open-telemetry/semantic-conventions-genai: low-cardinality error.type and exception attributes) and Langfuse best practices (https://langfuse.com/docs/observability/best-practices) confirm distinct provider, timeout, tool and app error classes. Community-reported; no benchmark."
 ---
 
 ## What & Why

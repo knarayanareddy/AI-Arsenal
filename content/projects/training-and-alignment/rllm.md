@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 236
 trending_score: 34
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: rllm
@@ -63,7 +63,7 @@ best_for:
 avoid_if:
   - "You lack GPU, sandbox, or external-provider budget for rollout-heavy training"
   - "You need supervised fine-tuning only without environment trajectories"
-enrichment_notes: "Apache-2.0, rapidly evolving RL stack with substantial backend and sandbox costs. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.rllm-project.com and GitHub README. Independent: Archestack profile (https://archestack.com/best-of-ai/projects/rllm) confirms one agent file across verl/Tinker/Fireworks backends and distributed-training overhead; no training run performed."
 ---
 
 ## Overview

@@ -24,8 +24,9 @@ related_tips:
   - separate-model-errors-from-app-errors
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Braintrust root-cause tracing guide and AgentErrorTaxonomy paper (arXiv:2509.25370) confirm classifying failures by layer before prompt edits; trace data is required. No benchmark run. https://www.braintrust.dev/articles/how-to-trace-llm-failure-root-cause https://arxiv.org/abs/2509.25370"
 ---
 
 ## What & Why

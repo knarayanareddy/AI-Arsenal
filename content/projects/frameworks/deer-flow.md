@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [langchain, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 9564
 trending_score: 55
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: deer-flow
@@ -64,7 +64,7 @@ best_for:
 avoid_if:
   - "You need a lightweight single-tool assistant; the multi-agent planner adds latency and cost that short tasks do not justify."
   - "You require deterministic, auditable outputs; long-horizon agent runs are variable and need evaluation."
-enrichment_notes: "Official repository, MIT license, and same-day 2026-07-12 activity were reviewed on 2026-07-12. Output reliability for long-horizon runs remains draft."
+enrichment_notes: "Reviewed 2026-12-26. Official: repo and MIT license. Independent: andrew.ooo review (https://andrew.ooo/posts/deerflow-2-bytedance-superagent-harness-review) confirms LangGraph base, Docker sandbox, heavy setup and v1/v2 differences. Long-horizon output reliability remains workload-dependent; no hands-on test."
 ---
 
 ## Overview

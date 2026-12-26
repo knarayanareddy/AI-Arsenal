@@ -25,8 +25,8 @@ source_url: "https://www.anthropic.com/engineering/effective-context-engineering
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: Anthropic context-engineering post describes compaction and tool-result clearing and warns aggressive compaction can lose critical context. Instrumentation pattern; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic context-engineering post on compaction and tool-result clearing. Independent: Langfuse discussion #17967 https://github.com/orgs/langfuse/discussions/17967 confirms compaction needs spans recording tokens before/after and dropped items. No hands-on test."
 ---
 
 ## What & Why

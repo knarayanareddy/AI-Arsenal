@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 369
 trending_score: 45
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: gpt-oss
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You cannot preserve the required Harmony response format in your serving stack"
   - "You need a small CPU-only model or a turnkey hosted safety and monitoring layer"
-enrichment_notes: "OpenAI open-weight release; Harmony formatting is mandatory, and MXFP4 and evaluation claims are vendor-reported. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: openai/gpt-oss README and gpt-oss.com. Independent: Artificial Analysis gpt-oss-20b page (https://artificialanalysis.ai/models/gpt-oss-20b) evaluates the release; Harmony formatting is mandatory and MXFP4/eval claims remain vendor-reported. No hands-on run."
 ---
 
 ## Overview

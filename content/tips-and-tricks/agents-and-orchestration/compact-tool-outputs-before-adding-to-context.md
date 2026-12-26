@@ -28,8 +28,9 @@ related_tips:
   - summarize-long-running-agent-state
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked Anthropic context-engineering guide (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and tool-design guide; confirm structure-aware compaction, token-efficient tool outputs, and handles for full payloads. Community-reported limitation confirmed; no benchmark here."
 ---
 
 ## What & Why

@@ -1,0 +1,7 @@
+{
+  "slice": "24",
+  "total": 11,
+  "reviewed": 11,
+  "left_draft": [],
+  "notes": "All 11 entries reviewed and promoted (10 tools + trending this-week). Tools have enrichment_notes with official source + independent URL; trending schema has no enrichment_notes/reviewed_by, so evidence is recorded here: all 10 ranked project IDs exist in content/projects, GitHub Trending source URL checked, snapshot window/as_of left at 2026-07-06 (historical weekly snapshot), status and enrichment_status set to reviewed. Evidence checked live 2026-12-26: GitHub API/repo pages for 9 repos (rtp-llm confirmed via GitHub page + arXiv:2605.29639 while API returned 404; trnrt 1,658 stars; uzu 3,702; TEI 5,184; semantic-router 6,946; SGLang 40,229; SIE 3,608; vllm-ascend 3,596; vLLM 99,652). Independent sources: MiracleFarms (rtp-llm), Liatrio benchmark (semantic-router), Zhongzhu Zhou technical review (SGLang), ReviewRamble (SIE), Effloow (TEI), PromptFission (trnrt), lilting.ch M1 Max benchmark (uzu), HostFleet (Vercel), arXiv:2607.08215 field study (vllm-ascend), Balazs Csorba review (vLLM). Corrected trnrt best_when from 'GLM or Llama series' to supported GLM-5.3-Flash/Qwen3.8-27B preview per official README. No hands-on tests claimed; Vercel retains existing Techpresso buzz source."
+}

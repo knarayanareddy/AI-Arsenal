@@ -23,8 +23,9 @@ metrics: []
 related_tips: []
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI Python SDK docs cover retries, timeouts and max_retries (https://github.com/openai/openai-python#retries); AWS Architecture Blog analyses exponential backoff with jitter (https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/). Confirmed bounded retry, timeout and fallback as standard resilience practice."
 ---
 
 ## What & Why
@@ -53,4 +54,4 @@ Wrap every provider call with an explicit timeout, a capped retry count using ex
 
 ## Verification
 
-Production-verified: explicit timeout, bounded retry, and fallback policies for external API calls are a standard, widely documented resilience pattern in production service design.
+Reviewed 2026-12-26 as production-verified: OpenAI Python SDK docs cover retries, timeouts and max_retries; AWS Architecture Blog analyses exponential backoff with jitter. Bounded retries with backoff and explicit fallback are confirmed standard resilience practice.

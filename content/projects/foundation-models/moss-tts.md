@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 697
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: moss-tts
@@ -64,7 +64,7 @@ best_for:
 avoid_if:
   - You need a stable hosted TTS API with guaranteed voice quality, latency, or commercial rights.
   - You cannot provision GPU memory or evaluate speaker, language, safety, and consent behavior.
-enrichment_notes: Official repository, Apache-2.0 license, model-family scope, and 2026-06-22 activity were reviewed on 2026-07-12. Checkpoint/data terms and quality remain draft.
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenMOSS/MOSS-TTS README. Independent: andrew.ooo review (https://andrew.ooo/posts/moss-tts-openmoss-family-voice-cloning-review) covers Apache-2.0 family; AIFoss notes cloning fidelity trails XTTS v2 and setup is rough. No hands-on run."
 ---
 
 ## Overview

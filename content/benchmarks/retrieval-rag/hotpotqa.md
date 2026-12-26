@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [multihop-rag, musique, natural-questions, frames]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the HotpotQA project page, GitHub README and evaluation script, Hugging Face dataset card, ACL Anthology paper, and arXiv:1809.09600. Checked dataset, leaderboard, and code URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the HotpotQA project page, GitHub README and evaluation script, Hugging Face dataset card, ACL Anthology paper, and arXiv:1809.09600. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/hotpotqa)."
 tags: [evaluation, rag, retrieval, llm, benchmark]
 ---
 

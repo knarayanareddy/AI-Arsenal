@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [code-graph-rag, semble]
 integrates_with: [claude-code]
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README and GitHub metadata via ungh.cc: 12,797 stars, MIT, push 2026-11-24, TypeScript. Embedding and Milvus configuration read from README; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against zilliztech/claude-context README and metadata (12,797 stars; push 2026-11-24). Independent: ReviewRamble MCP review (https://www.reviewramble.com/mcp-tools/claude-context); confirms AST chunking, Milvus index and MCP tools; no hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 145
 trending_score: 27
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: stability-generative-models
@@ -40,7 +40,7 @@ tags:
   - "fine-tuning"
 maturity: beta
 cost_model: open-source
-github_stars: 27360
+github_stars: 27384
 last_commit: "2025-12-16"
 docs_url: https://github.com/Stability-AI/generative-models
 phase: foundation-model
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - "You want the easiest inference path, where the Diffusers library wraps these models more conveniently"
   - "Your use is commercial and you have not reviewed the separate model-weight licenses"
-enrichment_notes: "Repository, MIT code license, and 2025-12-16 activity verified via the GitHub API on 2026-07-12. Model weights (SDXL/SD3) carry their own licenses distinct from the MIT code."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub API and repo (MIT code, 27,384 stars, push 2025-12-16; weights have separate licences). Independent: Wikipedia Stable Diffusion (https://en.wikipedia.org/wiki/Stable_Diffusion) covers SDXL, SD3 rectified-flow/MMDiT and release lineage. No model run."
 ---
 
 ## Overview

@@ -28,9 +28,9 @@ related_tips:
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
+enrichment_status: reviewed
 source_url: "https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache"
-enrichment_notes: "Checked vLLM Quantized KV Cache docs and vLLM blog 'State of FP8 KV-Cache' (2026-04-22) on 2026-12-26: fp8 dtype, scaling/calibration, skip-layers, head-dim caveat. No hands-on eval."
+enrichment_notes: "Checked 2026-12-26: vLLM Quantized KV Cache docs and JarvisLabs FP8/NVFP4 benchmark (https://jarvislabs.ai/blog/kv-cache-quantization-fp8-nvfp4): about 1.9x KV capacity, small long-context changes on Qwen, some Gemma risk; kernel/setup matters. Not locally run."
 ---
 
 ## What & Why

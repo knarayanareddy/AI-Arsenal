@@ -1,0 +1,44 @@
+{
+  "slice": "08",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/log-agent-state-transitions.md",
+      "reason": "Added the OpenTelemetry GenAI semantic-conventions URL that the note referenced without a link."
+    },
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/set-a-token-and-cost-budget-per-agent-run.md",
+      "reason": "Added the AI SDK loop-control URL for the previously unlinked 'AI SDK loop control' claim."
+    },
+    {
+      "file": "content/tips-and-tricks/cost-and-performance/cache-deterministic-tool-results-by-arguments.md",
+      "reason": "Added an independent Dreaming Press guide that confirms read-only/normalized-key caching and never caching writes."
+    },
+    {
+      "file": "content/tips-and-tricks/cost-and-performance/cap-retries-and-add-jitter-to-prevent-duplicate-spend.md",
+      "reason": "Added the official OpenAI rate-limits guide URL for the previously unlinked backoff/retry details."
+    },
+    {
+      "file": "content/tips-and-tricks/cost-and-performance/precompute-expensive-static-context.md",
+      "reason": "Added an independent measured devops-daily prompt-caching test and tightened the note under the 400-char cap."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/replay-the-same-trace-with-one-variable-changed.md",
+      "reason": "Fixed the NIST URL trailing colon and tightened the Langfuse claim to what its trace overview supports."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/trace-query-rewrites-filters-and-reranker-scores.md",
+      "reason": "Fixed the MLflow URL trailing colon and added an independent practitioner guide covering query rewrites, filters and reranker scores."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/run-a-fast-eval-per-commit-and-a-full-eval-nightly.md",
+      "reason": "Replaced the vague 'standard test-pyramid practice' wording with a live MLflow continuous-evaluation guide that recommends smoke-per-commit and full-nightly tiers."
+    },
+    {
+      "file": "content/tips-and-tricks/fine-tuning/append-eos-to-completion-labels.md",
+      "reason": "Replaced the SEO-style datasetfinder blog with the independent Hugging Face TRL issue #1623 where maintainers confirm missing EOS causes nonstop generation."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "All 25 notes checked live. All cited URLs resolve (MLflow returns 403 to curl but loaded via read_url). Main weaknesses were unlinked official sources, two trailing-colon URL artifacts, and two weak/secondary citations; all fixed. Several remaining notes use two official or provider docs as corroboration (e.g. OpenAI + Anthropic, Ragas + Langfuse); these pages support the claims and were left unchanged. No weak-source pattern requiring a second pass."
+}

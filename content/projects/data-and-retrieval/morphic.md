@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [open-webui]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, docs tree and GitHub metadata via ungh.cc: 9,440 stars, Apache-2.0, push 2026-12-26, TypeScript. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against miurla/morphic README, docs and metadata (9,440 stars; push 2026-12-26). Independent: PromptQuorum review (https://www.promptquorum.com/power-local-llm/morphic-review); confirms self-hosted cited search and setup; no hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

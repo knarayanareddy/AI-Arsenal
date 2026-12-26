@@ -1,0 +1,7 @@
+{
+  "slice": "47",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "Reviewed all 30 tools in model-layer and orchestration on 2026-12-26. Each note cites official docs/repo/pricing plus an independent third-party benchmark, review, or directory: APIbenchmarks and The Continuity Layer for hosted APIs, Artificial Analysis for model providers, Benchmark Almanac for Qwen3, AI Multiple for gateway/embedding tests, Dreaming Press for XGrammar, AI Workflow Atlas for Activepieces, InfoWorld and Geekflare for Google ADK, AgentBoards for Agency Swarm, MakerCrown for Agents Anywhere, Toolradar and Complete AI Training for AGNT.Hub, DBotMaker for Arcade, Armature for Azure Foundry Agent Service, The AI Agent Index for Beam, Tekenza for BeeAI, Should I Use It for Camunda, Orange Cloud Report for Cloudflare Workflows, AI Tools Recap for Coze, and ReviewRamble for DB-GPT. All added independent URLs were checked live (HTTP 200 or alternate source when blocked). Existing factual fields were kept; no hands-on testing claimed. Known caveats preserved: Ideogram API entry overlaps standalone ideogram entry; agents-anywhere is alpha; Beam has a small public review base."
+}

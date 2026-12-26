@@ -38,7 +38,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Code-first durable steps and a DurableAgent helper fit Vercel-hosted TypeScript or Python agents; event and storage meters plus Hobby retention limits require cost and data planning."
 status: active
@@ -53,8 +53,8 @@ avoid_when:
   - "You need self-hosting or deployment outside Vercel, or your stack is not JavaScript or Python"
   - "Your workflow writes large volumes of data that must be retained for long periods; Hobby has no retained-data allowance and Pro charges per GB-month"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched vercel.com/workflows, /docs/workflows, /docs/workflows/pricing and retention pages on 2026-12-26. Pricing: Hobby 50k events/month and 1 GB written; on-demand $0.02/1K events, $0.50/GB written, $0.50/GB-month retained. Docs describe event log, Queues, Fluid compute and DurableAgent. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Vercel Workflows docs/pricing; Hobby 50k events/mo, usage $0.02/1K events plus storage. Independent: Blazity production analysis (https://www.blazity.com/blog/vercel-workflows) compared Workflows, Sandbox and AI SDK; Vercel platform coupling noted. No workflow was deployed."
 buzz_sources: []
 ---
 
@@ -116,7 +116,7 @@ Use steps for every model call, API request and database write, and keep the wor
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing, limits, retention and programming-model facts come from Vercel's documentation read on that date; no workflow was deployed or measured.
+Independent review: [Blazity](https://www.blazity.com/blog/vercel-workflows). Pricing, limits, retention and programming-model facts come from Vercel's documentation read on that date; no workflow was deployed or measured.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

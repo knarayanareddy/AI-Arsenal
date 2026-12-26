@@ -33,8 +33,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2502.01549 on 2026-12-26 (title, authors, abstract). KDD 2026 per OpenAlex; code https://github.com/HKUDS/VideoRAG resolved via ungh.cc on 2026-12-26. Abstract-level check only.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: https://arxiv.org/abs/2502.01549 record (title, authors, abstract). Independent: OpenAlex citation record https://openalex.org/W4407176006 (145 citations; KDD 2026). Code https://github.com/HKUDS/VideoRAG resolved. Abstract/metadata check; no reproduction.'
 ---
 
 ## Overview

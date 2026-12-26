@@ -46,8 +46,8 @@ related_benchmarks:
   - arena-hard
   - alpacaeval
   - longjudgebench
-enrichment_status: draft
-enrichment_notes: Verified mtbench101/mt-bench-101 README and data format, ACL 2024 paper and arXiv:2402.14762 on 2026-12-26. Counts and task taxonomy come from the paper and repo; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: mtbench101/mt-bench-101 README and data format, ACL 2024 paper and arXiv:2402.14762; counts and task taxonomy confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mt-bench-101). No hands-on run."
 tags:
   - evaluation
   - llm

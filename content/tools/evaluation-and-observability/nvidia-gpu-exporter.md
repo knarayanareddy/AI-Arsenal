@@ -18,8 +18,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-27'
-last_reviewed: '2026-11-27'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: Lightweight, robust Go binary for exposing low-level NVIDIA GPU metrics to Prometheus.
 status: active
@@ -33,7 +34,8 @@ avoid_when:
 alternatives: [ecc]
 github_url: https://github.com/utkuozdemir/nvidia_gpu_exporter
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official utkuozdemir/nvidia_gpu_exporter repo checked (Go, MIT, nvidia-smi or NVML metrics, per-process GPU use). Independent Big Iron guide (https://www.bigiron.cc/guides/monitoring-a-gpu-inference-box-vram-temperature-throttling-and-latency-in-prometheus) used v1.9.0 with Prometheus and alerts; maintainer notes spare-time support limits."
 ---
 
 ## Overview

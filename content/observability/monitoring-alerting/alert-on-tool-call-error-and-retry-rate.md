@@ -11,7 +11,7 @@ signal_types:
 verification_status: production-verified
 data_sensitivity:
   - internal
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 
 instrumentation_contract:
   sampling: "100% of tool invocations for outcome fields (tool_name, outcome, attempt_number, latency_ms) -- tool errors and retries are exactly the low-frequency, high-cost events that sampling would hide, and the per-tool denominator must be exact to compute a meaningful error rate"
@@ -63,7 +63,8 @@ common_failure_modes:
 added_date: "2026-07-08"
 added_by: "maintainer"
 status: "active"
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against OpenTelemetry GenAI spans (https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/), Langfuse observability docs (https://langfuse.com/docs/observability/overview), and LangSmith docs (https://docs.smith.langchain.com/). Sources confirm tool-span error/retry attributes and trace-level monitoring; entry's per-tool rate and retry-amplification design matches. verification_status remains production-verified for documented features; no hands-on test."
 ---
 
 ## Overview
@@ -199,4 +200,4 @@ Evidence for `verification_status: production-verified`: per-tool error and retr
 - [Langfuse](../../projects/benchmarks-and-evals/langfuse.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

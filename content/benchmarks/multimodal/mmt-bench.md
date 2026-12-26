@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmbench, mmmu, mega-bench, mme-realworld]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the MMT-Bench website, GitHub Quickstart, Hugging Face dataset card, EvalAI overview, arXiv:2404.16006, and ICML 2024 paper. Checked dataset, leaderboard, and code URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the MMT-Bench website, GitHub Quickstart, Hugging Face dataset card, EvalAI overview, arXiv:2404.16006, and ICML 2024 paper. Checked dataset, leaderboard, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mmt-bench)."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 

@@ -22,7 +22,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-24'
-last_reviewed: '2026-11-24'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: best-in-class
 verdict_rationale: LlamaIndex remains the industry-standard data abstraction engine for context-augmented LLM systems.
@@ -37,7 +37,9 @@ avoid_when:
 alternatives: [pinecone, pgvector, milvus, qdrant]
 github_url: https://github.com/run-llama/llama_index
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: run-llama/llama_index repo/docs. Independent: Balazs Csorba review (https://balazscsorba.com/blog/llamaindex) confirms 300+ integrations, event-driven Workflows, opt-in durability, and company focus shifting to LlamaParse; version churn."
 ---
 
 ## Overview

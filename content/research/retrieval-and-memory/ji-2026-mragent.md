@@ -18,7 +18,7 @@ practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 40
 
 tldr: "Replaces static retrieve-then-reason agent memory with active reconstruction over a Cue-Tag-Content graph -- the agent iteratively explores and prunes retrieval paths as evidence accumulates, gaining up to 23% on LoCoMo/LongMemEval while cutting tokens"
 key_contribution: "MRAgent: an associative Cue-Tag-Content memory graph plus an active reconstruction mechanism that integrates LLM reasoning into memory access itself, letting the agent dynamically adapt retrieval paths to intermediate evidence instead of executing a fixed retrieve-then-reason pipeline"
@@ -32,9 +32,10 @@ tags:
   - retrieval
   - graphs
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2606.06036 (arXiv preprint); title and abstract match. Independent: OpenAlex W7163709788 (https://openalex.org/W7163709788) records 40 citations and matching title. Preprint; code-available status retained; no independent reproduction identified."
 ---
 
 ## Overview

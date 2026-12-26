@@ -19,8 +19,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-02'
-last_reviewed: '2026-11-02'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: best-in-class
 verdict_rationale: Unrivaled practical detail on low-level GPU memory mechanics, cluster network bottlenecks, and real-world failure modes encountered when training multi-billion parameter models.
 status: active
@@ -34,7 +35,8 @@ avoid_when:
 alternatives: [unstructured]
 github_url: https://github.com/stas00/ml-engineering
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official stas00/ml-engineering repo checked (open book, scripts, CC-BY-SA-4.0). Independent Hacker News discussion (2024; https://news.ycombinator.com/item?id=39097502) praises its practical LLM training/debugging notes and discusses SLURM/HPC use. No hands-on run."
 ---
 
 ## Overview
@@ -109,4 +111,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-ml-engineering has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-02 and last reviewed 2026-11-02; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Hacker News discussion (2024) praises its practical LLM training and debugging notes and discusses SLURM/HPC use: https://news.ycombinator.com/item?id=39097502. No independent production deployment figures are recorded.

@@ -38,8 +38,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [swe-bench, swe-bench-multilingual, swe-rebench, swe-bench-pro]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against swe-bench-live.github.io, GitHub microsoft/SWE-bench-Live, Hugging Face dataset cards and arXiv:2505.23419 (initial 1,319 tasks, 93 repos, Docker per task; frozen lite/verified; MultiLang/Windows additions). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: swe-bench-live.github.io, microsoft/SWE-bench-Live, Hugging Face datasets, arXiv:2505.23419 (1,319 initial tasks, 93 repos; lite/verified; MultiLang/Windows). Independent: Evals Review comparison (https://evalsreview.com/compare/swe-bench-vs-swe-bench-live) confirms contamination and split caveats. No hands-on run."
 tags: [evaluation, code-gen, agents, benchmark]
 ---
 

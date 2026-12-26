@@ -32,8 +32,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Checked 2026-12-26: arXiv:2502.01578 metadata/abstract via arXiv API; abs page HTTP 200. arXiv comment says accepted by NAACL 2025 main; taxonomy has no NAACL venue value, so venue=other. Abstract-level check only; no code linked.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv:2502.01578 metadata/abstract via arXiv API; abs page HTTP 200. arXiv comment says accepted by NAACL 2025 main; taxonomy has no NAACL venue value, so venue=other. Abstract and metadata checked; no code linked. Independent: OpenAlex record https://openalex.org/W4411119666 lists 12 citations; title matched."
 ---
 
 ## Overview

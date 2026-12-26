@@ -21,8 +21,9 @@ open_source: true
 docs_url: https://www.rtk-ai.app
 github_url: https://github.com/rtk-ai/rtk
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-26'
 added_by: maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: Attacks agent token cost at the busiest interface, the shell, with a dependency-free binary and sub-10ms overhead.
 status: active
@@ -37,7 +38,8 @@ avoid_when:
   - You need the full unfiltered output of a command for correctness reasons, since aggregation and truncation are the entire design and the discarded detail is not recoverable.
   - You are working where the agent's commands are audited verbatim, because rewriting the stream changes what the audit log contains.
   - You need to cut output tokens or prompt tokens, since rtk addresses one input contributor, bash output, and the README is explicit that this is not a 90% bill reduction.
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official rtk repo and rtk-ai.app checked (Rust CLI shim, 60-90% vendor token claim). Independent JetBrains paired benchmark (https://blog.jetbrains.com/ai/2026/07/rtk-claude-code-token-savings) measured +7.6% cost at low effort and 0% at high effort; treat vendor savings claim with caution."
 ---
 
 ## Overview

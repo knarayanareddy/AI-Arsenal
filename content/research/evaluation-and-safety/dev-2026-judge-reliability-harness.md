@@ -33,8 +33,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2603.05399 (abstract, sections 3-7, discussion) and the RAND code repository (HTTP 200) on 2026-12-26. No hands-on run or independent reproduction checked."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2603.05399 (abstract, sections 3-7, discussion) and the RAND code repository (HTTP 200) on 2026-12-26. No hands-on run or independent reproduction checked. Independent: OpenAlex record https://openalex.org/W7134036278 lists 24 citations; title matched."
 ---
 
 ## Overview

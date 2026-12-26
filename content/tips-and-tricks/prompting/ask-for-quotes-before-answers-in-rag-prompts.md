@@ -26,8 +26,10 @@ related_tips:
   - inspect-retrieved-chunks-beside-the-answer
 added_date: "2026-07-07"
 added_by: maintainer
-last_reviewed: "2026-07-07"
-enrichment_status: draft
+source_url: https://arxiv.org/abs/2309.11495
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: Chain-of-Verification (https://arxiv.org/abs/2309.11495) and Self-RAG (https://arxiv.org/abs/2310.11511) show grounding answers in retrieved evidence and checking claims reduces hallucinations; quoting evidence before the answer supports this workflow."
 ---
 
 ## What & Why
@@ -57,3 +59,7 @@ Add the two-step instruction with structured output (a quotes array plus an answ
 ## Verification
 
 Community-reported: quote-then-answer prompting is a documented grounded-generation pattern (including in provider prompting guides) with the verification step as the operative mechanism; effect sizes are task-dependent.
+
+Reviewed against:
+- Primary: https://arxiv.org/abs/2309.11495
+- Independent: https://arxiv.org/abs/2310.11511

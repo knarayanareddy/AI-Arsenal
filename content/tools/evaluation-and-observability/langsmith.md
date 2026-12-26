@@ -29,7 +29,7 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -45,7 +45,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for evaluation, tracing, monitoring workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official LangSmith docs checked (tracing, datasets, offline/online evals, deployment). Independent Evalshift comparison (https://www.evalshift.dev/blog/best-ai-agent-evaluation-tools) confirms strong trajectory evaluations and LangChain/LangGraph alignment; managed platform with paid tiers."
 ---
 
 ## Overview

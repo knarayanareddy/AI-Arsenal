@@ -1,0 +1,7 @@
+{
+  "slice": "40",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 reviewed. 20 research papers: checked arXiv record plus live OpenAlex citation record URL (all 20 resolved HTTP 200); notes include citation counts and venues, abstract/metadata-level check only, no reproduction claimed. 10 tips: checked cited primary docs plus one independent third-party source each (Start Debugging, Bigcircle, MCP spec, MCP Trail, Microsoft Learn memory safety, Simon Willison, Microsoft Azure pattern, Vercel AI SDK, Git worktree docs, OWASP ASI06); all source and independent URLs resolved HTTP 200. Schema and taxonomy pass for slice files; no body gap wording remains."
+}

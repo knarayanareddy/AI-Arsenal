@@ -21,7 +21,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 2500
+citation_count_approx: 12174
 
 tldr: "Showed agents improve across retries by writing verbal self-reflections on failures into an episodic memory instead of updating weights — 'verbal reinforcement learning' — the retry-with-reflection loop now standard in coding and tool-use agents"
 key_contribution: "Reinforced agents through language instead of gradients: after a failed episode, the agent generates a self-reflection diagnosing the failure, stores it in episodic memory, and conditions the next attempt on it — yielding large gains (e.g. 91% HumanEval pass@1 vs GPT-4's 80%) with no fine-tuning"
@@ -35,9 +35,10 @@ tags:
   - "reasoning"
   - "evaluation"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2303.11366 and code https://github.com/noahshinn/reflexion checked. Independent: OpenAlex W7133222210 (https://openalex.org/W7133222210) records 12,174 citations; verbal reinforcement and episodic-memory claims confirmed. No maintainer run."
 ---
 
 ## Overview
@@ -88,4 +89,4 @@ Builds directly on `yao-2022-react` (same phase) as its actor and on `wei-2022-c
 - [Code](https://github.com/noahshinn/reflexion)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

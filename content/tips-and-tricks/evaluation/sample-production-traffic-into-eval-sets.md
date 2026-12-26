@@ -27,8 +27,9 @@ related_tips:
   - slice-eval-metrics-by-input-segment
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. LangSmith docs on adding production traces to datasets (https://docs.langchain.com/langsmith/manage-datasets-in-application) and evaluation concepts (https://docs.langchain.com/langsmith/evaluation-concepts) confirm sampling traces, filtering negative feedback, and versioned eval sets. Community-reported; no production benchmark."
 ---
 
 ## What & Why

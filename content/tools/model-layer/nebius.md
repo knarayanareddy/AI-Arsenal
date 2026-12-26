@@ -36,9 +36,9 @@ integrates_with:
   - llama-index
   - openai-agents-python
 added_date: '2026-12-26'
-last_reviewed: '2026-12-26'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Useful OpenAI-compatible endpoint for open models such as DeepSeek, GLM, Qwen, and Kimi; trial credit is small and public endpoints are shared."
 status: active
@@ -53,8 +53,8 @@ avoid_when:
   - "You need a meaningful free tier; the published trial is $1 for 30 days and billing setup requires a bank card."
   - "You need to run the models inside your own network or require dedicated capacity without a contract."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified nebius.com/services/token-factory, token-factory models list, docs.tokenfactory.nebius.com quickstart, and model-catalog pricing on 2026-12-26; $1 trial and 30-day validity from docs billing page. No API call."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: nebius.com Token Factory product, docs quickstart, model and pricing pages ($1 trial, 30-day validity). Independent: Artificial Analysis Nebius provider page (https://artificialanalysis.ai/providers/nebius) lists measured models, speed and price. No API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---

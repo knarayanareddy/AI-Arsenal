@@ -1,0 +1,7 @@
+{
+  "slice": "30",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 project entries reviewed and promoted with independent third-party sources and dated enrichment_notes. GitHub metadata from existing notes and official README/docs checked; no hands-on installs or evaluations claimed. Fixed stale draft/pending wording in notes. Independent sources include FDEInterviews, RankAgents, LanceTek, Moon The Train, Ostorlab, InvestoMakers, andrew.ooo, Brethof, InfoWorld, scored.tools, GIGAZINE, ReviewRamble, Dirty Static, MakerStack, AI Weekly, AIToolMaps, AppSec Santa, HoneyHive, Balazs Csorba, AlphaSignal, toolgpa, SpringPrompt, tomrochette, TestMu AI; all chosen URLs returned 200 when checked."
+}

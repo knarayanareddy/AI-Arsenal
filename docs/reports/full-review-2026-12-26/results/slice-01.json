@@ -1,0 +1,7 @@
+{
+  "slice": "01",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 entries reviewed and promoted. Architectures have no enrichment_notes field in schema, so review is recorded via last_reviewed/tradeoffs_as_of and this result. Architecture topics checked against current independent sources: LangChain chunking docs, 'Is Semantic Chunking Worth the Computational Cost?' (NAACL 2025), NVIDIA chunking study, OpenSearch hybrid search/RRF docs, MTEB/BEIR and reranker evaluations, vLLM/SGLang prefix-caching docs and AWS/Red Hat analyses, self-host vs API cost studies, Datadog/LiteLLM/LangChain gateway failover guidance, quantization accuracy studies (ACL 2025, EMNLP 2025), OpenAI/vLLM structured-output docs, OWASP AISVS output enforcement, MLflow guardrail guide, and single-vs-multi-agent studies (Nature Machine Intelligence 2026, Vals AI and arXiv). Benchmark llm-as-a-judge reviewed against Zheng et al. (arXiv:2306.05685), HF MT-Bench judgments and AlpacaEval plus ACL IJCNLP 2025 'Judging the Judges'; independent URL recorded in notes. People reviewed against official sites and independent profiles: TIME100 AI 2024/2023, IEEE Spectrum, Quanta Magazine, Interconnects, The Pragmatic Engineer and TechTarget; URLs and key roles recorded in notes."
+}

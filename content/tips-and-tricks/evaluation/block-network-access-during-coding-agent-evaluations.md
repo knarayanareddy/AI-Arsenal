@@ -31,8 +31,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Scale Labs SWE-Bench Pro V2 post (2026-09-22) on 2026-12-26: agent phase reaches model endpoint only; setup and grading keep normal access; lock verified under run flags with connections refused. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Scale Labs SWE-Bench Pro V2 post (agent phase restricted to model endpoint). Independent: Permission Denied https://arxiv.org/abs/2608.02670 confirms network allowlists and egress controls prevent agents reaching answers. No hands-on run."
 ---
 
 ## What & Why

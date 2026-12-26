@@ -1,0 +1,40 @@
+{
+  "slice": "05",
+  "checked": 22,
+  "fixed": [
+    {
+      "file": "content/tools/orchestration/microsoft-copilot-studio.md",
+      "reason": "Replaced templated DBotMaker review with Deployment Labs licensing/cost analysis; added 2027 price change and M365 licence route."
+    },
+    {
+      "file": "content/tools/orchestration/pipedream-connect.md",
+      "reason": "Replaced templated DBotMaker review with Zapier's detailed Connect pricing analysis confirming per-user overage."
+    },
+    {
+      "file": "content/tools/orchestration/rowboat.md",
+      "reason": "Replaced public-source PromptQuorum review with MCP.Directory deep dive; corrected stale body claim of no third-party source."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/cog.md",
+      "reason": "Replaced public-source ReviewRamble review with Codeworlds technical guide covering port 5000, schema and 0.22.0 interface deprecation."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/fly-io.md",
+      "reason": "Replaced templated Devshot review with SaaS Critique pricing review; tightened note and body to supported claims."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/koyeb.md",
+      "reason": "Replaced templated Devshot review with C9 Group review confirming per-second billing, Pro floor, H100 price and scale-to-zero."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/qovery.md",
+      "reason": "Replaced templated AI Industry Reviews score with Railyard analysis of Free own-cluster tier, paid tiers, BYOC and agent MCP/skill; removed unsupported G2 claim."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/optillm.md",
+      "reason": "Replaced auto-generated Heatdrop repository page with an independent LocalLLaMA Aider benchmark showing mixed technique results."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "8 weak sources fixed and notes/body citations updated. 14 remaining entries use substantive independent reviews, technical analyses, or first-hand tests (Blocks & Files, SiliconANGLE, Geekflare, Liatrio, Noticias.ai, al-engr, PromptFission, Zhongzhu Zhou, Balazs Csorba, Orange ITS, FreakyJolly, Review-now, Continuum, etc.). Reddit optillm benchmark returns 403 to curl but loads via read_url; treat as soft warning. Also fixed the temporary check-notes.mjs relative import path so the slice checker runs."
+}

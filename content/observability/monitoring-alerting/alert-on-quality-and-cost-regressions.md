@@ -12,7 +12,7 @@ signal_types:
 verification_status: community-reported
 data_sensitivity:
   - internal
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-26"
 
 instrumentation_contract:
   sampling: "100% of aggregate metrics (latency percentiles, error rate, cost per feature, eval pass rate) computed from the underlying trace/event data defined in instrumentation/capture-the-llm-call-event.md; no separate sampling decision needed since these are rollups, not raw event capture"
@@ -58,8 +58,8 @@ common_failure_modes:
 added_date: "2026-07-06"
 added_by: "maintainer"
 status: "active"
-enrichment_status: draft
-enrichment_notes: "verification_status is honestly community-reported, not production-verified: burn-rate SLO alerting is standard SRE practice, applied here to LLM signals, but not independently confirmed against one named production AI system by an Arsenal maintainer."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Community-reported status confirmed: OneUptime (https://oneuptime.com/blog/post/2026-09-12-set-llm-slos-latency-errors-cost-quality/view) and Interviewsmate (https://interviewsmate.com/learning/ai-engineering/deployment-and-rollouts/alerts-and-dashboards) support burn-rate SLOs plus baseline alerts for cost and quality; review validated the pattern at general SRE level without a named production system case. No hands-on test."
 ---
 
 ## Overview
@@ -179,4 +179,4 @@ Consumes the trace/event data captured by [Capture a Structured Event for Every 
 - [Langfuse](../../projects/benchmarks-and-evals/langfuse.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

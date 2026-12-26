@@ -19,8 +19,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-06'
-last_reviewed: '2026-11-06'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: best-in-class
 verdict_rationale: Metaflow provides unmatched developer experience for data science and ML engineering teams transitioning code from local prototypes to cloud-scale compute.
 status: active
@@ -34,7 +35,8 @@ avoid_when:
   - You are building low-latency, real-time microservices or purely declarative, static ETL pipelines where lightweight SQL task orchestrators like dbt or Dagster are sufficient.
 github_url: https://github.com/Netflix/metaflow
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/Netflix/metaflow checked: Python workflow framework for versioned, resumable ML/data pipelines from laptop to cloud. Independent: InfoQ report on QCon SF 2024 https://www.infoq.com/news/2024/11/qcon-sf-netflix-metaflow confirms Netflix uses Metaflow for diverse production ML systems, including media processing and demand modeling."
 corresponding_project_entry: metaflow
 ---
 

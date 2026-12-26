@@ -20,9 +20,9 @@ github_url: "https://github.com/i-am-bee/beeai-framework"
 alternatives: [harness-sdk, langroid]
 integrates_with: []
 added_date: "2026-10-21"
-last_reviewed: "2026-10-21"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Genuine Python and TypeScript parity with event-level observability, which suits polyglot teams; the integration catalogue is smaller than the incumbents"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "You depend on a specific niche SaaS integration that only the larger frameworks already ship"
   - "A single ReAct loop is the whole design, where an explicit driver, tools and agent triple is more ceremony than the task deserves"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Capabilities described from the repository and documentation; cross-runtime parity was not verified by running the same agent on both SDKs here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/i-am-bee/beeai-framework docs. Independent: The New Stack report (https://thenewstack.io/ibm-to-donate-three-ai-related-projects-to-the-cncf) covers IBM donating BeeAI to the Linux Foundation and its Python/TypeScript agent libraries interoperating with CrewAI, LangGraph and AutoGen. Cross-runtime parity not run here."
 buzz_sources: []
 ---
 

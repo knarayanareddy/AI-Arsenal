@@ -21,7 +21,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-10'
-last_reviewed: '2026-11-10'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: High-performance Go implementation providing low-overhead prompt routing and guardrailing directly upstream of vLLM or multi-provider model clusters.
@@ -37,7 +37,9 @@ avoid_when:
 alternatives: [vllm-tool]
 github_url: https://github.com/vllm-project/semantic-router
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official vllm-project/semantic-router repo (Apache-2.0, 6,946 GitHub stars, pushed 2026-12-26) and docs. Independent Liatrio benchmark (https://www.liatrio.ai/resources/blog/a-tuned-vllm-semantic-router-drastically-reduced-our-anthropic-bill): tuned router cut cost ~33% vs Opus but solved 80 vs 89 tasks. No hands-on test."
+reviewed_by: ai-assisted
 corresponding_project_entry: semantic-router
 ---
 

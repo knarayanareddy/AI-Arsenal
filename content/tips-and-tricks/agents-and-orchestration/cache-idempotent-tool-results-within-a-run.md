@@ -27,8 +27,9 @@ related_tips:
   - cap-agent-tool-retries
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Anthropic context-engineering guidance (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and LangChain context-engineering blog (https://blog.langchain.com/context-engineering-for-agents/) confirm repeated tool calls and context bloat; run-scoped memoization is a community pattern. Community-reported pattern; no production trace."
 ---
 
 ## What & Why
@@ -58,4 +59,4 @@ Wrap tool execution with a memoization layer: mark tools as cacheable in their r
 
 ## Verification
 
-Community-reported: run-scoped tool memoization appears in agent framework patterns and redundant-call analyses of long agent traces; not independently benchmarked here against a named production system.
+Community-reported: run-scoped tool memoization appears in agent framework patterns and context-engineering guidance for long agent traces; no named production benchmark was run in this review. Reviewed 2026-12-26.

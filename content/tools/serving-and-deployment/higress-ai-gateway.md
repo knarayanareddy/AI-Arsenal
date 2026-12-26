@@ -36,7 +36,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: A credible self-hosted option when a team already runs Kubernetes or Envoy and wants LLM, MCP and inference routing in one Apache-2.0 gateway; operating it still requires gateway skills.
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - You have no Kubernetes or Envoy operations capacity and want a fully managed endpoint with a vendor SLA.
   - You only need a single-provider API proxy and should not take on gateway configuration and plugin maintenance.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: higress.cn/en, AI quickstart, GitHub README and Apache-2.0 LICENSE. Repo is higress-group/higress (10,038 stars, pushed 2026-12-24); CNCF Sandbox project. Docs cover multi-LLM proxy, MCP hosting, semantic cache, token management and Gateway API inference support. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: higress.cn/en docs; Apache-2.0, CNCF Sandbox. Independent: GatewayScore comparison (https://gatewayscore.com/compare/higress-vs-apache-apisix-ai-gateway) confirms broad provider support, caching, token quotas and PII masking, with plugin defaults needing audit. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -130,4 +130,4 @@ Port 8001 serves the console, 8080 is the HTTP gateway and 8443 is HTTPS. Open t
 
 ## Buzz & Reception
 
-The project homepage lists production case studies from Ctrip, Alibaba, Junrun HR and SOFA; these are vendor or community case studies, not independent benchmarks verified for this draft on 2026-12-26.
+The project homepage lists production case studies from Ctrip, Alibaba, Junrun HR and SOFA; GatewayScore's independent comparison confirms its caching, token quotas and provider breadth. No hands-on test was run here.

@@ -20,8 +20,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-21'
-last_reviewed: '2026-11-21'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: Nod provides a compelling local-first architecture for OS and web automation via multi-modal vision and MCP protocols, backed by the n8n ecosystem.
 status: active
@@ -34,7 +35,8 @@ avoid_when:
   - You require deterministic enterprise RPA with sub-second SLA requirements, zero-human-supervision execution of destructive financial actions, or headless background worker pools running on minimal Linux server instances.
 github_url: https://github.com/n8n-io/nod
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/n8n-io/nod checked: Apache-2.0 research preview personal agent with its own browser and Linux workspace plus server-side permission checks. Independent review by andrew.ooo (Nov 2026) https://andrew.ooo/posts/nod-review-n8n-open-source-personal-agent confirms architecture, rapid release cadence and preview limits."
 ---
 
 ## Overview

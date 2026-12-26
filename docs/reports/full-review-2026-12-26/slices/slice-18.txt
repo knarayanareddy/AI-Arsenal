@@ -1,0 +1,21 @@
+# slice-18 (no-notes, 20 files)
+content/tips-and-tricks/rag-and-retrieval/use-metadata-filters-before-similarity-search.md
+content/tips-and-tricks/rag-and-retrieval/use-query-rewriting-for-vague-questions.md
+content/tips-and-tricks/rag-and-retrieval/use-sentence-windows-for-dense-manuals.md
+content/tools/data-ingestion/argilla.md
+content/tools/data-ingestion/crawl4ai-tool.md
+content/tools/data-ingestion/elasticsearch.md
+content/tools/data-ingestion/firecrawl-tool.md
+content/tools/data-ingestion/great-expectations.md
+content/tools/data-ingestion/pinecone.md
+content/tools/data-ingestion/prodigy.md
+content/tools/data-ingestion/puppeteer.md
+content/tools/data-ingestion/scale-ai.md
+content/tools/data-ingestion/vespa.md
+content/tools/dx-and-tooling/awesome-ai-apps.md
+content/tools/dx-and-tooling/chainlit.md
+content/tools/dx-and-tooling/copilotkit-tool.md
+content/tools/dx-and-tooling/dbhub.md
+content/tools/dx-and-tooling/gradio.md
+content/tools/dx-and-tooling/headroom.md
+content/tools/dx-and-tooling/instructor.md

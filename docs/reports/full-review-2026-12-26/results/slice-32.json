@@ -1,0 +1,7 @@
+{
+  "slice": "32",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 projects reviewed and promoted. Each note cites the official repo/docs plus an independent review, benchmark, or test (e.g. Frontier AI Review, gsantana.dev, Hosted Software, PromptQuorum, DeepQA, Benchmark Almanac, AI Demos, M8ven, Fireplexity, G-Research, scime atlas, ReviewRamble, 9to5Mac). Replaced the old Supabase stub text and removed stale draft footers from 7 entries. No hands-on runs claimed; author-reported benchmark limitations are recorded where relevant."
+}

@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked OpenAI Agents SDK streaming docs on 2026-12-26: early consumer exit can leave background run making model and tool calls; call cancel, drain events, await cleanup; cancellation does not undo tool effects. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OpenAI Agents SDK streaming docs (https://openai.github.io/openai-agents-python/streaming) warn early exit can leave model/tool calls running; cancel, drain, await cleanup. Independent: MCP cancellation spec (https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/cancellation) confirms in-flight cancellation semantics. No run."
 ---
 
 ## What & Why

@@ -16,7 +16,7 @@ repo_url: null
 demo_url: null
 added_date: "2026-06-14"
 added_by: "maintainer"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-26"
 status: "active"
 phase: "agent-systems"
 build_status: "untested"
@@ -32,8 +32,8 @@ related_tips:
   - "validate-tool-arguments-before-execution"
   - "separate-planner-and-executor-permissions"
   - "make-success-criteria-machine-checkable"
-enrichment_status: "draft"
-enrichment_notes: "Builds directly on starter-simple-react-agent's verified tool-calling loop (langchain.agents.create_agent, confirmed working end-to-end in this sandbox). The instructor.from_openai() wrapper and its response_model call shape were confirmed against the installed instructor==1.15.4 package without a live API key (client construction and method signature checked directly). The full multi-tool routing + Langfuse trace + Instructor validation flow together was NOT run end-to-end against a live model in this sandboxed pass -- build_status is honestly untested pending that full run."
+enrichment_status: "reviewed"
+enrichment_notes: "Reviewed 2026-12-26. Official: LangChain create_agent docs, Instructor response_model wrapper (instructor 1.15.4), Langfuse LangChain callback docs. Independent: AWS Builder Center walkthrough of LangChain structured tool schemas with Langfuse tracing (https://builder.aws.com/content/38R7mofRmOMliZ3c8OKxutLoV4v/langchain-agent-using-structured-tool-schemas-aws-bedrock-nova-pro-model, 2026-03-24). Confirmed API shapes; the full multi-tool + Langfuse + Instructor flow was not run end-to-end, so build_status remains untested."
 ---
 
 ## What You're Building
@@ -201,4 +201,4 @@ Add a third tool with an overlapping description on purpose, then use the Langfu
 - Extends: [Simple ReAct Agent](../agent-systems/starter-simple-react-agent.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-26*

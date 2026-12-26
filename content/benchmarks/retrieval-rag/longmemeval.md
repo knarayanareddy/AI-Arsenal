@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [locomo, longbench-v2, ruler, multihop-rag]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the LongMemEval GitHub README, project page, Hugging Face cleaned dataset card, ICLR 2025 paper, arXiv:2410.10813, and official evaluation commands. Checked dataset, project, and code URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the LongMemEval GitHub README, project page, Hugging Face cleaned dataset card, ICLR 2025 paper, arXiv:2410.10813, and official evaluation commands. Checked dataset, project, and code URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/longmemeval)."
 tags: [evaluation, rag, retrieval, memory, benchmark]
 ---
 

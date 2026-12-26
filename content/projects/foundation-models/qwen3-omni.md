@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 237
 trending_score: 34
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: qwen3-omni
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You need a small CPU model or predictable single-modality latency"
   - "Your deployment cannot accommodate the model's multimodal preprocessing and GPU needs"
-enrichment_notes: "Verified from the cached README and API metadata; streaming quality and cross-modal reasoning should be benchmarked on representative media. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: QwenLM/Qwen3-Omni repo and HF collection. Independent: Artificial Analysis (https://artificialanalysis.ai/models/qwen3-omni-30b-a3b-instruct) scores the 30B-A3B model; benchmark claims are Alibaba's and streaming quality varies by media. No hands-on run."
 ---
 
 ## Overview

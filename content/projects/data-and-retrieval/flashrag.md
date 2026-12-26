@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [airweave, raglite]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 106
 trending_score: 23
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: flashrag
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - "You need a hardened multi-tenant retrieval API for production traffic"
   - "Your team cannot reproduce the toolkit's dataset, model, and evaluation assumptions"
-enrichment_notes: "MIT research toolkit associated with WWW 2025 resource work; production serving and indexing are outside its core scope. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26 against RUC-NLPIR/FlashRAG README and metadata (3,628 stars; push 2026-12-08). Independent: Programmer.ie hands-on article https://www.programmer.ie/post/flashrag and WWW 2025 resource paper; confirms fixed-component RAG benchmark toolkit; no benchmark run."
 ---
 
 ## Overview

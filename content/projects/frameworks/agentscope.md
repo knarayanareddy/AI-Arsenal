@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [agenta]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 4975
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: agentscope
@@ -54,7 +54,7 @@ ecosystem_role:
   - A Python agent framework that makes agent interaction, teams, tools, workspaces, and service operations inspectable.
 best_for: ["You need to ship an agent as a multi-user product with session isolation and a web interface, and would rather not build tenancy, persistence and a frontend before writing any agent logic.", "You are deploying an agent into an existing team chat surface such as Feishu, Lark or Discord and want channel routing and message plumbing handled rather than hand-built.", "You want the model's own reasoning to stay in charge of the loop, because the project's stated design position is to supply building blocks and hooks rather than impose an orchestration that constrains stronger models."]
 avoid_if: ["You want a small importable library with no server footprint, because the centre of gravity here is the agent service, its storage backends and its web UI, and running any of that is a deployment decision.", "You need a fixed, opinionated graph guaranteeing the same execution path for every request, because the framework's premise is leaving orchestration to the model, which helps capability and hurts determinism.", "You are on Python 3.10 or earlier, because the package requires 3.11 or higher and the constraint is stated at the top of the install section."]
-enrichment_notes: Official repository, Apache-2.0 license, and 2026-07-10 activity were reviewed on 2026-07-11. Cross-provider behavior and production fit remain draft.
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (Apache-2.0, push 2026-07-10) and docs.agentscope.io. Independent: FDEInterviews breakdown (https://fdeinterviews.com/papers/agentscope) reviews AgentScope 1.0 design and paper; AI Frontier Post covers 2.0 rewrite. No hands-on run."
 ---
 
 ## Overview

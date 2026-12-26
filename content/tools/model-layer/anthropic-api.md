@@ -9,7 +9,7 @@ job:
 description: First-party Claude API with Messages, managed agents, tool use, MCP, structured outputs, and prompt caching
 url: https://www.anthropic.com/api
 cost_model: usage-based
-pricing_detail: "No free tier; prepaid from $5. Per MTok: Fable 5.2 $8 in / $40 out, Opus 5.5 $4 / $20, Sonnet 5.5 $2 / $10, Haiku 5.5 from $0.10 / $0.50."
+pricing_detail: 'No free tier; prepaid from $5. Per MTok: Fable 5.2 $8 in / $40 out, Opus 5.5 $4 / $20, Sonnet 5.5 $2 / $10, Haiku 5.5 from $0.10 / $0.50.'
 tags:
   - llm
   - inference
@@ -41,23 +41,23 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
-verdict_rationale: "Strong fit for long-horizon coding and tool-using agents with 1M-token models; there is no free API tier and usage is entirely hosted."
+verdict_rationale: Strong fit for long-horizon coding and tool-using agents with 1M-token models; there is no free API tier and usage is entirely hosted.
 status: active
 phase: model-layer
 audience:
   - prototype
   - production
 best_when:
-  - "You are building coding agents, tool-using assistants, or long-context workflows that benefit from Claude's 1M-token models and prompt caching."
-  - "You want first-party support for MCP, skills, structured outputs, citations, batch processing, and managed agents in one platform."
+  - You are building coding agents, tool-using assistants, or long-context workflows that benefit from Claude's 1M-token models and prompt caching.
+  - You want first-party support for MCP, skills, structured outputs, citations, batch processing, and managed agents in one platform.
 avoid_when:
-  - "You need a free tier or self-serve trial; the Claude API has none and requires at least a $5 credit purchase."
-  - "Your workload requires open-weight or on-premises models; this is a hosted, closed API."
+  - You need a free tier or self-serve trial; the Claude API has none and requires at least a $5 credit purchase.
+  - Your workload requires open-weight or on-premises models; this is a hosted, closed API.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified platform.claude.com docs (pricing, models overview, get-started) and anthropic.com/pricing on 2026-12-26: no free tier, $5 minimum, model IDs, per-MTok prices, Python messages example. No API call."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: platform.claude.com docs (pricing, models, get-started) and anthropic.com/pricing; no free tier, $5 minimum, per-MTok prices. Independent: Artificial Analysis Anthropic provider page (https://artificialanalysis.ai/providers/anthropic) tracks measured Claude performance, price and providers. No API call.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

@@ -28,7 +28,7 @@ alternatives:
   - rebuff
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -44,7 +44,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official NVIDIA-NeMo/Guardrails repo checked (rails, Colang 1.0/2.0, Apache-2.0, v0.24.1). Independent ReviewRamble (https://www.reviewramble.com/github-repos/nemo-guardrails) confirms input/output/retrieval/execution rails and notes about 270 open issues, breaking minor releases and misses on adaptive injections."
 ---
 
 > **TL;DR:** NeMo Guardrails covers the security-and-guardrails leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

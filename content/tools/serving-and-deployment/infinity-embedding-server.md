@@ -35,7 +35,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Focused server for embeddings, reranking, classification and late-interaction retrieval, now with a Rust v3 core; best for multimodal or token-vector retrieval models, not LLM chat serving.
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - You need the plain MIT license across every component; the v3 server has a restricted-source license while the Python v2 packages remain MIT.
   - Your workload is low-volume and CPU-only, where a simple embedding library may be easier than a separate serving process.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: GitHub README and LICENSE; GitHub API recheck. Repo michaelfeil/infinity has 3,007 stars and was pushed 2026-12-23; Python packages are MIT, while the 2026-10 native Rust/LibTorch v3 server uses the Infinity Restricted MIT License 1.0. README lists /v1/embeddings, /rerank, /v1/classify, token-vector and multimodal models, Docker start. No hands-on benchmark."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/michaelfeil/infinity README/LICENSE; Python MIT, v3 server uses Infinity Restricted MIT License. Independent: Dreaming Press server comparison (https://dreaming.press/posts/tei-vs-infinity-vs-vllm-embedding-inference.html) confirms broad embedding/reranker/multimodal model coverage. No hands-on benchmark."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -137,4 +137,4 @@ The README documents additional flags, supported endpoints and the Python v2 dep
 
 ## Buzz & Reception
 
-Infinity's repository notes the 2026-10 native Rust v3 server and model support, but no independent throughput benchmark was verified for this draft on 2026-12-26.
+Infinity's repository notes the 2026-10 native Rust v3 server and model support; Dreaming Press's independent comparison covers its broad model range. No hands-on benchmark was run here.

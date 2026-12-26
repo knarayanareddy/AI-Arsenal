@@ -23,7 +23,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 6000
+citation_count_approx: 10551
 
 tldr: "Showed a simple dual-encoder trained with in-batch negatives beats BM25 for passage retrieval — the paper that made dense embedding retrieval the default, and the direct ancestor of every embedding model powering today's RAG stacks"
 key_contribution: "Demonstrated that dense retrieval (two BERT encoders, dot-product similarity, contrastive training with in-batch and hard BM25 negatives) outperforms sparse lexical retrieval by 9-19% top-20 accuracy with only thousands of training pairs — establishing the dual-encoder + vector-index pattern all modern RAG retrieval uses"
@@ -36,9 +36,10 @@ tags:
   - "rag"
   - "embeddings"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2004.04906 (EMNLP 2020); title and abstract match. Independent: OpenAlex W3015883388 (https://openalex.org/W3015883388) records 10,551 citations and matching title. Foundational status and reproduction retained."
 ---
 
 ## Overview
@@ -88,4 +89,4 @@ Builds on `devlin-2018-bert` (foundational/) and is the retrieval-side ancestor 
 - [Venue](https://aclanthology.org/2020.emnlp-main.550/)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

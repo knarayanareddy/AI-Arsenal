@@ -1,0 +1,7 @@
+{
+  "slice": "18",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "Reviewed 3 RAG tips and 17 data-ingestion/DX tools. Each entry now has enrichment_status: reviewed, last_reviewed: 2026-12-26, and a dated enrichment_notes citing an official source plus an independent third-party source. Tools also carry reviewed_by: ai-assisted (updated null/missing fields). Tips retain verification_status: community-reported and notes say the review confirmed that status. Archived status for Argilla/Chainlit and license/coverage caveats for Firecrawl, Headroom and DBHub were ground-checked and recorded rather than hidden. All added third-party URLs were checked live; bot-blocked 403 pages were avoided in favor of accessible sources. Helper: checked 20 files; 0 failing. validate-schema.js passed across all 2153 entries."
+}

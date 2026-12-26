@@ -41,8 +41,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [gaia2, theagentcompany, tau2-bench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against agentworld.io, its leaderboard and dataset pages, GitHub openagents-org/agentworld, and arXiv:2609.31590 (100 tasks plus 100 variants; 3–20 agents; SR, PSR, CCE). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: agentworld.io leaderboard and dataset pages, openagents-org/agentworld, arXiv:2609.31590 (100 tasks plus 100 variants; 3–20 agents; SR/PSR/CCE). Independent: Regents review (https://regents.sh/paper-pro-daily/00763d74) confirms long-horizon collaboration design and measurement caveats. No hands-on run."
 tags: [evaluation, agents, benchmark]
 ---
 

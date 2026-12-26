@@ -1,0 +1,7 @@
+{
+  "slice": "25",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 benchmark entries reviewed and promoted. Existing 2026-12-25/26 source checks were kept and each note now cites an independent third-party source URL (Epoch AI/Samaritan reviews, independent audits, benchmark trackers, or analysis sites); all chosen URLs returned HTTP 200 except where replaced. Notes were kept under 380 chars and refreshed to 2026-12-26. Protocol values preserved, including legal-agent-benchmark-2 protocol_confidence: ambiguous. No hands-on runs were claimed."
+}

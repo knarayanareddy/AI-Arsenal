@@ -51,12 +51,12 @@ alternatives:
   - tracely
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (5,833), licence (Apache-2.0) and last commit (2026-11-10) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Lifecycle features, Go version, Docker Compose, Helm, and open-source edition claims come from the README; no deployment was run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: coze-dev/coze-loop README and docs; Apache-2.0 Go platform for prompt playground, evals and tracing confirmed (5.8k stars, push 2026-11-10). Independent: toolgpa review (https://toolgpa.com/tools/coze-loop) confirms self-hosted scope and model-key requirement. No deployment run."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

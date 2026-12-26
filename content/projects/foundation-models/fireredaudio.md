@@ -39,12 +39,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (1,907 stars, pushed 2026-09-08, Apache-2.0, Python) and README: 9B backbone, Audio Encoder and RedAE paths, ASR/TTS/editing, one-hour grounding, arXiv 2608.24168. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card, arXiv 2608.24168 and independent AI All review (https://www.ai-all.info/en/ai-models/fireredaudio-firered), confirming 9B backbone, Audio Encoder and RedAE paths, and ASR/TTS/understanding tasks. Results are author-reported; no hands-on run.'
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -110,4 +110,4 @@ FireRedAudio sits alongside Qwen3-Omni, Qwen3-TTS, and MOSS-TTS in the voice-aud
 - [Demo and samples](https://fireredteam.github.io/demos/fireredaudio/)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

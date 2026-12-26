@@ -26,10 +26,10 @@ protocol:
 leaderboards:
   - name: "MT-Bench – LMSYS"
     url: "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-26"
   - name: "AlpacaEval Leaderboard"
     url: "https://tatsu-lab.github.io/alpaca_eval/"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-26"
 known_issues:
   - "Protocol ambiguity is the norm – judge prompt, temperature, pairwise vs absolute scoring, tie handling all vary across implementations – scores are NOT comparable across different judge setups"
   - "Position bias: judges favor the first (or second) response in pairwise comparisons – must swap order and average"
@@ -42,12 +42,13 @@ recommended_usage:
   - "Report judge model, prompt version, temperature, and scoring rubric alongside any LLM-judged results – otherwise numbers are meaningless"
   - "Use LLM-as-judge for rapid iteration / ranking, not as a sole production quality gate – pair with human eval or golden-set regression tests"
   - "Track judge drift over time – updating the judge model changes scores even if candidate models stay constant"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-26"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: ["mmlu-pro", "ifeval"]
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Zheng et al., MT-Bench/Chatbot Arena (arXiv:2306.05685), Hugging Face mt_bench_human_judgments and AlpacaEval leaderboard. Independent: Judging the Judges, IJCNLP 2025 (https://aclanthology.org/2025.ijcnlp-long.18), confirms position bias and protocol variance. Protocol remains ambiguous; judge scores are not comparable across setups."
 tags: [evaluation, llm]
 ---
 

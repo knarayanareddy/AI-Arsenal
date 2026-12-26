@@ -29,7 +29,7 @@ alternatives:
   - pydantic-ai-tool
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -51,7 +51,8 @@ buzz_sources:
     url: https://toolradar.com/featured/techpresso
     date: '2026-06-14'
     description: Featured in Techpresso as a structured-output library used by AI engineers
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked official repo/docs and independent Tools Worth Trying review (https://toolsworthtrying.com/tools/instructor). Confirms Pydantic response models, validation retries, multi-provider wrappers, streaming, and MIT licence; retries add cost/latency versus native constrained decoding."
 ---
 
 ## Overview
@@ -109,8 +110,8 @@ Wraps a standard LLM API call, asking the model to produce output matching a Pyd
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Tools Worth Trying's independent hands-on test (2026-11-10) confirms validated Pydantic retries and notes repeated full model calls on each retry: https://toolsworthtrying.com/tools/instructor.
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26*
 

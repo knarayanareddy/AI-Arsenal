@@ -25,8 +25,8 @@ source_url: "https://openai.github.io/openai-agents-python/running_agents/"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: OpenAI Agents SDK running-agents docs document max_turns and MaxTurnsExceeded. Instrumentation pattern; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI Agents SDK running-agents docs (max_turns, MaxTurnsExceeded). Independent: LangChain LangGraph docs https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT confirm explicit step limits and terminal loop errors for tracing. No hands-on test."
 ---
 
 ## What & Why

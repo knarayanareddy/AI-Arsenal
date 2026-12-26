@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: [llama-cpp, ollama, sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 21
 trending_score: 16
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
 added_by: maintainer
 status: active
 id: candle-vllm
@@ -52,7 +49,10 @@ ecosystem_role:
   - "Rust and Candle alternative to Python-heavy LLM servers, with a narrower model surface than vLLM"
 best_for: ["You serve local models on macOS or Apple Silicon and you want an OpenAI-compatible endpoint with continuous batching rather than a single-user desktop runtime.", "You need a long context window on a memory-constrained device and you want to trade KV precision for capacity with turbo8, turbo4 or turbo3 rather than shrinking the model.", "You are on CUDA and want PagedAttention, prefix caching, chunked prefill and Marlin or GPTQ quantization in a single binary, with MCP tool calling on the same server."]
 avoid_if: ["You need a benchmark-proven throughput leader for large multi-tenant serving, because the published decode-speed table is single-request on one Hopper GPU and leaves several frontier checkpoints marked TBD.", "You are on an architecture outside CUDA and Metal, because the README lists those two backends and nothing else.", "You need speculative decoding on a non-Qwen3.5-family target, because both documented modes (MTP weights and DFlash2 draft checkpoints) are scoped to the Qwen3.5, 3.6 and 3.8 line."]
-enrichment_notes: "MIT-licensed community project with a smaller model-coverage footprint than vLLM. Draft pending review."
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo and PromptQuorum review (https://www.promptquorum.com/power-local-llm/candle-vllm-review). Confirms MIT Rust server on Candle with OpenAI-compatible API, CUDA/Metal backends and 749 stars; community project with narrower model coverage than vLLM. Review is based on public docs; no hands-on test."
 ---
 
 ## Overview

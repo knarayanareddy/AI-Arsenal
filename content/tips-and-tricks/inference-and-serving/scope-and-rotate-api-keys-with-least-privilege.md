@@ -30,8 +30,9 @@ related_tips:
   - set-a-token-and-cost-budget-per-agent-run
 added_date: "2026-07-09"
 added_by: maintainer
-last_reviewed: "2026-07-09"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: Google Cloud API key best practices cover restrictions and rotation. Independent: OWASP Secrets Management Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) confirms least-privilege scoping, per-workload keys, rotation and audit for LLM provider keys."
 ---
 
 ## What & Why
@@ -61,4 +62,4 @@ Create separate keys per service and environment; apply the tightest provider-si
 
 ## Verification
 
-Community-reported: least-privilege, per-consumer, rotated secrets are foundational security practice, applied here to LLM provider keys; provider docs and LLM gateways expose per-key scoping, budgets, and rotation for this reason. Not tied to a specific named incident here, so flagged `enrichment_status: draft`.
+Reviewed 2026-12-26: Google Cloud API key best practices and the OWASP Secrets Management Cheat Sheet confirm least-privilege scoping, per-workload keys, rotation and audit apply to LLM provider keys.

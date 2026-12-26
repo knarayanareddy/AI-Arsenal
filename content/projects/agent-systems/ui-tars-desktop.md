@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [browser-use, stagehand, open-autoglm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: 'reviewed'
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 458
 trending_score: 52
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: archived
 id: ui-tars-desktop
@@ -54,7 +54,7 @@ ecosystem_role:
   - "A desktop GUI-agent runtime that pairs a vision-language grounding model with screen capture and input control to operate computer and browser interfaces."
 best_for: ["You need a GUI agent that works on a real desktop rather than only a browser, because the local and remote computer operators are the first-class path alongside the browser operator.", "You want the browser control mode to be a choice rather than a fixed approach, since the hybrid agent can drive by GUI grounding, by DOM, or by mixing the two per step.", "You are wiring MCP tools into an agent kernel, because the README states the kernel is built on MCP and supports mounting MCP servers to reach real-world tools."]
 avoid_if: ["You need a stable release with a compatibility promise, because the project is tracked through dated beta and v0.x announcements rather than a semver line.", "You want a text-only, DOM-only automation path, because the whole premise is a vision-language model interpreting screenshots, which is slower and less precise than a selector.", "You cannot run a GUI automation tool with full mouse and keyboard control, because the security posture of granting that to a model is a decision your environment has to permit."]
-enrichment_notes: "Official repository, Apache-2.0 license, and 2026-07-01 activity were reviewed on 2026-07-12. Reliability and safety of autonomous computer-use remain draft and require sandboxing."
+enrichment_notes: "Reviewed 2026-12-26. Official: bytedance/UI-TARS-desktop README and agent-tars.com; archived repo, Apache-2.0, VLM-driven GUI automation and local/remote operators confirmed. Independent: GIGAZINE review (https://gigazine.net/gsc_news/en/20260628-ui-tars-desktop) confirms docs/maintenance concerns and cloud-model reliance. Best for sandboxed experiments; no hands-on test."
 ---
 
 ## Overview

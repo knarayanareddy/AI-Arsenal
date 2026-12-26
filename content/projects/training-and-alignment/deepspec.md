@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 669
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: deepspec
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You lack an 8-GPU node or a compatible target model"
   - "Your latency bottleneck is retrieval or networking rather than decode"
-enrichment_notes: "Default scripts assume a single node with eight GPUs and benchmark results depend on target/draft pairing; third-party notices must be reviewed. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: deepseek-ai/deepspec README and DSpark paper. Independent: Dreaming Press analysis (https://www.dreaming.press/posts/deepseek-deepspec-draft-model-speculative-decoding-qwen3-gemma.html) confirms DSpark/DFlash/Eagle3 training pipeline and single-node GPU scope; speedups are author-reported, not reproduced."
 ---
 
 ## Overview

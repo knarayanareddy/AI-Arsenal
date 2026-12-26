@@ -32,9 +32,9 @@ integrates_with:
   - openai-agents-python
   - langchain-tool
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Strong voice-agent fit with simulation and human review; minimum monthly spend makes it a poor match for tiny or text-only prototypes.
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - You only need LLM trace debugging for a text app, because Coval is priced and designed around voice and chat agent evaluation.
   - You cannot commit to a $500/month plan after the trial, since there is no permanent free tier and the Growth plan is the entry paid level.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: coval.ai and coval.ai/pricing (7-day trial with card, Growth $500/mo, Enterprise from $4,500/mo, overage $0.25/simulation minute and $0.10/upload minute, API/CLI/MCP/skills, SOC 2/HIPAA/GDPR) and docs.coval.ai. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: coval.ai/pricing and docs.coval.ai; 7-day trial, Growth $500/mo, Enterprise from $4,500/mo, overage $0.25/simulation min, API/CLI/MCP, SOC 2/HIPAA/GDPR. Independent AI Industry Reviews: https://ai-industry-reviews.com/reviews/coval — scores 8.1/10. No hands-on test.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

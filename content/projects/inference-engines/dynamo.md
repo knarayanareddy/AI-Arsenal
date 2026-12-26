@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1220
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
 added_by: maintainer
 status: active
 id: dynamo
@@ -65,7 +62,10 @@ best_for:
 avoid_if:
   - You need a local runtime or a single inference server with minimal operational dependencies.
   - You cannot own Kubernetes/GPU operations, backend compatibility, and complex rollout recovery.
-enrichment_notes: Official repository, Apache-2.0 license, NVIDIA ownership, and same-day inference/performance activity were reviewed on 2026-07-12. Performance and production fit remain draft.
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 8,679 stars; pushed 2026-12-12) and The Register analysis (https://www.theregister.com/2025/03/23/nvidia_dynamo). Confirms distributed inference orchestration over vLLM/SGLang/TensorRT-LLM with KV-aware routing and disaggregated serving; performance claims are vendor-reported. No hands-on test."
 ---
 
 ## Overview

@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [verl, swe-bench-swe-bench, vllm, peft]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 574
 trending_score: 55
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: agent-lightning
@@ -52,7 +52,7 @@ ecosystem_role:
   - "A training layer that optimizes agents via RL and other methods without rewriting the agent's code."
 best_for: ["You have a working agent with tools and environments and you want to train it with RL, but cannot justify rewriting the agent to expose the training loop supervised fine-tuning frameworks expect.", "You are training a coding agent and want a reproducible reference pipeline, since the repository releases the full setup including data cleaning, reward-hacking prevention and training scripts alongside a reported SWE-bench Verified improvement on Qwen3.5-9B.", "Your rollouts are expensive or stateful and need isolation, because the rollout controller can run each agent as a Kubernetes Job rather than depending on an external sandbox service."]
 avoid_if: ["You are on a single GPU with no appetite for a full training stack, because installation drives uv plus a verl setup script and the documented example is a CUDA 13.0 machine.", "You are still relying on pre-1.0 behaviour, because v1.0 was a complete refactor and older releases live on a separate v0.x branch with different internals and configuration.", "You need a peer-reviewed result rather than a project self-report, because the headline improvement numbers come from the project's own benchmark run and have not been independently reproduced."]
-enrichment_notes: "Repository, MIT license, and 2026-04-29 activity verified via the GitHub API on 2026-07-12. Emerging area; expect setup effort to wire rewards and environments."
+enrichment_notes: "Reviewed 2026-12-26. Official: microsoft.github.io/agent-lightning docs and arXiv:2608.17528. Independent: Jacar review of Agent Lightning v1.0 (https://jacar.es/en/agent-lightning-microsoft-rl-agents) confirms proxy-based harness training; headline gains are not independently reproduced and setup cost remains."
 ---
 
 ## Overview

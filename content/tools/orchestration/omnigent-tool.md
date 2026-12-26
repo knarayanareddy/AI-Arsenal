@@ -18,8 +18,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-06'
-last_reviewed: '2026-11-06'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: Omnigent solves the agent lock-in problem by abstracting agent harnesses (Claude Code, Cursor, custom runtimes) behind a single unified governance and execution runtime.
 status: active
@@ -34,7 +35,8 @@ avoid_when:
 alternatives: [cursor]
 github_url: https://github.com/omnigent-ai/omnigent
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/omnigent-ai/omnigent checked: open-source meta-harness for Claude Code, Codex and other agents with shared sessions and policies. Independent: 9bests review https://www.9bests.com/blog/omnigent-review confirms multi-agent coordination, session persistence and alpha-stage friction; release cadence is high."
 corresponding_project_entry: omnigent
 ---
 

@@ -28,8 +28,9 @@ related_tips:
   - measure-retrieval-recall-before-answer-quality
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic reduce-hallucinations guidance recommends allowing the model to say it does not know when context is missing. Independent: Self-RAG (https://arxiv.org/abs/2310.11511) confirms explicit abstention improves factuality; UAEval4RAG (ACL 2025) shows abstention and hallucination rates must be measured together."
 ---
 
 ## What & Why

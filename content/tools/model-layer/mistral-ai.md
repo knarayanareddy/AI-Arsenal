@@ -36,9 +36,9 @@ integrates_with:
   - langchain-tool
   - llama-index
 added_date: '2026-12-26'
-last_reviewed: '2026-12-26'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Good fit when you want one API for text, OCR, audio, and embeddings with EU endpoint options; API access requires billing and there is no documented free tier."
 status: active
@@ -53,8 +53,8 @@ avoid_when:
   - "You need a free API tier to test; Mistral's quickstart requires an account on a plan with API access and a payment method."
   - "You want to self-host the same models under an open licence; that is a separate deployment path from this hosted API."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified mistral.ai/pricing, docs.mistral.ai pricing, inference quickstart, and API-key quickstart on 2026-12-26: model prices, OCR/audio/embedding rates, billing requirement, chat example. No API call."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: mistral.ai/pricing, docs.mistral.ai pricing and chat quickstart. Independent: The Continuity Layer inference API comparison (https://thecontinuitylayer.com/inference-apis/mistral-api) rates data handling, rate limits and retention. No API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---

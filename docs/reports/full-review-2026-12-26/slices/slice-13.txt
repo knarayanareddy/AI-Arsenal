@@ -1,0 +1,21 @@
+# slice-13 (no-notes, 20 files)
+content/tips-and-tricks/debugging-and-observability/prefer-id-references-over-copying.md
+content/tips-and-tricks/debugging-and-observability/read-a-sample-of-production-traces-every-week.md
+content/tips-and-tricks/debugging-and-observability/record-the-fully-rendered-prompt-sent-to-the-model.md
+content/tips-and-tricks/debugging-and-observability/replay-the-same-trace-with-one-variable-changed.md
+content/tips-and-tricks/debugging-and-observability/review-data-retention-for-prompts.md
+content/tips-and-tricks/debugging-and-observability/separate-model-errors-from-app-errors.md
+content/tips-and-tricks/debugging-and-observability/set-temperature-to-zero-when-reproducing-bugs.md
+content/tips-and-tricks/debugging-and-observability/store-prompt-version-in-every-trace.md
+content/tips-and-tricks/debugging-and-observability/trace-tool-inputs-and-outputs.md
+content/tips-and-tricks/debugging-and-observability/track-refusal-rates-as-a-regression-signal.md
+content/tips-and-tricks/evaluation/detect-context-truncation-in-tests.md
+content/tips-and-tricks/evaluation/evaluate-the-end-to-end-task-not-only-components.md
+content/tips-and-tricks/evaluation/log-judge-rationales-not-only-scores.md
+content/tips-and-tricks/evaluation/pair-every-eval-score-with-a-baseline.md
+content/tips-and-tricks/evaluation/prefer-pairwise-comparison-when-scoring-is-noisy.md
+content/tips-and-tricks/evaluation/report-confidence-intervals-on-eval-scores.md
+content/tips-and-tricks/evaluation/run-a-fast-eval-per-commit-and-a-full-eval-nightly.md
+content/tips-and-tricks/evaluation/run-evals-multiple-times-before-trusting-deltas.md
+content/tips-and-tricks/evaluation/run-prompt-injection-regression-tests.md
+content/tips-and-tricks/evaluation/sample-production-traffic-into-eval-sets.md

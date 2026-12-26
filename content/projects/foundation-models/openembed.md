@@ -39,12 +39,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (70 stars, pushed 2026-12-09, Apache-2.0 code, Python) and README: 0.8B/2B/4B/9B, 51M pairs from 109 datasets, weights CC BY-NC 4.0, transformers>=5.15, arXiv 2612.02432. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: UCSC-VLAA/OpenEmbed README and arXiv:2612.02432. Independent: AICassindra analysis (https://aicassindra.com/research/2026/12/03/openembed-open-multimodal-embeddings-51m-pairs-apache-code-noncommercial-weights.html) confirms 51M pairs, Apache-2.0 code and noncommercial CC BY-NC 4.0 weights. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -119,4 +119,4 @@ OpenEmbed sits beside BGE embeddings, Mistral Multimodal Embed, and WeMM-Embeddi
 - [Retrieval Colab demo](https://colab.research.google.com/github/UCSC-VLAA/OpenEmbed/blob/main/examples/retrieval_demo.ipynb)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

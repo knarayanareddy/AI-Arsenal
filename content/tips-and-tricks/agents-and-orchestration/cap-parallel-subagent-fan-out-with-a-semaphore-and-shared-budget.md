@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Anthropic multi-agent research article on 2026-12-26: early agents spawned 50 subagents for simple queries; 3–5 parallel subagents for research; multi-agent ~15x chat tokens. No run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Anthropic multi-agent article (https://www.anthropic.com/engineering/multi-agent-research-system) reports early 50-subagent fan-out, recommends 3-5 parallel subagents and ~15x chat tokens. Independent: Bigcircle guide (https://bigcircle.ai/guides/multi-agent-systems) confirms shared caps on workers, turns, calls and retries. No run."
 ---
 
 ## What & Why

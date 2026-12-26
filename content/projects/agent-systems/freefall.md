@@ -52,12 +52,12 @@ alternatives:
   - agent-desktop
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (43,539), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Claims about screen streaming, voice, and model routing come from the README; no hands-on desktop test was performed. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26. Official: README, commits feed and freefall.run (43,539 stars; MIT; last commit 2026-12-25). Independent: Hidden Logic Lab Linux test (https://www.hiddenlogiclab.com/reviews/freefall) found background mode issues; other reviews report slow or missed clicks. No hands-on desktop test.'
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

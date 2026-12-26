@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: [vllm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 2803
 trending_score: 55
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
 added_by: maintainer
 status: active
 id: vllm-omni
@@ -65,7 +62,10 @@ best_for:
 avoid_if:
   - You need the stable API and narrow dependency surface of a text-only inference server.
   - You cannot reproduce model-specific preprocessing, stage scheduling, or multimodal quality tests.
-enrichment_notes: Official repository, Apache-2.0 license, same-day activity, and recent quantization/streaming work were reviewed on 2026-07-11. Model/backend coverage remains draft.
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 8,332 stars; pushed 2026-12-12) and Satyajit source review (https://ai.satyajit.si/articles/vllm-omni-serving). Confirms any-to-any serving for thinker/talker, image, video and audio models; review notes benchmarks are mostly ablations against itself, not rival engines. No local run."
 ---
 
 ## Overview

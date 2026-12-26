@@ -1,0 +1,68 @@
+{
+  "slice": "07",
+  "checked": 22,
+  "fixed": [
+    {
+      "file": "content/research/evaluation-and-safety/zhang-2026-relgraph-judge.md",
+      "reason": "Replaced thin OpenAlex-only evidence with independent Grafy News coverage of RelGraph-Judge plus the verified OpenAlex record."
+    },
+    {
+      "file": "content/research/inference-and-efficiency/kumar-2026-speculative-speculative-decoding.md",
+      "reason": "Added live Hugging Face Papers page alongside the verified OpenAlex citation record."
+    },
+    {
+      "file": "content/research/inference-and-efficiency/shazeer-2019-mqa.md",
+      "reason": "Removed the inaccurate claim that the OpenAlex title matches exactly; noted the entry's descriptive (Multi-Query Attention) suffix. Citation count 1,209 verified."
+    },
+    {
+      "file": "content/research/inference-and-efficiency/xu-2025-butterflyquant.md",
+      "reason": "Replaced thin OpenAlex-only evidence with independent Emergent Mind analysis of ButterflyQuant's rotations and 2-bit results plus the verified OpenAlex record."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/an-2026-repeatmem.md",
+      "reason": "Removed trailing period that made the GitHub code URL fail link checking; added live Hugging Face Papers page."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/du-2026-a-rag.md",
+      "reason": "Removed trailing period that made the GitHub code URL fail link checking; added live Hugging Face Papers page."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/hu-2026-memoryagentbench.md",
+      "reason": "Added live Hugging Face Papers page; ICLR 2026 venue and 490 citations verified via OpenAlex."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/loison-2026-vidore-v3.md",
+      "reason": "Added live Hugging Face Papers page; ACL 2026 venue and 88 citations verified via OpenAlex."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/yang-2026-mag.md",
+      "reason": "Added live Hugging Face Papers page; code repository and 0 citations verified."
+    },
+    {
+      "file": "content/research/surveys/jiang-2026-agentic-memory-anatomy.md",
+      "reason": "Added live Hugging Face Papers page alongside the verified OpenAlex citation record."
+    },
+    {
+      "file": "content/research/training-and-alignment/lai-2026-rft-forgetting.md",
+      "reason": "Added live Hugging Face Papers page; ICML 2026 venue and 72 citations verified via OpenAlex."
+    },
+    {
+      "file": "content/research/training-and-alignment/liu-2026-gdpo.md",
+      "reason": "Added live Hugging Face Papers page; ICML 2026 venue and 292 citations verified via OpenAlex."
+    },
+    {
+      "file": "content/research/training-and-alignment/shao-2024-deepseekmath.md",
+      "reason": "Moved citation count before the OpenAlex URL and removed trailing comma from the URL; verified 14,906 citations and live Hugging Face Papers page."
+    },
+    {
+      "file": "content/research/training-and-alignment/xia-2026-skillrl.md",
+      "reason": "Added live Hugging Face Papers page and tightened NeurIPS 2026 note; 450 citations and code repository verified."
+    },
+    {
+      "file": "content/research/weekly-arxiv-picks.md",
+      "reason": "Replaced generic Papers with Code homepage as the independent source with the specific Mnzes guide on keeping up with AI research; updated the matching Resources link."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "All 22 arXiv IDs and titles matched the live arXiv API; all OpenAlex IDs, titles, and claimed citation counts matched the live OpenAlex API; all cited URLs returned 200 except the two code URLs whose trailing periods were fixed. Seven historical/well-cited entries needed no changes (ResNet, GPT-4, Llama 2, FlashAttention-2, DPR, Sentence-BERT, RLHF). Pattern: recent papers often had only an OpenAlex index record as the independent source, and several notes put punctuation directly after URLs. Added live Hugging Face Papers pages where they exist, plus specific independent news/analysis pages for the two papers without Hugging Face pages."
+}

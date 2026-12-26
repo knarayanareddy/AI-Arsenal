@@ -10,10 +10,11 @@ tags:
   - code-gen
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Agent Skills announcement and spec (https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills, https://agentskills.io/). Independent: community skill repositories listed on the ecosystem page checked live. SKILL.md layout, progressive disclosure and authoring rules confirmed; no hands-on test."
+enrichment_status: reviewed
 ---
 
 ## Overview
@@ -92,4 +93,4 @@ Minimal skill layout:
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

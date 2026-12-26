@@ -28,8 +28,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2612.36181 on 2026-12-26 (title, authors, abstract). arXiv preprint; single author; no code link on arXiv page. Abstract-level check only.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2612.36181 abs/HTML. Independent: OpenAlex https://openalex.org/W7254016184 (0 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

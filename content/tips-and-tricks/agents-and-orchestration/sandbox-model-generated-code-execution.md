@@ -30,8 +30,9 @@ related_tips:
   - allowlist-tools-per-agent-role
 added_date: "2026-07-09"
 added_by: maintainer
-last_reviewed: "2026-07-09"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked OWASP LLM01 (https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and arXiv:2506.08837 on prompt-injection defenses; confirm untrusted model code needs isolation, no ambient secrets, and egress deny. Community-reported limitation confirmed; no named incident."
 ---
 
 ## What & Why
@@ -61,4 +62,4 @@ Run each execution in a fresh, disposable sandbox (gVisor, a microVM, or a harde
 
 ## Verification
 
-Community-reported: sandboxing untrusted code is long-established practice, and applying it to model-generated code is standard code-interpreter/coding-agent security guidance (reflected in how hosted code-execution products isolate runs). Not tied to a specific named incident here, so flagged `enrichment_status: draft`.
+Community-reported: sandboxing untrusted code is long-established practice, and applying it to model-generated code is standard code-interpreter/coding-agent security guidance (reflected in how hosted code-execution products isolate runs). Reviewed 2026-12-26 against OWASP LLM01 and prompt-injection research; no named incident.

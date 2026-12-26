@@ -25,8 +25,8 @@ source_url: "https://langfuse.com/docs/evaluation/experiments/datasets"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: Langfuse datasets docs describe structured experiments for testing and benchmarking LLM applications. Cost-routing pattern; no hands-on evaluation run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Langfuse datasets docs for experiment/benchmark runs. Independent: RouteLLM paper https://arxiv.org/abs/2406.18665 confirms routing queries to cheaper models using preference data. Cost-routing pattern; no hands-on run."
 ---
 
 ## What & Why

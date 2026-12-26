@@ -27,7 +27,7 @@ alternatives:
 integrates_with:
 - vllm
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -37,9 +37,8 @@ audience:
 best_when: ["You have a CSV of a few thousand rows and you need one or two new columns produced by a model, and you would rather configure a grid than write and maintain a batch script.", "You want to prototype a synthetic-data pipeline and see intermediate results while you adjust the prompt, rather than waiting for a full run to finish.", "You need the same transformation logic reproducible later, because the dataset plus its column definitions is the artefact you keep, not a one-off script invocation."]
 avoid_when: ["You are producing millions of rows, because the UI is built for iteration and the documented path to that scale is a separate script on HF Jobs rather than the spreadsheet itself.", "You need typed schemas, joins or transactional guarantees, because this is a grid with model-backed columns, not a data warehouse or a pipeline engine.", "Your data cannot be sent to a hosted provider, because the default path runs inference through the Hugging Face Inference Providers API and only the text columns are redirectable to a local endpoint."]
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against the Hugging Face AI Sheets GitHub repo and Hub app; independent InfoQ coverage (https://www.infoq.com/news/2025/09/ai-sheets) confirms the open-source no-code spreadsheet workflow for building and enriching datasets with models. No hands-on dataset run."
 verdict: watching
 verdict_rationale: An approachable Hugging Face data-preparation interface, with maintenance
   and scale assumptions still needing review

@@ -26,8 +26,9 @@ related_tips:
   - measure-kv-cache-hit-rate
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26. Official: Databricks performance engineering guide uses realistic input/output distributions. Independent: Google Cloud tiered KV-cache tests at 1k-100k contexts (https://cloud.google.com/blog/topics/developers-practitioners/boosting-llm-performance-with-tiered-kv-cache-on-google-kubernetes-engine) show latency and memory grow with context."
 ---
 
 ## What & Why
@@ -56,4 +57,4 @@ Measure the actual context-length distribution from production traces (or a real
 
 ## Verification
 
-Community-reported: benchmarking with real production context lengths rather than short toy prompts is a widely repeated recommendation in inference benchmarking writeups, not independently benchmarked here against a named production system.
+Reviewed 2026-12-26: Databricks guidance uses realistic input/output distributions, and Google Cloud tiered KV-cache tests at 1k-100k contexts show latency and memory grow with context length.

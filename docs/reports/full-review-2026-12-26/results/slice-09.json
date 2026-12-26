@@ -1,0 +1,7 @@
+{
+  "slice": "09",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 entries reviewed and promoted. Research papers checked against arXiv/OpenAlex records and Hugging Face Papers; citation_count_approx refreshed from OpenAlex for 7 papers (liang 4, meng 1498, schulman 44894, shao 14906, wei 6338, yang 1529, yuan 1400). Updated qwen25-math body to remove stale draft-status rationale. 12 skills/guide pages checked against Anthropic, OpenAI, OpenTelemetry, Langfuse, Papers with Code, and arXiv sources; review notes added within schema caps. All added URLs returned HTTP 200; no hands-on tests claimed."
+}

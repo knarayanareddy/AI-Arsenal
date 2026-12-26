@@ -25,8 +25,8 @@ source_url: "https://www.anthropic.com/engineering/effective-context-engineering
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: Anthropic context-engineering post describes compaction as summarizing history near the context limit and reinitializing with the summary. Pattern; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic context-engineering post (compaction near context limit). Independent: MemGPT paper https://arxiv.org/abs/2310.08560 confirms recursive summarization and tiered memory for older turns. Pattern; no hands-on test."
 ---
 
 ## What & Why

@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [mini-swe-agent, opencode, deepseek-harness]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, project page and arXiv 2612.02442; GitHub metadata via ungh.cc: 14,729 stars, MIT, push 2026-12-26, Python. Benchmark numbers are author-reported; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README, project page, arXiv 2612.02442 and ungh.cc (14,729 stars; MIT; push 2026-12-26). Independent: Orange Tomato analysis (https://orange-tomato.com/articles/freehand-least-deciding-harness) notes author-run benchmark gains and reversals on cheaper models. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

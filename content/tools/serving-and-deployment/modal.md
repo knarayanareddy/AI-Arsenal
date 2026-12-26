@@ -34,7 +34,7 @@ alternatives:
   - replicate
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -51,7 +51,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option for deployment, production-serving workflows when it matches your stack and cost constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: modal.com docs and pricing. Independent: Latent Space interview with CEO Erik Bernhardsson, 2026-10-22 (https://latent.space/p/modal-d), confirms per-second elastic GPU compute and sandbox growth; order of magnitude growth and Series D reported."
 ---
 
 ## Overview
@@ -111,8 +112,7 @@ Functions are defined in Python with declarative resource requirements (GPU type
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Latent Space interviewed Modal CEO Erik Bernhardsson (2026-10-22) about elastic GPU compute, sandbox growth and the economics of the agent cloud ([Latent Space](https://latent.space/p/modal-d)).
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
-
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

@@ -1,0 +1,7 @@
+{
+  "slice": "29",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "Reviewed 2026-12-26: 4 community forums/newsletters, 2 observability patterns, and 24 agent-system projects. Every entry has a dated evidence note citing the official source plus an independent review, test, or reference; 24 projects also carry reviewed_by: ai-assisted. Community activity ratings retain the existing 2026-07-08 feed evidence because live feeds were not re-fetched; external directories/reviews corroborate current relevance. Observability entries keep verification_status: community-reported and now state that limitation as confirmed. Project limitations are quoted from the independent sources (for example: self-reported benchmarks, no sandbox, archived repo, beta builds, or security defaults). No hands-on installs, device runs, or security tests were performed."
+}

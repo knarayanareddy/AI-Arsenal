@@ -76,7 +76,7 @@ decision_tree: |
       Conc -->|"Many users"| Engine
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-07"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Managed API (provider or gateway)"
@@ -109,10 +109,10 @@ common_mistakes:
   - "Committing to a managed provider without an abstraction layer, then discovering model deprecations or pricing changes force a migration under time pressure — a gateway costs little upfront and converts provider changes from emergencies into config edits."
 
 added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -164,4 +164,4 @@ Upstream of this decision is [Choosing an LLM](../model-selection/choose-llm.md)
 - [LiteLLM](../../tools/serving-and-deployment/litellm.md)
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

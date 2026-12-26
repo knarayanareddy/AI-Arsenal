@@ -21,7 +21,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-10-27'
-last_reviewed: '2026-10-27'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: best-in-class
 verdict_rationale: LangChain is the industry-standard orchestration framework for Python and TypeScript LLM engineering.
@@ -35,7 +35,9 @@ avoid_when:
   - You are building lightweight microservices with simple single-prompt completions where raw API calls or minimal wrappers avoid unnecessary abstraction overhead.
 github_url: https://github.com/langchain-ai/langchain
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: langchain-ai/langchain repo/docs. Independent: Drydock comparison (https://drydock.si/guides/langchain-vs-langgraph) confirms LangChain create_agent loop runs on LangGraph, MIT license, and is higher-level than StateGraph. Broad integration layer."
 corresponding_project_entry: langchain
 ---
 

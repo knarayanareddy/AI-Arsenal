@@ -20,7 +20,7 @@ github_url: null
 alternatives: [ray-serve, modal, skypilot, baseten]
 integrates_with: [ray-serve]
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -32,8 +32,8 @@ avoid_when:
   - Your serving need is a single model behind an endpoint — a lighter serving tool (Modal, Baseten, a single vLLM box) is simpler and cheaper than a Ray platform
   - You want to avoid the Ray programming model entirely, or need a fully self-hosted stack (Ray itself is open source; the Anyscale platform is not)
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Anyscale is the commercial managed platform from the team behind the open-source Ray project (ray-serve is cataloged separately). The platform is closed; Ray is Apache-2.0. Trial-credit terms are directional — confirm on the pricing page.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: anyscale.com and docs; managed closed platform built by Ray creators, Ray Apache-2.0. Independent: Review Galore review (https://reviewgalore.com/reviews/anyscale-platform) scored 6.5/10 and noted usage-based GPU costs and unpublished free limits. No hands-on run."
 verdict: solid-choice
 verdict_rationale: The natural managed home for teams standardized on Ray for distributed AI, but overkill for single-model serving where lighter platforms win
 status: active

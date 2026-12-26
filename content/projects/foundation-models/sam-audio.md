@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 216
 trending_score: 32
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: sam-audio
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You cannot obtain gated HF checkpoints or run a CUDA-compatible GPU"
   - "You need guaranteed music mastering quality without human review"
-enrichment_notes: "The README requires authenticated access to gated Hugging Face checkpoints and recommends a CUDA GPU; the SAM-Audio and Judge licenses are represented as Other. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: Meta SAM Audio blog and GitHub README (gated HF checkpoints, CUDA GPU, SAM-Audio/Judge licences). Independent: The Register (https://www.theregister.com/2025/12/16/meta_sam_ai_audio) confirms text, span and visual prompts and notes limits on similar sounds. No hands-on run."
 ---
 
 ## Overview

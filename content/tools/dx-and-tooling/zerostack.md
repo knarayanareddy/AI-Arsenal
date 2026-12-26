@@ -19,8 +19,9 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-11'
-last_reviewed: '2026-11-11'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: Zerostack presents a compelling Rust-native alternative to heavy Node.js or Python-based terminal agents like Claude Code.
 status: active
@@ -34,7 +35,8 @@ avoid_when:
 alternatives: [claude-code, langchain-tool, autogen, openhands]
 github_url: https://github.com/gi-dellav/zerostack
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official zerostack repo and docs checked (Rust coding agent, provider support, permissions, worktrees). Independent Hlido review (https://hlido.eu/reviews/gi-dellav-zerostack) scored 70/100: strong low-memory Rust design, but earlier-stage and 3 of 5 public claims failed."
 ---
 
 ## Overview

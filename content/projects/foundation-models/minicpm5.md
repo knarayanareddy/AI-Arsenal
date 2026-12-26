@@ -41,12 +41,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (12,228 stars, pushed 2026-12-14, Apache-2.0, Python) and README: 15B-A2.5B MoE (28 layers, 160 experts), 2B/1B dense, SALA hybrid; vLLM/SGLang/llama.cpp commands. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenBMB/MiniCPM README. Independent: Artificial Analysis article (https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters) scored 15B-A2.5B at 11 on its Intelligence Index. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -114,4 +114,4 @@ MiniCPM5 belongs beside MiniCPM-V, Qwen2.5, and Gemma 3 in the foundation-model 
 - [MiniCPM-SALA weights](https://huggingface.co/openbmb/MiniCPM-SALA)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

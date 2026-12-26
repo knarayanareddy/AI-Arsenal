@@ -26,8 +26,9 @@ related_tips:
   - use-metadata-filters-before-similarity-search
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Qdrant hybrid-search docs (https://qdrant.tech/documentation/concepts/hybrid-queries/). Independent: BEIR benchmark (https://arxiv.org/abs/2104.08663) confirms sparse and dense retrieval are complementary; hybrid fusion improves recall on exact-term queries, while naive concatenation needs a fusion method."
 ---
 
 ## What & Why
@@ -56,4 +57,4 @@ Run both a dense vector search and a sparse BM25/keyword search against the same
 
 ## Verification
 
-Community-reported: dense-plus-sparse hybrid retrieval for exact-term-sensitive queries is a commonly discussed pattern in RAG tuning writeups, though this entry has not yet been independently verified against a named production system — flagged `enrichment_status: draft` pending stronger evidence.
+Community-reported: dense-plus-sparse hybrid retrieval for exact-term-sensitive queries is a common pattern in RAG tuning writeups; reviewed 2026-12-26 against BEIR and Qdrant hybrid-search documentation, with no named production deployment tested here.

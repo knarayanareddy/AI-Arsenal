@@ -20,7 +20,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-07'
-last_reviewed: '2026-11-07'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: Oumi simplifies the fragmented open-weights LLM/VLM lifecycle by presenting unified YAML schemas for SFT, preference alignment (DPO, GRPO), evaluation, and inference across local and multi-cloud…
@@ -36,7 +36,9 @@ avoid_when:
   - Relying entirely on closed-source SaaS APIs (e.g., OpenAI, Anthropic) without custom fine-tuning or needing a minimal zero-dependency script for raw PyTorch experiments.
 github_url: https://github.com/oumi-ai/oumi
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official: oumi-ai/oumi repo (YAML recipes, SFT/DPO/GRPO, evaluation, inference, vLLM). Independent: Archestack comparison (https://archestack.com/best-of-ai/compare/oumi-vs-trl) confirms lifecycle scope and Apache-2.0. Still beta; abstraction and upstream dependency limits confirmed."
 corresponding_project_entry: oumi
 ---
 

@@ -20,9 +20,9 @@ github_url: "https://github.com/protectai/llm-guard"
 alternatives: [nemo-guardrails, guardrails-ai, rebuff]
 integrates_with: [langchain]
 added_date: "2026-07-08"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 phase: evaluation-and-observability
 audience: [production]
 best_when:
@@ -35,7 +35,8 @@ version_tracked: null
 verdict: use-with-caution
 verdict_rationale: "A well-structured scanner library whose catalogue is now frozen; keep it for the architecture, and do not rely on it alone against current injection patterns"
 status: archived
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official protectai/llm-guard repo and docs checked; repo archived 2026-07-09 and Hugging Face models are no longer maintained. Independent StationX review (https://app.stationx.net/articles/llm-guard) reports archive flag 9 July 2026, last release 0.3.16 (May 2025), MIT, and unmaintained models. Treat as reference, not a primary security layer."
 ---
 
 > **TL;DR:** LLM Guard is the catalogued option for the security-and-guardrails job. The capability is documented; the false-positive rate on your own traffic is not, so measure it before routing production input through it. Read Strengths and Limitations together — this entry states what it claims to do and what depending on it would commit you to operating.

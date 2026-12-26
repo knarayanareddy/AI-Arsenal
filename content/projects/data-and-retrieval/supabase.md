@@ -38,12 +38,12 @@ downstream_consumers: []
 alternatives: [pgvector]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Stub added 2026-07-06 to resolve a dangling 'alternatives' reference from content/projects/agent-systems/insforge.md. Full evaluation pending human review."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official docs/repo and independent Devshot review (https://devshot.co/reviews/supabase-review), confirming Postgres backend with auth, storage, realtime and edge functions; free-tier limits and paid overage terms are documented.'
 added_date: "2026-07-06"
-last_reviewed: "2026-07-06"
+last_reviewed: '2026-12-26'
 added_by: maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -51,7 +51,7 @@ status: active
 
 ## Overview
 
-Supabase is an open-source backend platform built around Postgres, providing authentication, storage, realtime subscriptions, and edge functions. This is a **stub entry** added to resolve a dangling cross-reference; it has not yet been fully evaluated against the Arsenal's review rubric.
+Supabase is an open-source backend platform built around Postgres, providing authentication, storage, realtime subscriptions, and edge functions. This entry was reviewed on 2026-12-26 against the official docs and repository plus an independent review.
 
 ## Why it's in the Arsenal
 
@@ -104,4 +104,4 @@ Serves as a reference persistence/platform option for agent-system and data-and-
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer — stub entry; full evaluation pending.*
+*Last reviewed: 2026-12-26 — enrichment_status: reviewed*

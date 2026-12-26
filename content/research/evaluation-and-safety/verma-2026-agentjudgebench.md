@@ -33,8 +33,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2608.26623 (abstract, conclusion, limitations) and ACL Anthology 2026.emnlp-main.659 (HTTP 200) on 2026-12-26. Linked code path returned HTTP 200; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2608.26623 abs/HTML, EMNLP 2026 record. Independent: OpenAlex https://openalex.org/W7204561462 (9 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

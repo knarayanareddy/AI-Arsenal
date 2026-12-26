@@ -41,12 +41,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (606 stars, pushed 2026-12-23, GPL-3.0, repo language HTML) and README: 75 languages, INT4 30-38 MiB, ~48x realtime on Galaxy Z Fold7, ~155x on Apple M5 Pro, WebAssembly; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (606 stars, pushed 2026-12-23, GPL-3.0), README: 75 languages, INT4 30-38 MiB, WebAssembly. Independent: Mictoo 37-recording benchmark (https://mictoo.com/blog/tinyasr-vs-whisper) found near Whisper large-v3 on clear speech but weaker for English/German/Spanish/French. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -110,4 +110,4 @@ TinyASR sits beside Whisper, SenseVoice, and Omnilingual ASR in the voice founda
 - [Full benchmark table](https://dkaraush.github.io/tinyasr/benchmark.html)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

@@ -32,7 +32,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: PaaS with a free Sandbox, GPU workloads, databases and BYOC; good for a Heroku-like workflow with container and GPU control, though it is infrastructure rather than an inference specialist.
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - You need a free plan with no payment method on file; Northflank requires a valid payment method to prevent abuse.
   - You need a dedicated LLM serving platform with GPU cold-start tuning and per-request inference APIs; Northflank is general compute and containers.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: northflank.com/pricing and northflank.com/docs. Sandbox free: 2 services, 2 jobs, 1 DB, up to $20/mo resources, payment method required; pay as you go from $0.01667/vCPU-hour; Enterprise custom. Docs cover containers, jobs, databases, GPUs, BYOC, Cloud Harnesses, preview environments and Platform SDK. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: northflank.com/pricing and docs. Independent: RankAgents Northflank review (https://rankagents.app/blog/northflank-review) confirms microVM sandboxes and own-cloud option, and notes the October 2026 secret-exposure breach and sparse AI data terms. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -118,4 +118,4 @@ Create an account and add a payment method for the Sandbox. Create a project, li
 
 ## Buzz & Reception
 
-Northflank publishes a free Sandbox and customer case studies on its site; no independent benchmark was verified for this draft on 2026-12-26.
+Northflank publishes a free Sandbox and customer case studies; RankAgents' independent review confirms microVM sandboxes and notes the October 2026 secret-exposure breach. No hands-on test was run here.

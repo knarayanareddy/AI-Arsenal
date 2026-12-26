@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [langgraph]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: 'reviewed'
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 134
 trending_score: 26
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: trpc-agent-go
@@ -52,7 +52,7 @@ ecosystem_role:
   - "Go alternative to Python agent frameworks, spanning graph orchestration, protocols, evaluation, and observability"
 best_for: ["You run a Go service and want agent capability inside it, with streaming runners and context cancellation that fit your existing concurrency model.", "You need a graph runtime in Go with multi-conditional routing, because GraphAgent is positioned as the Go equivalent of LangGraph.", "You want agent-to-agent interoperability and a frontend protocol already wired, since A2A, AG-UI and MCP support are in the stack rather than add-ons."]
 avoid_if: ["Your agent ecosystem is Python, because the ecosystem of retrievers, tools and tutorials in this space is overwhelmingly Python-first.", "You need the newest framework features on day one, because at roughly 1.8k stars the surface is still consolidating.", "You need to pin prompt-cache savings in your budget, because the caching claim is about a specific automatic behaviour you should measure rather than trust."]
-enrichment_notes: "Apache-2.0 framework with broad, fast-moving features; interoperability and persistence require validation. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: trpc-group/trpc-agent-go README/docs; Go-native agents, graph workflows, tools, sessions, MCP/A2A/AG-UI and OpenTelemetry confirmed. Independent: golang-agents.com comparison (https://golang-agents.com/ecosystem/go-agent-frameworks) confirms framework behavior vs ADK/Eino/Genkit. Apache-2.0; no hands-on test; fast-moving API."
 ---
 
 ## Overview

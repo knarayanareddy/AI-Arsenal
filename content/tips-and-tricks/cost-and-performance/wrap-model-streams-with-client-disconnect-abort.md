@@ -25,8 +25,8 @@ source_url: "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: MDN AbortController docs describe cancelling asynchronous operations via an AbortSignal. Client-disconnect propagation pattern; no hands-on provider test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: MDN AbortController docs. Independent: Samuel Faj guide https://www.samuelfaj.com/en/blog/cancel-llm-request-client-disconnect confirms forwarding client disconnect to the upstream LLM request via AbortController. No hands-on provider test."
 ---
 
 ## What & Why

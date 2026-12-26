@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [autogen, crewai, langgraph]
 integrates_with: []
 corresponding_tool_entry: praisonai-tool
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 1720
 trending_score: 55
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: praisonai
@@ -63,7 +63,7 @@ best_for:
 avoid_if:
   - "You need a hardened, single-vendor supported platform with SLAs rather than a fast-moving open framework."
   - "Your task is a single deterministic call where an agent framework adds needless indirection."
-enrichment_notes: "Official repository, MIT license, and same-day 2026-07-12 activity were reviewed on 2026-07-12. Autonomy and self-improvement claims remain draft."
+enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs (MIT, Python). Independent: AI Frontier Post hands-on (https://aifrontierpost.com/articles/praisonai-offline-ai-agents-tutorial) confirms offline Ollama teams, AgentFlow routing and custom-tool limits in 4.9.0. No hands-on test here."
 ---
 
 ## Overview

@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 95
 trending_score: 23
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
 added_by: maintainer
 status: active
 id: mllm
@@ -64,7 +61,10 @@ best_for:
 avoid_if:
   - You need a broad hosted model API or a mature server-side multimodal platform.
   - You cannot own native build, memory, delegate, and device-specific performance debugging.
-enrichment_notes: Official repository, MIT license, C++ scope, and 2026-06-26 activity were reviewed on 2026-07-11. Model coverage and device performance remain draft.
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (MIT C++; 1,654 stars; pushed 2026-12-04) and arXiv:2507.08505 OnePlus 13R case study (https://arxiv.org/html/2507.08505v1). Confirms mobile multimodal inference focus (Arm CPU, OpenCL, Qualcomm/Ascend NPU) and independent benchmark coverage; V1 migration and backend limits noted. No local run."
 ---
 
 ## Overview

@@ -20,9 +20,9 @@ github_url: "https://github.com/corsairdev/corsair"
 alternatives: []
 integrates_with: []
 added_date: "2026-10-03"
-last_reviewed: "2026-10-03"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Puts user-delegated OAuth and response shaping in one place instead of in every agent, which is the part teams most often get wrong; beta, so integration breadth is thin"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "The agent only touches internal systems where a service credential covers every call and no per-user consent exists"
   - "You need a large catalogue of pre-built connectors today rather than the ability to write one"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Design described from the repository and documentation; the OAuth lifecycle was not exercised against a live provider for this entry."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/corsairdev/corsair and docs.corsair.dev. Apache-2.0; OAuth, token refresh, webhooks, multi-tenant credentials, approval gate. Independent: Fervor AI analysis (https://fervorai.dev/articles/corsair-approval-gate-is-a-database-row). OAuth lifecycle was not exercised against a live provider."
 buzz_sources: []
 ---
 
@@ -103,4 +103,4 @@ Deploy it as an internal service behind the same authentication as your other AP
 
 ## Buzz & Reception
 
-Reception is inferred from repository activity; no independent production deployment is recorded here, and the beta label means the provider catalogue is still being built out. The property to verify before adopting is how the gateway behaves when refresh fails mid-session.
+Fervor AI analysed the approval-gate mechanism and its database-backed permissions on 2026-08-12 (https://fervorai.dev/articles/corsair-approval-gate-is-a-database-row). No independent production deployment is recorded here, and the beta label means the provider catalogue is still being built out. The property to verify before adopting is how the gateway behaves when refresh fails mid-session.

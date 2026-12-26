@@ -38,10 +38,10 @@ downstream_consumers: []
 alternatives: [deepseek-v3-r1, qwen-2-5]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Star count (10,889), primary language, license, and last commit (2026-01-21) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: MoonshotAI/Kimi-K2 README and platform.kimi.ai. Independent: ASAP Drew review (https://www.asapdrew.com/p/kimi-k2-review) and BenchLM (https://benchlm.ai/models/kimi-k2) confirm benchmark scores while noting confident hallucinations. No hands-on run."
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/MoonshotAI/Kimi-K2", "date": "2026-07-08", "description": "10,889 stars on GitHub as of 2026-07-08 (GitHub API)"}]
@@ -102,4 +102,4 @@ As a foundation-model entry this documents Kimi K2's open weights and agentic-fi
 - [Documentation](https://platform.kimi.ai/docs/overview)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer — enrichment_status: draft (10,889 stars, last commit 2026-01-21, verified via GitHub API on 2026-07-08)*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

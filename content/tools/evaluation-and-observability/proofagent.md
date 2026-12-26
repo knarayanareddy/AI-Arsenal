@@ -6,10 +6,10 @@ job:
   - evaluation
   - security-and-guardrails
   - monitoring
-description: "Agent guardrails and multi-turn adversarial evaluation platform with an open-source testing harness"
-url: "https://www.proofagent.ai/"
+description: Agent guardrails and multi-turn adversarial evaluation platform with an open-source testing harness
+url: https://www.proofagent.ai/
 cost_model: freemium
-pricing_detail: "Free: 1,000 guardrail calls and 10 agent evaluations per month; credit packs $19, $79, or $269; Enterprise with VPC or on-prem deployment custom-priced."
+pricing_detail: 'Free: 1,000 guardrail calls and 10 agent evaluations per month; credit packs $19, $79, or $269; Enterprise with VPC or on-prem deployment custom-priced.'
 tags:
   - agents
   - evaluation
@@ -17,14 +17,14 @@ tags:
   - security
   - monitoring
 free_tier: true
-free_tier_limits: "Every account gets 1,000 guardrail calls and 10 agent evaluations per month free; credit packs add more capacity."
+free_tier_limits: Every account gets 1,000 guardrail calls and 10 agent evaluations per month free; credit packs add more capacity.
 maturity: beta
 stack:
   - python
 self_hostable: true
 open_source: false
-source_url: "https://www.proofagent.ai/harness"
-docs_url: "https://www.proofagent.ai/platform"
+source_url: https://www.proofagent.ai/harness
+docs_url: https://www.proofagent.ai/platform
 github_url: null
 alternatives:
   - promptarmor
@@ -32,27 +32,27 @@ alternatives:
   - giskard
   - pyrit
 integrates_with: []
-added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+added_date: '2026-12-26'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
-verdict_rationale: "Multi-turn adversarial testing is a real gap for agent teams, and the harness is open source; the hosted governance layer is new and most enterprise controls need a sales conversation."
+verdict_rationale: Multi-turn adversarial testing is a real gap for agent teams, and the harness is open source; the hosted governance layer is new and most enterprise controls need a sales conversation.
 status: active
 phase: evaluation-and-observability
 audience:
   - production
   - research
 best_when:
-  - "You need multi-turn adversarial tests that sustain pressure across five to seven turns rather than single-shot injection prompts."
-  - "You want an open-source harness you can run locally with your own model keys while evaluating an agent callable."
-  - "You need release sign-off records, scheduled re-tests, and guardrail policies across multiple agents and may deploy in a VPC."
+  - You need multi-turn adversarial tests that sustain pressure across five to seven turns rather than single-shot injection prompts.
+  - You want an open-source harness you can run locally with your own model keys while evaluating an agent callable.
+  - You need release sign-off records, scheduled re-tests, and guardrail policies across multiple agents and may deploy in a VPC.
 avoid_when:
-  - "You only need static content moderation, because this platform is built around agent behaviour and tool misuse over turns."
-  - "You need a fully open-source governance platform; the platform and Nano model are proprietary, with only the harness and standard open."
+  - You only need static content moderation, because this platform is built around agent behaviour and tool misuse over turns.
+  - You need a fully open-source governance platform; the platform and Nano model are proprietary, with only the harness and standard open.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched proofagent.ai/pricing, /harness and /platform on 2026-12-26. Free 1,000 guardrail calls and 10 evals/mo; packs $19/$79/$269; harness Apache-2.0 with 183 traps; Nano proprietary. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: proofagent.ai/pricing, /harness and /platform; free 1,000 guardrail calls and 10 evals/mo, packs $19/$79/$269, Apache-2.0 harness with 183 traps. Independent RockB harness comparison: https://baeseokjae.github.io/posts/open-source-agent-eval-harness-comparison-2026 — ProofAgent evaluation. No hands-on test.'
 corresponding_project_entry: null
 ---
 

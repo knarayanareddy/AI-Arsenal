@@ -42,8 +42,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmmu, mmt-bench, chartqa, mathvista]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the MEGA-Bench project page, GitHub README, Hugging Face dataset card and leaderboard Space, arXiv:2410.10563, and ICLR 2025 paper. Checked dataset, leaderboard, and code URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: MEGA-Bench project page, GitHub README, Hugging Face dataset card and leaderboard Space, arXiv:2410.10563 and ICLR 2025 paper; dataset/leaderboard/code URLs confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mega-bench). No hands-on run."
 tags: [evaluation, multimodal, vision, reasoning, benchmark]
 ---
 

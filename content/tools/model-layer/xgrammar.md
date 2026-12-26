@@ -34,9 +34,9 @@ integrates_with:
   - sglang-tool
   - mlc-llm
 added_date: '2026-12-26'
-last_reviewed: '2026-12-26'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: "Strong constrained-decoding backend for serving stacks that need JSON schema, EBNF, and tool-call structures without extra model retries."
 status: active
@@ -51,8 +51,8 @@ avoid_when:
   - "You only make low-volume calls through a hosted API that already handles structured output; adding a separate grammar library is unnecessary."
   - "Your target inference engine or hardware is unsupported; check the engine integration and installation docs before committing."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified xgrammar.mlc.ai docs (version 0.2.9), GitHub repo/LICENSE (Apache-2.0), and ungh.cc stats on 2026-12-26 (2,066 stars, push 2026-12-17). Features from docs navigation; no build or decode test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: xgrammar.mlc.ai docs (v0.2.9), GitHub repo/LICENSE, ungh.cc stats (2,066 stars, push 2026-12-17). Independent: Dreaming Press comparison (https://www.dreaming.press/posts/outlines-vs-xgrammar-vs-llguidance.html) and SqueezeBits benchmark cover XGrammar masking and throughput. No build or decode test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

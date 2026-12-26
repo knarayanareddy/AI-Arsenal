@@ -10,10 +10,11 @@ tags:
   - efficiency
 related_entries: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: BPE subword paper (https://arxiv.org/abs/1508.07909). Independent reference: Hugging Face tokenizer summary (https://huggingface.co/docs/transformers/tokenizer_summary). Confirmed token budgets, multilingual and byte-level behavior, and tokenizer differences; no vendor tokenizer benchmark run."
 ---
 
 ## Overview
@@ -90,4 +91,4 @@ A tokenizer is a lookup built from a fixed vocabulary learned over a training co
 Skills pages are evergreen and should be reviewed quarterly as tools, model families, and best practices change.
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

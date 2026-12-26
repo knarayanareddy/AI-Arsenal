@@ -25,8 +25,8 @@ source_url: "https://opentelemetry.io/docs/concepts/signals/traces/"
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: OpenTelemetry traces docs describe traces as trees of parent and child spans. Instrumentation pattern; no hands-on retry test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenTelemetry traces docs (parent/child spans). Independent: CNCF blog https://www.cncf.io/blog/2026/12/11/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry confirms each retry attempt gets its own span with attempt number. No hands-on test."
 ---
 
 ## What & Why

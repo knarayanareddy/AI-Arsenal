@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 856
 trending_score: 55
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 status: active
 id: glm-5
@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - "You need small on-device models — this is a large flagship series"
   - "Your workload is simple single-turn chat where a smaller model is cheaper"
-enrichment_notes: "Verified via GitHub API + README; benchmark claims (SWE-bench Pro, Terminal-Bench) vendor-reported. Draft pending review."
+enrichment_notes: "Reviewed 2026-12-26. Official: zai-org/GLM-5 README and docs.z.ai. Independent: Artificial Analysis (https://artificialanalysis.ai/models/glm-5) benchmarks GLM-5 (Feb 2026) across reasoning and agent tasks. Launch benchmark claims remain vendor-reported; no hands-on run."
 ---
 
 ## Overview

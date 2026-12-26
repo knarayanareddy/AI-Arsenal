@@ -28,7 +28,7 @@ alternatives:
   - promptlayer
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -44,7 +44,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official LangSmith docs checked (Prompt Hub commits, staging/production tags, datasets, tracing). Independent Arize comparison (https://arize.com/blog/top-5-ai-prompt-management-tools-for-2026) confirms Prompt/Context Hub, diffs, environments and Playground; deepest fit inside LangChain/LangGraph."
 ---
 
 > **TL;DR:** LangSmith Hub covers the prompt-management leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

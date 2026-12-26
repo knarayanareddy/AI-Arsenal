@@ -32,8 +32,8 @@ tags:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Verified against arXiv:2607.02577 (abstract and conclusion) on 2026-12-26. Full HTML checked; no public code repository for Tool-Veritas or Harness Lab was linked in the arXiv record."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2607.02577 (abstract and conclusion) on 2026-12-26. Full HTML checked; no public code repository for Tool-Veritas or Harness Lab was linked in the arXiv record. Independent: OpenAlex record https://openalex.org/W7167621924 lists 27 citations; title matched."
 ---
 
 ## Overview

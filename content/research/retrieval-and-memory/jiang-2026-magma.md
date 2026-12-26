@@ -33,8 +33,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2601.03236 on 2026-12-26 (title, authors, abstract; comments list ACL 2026 Main). No code link on arXiv page. Abstract-level check only; no full-paper or benchmark run.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2601.03236 abs/HTML, ACL 2026 record. Independent: OpenAlex https://openalex.org/W7166853577 (97 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

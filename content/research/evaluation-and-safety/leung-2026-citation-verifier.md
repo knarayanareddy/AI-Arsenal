@@ -33,9 +33,10 @@ tags:
   - llm
   - structured-output
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2607.08700 abstract and metadata checked via arXiv API. Independent OpenAlex record https://openalex.org/W7167960347 reports 3 citations. Confirmed citation-verifier rubric study scope; results are author-reported with no independent replication recorded."
 ---
 
 ## Overview

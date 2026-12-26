@@ -35,7 +35,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Wide product surface with a practical free credit allowance and agent-ready MCP access; costs and verification rules vary by product."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "You want a small, self-hosted scraper with no vendor account or credit system."
   - "Your budget cannot tolerate product-specific credit rules; verify which APIs require a business email and payment method before committing."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified brightdata.com/pricing and docs.brightdata.com (MCP overview and remote quickstart) on 2026-12-26: 5,000 free credits/month, 30-tool remote MCP, SSE/HTTP endpoints, product list. No hands-on request test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against brightdata.com/pricing and docs.brightdata.com; independent PCMag review (https://www.pcmag.com/reviews/bright-data) confirms the large proxy network, KYC checks and pricing/privacy trade-offs. Remote MCP and API claims checked in docs; no live request test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

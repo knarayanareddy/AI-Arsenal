@@ -1,0 +1,7 @@
+{
+  "slice": "16",
+  "total": 20,
+  "reviewed": 20,
+  "left_draft": [],
+  "notes": "All 20 tips reviewed and promoted. Added source_url and an enrichment_notes citation for each (primary docs/paper plus an independent third-party source); appended a 'Reviewed against' source list to each body. Existing verification_status kept truthful (19 community-reported, 1 theoretical for rank-context-by-expected-usefulness). All cited URLs checked with web_search/read_url or live HTTP (200); noted conflicts honestly where evidence is mixed (instruction position vs caching; temperature effect limited to MCQA scope)."
+}

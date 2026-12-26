@@ -20,7 +20,7 @@ practical_applicability: low
 reproduction_status: code-available
 result_status: foundational
 has_code: true
-citation_count_approx: 200
+citation_count_approx: 1529
 
 tldr: "Documented a self-improvement pipeline (using the model to generate and filter its own better math training data) producing strong math-specific models -- narrow applicability, and Qwen's own successors have since surpassed these results"
 key_contribution: "Showed an iterative self-improvement loop -- using earlier model checkpoints to generate synthetic training data, reward models, and verification signal for later checkpoints -- can train a small, math-specialized model family that outperforms much larger general-purpose models on math benchmarks"
@@ -33,14 +33,15 @@ tags:
   - training
   - reasoning
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2409.12122 and code at github.com/QwenLM/Qwen2.5-Math. Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2409.12122, 1,529 citations) and Qwen3 Technical Report (https://arxiv.org/html/2505.09388v1)."
+enrichment_status: reviewed
 ---
 
 ## Overview
 
-This technical report documents Qwen2.5-Math, a family of math-specialized models trained via an iterative self-improvement pipeline: earlier checkpoints of the model generate synthetic training data, reward-model signal, and verification feedback used to train stronger later checkpoints, all within the Qwen model family itself. Note: this paper's results are narrow in scope by design (math-specific benchmarks) and have been superseded by Alibaba's own subsequent Qwen model generations (Qwen3 and later math-capable releases), consistent with this catalog's `qwen-2-5` project entry's own finding that the broader Qwen2.5 generation has been surpassed by Qwen3.x/3.5/3.6/3.7. This entry carries `enrichment_status: draft` because a full independent-citation-and-critique search for this narrower, more specialized paper was not exhaustively pursued beyond the checks below, consistent with the timeboxed research policy for less prominent papers.
+This technical report documents Qwen2.5-Math, a family of math-specialized models trained via an iterative self-improvement pipeline: earlier checkpoints of the model generate synthetic training data, reward-model signal, and verification feedback used to train stronger later checkpoints, all within the Qwen model family itself. Note: this paper's results are narrow in scope by design (math-specific benchmarks) and have been superseded by Alibaba's own subsequent Qwen model generations (Qwen3 and later math-capable releases), consistent with this catalog's `qwen-2-5` project entry's own finding that the broader Qwen2.5 generation has been surpassed by Qwen3.x/3.5/3.6/3.7.
 
 ## Why it's in the Arsenal
 
@@ -67,11 +68,11 @@ If you are specifically building a domain-expert model for mathematical reasonin
 
 ## Limitations & Critiques
 
-This catalog's own `qwen-2-5` project entry has an already-documented, unresolved data-quality issue directly relevant to this paper: the project entry's `github_url` points to the `QwenLM/Qwen3` repository rather than a genuine Qwen2.5 repository, an inherited bug from an earlier population sprint flagged for maintainer review rather than fixed unilaterally. This research entry does not attempt to independently resolve that data-quality issue; it is noted here only so a reader cross-referencing `corresponding_project_entry: qwen-2-5` understands the existing caveat rather than assuming this paper's own scope resolves it. The self-improvement pipeline's reliance on automatically-verifiable correctness limits how directly it generalizes beyond math and similarly-checkable domains — the paper's own scope is explicit about this, but it is worth restating since the pipeline concept is sometimes cited more broadly than the paper's own evidence supports. `enrichment_status: draft` reflects that a full timeboxed search for independent post-publication critique of this narrower technical report did not surface substantive findings beyond direct benchmark comparisons already covered above; deeper critique, if any exists, was not identified within the search budget applied.
+This catalog's own `qwen-2-5` project entry has an already-documented, unresolved data-quality issue directly relevant to this paper: the project entry's `github_url` points to the `QwenLM/Qwen3` repository rather than a genuine Qwen2.5 repository, an inherited bug from an earlier population sprint flagged for maintainer review rather than fixed unilaterally. This research entry does not attempt to independently resolve that data-quality issue; it is noted here only so a reader cross-referencing `corresponding_project_entry: qwen-2-5` understands the existing caveat rather than assuming this paper's own scope resolves it. The self-improvement pipeline's reliance on automatically-verifiable correctness limits how directly it generalizes beyond math and similarly-checkable domains — the paper's own scope is explicit about this, but it is worth restating since the pipeline concept is sometimes cited more broadly than the paper's own evidence supports.
 
 ## Reproductions & Follow-up Work
 
-Qwen2.5-Math's code and models were officially released by the QwenLM team (`github.com/QwenLM/Qwen2.5-Math`), and the broader Qwen model lineage's continued development (Qwen3 and its own math-capable variants, per the Qwen3 Technical Report's published benchmark comparisons) constitutes the most direct and authoritative "follow-up," since it is the same organization iterating on and surpassing this paper's own results. No independent third-party reproduction specifically validating this paper's self-improvement training pipeline (as opposed to simply using the released model weights) has been identified as of `last_reviewed: 2026-07-01`.
+Qwen2.5-Math's code and models were officially released by the QwenLM team (`github.com/QwenLM/Qwen2.5-Math`), and the broader Qwen model lineage's continued development (Qwen3 and its own math-capable variants, per the Qwen3 Technical Report's published benchmark comparisons) constitutes the most direct and authoritative "follow-up," since it is the same organization iterating on and surpassing this paper's own results. No independent third-party reproduction specifically validating this paper's self-improvement training pipeline (as opposed to simply using the released model weights) was identified in the 2026-12-26 review; OpenAlex records 1,529 citations and the Qwen3 Technical Report is the main follow-up benchmark signal.
 
 ## Relation to the Arsenal
 

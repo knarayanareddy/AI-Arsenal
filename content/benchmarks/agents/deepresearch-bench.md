@@ -41,8 +41,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mind2web-2, browsecomp, assistantbench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against deepresearch-bench.github.io, GitHub Ayanami0730/deep_research_bench, Hugging Face dataset/leaderboard and arXiv:2506.11763 (100 tasks, 50 Chinese/English, 22 fields; RACE and FACT). Draft; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: deepresearch-bench.github.io, Ayanami0730/deep_research_bench, Hugging Face dataset and leaderboard, arXiv:2506.11763 (100 tasks; RACE and FACT). Independent: tensor.news integrity record (https://tensor.news/benchmarks/deepresearch-bench) notes public test set caveat. No hands-on run."
 tags: [evaluation, agents, rag, reasoning, benchmark]
 ---
 

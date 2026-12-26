@@ -32,7 +32,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Low-friction serverless endpoint deployment for Hugging Face, Git and Docker models with free credit; good for prototypes and moderate traffic, but the Baseten acquisition adds roadmap uncertainty.
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - Policy requires self-hosted or VPC-only inference, or your workload needs full Kubernetes and GPU-cluster control.
   - You are choosing a long-term serving vendor and need confirmation of the product roadmap after the Baseten acquisition.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: inferless.com/pricing and docs.inferless.com. Pricing page title says Inferless joins Baseten; 10 hours/$30 free credit; per-second billing; A100 example $0.0014/sec, Starter $0.000555/sec. Docs cover Hugging Face/Git/Docker imports, autoscaling, dynamic batching, SSE streaming, volumes, secrets, alerts and CLI. No hands-on benchmark."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: inferless.com/pricing and docs.inferless.com; Inferless joins Baseten. Independent: NetizensChoice Inferless review (https://netizenschoice.com/inferless-review-2026-serverless-gpu-inference-platform-tested-by-our-team) measured 10-20s cold starts on A10 and competitive warm inference. No hands-on benchmark."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -117,4 +117,4 @@ Create an account and open the Inferless console. Choose an import source, point
 
 ## Buzz & Reception
 
-Inferless's pricing page states that it has joined Baseten; no independent benchmark or third-party review was verified for this draft on 2026-12-26.
+Inferless's pricing page states that it has joined Baseten; NetizensChoice's independent review measured 10-20s cold starts on A10. No hands-on test was run here.

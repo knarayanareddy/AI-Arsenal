@@ -43,8 +43,8 @@ related_benchmarks:
   - ifeval
   - multi-if
   - mcjudgebench
-enrichment_status: draft
-enrichment_notes: Verified thu-coai/ComplexBench README and data, NeurIPS 2024 paper and arXiv:2407.03978 on 2026-12-26. Counts and composition types are from the paper and repo; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: thu-coai/ComplexBench README and data, NeurIPS 2024 paper and arXiv:2407.03978; counts and composition types confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/complexbench). No hands-on run."
 tags:
   - evaluation
   - llm

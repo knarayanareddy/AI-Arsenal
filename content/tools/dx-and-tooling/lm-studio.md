@@ -20,7 +20,7 @@ github_url: null
 alternatives: [open-webui, jan, ollama]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -32,8 +32,8 @@ avoid_when:
   - "You need open-source software — the app is proprietary (its CLI/SDKs are MIT, the GUI is not)"
   - "You're serving multiple users or production traffic; use vLLM/llama.cpp server deployments instead"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against lmstudio.ai and lmstudio.ai/docs/app. Independent: InfoWorld first look (2026-02-11; https://www.infoworld.com/article/4127250/first-look-run-llms-locally-with-lm-studio.html) covers local models, local server and MCP setup; scored.tools hands-on scores it 8/10. Closed-source app; no hands-on test."
 verdict: recommended
 verdict_rationale: "The most polished local-LLM desktop experience; proprietary but free, with first-class MLX support on Apple silicon"
 status: active

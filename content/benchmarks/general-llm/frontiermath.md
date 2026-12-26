@@ -34,13 +34,13 @@ recommended_usage:
   - "Use FrontierMath as a frontier mathematics stress test, not as a routine model-selection metric"
   - "Report the v2 tier breakdown, attempt budget, tool access, and whether the evaluation was run by Epoch or by the model provider"
   - "Treat provider-reported FrontierMath scores with extra caution because the private set is not independently checkable"
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [math-500, gpqa-diamond, arc-agi-2, supergpqa]
-enrichment_status: draft
-enrichment_notes: "Verified against Epoch AI's FrontierMath hub, v2 update notes, public problems page, arXiv:2411.04872, and independent coverage from Our World in Data on 2026-12-25. No hands-on run; v2 counts (338 = 295 + 43) come from the v2 hub; the about page still cites v1 counts."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Epoch AI FrontierMath hub, v2 notes, public problems, arXiv:2411.04872 and OWID independent coverage (https://ourworldindata.org/grapher/ai-frontiermath-over-time). v2 counts 338=295+43 confirmed; about page still cites v1. No hands-on run."
 tags: [evaluation, reasoning, llm, benchmark]
 ---
 

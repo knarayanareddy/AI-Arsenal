@@ -30,8 +30,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/working-with-
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked Claude Messages API docs (2026-12-26): roles and content blocks in messages; system is a top-level parameter; assistant prefill is the final assistant turn. Provider mechanics vary; no live API test."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: Claude Messages API docs and Hugging Face chat templating docs (https://huggingface.co/docs/transformers/chat_templating): roles, content blocks, top-level system; provider mechanics vary. No live API test."
 ---
 
 ## What & Why

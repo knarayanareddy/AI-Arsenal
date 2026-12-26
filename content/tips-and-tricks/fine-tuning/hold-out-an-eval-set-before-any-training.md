@@ -26,8 +26,9 @@ related_tips:
   - establish-a-prompting-baseline-before-fine-tuning
 added_date: "2026-07-07"
 added_by: maintainer
-last_reviewed: "2026-07-07"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against fast.ai's validation-set guide (https://www.fast.ai/posts/2017-11-13-validation-sets.html) and Hamel Husain's evals guide (https://hamel.dev/blog/posts/evals/). Both confirm holding out evaluation data before training; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

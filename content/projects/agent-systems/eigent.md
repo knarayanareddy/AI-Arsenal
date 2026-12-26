@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [openclaw, anything-llm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, self-hosting docs and GitHub metadata via ungh.cc: 16,073 stars, Apache-2.0, push 2026-12-25, TypeScript. No hands-on install."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README, self-hosting docs and ungh.cc (16,073 stars; Apache-2.0; push 2026-12-25). Independent: ReviewRamble (https://www.reviewramble.com/github-repos/eigent) notes full user-rights shell/GUI access and a short security record including a one-click RCE. No install test."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

@@ -1,0 +1,21 @@
+# slice-14 (no-notes, 20 files)
+content/tips-and-tricks/evaluation/separate-a-frozen-holdout-from-your-dev-eval-set.md
+content/tips-and-tricks/evaluation/set-pass-fail-thresholds-before-running-evals.md
+content/tips-and-tricks/evaluation/slice-eval-metrics-by-input-segment.md
+content/tips-and-tricks/evaluation/test-prompts-with-adversarial-inputs.md
+content/tips-and-tricks/evaluation/use-rubric-anchored-llm-judges.md
+content/tips-and-tricks/evaluation/validate-llm-judges-against-human-labels.md
+content/tips-and-tricks/fine-tuning/deduplicate-training-data-before-fine-tuning.md
+content/tips-and-tricks/fine-tuning/establish-a-prompting-baseline-before-fine-tuning.md
+content/tips-and-tricks/fine-tuning/evaluate-checkpoints-on-task-metrics-not-loss.md
+content/tips-and-tricks/fine-tuning/hold-out-an-eval-set-before-any-training.md
+content/tips-and-tricks/fine-tuning/inspect-your-training-data-by-hand.md
+content/tips-and-tricks/fine-tuning/mask-prompt-tokens-in-the-training-loss.md
+content/tips-and-tricks/fine-tuning/match-training-and-inference-prompt-formats.md
+content/tips-and-tricks/fine-tuning/mix-in-general-data-to-prevent-forgetting.md
+content/tips-and-tricks/fine-tuning/prefer-data-quality-over-quantity.md
+content/tips-and-tricks/fine-tuning/start-with-a-low-learning-rate-and-few-epochs.md
+content/tips-and-tricks/fine-tuning/start-with-lora-before-full-fine-tuning.md
+content/tips-and-tricks/fine-tuning/test-for-regressions-outside-the-tuned-task.md
+content/tips-and-tricks/fine-tuning/use-qlora-to-fit-larger-models-on-one-gpu.md
+content/tips-and-tricks/fine-tuning/version-datasets-and-adapters-together.md

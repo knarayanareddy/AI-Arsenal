@@ -38,12 +38,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (514 stars, pushed 2026-12-21, Python, FAIR Noncommercial Research License) and README: CVPR 2026, video-to-4D and video+3D-to-4D, ActionBench 128 pairs, 32 GB VRAM or 12 GB low-RAM mode, arXiv 2601.16148. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/site and arXiv 2601.16148. Independent: OpenAlex citation record (https://openalex.org/W7125502799) lists 35 citations. Confirms CVPR 2026, temporal 3D diffusion and research licence; no hands-on run.'
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -112,4 +112,4 @@ ActionMesh sits beside TRELLIS 2 and Hunyuan3D 2 in the computer-vision foundati
 - [ActionBench dataset](https://huggingface.co/datasets/facebook/actionbench)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [duckdb]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 24
 trending_score: 17
 added_date: "2026-07-19"
-last_reviewed: "2026-07-19"
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: raglite
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - "Your legal policy rejects MPL-2.0 file-level obligations"
   - "You need built-in enterprise connectors, access control, or a hosted vector service"
-enrichment_notes: "MPL-2.0 licensing requires file-level copyleft review when modified files are distributed. Draft pending review."
+enrichment_notes: 'Reviewed 2026-12-26 against official README/docs and independent AIToolMaps review (https://aitoolmaps.com/open-source/superlinear-ai-raglite), confirming DuckDB or PostgreSQL hybrid search, late chunking and LiteLLM support. MPL-2.0 file-level copyleft still applies when modified files are distributed.'
 ---
 
 ## Overview

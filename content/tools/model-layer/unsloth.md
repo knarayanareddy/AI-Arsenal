@@ -31,7 +31,7 @@ alternatives:
   - torchtune
 integrates_with: []
 added_date: '2026-06-13'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -48,7 +48,8 @@ version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: unslothai/unsloth repo (optimized kernels for faster, lower-memory LoRA/QLoRA). Independent: Nodus comparison (https://nodus-compute.ai/blog/unsloth-vs-axolotl) confirms single-machine speed/VRAM advantage and multi-node limits. No hands-on run; supported architectures are narrower."
 ---
 
 > **TL;DR:** Unsloth covers the fine-tuning leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

@@ -12,7 +12,7 @@ verification_status: production-verified
 data_sensitivity:
   - internal
   - pii
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 
 instrumentation_contract:
   sampling: "100% of guardrail evaluations for the outcome fields (guardrail_name, decision, stage) -- a trip is a safety-relevant event and sampling would blind you to rare-but-critical blocks; the flagged content snippet is captured only on blocks/flags and only after redaction, never on the pass path"
@@ -61,7 +61,8 @@ common_failure_modes:
 added_date: "2026-07-08"
 added_by: "maintainer"
 status: "active"
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against NeMo Guardrails docs (https://docs.nvidia.com/nemo/guardrails/), Guardrails AI source (https://github.com/guardrails-ai/guardrails), and OpenTelemetry GenAI spans (https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/). Sources confirm block/flag/pass outcomes and alerting on both zero-firing and spikes; entry's fail-open distinction matches. verification_status remains production-verified for documented features; no hands-on test."
 ---
 
 ## Overview
@@ -192,4 +193,4 @@ Evidence for `verification_status: production-verified`: measuring guardrail fir
 - [NeMo Guardrails](../../tools/evaluation-and-observability/nemo-guardrails.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

@@ -45,8 +45,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [longvideobench, video-mme, video-mmmu, mvbench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the MLVU GitHub README, Hugging Face dataset cards, CVPR 2025 paper, arXiv:2406.04264, and supplementary material. Checked dataset, code, and paper URLs; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the MLVU GitHub README, Hugging Face dataset cards, CVPR 2025 paper, arXiv:2406.04264, and supplementary material. Checked dataset, code, and paper URLs; no hands-on run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mlvu)."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 

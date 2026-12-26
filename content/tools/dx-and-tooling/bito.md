@@ -35,7 +35,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Covers both AI code review and a drop-in model router for coding-agent spend; two product lines, no free tier, and contact-sales pricing for the router complicate evaluation."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "You want a free permanent code-review tier for private repositories, because Bito plans are paid after a 14-day trial."
   - "You want a single-purpose open-source reviewer, since Bito is a commercial suite with separate review and Governor pricing."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched bito.ai/pricing, bito.ai and docs.bito.ai on 2026-12-26. 14-day trial; review Team $12 annual/$15 monthly, Professional $20/$25 per seat; Governor/AI Architect contact sales; SOC 2 Type II; self-host add-on $5/seat/mo. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against bito.ai/pricing and docs.bito.ai; independent CodeToolPilot review (https://codetoolpilot.com/bito-review) confirms PR/IDE/CLI review, AI Architect, self-host add-on and per-seat pricing. No hands-on code review test."
 corresponding_project_entry: null
 ---
 
@@ -112,4 +112,4 @@ Bito has no permanent free tier; plans are paid after a 14-day trial, and code-r
 
 ## Buzz & Reception
 
-Bito's pricing page claims 40–70% agent-spend savings and cites a customer A/B test with a 48% cost-per-task reduction. Those are vendor-published results; no independent third-party review was fetched for this draft on 2026-12-26.
+Bito's pricing page claims 40–70% agent-spend savings and cites a customer A/B test with a 48% cost-per-task reduction. Those are vendor-published results; the independent CodeToolPilot review (https://codetoolpilot.com/bito-review) assesses the code review product separately from those savings claims.

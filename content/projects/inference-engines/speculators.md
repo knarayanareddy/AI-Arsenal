@@ -14,14 +14,11 @@ downstream_consumers: []
 alternatives: [vllm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 422
 trending_score: 49
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
 added_by: maintainer
 status: active
 id: speculators
@@ -63,7 +60,10 @@ best_for:
 avoid_if:
   - You need a turnkey latency improvement without measuring acceptance rate, memory, and quality regressions.
   - You cannot align draft/target model versions and backend support before deployment.
-enrichment_notes: Official repository, Apache-2.0 license, active July 2026 development, and CI/review artifacts were checked on 2026-07-11. Speedups and compatibility remain draft.
+enrichment_status: reviewed
+last_reviewed: '2026-12-26'
+reviewed_by: ai-assisted
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 1,023 stars; pushed 2026-12-11) and DoitNews report on the release (https://doitnews.cn/a/vllm-speculators-speculative-decoding-library). Confirms unified library for building, evaluating and storing speculative-decoding algorithms with vLLM integration; speedups remain workload-dependent. No local training run."
 ---
 
 ## Overview

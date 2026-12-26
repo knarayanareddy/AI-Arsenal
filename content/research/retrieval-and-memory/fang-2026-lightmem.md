@@ -34,8 +34,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2510.18866 on 2026-12-26 (title, authors, abstract; comments list ICLR 2026). Official code https://github.com/zjunlp/LightMem resolved via ungh.cc on 2026-12-26. Abstract-level check only.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2510.18866 abs/HTML, ICLR 2026 record, code https://github.com/zjunlp/LightMem. Independent: OpenAlex https://openalex.org/W4416057654 (329 citations) confirms indexing. Abstract-level review; no hands-on run."
 ---
 
 ## Overview

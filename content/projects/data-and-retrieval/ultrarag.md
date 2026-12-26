@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 129
 trending_score: 25
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: ultrarag
@@ -65,7 +65,7 @@ best_for:
 avoid_if:
   - You need one small retrieval library or a deterministic production pipeline with no framework conventions.
   - You cannot inspect generated configs, MCP servers, data access, and model/provider costs.
-enrichment_notes: Official repository, Apache-2.0 license, documentation, and active July 2026 repository activity were reviewed on 2026-07-12. Pipeline and deployment fit remain draft.
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/docs and independent M8ven code review (https://m8ven.ai/mcp/openbmb/ultrarag), confirming MCP-based YAML pipelines, pipeline UI and 69 declared tools. Benchmark and deployment claims stay workload-specific.'
 ---
 
 ## Overview

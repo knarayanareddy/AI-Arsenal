@@ -17,7 +17,7 @@ venue_url: https://arxiv.org/abs/2605.25480
 practical_applicability: high
 reproduction_status: not-reproduced
 result_status: current
-citation_count_approx: 0
+citation_count_approx: 15
 has_code: false
 tldr: "Recasts agent retrieval as search, reading, link traversal, and evidence-sufficiency decisions over a compiled, self-evolving wiki rather than flat embedding lookup."
 key_contribution: "Introduces structured wiki pages with bidirectional links, tool-calling search/read/follow operations, and an Error Book for structural and semantic correction."
@@ -32,9 +32,10 @@ tags:
   - reasoning
   - memory
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2605.25480 v2 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W7162429128 reports 15 citations. Confirmed agent-native wiki retrieval scope; no code linked and no independent replication recorded."
 ---
 
 ## Overview

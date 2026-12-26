@@ -71,7 +71,7 @@ decision_tree: |
       Fmt -->|"Custom grammar or must-not-fail"| CD["Grammar-constrained decoding (outlines/guidance, vLLM/SGLang grammars)"]
 
 confidence: "emerging-consensus"
-tradeoffs_as_of: "2026-07-08"
+tradeoffs_as_of: "2026-12-26"
 
 approach_implementations:
   - approach_name: "Prompt-and-Parse with Retry"
@@ -105,10 +105,10 @@ common_mistakes:
   - "Ignoring the provider's documented JSON-Schema subset until a recursive or union-typed schema silently fails in production — check schema-feature support before committing to a schema design."
 
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: "maintainer"
 status: "active"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 ---
 
 ## Overview
@@ -164,4 +164,4 @@ Structured output strategy is entangled with [Choosing an Agent Framework](../mo
 - [LiteLLM](../../tools/serving-and-deployment/litellm.md)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

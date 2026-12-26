@@ -11,7 +11,7 @@ signal_types:
 verification_status: production-verified
 data_sensitivity:
   - internal
-last_reviewed: "2026-07-07"
+last_reviewed: "2026-12-26"
 
 instrumentation_contract:
   sampling: "100% — latency fields are numeric span attributes with negligible cost, and tail percentiles (p95/p99) are meaningless on sampled data"
@@ -56,7 +56,8 @@ common_failure_modes:
 added_date: "2026-07-07"
 added_by: "maintainer"
 status: "active"
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against vLLM metrics docs (https://docs.vllm.ai/en/latest/design/metrics.html), Google SRE alerting-on-SLOs guidance (https://sre.google/workbook/alerting-on-slos/), and OpenTelemetry GenAI metrics (https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/). Sources confirm TTFT/TPOT decomposition, streaming metrics and SLO alerting practice; entry's alert thresholds match. verification_status remains production-verified; no hands-on test."
 ---
 
 ## Overview
@@ -169,4 +170,4 @@ Evidence for `verification_status: production-verified`: TTFT and inter-token ti
 - [LiteLLM](../../tools/serving-and-deployment/litellm.md) — gateway-level latency callbacks across providers
 
 ---
-*Last reviewed: 2026-07-07 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

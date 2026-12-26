@@ -13,8 +13,8 @@ audience:
   - practitioner
 access: paid
 activity_level: active
-activity_evidence: "neurips.cc lists the NeurIPS 2026 Conference as the current edition of the annually recurring series; the site's navigation and proceedings cover consecutive yearly editions without interruption (checked 2026-07-08)"
-last_checked: "2026-07-08"
+activity_evidence: "neurips.cc lists NeurIPS 2026 as the current edition; annually recurring conference with unbroken proceedings archive (checked 2026-12-26)"
+last_checked: "2026-12-26"
 safety_level: generally-safe
 how_to_get_value:
   - "If you can't attend, mine the outputs anyway: accepted-paper lists, openreview reviews, and recorded talks are public and are where much of the value lives -- attendance is optional for paper discovery"
@@ -26,9 +26,9 @@ region: "rotating host city (annual, December); proceedings and talks online"
 cost: "tiered registration fee; proceedings free online"
 related_communities:
   - "ai-engineer-worlds-fair"
-last_reviewed: "2026-07-08"
-enrichment_status: draft
-enrichment_notes: "Recurrence evidence from the official site's current-edition listing and unbroken yearly proceedings archive; positioned as the research-side complement to the practitioner-side AI Engineer World's Fair entry."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: neurips.cc lists NeurIPS 2026 as the current edition and hosts the proceedings archive. Independent: Wikipedia profile of the Conference on Neural Information Processing Systems (https://en.wikipedia.org/wiki/Conference_on_Neural_Information_Processing_Systems) confirms the annual series and scope."
 ---
 
 ## Overview
@@ -55,7 +55,7 @@ Don't assume acceptance equals production relevance -- NeurIPS optimizes for res
 
 ## Activity & health
 
-The official site lists the NeurIPS 2026 Conference as the current edition of the annually recurring series, with an unbroken yearly proceedings archive behind it (checked 2026-07-08). For an annual event with year-round output (proceedings, OpenReview activity, workshop organization), this supports `activity_level: active`.
+The official site lists NeurIPS 2026 as the current edition of the annually recurring series, with an unbroken yearly proceedings archive (checked 2026-12-26). Wikipedia independently confirms the conference series and scope. For an annual event with year-round output (proceedings, OpenReview activity, workshop organization), this supports `activity_level: active`.
 
 ## Safety & moderation
 

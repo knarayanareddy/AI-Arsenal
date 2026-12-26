@@ -33,8 +33,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2501.06713 on 2026-12-26 (title, authors, abstract). ACL 2026 venue per OpenAlex record; code https://github.com/HKUDS/MiniRAG resolved via ungh.cc on 2026-12-26. Abstract-level check only.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2501.06713 abs/HTML, ACL 2026 record, code https://github.com/HKUDS/MiniRAG. Independent: OpenAlex https://openalex.org/W7166806268 (87 citations) confirms indexing (record carries an earlier title variant). Abstract-level review; no hands-on run."
 ---
 
 ## Overview

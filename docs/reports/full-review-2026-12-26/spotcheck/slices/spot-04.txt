@@ -1,0 +1,22 @@
+# spot-04 (tools, 21 files)
+content/tools/evaluation-and-observability/llm-guard.md
+content/tools/evaluation-and-observability/openai-evals.md
+content/tools/evaluation-and-observability/ragas.md
+content/tools/evaluation-and-observability/uptrain.md
+content/tools/model-layer/anthropic-api.md
+content/tools/model-layer/cohere.md
+content/tools/model-layer/groq.md
+content/tools/model-layer/llmfit.md
+content/tools/model-layer/mlx-lm.md
+content/tools/model-layer/openrouter.md
+content/tools/model-layer/qwen-3.md
+content/tools/model-layer/xai.md
+content/tools/orchestration/agency-swarm.md
+content/tools/orchestration/ante.md
+content/tools/orchestration/autogpt-tool.md
+content/tools/orchestration/beeai-framework.md
+content/tools/orchestration/dagster.md
+content/tools/orchestration/genai-agents.md
+content/tools/orchestration/honcho.md
+content/tools/orchestration/letta.md
+content/tools/orchestration/mastra-tool.md

@@ -22,7 +22,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 700
+citation_count_approx: 1389
 
 tldr: "Speeds up decoding by adding a few extra prediction heads that guess several future tokens at once, verified in parallel with tree attention — no separate draft model, 2-3x faster, and self-contained enough to bolt onto an existing model."
 key_contribution: "Made speculative decoding practical without a separate draft model: train lightweight extra heads on the base model's own hidden states to propose multiple continuations, then verify candidate token trees in a single forward pass via tree attention — retaining the base model's output distribution while cutting decoding steps."
@@ -37,9 +37,10 @@ tags:
   - "inference"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2401.10774 (ICML 2024); title and abstract match. Independent: OpenAlex W4391124766 (https://openalex.org/W4391124766) records 1,389 citations and matching title. Reproduction and current status retained; no maintainer run."
 ---
 
 ## Overview

@@ -35,9 +35,10 @@ tags:
   - "foundational"
   - "rlhf"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2307.09288 and meta-llama/llama code; independent OpenAlex record confirms 25774 citing works (https://openalex.org/W4384918448). RLHF and chat-model claims match the paper; entry marks result as superseded."
 ---
 
 ## Overview

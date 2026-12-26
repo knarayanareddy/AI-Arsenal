@@ -46,8 +46,8 @@ related_benchmarks:
   - mmlu-pro
   - mmlu-redux
   - mmlu-prox
-enrichment_status: draft
-enrichment_notes: Verified CohereLabs/Global-MMLU dataset card, ACL 2025 paper and arXiv:2412.03304 on 2026-12-26. Counts and language tiers come from the dataset card and paper; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: CohereLabs/Global-MMLU dataset card, ACL 2025 paper and arXiv:2412.03304; counts and language tiers confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/global-mmlu). No hands-on run."
 tags:
   - evaluation
   - llm

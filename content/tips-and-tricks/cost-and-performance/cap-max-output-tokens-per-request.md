@@ -25,8 +25,9 @@ related_tips:
   - track-cost-per-feature
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Anthropic task-budgets docs confirm max_tokens is a hard cap with truncation stop_reason; OpenAI Structured Outputs docs cover incomplete responses. Capping from p99 plus truncation logging confirmed; no benchmark run. https://platform.claude.com/docs/en/build-with-claude/task-budgets https://developers.openai.com/api/docs/guides/structured-outputs"
 ---
 
 ## What & Why

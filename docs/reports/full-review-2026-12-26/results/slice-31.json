@@ -1,0 +1,7 @@
+{
+  "slice": "31",
+  "total": 30,
+  "reviewed": 30,
+  "left_draft": [],
+  "notes": "All 30 promoted with official repo/docs plus independent third-party reviews, benchmarks, or proceedings. No hands-on runs claimed. Independent checks surfaced caveats recorded in notes: Epoch AI rates SWE-bench Pro Flawed; Crio.Do measured Chonkie at 9.2x vs LlamaIndex rather than 33x; AI Memory Benchmark marks EverOS scores self-reported with one disputed LoCoMo run; Anyscale reports Ray Data ahead of Daft on multimodal workloads. All added URLs returned HTTP 200 except the ACM DOI landing page, which returned 403 to curl but is a valid ACM Multimedia 2024 record."
+}

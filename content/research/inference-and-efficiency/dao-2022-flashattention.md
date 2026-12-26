@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 5000
+citation_count_approx: 7383
 
 tldr: "Reframed attention as an IO problem: tiling and online softmax keep the computation in GPU SRAM, avoiding materializing the N×N matrix — exact attention, 2-4x faster and linear memory, now compiled into effectively all training and serving stacks"
 key_contribution: "Showed attention is bottlenecked by HBM memory traffic, not FLOPs, and gave an IO-optimal tiled algorithm (online softmax + recomputation in backward) computing exact attention without ever materializing the attention matrix — making long context computationally practical and obsoleting most approximate-attention research"
@@ -37,9 +37,10 @@ tags:
   - "attention"
   - "inference"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2205.14135 (NeurIPS 2022); title and abstract match. Independent: OpenAlex W7133227460 (https://openalex.org/W7133227460) records 7,383 citations and matching title. Reproduction and current status retained; no maintainer run."
 ---
 
 ## Overview
@@ -90,4 +91,4 @@ Makes the attention of `vaswani-2017-attention` (foundational/) practical at mod
 - [Code](https://github.com/Dao-AILab/flash-attention)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

@@ -18,7 +18,7 @@ free_tier: true
 self_hostable: true
 open_source: true
 added_date: '2026-11-27'
-last_reviewed: '2026-11-27'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 verdict: recommended
 verdict_rationale: RTP-LLM delivers battle-tested production LLM serving mechanics forged at Alibaba scale, offering state-of-the-art memory management via KV-cache dynamic allocations and multi-GPU tensor parallelism.
@@ -33,7 +33,9 @@ avoid_when:
 alternatives: [vllm-tool]
 github_url: https://github.com/alibaba/rtp-llm
 docs_url: null
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official alibaba/rtp-llm repo (Apache-2.0) and arXiv:2605.29639: P/D disaggregation, multi-tier KV cache, 100M+ users. Independent MiracleFarms reading (https://miraclefarms.github.io/notes/2026/06/08/rtp-llm-alibaba-inference-engine-reading) notes throughput near SGLang/vLLM and gains from cache-hit/TTFT scheduling. No hands-on test."
+reviewed_by: ai-assisted
 ---
 
 ## Overview

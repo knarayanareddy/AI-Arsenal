@@ -39,12 +39,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (77 stars, pushed 2026-12-23, Apache-2.0, Python) and README: 61B total/3.9B active, 256 experts/8 active, latent MoE, 2x/8x audio context compression, H100 requirement; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub and README (77 stars, pushed 2026-12-23, Apache-2.0): 61B total/3.9B active, H100 requirement. Independent: Neural Brew (https://neuralbrew.ai/en/articles/2026/12/zyphra-zonos3-small-open-source-audio-61b-moe-apache-2) notes 58 GB 8-bit serving and Open ASR 3rd overall/1st open multilingual. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -110,4 +110,4 @@ ZONOS3-Small sits beside Qwen3-Omni, Qwen3-TTS, and MOSS-TTS in the voice-audio 
 - [Training data index](https://huggingface.co/datasets/Zyphra/ZONOS3-dataset)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 2643
 
 tldr: "Enables W8A8 (8-bit weight and activation) quantization of LLMs by migrating the quantization difficulty from hard-to-quantize activation outliers into the weights via a per-channel scaling, so both can use simple integer quantization"
 key_contribution: "A training-free method that rescales activations and weights by a per-channel factor to 'smooth' activation outliers -- the specific obstacle to low-bit activation quantization in LLMs -- allowing accurate 8-bit weight+activation inference with hardware-friendly integer kernels and near-lossless accuracy"
@@ -33,9 +33,10 @@ tags:
   - quantization
   - efficiency
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2211.10438 (ICML 2023); title and abstract match. Independent: OpenAlex W4309591680 (https://openalex.org/W4309591680) records 2,643 citations and matching title. Reproduction and current status retained; no maintainer run."
 ---
 
 ## Overview

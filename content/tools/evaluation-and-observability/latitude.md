@@ -35,9 +35,9 @@ integrates_with:
   - claude-code
   - cursor
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Good fit for teams turning production failures into evals; credit pricing and a newer platform mean you should pilot on one agent first.
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - You only need infrastructure-grade tracing with long retention and enterprise controls, because Latitude is focused on conversation-quality signals and credits.
   - You want a closed-source managed-only service with no self-hosting path, because Latitude publishes an MIT-licensed repository and self-hosting is available.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: latitude.so/pricing/docs (Starter free 20K credits, Pro $99/mo 100K credits, Enterprise) and the repository LICENSE at https://github.com/latitude-dev/latitude-llm (MIT). GitHub metadata checked 2026-12-25: 4,779 stars, last commit 2026-12-16. No hands-on trace test. Still draft: no third-party source remains after audit.'
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: latitude.so/pricing/docs and github.com/latitude-dev/latitude-llm; MIT; Starter free 20K credits, Pro $99/mo 100K credits, Enterprise; GitHub 2026-12-25: 4,779 stars, last commit 2026-12-16. Independent European Purpose review: https://europeanpurpose.com/tool/latitude — EU data and features. No hands-on test.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

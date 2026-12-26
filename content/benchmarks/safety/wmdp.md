@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [harmbench, do-not-answer]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against wmdp.ai, the cais/wmdp dataset card, the GitHub README (3,668 questions; 2024 corrections) and the ICML 2024 paper abstract. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against wmdp.ai, the cais/wmdp dataset card, the GitHub README (3,668 questions; 2024 corrections) and the ICML 2024 paper abstract. Independent OpenAlex citation record (935 citations): https://openalex.org/W4392539041. No run."
 tags: [evaluation, security, research]
 ---
 

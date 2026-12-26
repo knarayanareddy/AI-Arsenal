@@ -3,21 +3,19 @@ id: uqlm
 name: UQLM
 type: tool
 job:
-- evaluation
-description: Python uncertainty-quantification library for detecting unreliable LLM
-  responses
+  - evaluation
+description: Python uncertainty-quantification library for detecting unreliable LLM responses
 url: https://cvs-health.github.io/uqlm/latest/index.html
 cost_model: open-source
-pricing_detail: Apache-2.0 package; model/provider calls and repeated samples are
-  separate costs
+pricing_detail: Apache-2.0 package; model/provider calls and repeated samples are separate costs
 tags:
-- llm
-- evaluation
-- efficiency
-- research
+  - llm
+  - evaluation
+  - efficiency
+  - research
 maturity: beta
 stack:
-- python
+  - python
 free_tier: true
 free_tier_limits: Fully open source; no hosted tier required
 self_hostable: true
@@ -26,36 +24,30 @@ source_url: https://github.com/cvs-health/uqlm
 docs_url: https://cvs-health.github.io/uqlm/latest/index.html
 github_url: https://github.com/cvs-health/uqlm
 alternatives:
-- lm-evaluation-harness
-- openjudge
-- ragas
+  - lm-evaluation-harness
+  - openjudge
+  - ragas
 integrates_with:
-- langchain
+  - langchain
 added_date: '2026-07-19'
-last_reviewed: '2026-07-19'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
 audience:
-- research
-- production
+  - research
+  - production
 best_when:
-- You need a response-level confidence signal to triage generated answers before human
-  review or downstream action
-- You can afford repeated sampling, semantic comparison, or access to token probabilities
-  for the scorer you select
+  - You need a response-level confidence signal to triage generated answers before human review or downstream action
+  - You can afford repeated sampling, semantic comparison, or access to token probabilities for the scorer you select
 avoid_when:
-- You need a calibrated factuality guarantee for a high-stakes decision without validating
-  the scorer on your domain
-- Your latency or provider budget cannot accommodate multiple generations or an additional
-  entailment/semantic model
+  - You need a calibrated factuality guarantee for a high-stakes decision without validating the scorer on your domain
+  - Your latency or provider budget cannot accommodate multiple generations or an additional entailment/semantic model
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: Metadata and feature claims are grounded in the project README and
-  public repository state; draft pending maintainer review.
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: cvs-health.github.io/uqlm and repo; black-box and white-box uncertainty scorers. Independent Bartosz Mikulski review: https://mikulskibartosz.name/detecting-ai-hallucinations-without-eval-dataset — hallucination scoring; JMLR paper https://www.jmlr.org/papers/volume27/25-1557/25-1557.pdf — package paper. No hands-on run.'
 verdict: solid-choice
-verdict_rationale: A practical collection of black-box and white-box UQ scorers with
-  a clear distinction between confidence and correctness
+verdict_rationale: A practical collection of black-box and white-box UQ scorers with a clear distinction between confidence and correctness
 status: active
 ---
 

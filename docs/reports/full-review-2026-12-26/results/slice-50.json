@@ -1,0 +1,7 @@
+{
+  "slice": "50",
+  "total": 10,
+  "reviewed": 10,
+  "left_draft": [],
+  "notes": "All 10 serving-and-deployment tools reviewed against official docs plus independent sources: Artificial Analysis (Parasail), bex.co (Porter), AI Industry Reviews (Qovery), InfoWorld (RamaLama), Continuum (Requesty), PromptQuorum (RunAnywhere SDKs), Percio Castelo hands-on test 2026-12-24 (RunPod), SemiAnalysis ClusterMAX (SaladCloud), Geekflare (ToolHive), Agent Gateway Compare (Tyk AI Gateway). Added/updated enrichment_notes, reviewed_by: ai-assisted and last_reviewed: 2026-12-26; refreshed stale Buzz & Reception text and removed draft wording. All cited independent URLs returned 200 except Percio Castelo (403 to curl, loaded via read_url). No hands-on testing claimed."
+}

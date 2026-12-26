@@ -13,9 +13,10 @@ channels:
     url: https://www.fast.ai/
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: fast.ai course and library plus Wikipedia biography (https://en.wikipedia.org/wiki/Jeremy_Howard_%28entrepreneur%29) confirmed fast.ai cofounding, Practical Deep Learning for Coders and teaching-first work."
 ---
 
 ## Overview

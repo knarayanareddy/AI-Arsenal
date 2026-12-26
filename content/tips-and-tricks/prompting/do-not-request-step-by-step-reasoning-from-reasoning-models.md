@@ -28,8 +28,8 @@ source_url: "https://developers.openai.com/api/docs/guides/reasoning-best-practi
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Checked OpenAI Reasoning best practices and Reasoning models guides (2026-12-26): avoid chain-of-thought prompts for reasoning models; give clear goals, constraints, and output contract instead. Applies to models with built-in reasoning, not to all models."
+enrichment_status: reviewed
+enrichment_notes: "Checked 2026-12-26: OpenAI reasoning best practices and Microsoft Foundry reasoning docs (https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-chat-reasoning): avoid demanding chain-of-thought; give goals, constraints, output contract. Applies to built-in reasoning models."
 ---
 
 ## What & Why

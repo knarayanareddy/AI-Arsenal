@@ -47,12 +47,12 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (8,190), licence (Apache-2.0) and last commit (2026-12-18) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Skill contents, installers, and performance claims come from the README; no skill was installed or run. Still draft: no completed third-party review recorded.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README (8,190 stars, last commit 2026-12-18, Apache-2.0). Independent: andrew.ooo review (https://andrew.ooo/posts/gemini-skills-review-google-agent-skills-gemini-api) confirms install flow, catalog limits and vendor-reported 87%/96% eval. No skill installed or run."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

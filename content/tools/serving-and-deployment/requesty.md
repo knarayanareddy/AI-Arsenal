@@ -35,7 +35,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Low-friction hosted gateway for provider routing, caching and spend controls without running LiteLLM; the 5% markup applies even with your own keys, and there is no self-hosted edition.
 status: active
@@ -51,8 +51,8 @@ avoid_when:
   - Your policy requires a self-hosted or on-premises gateway inside your own network.
   - You route very high token volume and a 5% markup on every request, including bring-your-own-key traffic, costs more than operating a proxy.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: requesty.ai/pricing and docs.requesty.ai. Free tier 200 requests/day on free models; pay-as-you-go adds 5% to provider pricing, including BYOK; 600+ models across 30+ providers; routing, fallbacks, load balancing, caching, guardrails, PII detection, MCP gateway, EU residency. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: requesty.ai/pricing and docs.requesty.ai confirm 600+ models, 200 free requests/day, 5% markup including BYOK, EU residency and MCP gateway. Independent: Continuum review (https://continuumcode.ai/guides/requesty-review) confirms the 5% fee, EU routing and 200/day free limit. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -132,4 +132,4 @@ Pick a free model for the first request, then add paid models and configure fall
 
 ## Buzz & Reception
 
-Requesty's public pages describe routing, pricing and compliance features but do not include independently verified benchmarks; none was checked for this draft on 2026-12-26.
+Continuum's 2026 review confirms the 5% markup on paid inference (including BYOK), Frankfurt EU routing on every plan and 200 free requests/day; no independent latency benchmark was found.

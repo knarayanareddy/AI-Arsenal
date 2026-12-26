@@ -13,8 +13,8 @@ audience:
   - practitioner
 access: public
 activity_level: quiet
-activity_evidence: "Hugging Face API reports the repo's lastModified as 2025-07-11 (about a year before the check date) while usage remains heavy (~500,000 downloads, ~2,900 likes); family development moved to sibling repos (checked 2026-07-08)"
-last_checked: "2026-07-08"
+activity_evidence: "Hugging Face API reports lastModified 2025-07-11, 523,436 downloads and 4,020 likes; sibling FineWeb variants continue while this repo stays quiet (checked 2026-12-26)"
+last_checked: "2026-12-26"
 safety_level: caution
 safety_notes:
   - "FineWeb is filtered but derived from raw web crawl -- residual PII, copyrighted text, and objectionable content remain at rates the dataset card documents; downstream training use still requires your own compliance review"
@@ -28,9 +28,9 @@ cost: "free (Hugging Face Hub)"
 related_communities:
   - "common-crawl"
   - "laion"
-last_reviewed: "2026-07-08"
-enrichment_status: draft
-enrichment_notes: "Repo metadata (lastModified, downloads, likes) fetched from the Hugging Face API at check time; the quiet rating reflects this specific repo honestly, with the family's continued evolution noted."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Hugging Face dataset API (lastModified 2025-07-11, 523,436 downloads, 4,020 likes). Independent: OpenAlex citation record for the FineWeb paper (2,311 citations) https://openalex.org/W4415798387 confirms the dataset's research use; quiet rating reflects the dated repo metadata."
 ---
 
 ## Overview
@@ -57,7 +57,7 @@ Don't process the full corpus to prototype -- use the sample subsets. And don't 
 
 ## Activity & health
 
-The Hugging Face API reports this repo's lastModified as 2025-07-11, roughly a year before the check date, which places the repo itself in `quiet` territory by update recency (checked 2026-07-08). Usage remains heavy (~500,000 downloads, ~2,900 likes), and the family's active development has moved to sibling repos (FineWeb-Edu, FineWeb-2) rather than this one -- quiet by updates, not abandoned.
+The Hugging Face API reports lastModified 2025-07-11 with 523,436 downloads and 4,020 likes (checked 2026-12-26), which places this repo in `quiet` territory by update recency. The family's active development has moved to sibling repos (FineWeb-Edu, FineWeb-2) rather than this one -- quiet by updates, not abandoned. OpenAlex records 2,311 citations for the FineWeb paper, confirming continued research use.
 
 ## Safety & moderation
 

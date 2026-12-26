@@ -23,8 +23,10 @@ metrics: []
 related_tips: []
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+source_url: https://aclanthology.org/2025.emnlp-main.1104/
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Primary: Learning to Ask, EMNLP 2025 (https://aclanthology.org/2025.emnlp-main.1104/) shows Ask-when-Needed prompting reduces invented tool arguments. Independent: Teaching Language Models To Gather Information Proactively (https://aclanthology.org/2025.findings-emnlp.843/) supports asking targeted questions on underspecified tasks."
 ---
 
 ## What & Why
@@ -54,3 +56,7 @@ Add an explicit instruction covering the ask-vs-guess behavior for the specific 
 ## Verification
 
 Community-reported: instructing models to ask rather than guess for underspecified tasks is a commonly cited pattern in prompting discussions, not independently benchmarked here against a named production system.
+
+Reviewed against:
+- Primary: https://aclanthology.org/2025.emnlp-main.1104/
+- Independent: https://aclanthology.org/2025.findings-emnlp.843/

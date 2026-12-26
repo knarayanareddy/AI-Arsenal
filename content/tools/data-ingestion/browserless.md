@@ -36,7 +36,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Mature browser infrastructure with REST, BQL, WebSocket, MCP, and Docker self-hosting; the SSPL source licence is a real adoption constraint."
 status: active
@@ -51,8 +51,8 @@ avoid_when:
   - "Your legal policy requires an OSI-approved open-source licence; the repository is dual-licensed under SSPL or a commercial licence."
   - "Your workload needs long-lived browser sessions on the free plan, which caps sessions at 2 minutes and 2 concurrent browsers."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified browserless.io/pricing, docs.browserless.io llms index and REST quickstart, and the GitHub licence file on 2026-12-26. Pricing, limits, endpoints, and SSPL/commercial dual licence checked; no hands-on browser run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against browserless.io/pricing, docs.browserless.io and GitHub licence; independent DBotMaker review (https://dbotmaker.io/review/browserless) confirms BrowserQL, REST APIs, MCP and self-hosting, with session caps noted. No hands-on browser run."
 corresponding_project_entry: null
 buzz_sources: []
 ---

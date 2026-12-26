@@ -32,7 +32,7 @@ integrates_with: []
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "A well-documented way to version prompts as structured documents with data and styling, but it renders prompts rather than managing evaluation or production traffic."
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - "You only send short plain-text prompts and have no templating or data-embedding pain, since POML adds a parser and file format."
   - "You need an end-to-end prompt evaluation, deployment, or observability platform; POML stops at the prompt document and SDK."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched github.com/microsoft/poml and microsoft.github.io/poml on 2026-12-26. MIT; 4,963 stars, pushed 2026-12-21; Python/Node SDKs and VS Code extension; paper arXiv:2508.13948. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against github.com/microsoft/poml and microsoft.github.io/poml. MIT; 4,963 stars; pushed 2026-12-21; Python/Node SDKs and VS Code extension; paper arXiv:2508.13948. Independent: Better Stack deep dive (https://betterstack.com/community/guides/ai/poml-markup). No hands-on test."
 corresponding_project_entry: null
 ---
 

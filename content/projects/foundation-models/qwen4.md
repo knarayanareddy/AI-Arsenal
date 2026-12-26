@@ -41,12 +41,12 @@ upstream_dependencies: []
 downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 via GitHub API (823 stars, pushed 2026-12-10; repo has no license file) and the Qwen4 README. Apache-2.0 comes from the HF model card for Qwen/Qwen4-35B-A3B. Architecture, context, and serving recipes are from the README; no hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: QwenLM/Qwen4 README and HF model card. Independent: Artificial Analysis (https://artificialanalysis.ai/models/qwen4-35b-a3b) benchmarks Qwen4-35B-A3B; repo has no licence file (Apache-2.0 from HF card) and is still publishing recipes. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active
@@ -112,4 +112,4 @@ Qwen4 sits beside Qwen2.5 and Qwen3-Omni in the foundation-model phase. Use Qwen
 - [Qwen4 SGLang cookbook](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: draft*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

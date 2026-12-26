@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [openviking, mem-os, hindsight]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README, reme.agentscope.io and GitHub metadata via ungh.cc: 3,960 stars, Apache-2.0, push 2026-12-26, Python; metadata rechecked via GitHub API. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26 against official README/site and independent Archestack review (https://archestack.com/best-of-ai/projects/reme), confirming Markdown memory files, BM25/hybrid search and local service design. Repo metadata: 3,960 stars, Apache-2.0, push 2026-12-26.'
 added_date: "2026-12-26"
-last_reviewed: "2026-12-26"
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

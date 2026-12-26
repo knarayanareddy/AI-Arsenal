@@ -20,7 +20,7 @@ github_url: null
 alternatives: [cursor, continue-dev, tabby-ml]
 integrates_with: []
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -32,8 +32,8 @@ avoid_when:
   - "You want deep model control or local models — Copilot's model menu is curated, not open"
   - "Editor-native agent workflows matter more to you than platform integration; Cursor/Claude Code iterate faster there"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against docs.github.com/en/copilot and github.com/features/copilot. Independent: Litmus review updated 2026-11-09 (https://litmustools.com/review/github-copilot) covers inline completions, IDE coverage, model menu and usage-based billing. Closed-source; no hands-on test."
 verdict: solid-choice
 verdict_rationale: "The distribution king with unmatched GitHub integration; per-feature it now trails specialist agents"
 status: active

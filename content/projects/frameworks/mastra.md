@@ -38,10 +38,10 @@ downstream_consumers: []
 alternatives: [langgraph, crewai]
 integrates_with: []
 corresponding_tool_entry: mastra-tool
-enrichment_status: draft
-enrichment_notes: Limited independent third-party production evidence found; assessment is based on the project's public positioning and GitHub repository rather than a technical report or case study.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs. Independent: Geekflare review (https://geekflare.com/open-source/mastra) confirms TypeScript agents, suspend/resume workflows, Local Studio and enterprise source-available directories. Version churn; no hands-on test."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

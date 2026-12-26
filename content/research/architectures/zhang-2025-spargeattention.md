@@ -35,8 +35,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Checked 2026-12-26: arXiv:2502.18137 metadata/abstract via arXiv API; abs page HTTP 200; code repository HTTP 200. ICML 2025 per arXiv journal reference. Abstract-level check only; no hands-on test.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv:2502.18137 metadata/abstract via arXiv API; abs page HTTP 200; code repository HTTP 200. ICML 2025 per arXiv journal reference. Abstract and metadata checked; no hands-on test. Independent: OpenAlex record https://openalex.org/W4414800357 lists 340 citations; title matched."
 ---
 
 ## Overview

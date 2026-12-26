@@ -39,12 +39,12 @@ downstream_consumers: []
 alternatives: [gpt-researcher, stanford-oval-storm]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified on 2026-12-26 against README (Chinese and English sections) and GitHub metadata via ungh.cc: 3,000 stars, MIT, push 2026-10-21, Python. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README in Chinese and English plus ungh.cc (3,000 stars; MIT; push 2026-10-21). Independent: heatdrop review (https://heatdrop.ai/repo/OpenNSWM-Lab/FAROS) calls the architecture modular but the release candidate mostly scaffolding around one workflow. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

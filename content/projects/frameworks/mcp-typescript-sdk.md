@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [mcp-python-sdk, mcp-go-sdk, fastmcp]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README, LICENSE and ungh.cc metadata: 13,994 stars, pushed 2026-12-24, TypeScript. Main branch is v2 for MCP spec 2026-07-28; v1 branch gets fixes for at least six months after 2026-07-27. LICENSE notes MIT-to-Apache-2.0 transition. No server run tested."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: README/LICENSE (13,994 stars, pushed 2026-12-24, TypeScript). Independent: CodeWithMarish v2 guide (https://codewithmarish.com/post/mcp-server-typescript-sdk-v2) confirms split server/client packages, Zod 4 and registerTool/serveStdio APIs. No server run tested."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 44
 trending_score: 18
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: vlm2vec
@@ -65,7 +65,7 @@ best_for:
 avoid_if:
   - You need a general-purpose multimodal chat model or a turnkey embedding API.
   - You cannot provision GPU training/evaluation environments or audit benchmark and checkpoint terms.
-enrichment_notes: Official repository, Apache-2.0 license, ICLR/TMLR/COLM lineage, and 2026-06-24 reproduction work were reviewed on 2026-07-12. Model and benchmark transfer remain draft.
+enrichment_notes: "Reviewed 2026-12-26. Official: TIGER-AI-Lab/VLM2Vec repo and paper lineage. Independent: scime atlas summary (https://atlas.scime.ai/paper/82235/vlm2vec-training-vision-language-models-for-massive-multimodal-embedding-tasks) confirms the MMEB setup and reported gains; model and benchmark transfer remain workload-specific."
 ---
 
 ## Overview

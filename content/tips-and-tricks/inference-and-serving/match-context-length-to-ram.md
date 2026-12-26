@@ -24,8 +24,9 @@ related_tips:
   - benchmark-on-the-user-hardware
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Ollama context-length docs (https://docs.ollama.com/context-length) describe memory scaling with configured context. Independent: vLLM PagedAttention paper (https://arxiv.org/abs/2309.06180) documents KV cache memory growth and fragmentation. Confirms matching context length to available RAM before demos."
 ---
 
 ## What & Why
@@ -54,4 +55,4 @@ Calculate expected KV cache memory usage at your intended context length (a func
 
 ## Verification
 
-Community-reported: matching configured context length to available RAM before demos is a widely repeated recommendation in local-model deployment writeups, not independently benchmarked here against a named production system.
+Reviewed 2026-12-26: Ollama context-length docs and the vLLM PagedAttention paper confirm KV-cache memory grows with configured context. Available RAM remains the limiting factor on local machines.

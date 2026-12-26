@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: [chattts]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 106
 trending_score: 23
 added_date: "2026-07-12"
-last_reviewed: "2026-07-12"
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: dia-tts
@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - "You need single-speaker narration or fine long-form control, which sentence-level TTS handles more predictably"
   - "You require active upstream support, since commits slowed after late 2025"
-enrichment_notes: "Repository, Apache-2.0 license, and 2025-11-19 activity verified via the GitHub API on 2026-07-12. Included as a distinct dialogue-generation model with a maintenance caveat."
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card and independent LinuxLinks review (https://www.linuxlinks.com/machine-learning-linux-dia-text-speech-model), confirming one-pass two-speaker dialogue with nonverbal cues. English-only, GPU-focused scope and slow repo activity remain limits.'
 ---
 
 ## Overview

@@ -35,7 +35,7 @@ integrates_with: []
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Serverless GPU endpoints, persistent agent VMs, sandboxes and BYOC in one platform; flexible for agents and inference, but plans start at $20/month and there are several primitives to choose from.
 status: active
@@ -51,8 +51,8 @@ avoid_when:
   - You need a free tier to begin; Beam's paid plans start at $20/month even though usage is metered.
   - You only need a hosted model API; Beam supplies compute and orchestration, not a model catalog.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26: beam.cloud/pricing and docs.beam.cloud. Plans: Developer $20/mo incl. $20 usage, Team $89/mo plus usage; serverless per ms; H100 on-demand from $4.50/GPU-hr; sandboxes and persistent VMs; BYOC fee $0.019/vCPU-hr + $0.009/GB RAM-hr; FAQ lists self-hosted product. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: beam.cloud pricing and docs.beam.cloud. Independent: AI Sandbox Bench Beam profile (https://aisandboxbench.com/providers/beam) measured 0.41s cold start (2nd of 20) and $9.12 per 1,000 fix-and-test tasks. Plans from $20/mo; serverless and sandboxes. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -127,4 +127,4 @@ The installer opens a browser for authentication and prepares the CLI. From ther
 
 ## Buzz & Reception
 
-Beam's pricing page quotes customers including Jamie, Frase and Magellan AI; these are vendor-supplied testimonials, not independently verified reviews for this draft on 2026-12-26.
+Beam's pricing page quotes customers including Jamie, Frase and Magellan AI; AI Sandbox Bench's independent benchmark measured 0.41s cold starts. No hands-on test was run here.

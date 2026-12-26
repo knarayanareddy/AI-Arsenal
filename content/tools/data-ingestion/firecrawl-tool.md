@@ -20,7 +20,7 @@ github_url: "https://github.com/firecrawl/firecrawl"
 alternatives: [crawl4ai-tool, jina-reader, playwright, puppeteer]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-30"
+last_reviewed: "2026-12-26"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -32,7 +32,8 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 corresponding_project_entry: firecrawl
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked official repo/docs and independent ScrapingTest benchmark (https://scrapingtest.com/review/firecrawl). Confirms Markdown/JSON scraping, JS handling, AGPL-3.0 repo, and cost/coverage limits: 66.5% success across 20 sites, credit-based hosted pricing."
 ---
 
 ## Overview

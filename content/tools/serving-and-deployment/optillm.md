@@ -20,9 +20,9 @@ github_url: "https://github.com/algorithmicsuperintelligence/optillm"
 alternatives: []
 integrates_with: []
 added_date: "2026-10-10"
-last_reviewed: "2026-10-10"
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "A clean way to test inference-time techniques against your own traffic without touching application code; the token multiplier is the constraint, not the concept"
 status: active
@@ -35,8 +35,8 @@ avoid_when:
   - "The interface has a latency budget that a single model call already approaches"
   - "Token spend is capped tightly enough that a five-call strategy per request is unaffordable"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Technique list read from the repository; accuracy gains are task-specific and were not benchmarked against this catalogue's workloads."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/algorithmicsuperintelligence/optillm README. Independent: LocalLLaMA Aider benchmark (https://www.reddit.com/r/LocalLLaMA/comments/1h0sf96/qwen25coder32binstructawq_benchmarking_with) found techniques varied widely, some slow or ineffective; README gains are self-reported. No hands-on benchmark here."
 buzz_sources: []
 ---
 
@@ -106,4 +106,4 @@ Put the proxy behind your existing gateway so budgets and rate limits apply to t
 
 ## Buzz & Reception
 
-Interest comes from the inference-scaling literature and repository activity; published accuracy figures belong to the underlying papers, not to this proxy's implementation. The comparison worth running is accuracy per thousand tokens on your own evaluation set.
+Interest comes from the inference-scaling literature and repository activity; published accuracy figures belong to the underlying papers, not to this proxy's implementation. A LocalLLaMA Aider benchmark found techniques varied widely, with some slow or ineffective ([Reddit](https://www.reddit.com/r/LocalLLaMA/comments/1h0sf96/qwen25coder32binstructawq_benchmarking_with)). The comparison worth running is accuracy per thousand tokens on your own evaluation set.

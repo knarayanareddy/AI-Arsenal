@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Anthropic multi-agent research article (2025-06-13) on 2026-12-26: subagents need objective, output format, tools/sources, and task boundaries. Delegation guidance; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: Anthropic multi-agent article (https://www.anthropic.com/engineering/multi-agent-research-system) says subagents need objective, output format, tools/sources and task boundaries. Independent: Simon Willison analysis (https://simonwillison.net/2025/Jun/14/multi-agent-research-system) confirms the same four requirements. No run."
 ---
 
 ## What & Why

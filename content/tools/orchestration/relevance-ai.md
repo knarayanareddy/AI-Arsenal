@@ -34,7 +34,7 @@ integrates_with:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Deep GTM agent tooling with actions, approvals and tracing; the retired free plan, action metering and sales-first scope narrow it to teams already building revenue workflows."
 status: active
@@ -48,8 +48,8 @@ avoid_when:
   - "You need a free tier or predictable per-seat cost without metered actions and vendor credits"
   - "The work is general backend orchestration or latency-sensitive transaction processing where a code framework and self-hosting fit better"
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Fetched relevanceai.com, /pricing and /docs/get-started/pricing on 2026-12-26. Docs list Pro $29/mo or $19 annual with 2,500 Actions and $20 vendor credits, Team $349/mo or $234 annual, Enterprise custom, and state the Free plan is retired. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: relevanceai.com pricing/docs; Pro $19/mo annual or $29/mo monthly, Team $234/$349, Free retired. Independent: Pondero review (https://pondero.ai/agents/reviews/relevance-ai-review) scored 4.3/5 and found Level 4 autonomy claims ahead of shipped fixes. No hands-on run."
 buzz_sources: []
 ---
 
@@ -111,7 +111,7 @@ Use native CRM, email and calendar connectors for core steps, then call custom t
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing and feature facts come from Relevance AI's pages read on that date; the vendor's own pricing page and documentation disagree about whether a free plan exists, and this entry follows the current documentation's statement that it is retired.
+Independent review: [Pondero](https://pondero.ai/agents/reviews/relevance-ai-review). Pricing and feature facts come from Relevance AI's pages read on that date; the vendor's own pricing page and documentation disagree about whether a free plan exists, and this entry follows the current documentation's statement that it is retired.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

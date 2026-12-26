@@ -15,14 +15,14 @@ alternatives: [apache-arrow]
 integrates_with:
   - "apache-arrow"
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 111
 trending_score: 24
 added_date: "2026-07-12"
-last_reviewed: "2026-10-24"
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: vortex
@@ -64,7 +64,7 @@ best_for:
 avoid_if:
   - "You already have a stable Parquet/Arrow pipeline and do not need new compression or random-access characteristics."
   - "You need a mature, universally supported format with broad tool ecosystem guarantees today."
-enrichment_notes: "Official repository (now an LF AI & Data incubation project), Apache-2.0 license, and same-day 2026-10-24 activity were reviewed on 2026-10-24. Format stability remains draft."
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/docs and independent G-Research analysis (https://www.gresearch.com/news/vortex-an-extensible-columnar-format-for-scans-and-random-access), confirming LF AI & Data incubation, Apache-2.0 and pluggable encodings. Format and API stability remain evolving.'
 ---
 
 ## Overview

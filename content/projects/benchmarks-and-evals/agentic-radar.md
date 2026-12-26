@@ -50,12 +50,12 @@ alternatives:
   - ifixai
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: 'Stars (1,091), licence (Apache-2.0) and last commit (2026-11-13) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Scanner, visualizer, prompt-hardening, testing, and framework-extra claims come from the README; no agent workflow was scanned. Still draft: no completed third-party review recorded.'
+enrichment_status: 'reviewed'
+enrichment_notes: "Reviewed 2026-12-26. Official: splx-ai/agentic-radar README and PyPI page; Apache-2.0 scanner for LangGraph/CrewAI/n8n/OpenAI Agents/AutoGen, HTML reports and OWASP mapping confirmed. Independent: AppSec Santa review (http://appsecsanta.com/agentic-radar) confirms features; SPLX is now part of Zscaler. No workflow scanned."
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

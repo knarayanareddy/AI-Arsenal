@@ -33,8 +33,8 @@ tags:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: 'Verified https://arxiv.org/abs/2601.08620 on 2026-12-26 (title, authors, abstract). ACL 2026 venue per OpenAlex record; no code link on arXiv page. Abstract-level check only; dataset licence link not fetched.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2601.08620 abs/HTML, ACL 2026 record. Independent: OpenAlex https://openalex.org/W7166804103 (88 citations); Hugging Face Papers (https://huggingface.co/papers/2601.08620). Abstract-level review; no hands-on run."
 ---
 
 ## Overview

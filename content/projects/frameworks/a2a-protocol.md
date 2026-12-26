@@ -37,12 +37,12 @@ downstream_consumers: []
 alternatives: [ag-ui, agent-client-protocol, mcp-python-sdk]
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 from README and ungh.cc metadata: 27,078 stars, pushed 2026-12-16, Apache-2.0. README confirms JSON-RPC 2.0 over HTTP(S), Agent Cards, SSE streaming, push notifications and SDKs in six languages. Main repo is specification/SDK-family level; no SDK test run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (27,078 stars, pushed 2026-12-16, Apache-2.0), README and a2a-protocol.org. Independent: InfoWorld (https://www.infoworld.com/article/3958032/googles-agent2agent-open-protocol-aims-to-connect-disparate-agents.html) confirms cross-vendor agent communication; BenchClaw notes v1.0 breaking changes. No SDK run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 status: active

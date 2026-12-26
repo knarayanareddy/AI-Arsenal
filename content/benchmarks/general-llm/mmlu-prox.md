@@ -46,8 +46,8 @@ related_benchmarks:
   - global-mmlu
   - mmlu
   - mmlu-redux
-enrichment_status: draft
-enrichment_notes: Verified li-lab/MMLU-ProX and MMLU-ProX-Lite dataset cards, official project page, GitHub repo, ACL Anthology EMNLP 2025 paper and arXiv:2503.10497 on 2026-12-26. No hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: li-lab/MMLU-ProX and ProX-Lite dataset cards, project page, GitHub, ACL EMNLP 2025 paper and arXiv:2503.10497. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mmlu-prox). No hands-on run."
 tags:
   - evaluation
   - llm

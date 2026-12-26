@@ -30,8 +30,8 @@ related_tips:
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-enrichment_status: draft
-enrichment_notes: "Checked Ragas metrics docs on 2026-12-26: Context Precision/Recall for retrieval; Faithfulness measures claims supported by retrieved context; Response Relevancy measures alignment with user input. Metric definitions checked; no run."
+enrichment_status: reviewed
+enrichment_notes: "Checked Ragas metrics docs on 2026-12-26: Context Precision/Recall for retrieval; Faithfulness and Response Relevancy for generation. Independent RAG evaluation survey (https://arxiv.org/abs/2504.14891) also separates retrieval and generation metrics. No run."
 ---
 
 ## What & Why

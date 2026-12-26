@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 3000
+citation_count_approx: 8826
 
 tldr: "Documented the U-shaped curve: LLMs use information at the beginning and end of long contexts far better than the middle — sometimes scoring worse with relevant context mid-prompt than with no context at all — the finding that shaped RAG context-ordering practice"
 key_contribution: "First systematic characterization of positional bias in long-context use: controlled experiments moving the answer-bearing document through the context show robust U-shaped performance across models, proving that a long context window is not the same as effective context use"
@@ -34,9 +34,10 @@ tags:
   - "evaluation"
   - "llm"
 added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2307.03172 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W4391876619 reports 8,826 citations. Confirmed long-context position sensitivity findings; abstract-level check only."
 ---
 
 ## Overview
@@ -85,4 +86,4 @@ The evaluation counterweight to the retrieval entries: it motivates the rerankin
 - [Code (nelson-liu/lost-in-the-middle)](https://github.com/nelson-liu/lost-in-the-middle)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by @maintainer; metadata checked via arXiv and OpenAlex.*

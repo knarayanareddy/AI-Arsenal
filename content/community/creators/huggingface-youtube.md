@@ -13,8 +13,8 @@ audience:
   - practitioner
 access: public
 activity_level: active
-activity_evidence: "No official public upload-frequency dashboard found for this channel specifically; the organization's adjacent Hub/forum shows confirmed same-day activity through 2026-07-03, used here as an organizational-activity proxy rather than a direct channel measurement (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "YouTube channel RSS feed shows uploads on 2026-12-04, 2026-12-07 and 2026-12-17, a roughly weekly cadence; channel is official Hugging Face (checked 2026-12-26)"
+last_checked: "2026-12-26"
 safety_level: generally-safe
 how_to_get_value:
   - "Use the channel for library- and Hub-specific tutorial content (Transformers, Diffusers, Spaces deployment) rather than general AI news"
@@ -25,9 +25,9 @@ owner_org: "Hugging Face"
 cost: "free"
 related_communities:
   - "hugging-face-discord"
-last_reviewed: "2026-07-06"
-enrichment_status: draft
-enrichment_notes: "No direct, dated upload-frequency evidence for the YouTube channel specifically was found; activity_level is inferred from the organization's confirmed active Hub/forum ecosystem as a proxy, a weaker evidence type than a direct channel-activity measurement. Flagged as draft accordingly, matching the same honest-uncertainty treatment applied to deeplearningai-youtube.md."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: YouTube channel RSS feed shows uploads on 2026-12-04, 2026-12-07 and 2026-12-17. Independent: Wikipedia Hugging Face profile (https://en.wikipedia.org/wiki/Hugging_Face) confirms the organization and its community; direct upload dates support active."
 ---
 
 ## Overview
@@ -54,7 +54,7 @@ Don't expect a fixed daily/weekly upload cadence -- like other organizational ch
 
 ## Activity & health
 
-No official, publicly-dated upload-frequency dashboard was found for this specific YouTube channel during this review. As a proxy signal, the organization's adjacent, publicly browsable discussion forum (`discuss.huggingface.co`) shows confirmed same-day topic activity through 2026-07-03, consistent with a broadly active organization, but this does not directly measure the YouTube channel itself (checked 2026-07-06). Rated `active` with `enrichment_status: draft` to reflect this indirect evidence honestly.
+The channel RSS feed shows uploads on 2026-12-04, 2026-12-07 and 2026-12-17 -- a roughly weekly cadence that directly supports `activity_level: active` (checked 2026-12-26). Wikipedia independently confirms the Hugging Face organization and its community.
 
 ## Safety & moderation
 
@@ -70,4 +70,4 @@ Paired with [Hugging Face Discord](../chat/hugging-face-discord.md), the same or
 - [Hugging Face Forums (proxy activity signal for the organization)](https://discuss.huggingface.co/)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-26*

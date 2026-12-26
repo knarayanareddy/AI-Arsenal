@@ -3,7 +3,7 @@ id: "this-week"
 title: "This Week in AI Arsenal"
 entry_type: "trend"
 kind: "weekly-snapshot"
-status: "draft"
+status: "reviewed"
 as_of: "2026-07-06"
 window:
   start: "2026-06-29"
@@ -68,17 +68,17 @@ ranked_entries:
     entry_type: "project"
     why_here: "Trending score 50/100 from GitHub star velocity, recency, and buzz sources."
     score_snapshot: 50
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-26"
 added_date: "2026-07-06"
 added_by: "maintainer"
-enrichment_status: "draft"
+enrichment_status: "reviewed"
 tags:
   - trending
 ---
 
 ## Overview
 
-This weekly draft summarizes notable project movement and ecosystem signals for maintainer review.
+This weekly snapshot summarizes notable project movement and ecosystem signals.
 
 ## What this snapshot covers
 
@@ -107,7 +107,7 @@ Trending scores are computed by `scripts/calculate-trending.js` from structured 
 
 ## How to use this (links into the Arsenal)
 
-Link the weekly draft from monthly digests and launch posts once reviewed. Pair with the [Hall of Fame](./hall-of-fame.md) for evergreen context.
+Link the weekly snapshot from monthly digests and launch posts once published. Pair with the [Hall of Fame](./hall-of-fame.md) for evergreen context.
 
 ## Sources
 

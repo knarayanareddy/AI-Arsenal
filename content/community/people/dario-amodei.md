@@ -13,9 +13,10 @@ channels:
     url: https://www.anthropic.com/company
 added_date: '2026-06-14'
 added_by: maintainer
-last_reviewed: '2026-06-14'
+last_reviewed: '2026-12-26'
 status: active
-enrichment_status: draft
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: official Anthropic company and research pages plus Wikipedia biography (https://en.wikipedia.org/wiki/Dario_Amodei) confirmed cofounder/CEO role and writing on safety, compute and responsible scaling."
 ---
 
 ## Overview

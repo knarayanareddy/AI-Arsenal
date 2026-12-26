@@ -39,8 +39,8 @@ reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [t2isafety, harmbench, jailbreakbench]
-enrichment_status: draft
-enrichment_notes: "Verified 2026-12-26 against the MM-SafetyBench GitHub README, arXiv 2311.17600, ECCV 2024 page and repository tree. Confirmed 13 scenarios, 5,040 pairs, 12 models and GPT-4 evaluator. No run."
+enrichment_status: reviewed
+enrichment_notes: "Verified 2026-12-26 against the MM-SafetyBench GitHub README, arXiv 2311.17600, ECCV 2024 page and repository tree. Confirmed 13 scenarios, 5,040 pairs, 12 models and GPT-4 evaluator. No run. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/mm-safetybench)."
 tags: [evaluation, security, multimodal, vision]
 ---
 

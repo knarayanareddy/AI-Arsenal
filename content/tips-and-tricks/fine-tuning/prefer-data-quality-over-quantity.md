@@ -26,8 +26,9 @@ related_tips:
   - deduplicate-training-data-before-fine-tuning
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against LIMA (https://arxiv.org/abs/2305.11206) and AlpaGasus (https://arxiv.org/abs/2307.08701). LIMA shows strong results from 1k curated examples; AlpaGasus shows filtered 9k examples can beat 52k; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

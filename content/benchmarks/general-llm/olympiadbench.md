@@ -47,8 +47,8 @@ related_benchmarks:
   - matharena
   - frontiermath
   - gpqa-diamond
-enrichment_status: draft
-enrichment_notes: Verified OpenBMB/OlympiadBench README and leaderboard, Hothan/OlympiadBench dataset card, ACL 2024 paper and arXiv:2402.14008 on 2026-12-26. Counts are from the paper; no hands-on run.
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26: OpenBMB/OlympiadBench README/leaderboard, Hothan dataset card, ACL 2024 paper and arXiv:2402.14008; counts confirmed. Independent: Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/olympiadbench). No hands-on run."
 tags:
   - evaluation
   - reasoning

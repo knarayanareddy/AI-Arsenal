@@ -11,9 +11,9 @@ topics:
 audience:
   - practitioner
 access: public
-activity_level: active
-activity_evidence: "Episodes confirmed through 2026-05-26 (a Kosmos/AI-scientist episode per Muck Rack); an older aggregator (Podchaser) shows a stale Jan-2025 snapshot -- cross-checked against the more current source (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_level: quiet
+activity_evidence: "Latest episode in the official feed and independent directories is 2026-08-18 (Elon's Former Battery Chief); about two episodes per 90 days as of October 2026, so no new signal in the last 90 days -- quiet but not dead (checked 2026-12-26)"
+last_checked: "2026-12-26"
 safety_level: generally-safe
 how_to_get_value:
   - "Use it for production-ML-systems perspective specifically -- host Lukas Biewald (Weights & Biases cofounder) tends to steer conversations toward practical model-training and deployment bottlenecks rather than pure research"
@@ -23,9 +23,9 @@ what_to_avoid:
 owner_org: "Weights & Biases (Lukas Biewald)"
 cost: "free"
 related_communities: []
-last_reviewed: "2026-07-06"
-enrichment_status: draft
-enrichment_notes: "A genuine cross-source discrepancy was found during verification: Podchaser's snapshot shows a stale 'latest episode Jan 10 2025' while Muck Rack shows episodes dated as recently as May 26 2026, and a third source (Amazon podcast listing) shows a Jan 6 2026 episode. This is reported honestly rather than resolved by picking the most favorable source -- treat activity_level: active as a reasonable but not fully certain read given the conflicting directory data, hence enrichment_status: draft rather than reviewed despite multiple sources being checked."
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: W&B Gradient Dissent podcast page. Independent: Built This Week listing (https://builtthisweek.com/podcasts/gradient-dissent) and Apple Podcasts (https://podcasts.apple.com/us/podcast/gradient-dissent-conversations-on-ai/id1504567418) show latest episode 2026-08-18, roughly monthly cadence through August 2026. Rated quiet because latest signal is over 90 days old."
 ---
 
 ## Overview
@@ -52,7 +52,7 @@ Don't rely on a single podcast directory to judge whether this show is still act
 
 ## Activity & health
 
-This entry required cross-checking multiple sources due to a genuine discrepancy: Podchaser's snapshot shows a stale "latest episode Jan 10, 2025" listing, while a Muck Rack listing shows episodes dated as recently as 2026-05-26 (a Kosmos/AI-scientist-focused episode), and an Amazon podcast listing separately shows a 2026-01-06 episode ("Why Physical AI Needed a Completely New Data Stack"). Taken together, these sources support the show still being active through at least May 2026, but the conflicting "latest episode" claims across directories mean this evidence is less clean than other entries in this batch (checked 2026-07-06). Rated `active` with `enrichment_status: draft` to flag this honestly rather than overstating confidence.
+The official feed and independent directories agree that the latest episode is 2026-08-18 ("Elon's Former Battery Chief"), with roughly monthly releases through August 2026 (checked 2026-12-26). Because the latest signal is over 90 days old, `activity_level` is `quiet` rather than active: the show is not dead, but it has not published recently.
 
 ## Safety & moderation
 
@@ -69,4 +69,4 @@ Complements this Arsenal's observability and tools coverage of Weights & Biases 
 - [Podchaser listing showing a stale January 2025 snapshot (cited to illustrate the cross-source discrepancy, not as the primary evidence)](https://www.podchaser.com/podcasts/gradient-dissent-conversations-1096128/insights)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-26*

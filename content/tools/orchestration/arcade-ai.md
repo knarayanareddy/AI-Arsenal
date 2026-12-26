@@ -35,9 +35,9 @@ integrates_with:
   - pydantic-ai-tool
   - mastra-tool
 added_date: '2026-12-25'
-last_reviewed: '2026-12-25'
+last_reviewed: "2026-12-26"
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: Good fit when agents need per-user authorization for SaaS actions; call-based pricing and OAuth setup favor teams that already know their tool mix.
 status: active
@@ -52,8 +52,8 @@ avoid_when:
   - Your agent only calls internal APIs with service credentials, because Arcade's per-user OAuth and tool catalog add setup you do not need.
   - You need a fully open-source runtime with no commercial platform dependency, since Arcade's hosted service and enterprise features are proprietary.
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: 'Sources checked 2026-12-25: docs.arcade.dev (OAuth/token management, per-action authorization, 7,500+ tools, MCP gateways, audit logs, Cloud or Helm deployment), arcade.dev/pricing (Free 2,000 calls, Team $25 + $0.01/call, Enterprise). Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.arcade.dev and arcade.dev/pricing (Free 2,000 calls, Team $25 + $0.01/call, Enterprise). Independent: DBotMaker review (https://dbotmaker.io/review/arcade-dev) scores 8.9/10 for per-action authorization and audit logs; notes per-call fee at high volume. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---

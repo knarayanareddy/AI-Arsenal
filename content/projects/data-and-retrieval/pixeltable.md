@@ -14,14 +14,14 @@ downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
+enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
 github_stars_last_30d: 70
 trending_score: 21
 added_date: '2026-07-11'
-last_reviewed: '2026-07-11'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 id: pixeltable
@@ -64,7 +64,7 @@ best_for:
 avoid_if:
   - You need only a vector index or a conventional relational backend without media and computed-model columns.
   - You cannot manage model-function recomputation, external credentials, or sensitive media retention.
-enrichment_notes: Official repository, Apache-2.0 license, Python scope, and 2026-07-10 activity were reviewed on 2026-07-12. Backend compatibility and production fit remain draft.
+enrichment_notes: 'Reviewed 2026-12-26 against official Pixeltable repo and docs; independent Tigris blog review (https://www.tigrisdata.com/blog/pixeltable-reactive-data) confirms Python-native multimodal tables, computed columns and reactive updates. Backend compatibility and production fit remain workload-specific.'
 ---
 
 ## Overview

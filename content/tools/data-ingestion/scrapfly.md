@@ -35,7 +35,7 @@ integrates_with:
 added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: solid-choice
 verdict_rationale: "Five related APIs behind one key with a recurring free allowance; evaluate credit-heavy browser and residential-proxy calls against cheaper HTTP scrapes."
 status: active
@@ -50,8 +50,8 @@ avoid_when:
   - "The workload must run inside your own network with no hosted provider."
   - "You expect a fixed cost per URL; proxy, browser, and CAPTCHA use change the credits consumed per request."
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Verified scrapfly.io/pricing, docs.scrapfly.io, and scrape-api getting-started on 2026-12-26: five APIs, 1,000 free credits/month, plan prices, endpoint and parameters. No hands-on scrape test."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26 against scrapfly.io/pricing and docs; independent ScrapingTest benchmark (https://scrapingtest.com/review/scrapfly) recorded 93.5% success across 20 domains. Pay-per-request and unblocker features checked; no hands-on scrape test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

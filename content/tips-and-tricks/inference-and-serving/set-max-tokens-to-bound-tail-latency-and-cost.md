@@ -27,8 +27,10 @@ related_tips:
   - stream-user-facing-responses
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+source_url: https://developers.openai.com/api/docs/guides/latency-optimization
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI latency guide (https://developers.openai.com/api/docs/guides/latency-optimization) confirms output length drives generation latency. Independent: Context Wire (https://ctxwire.com/articles/reduce-llm-output-latency) confirms max_output_tokens bounds worst-case cost and truncation; validate caps per workload."
 ---
 
 ## What & Why
@@ -58,3 +60,7 @@ Pick a `max_tokens` per endpoint from the longest legitimately-needed response, 
 ## Verification
 
 Community-reported: bounding output length to control latency and cost is standard serving practice; the tail-latency reduction is workload-specific and is not benchmarked here.
+
+Reviewed against:
+- OpenAI latency guide: https://developers.openai.com/api/docs/guides/latency-optimization
+- Independent analysis: https://ctxwire.com/articles/reduce-llm-output-latency

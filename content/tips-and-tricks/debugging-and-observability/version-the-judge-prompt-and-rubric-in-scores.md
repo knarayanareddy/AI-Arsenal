@@ -25,8 +25,8 @@ source_url: "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-ju
 added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
-enrichment_status: draft
-enrichment_notes: "Fetched 2026-12-26: Langfuse LLM-as-a-Judge docs describe rubric-guided evaluations. Versioning pattern; no hands-on judge calibration test run."
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Official: Langfuse LLM-as-a-Judge docs (rubric-guided evals). Independent: David Dominguez guide https://www.daviddominguez.dev/learn/en/judge-failure-modes-and-calibration/versioning-the-judge-prompt confirms hashing judge prompts and rubrics onto every score. No hands-on calibration run."
 ---
 
 ## What & Why

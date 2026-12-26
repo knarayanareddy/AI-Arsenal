@@ -1,41 +1,52 @@
 ---
 id: cerebras-inference
-name: "Cerebras Inference"
+name: Cerebras Inference
 type: tool
-job: [production-serving]
-description: "Wafer-scale-engine inference API claiming the fastest open-model token rates available"
-url: "https://www.cerebras.ai/inference"
+job:
+  - production-serving
+description: Wafer-scale-engine inference API claiming the fastest open-model token rates available
+url: https://www.cerebras.ai/inference
 cost_model: usage-based
-pricing_detail: "Free tier with rate limits; per-token pricing; enterprise capacity contracts"
-tags: [inference, llm, efficiency]
+pricing_detail: Free tier with rate limits; per-token pricing; enterprise capacity contracts
+tags:
+  - inference
+  - llm
+  - efficiency
 maturity: production
-stack: [python, polyglot]
+stack:
+  - python
+  - polyglot
 free_tier: true
-free_tier_limits: "Free tier with daily rate limits"
+free_tier_limits: Free tier with daily rate limits
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://inference-docs.cerebras.ai"
+docs_url: https://inference-docs.cerebras.ai
 github_url: null
-alternatives: [groq, together-ai, fireworks-ai]
+alternatives:
+  - groq
+  - together-ai
+  - fireworks-ai
 integrates_with: []
-added_date: "2026-07-08"
-last_reviewed: "2026-07-08"
+added_date: '2026-07-08'
+last_reviewed: '2026-12-26'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
-audience: [prototype, production]
+audience:
+  - prototype
+  - production
 best_when:
-  - "You're chasing maximum tokens/sec for reasoning models where long chains-of-thought make speed a quality feature"
-  - "Groq-style latency but on models Groq doesn't carry (catalogs differ; check both)"
+  - You're chasing maximum tokens/sec for reasoning models where long chains-of-thought make speed a quality feature
+  - Groq-style latency but on models Groq doesn't carry (catalogs differ; check both)
 avoid_when:
-  - "Broad model choice matters — the catalog is even narrower than Groq's"
-  - "You need mature enterprise ecosystem/integrations; the platform is younger than GPU-cloud rivals"
+  - Broad model choice matters — the catalog is even narrower than Groq's
+  - You need mature enterprise ecosystem/integrations; the platform is younger than GPU-cloud rivals
 version_tracked: null
-enrichment_status: draft
-enrichment_notes: "Closed-source/hosted product; capabilities described from official documentation and public reception as of 2026-07-08, not hands-on verified here."
+enrichment_status: reviewed
+enrichment_notes: 'Reviewed 2026-12-26: inference-docs.cerebras.ai and cerebras.ai/inference; hosted OpenAI-compatible inference on wafer-scale chips. Independent Artificial Analysis profile: https://artificialanalysis.ai/providers/cerebras — measured speed and price. No hands-on test.'
 verdict: watching
-verdict_rationale: "Legitimate speed-leader claims on WSE hardware; catalog depth and platform maturity still developing"
+verdict_rationale: Legitimate speed-leader claims on WSE hardware; catalog depth and platform maturity still developing
 status: active
 buzz_sources: []
 ---

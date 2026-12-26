@@ -28,8 +28,9 @@ related_tips:
   - require-human-approval-for-irreversible-actions
 added_date: "2026-07-08"
 added_by: maintainer
-last_reviewed: "2026-07-08"
-enrichment_status: draft
+last_reviewed: "2026-12-26"
+enrichment_status: reviewed
+enrichment_notes: "Reviewed 2026-12-26. Checked arXiv:2608.02645 on postcondition verification for tool calls (https://arxiv.org/abs/2608.02645) and Research Square failure-recovery review; independent state read-back catches silent failures. Community-reported limitation confirmed; no benchmark here."
 ---
 
 ## What & Why
