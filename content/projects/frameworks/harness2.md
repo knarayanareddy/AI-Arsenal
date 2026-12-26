@@ -1,48 +1,63 @@
 ---
 id: harness2
-name: "Harness²"
+name: Harness²
 version_tracked: null
 artifact_type: framework
 category: agents
 subcategory: agent-frameworks
-description: "Research framework for recursive agent harnessing that optimizes prompts, tools, memory, and orchestration while keeping model weights fixed"
-github_url: "https://github.com/google-research/harness2"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "Google Research"
-tags: [agents, orchestration, research, planning, tool-use]
+description: Research framework for recursive agent harnessing that optimizes prompts, tools, memory, and orchestration while keeping model weights fixed
+github_url: https://github.com/google-research/harness2
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: Google Research
+tags:
+  - agents
+  - orchestration
+  - research
+  - planning
+  - tool-use
 maturity: experimental
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 33333
 trending_score: 0
-last_commit: "2026-11-02"
+last_commit: '2026-11-02'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: framework
-domain: [reasoning, general-purpose]
-relation_to_stack: [study-and-reference, build-on-top]
-health_signals: [org-backed, research-origin, experimental]
+domain:
+  - reasoning
+  - general-purpose
+relation_to_stack:
+  - study-and-reference
+  - build-on-top
+health_signals:
+  - org-backed
+  - research-origin
+  - experimental
 ecosystem_role:
-  - "Research framework for task-level and harness-level recursive improvement of agent scaffolding without changing model weights"
+  - Research framework for task-level and harness-level recursive improvement of agent scaffolding without changing model weights
 best_for:
-  - "You want to study harness optimization: prompts, tools, memory, skills, and orchestration tuned around a fixed model"
-  - "You need a reproducible framework for tasks unseen during harness design, with Propose-Probe-Compose contrastive refinement"
-  - "You are building evaluation infrastructure for agents that improve their own scaffolding from execution evidence"
+  - 'You want to study harness optimization: prompts, tools, memory, skills, and orchestration tuned around a fixed model'
+  - You need a reproducible framework for tasks unseen during harness design, with Propose-Probe-Compose contrastive refinement
+  - You are building evaluation infrastructure for agents that improve their own scaffolding from execution evidence
 avoid_if:
-  - "You need a production agent framework with maintenance cadence and stable APIs; this is an experimental research release with a slower commit cadence"
-  - "You cannot use Google Cloud Vertex AI, which the setup instructions require for models"
-  - "You want a simple prompt-optimization loop; Harness² involves benchmark adapters, experiment configuration, and recursive harness state"
+  - You need a production agent framework with maintenance cadence and stable APIs; this is an experimental research release with a slower commit cadence
+  - You cannot use Google Cloud Vertex AI, which the setup instructions require for models
+  - You want a simple prompt-optimization loop; Harness² involves benchmark adapters, experiment configuration, and recursive harness state
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=50151059 (2026-10-19; 81 points, 19 comments) on 2026-12-25; no hands-on run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=50151059 (2026-10-19; 81 points, 19 comments) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

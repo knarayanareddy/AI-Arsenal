@@ -1,48 +1,60 @@
 ---
 id: feynman
-name: "Feynman"
+name: Feynman
 version_tracked: null
 artifact_type: tool
 category: agents
 subcategory: autonomous
-description: "Open-source terminal research agent for planned investigations, literature reviews, paper audits, and citation checks"
-github_url: "https://github.com/companion-inc/feynman"
-license: "MIT"
-primary_language: "TypeScript"
-org_or_maintainer: "Companion"
-tags: [agents, research, tool-use, planning, reasoning]
+description: Open-source terminal research agent for planned investigations, literature reviews, paper audits, and citation checks
+github_url: https://github.com/companion-inc/feynman
+license: MIT
+primary_language: TypeScript
+org_or_maintainer: Companion
+tags:
+  - agents
+  - research
+  - tool-use
+  - planning
+  - reasoning
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 10272
 trending_score: 0
-last_commit: "2026-12-24"
-docs_url: "https://feynman.is/docs"
+last_commit: '2026-12-24'
+docs_url: https://feynman.is/docs
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [reasoning, general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - reasoning
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Terminal research agent with explicit deep-research, literature-review, paper-review, and code-audit workflows"
+  - Terminal research agent with explicit deep-research, literature-review, paper-review, and code-audit workflows
 best_for:
-  - "You need a terminal agent to run a planned investigation with parallel researchers and citation checks before you trust its claims"
-  - "You want a literature review that separates consensus, disagreements, and open questions instead of producing a flat summary"
-  - "You need to audit a paper's claims against its public code and receive severity-ranked findings"
+  - You need a terminal agent to run a planned investigation with parallel researchers and citation checks before you trust its claims
+  - You want a literature review that separates consensus, disagreements, and open questions instead of producing a flat summary
+  - You need to audit a paper's claims against its public code and receive severity-ranked findings
 avoid_if:
-  - "You need an autonomous browser or computer-use agent; Feynman is a research CLI with skills, not a desktop controller"
-  - "Your organization cannot send research queries and sources to a hosted model provider or cannot run a local model"
-  - "You need a full reference manager or collaborative document editor; this produces research workflows, not a replacement for a lab notebook"
+  - You need an autonomous browser or computer-use agent; Feynman is a research CLI with skills, not a desktop controller
+  - Your organization cannot send research queries and sources to a hosted model provider or cannot run a local model
+  - You need a full reference manager or collaborative document editor; this produces research workflows, not a replacement for a lab notebook
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (10,272), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Commands, workflows, and install claims come from the README and docs links; no research run was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (10,272), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Commands, workflows, and install claims come from the README and docs links; no research run was performed. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

@@ -1,48 +1,62 @@
 ---
 id: otari
-name: "Otari"
+name: Otari
 version_tracked: null
 artifact_type: platform
 category: llms
 subcategory: inference-engines
-description: "Self-hosted AI gateway that routes one endpoint to 40+ providers with virtual keys, budgets, and usage tracking"
-github_url: "https://github.com/mozilla-ai/otari"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "Mozilla AI"
-tags: [llm, routing, self-hosted, monitoring]
+description: Self-hosted AI gateway that routes one endpoint to 40+ providers with virtual keys, budgets, and usage tracking
+github_url: https://github.com/mozilla-ai/otari
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: Mozilla AI
+tags:
+  - llm
+  - routing
+  - self-hosted
+  - monitoring
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 1147
 trending_score: 0
-last_commit: "2026-12-25"
-docs_url: "https://otari.ai"
+last_commit: '2026-12-25'
+docs_url: https://otari.ai
 demo_url: null
 paper_url: null
 paper_id: null
 phase: inference-engine
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Self-hosted LLM gateway that authenticates callers, resolves provider keys, enforces budgets before dispatch, and records usage"
+  - Self-hosted LLM gateway that authenticates callers, resolves provider keys, enforces budgets before dispatch, and records usage
 best_for:
-  - "You want one endpoint in front of 40+ model providers while keeping the gateway, database, and provider keys on your own infrastructure"
-  - "You need virtual keys and budget enforcement before requests are dispatched, plus usage records afterward"
-  - "You want a Mozilla AI-maintained gateway that uses any-llm for provider calls and is easy to start with Docker"
+  - You want one endpoint in front of 40+ model providers while keeping the gateway, database, and provider keys on your own infrastructure
+  - You need virtual keys and budget enforcement before requests are dispatched, plus usage records afterward
+  - You want a Mozilla AI-maintained gateway that uses any-llm for provider calls and is easy to start with Docker
 avoid_if:
-  - "You need a multi-tenant enterprise gateway with advanced SSO and policy hierarchies; Otari is an early self-hosted project"
-  - "You cannot operate a database and a gateway service, or you need a managed global edge"
-  - "You want provider SDK features not exposed through any-llm; check provider coverage before assuming feature parity"
+  - You need a multi-tenant enterprise gateway with advanced SSO and policy hierarchies; Otari is an early self-hosted project
+  - You cannot operate a database and a gateway service, or you need a managed global edge
+  - You want provider SDK features not exposed through any-llm; check provider coverage before assuming feature parity
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [agentgateway]
+alternatives:
+  - agentgateway
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=48810528 (2026-07-06; 20 points, 1 comments) on 2026-12-25; no hands-on run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=48810528 (2026-07-06; 20 points, 1 comments) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

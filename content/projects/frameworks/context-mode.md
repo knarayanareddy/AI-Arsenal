@@ -1,48 +1,57 @@
 ---
 id: context-mode
-name: "Context Mode"
+name: Context Mode
 version_tracked: null
 artifact_type: tool
 category: tooling
 subcategory: tools
-description: "Local plugin for coding agents that keeps large tool output out of the context window and reduces transcript size"
-github_url: "https://github.com/mksglu/context-mode"
-license: "Elastic-2.0"
-primary_language: "TypeScript"
-org_or_maintainer: "mksglu"
-tags: [agents, local, tool-use, memory]
+description: Local plugin for coding agents that keeps large tool output out of the context window and reduces transcript size
+github_url: https://github.com/mksglu/context-mode
+license: Elastic-2.0
+primary_language: TypeScript
+org_or_maintainer: mksglu
+tags:
+  - agents
+  - local
+  - tool-use
+  - memory
 maturity: beta
-cost_model: "freemium"
+cost_model: freemium
 github_stars: 44468
 trending_score: 0
-last_commit: "2026-12-25"
-docs_url: "https://contextmode.ai/docs/how-saving-works"
+last_commit: '2026-12-25'
+docs_url: https://contextmode.ai/docs/how-saving-works
 demo_url: null
 paper_url: null
 paper_id: null
 phase: framework
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Agent plugin that intercepts bulky tool output and keeps a compact summary or reference in the model context"
+  - Agent plugin that intercepts bulky tool output and keeps a compact summary or reference in the model context
 best_for:
-  - "Your coding agent loses context after long build, test, or package-manager output and you want to keep only a compact summary in the window"
-  - "You want a local plugin across supported coding agents while keeping usage data on your machine"
-  - "You are measuring context savings from tool-output compression and want benchmark examples with before/after byte counts"
+  - Your coding agent loses context after long build, test, or package-manager output and you want to keep only a compact summary in the window
+  - You want a local plugin across supported coding agents while keeping usage data on your machine
+  - You are measuring context savings from tool-output compression and want benchmark examples with before/after byte counts
 avoid_if:
-  - "You need an OSI-approved open-source licence; Context Mode is source-available under Elastic License 2.0 and its hosted Gateway is a separate paid service"
-  - "You cannot trust a plugin hook that intercepts tool output; review the source and install only in environments where that access is acceptable"
-  - "You need the full raw output in the model context for a task where every line matters; compression can drop relevant details"
+  - You need an OSI-approved open-source licence; Context Mode is source-available under Elastic License 2.0 and its hosted Gateway is a separate paid service
+  - You cannot trust a plugin hook that intercepts tool output; review the source and install only in environments where that access is acceptable
+  - You need the full raw output in the model context for a task where every line matters; compression can drop relevant details
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (44,468), licence (Elastic-2.0, verified from LICENSE), and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Plugin, benchmark, and Gateway claims come from the README; no plugin install was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (44,468), licence (Elastic-2.0, verified from LICENSE), and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Plugin, benchmark, and Gateway claims come from the README; no plugin install was run. Still draft: no credible third-party source.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

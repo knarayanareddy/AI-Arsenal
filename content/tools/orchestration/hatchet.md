@@ -1,44 +1,63 @@
 ---
-id: "hatchet"
-name: "Hatchet"
-type: "tool"
-job: ["orchestration","deployment"]
-description: "Open-source task queue and workflow engine for long-running background jobs and AI workflows"
-url: "https://hatchet.run"
-cost_model: "freemium"
-pricing_detail: "Open source (MIT) self-hosted; Hatchet Cloud includes 1M runs and 1M events free per month, then $30/M runs and $5/M events; volume plans from $425/mo."
-tags: ["orchestration","self-hosted"]
-maturity: "production"
-stack: ["go","python","typescript"]
+id: hatchet
+name: Hatchet
+type: tool
+job:
+  - orchestration
+  - deployment
+description: Open-source task queue and workflow engine for long-running background jobs and AI workflows
+url: https://hatchet.run
+cost_model: freemium
+pricing_detail: Open source (MIT) self-hosted; Hatchet Cloud includes 1M runs and 1M events free per month, then $30/M runs and $5/M events; volume plans from $425/mo.
+tags:
+  - orchestration
+  - self-hosted
+maturity: production
+stack:
+  - go
+  - python
+  - typescript
 free_tier: true
-free_tier_limits: "Hatchet Cloud: 1M task runs and 1M events free every month, then $30 per million runs and $5 per million events; self-hosted is free under MIT."
+free_tier_limits: 'Hatchet Cloud: 1M task runs and 1M events free every month, then $30 per million runs and $5 per million events; self-hosted is free under MIT.'
 self_hostable: true
 open_source: true
-source_url: "https://github.com/hatchet-dev/hatchet"
-docs_url: "https://docs.hatchet.run"
-github_url: "https://github.com/hatchet-dev/hatchet"
-alternatives: ["temporal","prefect","dagster","windmill"]
-integrates_with: ["openai-agents-python","langchain-tool"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/hatchet-dev/hatchet
+docs_url: https://docs.hatchet.run
+github_url: https://github.com/hatchet-dev/hatchet
+alternatives:
+  - temporal
+  - prefect
+  - dagster
+  - windmill
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good fit for teams that need durable queues and retries around background AI jobs; it is infrastructure, not an agent or eval framework."
-status: "active"
-phase: "orchestration"
-audience: ["production","prototype"]
-best_when: ["You need durable task retries, concurrency controls and event-driven workflows for jobs that run longer than a web request.","You want a self-hostable MIT-licensed engine with a managed cloud option and SDKs in Go, Python and TypeScript."]
-avoid_when: ["You need agent planning, prompt management or LLM tracing out of the box, because Hatchet is a task and workflow engine below that layer.","Your workload is a single lightweight cron job, where a scheduler and a small worker are easier than operating a workflow engine."]
+verdict: solid-choice
+verdict_rationale: Good fit for teams that need durable queues and retries around background AI jobs; it is infrastructure, not an agent or eval framework.
+status: active
+phase: orchestration
+audience:
+  - production
+  - prototype
+best_when:
+  - You need durable task retries, concurrency controls and event-driven workflows for jobs that run longer than a web request.
+  - You want a self-hostable MIT-licensed engine with a managed cloud option and SDKs in Go, Python and TypeScript.
+avoid_when:
+  - You need agent planning, prompt management or LLM tracing out of the box, because Hatchet is a task and workflow engine below that layer.
+  - Your workload is a single lightweight cron job, where a scheduler and a small worker are easier than operating a workflow engine.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against hatchet.run/pricing and HN Show HN discussion https://news.ycombinator.com/item?id=39643136 (2024-03-08). GitHub live check 2026-12-25: 8,502 stars, last commit 2026-12-24, MIT. 1M runs and 1M events free monthly; overage $30/M runs and $5/M events; self-hosted/BYOC. No hands-on benchmark."
+enrichment_status: reviewed
+enrichment_notes: 'Verified against hatchet.run/pricing and HN Show HN discussion https://news.ycombinator.com/item?id=39643136 (2024-03-08). GitHub live check 2026-12-25: 8,502 stars, last commit 2026-12-24, MIT. 1M runs and 1M events free monthly; overage $30/M runs and $5/M events; self-hosted/BYOC. No hands-on benchmark.'
 corresponding_project_entry: null
 buzz_sources:
   - source: hackernews
     url: https://news.ycombinator.com/item?id=39643136
-    date: "2024-03-08"
-    description: "Show HN: Hatchet open-source distributed task queue (578 points, 189 comments)"
+    date: '2024-03-08'
+    description: 'Show HN: Hatchet open-source distributed task queue (578 points, 189 comments)'
 ---
 
 ## Overview

@@ -1,44 +1,66 @@
 ---
-id: "amp"
-name: "Amp"
-type: "tool"
-job: ["prototyping","orchestration"]
-description: "Agentic coding tool with terminal, editor, mobile apps and remote Orbs for long-running tasks"
-url: "https://ampcode.com"
-cost_model: "freemium"
-pricing_detail: "Hobby free with your own model keys/subscriptions and pay-as-you-go orbs; Megawatt $20/mo with $20 agent usage and 45,000 orb minutes; Teams no extra charge; Enterprise custom."
-tags: ["code-gen","local","cloud"]
-maturity: "production"
-stack: ["typescript"]
+id: amp
+name: Amp
+type: tool
+job:
+  - prototyping
+  - orchestration
+description: Agentic coding tool with terminal, editor, mobile apps and remote Orbs for long-running tasks
+url: https://ampcode.com
+cost_model: freemium
+pricing_detail: Hobby free with your own model keys/subscriptions and pay-as-you-go orbs; Megawatt $20/mo with $20 agent usage and 45,000 orb minutes; Teams no extra charge; Enterprise custom.
+tags:
+  - code-gen
+  - local
+  - cloud
+maturity: production
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Hobby is free with BYOK or existing model subscriptions and pay-as-you-go Amp-hosted orbs; Megawatt $20/mo includes $20 agent usage and 45,000 a1.small orb minutes."
+free_tier_limits: Hobby is free with BYOK or existing model subscriptions and pay-as-you-go Amp-hosted orbs; Megawatt $20/mo includes $20 agent usage and 45,000 a1.small orb minutes.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://ampcode.com/manual"
+docs_url: https://ampcode.com/manual
 github_url: null
-alternatives: ["claude-code","cursor","openai-codex-cli","gemini-cli"]
-integrates_with: ["claude-code","openai-codex-cli","mcp-toolbox"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - claude-code
+  - cursor
+  - openai-codex-cli
+  - gemini-cli
+integrates_with:
+  - claude-code
+  - openai-codex-cli
+  - mcp-toolbox
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good for developers who want one agent across CLI, editor and remote cloud environments; proprietary hosting and orb pricing shape its best fit."
-status: "active"
-phase: "dx-and-tooling"
-audience: ["prototype","production"]
-best_when: ["You want to send a coding task from CLI or editor and have it keep running in a remote Orb after you close the laptop.","You already have model subscriptions or API keys and want an agent client that supports BYOK, external subscriptions and team credit sharing."]
-avoid_when: ["You need a fully self-hosted or open-source coding agent, because Amp is a proprietary client and hosted Orb platform.","You only want short in-editor edits and do not need cloud environments or multi-device threads, where a simpler IDE assistant costs less."]
+verdict: solid-choice
+verdict_rationale: Good for developers who want one agent across CLI, editor and remote cloud environments; proprietary hosting and orb pricing shape its best fit.
+status: active
+phase: dx-and-tooling
+audience:
+  - prototype
+  - production
+best_when:
+  - You want to send a coding task from CLI or editor and have it keep running in a remote Orb after you close the laptop.
+  - You already have model subscriptions or API keys and want an agent client that supports BYOK, external subscriptions and team credit sharing.
+avoid_when:
+  - You need a fully self-hosted or open-source coding agent, because Amp is a proprietary client and hosted Orb platform.
+  - You only want short in-editor edits and do not need cloud environments or multi-device threads, where a simpler IDE assistant costs less.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against ampcode.com manual/pricing and HN discussion https://news.ycombinator.com/item?id=46124649 (2025-12-02). Hobby free with BYOK/external subs; Megawatt $20/mo with $20 usage; CLI, apps, Orbs, threads across surfaces, Puck, remote execution. No hands-on run."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against ampcode.com manual/pricing and HN discussion https://news.ycombinator.com/item?id=46124649 (2025-12-02). Hobby free with BYOK/external subs; Megawatt $20/mo with $20 usage; CLI, apps, Orbs, threads across surfaces, Puck, remote execution. No hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
 corresponding_project_entry: null
 buzz_sources:
   - source: hackernews
     url: https://news.ycombinator.com/item?id=46124649
-    date: "2025-12-02"
-    description: "HN discussion: Amp spinning out of Sourcegraph (90 points, 37 comments)"
+    date: '2025-12-02'
+    description: 'HN discussion: Amp spinning out of Sourcegraph (90 points, 37 comments)'
 ---
 
 ## Overview

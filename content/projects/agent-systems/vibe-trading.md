@@ -1,48 +1,60 @@
 ---
 id: vibe-trading
-name: "Vibe-Trading"
+name: Vibe-Trading
 version_tracked: null
 artifact_type: platform
 category: agents
 subcategory: autonomous
-description: "Personal trading-agent platform with market and quant research, backtesting, options tools, broker connections, and shadow accounts"
-github_url: "https://github.com/HKUDS/Vibe-Trading"
-license: "MIT"
-primary_language: "Python"
-org_or_maintainer: "HKUDS"
-tags: [agents, reasoning, planning, tool-use, data]
+description: Personal trading-agent platform with market and quant research, backtesting, options tools, broker connections, and shadow accounts
+github_url: https://github.com/HKUDS/Vibe-Trading
+license: MIT
+primary_language: Python
+org_or_maintainer: HKUDS
+tags:
+  - agents
+  - reasoning
+  - planning
+  - tool-use
+  - data
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 43705
 trending_score: 0
-last_commit: "2026-12-24"
+last_commit: '2026-12-24'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [reasoning, general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, research-origin, community-driven]
+domain:
+  - reasoning
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - research-origin
+  - community-driven
 ecosystem_role:
-  - "Finance-focused agent platform that combines market research, quant workflows, backtesting, and optional broker accounts"
+  - Finance-focused agent platform that combines market research, quant workflows, backtesting, and optional broker accounts
 best_for:
-  - "You want to prototype an LLM trading or market-research agent with a skill catalog, backtesting, and portfolio analysis in one stack"
-  - "You need a shadow-account mode to evaluate research and strategy suggestions without wiring live brokerage execution"
-  - "You are researching agent workflows for financial analysis and want an open Python codebase with documented skills and data-source fallbacks"
+  - You want to prototype an LLM trading or market-research agent with a skill catalog, backtesting, and portfolio analysis in one stack
+  - You need a shadow-account mode to evaluate research and strategy suggestions without wiring live brokerage execution
+  - You are researching agent workflows for financial analysis and want an open Python codebase with documented skills and data-source fallbacks
 avoid_if:
-  - "You intend to trade real money without independent risk controls, human approval, and regulatory review; an LLM agent is not an investment adviser"
-  - "You need deterministic, audited execution for a regulated fund; this is a fast-moving research platform, not a compliance-certified order-management system"
-  - "You cannot supply trustworthy market data and broker credentials, or you expect the agent's research to be free of hallucination"
+  - You intend to trade real money without independent risk controls, human approval, and regulatory review; an LLM agent is not an investment adviser
+  - You need deterministic, audited execution for a regulated fund; this is a fast-moving research platform, not a compliance-certified order-management system
+  - You cannot supply trustworthy market data and broker credentials, or you expect the agent's research to be free of hallucination
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (43,705), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Skills, data, backtesting, shadow-account, and broker claims come from the README; no trading run was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (43,705), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Skills, data, backtesting, shadow-account, and broker claims come from the README; no trading run was performed. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

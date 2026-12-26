@@ -1,48 +1,66 @@
 ---
 id: noca
-name: "NVIDIA Open Computer Agent (NOCA)"
+name: NVIDIA Open Computer Agent (NOCA)
 version_tracked: null
 artifact_type: framework
 category: agents
 subcategory: autonomous
-description: "NVIDIA tool for running computer-use agent experiments across isolated desktops, browsers, and terminals with recorded actions"
-github_url: "https://github.com/NVIDIA/NOCA"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "NVIDIA"
-tags: [agents, tool-use, security, local, research]
+description: NVIDIA tool for running computer-use agent experiments across isolated desktops, browsers, and terminals with recorded actions
+github_url: https://github.com/NVIDIA/NOCA
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: NVIDIA
+tags:
+  - agents
+  - tool-use
+  - security
+  - local
+  - research
 maturity: experimental
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 12922
 trending_score: 0
-last_commit: "2026-12-23"
+last_commit: '2026-12-23'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [general-purpose, safety-and-alignment]
-relation_to_stack: [study-and-reference, deploy-as-is]
-health_signals: [actively-maintained, org-backed, research-origin, experimental]
+domain:
+  - general-purpose
+  - safety-and-alignment
+relation_to_stack:
+  - study-and-reference
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - research-origin
+  - experimental
 ecosystem_role:
-  - "Research toolkit that pairs a computer-use agent with an isolated target machine and an OpenShell sandbox for inspectable experiments"
+  - Research toolkit that pairs a computer-use agent with an isolated target machine and an OpenShell sandbox for inspectable experiments
 best_for:
-  - "You need to study computer-use agent behavior across desktop, browser, and terminal tools with isolated target VMs and recorded approvals"
-  - "You want to vary planning and execution models while keeping the target machine separate from the agent sandbox"
-  - "You are building an evaluation harness for secure computer use and need an open reference implementation from an organization-backed project"
+  - You need to study computer-use agent behavior across desktop, browser, and terminal tools with isolated target VMs and recorded approvals
+  - You want to vary planning and execution models while keeping the target machine separate from the agent sandbox
+  - You are building an evaluation harness for secure computer use and need an open reference implementation from an organization-backed project
 avoid_if:
-  - "You need a production end-user desktop assistant; NOCA is an experimental research toolkit with isolated target-machine setup"
-  - "You cannot provision VMs, containers, or OpenShell sandboxes for each experiment"
-  - "You need a stable supported API with long-term guarantees; the README labels this as experimental"
+  - You need a production end-user desktop assistant; NOCA is an experimental research toolkit with isolated target-machine setup
+  - You cannot provision VMs, containers, or OpenShell sandboxes for each experiment
+  - You need a stable supported API with long-term guarantees; the README labels this as experimental
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [agent-s, browser-use]
+alternatives:
+  - agent-s
+  - browser-use
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=50986171 (2026-12-21; 28 points, 1 comments) on 2026-12-25; no hands-on run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and Hacker News discussion https://news.ycombinator.com/item?id=50986171 (2026-12-21; 28 points, 1 comments) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

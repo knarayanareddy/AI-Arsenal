@@ -1,48 +1,65 @@
 ---
 id: claude-mem
-name: "claude-mem"
+name: claude-mem
 version_tracked: null
 artifact_type: library
 category: rag
 subcategory: libraries
-description: "Coding-agent memory plugin that records sessions, compresses them, and recalls relevant context in later sessions"
-github_url: "https://github.com/thedotmack/claude-mem"
-license: "Apache-2.0"
-primary_language: "TypeScript"
-org_or_maintainer: "thedotmack"
-tags: [agents, memory, local, stateful, code-gen]
+description: Coding-agent memory plugin that records sessions, compresses them, and recalls relevant context in later sessions
+github_url: https://github.com/thedotmack/claude-mem
+license: Apache-2.0
+primary_language: TypeScript
+org_or_maintainer: thedotmack
+tags:
+  - agents
+  - memory
+  - local
+  - stateful
+  - code-gen
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 124126
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [general-purpose, language]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - general-purpose
+  - language
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Cross-session memory layer for coding agents that captures work, compresses it, and injects relevant history into later sessions"
+  - Cross-session memory layer for coding agents that captures work, compresses it, and injects relevant history into later sessions
 best_for:
-  - "You use Claude Code, Codex, or another coding agent and want session context to survive between conversations and restarts"
-  - "You need a local-first memory runtime with setup, a browser configuration flow, and integrations across coding-agent harnesses"
-  - "You want to inspect what an agent did in previous sessions and feed selected history back into the current task"
+  - You use Claude Code, Codex, or another coding agent and want session context to survive between conversations and restarts
+  - You need a local-first memory runtime with setup, a browser configuration flow, and integrations across coding-agent harnesses
+  - You want to inspect what an agent did in previous sessions and feed selected history back into the current task
 avoid_if:
-  - "Your tasks are isolated and short-lived, where storing and compressing session history adds cost and privacy surface with little benefit"
-  - "You cannot allow a plugin to capture prompts, tool calls, and repository context in a persistent store"
-  - "You need a managed multi-user memory service with enterprise access controls; this is a local developer-oriented plugin"
+  - Your tasks are isolated and short-lived, where storing and compressing session history adds cost and privacy surface with little benefit
+  - You cannot allow a plugin to capture prompts, tool calls, and repository context in a persistent store
+  - You need a managed multi-user memory service with enterprise access controls; this is a local developer-oriented plugin
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [hindsight, mem-os, supermemory]
+alternatives:
+  - hindsight
+  - mem-os
+  - supermemory
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified against official GitHub repository/docs and independent claude-mem review (https://geekflare.com/open-source/claude-mem, 2026-12-20) on 2026-12-25; no hands-on run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent claude-mem review (https://geekflare.com/open-source/claude-mem, 2026-12-20) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

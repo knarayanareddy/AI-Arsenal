@@ -1,48 +1,60 @@
 ---
 id: langmem
-name: "LangMem"
+name: LangMem
 version_tracked: null
 artifact_type: library
 category: rag
 subcategory: libraries
-description: "LangChain library for extracting and managing long-term agent memory and refining prompts from interactions over time"
-github_url: "https://github.com/langchain-ai/langmem"
-license: "MIT"
-primary_language: "Python"
-org_or_maintainer: "LangChain"
-tags: [agents, memory, retrieval, stateful, langchain]
+description: LangChain library for extracting and managing long-term agent memory and refining prompts from interactions over time
+github_url: https://github.com/langchain-ai/langmem
+license: MIT
+primary_language: Python
+org_or_maintainer: LangChain
+tags:
+  - agents
+  - memory
+  - retrieval
+  - stateful
+  - langchain
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 1831
 trending_score: 0
-last_commit: "2026-12-14"
+last_commit: '2026-12-14'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [general-purpose]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed]
+domain:
+  - general-purpose
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "LangChain memory library that adds hot-path memory tools, background extraction, and native LangGraph long-term storage"
+  - LangChain memory library that adds hot-path memory tools, background extraction, and native LangGraph long-term storage
 best_for:
-  - "You already build agents with LangChain or LangGraph and want memory primitives integrated with LangGraph's long-term store"
-  - "You want an agent to record and search facts during a conversation and have a background manager consolidate knowledge"
-  - "You need memory APIs that work with a custom storage system instead of adopting a full memory platform"
+  - You already build agents with LangChain or LangGraph and want memory primitives integrated with LangGraph's long-term store
+  - You want an agent to record and search facts during a conversation and have a background manager consolidate knowledge
+  - You need memory APIs that work with a custom storage system instead of adopting a full memory platform
 avoid_if:
-  - "You are not using LangChain or LangGraph and want a standalone memory service; a framework-neutral memory platform is a better fit"
-  - "You need a turnkey database and operational dashboard; LangMem is a library and leaves storage and deployment to you"
-  - "Your tasks have no need for long-term personalization and memory calls would only add model cost and latency"
+  - You are not using LangChain or LangGraph and want a standalone memory service; a framework-neutral memory platform is a better fit
+  - You need a turnkey database and operational dashboard; LangMem is a library and leaves storage and deployment to you
+  - Your tasks have no need for long-term personalization and memory calls would only add model cost and latency
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [claude-mem, basic-memory]
+alternatives:
+  - claude-mem
+  - basic-memory
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (1,831), licence (MIT) and last commit (2026-12-14) were read from the GitHub repository page and commits Atom feed on 2026-12-25. API, hot-path tools, background manager, and LangGraph-store claims come from the README; no agent memory test was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (1,831), licence (MIT) and last commit (2026-12-14) were read from the GitHub repository page and commits Atom feed on 2026-12-25. API, hot-path tools, background manager, and LangGraph-store claims come from the README; no agent memory test was run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

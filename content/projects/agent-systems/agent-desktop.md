@@ -1,48 +1,60 @@
 ---
 id: agent-desktop
-name: "Agent Desktop"
+name: Agent Desktop
 version_tracked: null
 artifact_type: tool
 category: agents
 subcategory: tools
-description: "Computer-use CLI and C library that exposes desktop-app accessibility trees to AI agents without screenshot matching"
-github_url: "https://github.com/vercel-labs/agent-desktop"
-license: "Apache-2.0"
-primary_language: "Rust"
-org_or_maintainer: "Vercel Labs"
-tags: [agents, tool-use, local, mcp]
+description: Computer-use CLI and C library that exposes desktop-app accessibility trees to AI agents without screenshot matching
+github_url: https://github.com/vercel-labs/agent-desktop
+license: Apache-2.0
+primary_language: Rust
+org_or_maintainer: Vercel Labs
+tags:
+  - agents
+  - tool-use
+  - local
+  - mcp
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 29574
 trending_score: 0
-last_commit: "2026-12-20"
+last_commit: '2026-12-20'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Accessibility-tree computer-use layer that lets an agent see and operate desktop apps through JSON element refs"
+  - Accessibility-tree computer-use layer that lets an agent see and operate desktop apps through JSON element refs
 best_for:
-  - "You need to automate a native desktop application and want structured accessibility-tree elements rather than pixel coordinates"
-  - "You are building an agent loop that works consistently on macOS, Windows, and Linux and can read the UI after every action"
-  - "You want a CLI or C library with no model embedded, so the planner stays in your own agent or MCP client"
+  - You need to automate a native desktop application and want structured accessibility-tree elements rather than pixel coordinates
+  - You are building an agent loop that works consistently on macOS, Windows, and Linux and can read the UI after every action
+  - You want a CLI or C library with no model embedded, so the planner stays in your own agent or MCP client
 avoid_if:
-  - "The target application exposes no useful accessibility tree, such as a canvas game or a custom-drawn interface; screenshot or coordinate control is then required"
-  - "You need the tool to make decisions for you; Agent Desktop has no model inside and only returns UI state and actions"
-  - "Your environment cannot grant accessibility or automation permissions to a helper process"
+  - The target application exposes no useful accessibility tree, such as a canvas game or a custom-drawn interface; screenshot or coordinate control is then required
+  - You need the tool to make decisions for you; Agent Desktop has no model inside and only returns UI state and actions
+  - Your environment cannot grant accessibility or automation permissions to a helper process
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [agent-browser, agent-s]
+alternatives:
+  - agent-browser
+  - agent-s
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (29,574), licence (Apache-2.0) and last commit (2026-12-20) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Accessibility-tree and platform claims come from the README; no desktop session was driven locally."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (29,574), licence (Apache-2.0) and last commit (2026-12-20) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Accessibility-tree and platform claims come from the README; no desktop session was driven locally. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

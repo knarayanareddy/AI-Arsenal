@@ -1,48 +1,63 @@
 ---
 id: haru
-name: "Haru"
+name: Haru
 version_tracked: null
 artifact_type: model
 category: voice-audio
 subcategory: open-source-models
-description: "Low-latency multilingual full-duplex spoken dialogue model that listens and speaks simultaneously"
-github_url: "https://github.com/higurashi-ai/Haru"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "higurashi-ai"
-tags: [voice, llm, streaming, inference, multimodal]
+description: Low-latency multilingual full-duplex spoken dialogue model that listens and speaks simultaneously
+github_url: https://github.com/higurashi-ai/Haru
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: higurashi-ai
+tags:
+  - voice
+  - llm
+  - streaming
+  - inference
+  - multimodal
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 1498
 trending_score: 0
-last_commit: "2026-12-07"
+last_commit: '2026-12-07'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: foundation-model
-domain: [audio, language]
-relation_to_stack: [study-and-reference, deploy-as-is]
-health_signals: [actively-maintained, community-driven, research-origin]
+domain:
+  - audio
+  - language
+relation_to_stack:
+  - study-and-reference
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - community-driven
+  - research-origin
 ecosystem_role:
-  - "Full-duplex spoken dialogue model family that processes user audio and generates speech and text frames at 7.5 Hz"
+  - Full-duplex spoken dialogue model family that processes user audio and generates speech and text frames at 7.5 Hz
 best_for:
-  - "You are building a voice assistant where the model must listen and speak at the same time instead of using a strict turn-taking pipeline"
-  - "You want an open checkpoint family with 4B and 122B-A10B-Preview sizes plus NVFP4 and GGUF variants for different GPUs"
-  - "You need implementation references for a low-latency continuous audio loop, including vLLM-Omni serving and custom kernels"
+  - You are building a voice assistant where the model must listen and speak at the same time instead of using a strict turn-taking pipeline
+  - You want an open checkpoint family with 4B and 122B-A10B-Preview sizes plus NVFP4 and GGUF variants for different GPUs
+  - You need implementation references for a low-latency continuous audio loop, including vLLM-Omni serving and custom kernels
 avoid_if:
-  - "You need a text-only LLM or a batch transcription pipeline; Haru is a real-time speech-to-speech dialogue model"
-  - "You cannot meet the GPU and latency requirements for continuous audio frames, or you need a long-term supported production API"
-  - "You need guaranteed accuracy across all languages without evaluation; multilingual quality and safety must be tested on your domain"
+  - You need a text-only LLM or a batch transcription pipeline; Haru is a real-time speech-to-speech dialogue model
+  - You cannot meet the GPU and latency requirements for continuous audio frames, or you need a long-term supported production API
+  - You need guaranteed accuracy across all languages without evaluation; multilingual quality and safety must be tested on your domain
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified against official GitHub repository/docs and independent hands-on Haru-4B test by Forest Watch (https://forest.watch.impress.co.jp/docs/serial/usecopilotpc/2159732.html, 2026-11-26) on 2026-12-25; no hands-on run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent hands-on Haru-4B test by Forest Watch (https://forest.watch.impress.co.jp/docs/serial/usecopilotpc/2159732.html, 2026-11-26) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

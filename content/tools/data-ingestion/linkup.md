@@ -1,38 +1,58 @@
 ---
-id: "linkup"
-name: "Linkup"
-type: "tool"
-job: ["web-scraping"]
-description: "Web search API for AI with a Rewind index for searching and fetching pages as they were in the past"
-url: "https://www.linkup.so"
-cost_model: "usage-based"
-pricing_detail: "4,000 free queries; pay-as-you-go $1 per 1,000 queries for search, fetch and Rewind; custom or on-premises deployment $0.25 per 1,000 queries."
-tags: ["rag","data","cloud"]
-maturity: "production"
-stack: ["polyglot"]
+id: linkup
+name: Linkup
+type: tool
+job:
+  - web-scraping
+description: Web search API for AI with a Rewind index for searching and fetching pages as they were in the past
+url: https://www.linkup.so
+cost_model: usage-based
+pricing_detail: 4,000 free queries; pay-as-you-go $1 per 1,000 queries for search, fetch and Rewind; custom or on-premises deployment $0.25 per 1,000 queries.
+tags:
+  - rag
+  - data
+  - cloud
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "New users can run 4,000 queries for free; beyond that, pay-as-you-go is billed at $1 per 1,000 queries."
+free_tier_limits: New users can run 4,000 queries for free; beyond that, pay-as-you-go is billed at $1 per 1,000 queries.
 self_hostable: true
 open_source: false
 source_url: null
-docs_url: "https://docs.linkup.so"
+docs_url: https://docs.linkup.so
 github_url: null
-alternatives: ["exa","tavily","jina-reader","octen"]
-integrates_with: ["openai-agents-python","langchain-tool"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - exa
+  - tavily
+  - jina-reader
+  - octen
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Distinctive historical Rewind index and simple per-query pricing; on-prem is a custom enterprise deployment rather than self-serve."
-status: "active"
-phase: "data-ingestion"
-audience: ["production","prototype"]
-best_when: ["Your agent needs current web search plus the ability to search or fetch pages as they appeared on a past date.","You want simple per-1,000-query pricing with a free trial allowance and an on-prem path for high-volume training or evaluation runs."]
-avoid_when: ["You need deep crawling and structured extraction across an entire site, because Linkup is a search and fetch API rather than a browser automation or scraping platform.","You need a free self-hosted deployment, since on-premises delivery is a custom $0.25 CPM arrangement."]
+verdict: solid-choice
+verdict_rationale: Distinctive historical Rewind index and simple per-query pricing; on-prem is a custom enterprise deployment rather than self-serve.
+status: active
+phase: data-ingestion
+audience:
+  - production
+  - prototype
+best_when:
+  - Your agent needs current web search plus the ability to search or fetch pages as they appeared on a past date.
+  - You want simple per-1,000-query pricing with a free trial allowance and an on-prem path for high-volume training or evaluation runs.
+avoid_when:
+  - You need deep crawling and structured extraction across an entire site, because Linkup is a search and fetch API rather than a browser automation or scraping platform.
+  - You need a free self-hosted deployment, since on-premises delivery is a custom $0.25 CPM arrangement.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against linkup.so/pricing/docs and independent Openbenchmarks test (Linkup Standard F1 36.7; https://openbenchmarks.com/web-search/best-web-search-api-for-ai-agents-for-deep-research, 2026). 4,000 free queries; $1 CPM pay-as-you-go; Rewind asOf search over ten years. No query test."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against linkup.so/pricing/docs and independent Openbenchmarks test (Linkup Standard F1 36.7; https://openbenchmarks.com/web-search/best-web-search-api-for-ai-agents-for-deep-research, 2026). 4,000 free queries; $1 CPM pay-as-you-go; Rewind asOf search over ten years. No query test.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
 corresponding_project_entry: null
 buzz_sources: []
 ---

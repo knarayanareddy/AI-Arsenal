@@ -1,38 +1,56 @@
 ---
-id: "bifrost"
-name: "Bifrost"
-type: "tool"
-job: ["production-serving","deployment"]
-description: "Self-hosted Go AI gateway with provider routing, failover, semantic caching and MCP tool controls"
-url: "https://www.getbifrost.ai"
-cost_model: "freemium"
-pricing_detail: "Apache-2.0 core is free to self-host; enterprise features and support require a commercial license."
-tags: ["routing","llm","mcp"]
-maturity: "production"
-stack: ["go"]
+id: bifrost
+name: Bifrost
+type: tool
+job:
+  - production-serving
+  - deployment
+description: Self-hosted Go AI gateway with provider routing, failover, semantic caching and MCP tool controls
+url: https://www.getbifrost.ai
+cost_model: freemium
+pricing_detail: Apache-2.0 core is free to self-host; enterprise features and support require a commercial license.
+tags:
+  - routing
+  - llm
+  - mcp
+maturity: production
+stack:
+  - go
 free_tier: true
-free_tier_limits: "Open-source Apache-2.0 core is free to self-host; enterprise governance and support are licensed separately."
+free_tier_limits: Open-source Apache-2.0 core is free to self-host; enterprise governance and support are licensed separately.
 self_hostable: true
 open_source: true
-source_url: "https://github.com/maximhq/bifrost"
-docs_url: "https://docs.getbifrost.ai"
-github_url: "https://github.com/maximhq/bifrost"
-alternatives: ["litellm","portkey","llmgateway","semantic-router-tool"]
-integrates_with: ["openrouter","langsmith","langwatch"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/maximhq/bifrost
+docs_url: https://docs.getbifrost.ai
+github_url: https://github.com/maximhq/bifrost
+alternatives:
+  - litellm
+  - portkey
+  - llmgateway
+  - semantic-router-tool
+integrates_with:
+  - openrouter
+  - langsmith
+  - langwatch
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Strong self-hosted option for provider routing and MCP tool filtering; verify the vendor-reported latency claim on your own workloads."
-status: "active"
-phase: "serving-and-deployment"
-audience: ["production"]
-best_when: ["You route traffic across multiple model providers and need automatic fallbacks, load balancing and per-team budgets in one self-hosted service.","You want an OpenAI-compatible endpoint that also filters which MCP tools each virtual key can see."]
-avoid_when: ["You need a fully managed gateway with no servers to operate, because Bifrost's primary open-source path is self-hosted.","You only use one provider at low volume and do not need routing, caching or key-level governance, where a thin client library is simpler."]
+verdict: solid-choice
+verdict_rationale: Strong self-hosted option for provider routing and MCP tool filtering; verify the vendor-reported latency claim on your own workloads.
+status: active
+phase: serving-and-deployment
+audience:
+  - production
+best_when:
+  - You route traffic across multiple model providers and need automatic fallbacks, load balancing and per-team budgets in one self-hosted service.
+  - You want an OpenAI-compatible endpoint that also filters which MCP tools each virtual key can see.
+avoid_when:
+  - You need a fully managed gateway with no servers to operate, because Bifrost's primary open-source path is self-hosted.
+  - You only use one provider at low volume and do not need routing, caching or key-level governance, where a thin client library is simpler.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: docs.getbifrost.ai overview (20+ providers, fallbacks, semantic caching, virtual-key budgets, MCP tool filtering, 5,000 RPS benchmark claim) and Apache-2.0 LICENSE in the GitHub repository."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: docs.getbifrost.ai overview (20+ providers, fallbacks, semantic caching, virtual-key budgets, MCP tool filtering, 5,000 RPS benchmark claim) and Apache-2.0 LICENSE in the GitHub repository. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

@@ -1,48 +1,63 @@
 ---
 id: artex
-name: "ARTEX"
+name: ARTEX
 version_tracked: null
 artifact_type: platform
 category: agents
 subcategory: multi-agent
-description: "Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence"
-github_url: "https://github.com/BaaRai/ARTEX"
-license: "AGPL-3.0"
-primary_language: "Go"
-org_or_maintainer: "BaaRai"
-tags: [agents, security, tool-use, orchestration, stateful]
+description: Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence
+github_url: https://github.com/BaaRai/ARTEX
+license: AGPL-3.0
+primary_language: Go
+org_or_maintainer: BaaRai
+tags:
+  - agents
+  - security
+  - tool-use
+  - orchestration
+  - stateful
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 52590
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [safety-and-alignment, reasoning]
-relation_to_stack: [deploy-as-is, study-and-reference]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - safety-and-alignment
+  - reasoning
+relation_to_stack:
+  - deploy-as-is
+  - study-and-reference
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Evidence-bound autonomous penetration-testing platform with planner, worker agents, and linked exploration and asset graphs"
+  - Evidence-bound autonomous penetration-testing platform with planner, worker agents, and linked exploration and asset graphs
 best_for:
-  - "You are running authorized penetration tests and want every finding tied to the target asset, request, and response that proves it"
-  - "You need a self-hosted, model-agnostic platform where scope rules, approval gates, and budgets constrain autonomous workers"
-  - "You want a planner-worker architecture that keeps advancing a test goal through durable attack chains instead of producing a chat log"
+  - You are running authorized penetration tests and want every finding tied to the target asset, request, and response that proves it
+  - You need a self-hosted, model-agnostic platform where scope rules, approval gates, and budgets constrain autonomous workers
+  - You want a planner-worker architecture that keeps advancing a test goal through durable attack chains instead of producing a chat log
 avoid_if:
-  - "You lack explicit written authorization for the target scope; the platform automates offensive security actions"
-  - "You need a lightweight scanner for a quick single-host check; ARTEX's graphs, workers, and stack are heavier than a focused tool"
-  - "You cannot run Docker or self-host the platform, or your policy forbids AGPL-3.0 software"
+  - You lack explicit written authorization for the target scope; the platform automates offensive security actions
+  - You need a lightweight scanner for a quick single-host check; ARTEX's graphs, workers, and stack are heavier than a focused tool
+  - You cannot run Docker or self-host the platform, or your policy forbids AGPL-3.0 software
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [decepticon]
+alternatives:
+  - decepticon
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified against official GitHub repository/docs, Hacker News thread https://news.ycombinator.com/item?id=50846892 (2026-12-11; 220 points, 82 comments), and independent RCE analysis of ARTEX (https://baldur.dk/blog/artex-go-hack-yourself/, 2026-11-30) on 2026-12-25; no hands-on run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs, Hacker News thread https://news.ycombinator.com/item?id=50846892 (2026-12-11; 220 points, 82 comments), and independent RCE analysis of ARTEX (https://baldur.dk/blog/artex-go-hack-yourself/, 2026-11-30) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

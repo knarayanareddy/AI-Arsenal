@@ -1,48 +1,64 @@
 ---
 id: openviking
-name: "OpenViking"
+name: OpenViking
 version_tracked: null
 artifact_type: platform
 category: rag
 subcategory: advanced-rag
-description: "Self-evolving context database that organizes agent knowledge, memory, and skills as an inspectable virtual filesystem"
-github_url: "https://github.com/volcengine/OpenViking"
-license: "AGPL-3.0"
-primary_language: "Python"
-org_or_maintainer: "Volcengine"
-tags: [agents, memory, retrieval, stateful, self-hosted]
+description: Self-evolving context database that organizes agent knowledge, memory, and skills as an inspectable virtual filesystem
+github_url: https://github.com/volcengine/OpenViking
+license: AGPL-3.0
+primary_language: Python
+org_or_maintainer: Volcengine
+tags:
+  - agents
+  - memory
+  - retrieval
+  - stateful
+  - self-hosted
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 44098
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [general-purpose]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Context database that exposes agent knowledge, memory, and skills as a navigable virtual filesystem with generated summaries"
+  - Context database that exposes agent knowledge, memory, and skills as a navigable virtual filesystem with generated summaries
 best_for:
-  - "You want to inspect and edit what an agent knows through familiar file operations like ls, tree, read, write, and grep"
-  - "You need one store for knowledge, memory, and skills where directory summaries help an agent decide what to load"
-  - "You are self-hosting an agent context layer and want a Studio UI, CLI, and production deployment path"
+  - You want to inspect and edit what an agent knows through familiar file operations like ls, tree, read, write, and grep
+  - You need one store for knowledge, memory, and skills where directory summaries help an agent decide what to load
+  - You are self-hosting an agent context layer and want a Studio UI, CLI, and production deployment path
 avoid_if:
-  - "You cannot use AGPL-3.0 software in your product or cannot self-host the service"
-  - "You need a minimal vector index for similarity search; OpenViking is a higher-level context database with filesystem semantics"
-  - "You want a long-supported API with guaranteed stability; this is a young project with commercial editions and moving interfaces"
+  - You cannot use AGPL-3.0 software in your product or cannot self-host the service
+  - You need a minimal vector index for similarity search; OpenViking is a higher-level context database with filesystem semantics
+  - You want a long-supported API with guaranteed stability; this is a young project with commercial editions and moving interfaces
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [basic-memory, hindsight]
+alternatives:
+  - basic-memory
+  - hindsight
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified against official GitHub repository/docs and independent OpenViking review (https://andrew.ooo/posts/openviking-context-database-ai-agent-memory-review, 2026-08-31) on 2026-12-25; no hands-on run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent OpenViking review (https://andrew.ooo/posts/openviking-context-database-ai-agent-memory-review, 2026-08-31) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

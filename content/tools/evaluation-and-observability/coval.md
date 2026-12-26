@@ -1,38 +1,55 @@
 ---
-id: "coval"
-name: "Coval"
-type: "tool"
-job: ["evaluation","monitoring"]
-description: "Simulation, evaluation and observability platform specialized for voice and chat AI agents"
-url: "https://www.coval.ai"
-cost_model: "usage-based"
-pricing_detail: "7-day free trial (card required); Growth $500/mo; Enterprise from $4,500/mo; overages $0.25/simulation minute and $0.10/upload minute."
-tags: ["voice","evaluation","agents","observability"]
-maturity: "production"
-stack: ["polyglot"]
+id: coval
+name: Coval
+type: tool
+job:
+  - evaluation
+  - monitoring
+description: Simulation, evaluation and observability platform specialized for voice and chat AI agents
+url: https://www.coval.ai
+cost_model: usage-based
+pricing_detail: 7-day free trial (card required); Growth $500/mo; Enterprise from $4,500/mo; overages $0.25/simulation minute and $0.10/upload minute.
+tags:
+  - voice
+  - evaluation
+  - agents
+  - observability
+maturity: production
+stack:
+  - polyglot
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.coval.ai"
+docs_url: https://docs.coval.ai
 github_url: null
-alternatives: ["langwatch","galileo","agentops"]
-integrates_with: ["openai-agents-python","langchain-tool"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - langwatch
+  - galileo
+  - agentops
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Strong voice-agent fit with simulation and human review; minimum monthly spend makes it a poor match for tiny or text-only prototypes."
-status: "active"
-phase: "evaluation-and-observability"
-audience: ["production"]
-best_when: ["You run voice or chat agents and need automated simulations, production monitoring, human review and observability in one workflow.","You want to test interruption, latency and conversational behavior as well as answer quality across many calls."]
-avoid_when: ["You only need LLM trace debugging for a text app, because Coval is priced and designed around voice and chat agent evaluation.","You cannot commit to a $500/month plan after the trial, since there is no permanent free tier and the Growth plan is the entry paid level."]
+verdict: solid-choice
+verdict_rationale: Strong voice-agent fit with simulation and human review; minimum monthly spend makes it a poor match for tiny or text-only prototypes.
+status: active
+phase: evaluation-and-observability
+audience:
+  - production
+best_when:
+  - You run voice or chat agents and need automated simulations, production monitoring, human review and observability in one workflow.
+  - You want to test interruption, latency and conversational behavior as well as answer quality across many calls.
+avoid_when:
+  - You only need LLM trace debugging for a text app, because Coval is priced and designed around voice and chat agent evaluation.
+  - You cannot commit to a $500/month plan after the trial, since there is no permanent free tier and the Growth plan is the entry paid level.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: coval.ai and coval.ai/pricing (7-day trial with card, Growth $500/mo, Enterprise from $4,500/mo, overage $0.25/simulation minute and $0.10/upload minute, API/CLI/MCP/skills, SOC 2/HIPAA/GDPR) and docs.coval.ai."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: coval.ai and coval.ai/pricing (7-day trial with card, Growth $500/mo, Enterprise from $4,500/mo, overage $0.25/simulation minute and $0.10/upload minute, API/CLI/MCP/skills, SOC 2/HIPAA/GDPR) and docs.coval.ai. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

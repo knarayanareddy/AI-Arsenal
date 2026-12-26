@@ -1,38 +1,56 @@
 ---
-id: "brave-search-api"
-name: "Brave Search API"
-type: "tool"
-job: ["web-scraping"]
-description: "Independent web search API with an LLM Context endpoint and no dependency on Google or Bing"
-url: "https://brave.com/search/api/"
-cost_model: "usage-based"
-pricing_detail: "Prepaid credits with no subscription: Search API $5 per 1,000 requests; the page lists free monthly credits and up to $20 in free calls per month."
-tags: ["rag","security","cloud"]
-maturity: "production"
-stack: ["polyglot"]
+id: brave-search-api
+name: Brave Search API
+type: tool
+job:
+  - web-scraping
+description: Independent web search API with an LLM Context endpoint and no dependency on Google or Bing
+url: https://brave.com/search/api/
+cost_model: usage-based
+pricing_detail: 'Prepaid credits with no subscription: Search API $5 per 1,000 requests; the page lists free monthly credits and up to $20 in free calls per month.'
+tags:
+  - rag
+  - security
+  - cloud
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Prepaid credits with no subscription; the product page lists $5 in free credits each month and up to $20 in free calls per month."
+free_tier_limits: Prepaid credits with no subscription; the product page lists $5 in free credits each month and up to $20 in free calls per month.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://api-dashboard.search.brave.com/app/documentation"
+docs_url: https://api-dashboard.search.brave.com/app/documentation
 github_url: null
-alternatives: ["exa","tavily","linkup","octen"]
-integrates_with: ["openai-agents-python","langchain-tool","litellm"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - exa
+  - tavily
+  - linkup
+  - octen
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+  - litellm
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "recommended"
-verdict_rationale: "Strong independent-index option for agents that need simple per-request pricing and no reliance on Google or Bing; test coverage on niche queries."
-status: "active"
-phase: "data-ingestion"
-audience: ["production","prototype"]
-best_when: ["You want web search results from an independent index without a scraping layer or dependency on Google or Bing.","You need a simple prepaid per-request API with free monthly credits and an LLM Context endpoint for compact grounded results."]
-avoid_when: ["Your queries depend on exact Google-style ranking or coverage, because Brave uses its own independent index and results will differ.","You need to interact with pages, log in or extract full application state, since this is a search API rather than browser automation."]
+verdict: recommended
+verdict_rationale: Strong independent-index option for agents that need simple per-request pricing and no reliance on Google or Bing; test coverage on niche queries.
+status: active
+phase: data-ingestion
+audience:
+  - production
+  - prototype
+best_when:
+  - You want web search results from an independent index without a scraping layer or dependency on Google or Bing.
+  - You need a simple prepaid per-request API with free monthly credits and an LLM Context endpoint for compact grounded results.
+avoid_when:
+  - Your queries depend on exact Google-style ranking or coverage, because Brave uses its own independent index and results will differ.
+  - You need to interact with pages, log in or extract full application state, since this is a search API rather than browser automation.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against brave.com/search/api and the independent Openbenchmarks web-search test (Brave Web Search F1 28.0; https://openbenchmarks.com/web-search/best-web-search-api-for-ai-agents-for-deep-research, 2026). Search API $5/1k requests; free credits up to $20 calls; independent index. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: Verified against brave.com/search/api and the independent Openbenchmarks web-search test (Brave Web Search F1 28.0; https://openbenchmarks.com/web-search/best-web-search-api-for-ai-agents-for-deep-research, 2026). Search API $5/1k requests; free credits up to $20 calls; independent index. No hands-on test.
 corresponding_project_entry: null
 buzz_sources: []
 ---

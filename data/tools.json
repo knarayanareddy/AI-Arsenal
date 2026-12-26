@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-26T14:09:30.303Z",
+  "generated_at": "2026-12-26T14:30:25.468Z",
   "count": 358,
   "items": [
     {
@@ -764,7 +764,7 @@
         "You only call one model API from one app, where the proxy adds configuration and a network hop without enough routing or policy benefit."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against agentgateway.dev docs and independent Pondhouse tutorial/test (https://www.pondhouse-data.com/blog/agentgateway-mcp-llm-gateway-tutorial, 2026-12-08). GitHub live check 2026-12-25: 7,049 stars, last commit 2026-12-24, Apache-2.0. Standalone/Kubernetes; MCP/A2A/LLM routing; 0.29ms median overhead in test. No hands-on benchmark here.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -1979,8 +1979,8 @@
         "You only want short in-editor edits and do not need cloud environments or multi-device threads, where a simpler IDE assistant costs less."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against ampcode.com manual/pricing and HN discussion https://news.ycombinator.com/item?id=46124649 (2025-12-02). Hobby free with BYOK/external subs; Megawatt $20/mo with $20 usage; CLI, apps, Orbs, threads across surfaces, Puck, remote execution. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against ampcode.com manual/pricing and HN discussion https://news.ycombinator.com/item?id=46124649 (2025-12-02). Hobby free with BYOK/external subs; Megawatt $20/mo with $20 usage; CLI, apps, Orbs, threads across surfaces, Puck, remote execution. No hands-on run.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [
         {
@@ -2484,8 +2484,8 @@
         "You cannot accept variable compute and proxy charges, since Actor runtime, memory and residential proxies are billed in addition to plan fees."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against apify.com/pricing/docs and a third-party Webtap case study linked in HN thread https://news.ycombinator.com/item?id=40464639 (2024-05-24). Free plan $5 usage/mo; Creator $1/mo with $500 usage for six months; Actor memory $5/run add-on. No Actor test.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against apify.com/pricing/docs and a third-party Webtap case study linked in HN thread https://news.ycombinator.com/item?id=40464639 (2024-05-24). Free plan $5 usage/mo; Creator $1/mo with $500 usage for six months; Actor memory $5/run add-on. No Actor test.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [
         {
@@ -2585,7 +2585,7 @@
       ],
       "version_tracked": null,
       "enrichment_status": "draft",
-      "enrichment_notes": "Sources checked 2026-12-25: docs.arcade.dev (OAuth/token management, per-action authorization, 7,500+ tools, MCP gateways, audit logs, Cloud or Helm deployment), arcade.dev/pricing (Free 2,000 calls, Team $25 + $0.01/call, Enterprise).",
+      "enrichment_notes": "Sources checked 2026-12-25: docs.arcade.dev (OAuth/token management, per-action authorization, 7,500+ tools, MCP gateways, audit logs, Cloud or Helm deployment), arcade.dev/pricing (Free 2,000 calls, Team $25 + $0.01/call, Enterprise). Still draft: weak third-party citation removed in the 2026-12-26 audit.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -2763,7 +2763,7 @@
       ],
       "version_tracked": null,
       "enrichment_status": "draft",
-      "enrichment_notes": "Sources checked 2026-12-25: arize.com/platform (Signal, Managed Agents, Swarm observability, agentic evaluation, experiments), arize.com/pricing (AX Free and AX Pro $50/mo limits) and arize.com/docs/ax. No hands-on evaluation.",
+      "enrichment_notes": "Sources checked 2026-12-25: arize.com/platform (Signal, Managed Agents, Swarm observability, agentic evaluation, experiments), arize.com/pricing (AX Free and AX Pro $50/mo limits) and arize.com/docs/ax. No hands-on evaluation. Still draft: weak third-party citation removed in the 2026-12-26 audit.",
       "corresponding_project_entry": "phoenix",
       "buzz_sources": [],
       "entry_type": "tool",
@@ -4066,7 +4066,7 @@
         "You only need to call a single MCP server from a local agent, where AWS setup and IAM policy work add unnecessary overhead."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against AWS AgentCore Gateway developer guide and independent DevelopersIO test (https://dev.classmethod.jp/en/articles/agentcore-gateway-as-mcp-gateway-with-user-permissions, 2026-12-14). Single managed endpoint; API/Lambda to MCP tools; passthrough targets including A2A; inference routing; per-user OAuth conditions. No AWS deployment test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -4326,7 +4326,7 @@
       ],
       "version_tracked": null,
       "enrichment_status": "draft",
-      "enrichment_notes": "Sources checked 2026-12-25: docs.getbifrost.ai overview (20+ providers, fallbacks, semantic caching, virtual-key budgets, MCP tool filtering, 5,000 RPS benchmark claim) and Apache-2.0 LICENSE in the GitHub repository.",
+      "enrichment_notes": "Sources checked 2026-12-25: docs.getbifrost.ai overview (20+ providers, fallbacks, semantic caching, virtual-key budgets, MCP tool filtering, 5,000 RPS benchmark claim) and Apache-2.0 LICENSE in the GitHub repository. Still draft: weak third-party citation removed in the 2026-12-26 audit.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -4415,7 +4415,7 @@
         "You need to interact with pages, log in or extract full application state, since this is a search API rather than browser automation."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against brave.com/search/api and the independent Openbenchmarks web-search test (Brave Web Search F1 28.0; https://openbenchmarks.com/web-search/best-web-search-api-for-ai-agents-for-deep-research, 2026). Search API $5/1k requests; free credits up to $20 calls; independent index. No hands-on test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -5218,7 +5218,7 @@
         "You require long log retention on a free plan, since Workers Free stores only 100,000 logs in total across all gateways."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against developers.cloudflare.com/ai-gateway pricing and independent SI Build Lab hands-on test (https://sibuildlab.com/articles/2026-11-03-cloudflare-ai-gateway-tested, 2026-11-03). Free core features; log limits; DLP and Workers AI guardrails; test found quota visibility gap. No hands-on request test here.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -5308,7 +5308,7 @@
         "You expect a large free crawl allowance, since Workers Free limits crawling to 500 pages per day and instances have their own limits."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against developers.cloudflare.com/ai-search limits/pricing and independent hands-on tests by Flavio Copes (https://flaviocopes.com/cloudflare-search-for-agents, 2026-11-27). Billing began 2026-12-01; included 5M ingestion tokens, 10 GB-month storage, 1k semantic and 1k full-text queries. No indexing test here.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -6253,7 +6253,7 @@
         "Data must remain self-hosted, since Confident AI is a hosted platform even though DeepEval itself is open source."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against confident-ai.com/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=43116633 (2025-02-20). Free Forever $0 with 1 GB obs data; Starter $200/mo; Team $2,000/mo; overage $1/GB and $1/1k evals; DeepEval evaluation, observability, red teaming. No hands-on test.",
       "corresponding_project_entry": "deepeval",
       "buzz_sources": [
@@ -6594,7 +6594,7 @@
       ],
       "version_tracked": null,
       "enrichment_status": "draft",
-      "enrichment_notes": "Sources checked 2026-12-25: coval.ai and coval.ai/pricing (7-day trial with card, Growth $500/mo, Enterprise from $4,500/mo, overage $0.25/simulation minute and $0.10/upload minute, API/CLI/MCP/skills, SOC 2/HIPAA/GDPR) and docs.coval.ai.",
+      "enrichment_notes": "Sources checked 2026-12-25: coval.ai and coval.ai/pricing (7-day trial with card, Growth $500/mo, Enterprise from $4,500/mo, overage $0.25/simulation minute and $0.10/upload minute, API/CLI/MCP/skills, SOC 2/HIPAA/GDPR) and docs.coval.ai. Still draft: weak third-party citation removed in the 2026-12-26 audit.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -6769,8 +6769,8 @@
         "You need a hosted cloud agent with remote sandboxes and team orchestration, since Crush is a local TUI and ACP agent that uses providers you configure."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against charm.land/crush, README/LICENSE (FSL-1.1-MIT) and HN Show HN discussion https://news.ycombinator.com/item?id=44736176 (2025-07-30). GitHub live check 2026-12-25: 29,866 stars, last commit 2026-12-25. Terminal agent; ACP support; no hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against charm.land/crush, README/LICENSE (FSL-1.1-MIT) and HN Show HN discussion https://news.ycombinator.com/item?id=44736176 (2025-07-30). GitHub live check 2026-12-25: 29,866 stars, last commit 2026-12-25. Terminal agent; ACP support; no hands-on run.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [
         {
@@ -7194,7 +7194,7 @@
         "Your budget cannot absorb usage-based observability pricing or you only need a lightweight trace viewer for a small prototype."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against Datadog docs and independent Eval Teardown review (https://evalteardown.com/posts/scoring-datadog-llm-observability-against-an-eval-rubric-it-was-never-designed-t, 2026-11-28). Tracing, evaluation, monitoring, annotation queues, APM/log correlation; strong traces/judges but agent correctness still needs auditing. No hands-on test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -7533,7 +7533,7 @@
         "You need a permanent free tier, since DeepInfra prices per token and does not advertise a free plan on its pricing page."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against deepinfra.com/pricing/docs and independent ClusterMAX review by SemiAnalysis (https://www.clustermax.ai/cloudreview/deepinfra, 2025-11-06). Per-token billing; priority 1.5x/flex 0.8x tiers; 200 concurrent requests default; dedicated GPUs; zero data retention, SOC 2, ISO 27001, HIPAA BAA, 99.982% SLA. No hands-on test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -7906,7 +7906,7 @@
         "You cannot grant access to the Docker socket or manage container images on developer machines, since container lifecycle is the isolation boundary."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against Docker docs and independent Geekflare review (https://geekflare.com/open-source/docker-mcp-gateway, updated 2026-12-15). GitHub live check 2026-12-25: public archive, 1,673 stars, last commit 2026-11-19, MIT. Container isolation, profiles, credential injection, OAuth, logging; no hands-on test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -8606,7 +8606,7 @@
         "You need full MCP gateway and multi-modal red-team features on a free plan, since those are listed on the Scale or Enterprise tiers."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against enkryptai.com/pricing and independent SiliconANGLE reporting on Anaconda's Enkrypt acquisition (https://siliconangle.com/2026/10/06/anaconda-expands-beyond-python-with-agent-swarms-and-ai-security-testing, 2026-10-06). Explore $0, Launch $149/mo, Scale $1,499/mo; guardrails, red teaming, policy engine, MCP scanner. No hands-on test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -8955,8 +8955,8 @@
         "Your documents are simple text PDFs where a lightweight parser or open-source tool is accurate enough at lower cost."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against extend.ai/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=45529628 (2025-10-09). 10k free credits/$100; Parse light $2/1k pages, performance $10/1k; Extract light $7/1k, performance $30/1k. No document test here.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against extend.ai/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=45529628 (2025-10-09). 10k free credits/$100; Parse light $2/1k pages, performance $10/1k; Extract light $7/1k, performance $30/1k. No document test here.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [
         {
@@ -9055,8 +9055,8 @@
         "Your usage is occasional and BYOK free-tier rate limits would block you, since heavy use requires Pro or higher plans and prepaid extra usage."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against docs.factory.ai/pricing and independent hands-on review by nlsmdn (https://www.nlsmdn.com/posts/2026/i-tried-factory-droid-so-you-dont-have-to, 2026-11-12). Free BYOK; Pro $20, Plus $100, Max $200; Teams $60 + $40/seat; Droid CLI, SDK, Workstreams. No hands-on test here.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against docs.factory.ai/pricing and independent hands-on review by nlsmdn (https://www.nlsmdn.com/posts/2026/i-tried-factory-droid-so-you-dont-have-to, 2026-11-12). Free BYOK; Pro $20, Plus $100, Max $200; Teams $60 + $40/seat; Droid CLI, SDK, Workstreams. No hands-on test here.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -11780,7 +11780,7 @@
         "Your workload is a single lightweight cron job, where a scheduler and a small worker are easier than operating a workflow engine."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against hatchet.run/pricing and HN Show HN discussion https://news.ycombinator.com/item?id=39643136 (2024-03-08). GitHub live check 2026-12-25: 8,502 stars, last commit 2026-12-24, MIT. 1M runs and 1M events free monthly; overage $30/M runs and $5/M events; self-hosted/BYOC. No hands-on benchmark.",
       "corresponding_project_entry": null,
       "buzz_sources": [
@@ -12683,8 +12683,8 @@
         "A simple synchronous API call needs no durable workflow, since Inngest adds an event model and deployment steps."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against inngest.com/pricing/docs and HN Show HN discussion https://news.ycombinator.com/item?id=41604042 (2024-09-20). GitHub live check 2026-12-25: 6,150 stars, last commit 2026-12-24. Free plan limits; cloud and sandbox compute pricing; self-hostable; no hands-on run test.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against inngest.com/pricing/docs and HN Show HN discussion https://news.ycombinator.com/item?id=41604042 (2024-09-20). GitHub live check 2026-12-25: 6,150 stars, last commit 2026-12-24. Free plan limits; cloud and sandbox compute pricing; self-hostable; no hands-on run test.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [
         {
@@ -13220,7 +13220,7 @@
       ],
       "version_tracked": null,
       "enrichment_status": "draft",
-      "enrichment_notes": "Sources checked 2026-12-25: judgmentlabs.ai and judgmentlabs.ai/pricing (Beginner $0 with credits, Pro $250/mo, ingest and evaluator run rates, retention) and docs.judgmentlabs.ai. No hands-on trace run.",
+      "enrichment_notes": "Sources checked 2026-12-25: judgmentlabs.ai and judgmentlabs.ai/pricing (Beginner $0 with credits, Pro $250/mo, ingest and evaluator run rates, retention) and docs.judgmentlabs.ai. No hands-on trace run. Still draft: weak third-party citation removed in the 2026-12-26 audit.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -13396,8 +13396,8 @@
         "Your usage exceeds the free credit allowance and you cannot absorb variable credit costs, since paid plans and add-on credits are required for sustained agent work."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against kiro.dev/pricing/docs and HN launch discussion https://news.ycombinator.com/item?id=44560662 (2025-07-14). Free 50 credits/month; Pro $20, Pro+ $40, Pro Max $100, Power $200; seat pools add 500 credits/month; add-on credits $0.04. No hands-on IDE test.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against kiro.dev/pricing/docs and HN launch discussion https://news.ycombinator.com/item?id=44560662 (2025-07-14). Free 50 credits/month; Pro $20, Pro+ $40, Pro Max $100, Power $200; seat pools add 500 credits/month; add-on credits $0.04. No hands-on IDE test.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [
         {
@@ -13927,7 +13927,7 @@
         "Your only need is simple regex or schema validation, where an open-source guardrail library keeps latency and procurement overhead lower."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against docs.lakera.ai/guard and third-party arXiv comparative evaluation (https://arxiv.org/html/2604.24826, 2026; Lakera Guard recall 95.3%). Check Point AI Agent Security covers agent discovery, risk assessment, Guard API runtime checks for tool calls, responses and descriptions. No hands-on test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -14766,7 +14766,7 @@
       ],
       "version_tracked": null,
       "enrichment_status": "draft",
-      "enrichment_notes": "Sources checked 2026-12-25: latitude.so/pricing/docs (Starter free 20K credits, Pro $99/mo 100K credits, Enterprise) and the repository LICENSE at https://github.com/latitude-dev/latitude-llm (MIT). GitHub metadata checked 2026-12-25: 4,779 stars, last commit 2026-12-16. No hands-on trace test.",
+      "enrichment_notes": "Sources checked 2026-12-25: latitude.so/pricing/docs (Starter free 20K credits, Pro $99/mo 100K credits, Enterprise) and the repository LICENSE at https://github.com/latitude-dev/latitude-llm (MIT). GitHub metadata checked 2026-12-25: 4,779 stars, last commit 2026-12-16. No hands-on trace test. Still draft: no third-party source remains after audit.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -15031,8 +15031,8 @@
         "You need a free self-hosted deployment, since on-premises delivery is a custom $0.25 CPM arrangement."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against linkup.so/pricing/docs and independent Openbenchmarks test (Linkup Standard F1 36.7; https://openbenchmarks.com/web-search/best-web-search-api-for-ai-agents-for-deep-research, 2026). 4,000 free queries; $1 CPM pay-as-you-go; Rewind asOf search over ten years. No query test.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against linkup.so/pricing/docs and independent Openbenchmarks test (Linkup Standard F1 36.7; https://openbenchmarks.com/web-search/best-web-search-api-for-ai-agents-for-deep-research, 2026). 4,000 free queries; $1 CPM pay-as-you-go; Rewind asOf search over ten years. No query test.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -16688,7 +16688,7 @@
         "The agent must never read local files, since the default read-only sandbox still allows reading files your account can read, including readable secrets."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against docs and independent hands-on review by AI Affer (https://aiaffer.com/2026/12/posit-mcp-console-persistent-sessions-2026, 2026-12-06). GitHub live check 2026-12-25: 91 stars, last commit 2026-12-23, MIT. R/Python/DuckDB share one persistent session; development preview; no install test here.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -16939,7 +16939,7 @@
       ],
       "version_tracked": null,
       "enrichment_status": "draft",
-      "enrichment_notes": "Sources checked 2026-12-25: mcp-use.com, docs.mcp-use.com, and github.com/mcp-use/mcp-use README/LICENSE (MIT, TypeScript framework for MCP servers, clients and connectors). No hands-on build test.",
+      "enrichment_notes": "Sources checked 2026-12-25: mcp-use.com, docs.mcp-use.com, and github.com/mcp-use/mcp-use README/LICENSE (MIT, TypeScript framework for MCP servers, clients and connectors). No hands-on build test. Still draft: weak third-party citation removed in the 2026-12-26 audit.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -18620,8 +18620,8 @@
         "All data must stay in infrastructure you run, since Nimble is a hosted API with no documented self-hosted edition."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against docs.nimbleway.com pricing and independent Openbenchmarks multi-turn test (Nimble Standard F1 31.3, Lite 23.5; https://openbenchmarks.com/multi-turn-company-search, 2026). Extraction from $1/1k URLs, search lite $1.10/1k, standard $5/1k; successful requests only. No test.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against docs.nimbleway.com pricing and independent Openbenchmarks multi-turn test (Nimble Standard F1 31.3, Lite 23.5; https://openbenchmarks.com/multi-turn-company-search, 2026). Extraction from $1/1k URLs, search lite $1.10/1k, standard $5/1k; successful requests only. No test.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -18868,7 +18868,7 @@
       ],
       "version_tracked": null,
       "enrichment_status": "draft",
-      "enrichment_notes": "Sources checked 2026-12-25: novita.ai/pricing (LLM input/output/cache token billing, serverless and dedicated endpoints, Agent Sandbox, batch inference introductory 50% discount, trial credits if eligible) and novita.ai/docs. No latency or price test.",
+      "enrichment_notes": "Sources checked 2026-12-25: novita.ai/pricing (LLM input/output/cache token billing, serverless and dedicated endpoints, Agent Sandbox, batch inference introductory 50% discount, trial credits if eligible) and novita.ai/docs. No latency or price test. Still draft: weak third-party citation removed in the 2026-12-26 audit.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -19114,8 +19114,8 @@
         "You cannot self-host or buy an enterprise agreement and need only the free tier at large user counts, since paid cloud and enterprise features cover the broader rollout."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against docs.obot.ai and independent MCP Gateway ranking (https://mcp-gateway.org/gateways/obot, reviewed 2026-11-11). GitHub live check 2026-12-25: 1,309 stars, last commit 2026-12-23, MIT. MCP/LLM gateway, vMCPs, registries, skills, device management, audit; no hands-on test.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against docs.obot.ai and independent MCP Gateway ranking (https://mcp-gateway.org/gateways/obot, reviewed 2026-11-11). GitHub live check 2026-12-25: 1,309 stars, last commit 2026-12-23, MIT. MCP/LLM gateway, vMCPs, registries, skills, device management, audit; no hands-on test.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -19204,7 +19204,7 @@
         "You require self-hosting or an independently audited index, since Octen is a hosted proprietary search provider."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against docs.octen.ai/pricing and independent Artificial Analysis Search Index (Octen premier 86; https://artificialanalysis.ai/agents/search-api/octen, checked 2026-12-25). Free $5/10 QPS; Standard $20/mo; Plus $100/mo; Premier leads index but costs more. No hands-on query benchmark.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -20035,7 +20035,7 @@
         "You want free hosted model judging at volume, since the hosted judge plans charge monthly and AIRS starts at $1,000/month."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against openguardrails.com/pricing and independent Help Net Security coverage (https://www.helpnetsecurity.com/2025/11/06/openguardrails-open-source-make-ai-safer, 2025-11-06). Apache-2.0 gateway; local open-source rules; Ngila judge for contextual policy; Pro $20/mo, Max $100/$200/mo; AIRS from $1,000/mo. No hands-on test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -21139,7 +21139,7 @@
       ],
       "version_tracked": null,
       "enrichment_status": "draft",
-      "enrichment_notes": "Sources checked 2026-12-25: parallel.ai/pricing (Launch free via Parallel MCP; Scale $1,000/mo or $10,000/yr for $12,000 credits at standard API rates) and docs.parallel.ai. No hands-on search test; vendor performance quotes were not used as facts.",
+      "enrichment_notes": "Sources checked 2026-12-25: parallel.ai/pricing (Launch free via Parallel MCP; Scale $1,000/mo or $10,000/yr for $12,000 credits at standard API rates) and docs.parallel.ai. No hands-on search test; vendor performance quotes were not used as facts. Still draft: weak third-party citation removed in the 2026-12-26 audit.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -21810,7 +21810,7 @@
         "Your team lacks ML or RL engineering capacity, since collecting traces, building reward environments and evaluating runs still requires post-training expertise."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against primeintellect.ai/docs and independent ClusterMAX review by SemiAnalysis (https://www.clustermax.ai/cloudreview/primeintellect, 2025-11-06). Train with SFT/RL, hosted evals, observability, Prime-RL sandboxes, inference, Prime Gateway, dedicated deployments; no pricing or run test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -21982,7 +21982,7 @@
         "You only need open-source LLM guardrail code inside your own application, where libraries such as LLM Guard are a more direct fit."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against promptarmor.com/pricing and independent Artificial Lawyer interview (https://www.artificiallawyer.com/2025/04/07/promptarmor-to-protect-lawyers-from-genai-vendor-security-risks, 2025-04-07). Free trial for 5 applications; 26 risk vectors; indirect prompt injection and data-exfiltration analysis; OWASP/NIST/MITRE mappings. No hands-on test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -22407,7 +22407,7 @@
       ],
       "version_tracked": null,
       "enrichment_status": "draft",
-      "enrichment_notes": "Sources checked 2026-12-25: provael.com and provael.com/pricing (Apache-2.0 CLI, attack families, ASR with benign control, SARIF/OSCAL/CycloneDX, GitHub Action gate, Checkpoint Report $1,950, assessments and assurance) and provael.com/docs, github.com/provael/provael.",
+      "enrichment_notes": "Sources checked 2026-12-25: provael.com and provael.com/pricing (Apache-2.0 CLI, attack families, ASR with benign control, SARIF/OSCAL/CycloneDX, GitHub Action gate, Checkpoint Report $1,950, assessments and assurance) and provael.com/docs, github.com/provael/provael. Still draft: no independently verifiable third-party source found.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -22832,8 +22832,8 @@
         "You require an open-source or self-hosted AI coding platform, since Qoder is a proprietary hosted product."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against docs.qoder.com pricing and independent hands-on Second Talent review (https://www.secondtalent.com/resources/qoder-ai-review, 2026-12-09). Free trial 300 credits; Lite $10/1,000; Pro $20/2,000; Ultra $200/20,000; credits expire; BYOK free. No hands-on test here.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against docs.qoder.com pricing and independent hands-on Second Talent review (https://www.secondtalent.com/resources/qoder-ai-review, 2026-12-09). Free trial 300 credits; Lite $10/1,000; Pro $20/2,000; Ultra $200/20,000; credits expire; BYOK free. No hands-on test here.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -23100,7 +23100,7 @@
         "You cannot manage model keys or local GPU capacity, since using the agent depends on configuring a model provider or local runtime."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against repo README and independent DevHandbook benchmark (https://devhandbook.io/blog/2026-11-18-qwen-code-local-vs-claude-code-cursor, 2026-11-18). GitHub live check 2026-12-25: 31,587 stars, last commit 2026-12-25, Apache-2.0. Terminal, IDE, desktop; Auto-Memory, Skills, SubAgents, MCP; no install test here.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -24778,7 +24778,7 @@
       ],
       "version_tracked": null,
       "enrichment_status": "draft",
-      "enrichment_notes": "Sources checked 2026-12-25: docs.sambanova.ai model and rate-limit pages (all SambaCloud models are Preview for evaluation/dev only; free tier 20 RPM/20 RPD/200k tokens/day; Developer tier 20M tokens/day; model list), cloud.sambanova.ai/plans/pricing (per-token prices) and API reference.",
+      "enrichment_notes": "Sources checked 2026-12-25: docs.sambanova.ai model and rate-limit pages (all SambaCloud models are Preview for evaluation/dev only; free tier 20 RPM/20 RPD/200k tokens/day; Developer tier 20M tokens/day; model list), cloud.sambanova.ai/plans/pricing (per-token prices) and API reference. Still draft: weak third-party citation removed in the 2026-12-26 audit.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -24953,7 +24953,7 @@
         "A surprise $99/mo upgrade after exceeding free limits is unacceptable for a prototype, since the free plan auto-upgrades rather than blocking traffic."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against docs.scalekit.com and independent UnboxedAI hands-on review (https://unboxedai.tech/articles/scalekit-review, 2026-12-05). Hosted OAuth flow, token storage/refresh, SDK/REST/virtual MCP, connectors; Free; Growth $99/mo; Scale $699/mo; Enterprise self-hosted. No hands-on test here.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -25477,8 +25477,8 @@
         "You need full page interaction or clean extracted content, since Serper returns search-engine result data rather than browser automation or deep crawling."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against serper.dev and independent XPDay benchmark (20/20 first-try, 1.79s median, $1/1k; https://xpday.org/research/best-serp-api-google-serp-apis-tested, 2026-12-12). 2,500 free queries; Google search, images, news, maps, places, videos, shopping endpoints. No hands-on test.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against serper.dev and independent XPDay benchmark (20/20 first-try, 1.79s median, $1/1k; https://xpday.org/research/best-serp-api-google-serp-apis-tested, 2026-12-12). 2,500 free queries; Google search, images, news, maps, places, videos, shopping endpoints. No hands-on test.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -27096,7 +27096,7 @@
         "You require full-parameter training control and custom kernels, since the SDK shown in the docs exposes LoRA training clients rather than a general training framework."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against tinker-docs.thinkingmachines.ai pricing/docs and independent IADecider review (https://iadecider.com/articles/thinking-machines-review, updated 2026-12-24). Prefill/cached prefill/sample/train token rates; 64K free tier for Inkling 2 Mini with limits; MoE active-parameter pricing; checkpoint storage billing. No hands-on test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -27437,7 +27437,7 @@
         "You require a fully local or self-hosted coding assistant, since Trae is a proprietary hosted IDE product."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against trae.ai/pricing/docs and independent Second Talent comparison (https://www.secondtalent.com/resources/trae-vs-qoder, 2026-12-09). Free Auto-only/limited/5,000 autocompletes/2 cloud tasks; Lite $8/mo selected countries; Pro $20; Pro+ $60; Ultra $200; SOLO on paid tiers. No hands-on test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -27620,7 +27620,7 @@
         "A managed cloud is not allowed and your team cannot operate the self-hosted stack, since the hosted service is the default path."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against trigger.dev/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=45250720 (2025-09-15). GitHub live check 2026-12-25: 17,014 stars, last commit 2026-12-16, Apache-2.0. Free $5 credits/20 concurrent runs; Hobby $10; Pro $50; run invocation $0.25/10k plus compute. No hands-on run test.",
       "corresponding_project_entry": null,
       "buzz_sources": [
@@ -27984,7 +27984,7 @@
         "Your agents only need one or two public MCP servers and no SSO integration, where the identity and registry setup costs more than direct config."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against TrueFoundry docs/pricing and independent MCP Gateway review (https://mcp-gateway.org/gateways/truefoundry-mcp-gateway, reviewed 2026-11-11). IdP federation, RBAC, discovery, audit, air-gapped; Free up to 3 users/10K requests per user per month/5 MCP servers; Pro $25/user/mo; Enterprise custom. No hands-on test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -29091,7 +29091,7 @@
         "You need fully predictable per-token bills independent of Vercel plan rules, since provider pricing and plan usage remain separate line items."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against vercel.com/ai-gateway/docs and independent Zack Proser hands-on review (https://zackproser.com/blog/vercel-ai-gateway-review, 2026-08-02). Available on all plans; AI_GATEWAY_API_KEY; model routing/fallback; AI SDK/coding-agent entry points; 480 models; $5 monthly credits. No hands-on call test.",
       "corresponding_project_entry": null,
       "buzz_sources": [],
@@ -29647,8 +29647,8 @@
         "You require self-hosted workers and custom model routing from the start, since those controls are reserved for higher or enterprise tiers."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against warp.dev/pricing/docs and HN Show HN discussion https://news.ycombinator.com/item?id=30921231 (2022-04-05). Start $0/mo up to 10 seats, $3.50/agent hour, inference at API rates; Scale/Enterprise features; BYO keys. No hands-on run.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against warp.dev/pricing/docs and HN Show HN discussion https://news.ycombinator.com/item?id=30921231 (2022-04-05). Start $0/mo up to 10 seats, $3.50/agent hour, inference at API rates; Scale/Enterprise features; BYO keys. No hands-on run.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [
         {
@@ -29830,7 +29830,7 @@
         "You need a visual no-code builder with no code steps, since Windmill assumes scripts and developer workflows are central."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
+      "enrichment_status": "reviewed",
       "enrichment_notes": "Verified against windmill.dev/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=32400849 (2022-08-09). GitHub live check 2026-12-25: 19,255 stars, last commit 2026-12-25. Open-source self-hosted unlimited executions; cloud $20/builder, $10/non-builder; worker groups; no hands-on deployment.",
       "corresponding_project_entry": null,
       "buzz_sources": [
@@ -30182,8 +30182,8 @@
         "High-volume tool calls would burn Zapier tasks faster than a direct API integration, so compare task cost with engineering cost."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against zapier.com/mcp/pricing and independent hands-on review by AI Alleyway (https://aialleyway.com/zapier-mcp, 2026-11-05). 10,000+ apps; 90,000+ triggers/actions; managed OAuth; task billing; free-call promotion ends 2027-01-05. No hands-on connection.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against zapier.com/mcp/pricing and independent hands-on review by AI Alleyway (https://aialleyway.com/zapier-mcp, 2026-11-05). 10,000+ apps; 90,000+ triggers/actions; managed OAuth; task billing; free-call promotion ends 2027-01-05. No hands-on connection.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [],
       "entry_type": "tool",
@@ -30272,8 +30272,8 @@
         "You require bundled AI credits on every seat, since Business plans do not include a fixed credit allotment and AI usage is billed separately."
       ],
       "version_tracked": null,
-      "enrichment_status": "draft",
-      "enrichment_notes": "Verified against zed.dev/pricing/docs and HN discussion of Zed 1.0 https://news.ycombinator.com/item?id=47949027 (2026-04-29). GitHub live check 2026-12-25: 97,628 stars, last commit 2026-12-25, GPL-3.0. Personal $0, Pro $10/mo with $5 tokens, Business $30/seat/mo. No hands-on editor test.",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Verified against zed.dev/pricing/docs and HN discussion of Zed 1.0 https://news.ycombinator.com/item?id=47949027 (2026-04-29). GitHub live check 2026-12-25: 97,628 stars, last commit 2026-12-25, GPL-3.0. Personal $0, Pro $10/mo with $5 tokens, Business $30/seat/mo. No hands-on editor test.\n\nPromoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md",
       "corresponding_project_entry": null,
       "buzz_sources": [
         {

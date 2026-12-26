@@ -1,38 +1,58 @@
 ---
-id: "cloudflare-ai-gateway"
-name: "Cloudflare AI Gateway"
-type: "tool"
-job: ["production-serving","deployment","monitoring"]
-description: "Cloudflare edge gateway with caching, rate limits, logging and guardrails for model API traffic"
-url: "https://developers.cloudflare.com/ai-gateway/"
-cost_model: "freemium"
-pricing_detail: "Core gateway features (analytics, caching, rate limits) are free on all plans; log retention and Workers AI guardrails have plan/token limits."
-tags: ["routing","edge","caching","guardrails"]
-maturity: "production"
-stack: ["typescript"]
+id: cloudflare-ai-gateway
+name: Cloudflare AI Gateway
+type: tool
+job:
+  - production-serving
+  - deployment
+  - monitoring
+description: Cloudflare edge gateway with caching, rate limits, logging and guardrails for model API traffic
+url: https://developers.cloudflare.com/ai-gateway/
+cost_model: freemium
+pricing_detail: Core gateway features (analytics, caching, rate limits) are free on all plans; log retention and Workers AI guardrails have plan/token limits.
+tags:
+  - routing
+  - edge
+  - caching
+  - guardrails
+maturity: production
+stack:
+  - typescript
 free_tier: true
-free_tier_limits: "Core features free on all plans; Workers Free keeps 100,000 stored logs total across gateways; DLP scanning is free; guardrails bill Workers AI tokens."
+free_tier_limits: Core features free on all plans; Workers Free keeps 100,000 stored logs total across gateways; DLP scanning is free; guardrails bill Workers AI tokens.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://developers.cloudflare.com/ai-gateway/"
+docs_url: https://developers.cloudflare.com/ai-gateway/
 github_url: null
-alternatives: ["litellm","portkey","openrouter","ai-gateway"]
-integrates_with: ["cloudflare-workers-ai","litellm"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - litellm
+  - portkey
+  - openrouter
+  - ai-gateway
+integrates_with:
+  - cloudflare-workers-ai
+  - litellm
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "recommended"
-verdict_rationale: "Recommended for Cloudflare-hosted apps that need caching, rate limits and request logs with minimal setup; it is not a self-hosted option."
-status: "active"
-phase: "serving-and-deployment"
-audience: ["production","prototype"]
-best_when: ["Your application already runs on Cloudflare Workers and needs one-line model routing with caching, analytics and rate limiting.","You want prompt and response guardrails plus DLP scanning close to the edge without operating a gateway server."]
-avoid_when: ["You need to self-host the gateway or run outside Cloudflare, because AI Gateway is a managed Cloudflare service.","You require long log retention on a free plan, since Workers Free stores only 100,000 logs in total across all gateways."]
+verdict: recommended
+verdict_rationale: Recommended for Cloudflare-hosted apps that need caching, rate limits and request logs with minimal setup; it is not a self-hosted option.
+status: active
+phase: serving-and-deployment
+audience:
+  - production
+  - prototype
+best_when:
+  - Your application already runs on Cloudflare Workers and needs one-line model routing with caching, analytics and rate limiting.
+  - You want prompt and response guardrails plus DLP scanning close to the edge without operating a gateway server.
+avoid_when:
+  - You need to self-host the gateway or run outside Cloudflare, because AI Gateway is a managed Cloudflare service.
+  - You require long log retention on a free plan, since Workers Free stores only 100,000 logs in total across all gateways.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against developers.cloudflare.com/ai-gateway pricing and independent SI Build Lab hands-on test (https://sibuildlab.com/articles/2026-11-03-cloudflare-ai-gateway-tested, 2026-11-03). Free core features; log limits; DLP and Workers AI guardrails; test found quota visibility gap. No hands-on request test here."
+enrichment_status: reviewed
+enrichment_notes: Verified against developers.cloudflare.com/ai-gateway pricing and independent SI Build Lab hands-on test (https://sibuildlab.com/articles/2026-11-03-cloudflare-ai-gateway-tested, 2026-11-03). Free core features; log limits; DLP and Workers AI guardrails; test found quota visibility gap. No hands-on request test here.
 corresponding_project_entry: null
 buzz_sources: []
 ---

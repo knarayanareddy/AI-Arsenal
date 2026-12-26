@@ -1,38 +1,56 @@
 ---
-id: "lakera-guard"
-name: "Check Point AI Agent Security (Lakera Guard)"
-type: "tool"
-job: ["security-and-guardrails","evaluation","monitoring"]
-description: "Runtime guardrails and agent risk assessment for prompt attacks, data leakage and off-policy tool behavior"
-url: "https://docs.lakera.ai/guard"
-cost_model: "paid"
-pricing_detail: "Enterprise pricing through Check Point; public docs do not list a self-serve price."
-tags: ["security","guardrails"]
-maturity: "production"
-stack: ["polyglot"]
+id: lakera-guard
+name: Check Point AI Agent Security (Lakera Guard)
+type: tool
+job:
+  - security-and-guardrails
+  - evaluation
+  - monitoring
+description: Runtime guardrails and agent risk assessment for prompt attacks, data leakage and off-policy tool behavior
+url: https://docs.lakera.ai/guard
+cost_model: paid
+pricing_detail: Enterprise pricing through Check Point; public docs do not list a self-serve price.
+tags:
+  - security
+  - guardrails
+maturity: production
+stack:
+  - polyglot
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.lakera.ai/guard"
+docs_url: https://docs.lakera.ai/guard
 github_url: null
-alternatives: ["llm-guard","nemo-guardrails","guardrails-ai","pyrit"]
-integrates_with: ["litellm","portkey","langsmith"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - llm-guard
+  - nemo-guardrails
+  - guardrails-ai
+  - pyrit
+integrates_with:
+  - litellm
+  - portkey
+  - langsmith
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good fit for enterprises already doing Check Point security; self-serve testing and self-hosting are limited by its enterprise sales model."
-status: "active"
-phase: "evaluation-and-observability"
-audience: ["production"]
-best_when: ["You need agent discovery plus runtime protection for prompt attacks, data leakage, content violations and off-policy tool calls under one policy layer.","Your security team already uses Check Point and wants AI guardrails integrated into existing policy and risk processes."]
-avoid_when: ["You want to evaluate or embed guardrails locally without an enterprise contract, because the docs list no self-serve pricing or self-hosted runtime.","Your only need is simple regex or schema validation, where an open-source guardrail library keeps latency and procurement overhead lower."]
+verdict: solid-choice
+verdict_rationale: Good fit for enterprises already doing Check Point security; self-serve testing and self-hosting are limited by its enterprise sales model.
+status: active
+phase: evaluation-and-observability
+audience:
+  - production
+best_when:
+  - You need agent discovery plus runtime protection for prompt attacks, data leakage, content violations and off-policy tool calls under one policy layer.
+  - Your security team already uses Check Point and wants AI guardrails integrated into existing policy and risk processes.
+avoid_when:
+  - You want to evaluate or embed guardrails locally without an enterprise contract, because the docs list no self-serve pricing or self-hosted runtime.
+  - Your only need is simple regex or schema validation, where an open-source guardrail library keeps latency and procurement overhead lower.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against docs.lakera.ai/guard and third-party arXiv comparative evaluation (https://arxiv.org/html/2604.24826, 2026; Lakera Guard recall 95.3%). Check Point AI Agent Security covers agent discovery, risk assessment, Guard API runtime checks for tool calls, responses and descriptions. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: Verified against docs.lakera.ai/guard and third-party arXiv comparative evaluation (https://arxiv.org/html/2604.24826, 2026; Lakera Guard recall 95.3%). Check Point AI Agent Security covers agent discovery, risk assessment, Guard API runtime checks for tool calls, responses and descriptions. No hands-on test.
 corresponding_project_entry: null
 buzz_sources: []
 ---

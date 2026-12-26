@@ -1,38 +1,57 @@
 ---
-id: "bedrock-agentcore-gateway"
-name: "Amazon Bedrock AgentCore Gateway"
-type: "tool"
-job: ["deployment","production-serving","security-and-guardrails"]
-description: "AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents"
-url: "https://aws.amazon.com/bedrock/agentcore/"
-cost_model: "usage-based"
-pricing_detail: "Managed AWS service billed pay-as-you-go under Amazon Bedrock AgentCore pricing; no flat public rate."
-tags: ["cloud","mcp","routing","agents"]
-maturity: "production"
-stack: ["polyglot"]
+id: bedrock-agentcore-gateway
+name: Amazon Bedrock AgentCore Gateway
+type: tool
+job:
+  - deployment
+  - production-serving
+  - security-and-guardrails
+description: AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
+url: https://aws.amazon.com/bedrock/agentcore/
+cost_model: usage-based
+pricing_detail: Managed AWS service billed pay-as-you-go under Amazon Bedrock AgentCore pricing; no flat public rate.
+tags:
+  - cloud
+  - mcp
+  - routing
+  - agents
+maturity: production
+stack:
+  - polyglot
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
+docs_url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html
 github_url: null
-alternatives: ["mcp-context-forge","ai-gateway","portkey","truefoundry-mcp-gateway"]
-integrates_with: ["aws-bedrock","openai-agents-python"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - mcp-context-forge
+  - ai-gateway
+  - portkey
+  - truefoundry-mcp-gateway
+integrates_with:
+  - aws-bedrock
+  - openai-agents-python
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Reasonable for AWS teams that want a managed agent gateway; strong AWS coupling and IAM setup make it less suitable for portable stacks."
-status: "active"
-phase: "serving-and-deployment"
-audience: ["production"]
-best_when: ["You run agents on AWS and need to expose existing Lambda functions, OpenAPI services or remote MCP servers as governed tools.","Your organization already governs access through AWS identity and policy controls and wants a managed gateway rather than self-hosted proxies."]
-avoid_when: ["You need a portable or self-hosted gateway that runs outside AWS, because AgentCore Gateway is an AWS-managed service.","You only need to call a single MCP server from a local agent, where AWS setup and IAM policy work add unnecessary overhead."]
+verdict: solid-choice
+verdict_rationale: Reasonable for AWS teams that want a managed agent gateway; strong AWS coupling and IAM setup make it less suitable for portable stacks.
+status: active
+phase: serving-and-deployment
+audience:
+  - production
+best_when:
+  - You run agents on AWS and need to expose existing Lambda functions, OpenAPI services or remote MCP servers as governed tools.
+  - Your organization already governs access through AWS identity and policy controls and wants a managed gateway rather than self-hosted proxies.
+avoid_when:
+  - You need a portable or self-hosted gateway that runs outside AWS, because AgentCore Gateway is an AWS-managed service.
+  - You only need to call a single MCP server from a local agent, where AWS setup and IAM policy work add unnecessary overhead.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against AWS AgentCore Gateway developer guide and independent DevelopersIO test (https://dev.classmethod.jp/en/articles/agentcore-gateway-as-mcp-gateway-with-user-permissions, 2026-12-14). Single managed endpoint; API/Lambda to MCP tools; passthrough targets including A2A; inference routing; per-user OAuth conditions. No AWS deployment test."
+enrichment_status: reviewed
+enrichment_notes: Verified against AWS AgentCore Gateway developer guide and independent DevelopersIO test (https://dev.classmethod.jp/en/articles/agentcore-gateway-as-mcp-gateway-with-user-permissions, 2026-12-14). Single managed endpoint; API/Lambda to MCP tools; passthrough targets including A2A; inference routing; per-user OAuth conditions. No AWS deployment test.
 corresponding_project_entry: null
 buzz_sources: []
 ---

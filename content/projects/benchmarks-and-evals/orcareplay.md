@@ -1,48 +1,58 @@
 ---
 id: orcareplay
-name: "OrcaReplay"
+name: OrcaReplay
 version_tracked: null
 artifact_type: tool
 category: evaluation
 subcategory: tools
-description: "Record, replay, fork, and debug AI agent runs offline, including byte-for-byte replay and model comparison at any step"
-github_url: "https://github.com/Continuum-AI-Corp/OrcaReplay"
-license: "Apache-2.0"
-primary_language: "TypeScript"
-org_or_maintainer: "Continuum AI"
-tags: [evaluation, agents, observability, tracing, tool-use]
+description: Record, replay, fork, and debug AI agent runs offline, including byte-for-byte replay and model comparison at any step
+github_url: https://github.com/Continuum-AI-Corp/OrcaReplay
+license: Apache-2.0
+primary_language: TypeScript
+org_or_maintainer: Continuum AI
+tags:
+  - evaluation
+  - agents
+  - observability
+  - tracing
+  - tool-use
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 1249
 trending_score: 0
-last_commit: "2026-10-01"
+last_commit: '2026-10-01'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: benchmark-and-eval
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Agent debugging tool that records a run and replays it without calling the model, or forks from a step onto a different model"
+  - Agent debugging tool that records a run and replays it without calling the model, or forks from a step onto a different model
 best_for:
-  - "An agent failed in a way you cannot reproduce from logs, and you want to replay the exact recorded run offline and inspect each step"
-  - "You want to fork a recorded run at a checkpoint onto a different model to compare outcomes without rerunning the whole task"
-  - "You need a trace timeline of model calls, tool calls, and filesystem state for debugging an agent regression"
+  - An agent failed in a way you cannot reproduce from logs, and you want to replay the exact recorded run offline and inspect each step
+  - You want to fork a recorded run at a checkpoint onto a different model to compare outcomes without rerunning the whole task
+  - You need a trace timeline of model calls, tool calls, and filesystem state for debugging an agent regression
 avoid_if:
-  - "Your agent makes non-recorded external side effects or calls tools whose results cannot be replayed deterministically; exact replay then depends on recorded outputs"
-  - "You need an actively maintained project with recent commits; the last recorded commit is 2026-10-01, so verify maintenance before relying on it"
-  - "You want a hosted evaluation platform; OrcaReplay is a local CLI and gateway-oriented tool"
+  - Your agent makes non-recorded external side effects or calls tools whose results cannot be replayed deterministically; exact replay then depends on recorded outputs
+  - You need an actively maintained project with recent commits; the last recorded commit is 2026-10-01, so verify maintenance before relying on it
+  - You want a hosted evaluation platform; OrcaReplay is a local CLI and gateway-oriented tool
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (1,249), licence (Apache-2.0) and last commit (2026-10-01) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Record/replay, fork/compare, integration, and CLI claims come from the README; no agent run was recorded."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (1,249), licence (Apache-2.0) and last commit (2026-10-01) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Record/replay, fork/compare, integration, and CLI claims come from the README; no agent run was recorded. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

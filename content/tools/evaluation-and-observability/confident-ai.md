@@ -1,44 +1,62 @@
 ---
-id: "confident-ai"
-name: "Confident AI"
-type: "tool"
-job: ["evaluation","monitoring"]
-description: "LLM evaluation and observability platform built around the open-source DeepEval framework"
-url: "https://www.confident-ai.com"
-cost_model: "freemium"
-pricing_detail: "Free Forever $0; Starter $200/mo (5 GB, 7,500 evals/mo); Team $2,000/mo (75 GB, 75,000 evals); overage $1/GB and $1 per 1,000 evals."
-tags: ["evaluation","observability","security"]
-maturity: "production"
-stack: ["polyglot"]
+id: confident-ai
+name: Confident AI
+type: tool
+job:
+  - evaluation
+  - monitoring
+description: LLM evaluation and observability platform built around the open-source DeepEval framework
+url: https://www.confident-ai.com
+cost_model: freemium
+pricing_detail: Free Forever $0; Starter $200/mo (5 GB, 7,500 evals/mo); Team $2,000/mo (75 GB, 75,000 evals); overage $1/GB and $1 per 1,000 evals.
+tags:
+  - evaluation
+  - observability
+  - security
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Free Forever plan includes a monthly observability data allowance (additional traces are dropped) and limited evaluation runs; Starter $200/mo adds 5 GB and 7,500 evaluations."
+free_tier_limits: Free Forever plan includes a monthly observability data allowance (additional traces are dropped) and limited evaluation runs; Starter $200/mo adds 5 GB and 7,500 evaluations.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.confident-ai.com"
+docs_url: https://docs.confident-ai.com
 github_url: null
-alternatives: ["langwatch","ragas","langsmith","langfuse-prompts"]
-integrates_with: ["ragas","langchain-tool","openai-agents-python"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - langwatch
+  - ragas
+  - langsmith
+  - langfuse-prompts
+integrates_with:
+  - ragas
+  - langchain-tool
+  - openai-agents-python
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Good companion platform if you already use DeepEval; the jump from free to $200/mo makes it expensive for small teams."
-status: "active"
-phase: "evaluation-and-observability"
-audience: ["production"]
-best_when: ["Your team already writes DeepEval tests and wants a hosted dashboard to run evaluations on production traces and track regressions.","You need evaluation, observability, red teaming and voice-agent checks in a single commercial workspace."]
-avoid_when: ["You need a free or low-cost hosted tier for a small prototype, because paid plans start at $200/month after the limited Free Forever allowance.","Data must remain self-hosted, since Confident AI is a hosted platform even though DeepEval itself is open source."]
+verdict: solid-choice
+verdict_rationale: Good companion platform if you already use DeepEval; the jump from free to $200/mo makes it expensive for small teams.
+status: active
+phase: evaluation-and-observability
+audience:
+  - production
+best_when:
+  - Your team already writes DeepEval tests and wants a hosted dashboard to run evaluations on production traces and track regressions.
+  - You need evaluation, observability, red teaming and voice-agent checks in a single commercial workspace.
+avoid_when:
+  - You need a free or low-cost hosted tier for a small prototype, because paid plans start at $200/month after the limited Free Forever allowance.
+  - Data must remain self-hosted, since Confident AI is a hosted platform even though DeepEval itself is open source.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against confident-ai.com/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=43116633 (2025-02-20). Free Forever $0 with 1 GB obs data; Starter $200/mo; Team $2,000/mo; overage $1/GB and $1/1k evals; DeepEval evaluation, observability, red teaming. No hands-on test."
-corresponding_project_entry: "deepeval"
+enrichment_status: reviewed
+enrichment_notes: Verified against confident-ai.com/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=43116633 (2025-02-20). Free Forever $0 with 1 GB obs data; Starter $200/mo; Team $2,000/mo; overage $1/GB and $1/1k evals; DeepEval evaluation, observability, red teaming. No hands-on test.
+corresponding_project_entry: deepeval
 buzz_sources:
   - source: hackernews
     url: https://news.ycombinator.com/item?id=43116633
-    date: "2025-02-20"
-    description: "Launch HN: Confident AI open-source LLM evaluation framework (117 points, 27 comments)"
+    date: '2025-02-20'
+    description: 'Launch HN: Confident AI open-source LLM evaluation framework (117 points, 27 comments)'
 ---
 
 ## Overview

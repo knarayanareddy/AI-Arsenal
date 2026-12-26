@@ -1,38 +1,56 @@
 ---
-id: "mcp-console"
-name: "MCP Console"
-type: "tool"
-job: ["data-labeling","prototyping"]
-description: "Sandboxed MCP workbench that gives agents persistent R, Python and SQL sessions for data analysis"
-url: "https://posit-dev.github.io/mcp-console/"
-cost_model: "open-source"
-pricing_detail: "MIT-licensed open-source standalone binary; free to install and self-host."
-tags: ["mcp","data","local"]
-maturity: "alpha"
-stack: ["rust"]
+id: mcp-console
+name: MCP Console
+type: tool
+job:
+  - data-labeling
+  - prototyping
+description: Sandboxed MCP workbench that gives agents persistent R, Python and SQL sessions for data analysis
+url: https://posit-dev.github.io/mcp-console/
+cost_model: open-source
+pricing_detail: MIT-licensed open-source standalone binary; free to install and self-host.
+tags:
+  - mcp
+  - data
+  - local
+maturity: alpha
+stack:
+  - rust
 free_tier: true
-free_tier_limits: "MIT-licensed standalone binary is free on macOS, Linux and Windows for x86-64 and ARM64; currently a development preview."
+free_tier_limits: MIT-licensed standalone binary is free on macOS, Linux and Windows for x86-64 and ARM64; currently a development preview.
 self_hostable: true
 open_source: true
-source_url: "https://github.com/posit-dev/mcp-console"
-docs_url: "https://posit-dev.github.io/mcp-console/"
-github_url: "https://github.com/posit-dev/mcp-console"
-alternatives: ["dbhub","mcp-toolbox","e2b"]
-integrates_with: ["claude-code","openai-codex-cli","openai-agents-python"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/posit-dev/mcp-console
+docs_url: https://posit-dev.github.io/mcp-console/
+github_url: https://github.com/posit-dev/mcp-console
+alternatives:
+  - dbhub
+  - mcp-toolbox
+  - e2b
+integrates_with:
+  - claude-code
+  - openai-codex-cli
+  - openai-agents-python
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "watching"
-verdict_rationale: "A promising sandboxed data workbench for agents, but it is a development preview and the default sandbox still permits reading user-readable files."
-status: "active"
-phase: "data-ingestion"
-audience: ["prototype","research"]
-best_when: ["An agent needs to explore a local dataset interactively in R, Python and SQL while keeping objects in memory across calls.","You want code execution constrained by an operating-system sandbox with a configurable read-only default for analysis work."]
-avoid_when: ["You need a stable production interface with compatibility guarantees, because the project labels itself a development preview with changing interfaces.","The agent must never read local files, since the default read-only sandbox still allows reading files your account can read, including readable secrets."]
+verdict: watching
+verdict_rationale: A promising sandboxed data workbench for agents, but it is a development preview and the default sandbox still permits reading user-readable files.
+status: active
+phase: data-ingestion
+audience:
+  - prototype
+  - research
+best_when:
+  - An agent needs to explore a local dataset interactively in R, Python and SQL while keeping objects in memory across calls.
+  - You want code execution constrained by an operating-system sandbox with a configurable read-only default for analysis work.
+avoid_when:
+  - You need a stable production interface with compatibility guarantees, because the project labels itself a development preview with changing interfaces.
+  - The agent must never read local files, since the default read-only sandbox still allows reading files your account can read, including readable secrets.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against docs and independent hands-on review by AI Affer (https://aiaffer.com/2026/12/posit-mcp-console-persistent-sessions-2026, 2026-12-06). GitHub live check 2026-12-25: 91 stars, last commit 2026-12-23, MIT. R/Python/DuckDB share one persistent session; development preview; no install test here."
+enrichment_status: reviewed
+enrichment_notes: 'Verified against docs and independent hands-on review by AI Affer (https://aiaffer.com/2026/12/posit-mcp-console-persistent-sessions-2026, 2026-12-06). GitHub live check 2026-12-25: 91 stars, last commit 2026-12-23, MIT. R/Python/DuckDB share one persistent session; development preview; no install test here.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

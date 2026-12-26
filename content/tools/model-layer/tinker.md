@@ -1,38 +1,56 @@
 ---
-id: "tinker"
-name: "Tinker"
-type: "tool"
-job: ["fine-tuning"]
-description: "Managed fine-tuning and sampling API for open models from Thinking Machines with token-based pricing"
-url: "https://thinkingmachines.ai/tinker/"
-cost_model: "usage-based"
-pricing_detail: "Per-token prefill, cached prefill, sampling and training rates by model; Inkling 2 Mini has a free tier with 64K context and rate limits; checkpoint storage billed separately."
-tags: ["fine-tuning","cloud","training"]
-maturity: "production"
-stack: ["python"]
+id: tinker
+name: Tinker
+type: tool
+job:
+  - fine-tuning
+description: Managed fine-tuning and sampling API for open models from Thinking Machines with token-based pricing
+url: https://thinkingmachines.ai/tinker/
+cost_model: usage-based
+pricing_detail: Per-token prefill, cached prefill, sampling and training rates by model; Inkling 2 Mini has a free tier with 64K context and rate limits; checkpoint storage billed separately.
+tags:
+  - fine-tuning
+  - cloud
+  - training
+maturity: production
+stack:
+  - python
 free_tier: true
-free_tier_limits: "Inkling 2 Mini training and sampling are free with a 64K context limit and rate limits; prepaid accounts must keep a positive balance to use the free tier."
+free_tier_limits: Inkling 2 Mini training and sampling are free with a 64K context limit and rate limits; prepaid accounts must keep a positive balance to use the free tier.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://tinker-docs.thinkingmachines.ai"
+docs_url: https://tinker-docs.thinkingmachines.ai
 github_url: null
-alternatives: ["openpipe-art","axolotl","trl","peft"]
-integrates_with: ["hugging-face-hub","peft","trl"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - openpipe-art
+  - axolotl
+  - trl
+  - peft
+integrates_with:
+  - hugging-face-hub
+  - peft
+  - trl
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Convenient managed LoRA training and sampling for supported models; model catalog limits and token-based training bills make it complementary to self-hosted stacks."
-status: "active"
-phase: "model-layer"
-audience: ["production","research"]
-best_when: ["You want to run post-training and sampling experiments on supported open models without provisioning GPU clusters or writing a distributed training stack.","You prefer a request-style API with per-token prefill, sample and train pricing and a free small-model tier for initial experiments."]
-avoid_when: ["You need to train arbitrary architectures or keep the whole training stack on your own GPUs, because Tinker is a managed API over a supported model catalog.","You require full-parameter training control and custom kernels, since the SDK shown in the docs exposes LoRA training clients rather than a general training framework."]
+verdict: solid-choice
+verdict_rationale: Convenient managed LoRA training and sampling for supported models; model catalog limits and token-based training bills make it complementary to self-hosted stacks.
+status: active
+phase: model-layer
+audience:
+  - production
+  - research
+best_when:
+  - You want to run post-training and sampling experiments on supported open models without provisioning GPU clusters or writing a distributed training stack.
+  - You prefer a request-style API with per-token prefill, sample and train pricing and a free small-model tier for initial experiments.
+avoid_when:
+  - You need to train arbitrary architectures or keep the whole training stack on your own GPUs, because Tinker is a managed API over a supported model catalog.
+  - You require full-parameter training control and custom kernels, since the SDK shown in the docs exposes LoRA training clients rather than a general training framework.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against tinker-docs.thinkingmachines.ai pricing/docs and independent IADecider review (https://iadecider.com/articles/thinking-machines-review, updated 2026-12-24). Prefill/cached prefill/sample/train token rates; 64K free tier for Inkling 2 Mini with limits; MoE active-parameter pricing; checkpoint storage billing. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: Verified against tinker-docs.thinkingmachines.ai pricing/docs and independent IADecider review (https://iadecider.com/articles/thinking-machines-review, updated 2026-12-24). Prefill/cached prefill/sample/train token rates; 64K free tier for Inkling 2 Mini with limits; MoE active-parameter pricing; checkpoint storage billing. No hands-on test.
 corresponding_project_entry: null
 buzz_sources: []
 ---

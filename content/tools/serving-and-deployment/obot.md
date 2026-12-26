@@ -1,38 +1,60 @@
 ---
-id: "obot"
-name: "Obot"
-type: "tool"
-job: ["deployment","orchestration","security-and-guardrails"]
-description: "Open-source platform for governing MCP servers, LLM access, skills and device activity across AI clients"
-url: "https://obot.ai"
-cost_model: "freemium"
-pricing_detail: "MIT self-hosted Community edition is free; hosted Obot Cloud and Enterprise editions are paid, with terms not published in the docs reviewed."
-tags: ["mcp","routing","security"]
-maturity: "production"
-stack: ["go"]
+id: obot
+name: Obot
+type: tool
+job:
+  - deployment
+  - orchestration
+  - security-and-guardrails
+description: Open-source platform for governing MCP servers, LLM access, skills and device activity across AI clients
+url: https://obot.ai
+cost_model: freemium
+pricing_detail: MIT self-hosted Community edition is free; hosted Obot Cloud and Enterprise editions are paid, with terms not published in the docs reviewed.
+tags:
+  - mcp
+  - routing
+  - security
+maturity: production
+stack:
+  - go
 free_tier: true
-free_tier_limits: "Community edition is free to self-host under MIT; hosted Obot Cloud and Enterprise plans are paid."
+free_tier_limits: Community edition is free to self-host under MIT; hosted Obot Cloud and Enterprise plans are paid.
 self_hostable: true
 open_source: true
-source_url: "https://github.com/obot-platform/obot"
-docs_url: "https://docs.obot.ai"
-github_url: "https://github.com/obot-platform/obot"
-alternatives: ["mcp-context-forge","toolhive","truefoundry-mcp-gateway"]
-integrates_with: ["claude-code","openai-codex-cli","cursor","mcp-context-forge"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/obot-platform/obot
+docs_url: https://docs.obot.ai
+github_url: https://github.com/obot-platform/obot
+alternatives:
+  - mcp-context-forge
+  - toolhive
+  - truefoundry-mcp-gateway
+integrates_with:
+  - claude-code
+  - openai-codex-cli
+  - cursor
+  - mcp-context-forge
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Useful when one team must govern MCP servers, LLM routes and client devices together; smaller setups may find the platform overhead unnecessary."
-status: "active"
-phase: "serving-and-deployment"
-audience: ["production"]
-best_when: ["You need a central inventory of approved MCP servers, curated virtual MCP endpoints and shared credentials for several AI clients.","Different teams use different clients and model providers, and you want one self-hosted control plane rather than per-tool configuration."]
-avoid_when: ["You only need a lightweight local MCP proxy for one developer, because Obot adds a server, database and admin surface to operate.","You cannot self-host or buy an enterprise agreement and need only the free tier at large user counts, since paid cloud and enterprise features cover the broader rollout."]
+verdict: solid-choice
+verdict_rationale: Useful when one team must govern MCP servers, LLM routes and client devices together; smaller setups may find the platform overhead unnecessary.
+status: active
+phase: serving-and-deployment
+audience:
+  - production
+best_when:
+  - You need a central inventory of approved MCP servers, curated virtual MCP endpoints and shared credentials for several AI clients.
+  - Different teams use different clients and model providers, and you want one self-hosted control plane rather than per-tool configuration.
+avoid_when:
+  - You only need a lightweight local MCP proxy for one developer, because Obot adds a server, database and admin surface to operate.
+  - You cannot self-host or buy an enterprise agreement and need only the free tier at large user counts, since paid cloud and enterprise features cover the broader rollout.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against docs.obot.ai and independent MCP Gateway ranking (https://mcp-gateway.org/gateways/obot, reviewed 2026-11-11). GitHub live check 2026-12-25: 1,309 stars, last commit 2026-12-23, MIT. MCP/LLM gateway, vMCPs, registries, skills, device management, audit; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against docs.obot.ai and independent MCP Gateway ranking (https://mcp-gateway.org/gateways/obot, reviewed 2026-11-11). GitHub live check 2026-12-25: 1,309 stars, last commit 2026-12-23, MIT. MCP/LLM gateway, vMCPs, registries, skills, device management, audit; no hands-on test.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
 corresponding_project_entry: null
 buzz_sources: []
 ---

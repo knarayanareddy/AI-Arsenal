@@ -1,39 +1,59 @@
 ---
-id: "arize-ax"
-name: "Arize AX"
-type: "tool"
-job: ["evaluation","tracing","monitoring"]
-description: "Managed agent observability and evaluation platform with issue detection, experiments and managed agents"
-url: "https://arize.com/platform/"
-cost_model: "freemium"
-pricing_detail: "AX Free $0 (25k spans/month, 15-day retention, unlimited users/evals); AX Pro $50/mo (50k spans/month, Signal 25 issues/mo); Enterprise custom."
-tags: ["observability","evaluation","agents","tracing"]
-maturity: "production"
-stack: ["polyglot"]
+id: arize-ax
+name: Arize AX
+type: tool
+job:
+  - evaluation
+  - tracing
+  - monitoring
+description: Managed agent observability and evaluation platform with issue detection, experiments and managed agents
+url: https://arize.com/platform/
+cost_model: freemium
+pricing_detail: AX Free $0 (25k spans/month, 15-day retention, unlimited users/evals); AX Pro $50/mo (50k spans/month, Signal 25 issues/mo); Enterprise custom.
+tags:
+  - observability
+  - evaluation
+  - agents
+  - tracing
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "AX Free: 25k spans per month, 15-day retention and unlimited users and evals; AX Pro $50/mo raises span volume and adds Signal issue allowance."
+free_tier_limits: 'AX Free: 25k spans per month, 15-day retention and unlimited users and evals; AX Pro $50/mo raises span volume and adds Signal issue allowance.'
 self_hostable: true
 open_source: false
 source_url: null
-docs_url: "https://arize.com/docs/ax"
+docs_url: https://arize.com/docs/ax
 github_url: null
-alternatives: ["langsmith","langwatch","agentops","laminar"]
-integrates_with: ["openai-agents-python","langchain-tool","litellm"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - langsmith
+  - langwatch
+  - agentops
+  - laminar
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+  - litellm
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Solid managed observability and eval platform for agent teams; heavier than lightweight tracing tools and its advanced features are proprietary."
-status: "active"
-phase: "evaluation-and-observability"
-audience: ["production"]
-best_when: ["You need a managed platform that combines agent tracing, evaluation, experiments and automated issue detection across many agents.","You want agent-as-a-judge evaluation and managed agentic investigation tools without building an eval pipeline in-house."]
-avoid_when: ["You need a fully open-source self-hosted tracing stack from day one, because Arize AX is the managed product and Phoenix is the separate open-source option.","Your team only emits a few thousand spans a month and needs a simple trace viewer, where free tools and lighter dashboards are enough."]
+verdict: solid-choice
+verdict_rationale: Solid managed observability and eval platform for agent teams; heavier than lightweight tracing tools and its advanced features are proprietary.
+status: active
+phase: evaluation-and-observability
+audience:
+  - production
+best_when:
+  - You need a managed platform that combines agent tracing, evaluation, experiments and automated issue detection across many agents.
+  - You want agent-as-a-judge evaluation and managed agentic investigation tools without building an eval pipeline in-house.
+avoid_when:
+  - You need a fully open-source self-hosted tracing stack from day one, because Arize AX is the managed product and Phoenix is the separate open-source option.
+  - Your team only emits a few thousand spans a month and needs a simple trace viewer, where free tools and lighter dashboards are enough.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: arize.com/platform (Signal, Managed Agents, Swarm observability, agentic evaluation, experiments), arize.com/pricing (AX Free and AX Pro $50/mo limits) and arize.com/docs/ax. No hands-on evaluation."
-corresponding_project_entry: "phoenix"
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: arize.com/platform (Signal, Managed Agents, Swarm observability, agentic evaluation, experiments), arize.com/pricing (AX Free and AX Pro $50/mo limits) and arize.com/docs/ax. No hands-on evaluation. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+corresponding_project_entry: phoenix
 buzz_sources: []
 ---
 

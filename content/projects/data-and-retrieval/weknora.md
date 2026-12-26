@@ -1,48 +1,64 @@
 ---
 id: weknora
-name: "WeKnora"
+name: WeKnora
 version_tracked: null
 artifact_type: platform
 category: rag
 subcategory: document-processing
-description: "Tencent open-source LLM knowledge platform for enterprise document understanding, hybrid retrieval, agents, and a maintained wiki"
-github_url: "https://github.com/Tencent/WeKnora"
-license: "MIT"
-primary_language: "Go"
-org_or_maintainer: "Tencent"
-tags: [agents, rag, retrieval, self-hosted, tool-use]
+description: Tencent open-source LLM knowledge platform for enterprise document understanding, hybrid retrieval, agents, and a maintained wiki
+github_url: https://github.com/Tencent/WeKnora
+license: MIT
+primary_language: Go
+org_or_maintainer: Tencent
+tags:
+  - agents
+  - rag
+  - retrieval
+  - self-hosted
+  - tool-use
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 40033
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [general-purpose]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Grounded knowledge platform combining document RAG, multi-step agents, sandboxed skills, and a shared wiki"
+  - Grounded knowledge platform combining document RAG, multi-step agents, sandboxed skills, and a shared wiki
 best_for:
-  - "You need an enterprise-style knowledge base where RAG lookup, agent tasks, and an organized wiki work over the same documents"
-  - "You want skills and MCP tools to run in session-persistent Docker, E2B, or Cube sandboxes with a terminal and browser beside the chat"
-  - "You are evaluating a self-hosted Tencent-backed RAG platform with Docker Compose and Kubernetes deployment options"
+  - You need an enterprise-style knowledge base where RAG lookup, agent tasks, and an organized wiki work over the same documents
+  - You want skills and MCP tools to run in session-persistent Docker, E2B, or Cube sandboxes with a terminal and browser beside the chat
+  - You are evaluating a self-hosted Tencent-backed RAG platform with Docker Compose and Kubernetes deployment options
 avoid_if:
-  - "You need a small library embedded in an application; WeKnora is a full platform with database, model, and deployment infrastructure"
-  - "You cannot run a multi-service stack or cannot comply with the repository's licence and third-party component terms"
-  - "You want a managed zero-ops knowledge product; this repository requires self-hosting and model configuration"
+  - You need a small library embedded in an application; WeKnora is a full platform with database, model, and deployment infrastructure
+  - You cannot run a multi-service stack or cannot comply with the repository's licence and third-party component terms
+  - You want a managed zero-ops knowledge product; this repository requires self-hosting and model configuration
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [openkb, openviking]
+alternatives:
+  - openkb
+  - openviking
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified against official GitHub repository/docs and independent WeKnora review (https://andrew.ooo/posts/weknora-tencent-open-source-rag-wiki-platform-review, 2026-09-17) on 2026-12-25; no hands-on run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent WeKnora review (https://andrew.ooo/posts/weknora-tencent-open-source-rag-wiki-platform-review, 2026-09-17) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

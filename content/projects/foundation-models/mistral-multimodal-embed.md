@@ -1,48 +1,64 @@
 ---
 id: mistral-multimodal-embed
-name: "Mistral Multimodal Embed (Clipstral)"
+name: Mistral Multimodal Embed (Clipstral)
 version_tracked: null
 artifact_type: model
 category: multimodal
 subcategory: open-source-models
-description: "Open-weight 1.24B dual encoder that embeds images, videos, and multilingual text into one shared 1024-dimensional space"
-github_url: "https://github.com/mistral/mistral-multimodal-embed"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "Mistral AI"
-tags: [embeddings, multimodal, vision, retrieval]
+description: Open-weight 1.24B dual encoder that embeds images, videos, and multilingual text into one shared 1024-dimensional space
+github_url: https://github.com/mistral/mistral-multimodal-embed
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: Mistral AI
+tags:
+  - embeddings
+  - multimodal
+  - vision
+  - retrieval
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 58
 trending_score: 0
-last_commit: "2026-12-01"
+last_commit: '2026-12-01'
 docs_url: null
 demo_url: null
-paper_url: "https://arxiv.org/abs/2611.40240"
+paper_url: https://arxiv.org/abs/2611.40240
 paper_id: null
 phase: foundation-model
-domain: [multimodal, vision, language]
-relation_to_stack: [build-on-top, study-and-reference]
-health_signals: [actively-maintained, org-backed]
+domain:
+  - multimodal
+  - vision
+  - language
+relation_to_stack:
+  - build-on-top
+  - study-and-reference
+health_signals:
+  - actively-maintained
+  - org-backed
 ecosystem_role:
-  - "Open dual encoder for joint image, video, and multilingual text embeddings supporting cross-modal search and deduplication"
+  - Open dual encoder for joint image, video, and multilingual text embeddings supporting cross-modal search and deduplication
 best_for:
-  - "You need text-to-image, text-to-video, image-to-image, or video-to-text retrieval in one shared embedding space"
-  - "You want a compact 1.24B open-weight encoder that processes native image resolutions and aspect ratios without heavy preprocessing"
-  - "You need a model for dataset curation such as deduplication, filtering, and zero-shot visual classification"
+  - You need text-to-image, text-to-video, image-to-image, or video-to-text retrieval in one shared embedding space
+  - You want a compact 1.24B open-weight encoder that processes native image resolutions and aspect ratios without heavy preprocessing
+  - You need a model for dataset curation such as deduplication, filtering, and zero-shot visual classification
 avoid_if:
-  - "You need a generative multimodal model; this is a dual encoder that produces embeddings, not answers or images"
-  - "You cannot run or fine-tune a 1.24B vision-language model, or your task needs only text embeddings"
-  - "You need a widely adopted community checkpoint with extensive tooling; the repository is new and has a small public star count"
+  - You need a generative multimodal model; this is a dual encoder that produces embeddings, not answers or images
+  - You cannot run or fine-tune a 1.24B vision-language model, or your task needs only text embeddings
+  - You need a widely adopted community checkpoint with extensive tooling; the repository is new and has a small public star count
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [clip, bge-embeddings]
+alternatives:
+  - clip
+  - bge-embeddings
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified against official GitHub repository/docs and independent analysis of Mistral Multimodal Embed (https://saiteja.ai/blog/introducing-mistral-multimodal-embed, 2026-12-01) on 2026-12-25; no hands-on run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and independent analysis of Mistral Multimodal Embed (https://saiteja.ai/blog/introducing-mistral-multimodal-embed, 2026-12-01) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

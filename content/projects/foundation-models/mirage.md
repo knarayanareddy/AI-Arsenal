@@ -1,48 +1,64 @@
 ---
 id: mirage
-name: "MIRAGE"
+name: MIRAGE
 version_tracked: null
 artifact_type: model
 category: multimodal
 subcategory: open-source-models
-description: "Family of streaming video models that decide on every frame whether to reply or stay silent"
-github_url: "https://github.com/kyutai-labs/mirage"
-license: "MIT"
-primary_language: "Python"
-org_or_maintainer: "Kyutai"
-tags: [multimodal, vision, streaming, research, voice]
+description: Family of streaming video models that decide on every frame whether to reply or stay silent
+github_url: https://github.com/kyutai-labs/mirage
+license: MIT
+primary_language: Python
+org_or_maintainer: Kyutai
+tags:
+  - multimodal
+  - vision
+  - streaming
+  - research
+  - voice
 maturity: experimental
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 25
 trending_score: 0
-last_commit: "2026-12-08"
-docs_url: "https://kyutai.org/mirage"
-demo_url: "https://mirage.kyutai.org"
-paper_url: "https://arxiv.org/abs/2612.11602"
+last_commit: '2026-12-08'
+docs_url: https://kyutai.org/mirage
+demo_url: https://mirage.kyutai.org
+paper_url: https://arxiv.org/abs/2612.11602
 paper_id: null
 phase: foundation-model
-domain: [vision, multimodal]
-relation_to_stack: [study-and-reference, build-on-top]
-health_signals: [actively-maintained, org-backed, research-origin]
+domain:
+  - vision
+  - multimodal
+relation_to_stack:
+  - study-and-reference
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - research-origin
 ecosystem_role:
-  - "Open streaming video assistant family whose models choose per frame whether to speak and can recall earlier visual events"
+  - Open streaming video assistant family whose models choose per frame whether to speak and can recall earlier visual events
 best_for:
-  - "You are researching proactive streaming video assistants that watch a live feed and decide when to speak instead of waiting for a question"
-  - "You need open models from 0.8B to 9B with training code, synthetic data pipelines, and an evaluation protocol"
-  - "You want to reproduce or extend a frame-by-frame multimodal interaction design with a live stream"
+  - You are researching proactive streaming video assistants that watch a live feed and decide when to speak instead of waiting for a question
+  - You need open models from 0.8B to 9B with training code, synthetic data pipelines, and an evaluation protocol
+  - You want to reproduce or extend a frame-by-frame multimodal interaction design with a live stream
 avoid_if:
-  - "You need a mature production video API with a support contract; this is a very new research release"
-  - "Your hardware cannot run a 0.8B-9B video model with low-latency frame processing"
-  - "You need high-resolution frame-by-frame analysis; MIRAGE processes roughly one frame per second"
+  - You need a mature production video API with a support contract; this is a very new research release
+  - Your hardware cannot run a 0.8B-9B video model with low-latency frame processing
+  - You need high-resolution frame-by-frame analysis; MIRAGE processes roughly one frame per second
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [moss-vl]
+alternatives:
+  - moss-vl
 integrates_with: []
 corresponding_tool_entry: null
-enrichment_status: draft
-enrichment_notes: "Verified against official GitHub repository/docs and GPUJournal report on Kyutai MIRAGE (https://gpujournal.ai/story/kyutai-mirage-dec-8, 2026-12-08) on 2026-12-25; no hands-on run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against official GitHub repository/docs and GPUJournal report on Kyutai MIRAGE (https://gpujournal.ai/story/kyutai-mirage-dec-8, 2026-12-08) on 2026-12-25; no hands-on run.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

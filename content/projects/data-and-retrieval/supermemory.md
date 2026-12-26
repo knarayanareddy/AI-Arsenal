@@ -1,48 +1,63 @@
 ---
 id: supermemory
-name: "Supermemory"
+name: Supermemory
 version_tracked: null
 artifact_type: platform
 category: rag
 subcategory: advanced-rag
-description: "Memory and context engine with user profiles, connectors, and search modes, offered as a hosted API and open-source stack"
-github_url: "https://github.com/supermemoryai/supermemory"
-license: "MIT"
-primary_language: "TypeScript"
-org_or_maintainer: "Supermemory"
-tags: [agents, memory, retrieval, embeddings, cloud, self-hosted]
+description: Memory and context engine with user profiles, connectors, and search modes, offered as a hosted API and open-source stack
+github_url: https://github.com/supermemoryai/supermemory
+license: MIT
+primary_language: TypeScript
+org_or_maintainer: Supermemory
+tags:
+  - agents
+  - memory
+  - retrieval
+  - embeddings
+  - cloud
+  - self-hosted
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 32319
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: data-and-retrieval
-domain: [general-purpose]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed, community-driven]
+domain:
+  - general-purpose
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - org-backed
+  - community-driven
 ecosystem_role:
-  - "Memory and context engine that combines stored user memory, search modes, profiles, and connectors behind an API and SDKs"
+  - Memory and context engine that combines stored user memory, search modes, profiles, and connectors behind an API and SDKs
 best_for:
-  - "You want a drop-in memory and context API with TypeScript and Python SDKs, plugins, and an MCP option for assistant products"
-  - "You need user profiles and configurable search modes alongside long-term memory rather than a bare vector store"
-  - "You are evaluating hosted memory versus running a local or self-hosted instance from the open repository"
+  - You want a drop-in memory and context API with TypeScript and Python SDKs, plugins, and an MCP option for assistant products
+  - You need user profiles and configurable search modes alongside long-term memory rather than a bare vector store
+  - You are evaluating hosted memory versus running a local or self-hosted instance from the open repository
 avoid_if:
-  - "You need a small embedded library with no service dependency; this is a full platform with API, database, and connector surfaces"
-  - "You require data to stay on infrastructure you control and cannot self-host; the hosted service is the default in many quickstarts"
-  - "You depend on legacy v3 or v4 API routes or containerTag; the README says those shut down on December 31, 2026"
+  - You need a small embedded library with no service dependency; this is a full platform with API, database, and connector surfaces
+  - You require data to stay on infrastructure you control and cannot self-host; the hosted service is the default in many quickstarts
+  - You depend on legacy v3 or v4 API routes or containerTag; the README says those shut down on December 31, 2026
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [hindsight, mem-os, claude-mem]
+alternatives:
+  - hindsight
+  - mem-os
+  - claude-mem
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (32,319), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. SDK, plugin, local, connector, and legacy-route claims come from the README; no memory benchmark or deployment was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (32,319), licence (MIT) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. SDK, plugin, local, connector, and legacy-route claims come from the README; no memory benchmark or deployment was run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

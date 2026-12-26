@@ -1,38 +1,58 @@
 ---
-id: "truefoundry-mcp-gateway"
-name: "TrueFoundry MCP Gateway"
-type: "tool"
-job: ["deployment","production-serving","security-and-guardrails"]
-description: "Managed or self-hosted enterprise MCP gateway with IdP federation, per-server RBAC and audit logging"
-url: "https://www.truefoundry.com/mcp-gateway"
-cost_model: "freemium"
-pricing_detail: "Free plan for up to 3 users (10K requests and tool calls per user/month; 5 MCP servers); Pro $25/user/month with unlimited seats, governance and SSO; Enterprise annual contract custom."
-tags: ["mcp","routing","cloud","security"]
-maturity: "production"
-stack: ["polyglot"]
+id: truefoundry-mcp-gateway
+name: TrueFoundry MCP Gateway
+type: tool
+job:
+  - deployment
+  - production-serving
+  - security-and-guardrails
+description: Managed or self-hosted enterprise MCP gateway with IdP federation, per-server RBAC and audit logging
+url: https://www.truefoundry.com/mcp-gateway
+cost_model: freemium
+pricing_detail: Free plan for up to 3 users (10K requests and tool calls per user/month; 5 MCP servers); Pro $25/user/month with unlimited seats, governance and SSO; Enterprise annual contract custom.
+tags:
+  - mcp
+  - routing
+  - cloud
+  - security
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Free plan covers up to 3 users with 10K requests and tool calls per user per month and up to 5 MCP servers."
+free_tier_limits: Free plan covers up to 3 users with 10K requests and tool calls per user per month and up to 5 MCP servers.
 self_hostable: true
 open_source: false
 source_url: null
-docs_url: "https://docs.truefoundry.com"
+docs_url: https://docs.truefoundry.com
 github_url: null
-alternatives: ["mcp-context-forge","litellm","portkey","ai-gateway"]
-integrates_with: ["litellm","portkey","openai-agents-python"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - mcp-context-forge
+  - litellm
+  - portkey
+  - ai-gateway
+integrates_with:
+  - litellm
+  - portkey
+  - openai-agents-python
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Fits enterprises that need MCP and LLM governance in one control plane; teams without identity and RBAC requirements can use a lighter gateway."
-status: "active"
-phase: "serving-and-deployment"
-audience: ["production"]
-best_when: ["You must connect agents to internal and external MCP servers with Okta or Azure AD federation, per-server RBAC and audit records.","Your platform already routes LLM traffic through TrueFoundry and you want MCP tool access governed by the same control plane."]
-avoid_when: ["You want a small free self-hosted gateway with no commercial control plane, because advanced governance and air-gapped deployment sit in the enterprise offering.","Your agents only need one or two public MCP servers and no SSO integration, where the identity and registry setup costs more than direct config."]
+verdict: solid-choice
+verdict_rationale: Fits enterprises that need MCP and LLM governance in one control plane; teams without identity and RBAC requirements can use a lighter gateway.
+status: active
+phase: serving-and-deployment
+audience:
+  - production
+best_when:
+  - You must connect agents to internal and external MCP servers with Okta or Azure AD federation, per-server RBAC and audit records.
+  - Your platform already routes LLM traffic through TrueFoundry and you want MCP tool access governed by the same control plane.
+avoid_when:
+  - You want a small free self-hosted gateway with no commercial control plane, because advanced governance and air-gapped deployment sit in the enterprise offering.
+  - Your agents only need one or two public MCP servers and no SSO integration, where the identity and registry setup costs more than direct config.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against TrueFoundry docs/pricing and independent MCP Gateway review (https://mcp-gateway.org/gateways/truefoundry-mcp-gateway, reviewed 2026-11-11). IdP federation, RBAC, discovery, audit, air-gapped; Free up to 3 users/10K requests per user per month/5 MCP servers; Pro $25/user/mo; Enterprise custom. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: Verified against TrueFoundry docs/pricing and independent MCP Gateway review (https://mcp-gateway.org/gateways/truefoundry-mcp-gateway, reviewed 2026-11-11). IdP federation, RBAC, discovery, audit, air-gapped; Free up to 3 users/10K requests per user per month/5 MCP servers; Pro $25/user/mo; Enterprise custom. No hands-on test.
 corresponding_project_entry: null
 buzz_sources: []
 ---

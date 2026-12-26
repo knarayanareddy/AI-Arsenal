@@ -1,38 +1,59 @@
 ---
-id: "judgeval"
-name: "Judgment"
-type: "tool"
-job: ["evaluation","tracing","monitoring"]
-description: "Monitoring and evaluation platform for long-horizon agents with trace search and offline testing"
-url: "https://judgmentlabs.ai"
-cost_model: "freemium"
-pricing_detail: "Beginner $0/mo with $50 monthly credits (1 GB ingest and 10k evals/mo free); Pro $250/mo (50 GB, 50k evals, 180-day retention); Enterprise custom."
-tags: ["agents","observability","evaluation"]
-maturity: "production"
-stack: ["python","typescript"]
+id: judgeval
+name: Judgment
+type: tool
+job:
+  - evaluation
+  - tracing
+  - monitoring
+description: Monitoring and evaluation platform for long-horizon agents with trace search and offline testing
+url: https://judgmentlabs.ai
+cost_model: freemium
+pricing_detail: Beginner $0/mo with $50 monthly credits (1 GB ingest and 10k evals/mo free); Pro $250/mo (50 GB, 50k evals, 180-day retention); Enterprise custom.
+tags:
+  - agents
+  - observability
+  - evaluation
+maturity: production
+stack:
+  - python
+  - typescript
 free_tier: true
-free_tier_limits: "Beginner plan is $0/mo with $50 in monthly credits after the first month; includes 1 GB trace ingest and 10,000 evaluator runs per month, with overage billed from credits."
+free_tier_limits: Beginner plan is $0/mo with $50 in monthly credits after the first month; includes 1 GB trace ingest and 10,000 evaluator runs per month, with overage billed from credits.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.judgmentlabs.ai"
+docs_url: https://docs.judgmentlabs.ai
 github_url: null
-alternatives: ["langwatch","arize-ax","confident-ai","agentops"]
-integrates_with: ["openai-agents-python","langchain-tool","litellm"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - langwatch
+  - arize-ax
+  - confident-ai
+  - agentops
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+  - litellm
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Designed for long-horizon agent traces and offline fixes; credits, ingest costs and 14-day free retention require active cost management."
-status: "active"
-phase: "evaluation-and-observability"
-audience: ["production","prototype"]
-best_when: ["You operate long-horizon agents whose multi-step traces are too large or expensive for simple logging tools.","You want to search trace content, surface recurring failures and test candidate fixes offline before deployment."]
-avoid_when: ["You need a free plan with long retention for production traces, since the Beginner tier keeps data for 14 days and bills ingest beyond 1 GB.","Your needs are basic latency and token dashboards rather than agent trace search and failure investigations."]
+verdict: solid-choice
+verdict_rationale: Designed for long-horizon agent traces and offline fixes; credits, ingest costs and 14-day free retention require active cost management.
+status: active
+phase: evaluation-and-observability
+audience:
+  - production
+  - prototype
+best_when:
+  - You operate long-horizon agents whose multi-step traces are too large or expensive for simple logging tools.
+  - You want to search trace content, surface recurring failures and test candidate fixes offline before deployment.
+avoid_when:
+  - You need a free plan with long retention for production traces, since the Beginner tier keeps data for 14 days and bills ingest beyond 1 GB.
+  - Your needs are basic latency and token dashboards rather than agent trace search and failure investigations.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: judgmentlabs.ai and judgmentlabs.ai/pricing (Beginner $0 with credits, Pro $250/mo, ingest and evaluator run rates, retention) and docs.judgmentlabs.ai. No hands-on trace run."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: judgmentlabs.ai and judgmentlabs.ai/pricing (Beginner $0 with credits, Pro $250/mo, ingest and evaluator run rates, retention) and docs.judgmentlabs.ai. No hands-on trace run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

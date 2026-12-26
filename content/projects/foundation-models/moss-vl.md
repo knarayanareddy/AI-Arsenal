@@ -1,48 +1,60 @@
 ---
 id: moss-vl
-name: "MOSS-VL"
+name: MOSS-VL
 version_tracked: null
 artifact_type: model
 category: multimodal
 subcategory: open-source-models
-description: "Open-weight 11B model series for long-form and real-time video understanding built on a unified cross-attention architecture"
-github_url: "https://github.com/OpenMOSS/MOSS-VL"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "OpenMOSS"
-tags: [llm, multimodal, vision, streaming, inference]
+description: Open-weight 11B model series for long-form and real-time video understanding built on a unified cross-attention architecture
+github_url: https://github.com/OpenMOSS/MOSS-VL
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: OpenMOSS
+tags:
+  - llm
+  - multimodal
+  - vision
+  - streaming
+  - inference
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 877
 trending_score: 0
-last_commit: "2026-12-03"
+last_commit: '2026-12-03'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: foundation-model
-domain: [vision, multimodal]
-relation_to_stack: [study-and-reference, build-on-top]
-health_signals: [actively-maintained, org-backed, research-origin]
+domain:
+  - vision
+  - multimodal
+relation_to_stack:
+  - study-and-reference
+  - build-on-top
+health_signals:
+  - actively-maintained
+  - org-backed
+  - research-origin
 ecosystem_role:
-  - "Open 11B video-understanding family with Realtime, Instruct, and Base variants sharing a cross-attention architecture"
+  - Open 11B video-understanding family with Realtime, Instruct, and Base variants sharing a cross-attention architecture
 best_for:
-  - "You need an open-weight model that watches a continuous video stream and can answer in real time while new frames arrive"
-  - "You want to compare long-video understanding against real-time streaming behavior across Realtime, Instruct, and Base checkpoints"
-  - "You are building a video assistant and need weights, inference code, and fine-tuning guidance under a permissive licence"
+  - You need an open-weight model that watches a continuous video stream and can answer in real time while new frames arrive
+  - You want to compare long-video understanding against real-time streaming behavior across Realtime, Instruct, and Base checkpoints
+  - You are building a video assistant and need weights, inference code, and fine-tuning guidance under a permissive licence
 avoid_if:
-  - "You need a small model that runs comfortably on a laptop; the 11B series and streaming video workload require a serious GPU"
-  - "You need general audio-visual dialogue or generation; this series targets video understanding and time-grounded answering"
-  - "You require a long-stable production API; this is a research model release whose code and checkpoints track papers"
+  - You need a small model that runs comfortably on a laptop; the 11B series and streaming video workload require a serious GPU
+  - You need general audio-visual dialogue or generation; this series targets video understanding and time-grounded answering
+  - You require a long-stable production API; this is a research model release whose code and checkpoints track papers
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (877), licence (Apache-2.0) and last commit (2026-12-03) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Model variants, 11B size, 256K context, cross-attention, and streaming claims come from the README; no checkpoint was run."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (877), licence (Apache-2.0) and last commit (2026-12-03) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Model variants, 11B size, 256K context, cross-attention, and streaming claims come from the README; no checkpoint was run. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

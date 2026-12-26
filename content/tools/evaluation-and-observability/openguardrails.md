@@ -1,38 +1,58 @@
 ---
-id: "openguardrails"
-name: "OpenGuardrails"
-type: "tool"
-job: ["security-and-guardrails","evaluation"]
-description: "Open-source guardrail gateway with permissions, sandboxes and an optional hosted policy judge model"
-url: "https://openguardrails.com"
-cost_model: "freemium"
-pricing_detail: "Open-source Apache-2.0 gateway free to self-host; hosted model judge Pro $20/mo, Max $100-$200/mo; AIRS enterprise platform from $1,000/mo."
-tags: ["guardrails","security","self-hosted","agents"]
-maturity: "beta"
-stack: ["polyglot"]
+id: openguardrails
+name: OpenGuardrails
+type: tool
+job:
+  - security-and-guardrails
+  - evaluation
+description: Open-source guardrail gateway with permissions, sandboxes and an optional hosted policy judge model
+url: https://openguardrails.com
+cost_model: freemium
+pricing_detail: Open-source Apache-2.0 gateway free to self-host; hosted model judge Pro $20/mo, Max $100-$200/mo; AIRS enterprise platform from $1,000/mo.
+tags:
+  - guardrails
+  - security
+  - self-hosted
+  - agents
+maturity: beta
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Local open-source gateway and policy rules are free; Pro $20/mo and Max $100-$200/mo add hosted model-judge quota; AIRS starts at $1,000/mo."
+free_tier_limits: Local open-source gateway and policy rules are free; Pro $20/mo and Max $100-$200/mo add hosted model-judge quota; AIRS starts at $1,000/mo.
 self_hostable: true
 open_source: true
 source_url: null
 docs_url: null
 github_url: null
-alternatives: ["llm-guard","nemo-guardrails","guardrails-ai","rebuff"]
-integrates_with: ["litellm","vllm-tool","portkey"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - llm-guard
+  - nemo-guardrails
+  - guardrails-ai
+  - rebuff
+integrates_with:
+  - litellm
+  - vllm-tool
+  - portkey
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Open-source core is attractive for local guardrails; hosted pricing and a young product mean pilot on one policy set before broad rollout."
-status: "active"
-phase: "evaluation-and-observability"
-audience: ["prototype","production"]
-best_when: ["You want guardrail rules and a gateway you can run locally or inspect under Apache-2.0 rather than a closed hosted filter.","You need contextual policy checks that can combine deterministic rules with an optional model judge."]
-avoid_when: ["You need a mature vendor with a long support history and public case studies, because OpenGuardrails is a newer product with limited public references.","You want free hosted model judging at volume, since the hosted judge plans charge monthly and AIRS starts at $1,000/month."]
+verdict: solid-choice
+verdict_rationale: Open-source core is attractive for local guardrails; hosted pricing and a young product mean pilot on one policy set before broad rollout.
+status: active
+phase: evaluation-and-observability
+audience:
+  - prototype
+  - production
+best_when:
+  - You want guardrail rules and a gateway you can run locally or inspect under Apache-2.0 rather than a closed hosted filter.
+  - You need contextual policy checks that can combine deterministic rules with an optional model judge.
+avoid_when:
+  - You need a mature vendor with a long support history and public case studies, because OpenGuardrails is a newer product with limited public references.
+  - You want free hosted model judging at volume, since the hosted judge plans charge monthly and AIRS starts at $1,000/month.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against openguardrails.com/pricing and independent Help Net Security coverage (https://www.helpnetsecurity.com/2025/11/06/openguardrails-open-source-make-ai-safer, 2025-11-06). Apache-2.0 gateway; local open-source rules; Ngila judge for contextual policy; Pro $20/mo, Max $100/$200/mo; AIRS from $1,000/mo. No hands-on test."
+enrichment_status: reviewed
+enrichment_notes: Verified against openguardrails.com/pricing and independent Help Net Security coverage (https://www.helpnetsecurity.com/2025/11/06/openguardrails-open-source-make-ai-safer, 2025-11-06). Apache-2.0 gateway; local open-source rules; Ngila judge for contextual policy; Pro $20/mo, Max $100/$200/mo; AIRS from $1,000/mo. No hands-on test.
 corresponding_project_entry: null
 buzz_sources: []
 ---

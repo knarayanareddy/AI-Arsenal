@@ -1,48 +1,63 @@
 ---
 id: agent-s
-name: "Agent S"
+name: Agent S
 version_tracked: null
 artifact_type: framework
 category: agents
 subcategory: browser-agents
-description: "Open-source computer-use agent framework that operates desktop and web apps, with a private on-device model mode"
-github_url: "https://github.com/simular-ai/Agent-S"
-license: "Apache-2.0"
-primary_language: "Python"
-org_or_maintainer: "Simular"
-tags: [agents, tool-use, vision, planning, local]
+description: Open-source computer-use agent framework that operates desktop and web apps, with a private on-device model mode
+github_url: https://github.com/simular-ai/Agent-S
+license: Apache-2.0
+primary_language: Python
+org_or_maintainer: Simular
+tags:
+  - agents
+  - tool-use
+  - vision
+  - planning
+  - local
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 13339
 trending_score: 0
-last_commit: "2026-12-25"
+last_commit: '2026-12-25'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [vision, general-purpose]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, community-driven, research-origin]
+domain:
+  - vision
+  - general-purpose
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - community-driven
+  - research-origin
 ecosystem_role:
-  - "Computer-use agent framework for desktop and web GUIs with pluggable models and an on-device sandbox option"
+  - Computer-use agent framework for desktop and web GUIs with pluggable models and an on-device sandbox option
 best_for:
-  - "You need an open agent loop that clicks, types, and scrolls across macOS, Windows, or Linux applications rather than only calling APIs"
-  - "You want to run the agent and a local model on the same Apple Silicon machine for privacy-sensitive desktop tasks"
-  - "You are comparing computer-use agent designs and want a Python framework with published OSWorld-style evaluation history"
+  - You need an open agent loop that clicks, types, and scrolls across macOS, Windows, or Linux applications rather than only calling APIs
+  - You want to run the agent and a local model on the same Apple Silicon machine for privacy-sensitive desktop tasks
+  - You are comparing computer-use agent designs and want a Python framework with published OSWorld-style evaluation history
 avoid_if:
-  - "A deterministic accessibility-tree or browser MCP tool can finish the task without screenshots; pixel-level computer use is slower and more brittle"
-  - "You need a support contract or stable long-term API; this is a research-derived project with frequent updates and a large surface of application-specific behavior"
-  - "Your target environment has no GUI session or cannot grant screen and input permissions"
+  - A deterministic accessibility-tree or browser MCP tool can finish the task without screenshots; pixel-level computer use is slower and more brittle
+  - You need a support contract or stable long-term API; this is a research-derived project with frequent updates and a large surface of application-specific behavior
+  - Your target environment has no GUI session or cannot grant screen and input permissions
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [browser-use, agent-desktop, freefall]
+alternatives:
+  - browser-use
+  - agent-desktop
+  - freefall
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (13,339), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. OSWorld and local-sandbox claims come from the README; no hands-on run was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (13,339), licence (Apache-2.0) and last commit (2026-12-25) were read from the GitHub repository page and commits Atom feed on 2026-12-25. OSWorld and local-sandbox claims come from the README; no hands-on run was performed. Still draft: weak third-party citation removed in the 2026-12-26 audit.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

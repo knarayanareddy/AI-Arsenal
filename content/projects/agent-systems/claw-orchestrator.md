@@ -1,48 +1,62 @@
 ---
 id: claw-orchestrator
-name: "Claw Orchestrator"
+name: Claw Orchestrator
 version_tracked: null
 artifact_type: framework
 category: agents
 subcategory: multi-agent
-description: "Unified runtime that runs coding-agent CLIs and remote agents as persistent sessions behind one API with shared checks and cost logs"
-github_url: "https://github.com/Enderfga/claw-orchestrator"
-license: "MIT"
-primary_language: "TypeScript"
-org_or_maintainer: "Enderfga"
-tags: [agents, orchestration, mcp, stateful, routing]
+description: Unified runtime that runs coding-agent CLIs and remote agents as persistent sessions behind one API with shared checks and cost logs
+github_url: https://github.com/Enderfga/claw-orchestrator
+license: MIT
+primary_language: TypeScript
+org_or_maintainer: Enderfga
+tags:
+  - agents
+  - orchestration
+  - mcp
+  - stateful
+  - routing
 maturity: beta
-cost_model: "open-source"
+cost_model: open-source
 github_stars: 679
 trending_score: 0
-last_commit: "2026-12-24"
+last_commit: '2026-12-24'
 docs_url: null
 demo_url: null
 paper_url: null
 paper_id: null
 phase: agent-system
-domain: [general-purpose, reasoning]
-relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, community-driven]
+domain:
+  - general-purpose
+  - reasoning
+relation_to_stack:
+  - build-on-top
+  - deploy-as-is
+health_signals:
+  - actively-maintained
+  - community-driven
 ecosystem_role:
-  - "Multi-engine coding-agent runtime that exposes CLI agents and ACP/A2A peers as API sessions with shared completion checks"
+  - Multi-engine coding-agent runtime that exposes CLI agents and ACP/A2A peers as API sessions with shared completion checks
 best_for:
-  - "You want Claude Code, Codex, Cursor, OpenCode, ACP agents, and remote A2A agents behind one API and one task lifecycle"
-  - "You need cross-engine handoff when one agent or provider hits a usage limit, without restarting the whole task"
-  - "You want each run to pass checks the agent did not write and to record model, token, cost, and CLI version per turn"
+  - You want Claude Code, Codex, Cursor, OpenCode, ACP agents, and remote A2A agents behind one API and one task lifecycle
+  - You need cross-engine handoff when one agent or provider hits a usage limit, without restarting the whole task
+  - You want each run to pass checks the agent did not write and to record model, token, cost, and CLI version per turn
 avoid_if:
-  - "You need a mature, widely adopted runtime with a long support history; this project is young and moving quickly"
-  - "Your task only needs one agent CLI in one terminal and no shared API or cross-engine handoff"
-  - "You cannot give the orchestrator access to multiple agent CLI credentials and remote agent endpoints"
+  - You need a mature, widely adopted runtime with a long support history; this project is young and moving quickly
+  - Your task only needs one agent CLI in one terminal and no shared API or cross-engine handoff
+  - You cannot give the orchestrator access to multiple agent CLI credentials and remote agent endpoints
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [orchestrator-ao, t3-code, agensh]
+alternatives:
+  - orchestrator-ao
+  - t3-code
+  - agensh
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: draft
-enrichment_notes: "Stars (679), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Engine compatibility, API, and check-gate claims come from the README; no run was performed."
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
+enrichment_notes: 'Stars (679), licence (MIT) and last commit (2026-12-24) were read from the GitHub repository page and commits Atom feed on 2026-12-25. Engine compatibility, API, and check-gate claims come from the README; no run was performed. Still draft: no completed third-party review recorded.'
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
 added_by: repo-maintainer
 reviewed_by: null
 buzz_sources: []

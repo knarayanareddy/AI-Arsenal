@@ -1,38 +1,57 @@
 ---
-id: "docker-mcp-gateway"
-name: "Docker MCP Gateway"
-type: "tool"
-job: ["deployment","production-serving"]
-description: "Docker CLI and proxy that runs MCP servers in isolated containers with shared credentials and profiles"
-url: "https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/"
-cost_model: "open-source"
-pricing_detail: "Open-source gateway and CLI are free; the Docker AI Governance gateway is an invite-only commercial offering."
-tags: ["mcp","docker","routing","local"]
-maturity: "production"
-stack: ["go"]
+id: docker-mcp-gateway
+name: Docker MCP Gateway
+type: tool
+job:
+  - deployment
+  - production-serving
+description: Docker CLI and proxy that runs MCP servers in isolated containers with shared credentials and profiles
+url: https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/
+cost_model: open-source
+pricing_detail: Open-source gateway and CLI are free; the Docker AI Governance gateway is an invite-only commercial offering.
+tags:
+  - mcp
+  - docker
+  - routing
+  - local
+maturity: production
+stack:
+  - go
 free_tier: true
-free_tier_limits: "Open-source gateway and Docker MCP Toolkit are free to use locally; Docker AI Governance is invite-only."
+free_tier_limits: Open-source gateway and Docker MCP Toolkit are free to use locally; Docker AI Governance is invite-only.
 self_hostable: true
 open_source: true
-source_url: "https://github.com/docker/mcp-gateway"
-docs_url: "https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/"
-github_url: "https://github.com/docker/mcp-gateway"
-alternatives: ["toolhive","mcp-context-forge","mcp-toolbox"]
-integrates_with: ["claude-code","cursor","mcp-toolbox"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/docker/mcp-gateway
+docs_url: https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/
+github_url: https://github.com/docker/mcp-gateway
+alternatives:
+  - toolhive
+  - mcp-context-forge
+  - mcp-toolbox
+integrates_with:
+  - claude-code
+  - cursor
+  - mcp-toolbox
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "recommended"
-verdict_rationale: "Good default for Docker users who want MCP servers isolated as containers with central credentials, profiles and lifecycle control."
-status: "archived"
-phase: "serving-and-deployment"
-audience: ["prototype","production"]
-best_when: ["Your team already runs Docker Desktop or the Docker daemon and wants MCP servers started on demand as constrained containers.","You need per-project profiles that expose different tool sets and credentials to different AI clients without editing each client configuration by hand."]
-avoid_when: ["You need a multi-tenant hosted gateway with no local Docker dependency, because this gateway is built around the Docker runtime and local profiles.","You cannot grant access to the Docker socket or manage container images on developer machines, since container lifecycle is the isolation boundary."]
+verdict: recommended
+verdict_rationale: Good default for Docker users who want MCP servers isolated as containers with central credentials, profiles and lifecycle control.
+status: archived
+phase: serving-and-deployment
+audience:
+  - prototype
+  - production
+best_when:
+  - Your team already runs Docker Desktop or the Docker daemon and wants MCP servers started on demand as constrained containers.
+  - You need per-project profiles that expose different tool sets and credentials to different AI clients without editing each client configuration by hand.
+avoid_when:
+  - You need a multi-tenant hosted gateway with no local Docker dependency, because this gateway is built around the Docker runtime and local profiles.
+  - You cannot grant access to the Docker socket or manage container images on developer machines, since container lifecycle is the isolation boundary.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against Docker docs and independent Geekflare review (https://geekflare.com/open-source/docker-mcp-gateway, updated 2026-12-15). GitHub live check 2026-12-25: public archive, 1,673 stars, last commit 2026-11-19, MIT. Container isolation, profiles, credential injection, OAuth, logging; no hands-on test."
+enrichment_status: reviewed
+enrichment_notes: 'Verified against Docker docs and independent Geekflare review (https://geekflare.com/open-source/docker-mcp-gateway, updated 2026-12-15). GitHub live check 2026-12-25: public archive, 1,673 stars, last commit 2026-11-19, MIT. Container isolation, profiles, credential injection, OAuth, logging; no hands-on test.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

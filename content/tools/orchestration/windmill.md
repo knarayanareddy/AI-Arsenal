@@ -1,44 +1,65 @@
 ---
-id: "windmill"
-name: "Windmill"
-type: "tool"
-job: ["orchestration","deployment"]
-description: "Open-source workflow and agent platform that turns scripts into APIs, flows and scheduled jobs"
-url: "https://www.windmill.dev"
-cost_model: "freemium"
-pricing_detail: "Open-source/self-hosted edition free with unlimited executions; cloud from $20/builder/mo, $10/non-builder/mo plus compute units (e.g. $50/worker/mo)."
-tags: ["orchestration","agents","self-hosted"]
-maturity: "production"
-stack: ["python","typescript","go"]
+id: windmill
+name: Windmill
+type: tool
+job:
+  - orchestration
+  - deployment
+description: Open-source workflow and agent platform that turns scripts into APIs, flows and scheduled jobs
+url: https://www.windmill.dev
+cost_model: freemium
+pricing_detail: Open-source/self-hosted edition free with unlimited executions; cloud from $20/builder/mo, $10/non-builder/mo plus compute units (e.g. $50/worker/mo).
+tags:
+  - orchestration
+  - agents
+  - self-hosted
+maturity: production
+stack:
+  - python
+  - typescript
+  - go
 free_tier: true
-free_tier_limits: "Community/self-hosted edition is free with unlimited executions; cloud plans add seat and compute-unit charges."
+free_tier_limits: Community/self-hosted edition is free with unlimited executions; cloud plans add seat and compute-unit charges.
 self_hostable: true
 open_source: true
-source_url: "https://github.com/windmill-labs/windmill"
-docs_url: "https://www.windmill.dev/docs"
-github_url: "https://github.com/windmill-labs/windmill"
-alternatives: ["airflow","dagster","prefect","n8n"]
-integrates_with: ["openai-agents-python","litellm","temporal"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+source_url: https://github.com/windmill-labs/windmill
+docs_url: https://www.windmill.dev/docs
+github_url: https://github.com/windmill-labs/windmill
+alternatives:
+  - airflow
+  - dagster
+  - prefect
+  - n8n
+integrates_with:
+  - openai-agents-python
+  - litellm
+  - temporal
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Strong open-source workflow platform when scripts already drive the work; its worker and compute-unit model needs tuning before cost is predictable."
-status: "active"
-phase: "orchestration"
-audience: ["production","prototype"]
-best_when: ["You want to turn Python, TypeScript or Go scripts into scheduled flows, APIs and internal apps with a web UI and versioned runs.","You need self-hosted workflow orchestration with worker groups and agent workers, and the team can operate Postgres-backed infrastructure."]
-avoid_when: ["You only need a simple cron job or one background task, because a full workflow platform and worker fleet add operational weight.","You need a visual no-code builder with no code steps, since Windmill assumes scripts and developer workflows are central."]
+verdict: solid-choice
+verdict_rationale: Strong open-source workflow platform when scripts already drive the work; its worker and compute-unit model needs tuning before cost is predictable.
+status: active
+phase: orchestration
+audience:
+  - production
+  - prototype
+best_when:
+  - You want to turn Python, TypeScript or Go scripts into scheduled flows, APIs and internal apps with a web UI and versioned runs.
+  - You need self-hosted workflow orchestration with worker groups and agent workers, and the team can operate Postgres-backed infrastructure.
+avoid_when:
+  - You only need a simple cron job or one background task, because a full workflow platform and worker fleet add operational weight.
+  - You need a visual no-code builder with no code steps, since Windmill assumes scripts and developer workflows are central.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against windmill.dev/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=32400849 (2022-08-09). GitHub live check 2026-12-25: 19,255 stars, last commit 2026-12-25. Open-source self-hosted unlimited executions; cloud $20/builder, $10/non-builder; worker groups; no hands-on deployment."
+enrichment_status: reviewed
+enrichment_notes: 'Verified against windmill.dev/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=32400849 (2022-08-09). GitHub live check 2026-12-25: 19,255 stars, last commit 2026-12-25. Open-source self-hosted unlimited executions; cloud $20/builder, $10/non-builder; worker groups; no hands-on deployment.'
 corresponding_project_entry: null
 buzz_sources:
   - source: hackernews
     url: https://news.ycombinator.com/item?id=32400849
-    date: "2022-08-09"
-    description: "Launch HN: Windmill scripts to internal apps and workflows (212 points, 79 comments)"
+    date: '2022-08-09'
+    description: 'Launch HN: Windmill scripts to internal apps and workflows (212 points, 79 comments)'
 ---
 
 ## Overview

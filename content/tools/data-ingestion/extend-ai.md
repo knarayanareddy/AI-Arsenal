@@ -1,44 +1,64 @@
 ---
-id: "extend-ai"
-name: "Extend"
-type: "tool"
-job: ["data-labeling","structured-output"]
-description: "Document AI API for parsing, extracting and classifying PDFs and other business documents"
-url: "https://www.extend.ai"
-cost_model: "usage-based"
-pricing_detail: "10,000 free credits ($100) on Pay As You Go; Parse from $2 per 1,000 pages (light) to $10 per 1,000 (performance); Extract and other endpoints billed separately per page/credit."
-tags: ["data"]
-maturity: "production"
-stack: ["polyglot"]
+id: extend-ai
+name: Extend
+type: tool
+job:
+  - data-labeling
+  - structured-output
+description: Document AI API for parsing, extracting and classifying PDFs and other business documents
+url: https://www.extend.ai
+cost_model: usage-based
+pricing_detail: 10,000 free credits ($100) on Pay As You Go; Parse from $2 per 1,000 pages (light) to $10 per 1,000 (performance); Extract and other endpoints billed separately per page/credit.
+tags:
+  - data
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Pay As You Go includes 10,000 free credits (worth $100), then pay-as-you-go billing; Growth and Enterprise plans are custom."
+free_tier_limits: Pay As You Go includes 10,000 free credits (worth $100), then pay-as-you-go billing; Growth and Enterprise plans are custom.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.extend.ai"
+docs_url: https://docs.extend.ai
 github_url: null
-alternatives: ["reducto","mineru","markitdown","olmocr"]
-integrates_with: ["openai-agents-python","langchain-tool","aws-bedrock"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - reducto
+  - mineru
+  - markitdown
+  - olmocr
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+  - aws-bedrock
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Focused document AI API with clear parse/extract/split/classify endpoints; per-page costs and proprietary delivery matter at high volume."
-status: "active"
-phase: "data-ingestion"
-audience: ["production","prototype"]
-best_when: ["You need to turn business PDFs into structured JSON for extraction, splitting or classification and want managed document models.","You want auto-routing between a cheaper light parser and a higher-accuracy performance parser per page."]
-avoid_when: ["You need a free open-source parser that runs entirely inside your infrastructure, because Extend is a hosted commercial API.","Your documents are simple text PDFs where a lightweight parser or open-source tool is accurate enough at lower cost."]
+verdict: solid-choice
+verdict_rationale: Focused document AI API with clear parse/extract/split/classify endpoints; per-page costs and proprietary delivery matter at high volume.
+status: active
+phase: data-ingestion
+audience:
+  - production
+  - prototype
+best_when:
+  - You need to turn business PDFs into structured JSON for extraction, splitting or classification and want managed document models.
+  - You want auto-routing between a cheaper light parser and a higher-accuracy performance parser per page.
+avoid_when:
+  - You need a free open-source parser that runs entirely inside your infrastructure, because Extend is a hosted commercial API.
+  - Your documents are simple text PDFs where a lightweight parser or open-source tool is accurate enough at lower cost.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against extend.ai/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=45529628 (2025-10-09). 10k free credits/$100; Parse light $2/1k pages, performance $10/1k; Extract light $7/1k, performance $30/1k. No document test here."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against extend.ai/pricing/docs and Launch HN discussion https://news.ycombinator.com/item?id=45529628 (2025-10-09). 10k free credits/$100; Parse light $2/1k pages, performance $10/1k; Extract light $7/1k, performance $30/1k. No document test here.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
 corresponding_project_entry: null
 buzz_sources:
   - source: hackernews
     url: https://news.ycombinator.com/item?id=45529628
-    date: "2025-10-09"
-    description: "Launch HN discussion of Extend document AI (61 points, 33 comments)"
+    date: '2025-10-09'
+    description: Launch HN discussion of Extend document AI (61 points, 33 comments)
 ---
 
 ## Overview

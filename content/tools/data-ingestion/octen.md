@@ -1,38 +1,56 @@
 ---
-id: "octen"
-name: "Octen"
-type: "tool"
-job: ["web-scraping"]
-description: "AI search API offering web, image and video search with optional full-content extraction"
-url: "https://octen.ai"
-cost_model: "freemium"
-pricing_detail: "Free $5 balance and 10 QPS (20 with credits); Standard $20/mo; web or broad search $1 per 1K calls, image $2/1K, video $5/1K; full content $0.50 per 1K results."
-tags: ["rag","agents","cloud","retrieval"]
-maturity: "production"
-stack: ["polyglot"]
+id: octen
+name: Octen
+type: tool
+job:
+  - web-scraping
+description: AI search API offering web, image and video search with optional full-content extraction
+url: https://octen.ai
+cost_model: freemium
+pricing_detail: Free $5 balance and 10 QPS (20 with credits); Standard $20/mo; web or broad search $1 per 1K calls, image $2/1K, video $5/1K; full content $0.50 per 1K results.
+tags:
+  - rag
+  - agents
+  - cloud
+  - retrieval
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "New accounts get $5 free balance and 10 QPS (20 after adding credits); Standard plan is $20/mo with unlimited web search and 1,000 image searches/mo."
+free_tier_limits: New accounts get $5 free balance and 10 QPS (20 after adding credits); Standard plan is $20/mo with unlimited web search and 1,000 image searches/mo.
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.octen.ai"
+docs_url: https://docs.octen.ai
 github_url: null
-alternatives: ["exa","tavily","brave-search-api","firecrawl-tool"]
-integrates_with: ["openai-agents-python","langchain-tool"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - exa
+  - tavily
+  - brave-search-api
+  - firecrawl-tool
+integrates_with:
+  - openai-agents-python
+  - langchain-tool
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Broad search endpoints at low per-call prices, but request queuing on subscription tiers and a newer vendor make it a secondary provider to benchmark."
-status: "active"
-phase: "data-ingestion"
-audience: ["prototype","production"]
-best_when: ["You want a low-cost search API that includes web, image and video search plus full-content retrieval behind one key.","Your app can tolerate occasional queuing on unlimited search plans and you want a small free balance to benchmark result quality."]
-avoid_when: ["You need guaranteed throughput without queueing at peak times, because the unlimited Search Plans explicitly say requests may queue; QPS plans start at much higher prices.","You require self-hosting or an independently audited index, since Octen is a hosted proprietary search provider."]
+verdict: solid-choice
+verdict_rationale: Broad search endpoints at low per-call prices, but request queuing on subscription tiers and a newer vendor make it a secondary provider to benchmark.
+status: active
+phase: data-ingestion
+audience:
+  - prototype
+  - production
+best_when:
+  - You want a low-cost search API that includes web, image and video search plus full-content retrieval behind one key.
+  - Your app can tolerate occasional queuing on unlimited search plans and you want a small free balance to benchmark result quality.
+avoid_when:
+  - You need guaranteed throughput without queueing at peak times, because the unlimited Search Plans explicitly say requests may queue; QPS plans start at much higher prices.
+  - You require self-hosting or an independently audited index, since Octen is a hosted proprietary search provider.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against docs.octen.ai/pricing and independent Artificial Analysis Search Index (Octen premier 86; https://artificialanalysis.ai/agents/search-api/octen, checked 2026-12-25). Free $5/10 QPS; Standard $20/mo; Plus $100/mo; Premier leads index but costs more. No hands-on query benchmark."
+enrichment_status: reviewed
+enrichment_notes: Verified against docs.octen.ai/pricing and independent Artificial Analysis Search Index (Octen premier 86; https://artificialanalysis.ai/agents/search-api/octen, checked 2026-12-25). Free $5/10 QPS; Standard $20/mo; Plus $100/mo; Premier leads index but costs more. No hands-on query benchmark.
 corresponding_project_entry: null
 buzz_sources: []
 ---

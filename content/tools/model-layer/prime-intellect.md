@@ -1,38 +1,57 @@
 ---
-id: "prime-intellect"
-name: "Prime Intellect"
-type: "tool"
-job: ["fine-tuning","deployment","evaluation"]
-description: "Managed platform to post-train, deploy and improve models with RL, hosted evals and inference"
-url: "https://www.primeintellect.ai"
-cost_model: "usage-based"
-pricing_detail: "Managed platform with hosted models, Prime Gateway and dedicated deployments; pricing is arranged with Prime Intellect and no self-serve price is listed on the main product page."
-tags: ["training","cloud","inference"]
-maturity: "production"
-stack: ["python"]
+id: prime-intellect
+name: Prime Intellect
+type: tool
+job:
+  - fine-tuning
+  - deployment
+  - evaluation
+description: Managed platform to post-train, deploy and improve models with RL, hosted evals and inference
+url: https://www.primeintellect.ai
+cost_model: usage-based
+pricing_detail: Managed platform with hosted models, Prime Gateway and dedicated deployments; pricing is arranged with Prime Intellect and no self-serve price is listed on the main product page.
+tags:
+  - training
+  - cloud
+  - inference
+maturity: production
+stack:
+  - python
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://docs.primeintellect.ai"
+docs_url: https://docs.primeintellect.ai
 github_url: null
-alternatives: ["together-ai","runpod","scale-ai","anyscale"]
-integrates_with: ["trl","hugging-face-hub"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - together-ai
+  - runpod
+  - scale-ai
+  - anyscale
+integrates_with:
+  - trl
+  - hugging-face-hub
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Covers the full post-train-to-inference loop for teams with ML expertise; commercial pricing and RL depth mean it is not a quick inference-only pick."
-status: "active"
-phase: "model-layer"
-audience: ["production","research"]
-best_when: ["You want to fine-tune with SFT and then run reinforcement learning against rewards defined from real outcomes, all on managed infrastructure.","You want hosted evaluations, trace capture and sandboxes alongside inference and a gateway for deployed models."]
-avoid_when: ["You just need cheap model API calls, because Prime Intellect is a post-training and deployment platform rather than a simple per-token inference endpoint.","Your team lacks ML or RL engineering capacity, since collecting traces, building reward environments and evaluating runs still requires post-training expertise."]
+verdict: solid-choice
+verdict_rationale: Covers the full post-train-to-inference loop for teams with ML expertise; commercial pricing and RL depth mean it is not a quick inference-only pick.
+status: active
+phase: model-layer
+audience:
+  - production
+  - research
+best_when:
+  - You want to fine-tune with SFT and then run reinforcement learning against rewards defined from real outcomes, all on managed infrastructure.
+  - You want hosted evaluations, trace capture and sandboxes alongside inference and a gateway for deployed models.
+avoid_when:
+  - You just need cheap model API calls, because Prime Intellect is a post-training and deployment platform rather than a simple per-token inference endpoint.
+  - Your team lacks ML or RL engineering capacity, since collecting traces, building reward environments and evaluating runs still requires post-training expertise.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against primeintellect.ai/docs and independent ClusterMAX review by SemiAnalysis (https://www.clustermax.ai/cloudreview/primeintellect, 2025-11-06). Train with SFT/RL, hosted evals, observability, Prime-RL sandboxes, inference, Prime Gateway, dedicated deployments; no pricing or run test."
+enrichment_status: reviewed
+enrichment_notes: Verified against primeintellect.ai/docs and independent ClusterMAX review by SemiAnalysis (https://www.clustermax.ai/cloudreview/primeintellect, 2025-11-06). Train with SFT/RL, hosted evals, observability, Prime-RL sandboxes, inference, Prime Gateway, dedicated deployments; no pricing or run test.
 corresponding_project_entry: null
 buzz_sources: []
 ---

@@ -1,38 +1,55 @@
 ---
-id: "featherless-ai"
-name: "Featherless AI"
-type: "tool"
-job: ["production-serving"]
-description: "Beta serverless GPU cloud serving open models with prepaid usage and a flat unlimited Chat plan"
-url: "https://featherless.ai"
-cost_model: "usage-based"
-pricing_detail: "Pay-as-you-go prepaid credits from $5 at per-model input/output rates; Chat plan $25/mo for unlimited tokens, 32K context and 4 concurrent units; dedicated GPUs custom."
-tags: ["inference","llm","serverless"]
-maturity: "beta"
-stack: ["polyglot"]
+id: featherless-ai
+name: Featherless AI
+type: tool
+job:
+  - production-serving
+description: Beta serverless GPU cloud serving open models with prepaid usage and a flat unlimited Chat plan
+url: https://featherless.ai
+cost_model: usage-based
+pricing_detail: Pay-as-you-go prepaid credits from $5 at per-model input/output rates; Chat plan $25/mo for unlimited tokens, 32K context and 4 concurrent units; dedicated GPUs custom.
+tags:
+  - inference
+  - llm
+  - serverless
+maturity: beta
+stack:
+  - polyglot
 free_tier: false
 free_tier_limits: null
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://featherless.ai/docs/overview"
+docs_url: https://featherless.ai/docs/overview
 github_url: null
-alternatives: ["together-ai","deepinfra","openrouter","groq"]
-integrates_with: ["litellm","openai-agents-python"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - together-ai
+  - deepinfra
+  - openrouter
+  - groq
+integrates_with:
+  - litellm
+  - openai-agents-python
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "watching"
-verdict_rationale: "Beta serverless GPU service with an attractive flat Chat plan; model saturation and beta status make it better for experiments until capacity is proven."
-status: "active"
-phase: "model-layer"
-audience: ["prototype","production"]
-best_when: ["You want prepaid pay-as-you-go access to a large open-model catalog without monthly commitments or GPU setup.","A flat $25/month Chat plan with unlimited tokens at 32K context fits interactive roleplay or chat workloads within four concurrent units."]
-avoid_when: ["You need guaranteed capacity on the most popular models, because the pricing page says popular models saturate first and suggests switching to a sibling model.","You need production SLAs and stable dedicated capacity from day one, since the service is labeled Beta and dedicated GPUs require a custom contract."]
+verdict: watching
+verdict_rationale: Beta serverless GPU service with an attractive flat Chat plan; model saturation and beta status make it better for experiments until capacity is proven.
+status: active
+phase: model-layer
+audience:
+  - prototype
+  - production
+best_when:
+  - You want prepaid pay-as-you-go access to a large open-model catalog without monthly commitments or GPU setup.
+  - A flat $25/month Chat plan with unlimited tokens at 32K context fits interactive roleplay or chat workloads within four concurrent units.
+avoid_when:
+  - You need guaranteed capacity on the most popular models, because the pricing page says popular models saturate first and suggests switching to a sibling model.
+  - You need production SLAs and stable dedicated capacity from day one, since the service is labeled Beta and dedicated GPUs require a custom contract.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Sources checked 2026-12-25: featherless.ai/pricing (Serverless GPU Cloud Beta; pay-as-you-go prepaid credits from $5, per-model input/output rates, failed requests not billed, credits never expire, popular models saturate; Chat $25/mo unlimited tokens/32K context/4 concurrent units; dedicated GPUs custom) and featherless.ai/docs."
+enrichment_status: draft
+enrichment_notes: 'Sources checked 2026-12-25: featherless.ai/pricing (Serverless GPU Cloud Beta; pay-as-you-go prepaid credits from $5, per-model input/output rates, failed requests not billed, credits never expire, popular models saturate; Chat $25/mo unlimited tokens/32K context/4 concurrent units; dedicated GPUs custom) and featherless.ai/docs.'
 corresponding_project_entry: null
 buzz_sources: []
 ---

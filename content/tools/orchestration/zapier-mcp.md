@@ -1,38 +1,59 @@
 ---
-id: "zapier-mcp"
-name: "Zapier MCP"
-type: "tool"
-job: ["orchestration"]
-description: "Connects AI agents to 10,000+ apps through Zapier with managed OAuth and task-based billing"
-url: "https://zapier.com/mcp"
-cost_model: "freemium"
-pricing_detail: "Workflow building is free; MCP tool calls consume tasks from your Zapier plan, so production volume needs a plan with enough task allowance."
-tags: ["mcp","tool-use","agents","security"]
-maturity: "production"
-stack: ["polyglot"]
+id: zapier-mcp
+name: Zapier MCP
+type: tool
+job:
+  - orchestration
+description: Connects AI agents to 10,000+ apps through Zapier with managed OAuth and task-based billing
+url: https://zapier.com/mcp
+cost_model: freemium
+pricing_detail: Workflow building is free; MCP tool calls consume tasks from your Zapier plan, so production volume needs a plan with enough task allowance.
+tags:
+  - mcp
+  - tool-use
+  - agents
+  - security
+maturity: production
+stack:
+  - polyglot
 free_tier: true
-free_tier_limits: "Building workflows from Zapier MCP is free; each MCP tool call consumes one task from your Zapier plan allowance."
+free_tier_limits: Building workflows from Zapier MCP is free; each MCP tool call consumes one task from your Zapier plan allowance.
 self_hostable: false
 open_source: false
 source_url: null
 docs_url: null
 github_url: null
-alternatives: ["composio","pipedream-connect","arcade-ai"]
-integrates_with: ["claude-code","openai-agents-python","cursor"]
-added_date: "2026-12-25"
-last_reviewed: "2026-12-25"
-added_by: "repo-maintainer"
+alternatives:
+  - composio
+  - pipedream-connect
+  - arcade-ai
+integrates_with:
+  - claude-code
+  - openai-agents-python
+  - cursor
+added_date: '2026-12-25'
+last_reviewed: '2026-12-25'
+added_by: repo-maintainer
 reviewed_by: null
-verdict: "solid-choice"
-verdict_rationale: "Quick route to broad SaaS actions for existing Zapier users; task billing and opaque action behavior limit fine-grained engineering control."
-status: "active"
-phase: "orchestration"
-audience: ["prototype","production"]
-best_when: ["Your team already pays for Zapier and wants agents in Claude, ChatGPT, Codex or Cursor to trigger existing app actions with managed OAuth.","You need broad app coverage quickly and can tolerate task-based billing and Zapier-managed execution."]
-avoid_when: ["You need custom tool schemas, per-action authorization or deterministic code-level control, because Zapier MCP abstracts actions behind its workflow platform.","High-volume tool calls would burn Zapier tasks faster than a direct API integration, so compare task cost with engineering cost."]
+verdict: solid-choice
+verdict_rationale: Quick route to broad SaaS actions for existing Zapier users; task billing and opaque action behavior limit fine-grained engineering control.
+status: active
+phase: orchestration
+audience:
+  - prototype
+  - production
+best_when:
+  - Your team already pays for Zapier and wants agents in Claude, ChatGPT, Codex or Cursor to trigger existing app actions with managed OAuth.
+  - You need broad app coverage quickly and can tolerate task-based billing and Zapier-managed execution.
+avoid_when:
+  - You need custom tool schemas, per-action authorization or deterministic code-level control, because Zapier MCP abstracts actions behind its workflow platform.
+  - High-volume tool calls would burn Zapier tasks faster than a direct API integration, so compare task cost with engineering cost.
 version_tracked: null
-enrichment_status: "draft"
-enrichment_notes: "Verified against zapier.com/mcp/pricing and independent hands-on review by AI Alleyway (https://aialleyway.com/zapier-mcp, 2026-11-05). 10,000+ apps; 90,000+ triggers/actions; managed OAuth; task billing; free-call promotion ends 2027-01-05. No hands-on connection."
+enrichment_status: reviewed
+enrichment_notes: |-
+  Verified against zapier.com/mcp/pricing and independent hands-on review by AI Alleyway (https://aialleyway.com/zapier-mcp, 2026-11-05). 10,000+ apps; 90,000+ triggers/actions; managed OAuth; task billing; free-call promotion ends 2027-01-05. No hands-on connection.
+
+  Promoted to reviewed on 2026-12-26; batch report: docs/reports/draft-promotion-2026-12-26-projects-tools.md
 corresponding_project_entry: null
 buzz_sources: []
 ---
