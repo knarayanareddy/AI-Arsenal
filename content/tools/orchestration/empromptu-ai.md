@@ -71,7 +71,7 @@ Empromptu is a hosted platform: application logic, model calls, deployment and t
 
 ## Getting Started
 
-Open https://empromptu.ai/pricing, start on the free Explore plan, and upgrade to Build or Launch if the workflow fits. The vendor's pricing page is the source for current plan limits and the forward-deployed service terms.
+Open https://empromptu.ai, start on the free Explore plan, and upgrade to Build or Launch if the workflow fits. The vendor's site is the source for current plan limits and the forward-deployed service terms.
 
 ## Use Cases
 
@@ -102,8 +102,7 @@ Open https://empromptu.ai/pricing, start on the free Explore plan, and upgrade t
 
 ## Resources
 
-- [Empromptu AI](https://empromptu.ai)
-- [Pricing](https://empromptu.ai/pricing)
+- [Website and pricing](https://empromptu.ai)
 
 ## Buzz & Reception
 

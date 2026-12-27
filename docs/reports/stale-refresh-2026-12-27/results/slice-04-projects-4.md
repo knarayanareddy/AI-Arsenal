@@ -26,7 +26,7 @@ Summary: 25 entries, 25 refreshed, 0 source-unreachable, 8 notable corrections. 
 | content/projects/benchmarks-and-evals/openllmetry.md | Stars 7,603, last commit 2026-12-27, open issues 809 → 520, stars/push in body, notes. |
 | content/projects/benchmarks-and-evals/phoenix.md | Stars 12,825, last commit 2026-12-26, Elastic-2.0 confirmed in LICENSE, notes. |
 | content/projects/benchmarks-and-evals/ragas-rag-evaluation.md | Stars 16,694; `docs_url` and Resources docs link changed to https://docs.ragas.io/ (repo URL was used twice); `health_signals` dropped actively-maintained (last push 2026-11-14); notes. |
-| content/projects/benchmarks-and-evals/secure-code-game.md | Stars 2,878; `docs_url` set to final URL https://securitylab.github.com/secure-code-game/; `health_signals` → org-backed (last push 2026-11-01); notes. |
+| content/projects/benchmarks-and-evals/secure-code-game.md | Stars 2,878; `docs_url` set to https://github.com/skills/secure-code-game (the Security Lab page failed the PR link check with 404); `health_signals` → org-backed (last push 2026-11-01); notes. |
 | content/projects/benchmarks-and-evals/swe-bench-swe-bench.md | Stars 6,378; `health_signals` → [community-driven, research-origin] (last push 2026-09-18); notes and body footer. |
 | content/projects/benchmarks-and-evals/terminal-bench.md | Stars 2,638; `health_signals` dropped actively-maintained (last push 2026-07-11); removed duplicate second "Relation to the Arsenal" section; notes and footer. |
 

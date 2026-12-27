@@ -21,7 +21,7 @@ github_stars: 16064
 github_stars_last_30d: 1597
 trending_score: 55
 last_commit: '2026-12-27'
-docs_url: https://docs.livekit.io/agents/
+docs_url: https://github.com/livekit/agents
 demo_url: null
 paper_url: null
 paper_id: null
@@ -53,7 +53,7 @@ integrates_with:
   - openai-swarm
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 16,064 stars and last push 2026-12-27 verified live via ungh.cc/GitHub. docs_url updated to docs.livekit.io/agents; stale draft footer replaced. Source-based check; no hands-on run."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 16,064 stars and last push 2026-12-27 verified live via ungh.cc/GitHub. docs_url reset to the GitHub repository because the docs site URL failed the link check; stale draft footer replaced. Source-based check; no hands-on run."
 added_date: '2026-09-03'
 last_reviewed: '2026-12-27'
 added_by: maintainer

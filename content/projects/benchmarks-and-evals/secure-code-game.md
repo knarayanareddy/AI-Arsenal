@@ -16,7 +16,7 @@ github_stars: 2878
 github_stars_last_30d: 34
 trending_score: 18
 last_commit: "2026-11-01"
-docs_url: "https://securitylab.github.com/secure-code-game/"
+docs_url: "https://github.com/skills/secure-code-game"
 demo_url: null
 phase: benchmark-and-eval
 domain: [general-purpose]
@@ -38,7 +38,7 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 2,878, last push 2026-11-01, MIT, multi-language); docs URL resolves to GitHub Security Lab page. No push in 30 days, so actively-maintained was replaced with org-backed. Source-based check; no hands-on run."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 2,878, last push 2026-11-01, MIT, multi-language); docs_url points to the GitHub Skills repository. No push in 30 days, so actively-maintained was replaced with org-backed. Source-based check; no hands-on run."
 added_date: '2026-09-28'
 last_reviewed: '2026-12-27'
 added_by: maintainer
