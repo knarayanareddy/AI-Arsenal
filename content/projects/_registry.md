@@ -104,8 +104,7 @@
 | `cognee` | [Cognee](./data-and-retrieval/cognee.md) | Memory platform that turns documents, code and conversations into a self-hosted knowledge graph agents can query |
 | `cognita` | [Cognita](./data-and-retrieval/cognita.md) | Archived RAG platform from TrueFoundry that wraps LangChain and LlamaIndex into a modular, API-driven, UI-configurable production structure |
 | `colossalai` | [Colossal-AI (HPC-AI Tech)](./training-and-alignment/colossalai.md) | Large-model training system bundling tensor, pipeline, and sequence parallelism plus ZeRO/offload behind one API for training past single-GPU memory |
-| `comfy-org-comfyui` | [ComfyUI](./frameworks/comfy-org-comfyui.md) | GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay |
-| `comfyui` | [ComfyUI](./frameworks/comfyui.md) | Node-graph engine for visual generative AI: the standard open-source interface for building diffusion and video-generation pipelines |
+| `comfyui` | [ComfyUI](./frameworks/comfyui.md) | GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay |
 | `command-r-plus` | [Command R+](./foundation-models/command-r-plus.md) | Cohere model family oriented toward enterprise RAG, tool use, and multilingual workflows |
 | `conductor-oss-conductor` | [conductor](./agent-systems/conductor-oss-conductor.md) | Apache-2.0 Java workflow engine giving long-running agent and microservice tasks durable retries, timers, and human steps |
 | `context-mode` | [Context Mode](./frameworks/context-mode.md) | Local plugin for coding agents that keeps large tool output out of the context window and reduces transcript size |
@@ -426,7 +425,6 @@
 | `onnx-onnx` | [onnx](./inference-engines/onnx-onnx.md) | Versioned serialization format and operator schema for ML graphs, plus checker and shape-inference tooling |
 | `onnxruntime` | [ONNX Runtime](./inference-engines/onnxruntime.md) | Microsoft's cross-platform inference runtime for the ONNX graph format — one exported model runs on CPU, GPU, mobile, and browser via execution providers |
 | `onyx` | [Onyx (formerly Danswer)](./data-and-retrieval/onyx.md) | Self-hostable enterprise context layer that indexes 50-plus connected apps with permissions preserved |
-| `oobabooga-textgen` | [textgen](./inference-engines/oobabooga-textgen.md) | AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs |
 | `open-autoglm` | [Open-AutoGLM](./agent-systems/open-autoglm.md) | Z.ai's Phone Agent framework that uses AutoGLM, VLM screen perception, planning, and ADB to control Android applications with confirmation and takeover paths |
 | `open-code-review` | [Open Code Review](./agent-systems/open-code-review.md) | Alibaba's open-sourced code review CLI that pairs deterministic rules pipelines with an LLM agent emitting line-level review comments |
 | `open-codex-computer-use` | [open-codex-computer-use](./agent-systems/open-codex-computer-use.md) | MCP server giving Codex, Claude Code and Gemini CLI non-intrusive desktop control through the OS accessibility API |
@@ -612,7 +610,7 @@
 | `tesseract-js` | [Tesseract.js](./data-and-retrieval/tesseract-js.md) | A pure-JavaScript OCR library that runs Tesseract compiled to WebAssembly in the browser and Node, supporting 100+ languages without a server |
 | `tesseract-ocr` | [Tesseract OCR](./data-and-retrieval/tesseract-ocr.md) | The long-standing open-source OCR engine that recognizes text in 100+ languages using an LSTM line recognizer, widely used as the default OCR backend |
 | `text-generation-inference` | [Text Generation Inference](./inference-engines/text-generation-inference.md) | Hugging Face's Rust-and-Python LLM server, now archived after entering maintenance mode in December 2025 |
-| `text-generation-webui` | [text-generation-webui (oobabooga)](./inference-engines/text-generation-webui.md) | The Gradio-based local LLM workbench — multiple loader backends, deep sampling control, character/instruct modes, extensions, and an OpenAI-compatible API |
+| `text-generation-webui` | [TextGen (formerly text-generation-webui)](./inference-engines/text-generation-webui.md) | AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs |
 | `thclaws` | [thClaws](./agent-systems/thclaws.md) | Rust agent harness whose workspace holds several agents side by side, each isolated in its own folder and supervised process |
 | `tiktoken` | [tiktoken](./data-and-retrieval/tiktoken.md) | OpenAI's fast BPE tokenizer library for counting and encoding tokens for OpenAI models, essential for context-window budgeting and cost estimation |
 | `tinyasr` | [TinyASR](./foundation-models/tinyasr.md) | Lightweight multilingual ASR library and INT4 model collection for on-device, mobile, desktop, and WebAssembly speech recognition |

@@ -4,20 +4,20 @@
 
 ## 1. Editorial baseline (suppressed full-catalog findings)
 
-Total suppressed findings: **428** (see `docs/editorial-baseline.json`).
+Total suppressed findings: **425** (see `docs/editorial-baseline.json`).
 
 ### By rule (attack the highest-count classes first)
 
 | Rule | Count |
 |---|---:|
-| `rejected-boilerplate` | 428 |
+| `rejected-boilerplate` | 425 |
 
 ### By content vertical
 
 | Vertical | Count |
 |---|---:|
 | tools | 250 |
-| projects | 178 |
+| projects | 175 |
 
 ### Worst 25 files (most suppressed findings)
 
@@ -51,11 +51,11 @@ Total suppressed findings: **428** (see `docs/editorial-baseline.json`).
 
 ## 2. Enrichment status (verification debt)
 
-Total content entries: **2153** — `draft` share: **0.0%**.
+Total content entries: **2151** — `draft` share: **0.0%**.
 
 | Status | Count | Share |
 |---|---:|---:|
-| reviewed | 2100 | 97.5% |
+| reviewed | 2098 | 97.5% |
 | unset | 30 | 1.4% |
 | verified | 23 | 1.1% |
 
@@ -63,7 +63,7 @@ Total content entries: **2153** — `draft` share: **0.0%**.
 
 | Type | Total | Breakdown |
 |---|---:|---|
-| project | 671 | reviewed: 661, verified: 10 |
+| project | 669 | reviewed: 659, verified: 10 |
 | tool | 459 | reviewed: 449, verified: 10 |
 | tip | 337 | reviewed: 337 |
 | paper | 294 | reviewed: 291, verified: 3 |

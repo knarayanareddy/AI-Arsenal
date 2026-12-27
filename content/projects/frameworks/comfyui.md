@@ -1,119 +1,112 @@
 ---
 id: comfyui
-name: ComfyUI
+name: "ComfyUI"
 version_tracked: null
-artifact_type: platform
+artifact_type: framework
 category: multimodal
 subcategory: frameworks
-description: 'Node-graph engine for visual generative AI: the standard open-source interface for building diffusion and video-generation pipelines'
-github_url: https://github.com/Comfy-Org/ComfyUI
-license: GPL-3.0
+description: "GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay"
+github_url: "https://github.com/Comfy-Org/ComfyUI"
+license: "GPL-3.0"
 primary_language: Python
-org_or_maintainer: Comfy Org
-tags:
-  - multimodal
-  - orchestration
-  - self-hosted
+org_or_maintainer: "Comfy-Org"
+tags: [vision, graphs, tool-use, multimodal]
 maturity: production
 cost_model: open-source
 github_stars: 153210
-github_stars_last_30d: 0
-trending_score: 15
+github_stars_last_30d: 15732
+trending_score: 55
 last_commit: "2026-12-27"
-docs_url: https://docs.comfy.org
+docs_url: "https://docs.comfy.org"
 demo_url: null
 paper_url: null
 paper_id: null
 phase: framework
-domain:
-  - vision
-  - multimodal
-relation_to_stack:
-  - deploy-as-is
-  - build-on-top
-health_signals:
-  - community-driven
-  - actively-maintained
-  - org-backed
+domain: [vision, multimodal]
+relation_to_stack: [build-on-top, deploy-as-is]
+health_signals: [actively-maintained, community-driven]
 ecosystem_role:
-  - 'The de facto operating system of open image/video generation: every significant model release (SDXL, Flux, SD3, Wan, Hunyuan Video) gets day-one ComfyUI support, and its node-graph pipelines have become the interchange format for generative-media workflows.'
+  - "The de facto open-source graph interface for diffusion and video generation, where a workflow is a saved node graph and the community ships custom nodes for almost any model release."
 best_for:
-  - You build custom image/video/audio generation pipelines — the node graph exposes every stage (conditioning, sampling, upscaling, control) as composable units that GUIs with fixed pipelines cannot express
-  - You need reproducible, shareable generative workflows — workflows serialize to JSON (embedded in generated images), and only changed subgraphs re-execute between runs
+  - "You are handing a specific look to a designer who should not be writing Python, and you need the pipeline delivered as a reopenable graph with fixed seeds and weights."
+  - "You are building a batch image or video service and want a `/prompt` JSON API that accepts a workflow graph and returns artifacts, instead of a bespoke diffusers wrapper per pipeline."
+  - "You are integrating several model families - SDXL base plus refiner, ControlNet, LoRA, an upscaler - and need explicit node-level control over ordering and tensor reuse."
 avoid_if:
-  - You want one-click simple image generation — the node interface has a real learning curve; simpler UIs or hosted services serve casual use better
-  - You need a headless, code-first pipeline library for production services — ComfyUI can run as an API but diffusers-based code gives cleaner programmatic control
+  - "You need permissive licensing for a closed commercial product, because the GPL-3.0 terms attach to the interface and the custom-node ecosystem is largely GPL as well."
+  - "You need a stable, versioned API contract with a compatibility promise, because the node schema and internals change with upstream releases and third-party nodes lag."
+  - "You are batching thousands of images on a rented GPU where per-request Python graph overhead dominates, because the engine is optimized for interactive latency and flexible caching rather than raw throughput per core-second."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: []
+alternatives: [invoke-ai-invokeai, lllyasviel-fooocus]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (153,210 stars, last push 2026-12-27, GPL-3.0, Python); docs resolve. Claims from official docs/README. Overlaps the newer comfy-org-comfyui entry. Source-based check; no hands-on run."
-added_date: '2026-07-08'
+enrichment_notes: "Refreshed 2026-12-27: consolidated the duplicate comfy-org-comfyui entry into this canonical comfyui entry; GitHub repo verified (153,210 stars, last push 2026-12-27, GPL-3.0, Python); docs and node registry resolve. Claims from README/docs; no hands-on run."
+added_date: "2026-07-08"
 last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources:
-  - source: github-trending
-    url: https://github.com/Comfy-Org/ComfyUI
-    date: '2026-07-08'
-    description: 119,901 stars on GitHub as of 2026-07-08 (GitHub API)
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/Comfy-Org/ComfyUI", "date": "2026-12-27", "description": "153,210 stars and last commit 2026-12-27 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
 
 ## Overview
 
-An open-source node-based application for generative media: image, video, audio, and 3D models are composed into visual pipelines where every stage is an inspectable node. It has become the reference execution environment for open generative models — new diffusion/video models typically ship with ComfyUI workflows as their primary usage documentation — with smart memory management that runs large models on GPUs down to 1GB VRAM.
+ComfyUI is a graph-based execution engine for diffusion, image-to-image, and video generation models. A workflow is a directed graph of typed nodes - a checkpoint loader feeding a text encoder and a KSampler, an empty latent feeding the same sampler, a VAE decode feeding an image save - and the graph is stored as JSON, which is what makes it shareable and diffable. Custom nodes register themselves through Python mappings, so a model release usually has working support within days. It also exposes an HTTP API accepting the same JSON in a fixed prompt format, which turned the graph into a contract that third-party services and model providers can call without a custom integration.
 
 ## Why it's in the Arsenal
 
-ComfyUI appears in this catalog as a reference point for the framework phase; the useful question is what adopting it would commit you to beyond the feature list. The sections below state what it claims to do and what adopting it would commit you to.
+The recurring decision ComfyUI resolves is reproducibility of a creative pipeline. Prompt text does not capture seed, scheduler, sampler, CFG, denoise strength, LoRA weights, or node ordering, and those missing fields are exactly what makes a good image unreproducible. Here the whole recipe is the graph, so it can be version-controlled, diffed, parameterized, and shipped. The second decision is separation of concerns for a new model: writing nodes for LoRA loading, IPAdapter conditioning, or a video VAE is cheap and immediately composable, so support arrives from the community without waiting on a core release. The cost is that you have inherited a GPL-licensed, community-maintained dependency where interface stability is a social contract, not an API promise.
 
 ## Architecture
 
-A Python execution engine with a graph scheduler that caches node outputs and re-executes only changed subgraphs; model loading is backend-aware (offloading, quantized variants, smart VRAM management). The custom-node ecosystem (thousands of community extensions) extends it with control networks, video pipelines, and API integrations; workflows are JSON-serializable and embeddable in output images for exact reproduction.
+Execution is a graph traversal over typed tensors: each node declares input and output types plus a `RETURN_TYPES` signature, the engine allocates intermediate values in a shared backend store, and the `KSampler` node drives the denoising loop with scheduler, seed, cfg, steps, and denoise-strength parameters. Model management is a memory cache - checkpoints, VAEs, LoRAs, and CLIP text encoders are loaded on first use and evicted under `--lowvram` or explicit offload settings, so a graph mixing two SDXL variants does not hold both full weight sets resident. On top of the classic PyTorch backend sit optional accelerators, including SageAttention and a `torch.compile` path, chosen at startup. The HTTP server accepts a workflow in the API prompt format, validates it against node input schemas, queues it, and streams results over a WebSocket; the frontend is a separate static bundle that renders and edits the same JSON, so headless and interactive use share one representation.
 
 ## Ecosystem Position
 
-Upstream: PyTorch, model releases from Stability/BFL/Alibaba/Tencent et al. Downstream: an enormous workflow-sharing community; hosted platforms (ComfyDeploy-class) productionize its graphs; the desktop app broadens access. It competes with Automatic1111/Forge (declining), InvokeAI (polished but narrower), and diffusers-in-code. Comfy Org's funding and hiring of key contributors makes it the best-resourced project in the space.
+ComfyUI competes with the Automatic1111 WebUI and with InvokeAI, but compared to those it wins on pipeline exactness while losing on the curated, asset-managed workflow experience. It overlaps heavily with the ComfyUI-adjacent cloud APIs and with node packs that wrap diffusers, though it is rather than a library: you are running the whole backend, not importing a module. Fooocus in this batch is the same author's stripped-down alternative for people who want a form instead of a graph, and it is a reasonable fork base precisely because ComfyUI keeps the execution model legible. In the Arsenal it is the deployment target that the custom-node ecosystem and model providers optimize for, sitting alongside the retrieval and document stages in content/projects/data-and-retrieval/ as an upstream input consumer.
 
 ## Getting Started
 
+Clone the repo, install the Python dependencies, and launch the web UI on a CUDA or Apple-silicon machine:
+
 ```bash
-git clone https://github.com/Comfy-Org/ComfyUI && cd ComfyUI
-pip install -r requirements.txt
-python main.py
-# open localhost:8188, load a template workflow, drop model weights into models/checkpoints/
+git clone https://github.com/Comfy-Org/ComfyUI.git
+cd ComfyUI
+python3 -m pip install -r requirements.txt
+python main.py --listen 127.0.0.1 --port 8188
 ```
+
+Open `http://127.0.0.1:8188`, load a default SD workflow, and switch to the `api` tab to copy a graph in the JSON prompt format you can POST directly to `/prompt`.
 
 ## Key Use Cases
 
-1. **Adopting the abstraction**: for ComfyUI, the question is whether the control-flow model it imposes is one you want in your codebase permanently, since every step written against it is a step you own later.
-2. **What the ComfyUI scenarios have in common**: each separates building your own loop from adopting one, which is the decision this layer actually forces on you.
-3. **Before committing**: pick the criterion that would make you abandon this choice, write it down, and check it against a representative slice of your own data — a catalog entry can tell you what is claimed, only a run tells you what is true.
+1. Hand a fixed, reproducible image pipeline to a designer as a workflow JSON that opens in the browser with the seed, LoRA weights, and node order already pinned.
+2. Drive generation from a service by POSTing the API-format workflow to `/prompt` and streaming artifacts over the WebSocket progress channel.
+3. Prototype a new model family - a video VAE, a new text encoder, an IPAdapter variant - as a custom node, so the community composes it with existing graphs on day one.
 
 ## Strengths
 
-- Beyond the headline description, ComfyUI's architecture section is the honest source: a Python execution engine with a graph scheduler that caches node outputs and re-executes only changed subgraphs; model loading is backend-aware (offloading, quantized variants, smart VRAM management). The custom-node ecosystem (thousands of community extensions) extends it with control networks, video pipelines, and API integrations; workflows are JSON-serializable and embeddable in output images for exact reproduction.
-- Sits in the framework phase alongside the alternatives named in its Ecosystem Position section; cross-phase comparison is usually a category error rather than a useful alternative.
-- Maturity is recorded as production, so the interface is treated as stable enough to build against — which still says nothing about behaviour at your load, and that is the gap to measure.
+- Exact reproducibility: seed, scheduler, cfg, denoise, and node order are all captured in the saved graph, not hidden in a prompt.
+- A real API: the same JSON that the frontend edits is what the HTTP endpoint accepts, so headless automation needs no second representation.
+- Deep custom-node ecosystem, so new architectures, quantizers, and adapters land as composable nodes rather than core patches.
+- Flexible memory management that lets an SDXL-scale graph run on 12-16GB of VRAM by evicting and reloading weights on demand.
+- Strong local-image support: outputs land on disk with an embedded workflow and metadata payload, which is how lineage is preserved after the fact.
 
 ## Limitations
 
-- Adoption risk for ComfyUI is mostly operational rather than technical — resource cost at your scale, dependency failure behaviour, and the upgrade path when interfaces move.
-- The claims here come from the project's own documentation and public record, not from independent measurement on your workload; benchmark numbers in particular are point-in-time and harness-dependent.
-- No alternative is catalogued alongside ComfyUI here, so the entry cannot tell you what it is better than; treat that absence as a gap in the comparison rather than as a verdict.
+GPL-3.0 is the central constraint for anything shipped as a closed service, and the custom-node layer inherits that license posture, so a permissive pipeline often has to reimplement the node logic. There is no formal API stability promise: node schemas, sampler internals, and the prompt format have changed across releases, and third-party nodes break on major bumps. The engine is tuned for interactive single-user latency, so a headless farm of small requests pays Python graph overhead per job, and heavy custom-node sprawl is a genuine supply-chain risk since nodes run in-process with full filesystem access. Memory pressure is unpredictable across heterogeneous graphs, and debugging a bad output means bisecting the graph by hand.
 
 ## Relation to the Arsenal
 
-ComfyUI is the node-graph engine that has become the de facto interface for open image/video generation pipelines. This is a framework entry: it documents the library/SDK you build on top of. For a curated shortlist comparing this and adjacent tools for a specific job, see the relevant [tools/orchestration/](../../tools/orchestration/_index.md) or [tools/by-job/](../../tools/by-job/_index.md) entries.
+The generation-side counterpart to the model-definition layer in this frameworks folder and to the data stages in content/projects/data-and-retrieval/, which is what typically conditions these graphs through ControlNet or IPAdapter. Inside the agent-systems folder it is the visual branch that InvokeAI and Fooocus also occupy. The inference-engines entries in content/projects/inference-engines/ cover the text-serving analogue of the same reproducibility problem, and the GPU-kernel entries such as flash-attention sit one layer below where ComfyUI chooses its attention backend. Treat it as the deployment surface for diffusion pipelines, not as a training stack.
 
 ## Resources
 
-- [GitHub](https://github.com/Comfy-Org/ComfyUI)
-- [Documentation](https://docs.comfy.org)
+- [GitHub — Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI)
+- [ComfyUI documentation and examples](https://docs.comfy.org)
+- [Custom node registry](https://registry.comfy.org)
 
 ---
-*Last reviewed: 2026-12-27 by @maintainer — source-based refresh; see enrichment_notes for the verified repository metadata.*
+*Last reviewed: 2026-12-27 by @maintainer — source-based review of the Comfy-Org/ComfyUI repository.*

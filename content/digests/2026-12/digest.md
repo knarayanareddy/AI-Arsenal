@@ -3,14 +3,14 @@ id: "2026-12"
 title: "AI Arsenal Digest — 2026-12"
 period: "2026-12"
 published_date: "2026-12-25"
-summary: "2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 2123 done / 30 queued (30 generated hub/digest pages lack an enrichment field). Catalogue total 2153 entries."
+summary: "2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 2121 done / 30 queued (30 generated hub/digest pages lack an enrichment field). Catalogue total 2151 entries."
 highlights:
   - "798 new entries this month: 2 tools dated 2026-12-13, 1 dated 2026-12-16, 295 on 2026-12-25 and 500 on 2026-12-26"
   - "295 entries added on 2026-12-25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks"
   - "500 entries added on 2026-12-26: 100 projects, 100 tools, 100 papers, 100 tips, 100 benchmarks"
   - "Trending leader: 9router (55/100 trending score)"
-  - "Enrichment queue: 2123 entries done, 30 still need work (28 generated tools hub pages and 2 digest pages lack an enrichment_status field)"
-  - "Catalogue total: 2153 entries across 13 collections"
+  - "Enrichment queue: 2121 entries done, 30 still need work (28 generated tools hub pages and 2 digest pages lack an enrichment_status field)"
+  - "Catalogue total: 2151 entries across 13 collections"
 tags:
   - "trending"
   - "new-arrival"
@@ -33,8 +33,8 @@ added_by: "maintainer"
 - 295 entries added on 2026-12-25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks
 - 500 entries added on 2026-12-26: 100 projects, 100 tools, 100 papers, 100 tips, 100 benchmarks
 - Trending leader: 9router (55/100 trending score)
-- Enrichment queue: 2123 entries done, 30 still need work (28 generated tools hub pages and 2 digest pages lack an enrichment_status field)
-- Catalogue total: 2153 entries across 13 collections
+- Enrichment queue: 2121 entries done, 30 still need work (28 generated tools hub pages and 2 digest pages lack an enrichment_status field)
+- Catalogue total: 2151 entries across 13 collections
 
 ## Top Projects
 

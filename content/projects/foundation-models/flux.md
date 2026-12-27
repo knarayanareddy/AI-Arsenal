@@ -44,7 +44,7 @@ avoid_if:
 upstream_dependencies: []
 downstream_consumers: []
 alternatives:
-  - comfy-org-comfyui
+  - comfyui
   - clip
 integrates_with: []
 corresponding_tool_entry: null

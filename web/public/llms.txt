@@ -4,14 +4,14 @@
 
 ## Key Features
 
-- **2,153 Curated Entries**: Production tools, open-source projects, seminal research papers, architecture decision trees, benchmarks, and gotchas.
+- **2,151 Curated Entries**: Production tools, open-source projects, seminal research papers, architecture decision trees, benchmarks, and gotchas.
 - **Strict Content Schema**: Every entry validated against JSON Schema and TAXONOMY.md controlled vocabulary.
 - **Generated Data API**: Full static JSON contracts available at `/data/*.json`.
 - **Dual Human & Agent Interface**: High-density engineering UI alongside machine-readable endpoints and WebMCP tool registration.
 
 ## Verticals & Counts
 
-- **Projects (671)**: Autonomous agents, inference engines, fine-tuning frameworks, RAG systems, and open-source models.
+- **Projects (669)**: Autonomous agents, inference engines, fine-tuning frameworks, RAG systems, and open-source models.
 - **Tools (459)**: Model layer, orchestration, data pipelines, monitoring, and evaluation tools.
 - **Research Papers (294)**: Foundational architectures, training & alignment, inference efficiency, and reasoning papers with practical applicability ratings.
 - **Architectures (29)**: Concrete engineering decision trees with tradeoffs (complexity, flexibility, reliability) and when-to-use / when-not-to-use guidelines.
@@ -23,8 +23,8 @@
 ## Static Data API
 
 - `/data/stats.json`: Aggregate entry counts and generation timestamps.
-- `/data/search-index.json`: Flexsearch-indexed 2,153 documents with 25 facet dimensions.
-- `/data/projects.json`: Full 671 project records with GitHub stars, license, health signals, and stack roles.
+- `/data/search-index.json`: Flexsearch-indexed 2,151 documents with 25 facet dimensions.
+- `/data/projects.json`: Full 669 project records with GitHub stars, license, health signals, and stack roles.
 - `/data/tools.json`: Full 459 tool records with alternatives, stack requirements, and pricing models.
 - `/data/papers.json`: Research papers with venues, authors, summaries, and practical applicability.
 - `/data/architectures.json`: Architectural decision trees and approach tradeoffs.

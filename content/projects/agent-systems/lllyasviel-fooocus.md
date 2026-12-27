@@ -37,7 +37,7 @@ avoid_if:
   - "You expect active development against new model families, since the repository's last commit is dated 2025-12-01 and release cadence has effectively stopped."
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [comfy-org-comfyui]
+alternatives: [comfyui]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
@@ -103,7 +103,7 @@ The deliberately minimal end of the image-generation surface represented in cont
 ## Resources
 
 - [GitHub — lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus)
-- [Repository README with install and model notes](https://github.com/lllyasviel/Fooocus/blob/main/README.md)
+- [Repository README with install and model notes](https://github.com/lllyasviel/Fooocus/blob/main/readme.md)
 - [Community discussion index for model-specific guidance](https://github.com/lllyasviel/Fooocus/discussions)
 
 ---
