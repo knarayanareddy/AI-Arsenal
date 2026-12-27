@@ -1,83 +1,91 @@
 # 🧰 AI Arsenal
 
-> A schema-first, Markdown-native knowledge base for AI engineering tools, projects, papers, architectures, tips, and build examples — designed for humans, LLMs, autonomous agents, and future UI/API consumers.
+> A schema-first, Markdown-native knowledge base for AI engineering tools, projects, papers, architectures, tips, and build examples — designed for humans, LLMs, autonomous agents, and API consumers.
 
-AI Arsenal is built around one core idea: **structured knowledge is more useful than scattered lists**. Every curated entry is a Markdown file with validated YAML frontmatter, so the repository works as a browsable GitHub knowledge base, a deployed static website (this repo's `web/` app, published to GitHub Pages), and a generated JSON data API.
+[![Website](https://img.shields.io/badge/site-knarayanareddy.github.io%2FAI--Arsenal-blue)](https://knarayanareddy.github.io/AI-Arsenal/)
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](./LICENSE)
+[![Content License: CC-BY-4.0](https://img.shields.io/badge/content-CC--BY--4.0-lightgrey.svg)](./LICENSE-CONTENT)
+[![Node](https://img.shields.io/badge/Node-%3E%3D20-339933.svg)](https://nodejs.org/)
+
+AI Arsenal is built around one core idea: **structured knowledge is more useful than scattered lists**. Every curated entry is a Markdown file with validated YAML frontmatter. That single source of truth feeds three surfaces: a browsable GitHub knowledge base, a static website with per-entry pages (`web/`, deployed to GitHub Pages), and a generated JSON data API under `data/`. Agents can read the same catalogue in three ways: over MCP, through `llms.txt` / `skill.md`, or by fetching the JSON directly.
 
 ---
 
 ## Table of Contents
 
-- [What This Is](#what-this-is)
-- [Who This Is For](#who-this-is-for)
+- [Overview](#overview)
+- [Key Features](#key-features)
 - [What Is Included](#what-is-included)
 - [Repository Status](#repository-status)
 - [Quick Start](#quick-start)
+- [Website](#website)
+- [Agent Access](#agent-access)
+  - [MCP Server](#mcp-server)
+  - [Agent and LLM Entry Points](#agent-and-llm-entry-points)
+  - [Static Data Access](#static-data-access)
 - [How to Browse](#how-to-browse)
+- [Repository Structure](#repository-structure)
 - [How the Repository Works](#how-the-repository-works)
 - [Content Model](#content-model)
 - [Generated Data API](#generated-data-api)
 - [Common Workflows](#common-workflows)
-- [Contributing](#contributing)
+- [Testing and Quality Gates](#testing-and-quality-gates)
 - [Automation and CI](#automation-and-ci)
-- [Using AI Arsenal with LLMs and Agents](#using-ai-arsenal-with-llms-and-agents)
+- [Contributing](#contributing)
+- [Reports and Provenance](#reports-and-provenance)
 - [Project Principles](#project-principles)
 - [Important Files](#important-files)
 - [FAQ](#faq)
+- [Security](#security)
 - [License](#license)
 
 ---
 
-## What This Is
+## Overview
 
-AI Arsenal is a curated and machine-readable encyclopedia for practical AI engineering.
-
-It tracks:
+AI Arsenal is a curated and machine-readable encyclopedia for practical AI engineering. It tracks:
 
 - notable open-source AI projects
 - production tools
 - research papers
-- architecture decision trees
-- reference stacks
+- architecture decision trees and reference stacks
 - observability patterns
 - tips and gotchas
 - build examples
-- community resources
-- generated JSON indexes for future UI/search/API layers
+- benchmarks
+- community resources, people, and trend digests
+- generated JSON indexes for UI, search, API, and agent use
 
 Unlike a normal awesome-list, AI Arsenal enforces structure:
 
 ```text
 Markdown body         = human-readable explanation
-YAML frontmatter     = machine-readable database record
-JSON Schema          = quality gate
-TAXONOMY.md          = controlled vocabulary
-/data/*.json         = generated static API contract
+YAML frontmatter      = machine-readable database record
+JSON Schema           = quality gate
+TAXONOMY.md           = controlled vocabulary
+data/*.json           = generated static API contract
 ```
+
+Who uses it:
+
+- **AI engineers** compare tools, choose architectures, find build examples, and avoid common production mistakes.
+- **Researchers and technical leads** map papers to practical system design decisions.
+- **Product and platform teams** understand tradeoffs across cost, maturity, hosting model, observability, and operational complexity.
+- **Contributors** add validated, high-quality entries with immediate feedback.
+- **LLMs and agents** route, retrieve, filter, and summarize repository knowledge with low ambiguity.
 
 ---
 
-## Who This Is For
+## Key Features
 
-### AI Engineers
-
-Use it to compare tools, choose architectures, find build examples, and avoid common production mistakes.
-
-### Researchers and Technical Leads
-
-Use it to map papers to practical system design decisions and evaluate emerging techniques.
-
-### Product and Platform Teams
-
-Use it to understand tradeoffs across cost, maturity, hosting model, observability, and operational complexity.
-
-### Contributors
-
-Use templates and validation scripts to add high-quality entries with immediate feedback.
-
-### LLMs and Agents
-
-Use `AGENT.md`, `CONTEXT.md`, and `/data/*.json` to route, retrieve, filter, and summarize repository knowledge with minimal ambiguity.
+- **Schema-validated content** — every entry must match a JSON Schema in [`schemas/`](./schemas/) and use only values from [`TAXONOMY.md`](./TAXONOMY.md).
+- **Editorial quality gate** — entries must contain specific, non-generic analysis; restating frontmatter is a promotion failure. See [`docs/editorial-rubric.md`](./docs/editorial-rubric.md).
+- **Generated data API** — `data/*.json` provides full records, plain text, rendered HTML, headings, reading time, and search facets.
+- **Static website** — `web/` is a Vite/React app with pre-rendered per-entry pages, search, comparison, stack builder, RSS feed, and an in-browser agent tool console.
+- **MCP server** — a zero-dependency Model Context Protocol server in [`mcp/server.mjs`](./mcp/server.mjs) exposes the catalogue to any MCP client over stdio.
+- **Agent descriptors** — [`llms.txt`](./web/public/llms.txt), [`skill.md`](./web/public/skill.md), [`mcp.json`](./web/public/mcp.json), [`AGENT.md`](./AGENT.md), and [`CONTEXT.md`](./CONTEXT.md).
+- **Traceable freshness** — `enrichment_status`, `last_reviewed`, link checks, stale reports, and provenance docs keep entries accountable. See [`docs/provenance.md`](./docs/provenance.md).
+- **Automation** — GitHub Actions validate PRs, verify post-merge state, publish a JSON-only `data-release` branch, and run weekly/monthly maintenance.
 
 ---
 
@@ -106,7 +114,7 @@ Current generated stats:
 | Total content entries | 2153 |
 <!-- /AUTO-GENERATED STATS TABLE -->
 
-Browse the generated statistics in [`data/stats.json`](./data/stats.json). The table above is regenerated from that file by `pnpm run generate:readme-stats`; do not hand-edit it.
+Browse the generated statistics in [`data/stats.json`](./data/stats.json). The table above is regenerated from that file by `pnpm run generate:readme-stats`; do not hand-edit it. `pnpm run check:counts` fails CI if any published count drifts from `data/stats.json`.
 
 ---
 
@@ -115,20 +123,18 @@ Browse the generated statistics in [`data/stats.json`](./data/stats.json). The t
 Implemented and hardened:
 
 - ✅ Schema-first content foundation
-- ✅ Controlled taxonomy
-- ✅ Contributor templates
-- ✅ Validation pipeline
-- ✅ Generated JSON data layer
-- ✅ Generated search index
-- ✅ Generated registries and section indexes
+- ✅ Controlled taxonomy and contributor templates
+- ✅ Validation pipeline and editorial quality gate
+- ✅ Generated JSON data layer and search index
+- ✅ Generated registries, section indexes, and tool facet guides
 - ✅ Link, stale, path, reference, duplicate-ID, and data-contract checks
-- ✅ GitHub workflows for PR validation and scheduled maintenance
+- ✅ GitHub workflows for PR validation, post-merge verification, and scheduled maintenance
 - ✅ Batched generated-data refresh policy to avoid git history pollution
-- ✅ Core content through launch bootstrap
 - ✅ Web UI in-repo (`web/`): three-pane catalogue, per-entry SSG pages, stack builder, RSS, command palette — deployed to GitHub Pages
-- ✅ Agent surface: `llms.txt`, `skill.md`, MCP manifest + zero-dependency server
+- ✅ Agent surface: `llms.txt`, `skill.md`, MCP manifest + zero-dependency server, `AGENTS.md`, `AGENT.md`, `CONTEXT.md`
+- ✅ JSON-only `data-release` branch for external consumers
 
-Intentionally separate/future:
+Intentionally separate or future:
 
 - ⏳ Advanced integrations such as email digest providers, Cloudflare Workers API, VS Code extension, Discord bot, and mobile app are future phases
 
@@ -139,9 +145,9 @@ Intentionally separate/future:
 ### Prerequisites
 
 - Node.js `>=20`
-- pnpm `>=9`
+- pnpm `>=9` (the repo pins `pnpm@9.15.9` via `packageManager`)
 
-If pnpm is not installed globally, you can use Corepack:
+If pnpm is not installed globally, use Corepack:
 
 ```bash
 corepack enable
@@ -152,15 +158,8 @@ corepack prepare pnpm@9 --activate
 
 ```bash
 pnpm install
+pnpm --dir web install   # only needed for the website
 ```
-
-### Auto-fix minor formatting issues
-
-```bash
-pnpm run fix
-```
-
-This normalizes line endings, removes trailing whitespace, and ensures final newlines.
 
 ### Validate the repository
 
@@ -168,12 +167,14 @@ This normalizes line endings, removes trailing whitespace, and ensures final new
 pnpm run ci
 ```
 
-This runs schema validation, taxonomy validation, Markdown structure validation, path checks, reference checks, duplicate ID checks, data generation, search index generation, and data contract validation.
+This runs schema, taxonomy, structure, path, reference, internal-link, and editorial validation, duplicate and count checks, tool facet checks, migration enforcement, the unit tests, and data generation. See [Testing and Quality Gates](#testing-and-quality-gates) for the individual commands.
 
-### Check links
+### Validate only your changes
 
 ```bash
-pnpm run check:links
+pnpm run fix:changed
+pnpm run validate:changed
+pnpm run check:duplicates
 ```
 
 ### Regenerate all generated files
@@ -181,6 +182,125 @@ pnpm run check:links
 ```bash
 pnpm run generate:all
 ```
+
+### Check links
+
+```bash
+pnpm run check:links
+```
+
+### Run a local validation watcher
+
+```bash
+pnpm run dev
+```
+
+---
+
+## Website
+
+The live site is [knarayanareddy.github.io/AI-Arsenal](https://knarayanareddy.github.io/AI-Arsenal/).
+
+`web/` is a Vite + React application. Each entry has a statically generated page at `/{collection}/{id}/`, for example `/tools/anthropic-api/` or `/papers/ainslie-2023-gqa/`. Pages are built from `data/*.json`; the content and data layers stay the source of truth.
+
+Run the site locally:
+
+```bash
+pnpm --dir web install
+pnpm --dir web dev       # Vite dev server
+pnpm --dir web build     # type-check and production build to web/dist
+pnpm --dir web preview   # preview the production build
+pnpm --dir web test:web  # Vitest suite
+```
+
+The site is deployed to GitHub Pages by `.github/workflows/deploy-pages.yml` on every push to `main`.
+
+---
+
+## Agent Access
+
+AI Arsenal is designed so an agent can start with a small routing file and load only what it needs. All agent surfaces are generated from, or checked against, the same `data/*.json` layer.
+
+### MCP Server
+
+[`mcp/server.mjs`](./mcp/server.mjs) is a real [Model Context Protocol](https://modelcontextprotocol.io) server. It speaks newline-delimited JSON-RPC 2.0 over stdio and has **zero dependencies**. It supports `initialize`, `ping`, `tools/list`, and `tools/call`.
+
+The four tool definitions come from [`web/public/mcp.json`](./web/public/mcp.json), which is the same manifest the website publishes. The manifest drives the tool list, so the advertised tools and the implemented tools cannot drift. `pnpm run ci` and [`tests/mcp-server.test.js`](./tests/mcp-server.test.js) exercise the server end to end.
+
+| Tool | What it does |
+|---|---|
+| `search_arsenal` | Keyword search across all 2,153 entries (optional `vertical` and `phase` filters) |
+| `get_entry_dossier` | Full dossier for an entry id, with its canonical site URL |
+| `list_architectures` | The 29 architecture decision trees (optional `category` filter) |
+| `compare_entries` | Side-by-side comparison of two entries |
+
+Register it with an MCP client. Example for Claude Desktop's `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "ai-arsenal": {
+      "command": "node",
+      "args": ["/path/to/AI-Arsenal/mcp/server.mjs"]
+    }
+  }
+}
+```
+
+Any MCP client that supports stdio servers works the same way: run `node /path/to/AI-Arsenal/mcp/server.mjs` and speak JSON-RPC on stdin/stdout.
+
+Environment variables:
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `AI_ARSENAL_DATA_DIR` | Directory with `data/*.json` | `<repo>/data` |
+| `AI_ARSENAL_MCP_MANIFEST` | Path to the tool manifest | `<repo>/web/public/mcp.json` |
+
+Notes:
+
+- The server reads `data/*.json` directly. Run `pnpm run generate:all` first if the data files are missing or stale.
+- Diagnostics go to stderr. Stdout carries protocol messages only.
+- The website also has an in-browser agent console that runs the same tool contracts client-side against `data/*.json`. It is a demo of the contracts, not a replacement for the stdio server.
+
+### Agent and LLM Entry Points
+
+Recommended loading order for an agent:
+
+1. [`AGENTS.md`](./AGENTS.md) — repository instructions for coding agents
+2. [`AGENT.md`](./AGENT.md) — routing map: where to look for each question
+3. [`CONTEXT.md`](./CONTEXT.md) — dense generated summary of the catalogue
+4. [`TAXONOMY.md`](./TAXONOMY.md) — controlled vocabulary and valid filter values
+5. `data/index.json` or `data/search-index.json` — find candidates
+6. Specific `data/*.json` records or `content/**/*.md` files — full detail
+
+Published descriptors on the website:
+
+| File | Purpose |
+|---|---|
+| [`llms.txt`](./web/public/llms.txt) | Compact catalogue summary with counts, verticals, and data endpoints |
+| [`skill.md`](./web/public/skill.md) | Agent skill descriptor with capabilities and endpoints |
+| [`mcp.json`](./web/public/mcp.json) | MCP tool manifest and catalogue counts |
+
+Prompt templates live in [`meta/prompt-templates/`](./meta/prompt-templates/). Guides:
+
+- [`docs/llm-agent-guide.md`](./docs/llm-agent-guide.md)
+- [`meta/how-to-use-with-agents.md`](./meta/how-to-use-with-agents.md)
+- [`meta/how-to-use-with-llm.md`](./meta/how-to-use-with-llm.md)
+- [`meta/how-to-use-for-humans.md`](./meta/how-to-use-for-humans.md)
+
+### Static Data Access
+
+External consumers can fetch root-level JSON from the generated `data-release` branch. It is rebuilt by automation and is safe to treat as a stable, read-only endpoint:
+
+```text
+https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json
+https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json
+https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json
+```
+
+The same files are available in this repository under [`data/`](./data/) and on the website (`/data/...`). See [`docs/data-release.md`](./docs/data-release.md) for the full URL list and consumer example.
+
+For an agent skill, `skill.md` describes the catalogue and its endpoints. For MCP clients, use `mcp/server.mjs` over stdio. For plain HTTP clients, use the `data-release` URLs or the `data/*.json` files.
 
 ---
 
@@ -196,11 +316,41 @@ Start with these sections:
 | Observability | [`content/observability/`](./content/observability/) | Tracing, monitoring, evaluation, cost tracking |
 | Research | [`content/research/`](./content/research/) | Must-read papers and individual paper summaries |
 | Tips | [`content/tips-and-tricks/`](./content/tips-and-tricks/) | Practical optimizations and production gotchas |
+| Guides | `content/guides/` | End-to-end technical recipes and implementation guides |
+| Benchmarks | [`content/benchmarks/`](./content/benchmarks/) | Performance, latency, cost, and throughput benchmark records |
 | Build examples | [`content/build-examples/`](./content/build-examples/) | Starter, intermediate, and advanced project guides |
-| Community | [`content/community/`](./content/community/) | People, channels, and newsletters |
+| Community | [`content/community/`](./content/community/) | People, channels, newsletters, and communities |
 | Trending | [`content/trending/`](./content/trending/) | Weekly and evergreen ecosystem signals |
+| Digests | [`content/digests/`](./content/digests/) | Monthly digest snapshots |
 
 Each directory has an `_index.md` file for navigation. Registry files such as `content/projects/_registry.md` and `content/tools/_registry.md` are generated and should not be edited manually.
+
+---
+
+## Repository Structure
+
+```text
+AI-Arsenal/
+├── AGENTS.md, AGENT.md, CONTEXT.md   # agent and LLM entry points
+├── TAXONOMY.md                        # controlled vocabulary
+├── CONTRIBUTING.md, GOVERNANCE.md     # contribution and decision process
+├── SECURITY.md, CODE_OF_CONDUCT.md    # policies
+├── LICENSE, LICENSE-CONTENT           # code and content licenses
+├── schemas/                           # JSON Schemas per entry type
+├── templates/                         # starter Markdown templates
+├── content/                           # the knowledge base (Markdown + frontmatter)
+├── data/                              # generated JSON API and reports
+├── docs/                              # guides, policies, reports
+├── meta/                              # usage guides, prompt templates, sources
+├── mcp/                               # MCP server (stdio, zero dependencies)
+├── scripts/                           # validation, generation, and automation scripts
+├── tests/                             # Node test suite for scripts and the MCP server
+├── web/                               # Vite/React website (public/ holds llms.txt, skill.md, mcp.json)
+├── quarantine/                        # discovery candidates that do not meet the bar
+├── .github/workflows/                 # CI, deploy, and scheduled maintenance
+├── package.json                       # all commands are scripts here
+├── PROGRESS.md, CHANGELOG.md          # progress and change history
+```
 
 ---
 
@@ -227,8 +377,10 @@ Layer 4: Data API Layer
   data/*.json
   generated static JSON
 
-Layer 5: Future UI Layer
-  separate repository consuming /data/*.json
+Layer 5: Experience Layer
+  web/ (website and SSG entry pages)
+  mcp/ (MCP server for agents)
+  llms.txt, skill.md, mcp.json
 ```
 
 The key design rule is:
@@ -288,13 +440,13 @@ All controlled values live in [`TAXONOMY.md`](./TAXONOMY.md), including:
 - paper importance values
 - buzz sources
 
-If a value is not in `TAXONOMY.md`, validation should reject it.
+If a value is not in `TAXONOMY.md`, validation rejects it. Read [`docs/content-model.md`](./docs/content-model.md) and [`docs/schema-and-taxonomy.md`](./docs/schema-and-taxonomy.md) for the full contract.
 
 ---
 
 ## Generated Data API
 
-The `/data` directory is the generated static API contract.
+The `data/` directory is the generated static API contract.
 
 | File | Purpose |
 |---|---|
@@ -315,9 +467,12 @@ The `/data` directory is the generated static API contract.
 | [`data/tags.json`](./data/tags.json) | Tag counts and type distribution |
 | [`data/stats.json`](./data/stats.json) | Repository statistics |
 | [`data/search-index.json`](./data/search-index.json) | FlexSearch-compatible search documents and facets |
+| [`data/enrichment-report.json`](./data/enrichment-report.json) | Enrichment status report |
 | [`data/github-cache.json`](./data/github-cache.json) | Cached GitHub metrics from star refresh automation |
 | [`data/link-check-report.json`](./data/link-check-report.json) | Latest link-check report |
 | [`data/stale-report.json`](./data/stale-report.json) | Latest stale-content report |
+| [`data/freshness-triage.json`](./data/freshness-triage.json) | Freshness triage worklist data |
+| [`data/package-stats.json`](./data/package-stats.json) | Package download statistics |
 
 Generated data includes:
 
@@ -336,52 +491,16 @@ Read more in [`docs/data-api.md`](./docs/data-api.md). External consumers can al
 
 ## Common Workflows
 
-### Add a new project
+### Add a new entry
 
 ```bash
-pnpm run new:project
+pnpm run new:project      # or new:tool, new:paper, new:tip, new:benchmark
 pnpm run fix:changed
 pnpm run validate:changed
 pnpm run check:duplicates
 ```
 
-Then edit the generated Markdown file and open a PR.
-
-### Add a new tool
-
-```bash
-pnpm run new:tool
-pnpm run fix:changed
-pnpm run validate:changed
-pnpm run check:duplicates
-```
-
-### Add a new paper
-
-```bash
-pnpm run new:paper
-pnpm run fix:changed
-pnpm run validate:changed
-pnpm run check:duplicates
-```
-
-### Add a new tip
-
-```bash
-pnpm run new:tip
-pnpm run fix:changed
-pnpm run validate:changed
-pnpm run check:duplicates
-```
-
-### Add a new benchmark
-
-```bash
-pnpm run new:benchmark
-pnpm run fix:changed
-pnpm run validate:changed
-pnpm run check:duplicates
-```
+Then write the Markdown body and open a PR. Scaffolded bodies contain placeholders and will not pass the editorial quality gate until they contain specific analysis.
 
 Benchmarks require live verification: set `leaderboards[].last_checked`, use SOTA-safe wording (date + leaderboard URL + protocol variant), and flag unverified entries `enrichment_status: draft`. See [`docs/reports/PR_DESCRIPTION_BENCHMARKS.md`](./docs/reports/PR_DESCRIPTION_BENCHMARKS.md) for the full verification policy.
 
@@ -405,23 +524,99 @@ For authenticated GitHub API access:
 GITHUB_TOKEN=ghp_xxx pnpm run update:stars
 ```
 
-### Find stale entries
+### Find stale entries and reports
 
 ```bash
 pnpm run check:stale
+pnpm run report:enrichment
+pnpm run report:debt
+pnpm run audit:generated-prose
 ```
 
-### Run a local validation watcher
+### Work on the website
 
 ```bash
-pnpm run dev
+pnpm --dir web install
+pnpm --dir web dev
+pnpm --dir web build
+pnpm --dir web test:web
 ```
+
+### Preview the data release locally
+
+```bash
+pnpm run generate:all
+pnpm run prepare:data-release
+```
+
+The output appears in `.data-release/` and is not committed to `main`.
+
+---
+
+## Testing and Quality Gates
+
+`pnpm run ci` is the full local gate. It runs:
+
+- `pnpm run validate:all` — schema, taxonomy, structure, paths, references, internal links, editorial quality (changed and all)
+- `pnpm run check:duplicates` — duplicate entry IDs and overlaps
+- `pnpm run check:counts` — published counts match `data/stats.json`
+- `pnpm run check:tool-facets` and `pnpm run check:tools-by-job` — generated tool guides are current
+- migration enforcement for every vertical
+- `pnpm test` — Node test suite (`tests/*.test.js`, including the MCP server) and the web Vitest suite
+- `pnpm run generate:all` — regeneration succeeds and the data contract stays valid
+
+Other focused checks:
+
+| Command | Purpose |
+|---|---|
+| `pnpm test` | Unit tests for scripts, validators, and the MCP server |
+| `pnpm --dir web run test:web` | Website tests |
+| `pnpm run validate:editorial:all` | Full-catalog editorial quality gate |
+| `pnpm run validate:data` | Validate the generated data contract |
+| `pnpm run check:links` | Full link check (network) |
+| `pnpm run validate:links` | Changed-file link check |
+| `pnpm run check:a11y` | axe accessibility audit over the built website (build `web/` first) |
+| `pnpm run check:stale` | Stale-content report |
+| `node scripts/check-generated-fresh.js` | Verify generated docs and reports are current |
+
+`--changed-only` modes use `git diff`, so untracked files show as "0 changed". Use the full validators for brand-new files.
+
+---
+
+## Automation and CI
+
+AI Arsenal uses a scalable CI model:
+
+- PRs validate changed content quickly.
+- Global invariants are still checked.
+- Generated data is verified but not committed on every merge.
+- Scheduled workflows open batched maintenance PRs.
+- The website deploys from `main` to GitHub Pages.
+
+Key workflows:
+
+| Workflow | File | Purpose |
+|---|---|---|
+| PR Validation | `.github/workflows/on-pr.yml` | Changed-file validation, global checks, generated data contract, changed-link checks, unit tests, accessibility, generated-doc freshness |
+| Post-Merge Verification | `.github/workflows/on-merge.yml` | Full post-merge verification without committing generated files |
+| Deploy to GitHub Pages | `.github/workflows/deploy-pages.yml` | Build `web/` and deploy the site on push to `main` |
+| Data Release Refresh | `.github/workflows/data-refresh.yml` | Rebuild and publish generated JSON to the orphan `data-release` branch |
+| Weekly Refresh | `.github/workflows/weekly.yml` | Weekly metrics, links, and trending PR |
+| Monthly Digest & Snapshot | `.github/workflows/monthly.yml` | Monthly digest, stale report, and stats PR |
+| Weekly Count Drift Check | `.github/workflows/count-drift.yml` | Scheduled check for count drift |
+| Manual Maintenance | `.github/workflows/manual.yml` | Manual maintenance tasks |
+| No-Skip-CI Enforcement | `.github/workflows/no-skip-ci.yml` | Reject commits that use `[skip ci]` |
+| CodeQL | `.github/workflows/codeql.yml` | Static analysis for JavaScript |
+| OSSF Scorecard | `.github/workflows/scorecard.yml` | Supply-chain security checks |
+| Release | `.github/workflows/release.yml` | Release automation |
+
+Read [`docs/automation-policy.md`](./docs/automation-policy.md) and [`docs/maintainer-runbook.md`](./docs/maintainer-runbook.md) for details.
 
 ---
 
 ## Contributing
 
-Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) first.
+Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) first. Also see [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) and [`GOVERNANCE.md`](./GOVERNANCE.md).
 
 Before opening a PR:
 
@@ -441,78 +636,30 @@ Important rules:
 
 - Use templates or scaffold commands.
 - Do not invent taxonomy values casually; update `TAXONOMY.md` only when justified.
-- Entry IDs must be unique and match the filename.
-- Do not manually edit generated registries unless you are changing the generator.
-- Generated data is refreshed through batched automation PRs to avoid git history pollution.
+- Entry IDs must be unique, kebab-case, and match the filename.
+- Do not manually edit generated registries or `data/*.json`; change the source Markdown or generator and regenerate.
+- Keep links real. Do not invent URLs. Verify sources and dates (YYYY-MM-DD).
+- Substantive edits must meet the editorial quality gate and keep `enrichment_status` and `last_reviewed` accurate.
+- Disclose AI assistance in PRs when relevant.
+- Work on a branch; do not commit directly to `main`.
+
+Read [`docs/contributor-guide.md`](./docs/contributor-guide.md) and [`docs/getting-started.md`](./docs/getting-started.md) for step-by-step help.
 
 ---
 
-## Automation and CI
+## Reports and Provenance
 
-AI Arsenal uses a scalable CI model:
+Audits and review reports live in [`docs/reports/`](./docs/reports/). Highlights:
 
-- PRs validate changed content quickly.
-- Global invariants are still checked.
-- Generated data is verified but not committed on every merge.
-- Scheduled workflows open batched maintenance PRs.
+- [`docs/reports/README.md`](./docs/reports/README.md) — report index
+- [`docs/reports/full-review-2026-12-26/SPOTCHECK.md`](./docs/reports/full-review-2026-12-26/SPOTCHECK.md) — independent source spot-checks of promoted entries
+- [`docs/reports/content-debt-report.md`](./docs/reports/content-debt-report.md) — content debt summary
+- [`docs/generated-prose-audit.md`](./docs/generated-prose-audit.md) — generated prose quality audit
+- [`docs/freshness-worklist.md`](./docs/freshness-worklist.md) — stale-entry triage worklist
+- [`docs/status-drift-audit.md`](./docs/status-drift-audit.md) — status drift audit
+- [`docs/editorial-baseline.json`](./docs/editorial-baseline.json) — baseline for the editorial quality gate
 
-Key workflows:
-
-| Workflow | Purpose |
-|---|---|
-| `.github/workflows/on-pr.yml` | Changed-file validation, global checks, generated data contract, changed-link checks |
-| `.github/workflows/on-merge.yml` | Full post-merge verification without committing generated files |
-| `.github/workflows/data-refresh.yml` | Daily publish of generated JSON to the orphan `data-release` branch (no PR) |
-| `.github/workflows/weekly.yml` | Weekly metrics, links, and trending PR |
-| `.github/workflows/monthly.yml` | Monthly digest, stale report, and stats PR |
-| `.github/workflows/manual.yml` | Manual maintenance tasks |
-
-Read [`docs/automation-policy.md`](./docs/automation-policy.md) for details.
-
----
-
-## Using AI Arsenal with LLMs and Agents
-
-For LLMs, start with:
-
-1. [`AGENT.md`](./AGENT.md) — routing map
-2. [`CONTEXT.md`](./CONTEXT.md) — dense summary
-3. [`TAXONOMY.md`](./TAXONOMY.md) — vocabulary contract
-4. `/data/*.json` — structured API data
-
-Prompt templates are available in [`meta/prompt-templates/`](./meta/prompt-templates/).
-
-Useful docs:
-
-- [`meta/how-to-use-with-llm.md`](./meta/how-to-use-with-llm.md)
-- [`meta/how-to-use-with-agents.md`](./meta/how-to-use-with-agents.md)
-- [`docs/llm-agent-guide.md`](./docs/llm-agent-guide.md)
-
-### MCP server
-
-[`mcp/server.mjs`](./mcp/server.mjs) is a real [Model Context Protocol](https://modelcontextprotocol.io) server (stdio, zero dependencies) that serves the catalogue to any MCP client. It implements exactly the four tools advertised in [`web/public/mcp.json`](./web/public/mcp.json) — the manifest drives the tool list, so the two cannot drift:
-
-| Tool | What it does |
-|---|---|
-| `search_arsenal` | Keyword search across all 2,153 entries (optional `vertical` and `phase` filters) |
-| `get_entry_dossier` | Full dossier for an entry id, with its canonical site URL |
-| `list_architectures` | The 29 architecture decision trees (optional `category` filter) |
-| `compare_entries` | Side-by-side comparison of two entries |
-
-Register it with an MCP client, for example in Claude Desktop's `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "ai-arsenal": {
-      "command": "node",
-      "args": ["/path/to/AI-Arsenal/mcp/server.mjs"]
-    }
-  }
-}
-```
-
-The server reads `data/*.json` directly (override with `AI_ARSENAL_DATA_DIR`) and is covered by [`tests/mcp-server.test.js`](./tests/mcp-server.test.js).
+`enrichment_status` values (`draft`, `reviewed`, `verified`, and others) are defined in [`docs/provenance.md`](./docs/provenance.md). Reviews are source-based unless an entry says otherwise; they are not hands-on benchmarks.
 
 ---
 
@@ -534,23 +681,39 @@ These principles guide repository structure, schema choices, automation, and con
 
 | File | Purpose |
 |---|---|
+| [`AGENTS.md`](./AGENTS.md) | Instructions for coding agents working in this repository |
 | [`AGENT.md`](./AGENT.md) | LLM/agent navigation map |
 | [`CONTEXT.md`](./CONTEXT.md) | Dense generated repository summary |
 | [`TAXONOMY.md`](./TAXONOMY.md) | Controlled vocabulary |
+| [`PROGRESS.md`](./PROGRESS.md) | Population progress |
+| [`CHANGELOG.md`](./CHANGELOG.md) | Change history |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Contributor guide |
 | [`GOVERNANCE.md`](./GOVERNANCE.md) | Maintainer roles and decision process |
 | [`SECURITY.md`](./SECURITY.md) | Security reporting policy |
+| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | Community standards |
+| [`CITATION.cff`](./CITATION.cff) | Citation metadata |
+| [`mcp/server.mjs`](./mcp/server.mjs) | MCP server (stdio, zero dependencies) |
+| [`web/public/mcp.json`](./web/public/mcp.json) | MCP tool manifest |
+| [`web/public/llms.txt`](./web/public/llms.txt) | LLM catalogue descriptor |
+| [`web/public/skill.md`](./web/public/skill.md) | Agent skill descriptor |
 | [`schemas/README.md`](./schemas/README.md) | Schema system overview |
 | [`scripts/README.md`](./scripts/README.md) | Automation script reference |
 | [`templates/README.md`](./templates/README.md) | Entry template guide |
 | [`docs/getting-started.md`](./docs/getting-started.md) | Beginner-friendly setup guide |
 | [`docs/contributor-guide.md`](./docs/contributor-guide.md) | Step-by-step contribution guide |
+| [`docs/content-model.md`](./docs/content-model.md) | Content model details |
+| [`docs/editorial-rubric.md`](./docs/editorial-rubric.md) | Editorial quality rules |
 | [`docs/data-api.md`](./docs/data-api.md) | Generated JSON API guide |
-| [`docs/data-release.md`](./docs/data-release.md) | Dedicated data-release branch guide |
+| [`docs/data-release.md`](./docs/data-release.md) | Dedicated `data-release` branch guide |
+| [`docs/llm-agent-guide.md`](./docs/llm-agent-guide.md) | LLM and agent usage guide |
 | [`docs/maintainer-runbook.md`](./docs/maintainer-runbook.md) | Maintainer operations guide |
+| [`docs/automation-policy.md`](./docs/automation-policy.md) | Automation and CI policy |
 | [`docs/provenance.md`](./docs/provenance.md) | Content provenance and `enrichment_status` meanings |
+| [`docs/release-process.md`](./docs/release-process.md) | Release process |
 | [`docs/troubleshooting.md`](./docs/troubleshooting.md) | Common errors and fixes |
 | [`docs/faq.md`](./docs/faq.md) | Frequently asked questions |
+| [`docs/reports/README.md`](./docs/reports/README.md) | Reports index |
+| [`meta/prompt-templates/README.md`](./meta/prompt-templates/README.md) | Prompt templates for agents |
 
 ---
 
@@ -558,26 +721,50 @@ These principles guide repository structure, schema choices, automation, and con
 
 ### Is this a website?
 
-Yes — and it lives in this repository. `web/` is a Vite/React app deployed to GitHub Pages (`knarayanareddy.github.io/AI-Arsenal`), with per-entry pages pre-rendered at build time. The content and data layer (`content/`, `data/`) remains the source of truth the site is generated from, so the repo still works as a browsable GitHub knowledge base and a JSON API on its own.
+Yes — and it lives in this repository. `web/` is a Vite/React app deployed to GitHub Pages (`knarayanareddy.github.io/AI-Arsenal`), with per-entry pages pre-rendered at build time. The content and data layer (`content/`, `data/`) remains the source of truth, so the repo also works as a browsable GitHub knowledge base and a JSON API on its own.
+
+### Can agents query the catalogue over MCP?
+
+Yes. Run `node mcp/server.mjs` as a stdio MCP server in any MCP client. It exposes `search_arsenal`, `get_entry_dossier`, `list_architectures`, and `compare_entries` from `web/public/mcp.json`. See [MCP Server](#mcp-server).
 
 ### Why Markdown instead of a database?
 
-Markdown keeps the project forkable, reviewable, versioned, and contributor-friendly. YAML frontmatter provides the database-like structure.
+Markdown keeps the project forkable, reviewable, versioned, and contributor-friendly. YAML frontmatter provides the database-like structure, and JSON Schema enforces it.
 
 ### Why so much schema validation?
 
-The schema layer is the quality guarantor. It makes the content queryable, comparable, and safe for future UI/API/LLM consumers.
+The schema layer is the quality guarantor. It makes the content queryable, comparable, and safe for UI, API, and LLM consumers. The editorial gate adds substance checks on top of structural validity.
 
-### Should contributors edit `/data/*.json`?
+### Should contributors edit `data/*.json`?
 
 Usually no. Data files are generated. Edit Markdown content, then let automation regenerate the data layer.
 
 ### Why not auto-commit generated files on every merge?
 
-Because it creates git history noise and merge conflicts at scale. Generated files are refreshed through batched automation PRs instead.
+Because it creates git history noise and merge conflicts at scale. Generated files are refreshed through batched automation PRs and the `data-release` branch instead.
+
+### How current are the entries?
+
+Every reviewed entry carries `last_reviewed` and `enrichment_status`. `pnpm run check:stale` and the freshness reports show what needs another look. See [`docs/provenance.md`](./docs/provenance.md).
+
+### Where do I report a problem or a security issue?
+
+Open an issue for content or tooling problems. For security issues, follow [`SECURITY.md`](./SECURITY.md); do not open a public issue.
+
+---
+
+## Security
+
+- Report vulnerabilities as described in [`SECURITY.md`](./SECURITY.md).
+- Never commit secrets, tokens, or private data. Link-check and star-refresh workflows read `GITHUB_TOKEN` from the workflow environment only.
+- The MCP server reads local JSON files under `data/` (or `AI_ARSENAL_DATA_DIR`) and writes protocol messages to stdout only. It makes no network calls.
+- External links and sources are checked by automation, but content is informational. Verify commands and code before you run them.
 
 ---
 
 ## License
 
-MIT. See [`LICENSE`](./LICENSE).
+- Code, scripts, schemas, and website: MIT. See [`LICENSE`](./LICENSE).
+- Curated content under `content/`: CC-BY-4.0. See [`LICENSE-CONTENT`](./LICENSE-CONTENT).
+
+When you reuse content, attribute AI Arsenal contributors and link to the repository. Citation metadata is in [`CITATION.cff`](./CITATION.cff).
