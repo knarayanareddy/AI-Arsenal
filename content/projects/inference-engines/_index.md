@@ -52,10 +52,10 @@ Before selecting an inference engine:
 - [whisper.cpp](./whisper-cpp.md) — ⭐ 56499
 - [LocalAI](./localai.md) — ⭐ 51156
 - [exo (exo-explore)](./exo.md) — ⭐ 48975
-- [textgen](./oobabooga-textgen.md) — ⭐ 47769
-- [text-generation-webui (oobabooga)](./text-generation-webui.md) — ⭐ 47769
+- [TextGen (formerly text-generation-webui)](./text-generation-webui.md) — ⭐ 47769
 - [airllm](./airllm.md) — ⭐ 44630
 - [Handy](./cjpais-handy.md) — ⭐ 43992
+- [SGLang](./sglang.md) — ⭐ 40235
 
 ### Browse All
 
@@ -113,7 +113,6 @@ Before selecting an inference engine:
 - [oMLX](./omlx.md) — LLM inference server for Apple Silicon with continuous batching, tiered KV caching, and a macOS menu-bar app
 - [onnx](./onnx-onnx.md) — Versioned serialization format and operator schema for ML graphs, plus checker and shape-inference tooling
 - [ONNX Runtime](./onnxruntime.md) — Microsoft's cross-platform inference runtime for the ONNX graph format — one exported model runs on CPU, GPU, mobile, and browser via execution providers
-- [textgen](./oobabooga-textgen.md) — AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs
 - [OpenVINO](./openvino.md) — Intel's open toolkit for optimizing and deploying AI inference across CPUs, integrated GPUs, and NPUs, with model conversion, quantization
 - [Otari](./otari.md) — Self-hosted AI gateway that routes one endpoint to 40+ providers with virtual keys, budgets, and usage tracking
 - [Piper](./piper-tts.md) — A fast, local neural text-to-speech system optimized for the Raspberry Pi and low-power devices, using VITS-based voices exported to onnxruntime
@@ -131,7 +130,7 @@ Before selecting an inference engine:
 - [TabbyAPI](./tabbyapi.md) — FastAPI server for ExLlamaV3 models with an OpenAI-compatible API, paged-attention batching, and a rolling release cadence
 - [TensorRT-LLM](./tensorrt-llm.md) — NVIDIA's open-source LLM inference library with hand-tuned kernels, in-flight batching and FP8/FP4 quantization for peak GPU throughput
 - [Text Generation Inference](./text-generation-inference.md) — Hugging Face's Rust-and-Python LLM server, now archived after entering maintenance mode in December 2025
-- [text-generation-webui (oobabooga)](./text-generation-webui.md) — The Gradio-based local LLM workbench — multiple loader backends, deep sampling control, character/instruct modes, extensions, and an OpenAI-compatible API
+- [TextGen (formerly text-generation-webui)](./text-generation-webui.md) — AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs
 - [vLLM](./vllm.md) — High-throughput inference and serving engine for LLMs with batching and OpenAI-compatible APIs
 - [vLLM-MLX](./vllm-mlx.md) — MLX-backed OpenAI- and Anthropic-compatible local inference server for Apple Silicon with batching, vision, and MCP tool calling
 - [vLLM-Omni](./vllm-omni.md) — Framework for efficient inference with omni-modality models across text, vision, audio, and generation pipelines

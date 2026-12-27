@@ -5,7 +5,7 @@
     "generate": "pnpm run editorial:baseline",
     "prune": "pnpm run editorial:baseline:prune",
     "warning": "Do not edit by hand. CI fails on findings not listed here and on stale (resolved) entries.",
-    "count": 428
+    "count": 425
   },
   "entries": [
     {
@@ -505,24 +505,6 @@
       "file": "content/projects/frameworks/autogpt.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/comfyui.md::rejected-boilerplate::199692b8e00ca215",
-      "file": "content/projects/frameworks/comfyui.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /beyond the headline description.{#,#}is the honest source/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/comfyui.md::rejected-boilerplate::721bee03247f0fb3",
-      "file": "content/projects/frameworks/comfyui.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /maturity is recorded as (?:production|beta|experimental), so the interface is treated as stable enough/i"
-    },
-    {
-      "fingerprint": "content/projects/frameworks/comfyui.md::rejected-boilerplate::a03abdd3449e6b61",
-      "file": "content/projects/frameworks/comfyui.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /scenarios have in common/i"
     },
     {
       "fingerprint": "content/projects/frameworks/crewai.md::rejected-boilerplate::390a120bbfb69c14",

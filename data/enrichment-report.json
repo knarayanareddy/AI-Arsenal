@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-27T21:39:11.221Z",
+  "generated_at": "2026-12-27T21:40:12.017Z",
   "threshold_days": 180,
-  "total_entries": 2153,
+  "total_entries": 2151,
   "queue": 30,
-  "done": 2123,
+  "done": 2121,
   "by_priority": {
     "p0": 30,
     "p1": 0,

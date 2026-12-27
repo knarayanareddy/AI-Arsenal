@@ -44,7 +44,7 @@
 - **Licenses corrected**: airunner (Apache-2.0), aisoc (AGPL-3.0), orama (Apache-2.0), SenseVoice (MIT), SurrealDB (BSL-1.1), wav2letter (BSD-3-Clause), caveman (Apache-2.0), Qwen (Apache-2.0), MinerU (Apache-2.0 with additional terms), Chrome DevTools MCP (BSD-3-Clause).
 - **Research and benchmarks**: fixed wrong arXiv IDs for `do-not-answer`, RGB and JailbreakBench; corrected SEED-Bench title, `SALAD-Bench` owner and `OSWorld` leaderboard; replaced dead Papers with Code URLs with Hugging Face/EvalPlus pages; fixed paper IDs, author/year fields and dead links across papers and benchmarks.
 - **Broken links and stale claims**: removed dead CLI scripts and docs URLs (OpenLIT, ColPali, Coqui TTS, H2O, SkyPilot, pyannote), refreshed star/open-issue/pricing figures that had drifted (for example Memvid 1,600 → 17,564 stars; ONNX Runtime and GPT-SoVITS star resets), and replaced stale `actively-maintained` signals when the last push was older than 30 days.
-- **Editorial cleanup**: removed fixed boilerplate that the freshness pass exposed (12 resolved baseline entries pruned from `docs/editorial-baseline.json`, 428 remain), fixed missing or renamed required tool sections in PromptLayer and Recursi, and repaired one duplicated footer between the two ComfyUI entries.
+- **Editorial cleanup**: removed fixed boilerplate that the freshness pass exposed (12 resolved baseline entries pruned from `docs/editorial-baseline.json`; three more pruned after the duplicate consolidation), fixed missing or renamed required tool sections in PromptLayer and Recursi, and merged the two duplicate ComfyUI entries.
 
 ## Verification
 
@@ -57,6 +57,6 @@
 ## Known limits and follow-ups
 
 - Reviews were source-based, not hands-on. Historical benchmark score snapshots dated 2026-07 and approximate paper citation counts were not re-sampled; links were re-verified and the notes say so.
-- Two overlapping pairs point at the same repository and were left for a maintainer decision: `comfyui` / `comfy-org-comfyui` (both `Comfy-Org/ComfyUI`) and `text-generation-webui` / `oobabooga-textgen` (both `oobabooga/textgen`). The duplicate check passes, but the overlap is real.
+- Two overlapping pairs were consolidated after the refresh: `comfyui` absorbed `comfy-org-comfyui` (both `Comfy-Org/ComfyUI`) and `text-generation-webui` absorbed `oobabooga-textgen` (both `oobabooga/textgen`). The canonical entry IDs remain; the duplicate files were removed and incoming `alternatives` references repointed to `comfyui`. Catalogue count is now 2,151 entries.
 - `finsight-ai` has a deleted upstream repository with no successor; it is marked `deprecated`, but the schema requires a `github_url`, so the dead URL remains in that field.
 - `docs/freshness-worklist.md` still shows the 2026-10-24 triage until the triage script is re-run with a GitHub token (it needs one even for the single remaining no-repo entry).

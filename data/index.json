@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-27T17:20:27.763Z",
-    "total_projects": 671,
+    "generated_at": "2026-12-27T18:00:02.316Z",
+    "total_projects": 669,
     "total_tools": 459,
     "total_papers": 294,
     "total_tips": 337,
@@ -40,7 +40,7 @@
       "id": "2026-12",
       "type": "digest",
       "name": "AI Arsenal Digest — 2026-12",
-      "description": "2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 2123 done / 30 queued (30 generated hub/digest pages lack an enrichment field). Catalogue total 2153 entries.",
+      "description": "2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 2121 done / 30 queued (30 generated hub/digest pages lack an enrichment field). Catalogue total 2151 entries.",
       "tags": [
         "trending",
         "new-arrival"
@@ -6996,7 +6996,7 @@
       "featured": false
     },
     {
-      "id": "comfy-org-comfyui",
+      "id": "comfyui",
       "type": "project",
       "name": "ComfyUI",
       "description": "GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay",
@@ -7005,25 +7005,6 @@
         "graphs",
         "tool-use",
         "multimodal"
-      ],
-      "path": "content/projects/frameworks/comfy-org-comfyui.md",
-      "url": "content/projects/frameworks/comfy-org-comfyui",
-      "last_updated": "2026-12-27",
-      "category": "multimodal",
-      "maturity": "production",
-      "cost_model": "open-source",
-      "status": "active",
-      "featured": false
-    },
-    {
-      "id": "comfyui",
-      "type": "project",
-      "name": "ComfyUI",
-      "description": "Node-graph engine for visual generative AI: the standard open-source interface for building diffusion and video-generation pipelines",
-      "tags": [
-        "multimodal",
-        "orchestration",
-        "self-hosted"
       ],
       "path": "content/projects/frameworks/comfyui.md",
       "url": "content/projects/frameworks/comfyui",
@@ -25381,26 +25362,6 @@
       "featured": false
     },
     {
-      "id": "oobabooga-textgen",
-      "type": "project",
-      "name": "textgen",
-      "description": "AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs",
-      "tags": [
-        "local",
-        "llm",
-        "quantization",
-        "self-hosted"
-      ],
-      "path": "content/projects/inference-engines/oobabooga-textgen.md",
-      "url": "content/projects/inference-engines/oobabooga-textgen",
-      "last_updated": "2026-12-27",
-      "category": "llms",
-      "maturity": "production",
-      "cost_model": "open-source",
-      "status": "active",
-      "featured": false
-    },
-    {
       "id": "open-autoglm",
       "type": "project",
       "name": "Open-AutoGLM",
@@ -36257,10 +36218,12 @@
     {
       "id": "text-generation-webui",
       "type": "project",
-      "name": "text-generation-webui (oobabooga)",
-      "description": "The Gradio-based local LLM workbench — multiple loader backends, deep sampling control, character/instruct modes, extensions, and an OpenAI-compatible API",
+      "name": "TextGen (formerly text-generation-webui)",
+      "description": "AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs",
       "tags": [
+        "local",
         "llm",
+        "quantization",
         "self-hosted",
         "inference"
       ],

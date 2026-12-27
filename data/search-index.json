@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-27T17:27:39.271Z",
+  "generated_at": "2026-12-27T18:00:14.562Z",
   "config": {
     "document": {
       "id": "id",
@@ -48,7 +48,7 @@
   },
   "facets": {
     "types": {
-      "project": 671,
+      "project": 669,
       "tool": 459,
       "paper": 294,
       "tip": 337,
@@ -65,9 +65,9 @@
     "tags": {
       "agents": 684,
       "routing": 52,
-      "orchestration": 162,
+      "orchestration": 161,
       "structured-output": 97,
-      "llm": 664,
+      "llm": 663,
       "tool-use": 305,
       "efficiency": 207,
       "streaming": 61,
@@ -78,7 +78,7 @@
       "inference": 354,
       "transformers": 55,
       "vision": 115,
-      "multimodal": 255,
+      "multimodal": 254,
       "research": 108,
       "stateful": 46,
       "mcp": 85,
@@ -86,7 +86,7 @@
       "rag": 259,
       "graphs": 21,
       "planning": 41,
-      "self-hosted": 261,
+      "self-hosted": 259,
       "evaluation": 566,
       "benchmark": 262,
       "security": 190,
@@ -132,7 +132,7 @@
     },
     "categories": {
       "agents": 186,
-      "llms": 142,
+      "llms": 141,
       "voice-audio": 57,
       "computer-vision": 36,
       "observability": 15,
@@ -140,7 +140,7 @@
       "tooling": 44,
       "rag": 89,
       "data-pipelines": 28,
-      "multimodal": 76,
+      "multimodal": 75,
       "code-generation": 13,
       "agent-reliability": 35,
       "debugging-llm-apps": 70,
@@ -177,27 +177,27 @@
     },
     "maturity": {
       "beta": 470,
-      "production": 595,
+      "production": 593,
       "experimental": 27,
       "alpha": 38
     },
     "cost_model": {
-      "open-source": 855,
+      "open-source": 853,
       "self-hostable": 24,
       "freemium": 137,
       "usage-based": 93,
       "paid": 21
     },
     "status": {
-      "active": 1415,
+      "active": 1413,
       "archived": 30,
       "watching": 23,
       "deprecated": 15,
       "reviewed": 4
     },
     "phase": {
-      "framework": 156,
-      "inference-engine": 82,
+      "framework": 155,
+      "inference-engine": 81,
       "agent-system": 125,
       "foundation-model": 110,
       "training-and-alignment": 72,
@@ -244,19 +244,19 @@
     },
     "domain": {
       "general-purpose": 288,
-      "language": 352,
+      "language": 351,
       "audio": 75,
-      "vision": 145,
+      "vision": 144,
       "reasoning": 79,
       "multimodal": 95,
       "safety-and-alignment": 12,
       "reinforcement-learning": 10
     },
     "relation_to_stack": {
-      "build-on-top": 542,
+      "build-on-top": 541,
       "contribute-to": 29,
-      "deploy-as-is": 405,
-      "study-and-reference": 155,
+      "deploy-as-is": 403,
+      "study-and-reference": 154,
       "fork-and-adapt": 66
     },
     "practical_applicability": {
@@ -377,14 +377,14 @@
       "type": "digest",
       "name": "AI Arsenal Digest — 2026-12",
       "title": "AI Arsenal Digest — 2026-12",
-      "description": "2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 2123 done / 30 queued (30 generated hub/digest pages lack an enrichment field). Catalogue total 2153 entries.",
+      "description": "2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 2121 done / 30 queued (30 generated hub/digest pages lack an enrichment field). Catalogue total 2151 entries.",
       "tags": [
         "trending",
         "new-arrival"
       ],
       "path": "content/digests/2026-12/digest.md",
       "url": "content/digests/2026-12/digest",
-      "body": "TL;DR 2026 12 at a glance: 798 new entries this month: 2 tools dated 2026 12 13, 1 dated 2026 12 16, 295 on 2026 12 25 and 500 on 2026 12 26 295 entries added on 2026 12 25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks 500 entries added on 2026 12 26: 100 projects, 100 tools, 100 papers, 100 tips, 100 benchmarks Trending leader: 9router (55/100 trending score) Enrichment queue: 2123 entries done, 30 still need work (28 generated tools hub pages and 2 digest pages lack an enrichment status field) Catalogue total: 2153 entries across 13 collections Top Projects 1. 9router — trending…"
+      "body": "TL;DR 2026 12 at a glance: 798 new entries this month: 2 tools dated 2026 12 13, 1 dated 2026 12 16, 295 on 2026 12 25 and 500 on 2026 12 26 295 entries added on 2026 12 25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks 500 entries added on 2026 12 26: 100 projects, 100 tools, 100 papers, 100 tips, 100 benchmarks Trending leader: 9router (55/100 trending score) Enrichment queue: 2121 entries done, 30 still need work (28 generated tools hub pages and 2 digest pages lack an enrichment status field) Catalogue total: 2151 entries across 13 collections Top Projects 1. 9router — trending…"
     },
     {
       "id": "2fastlabs-agent-squad",
@@ -7135,7 +7135,7 @@
       "body": "Overview This 72 page technical report describes Google's Gemini 2.X family: Gemini 2.5 Pro, Gemini 2.5 Flash, and the earlier Gemini 2.0 Flash and Flash Lite models. The abstract presents Gemini 2.5 Pro as a thinking model with frontier coding and reasoning claims, multimodal understanding including up to three hours of video, and long context. It positions the family as spanning the capability versus cost Pareto frontier for agentic problem solving. Why it's in the Arsenal It is the primary technical reference for the Gemini 2.5 generation that many 2025 agent and multimodal stacks adopted…"
     },
     {
-      "id": "comfy-org-comfyui",
+      "id": "comfyui",
       "type": "project",
       "name": "ComfyUI",
       "title": "ComfyUI",
@@ -7152,30 +7152,9 @@
       "cost_model": "open-source",
       "status": "active",
       "phase": "framework",
-      "path": "content/projects/frameworks/comfy-org-comfyui.md",
-      "url": "content/projects/frameworks/comfy-org-comfyui",
-      "body": "Overview ComfyUI is a graph based execution engine for diffusion, image to image, and video generation models. A workflow is a directed graph of typed nodes a checkpoint loader feeding a text encoder and a KSampler, an empty latent feeding the same sampler, a VAE decode feeding an image save and the graph is stored as JSON, which is what makes it shareable and diffable. Custom nodes register themselves through Python mappings, so a model release usually has working support within days. It also exposes an HTTP API accepting the same JSON in a fixed prompt format, which turned the graph into a…"
-    },
-    {
-      "id": "comfyui",
-      "type": "project",
-      "name": "ComfyUI",
-      "title": "ComfyUI",
-      "description": "Node-graph engine for visual generative AI: the standard open-source interface for building diffusion and video-generation pipelines",
-      "tags": [
-        "multimodal",
-        "orchestration",
-        "self-hosted"
-      ],
-      "category": "multimodal",
-      "subcategory": "frameworks",
-      "maturity": "production",
-      "cost_model": "open-source",
-      "status": "active",
-      "phase": "framework",
       "path": "content/projects/frameworks/comfyui.md",
       "url": "content/projects/frameworks/comfyui",
-      "body": "Overview An open source node based application for generative media: image, video, audio, and 3D models are composed into visual pipelines where every stage is an inspectable node. It has become the reference execution environment for open generative models — new diffusion/video models typically ship with ComfyUI workflows as their primary usage documentation — with smart memory management that runs large models on GPUs down to 1GB VRAM. Why it's in the Arsenal ComfyUI appears in this catalog as a reference point for the framework phase; the useful question is what adopting it would commit yo…"
+      "body": "Overview ComfyUI is a graph based execution engine for diffusion, image to image, and video generation models. A workflow is a directed graph of typed nodes a checkpoint loader feeding a text encoder and a KSampler, an empty latent feeding the same sampler, a VAE decode feeding an image save and the graph is stored as JSON, which is what makes it shareable and diffable. Custom nodes register themselves through Python mappings, so a model release usually has working support within days. It also exposes an HTTP API accepting the same JSON in a fixed prompt format, which turned the graph into a…"
     },
     {
       "id": "command-r-plus",
@@ -25119,28 +25098,6 @@
       "body": "Overview Onyx is positioned as the context layer for a team and for its AI agents. It connects to the applications an organisation already uses more than fifty of them pulls data along with metadata and permissions, and ingests it into a representation that can be queried. The architectural argument in the README is worth stating precisely: rather than having an agent coordinate dozens of MCP search calls and burn thousands of tokens iterating, Onyx fetches context from its internal representation in one pass and filters to the relevant ground truth documents. The product surface is broader t…"
     },
     {
-      "id": "oobabooga-textgen",
-      "type": "project",
-      "name": "textgen",
-      "title": "textgen",
-      "description": "AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs",
-      "tags": [
-        "local",
-        "llm",
-        "quantization",
-        "self-hosted"
-      ],
-      "category": "llms",
-      "subcategory": "tools",
-      "maturity": "production",
-      "cost_model": "open-source",
-      "status": "active",
-      "phase": "inference-engine",
-      "path": "content/projects/inference-engines/oobabooga-textgen.md",
-      "url": "content/projects/inference-engines/oobabooga-textgen",
-      "body": "Overview text generation webui is a local interface for running and evaluating self hosted language models. It loads models in multiple backends llama.cpp with GGUF, ExLlamaV2, AutoAWQ, AutoGPTQ, Transformers, ExLlama, and others and lets you switch between them from the UI, which is the feature that makes it a comparison bench rather than just a chat app. It supports text and vision language models, tool calling, and exposes an OpenAI compatible API so other clients can use the same local backend, alongside its own API extensions for embeddings and reranking. It runs as a desktop application…"
-    },
-    {
       "id": "open-autoglm",
       "type": "project",
       "name": "Open-AutoGLM",
@@ -35792,11 +35749,13 @@
     {
       "id": "text-generation-webui",
       "type": "project",
-      "name": "text-generation-webui (oobabooga)",
-      "title": "text-generation-webui (oobabooga)",
-      "description": "The Gradio-based local LLM workbench — multiple loader backends, deep sampling control, character/instruct modes, extensions, and an OpenAI-compatible API",
+      "name": "TextGen (formerly text-generation-webui)",
+      "title": "TextGen (formerly text-generation-webui)",
+      "description": "AGPL-3.0 desktop and local-server front end for self-hosted LLMs with vision, tool calling, and OpenAI-compatible APIs",
       "tags": [
+        "local",
         "llm",
+        "quantization",
         "self-hosted",
         "inference"
       ],
@@ -35808,7 +35767,7 @@
       "phase": "inference-engine",
       "path": "content/projects/inference-engines/text-generation-webui.md",
       "url": "content/projects/inference-engines/text-generation-webui",
-      "body": "Overview text generation webui (\"oobabooga\") is a Gradio UI over multiple LLM loader backends — llama.cpp for GGUF, ExLlama family for EXL2/GPTQ, and Transformers — exposing the full sampling parameter surface, chat/instruct/notebook modes, character personas, on the fly LoRA loading, and an extension system, plus an OpenAI compatible API server. Portable builds install with a click on Windows/Linux/macOS, CPU or GPU. Why it's in the Arsenal Before local LLMs had appliances, they had this workbench — and it remains the tool for the experimentation job the appliances deliberately hide: which q…"
+      "body": "Overview TextGen (formerly text generation webui, by oobabooga) is a desktop app and local server interface for running and evaluating self hosted language models. It loads models in multiple backends llama.cpp with GGUF, ExLlamaV2, AutoAWQ, AutoGPTQ, Transformers, ExLlama, and others and lets you switch between them from the UI, which is the feature that makes it a comparison bench rather than just a chat app. It supports text and vision language models, tool calling, and exposes an OpenAI compatible API so other clients can use the same local backend, alongside its own API extensions for em…"
     },
     {
       "id": "thclaws",

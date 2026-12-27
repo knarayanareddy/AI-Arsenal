@@ -52,10 +52,10 @@ Before selecting a framework:
 - [transformers](./huggingface-transformers.md) — ⭐ 170334
 - [Stable Diffusion WebUI](./stable-diffusion-webui.md) — ⭐ 165431
 - [Dify](./dify.md) — ⭐ 163782
-- [ComfyUI](./comfy-org-comfyui.md) — ⭐ 153210
 - [ComfyUI](./comfyui.md) — ⭐ 153210
 - [LangChain](./langchain.md) — ⭐ 151227
 - [caveman](./caveman.md) — ⭐ 128901
+- [OpenHands](./openhands.md) — ⭐ 96452
 
 ### Browse All
 
@@ -86,8 +86,7 @@ Before selecting a framework:
 - [Cherry Studio](./cherry-studio.md) — AGPL-3.0 Electron desktop client for many LLM providers, with 300+ preset assistants, local Ollama and LM Studio support, MCP and an enterprise tier
 - [Claude Agent SDK for Python](./claude-agent-sdk.md) — Anthropic's Python SDK that drives the Claude Code agent runtime with async queries, in-process MCP tools and hooks
 - [Cloudflare Agents](./cloudflare-agents.md) — TypeScript framework for stateful agents on Cloudflare Durable Objects with chat, MCP, scheduling and workflows
-- [ComfyUI](./comfy-org-comfyui.md) — GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay
-- [ComfyUI](./comfyui.md) — Node-graph engine for visual generative AI: the standard open-source interface for building diffusion and video-generation pipelines
+- [ComfyUI](./comfyui.md) — GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay
 - [Context Mode](./context-mode.md) — Local plugin for coding agents that keeps large tool output out of the context window and reduces transcript size
 - [Context7](./context7.md) — Up-to-date code documentation platform for LLMs and AI coding editors through retrieval and MCP access
 - [CopilotKit](./copilotkit.md) — React/TypeScript frontend framework for building in-app copilots, agent chat, and generative UI, and the reference implementation of the AG-UI protocol
