@@ -21,7 +21,7 @@ reproduction_status: not-reproduced
 result_status: superseded
 superseded_by: "hoffmann-2022-chinchilla"
 has_code: false
-citation_count_approx: 6000
+citation_count_approx: 9592
 
 tldr: "540B dense transformer trained across two TPU pods — the era's peak few-shot results, the canonical documentation of emergent abilities at scale, and the demonstration that chain-of-thought unlocks reasoning at sufficient size"
 key_contribution: "The scaling era's high-water-mark systems and science paper: Pathways-orchestrated training at 6144 TPUs with full logging of discontinuous improvements (BIG-bench breakthrough curves), and the PaLM+CoT result on GSM8K that made 'reasoning emerges with scale' the field's operating assumption"
@@ -39,7 +39,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2204.02311 and JMLR version; independent OpenAlex record confirms bibliographic match and 9590 citing works (https://openalex.org/W4224308101). Scaling and Pathways claims match the paper."
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2204.02311 and JMLR version; independent OpenAlex record confirms bibliographic match and 9592 citing works (https://openalex.org/W4224308101). Scaling and Pathways claims match the paper."
 ---
 
 ## Overview

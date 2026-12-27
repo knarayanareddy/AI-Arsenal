@@ -51,7 +51,7 @@ avoid_when:
   - "The workflow is a small developer automation that n8n, Activepieces or a code framework can run for far less"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: tray.ai pricing/docs; Free one-time $100 credit, Pro $500/mo, Team from $2,000/mo. Independent: DBotMaker review (https://dbotmaker.io/review/tray-ai) scored 8.0/10 and flagged the $500 entry for small teams. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: tray.ai pricing/docs; Free one-time $100 credit, Pro $500/mo, Team from $2,000/mo. Independent Idevnews interview (2025-12-09) covers Tray's enterprise MCP gateway and governance: https://www.idevnews.com/stories/7580/Tray-Enterprise-Class-AI-Platform-Casts-Light-on-Shadow-MCP-and-Controls-AI-Sprawl- No hands-on run."
 buzz_sources: []
 ---
 
@@ -110,10 +110,11 @@ Use Tray's native connectors for SaaS systems and reserve agent steps for classi
 - [Documentation](https://docs.tray.ai/)
 - [Pricing](https://tray.ai/pricing)
 - [Tray Helix and product overview](https://tray.ai/)
+- [Idevnews interview with Tray CEO](https://www.idevnews.com/stories/7580/Tray-Enterprise-Class-AI-Platform-Casts-Light-on-Shadow-MCP-and-Controls-AI-Sprawl-)
 
 ## Buzz & Reception
 
-Independent review: [DBotMaker](https://dbotmaker.io/review/tray-ai). Pricing and product capabilities come from Tray.ai's website and documentation read on that date; the platform was not tested on a live account.
+Idevnews's interview with CEO Rich Waldron (2025-12-09) covers Tray's enterprise MCP gateway, composite and connector-backed MCP tools, and Tray Guardian governance ([Idevnews](https://www.idevnews.com/stories/7580/Tray-Enterprise-Class-AI-Platform-Casts-Light-on-Shadow-MCP-and-Controls-AI-Sprawl-)). Pricing and product capabilities come from Tray.ai's website and documentation; the platform was not tested on a live account.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

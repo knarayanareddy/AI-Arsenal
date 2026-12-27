@@ -5,13 +5,13 @@ type: tool
 job: [prototyping, orchestration]
 description: AI-powered platform for building full-stack web applications and automating tasks
 url: "https://manus.im"
-cost_model: paid
-pricing_detail: Paid plans
+cost_model: freemium
+pricing_detail: "Free plan with 300 daily credits plus 1,000 signup credits; Pro from $20/month"
 tags: [orchestration, agents]
 maturity: production
 stack: [python]
-free_tier: false
-free_tier_limits: null
+free_tier: true
+free_tier_limits: "Free plan: $0/month with 300 daily credits (capped at 1,500 per month) plus 1,000 credits on signup; daily credits work in Manus 2.0 Lite only."
 self_hostable: false
 open_source: false
 source_url: null
@@ -33,7 +33,7 @@ avoid_when:
   - You require an open-source or self-hostable platform
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: manus.im product and pricing. Independent: RankDude 21-task test (https://rankdude.ai/reviews/manus-review) rated Manus 4/5, finishing 11 tasks to checklist and wrongly reporting done on 6. Credit use is hard to forecast; no hands-on run here."
+enrichment_notes: "Reviewed 2026-12-26. Official: manus.im product, pricing and help center (free plan: 300 daily credits, 1,500 monthly cap, 1,000 signup credits). Independent: RankDude 21-task test (https://rankdude.ai/reviews/manus-review) rated Manus 4/5, finishing 11 tasks to checklist and wrongly reporting done on 6; credit use is hard to forecast. No hands-on run here."
 verdict: watching
 verdict_rationale: Closed-source autonomous agent platform; review outputs carefully
 status: active
@@ -44,7 +44,7 @@ buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/tech
 
 An AI platform that takes a natural-language brief and autonomously scaffolds, writes, and ships a working full-stack web application, aimed at non-engineers or rapid internal tooling.
 
-Manus is reached over a documented surface on the prototyping, orchestration path; under a paid cost model; with `manus`, `name`, `type`, which means the things to measure are end-to-end latency at your real request shape, the error rate when the upstream is degraded, and what your system does when the call times out — none of which the feature list tells you.
+Manus is a hosted service reached through its web app and API. The things to measure are end-to-end latency at your real request shape, the error rate when the upstream is degraded, and credit consumption per task — none of which the feature list tells you.
 
 ## Why It's in the Arsenal
 
@@ -86,7 +86,7 @@ An orchestrating agent breaks the brief into subtasks (planning, scaffolding, co
 
 ## Integration Patterns
 
-- *Wiring*: adopt Manus as a Python dependency or sidecar service against the `prototyping, orchestration` job.  For an agent or workflow integration, keep the call behind a thin adapter so a provider or model swap is a configuration change rather than a refactor of every call site.
+- *Wiring*: adopt Manus through its web app or API against the `prototyping, orchestration` job. Keep the call behind a thin adapter so a provider or model swap is a configuration change rather than a refactor of every call site.
 - *Alternatives*: no direct sibling is catalogued in this phase yet, which makes this entry the reference point for the job. Treat that as a gap to check rather than as evidence of uniqueness: the honest comparison is against whatever your team already runs for this job.
 - *Deployment and cost*: This is a paid line item, so the unit economics belong in the same review as latency: check whether a self-hosted or open-source substitute covers the same job.
 - *Before production*: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.
@@ -98,6 +98,7 @@ An orchestrating agent breaks the brief into subtasks (planning, scaffolding, co
 ## Buzz & Reception
 
 - Featured in [Techpresso](https://toolradar.com/featured/techpresso).
+- RankDude's 21-task hands-on test rated Manus 4/5, finishing 11 tasks correctly and wrongly reporting done on 6 ([RankDude](https://rankdude.ai/reviews/manus-review)).
 
 ---
 

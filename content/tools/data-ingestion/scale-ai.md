@@ -48,7 +48,7 @@ verdict: solid-choice
 verdict_rationale: The deepest managed-workforce option for expert and multimodal annotation — but not self-hostable, and after Meta's 2025 stake its neutrality is a procurement question
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked Scale Data Engine docs and independent CNBC reporting (https://www.cnbc.com/2025/06/14/google-scale-ais-largest-customer-plans-split-after-meta-deal.html). Confirms managed human annotation, RLHF/red-team offerings, no self-hosted path, and customer-concentration risk."
+enrichment_notes: "Reviewed 2026-12-26. Official Scale Data Engine docs confirm managed human annotation, RLHF/red-team offerings and no self-hosted path; independent CNBC reporting (https://www.cnbc.com/2025/06/14/google-scale-ais-largest-customer-plans-split-after-meta-deal.html) confirms customer-concentration risk after the Meta deal."
 ---
 
 > **TL;DR:** Scale AI sells annotation capacity and a data engine as enterprise projects — collection, labeling, RLHF, red teaming and evaluation across text, image, video and LiDAR. It is the right buy when the constraint is specialist human labour you do not want to employ. It is the wrong buy when the constraint is confidentiality: nothing here is self-hostable, and since Meta took 49% in 2025 the supplier-neutrality argument no longer holds.

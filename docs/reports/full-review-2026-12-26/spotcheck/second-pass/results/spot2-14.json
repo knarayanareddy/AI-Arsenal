@@ -1,0 +1,56 @@
+{
+  "slice": "14",
+  "checked": 23,
+  "fixed": [
+    {
+      "file": "content/tools/dx-and-tooling/cursor.md",
+      "reason": "Replaced the affiliate-disclosed researched ComputerTech review and the unsupported 'third-party models dropped from new plans' claim with The Next Web's report on the Grok Build rename, rebuilt agent window and retained Anthropic/Google models; updated the reception line."
+    },
+    {
+      "file": "content/tools/model-layer/outlines.md",
+      "reason": "Replaced the explicitly AI-generated Dreaming Press comparison with KDnuggets' independent structured-output comparison, which confirms Outlines' token-level constraints fit local/self-hosted models."
+    },
+    {
+      "file": "content/tools/orchestration/camunda.md",
+      "reason": "Replaced the auto-analyzed Should I Use It page with TechTarget's independent workflow-engine review covering Camunda's agentic orchestration, Zeebe and Camunda Copilot; updated the body line that said no independent review existed."
+    },
+    {
+      "file": "content/tools/orchestration/watsonx-orchestrate.md",
+      "reason": "Replaced the automated DBotMaker decision-bot review (and its unverified 7.4/10 and voice-support claims) with PeerSpot's independent user reviews (3.9/5 from 12 reviews); updated the body reception line."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/rtp-llm.md",
+      "reason": "The official alibaba/rtp-llm GitHub repository returns 404. Pointed the entry, notes, Getting Started and Resources to the live arXiv:2605.29639 paper, removed the dead repo link, and kept the verified MiracleFarms independent reading."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/lm-studio.md",
+      "reason": "Removed the unlinked scored.tools 8/10 claim; kept InfoWorld's independent first look, verified to cover local models, the local REST server and MCP setup."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/tabby-ml.md",
+      "reason": "Replaced the competitor CodeTycoon blog with TechCrunch's independent coverage of TabbyML's open-source launch and seed round, while keeping the archive state, last push and v0.32.0 release confirmed from GitHub."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/modal.md",
+      "reason": "Tightened the note to match the Latent Space interview: elastic GPU compute and sandbox growth, nearly 3B sandboxes, $750M Series D at $16B and $1B annualized run rate (removed the unsupported 'order of magnitude' wording)."
+    },
+    {
+      "file": "content/tools/orchestration/haystack-tool.md",
+      "reason": "Tightened the InfoWorld review note to what the article supports (explicit pipeline components, owned and community integrations, deepset Cloud) and removed the unsourced 'production focus / ceremony' wording."
+    },
+    {
+      "file": "content/tools/orchestration/pydantic-ai-tool.md",
+      "reason": "Updated the Geekflare reference to the current article (updated 2026-10-19) and removed the stale v2.83.0 version claim; the page now lists v2.84.0."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/vijil.md",
+      "reason": "Replaced stale 'no independent review was fetched for this draft' wording in the body with the llmthreat OWASP coverage already cited in the verified note."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/giskard-oss.md",
+      "reason": "Removed stale 'remain draft' wording from the reception line and linked the verified AI Evals review instead."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 23 tool entries against official sources and live third-party pages. The checker passes (0 failing), note lengths stay within 380, all changed URLs return HTTP 200, and schema validation passes. Weak-source patterns: AI-generated comparisons, automated decision/review bots, competitor blogs, affiliate-disclosed researched reviews, sponsored segments, stale draft wording and a dead official GitHub repo (rtp-llm, now pointed to its arXiv paper). The 11 unchanged entries had live, relevant official and independent sources."
+}

@@ -46,7 +46,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [agentdojo, os-harm, safeagentbench]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against GitHub README, HF dataset card and arXiv 2410.06703. Confirmed 375 tasks, 3,057 policies, six dimensions, CuP and ICLR 2026. Independent OpenAlex citation record (247 citations): https://openalex.org/W4403363409. No run."
+enrichment_notes: "Reviewed 2026-12-26 against GitHub README, HF dataset card and arXiv 2410.06703. Confirmed 375 tasks, 3,057 policies, six dimensions, CuP and ICLR 2026. Independent OpenAlex citation record (248 citations): https://openalex.org/W4403363409 No run."
 tags: [evaluation, security, agents, tool-use]
 ---
 

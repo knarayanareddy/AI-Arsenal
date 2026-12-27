@@ -124,7 +124,7 @@ The service is hosted only, so it does not fit regulated workloads that require 
 
 ## Buzz & Reception
 
-No independent third-party benchmark or named customer case was verified in this pass. The official documentation lists the request parameters and credit multipliers used above, and the pricing page lists a 1,000-credit free allowance. No hands-on scrape test was run for this entry.
+ScrapingTest's independent May 2026 benchmark (20 sites, 15 APIs) found joint-best 100% success on 8 sites, 85.1% mean success (9th of 15), $2.66 per 1,000 requests, and 19.2s average latency (13th of 15); G2 returned 0% and some proxy prices are higher. No hands-on scrape test was run for this entry.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

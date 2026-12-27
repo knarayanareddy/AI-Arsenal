@@ -31,7 +31,7 @@ added_date: '2026-07-11'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2607.08731v2 (retitled from Validity of LLMs as Data Annotators) and abstract; independent coverage at https://alanhou.org/blog/arxiv-validity-of-llms-as-data-annotators confirms the recovery-gap findings and limitations."
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2607.08731v2 (retitled from Validity of LLMs as Data Annotators) and abstract; independent OpenAlex record https://openalex.org/W7167901705 lists 0 citations and matches the current title."
 ---
 
 ## Overview

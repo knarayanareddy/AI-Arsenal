@@ -29,7 +29,7 @@ added_date: "2026-07-07"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against 'Judging the Judges' (ACL IJCNLP 2025, https://aclanthology.org/2025.ijcnlp-long.18) and MT-Bench/Chatbot Arena (https://arxiv.org/abs/2306.05685). Sources confirm rubric anchoring and protocol variance in LLM judges; status community-reported (no hands-on test)."
+enrichment_notes: "Reviewed 2026-12-26. Yamauchi et al., GEM 2026 (https://aclanthology.org/2026.gem-main.19/) find evaluation criteria are critical for LLM-judge reliability. Shi et al., IJCNLP-AACL 2025 (https://aclanthology.org/2025.ijcnlp-long.18) shows position bias varies by judge and task. Status community-reported (no hands-on test)."
 ---
 
 ## What & Why

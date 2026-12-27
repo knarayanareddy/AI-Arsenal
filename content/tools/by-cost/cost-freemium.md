@@ -73,6 +73,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Agent Browser Shield](../data-ingestion/agent-browser-shield.md) | data ingestion | security-and-guardrails, web-scraping | freemium | Yes | No | No | python | watching |
 | [agentgateway](../serving-and-deployment/agentgateway.md) | serving and deployment | production-serving, deployment | freemium | Yes | Yes | Yes | rust | recommended |
 | [AgentOps](../evaluation-and-observability/agentops.md) | evaluation and observability | tracing, monitoring, evaluation | freemium | Yes | No | Yes | python | watching |
+| [AGNT.Hub](../orchestration/agnt-hub.md) | orchestration | orchestration, security-and-guardrails | freemium | Yes | No | No | python | watching |
 | [Amp](../dx-and-tooling/amp.md) | dx and tooling | prototyping, orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [Apify](../data-ingestion/apify.md) | data ingestion | web-scraping, data-labeling | freemium | Yes | No | No | polyglot | solid-choice |
 | [Arcade](../orchestration/arcade-ai.md) | orchestration | orchestration, security-and-guardrails | freemium | Yes | Yes | No | python, typescript | solid-choice |
@@ -93,7 +94,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Composio](../orchestration/composio.md) | orchestration | orchestration | freemium | Yes | No | Yes | python, typescript | watching |
 | [Confident AI](../evaluation-and-observability/confident-ai.md) | evaluation and observability | evaluation, monitoring | freemium | Yes | No | No | polyglot | solid-choice |
 | [Continue](../dx-and-tooling/continue-dev.md) | dx and tooling | prototyping | freemium | Yes | Yes | Yes | typescript | recommended |
-| [Coze](../orchestration/coze.md) | orchestration | orchestration, prototyping | freemium | Yes | No | No | typescript | solid-choice |
+| [Coze](../orchestration/coze.md) | orchestration | orchestration, prototyping | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [Crush](../dx-and-tooling/crush.md) | dx and tooling | prototyping | freemium | Yes | Yes | No | go | solid-choice |
 | [Cursor](../dx-and-tooling/cursor.md) | dx and tooling | prototyping | freemium | Yes | No | No | typescript | recommended |
 | [Dagster](../orchestration/dagster.md) | orchestration | orchestration | freemium | Yes | Yes | Yes | python | recommended |
@@ -140,6 +141,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Lindy](../orchestration/lindy.md) | orchestration | orchestration, prototyping | freemium | Yes | No | No | typescript | solid-choice |
 | [LM Studio](../dx-and-tooling/lm-studio.md) | dx and tooling | prototyping | freemium | Yes | Yes | No | typescript, cpp | recommended |
 | [Make](../orchestration/make.md) | orchestration | orchestration, prototyping | freemium | Yes | No | No | typescript | solid-choice |
+| [Manus](../orchestration/manus.md) | orchestration | prototyping, orchestration | freemium | Yes | No | No | python | watching |
 | [Marqo](../data-ingestion/marqo.md) | data ingestion | vector-search | freemium | Yes | Yes | Yes | python | solid-choice |
 | [Meilisearch](../data-ingestion/meilisearch.md) | data ingestion | vector-search | freemium | Yes | Yes | Yes | rust | recommended |
 | [Mem0](../orchestration/mem0.md) | orchestration | memory-management | freemium | Yes | Yes | Yes | python, typescript | recommended |
@@ -150,7 +152,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [OrchestraML](../orchestration/orchestraml.md) | orchestration | orchestration, fine-tuning | freemium | Yes | No | No | python | watching |
 | [Pinecone](../data-ingestion/pinecone.md) | data ingestion | vector-search | freemium | Yes | No | No | python, typescript | recommended |
 | [Pipedream Connect](../orchestration/pipedream-connect.md) | orchestration | orchestration, deployment | freemium | Yes | No | No | polyglot | solid-choice |
-| [Portkey](../serving-and-deployment/portkey.md) | serving and deployment | prompt-management, monitoring | freemium | Yes | No | No | python, typescript | recommended |
+| [Portkey](../serving-and-deployment/portkey.md) | serving and deployment | prompt-management, monitoring | freemium | Yes | Yes | Yes | python, typescript | recommended |
 | [Prefect](../orchestration/prefect.md) | orchestration | orchestration | freemium | Yes | Yes | Yes | python | recommended |
 | [PromptLayer](../dx-and-tooling/promptlayer.md) | dx and tooling | prompt-management | freemium | Yes | Yes | No | python, typescript | solid-choice |
 | [ProofAgent](../evaluation-and-observability/proofagent.md) | evaluation and observability | evaluation, security-and-guardrails, monitoring | freemium | Yes | Yes | No | python | watching |
@@ -185,7 +187,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Vijil](../evaluation-and-observability/vijil.md) | evaluation and observability | evaluation, security-and-guardrails, monitoring | freemium | Yes | No | No | python | solid-choice |
 | [Weights & Biases Weave](../evaluation-and-observability/wandb-weave.md) | evaluation and observability | tracing, evaluation | freemium | Yes | No | No | python | solid-choice |
 | [Warp](../dx-and-tooling/warp.md) | dx and tooling | prototyping, orchestration | freemium | Yes | No | No | polyglot | solid-choice |
-| [Weights & Biases](../model-layer/weights-biases.md) | model layer | model-registry, evaluation | freemium | Yes | No | No | python | recommended |
+| [Weights & Biases](../model-layer/weights-biases.md) | model layer | model-registry, evaluation | freemium | Yes | Yes | No | python | recommended |
 | [Windmill](../orchestration/windmill.md) | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | python, typescript, go | solid-choice |
 | [Windsurf](../dx-and-tooling/windsurf.md) | dx and tooling | prototyping | freemium | Yes | No | No | typescript | solid-choice |
 | [Zapier MCP](../orchestration/zapier-mcp.md) | orchestration | orchestration | freemium | Yes | No | No | polyglot | solid-choice |

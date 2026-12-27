@@ -1,0 +1,26 @@
+# spot2-20 (research, 25 files)
+content/research/agents-and-reasoning/ahmed-2026-agent-tom.md
+content/research/agents-and-reasoning/besta-2023-graph-of-thoughts.md
+content/research/agents-and-reasoning/cheng-2026-agenticsts.md
+content/research/agents-and-reasoning/cheng-2026-race-adaptive-reasoning.md
+content/research/agents-and-reasoning/zhang-2026-rapo.md
+content/research/agents-and-reasoning/zhou-2026-colleague-skill.md
+content/research/architectures/ackermann-2026-hadamard-linear-attention.md
+content/research/architectures/ainslie-2023-gqa.md
+content/research/evaluation-and-safety/attarde-2026-k9-bench.md
+content/research/evaluation-and-safety/beaty-2026-agc-bench.md
+content/research/evaluation-and-safety/bhat-2026-tool-calling-validity-audit.md
+content/research/evaluation-and-safety/chen-2026-longjudgebench.md
+content/research/evaluation-and-safety/mohammadmirzaei-2026-osguard.md
+content/research/evaluation-and-safety/muennighoff-2022-mteb.md
+content/research/evaluation-and-safety/pita-2026-amalia-authority.md
+content/research/evaluation-and-safety/psychias-2026-eval-discrepancies.md
+content/research/foundational/touvron-2023-llama.md
+content/research/inference-and-efficiency/cai-2024-medusa.md
+content/research/inference-and-efficiency/cai-2025-r-kv.md
+content/research/retrieval-and-memory/fan-2026-minirag.md
+content/research/retrieval-and-memory/fang-2026-lightmem.md
+content/research/retrieval-and-memory/guu-2020-realm.md
+content/research/surveys/ning-2026-code-as-agent-harness.md
+content/research/surveys/qi-2026-multi-agent-survey.md
+content/research/surveys/wang-2023-agents-survey.md

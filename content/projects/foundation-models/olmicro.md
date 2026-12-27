@@ -40,7 +40,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: allenai/olmicro README and docs. Independent: MLQ.ai report (https://mlq.ai/news/ai2-releases-olmicro-five-fully-open-hybrid-models-from-275m-to-27b) confirms five models 275M-2.7B, 1,707 checkpoints and 56.5 OlmoBaseEval for 2.7B. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: allenai/olmicro README and docs. Independent: Unite.AI report (https://www.unite.ai/ai2-releases-five-open-olmicro-models-for-small-scale-ai-research) confirms five models 275M-2.7B, 1,707 checkpoints and 56.5 OlmoBaseEval for 2.7B. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

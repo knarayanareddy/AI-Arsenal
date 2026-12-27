@@ -8,7 +8,7 @@ job:
 description: Experiment tracking and model management platform for ML and AI teams
 url: https://wandb.ai/
 cost_model: freemium
-pricing_detail: Free and paid hosted plans
+pricing_detail: Free plan (5 model seats, 5 GB/mo storage, 1 GB/mo Weave ingestion); Pro from $60/mo (10 seats, 100 GB/mo, 1.5 GB/mo); Enterprise custom; self-managed server requires an Enterprise licence or a free personal server for one user
 tags:
   - evaluation
   - monitoring
@@ -17,8 +17,8 @@ maturity: production
 stack:
   - python
 free_tier: true
-free_tier_limits: Free/open-source use or free tier; verify current limits before production
-self_hostable: false
+free_tier_limits: Free plan includes up to 5 model seats, 5 GB/month storage and 1 GB/month Weave data ingestion, with community support
+self_hostable: true
 open_source: false
 source_url: https://github.com/wandb/wandb
 docs_url: https://docs.wandb.ai/
@@ -47,7 +47,7 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: wandb.ai and docs.wandb.ai (tracking, sweeps, artifacts, reports). Independent: Review Galore (https://reviewgalore.com/reviews/weights-and-biases) confirms free-tier/seat limits, Pro pricing, and ingestion caps. Hosted-only limitation confirmed; no self-hosted path for this entry."
+enrichment_notes: "Reviewed 2026-12-26: wandb.ai, docs.wandb.ai (tracking, sweeps, artifacts, reports; self-managed server needs Enterprise licence). Independent ToolSpotter review, with hands-on notes on three W&B projects, confirms free-tier/seat limits (5 seats, 5 GB/mo, 1 GB Weave), Pro from $60/mo and ingestion caps: https://toolspotter.co/tool/weights-biases No hands-on test here."
 ---
 
 > **TL;DR:** Weights & Biases covers the model-registry, evaluation leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.
@@ -97,7 +97,7 @@ Follow the official documentation at https://docs.wandb.ai/ for the authenticati
 
 ## Limitations / When NOT to Use
 
-- There is no self-hosted path to Weights & Biases, so quota and rate-limit changes are the vendor's to make and yours to absorb.
+- Self-managed W&B Server is available (a free personal server for one user, or an Enterprise licence for company use), so data can stay in your infrastructure at the cost of running the stack; SaaS quota and rate-limit changes are the vendor's to make and yours to absorb.
 - Documentation for Weights & Biases describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
 - Where Weights & Biases overlaps `dvc`, `hugging-face-hub`, `mlflow`, choosing on feature lists alone is the mistake; the deciding axis is operational.
 
@@ -113,11 +113,13 @@ Follow the official documentation at https://docs.wandb.ai/ for the authenticati
 - [Primary site](https://wandb.ai/)
 - [Documentation](https://docs.wandb.ai/)
 - [Source](https://github.com/wandb/wandb)
+- [Self-managed deployment documentation](https://docs.wandb.ai/platform/hosting)
+- [ToolSpotter review](https://toolspotter.co/tool/weights-biases)
 
 ## Buzz & Reception
 
-- Included because this tool appears in current AI engineering tool comparisons for model-registry, evaluation.
+ToolSpotter's review includes hands-on notes from instrumenting three W&B projects, covering tracking setup, the Weave ingestion meter and the Enterprise step-up ([ToolSpotter](https://toolspotter.co/tool/weights-biases)). The free plan includes 5 model seats, 5 GB of storage per month and 1 GB of Weave ingestion per month; Pro starts at $60 per month ([Weights & Biases pricing](https://wandb.ai/site/pricing)).
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*
 

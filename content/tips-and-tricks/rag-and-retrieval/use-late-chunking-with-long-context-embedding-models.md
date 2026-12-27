@@ -31,7 +31,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: Late Chunking paper (encode long text first, then mean-pool token vectors over each chunk span; needs boundary cues) and Hugging Face Papers record (https://huggingface.co/papers/2409.04701). No local implementation run."
+enrichment_notes: "Reviewed 2026-12-26. Official: Late Chunking paper (https://arxiv.org/abs/2409.04701) encodes the document first, then mean-pools token vectors over each chunk span. Independent Big Iron benchmark (https://www.bigiron.cc/guides/late-chunking-for-long-documents-measured) found it lost to plain and title-prefixed chunks on long Wikipedia articles. No local run."
 ---
 
 ## What & Why

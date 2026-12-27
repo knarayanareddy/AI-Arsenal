@@ -8,7 +8,7 @@ job:
 description: "ByteDance no-code platform for building collaborative AI bots and workflows with daily credit-based pricing"
 url: "https://www.coze.com/"
 cost_model: freemium
-pricing_detail: "Free: 10 credits/day, 5 collaborators, 3 collaborative bots or workflows; Premium Lite $9/month, Premium $19/month, Premium Plus $39/month with a 3-day trial."
+pricing_detail: "Free: 10 credits/day, 5 collaborators, 3 collaborative bots or workflows; Premium Lite $9/month, Premium $19/month, Premium Plus $39/month with a 3-day trial. Coze Studio is Apache-2.0 and self-hostable."
 tags:
   - agents
   - orchestration
@@ -19,11 +19,11 @@ stack:
   - typescript
 free_tier: true
 free_tier_limits: "10 credits per day, 5 collaborators and 3 collaborative bots or workflows; credits reset daily and model or plugin calls consume them at different rates."
-self_hostable: false
-open_source: false
+self_hostable: true
+open_source: true
 source_url: "https://www.coze.com/premium"
 docs_url: "https://docs.coze.com/"
-github_url: null
+github_url: "https://github.com/coze-dev/coze-studio"
 alternatives:
   - flowise
   - langflow
@@ -34,7 +34,7 @@ last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 reviewed_by: ai-assisted
 verdict: solid-choice
-verdict_rationale: "Low-cost entry and simple bot and workflow building suit prototypes and small teams; daily credit expiry, collaboration caps and closed hosting limit serious production agent workloads."
+verdict_rationale: "Low-cost entry and simple bot and workflow building suit prototypes and small teams; daily credit expiry, collaboration caps and hosted-edition limits make it a poor fit for production workloads."
 status: active
 phase: orchestration
 audience:
@@ -44,17 +44,17 @@ best_when:
   - "A small team wants to assemble a chatbot or workflow in a browser and test model and plugin calls with free daily credits"
   - "You need shared bot or workflow editing for a few collaborators without running any infrastructure"
 avoid_when:
-  - "You need high-volume production traffic with predictable costs or self-hosting"
+  - "You need high-volume production traffic with predictable costs or a fully featured self-hosted platform, because Coze Studio lacks some hosted features"
   - "Your team needs versioned code, automated tests, custom tracing or an API-first orchestration runtime"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: coze.com, coze.com/premium, docs.coze.com (Free 10 credits/day, 5 collaborators; Premium Lite $9, Premium $19, Plus $39/month; 3-day trials). Independent: AI Tools Recap review (https://aitoolsrecap.com/Reviews/coze-review) scores 8.3/10 and covers plugins/workflows. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: coze.com/premium and docs (Free 10 credits/day, 5 collaborators; Premium Lite $9, Premium $19, Plus $39/month). Independent: AI Agents UK review (https://aiagents.org.uk/coze-review) confirms the plans (facts checked 2026-10-16) and rates the hosted builder 3/5. No hands-on run."
 buzz_sources: []
 ---
 
 ## Overview
 
-Coze is a hosted, no-code platform from ByteDance for building AI bots and workflows in a browser. Users choose models, tools and plugins, collaborate on bots or workflows and consume daily credits as those capabilities run. The product is designed for quick creation and sharing: the Free tier allows a handful of collaborators and three collaborative bots or workflows, while paid Premium tiers raise daily credits and collaboration limits.
+Coze is a hosted, no-code platform from ByteDance for building AI bots and workflows in a browser. Users choose models, tools and plugins, collaborate on bots or workflows and consume daily credits as those capabilities run. The product is designed for quick creation and sharing: the Free tier allows a handful of collaborators and three collaborative bots or workflows, while paid Premium tiers raise daily credits and collaboration limits. ByteDance also open-sourced Coze Studio and Coze Loop under Apache-2.0 in July 2025, giving teams a self-hostable edition of the core builder.
 
 ## Why It's in the Arsenal
 
@@ -67,6 +67,7 @@ The catalogue already covers developer-oriented open-source builders such as Flo
 - Collaboration controls with tiered limits on collaborators and shared bots or workflows.
 - Premium tiers that raise credits per day and collaboration capacity.
 - Tools and plugin catalog exposed through the hosted builder.
+- Self-hostable Coze Studio and Coze Loop editions under Apache-2.0 for teams that need local deployment.
 
 ## Architecture / How It Works
 
@@ -94,7 +95,7 @@ Create an account, start with a single bot that uses a low-cost model and test a
 
 - Free credits reset daily and expire, so heavy prototyping quickly moves to paid plans.
 - Model and plugin rates vary widely, making cost per conversation difficult to predict.
-- The platform is closed and hosted only; there is no self-hosted runtime or portable agent definition.
+- The hosted platform is closed. ByteDance open-sourced Coze Studio and Coze Loop under Apache-2.0 in July 2025, but some hosted features remain commercial-only and the open-source project is a separate edition.
 - It lacks the code-level debugging, tracing, version control and automated testing expected for production engineering.
 
 ## Integration Patterns
@@ -106,10 +107,11 @@ Use Coze for fast prototypes and internal bots, and move validated flows to a co
 - [Coze](https://www.coze.com/)
 - [Documentation](https://docs.coze.com/)
 - [Premium pricing](https://www.coze.com/premium)
+- [Coze Studio (Apache-2.0)](https://github.com/coze-dev/coze-studio)
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing and product facts come from Coze's premium page and documentation read on that date; credit spend and bot behaviour were not tested live.
+[AI Agents UK](https://aiagents.org.uk/coze-review) published an independent documentation review on 2026-10-16, confirming the Free and Premium plan prices and rating the hosted builder 3/5 for a thinly vetted agent store; it did not test agents hands-on. ByteDance open-sourced Coze Studio and Coze Loop under Apache-2.0 on 2025-07-26, covered by [InfoQ](https://www.infoq.cn/news/A4iKxOQF5tFQ24IZedCL).
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

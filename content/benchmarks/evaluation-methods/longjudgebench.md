@@ -47,7 +47,7 @@ related_benchmarks:
   - contextualjudgebench
   - llm-as-a-judge
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: cjj826/LongJudgeBench repo, ACL Anthology EMNLP 2026 paper and arXiv:2606.01629; counts and scenarios confirmed. Independent: scime atlas summary (https://atlas.scime.ai/paper/137689/benchmarking-llm-as-a-judge-for-long-form-output-evaluation) reports moderate judge accuracy. Protocol remains ambiguous; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26: cjj826/LongJudgeBench repo, EMNLP 2026 paper and arXiv:2606.01629; counts and scenarios confirmed. Independent: Cantara Labs analysis (https://usecantara.com/blog/ai-judges-and-human-readers-disagree) notes unstable judges; OpenAlex record (15 citations): https://openalex.org/W7163151432 Protocol ambiguous; no hands-on run."
 tags:
   - evaluation
   - llm

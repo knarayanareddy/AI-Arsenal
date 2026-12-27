@@ -46,7 +46,7 @@ verdict: recommended
 verdict_rationale: Useful option for evaluation, tracing, monitoring workflows when it matches your stack and cost constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official LangSmith docs checked (tracing, datasets, offline/online evals, deployment). Independent Evalshift comparison (https://www.evalshift.dev/blog/best-ai-agent-evaluation-tools) confirms strong trajectory evaluations and LangChain/LangGraph alignment; managed platform with paid tiers."
+enrichment_notes: "Reviewed 2026-12-26. Official LangSmith docs checked (tracing, datasets, offline/online evals, deployment). Independent EvalShift comparison (https://www.evalshift.dev/blog/best-ai-agent-evaluation-tools author discloses a competing product) describes ready-made trajectory evaluators and LangChain/LangGraph alignment; managed, paid tiers."
 ---
 
 ## Overview
@@ -109,8 +109,8 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+EvalShift's Nov 2026 comparison (author discloses a competing product) describes LangSmith as having the most ready-made trajectory evaluators among the platforms and notes paid tiers and Enterprise-only self-hosting. No hands-on test was run for this entry.
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*
 

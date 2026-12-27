@@ -1,0 +1,26 @@
+# spot2-28 (tips-and-tricks, 25 files)
+content/tips-and-tricks/agents-and-orchestration/make-tools-idempotent-so-retries-are-safe.md
+content/tips-and-tricks/agents-and-orchestration/return-structured-errors-from-tools-so-the-agent-can-recover.md
+content/tips-and-tricks/agents-and-orchestration/scope-agent-threads-and-long-term-memory-to-one-tenant.md
+content/tips-and-tricks/cost-and-performance/deduplicate-retrieved-chunks-before-building-prompt.md
+content/tips-and-tricks/cost-and-performance/measure-queue-time-separately.md
+content/tips-and-tricks/cost-and-performance/record-cached-and-uncached-input-tokens-separately.md
+content/tips-and-tricks/cost-and-performance/track-cost-per-feature.md
+content/tips-and-tricks/debugging-and-observability/read-a-sample-of-production-traces-every-week.md
+content/tips-and-tricks/debugging-and-observability/record-structured-output-validation-errors-and-repairs.md
+content/tips-and-tricks/debugging-and-observability/separate-model-errors-from-app-errors.md
+content/tips-and-tricks/evaluation/run-evals-multiple-times-before-trusting-deltas.md
+content/tips-and-tricks/evaluation/run-pairwise-judge-prompts-in-both-orders.md
+content/tips-and-tricks/evaluation/set-pass-fail-thresholds-before-running-evals.md
+content/tips-and-tricks/fine-tuning/set-pad-token-and-mask-for-base-models.md
+content/tips-and-tricks/fine-tuning/test-for-regressions-outside-the-tuned-task.md
+content/tips-and-tricks/fine-tuning/use-qlora-to-fit-larger-models-on-one-gpu.md
+content/tips-and-tricks/inference-and-serving/route-easy-requests-to-a-smaller-model-first.md
+content/tips-and-tricks/inference-and-serving/separate-prefill-and-decode-pools.md
+content/tips-and-tricks/inference-and-serving/set-shutdown-timeout-to-drain-streams.md
+content/tips-and-tricks/prompting/reserve-output-tokens-before-adding-context.md
+content/tips-and-tricks/prompting/split-long-tasks-into-chained-prompts-with-validation-gates.md
+content/tips-and-tricks/prompting/use-context-budgets-per-section.md
+content/tips-and-tricks/rag-and-retrieval/match-the-distance-metric-to-your-embedding-model.md
+content/tips-and-tricks/rag-and-retrieval/prepend-llm-written-document-context-to-chunks.md
+content/tips-and-tricks/rag-and-retrieval/start-with-zero-chunk-overlap.md

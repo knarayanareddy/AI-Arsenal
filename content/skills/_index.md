@@ -6,12 +6,12 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [agent skills](./agent-skills/) | 2 entries | 2026-12-26 |
-| [applied](./applied/) | 6 entries | 2026-12-26 |
-| [by role](./by-role/) | 4 entries | 2026-12-26 |
-| [core concepts](./core-concepts/) | 10 entries | 2026-12-26 |
-| [learning paths](./learning-paths/) | 4 entries | 2026-12-26 |
-| [prompt engineering](./prompt-engineering/) | 2 entries | 2026-12-26 |
+| [agent skills](./agent-skills/) | 2 entries | 2026-12-27 |
+| [applied](./applied/) | 6 entries | 2026-12-27 |
+| [by role](./by-role/) | 4 entries | 2026-12-27 |
+| [core concepts](./core-concepts/) | 10 entries | 2026-12-27 |
+| [learning paths](./learning-paths/) | 4 entries | 2026-12-27 |
+| [prompt engineering](./prompt-engineering/) | 2 entries | 2026-12-27 |
 
 ## Recently Added
 

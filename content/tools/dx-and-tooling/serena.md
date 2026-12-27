@@ -53,7 +53,7 @@ avoid_when:
   - "Your organisation cannot accept GPL-3.0-or-later obligations for the application code, since only SolidLSP is MIT licensed."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against github.com/oraios/serena and oraios.github.io/serena. 32,545 stars; pushed 2026-12-23; GPL-3.0-or-later app, MIT SolidLSP; LSP backend 40+ languages; optional paid JetBrains plugin; MCP stdio/HTTP. Independent: paired 550-task test (https://tianhuil.github.io/blog/does-serena-improve-efficiency). No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against github.com/oraios/serena and oraios.github.io/serena. 32,545 stars; pushed 2026-12-23; GPL-3.0-or-later, MIT SolidLSP; 40+ language LSP; optional paid JetBrains plugin; MCP stdio/HTTP. Independent paired 550-task test (https://tianhuil.github.io/blog/does-serena-improve-efficiency) found no pass-rate gain and 21% higher cost. No hands-on test."
 corresponding_project_entry: null
 ---
 
@@ -121,4 +121,4 @@ Serena is not a coding agent: it needs an LLM client that supports MCP and a mod
 
 ## Buzz & Reception
 
-Serena's repository had 32,538 stars and a push on 2026-12-23 (ungh.cc snapshot). The README includes agent-authored testimonials and a self-run evaluation; those are first-party, and no independent third-party review was fetched for this draft on 2026-12-26.
+Serena's repository had 32,545 stars and a push on 2026-12-23. The README includes agent-authored testimonials and a self-run evaluation; those are first-party. Independent test: Michael Li's [paired 550-task comparison](https://tianhuil.github.io/blog/does-serena-improve-efficiency) found no meaningful pass-rate change while typical task cost and time rose 21%.

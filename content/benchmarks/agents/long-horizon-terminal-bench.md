@@ -19,7 +19,7 @@ protocol:
   dataset: "Long-Horizon Terminal Bench 2.0: 77 tasks (46 original plus 31 new tasks) in containerized terminals"
   dataset_url: "https://huggingface.co/datasets/IntelligenceLab/Long-Horizon-Terminal-Bench"
   evaluation_setup: "Run each task in its container with the modified Harbor harness bundled in the repository so the agent keeps working until the task timeout. Each timed repeat uses a fresh unprivileged UID; verifier tests, seeds and reward files stay root-only. Report mean reward and solves for all 77 tasks and separately for the original 46 and new 31 tasks."
-  version: "LHTB 2.0 (2026), 77 tasks; paper arXiv:2607.08964; historical N-body scores predate the randomized hybrid rubric and are not directly comparable"
+  version: "LHTB 2.0 (2026), 77 tasks; LHTB 2.0 paper arXiv:2610.14146, original LHTB paper arXiv:2607.08964; historical N-body scores predate the randomized hybrid rubric and are not directly comparable"
 leaderboards:
   - name: "LHTB community leaderboard"
     url: "https://zli12321.github.io/LHTB/leaderboard.html"
@@ -39,13 +39,13 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [gaia2, theagentcompany, swe-bench-pro]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: zli12321/LHTB, Hugging Face dataset card, leaderboard, arXiv:2607.08964 (LHTB 2.0: 77 tasks; dense reward and solves). Independent: AgenticFeed analysis (https://agenticfeed.io/long-horizon-terminal-bench-2-0-gives-agents-three-hours-and-tracks-how-far-they-get) confirms three-hour runs and progress scoring. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: zli12321/LHTB, Hugging Face dataset, leaderboard, arXiv:2607.08964 (LHTB 1.0: 46 tasks) and arXiv:2610.14146 (LHTB 2.0: 77 tasks; dense reward and solves). Independent: AgenticFeed (https://agenticfeed.io/long-horizon-terminal-bench-2-0-gives-agents-three-hours-and-tracks-how-far-they-get) confirms three-hour runs and progress scoring. No run."
 tags: [evaluation, agents, code-gen, benchmark]
 ---
 
 ## Overview
 
-Long-Horizon Terminal Bench, or LHTB, evaluates agents that must keep working in a terminal for hundreds of steps. Its 2.0 release contains 77 tasks: 46 original tasks and 31 new ones. Tasks span nine categories and use containerized environments where the agent has shell tools but no final-answer shortcut.
+Long-Horizon Terminal Bench, or LHTB, evaluates agents that must keep working in a terminal for hundreds of steps. Its 2.0 release contains 77 tasks: 46 original tasks and 31 new ones. Tasks span 13 domains and eight task types and use containerized environments where the agent has shell tools but no final-answer shortcut.
 
 The distinguishing design choice is dense grading. Instead of scoring only whether the final state is correct, LHTB uses a reward rubric that records intermediate progress, plus solve checks. That makes it possible to distinguish an agent that gets most of the way through an installation or debugging workflow from one that stalls early.
 
@@ -53,14 +53,14 @@ The distinguishing design choice is dense grading. Instead of scoring only wheth
 
 - **Measures:** sustained tool use, recovery from errors, progress on long terminal workflows and the ability to continue working until a task timeout.
 - **Does not measure:** GUI interaction, web research, team coordination, code review quality, or production incident response under real outage pressure.
-- It also does not measure how an agent performs when it knows the time limit. The benchmark does not tell the agent about the 12-hour-style cutoff, so planning behaviour reflects an open-ended session.
+- It also does not measure how an agent performs outside the benchmark's time budget. LHTB 2.0 sets a three-hour limit per task with a grading checkpoint every 30 minutes.
 
 ## Dataset & Protocol
 
-- **Dataset:** LHTB 2.0 with 77 terminal tasks (46 original, 31 new) across nine categories. Tasks are distributed on Hugging Face and Harbor Hub; task files and the modified harness are in the repository.
+- **Dataset:** LHTB 2.0 with 77 terminal tasks (46 original, 31 new) across 13 domains and eight task types. Tasks are distributed on Hugging Face and Harbor Hub; task files and the modified harness are in the repository.
 - **Dataset URL:** https://huggingface.co/datasets/IntelligenceLab/Long-Horizon-Terminal-Bench
 - **Evaluation setup:** run each task in its container with the bundled modified Harbor harness, which keeps the agent working until the task timeout. Each timed repeat uses a fresh unprivileged UID, with verifier tests and reward files root-only. Report mean reward and solves for all 77 tasks, the original 46 and the new 31.
-- **Version:** LHTB 2.0 (2026). The paper describes the original 46-task benchmark; historical N-body scores predate the randomized hybrid-algorithm rubric and are not directly comparable.
+- **Version:** LHTB 2.0 (2026), described in arXiv:2610.14146; the original 46-task benchmark is described in arXiv:2607.08964. Historical N-body scores predate the randomized hybrid-algorithm rubric and are not directly comparable.
 
 ## Metrics
 
@@ -114,7 +114,8 @@ LHTB belongs with long-horizon agent evaluation. It connects to the catalog's sa
 - [LHTB community leaderboard](https://zli12321.github.io/LHTB/leaderboard.html)
 - [Dataset (Hugging Face)](https://huggingface.co/datasets/IntelligenceLab/Long-Horizon-Terminal-Bench)
 - [Harbor Hub dataset](https://hub.harborframework.com/datasets/silrlab/long-horizon-terminal-bench-2.0)
-- [Paper (arXiv:2607.08964)](https://arxiv.org/abs/2607.08964)
+- [LHTB 2.0 paper (arXiv:2610.14146)](https://arxiv.org/abs/2610.14146)
+- [Original LHTB paper (arXiv:2607.08964)](https://arxiv.org/abs/2607.08964)
 
 ---
 *Last reviewed: 2026-12-26 by repo-maintainer*

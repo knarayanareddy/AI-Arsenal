@@ -34,7 +34,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2606.02871 (title, authors and abstract checked via arXiv API). Independent: ArXivSignals summary (https://arxivsignals.io/papers/2606.02871) confirms paper record; abstract-level review, no reproduction attempted."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2606.02871 (title, authors and abstract checked via arXiv API). Independent: OpenAlex record https://openalex.org/W7163383542 (5 citations; title matched); abstract-level review, no reproduction attempted."
 ---
 
 ## Overview
@@ -81,4 +81,4 @@ This entry sits in `agents-and-reasoning` with `yang-2026-ares-adaptive-reasonin
 
 - [Paper (PDF)](https://arxiv.org/pdf/2606.02871)
 - [arXiv](https://arxiv.org/abs/2606.02871) — record and abstract checked 2026-12-26
-- [Hugging Face Papers discussion](https://huggingface.co/papers/2606.02871)
+- [OpenAlex record](https://openalex.org/W7163383542)

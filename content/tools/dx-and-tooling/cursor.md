@@ -33,7 +33,7 @@ avoid_when:
   - "You are budget-constrained; heavy agent usage on frontier models quickly exceeds the included quota"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against cursor.com/docs and public coverage. Independent: ComputerTech review updated 2026-12-18 (https://computertech.co/cursor-review) reports Cursor renamed Grok Build after SpaceX acquisition; third-party models dropped from new plans. Closed-source editor; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official cursor.com and docs; independent The Next Web report (2026-12-01; https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window) covers the rename to Grok Build, rebuilt agent window and retained Anthropic/Google models. Closed-source editor; no hands-on test."
 verdict: recommended
 verdict_rationale: "Category-defining AI editor with the strongest Tab model; closed source and cloud-bound, so evaluate data policies first"
 status: active
@@ -103,7 +103,7 @@ Follow the official documentation at https://cursor.com/docs for the authenticat
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Cursor was renamed Grok Build on 2026-11-30 after SpaceX's acquisition; The Next Web reports a rebuilt agent window and retained Anthropic and Google models ([The Next Web](https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window)).
 
 ---
 *Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*

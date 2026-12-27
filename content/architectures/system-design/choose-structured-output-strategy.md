@@ -162,6 +162,12 @@ Structured output strategy is entangled with [Choosing an Agent Framework](../mo
 - [vLLM](../../projects/inference-engines/vllm.md)
 - [SGLang](../../projects/inference-engines/sglang.md)
 - [LiteLLM](../../tools/serving-and-deployment/litellm.md)
+- [OpenAI — Structured model outputs](https://platform.openai.com/docs/guides/structured-outputs)
+- [Instructor documentation](https://python.useinstructor.com/)
+- [Outlines documentation](https://dottxt-ai.github.io/outlines/latest/)
+- [Guidance documentation](https://guidance.readthedocs.io/en/latest/)
+- [vLLM — Structured Outputs](https://docs.vllm.ai/en/latest/features/structured_outputs.html)
+- [Pydantic AI documentation](https://ai.pydantic.dev/)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

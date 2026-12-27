@@ -18,7 +18,7 @@ practical_applicability: medium
 reproduction_status: reproduced
 result_status: foundational
 has_code: false
-citation_count_approx: 7559
+citation_count_approx: 7560
 
 tldr: "Showed you can adapt a frozen LLM to a task by learning only a small set of continuous 'soft prompt' vectors, and that this matches full fine-tuning as model scale grows — an early parameter-efficient tuning method"
 key_contribution: "Introduced prompt tuning: prepend trainable continuous embeddings to the input and train only those, keeping all model weights frozen; demonstrated it closes the gap with full fine-tuning at large scale"
@@ -33,7 +33,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: arXiv:2104.08691 abstract and EMNLP 2021 link checked; title and authors match. Independent OpenAlex record https://openalex.org/W3152956381 reports 7,559 citations. Confirmed soft-prompt tuning method and scale conclusions; abstract-level check only."
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2104.08691 abstract and EMNLP 2021 link checked; title and authors match. Independent OpenAlex record https://openalex.org/W3152956381 reports 7,560 citations. Confirmed soft-prompt tuning method and scale conclusions; abstract-level check only."
 ---
 
 ## Overview

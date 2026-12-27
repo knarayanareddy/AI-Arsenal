@@ -27,7 +27,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: Langfuse token/cost tracking docs and OpenAI cost-optimization guide confirm tagging calls by feature or use case enables per-feature spend breakdown; requires instrumentation. No benchmark run. https://langfuse.com/docs/observability/features/token-and-cost-tracking https://developers.openai.com/api/docs/guides/cost-optimization"
+enrichment_notes: "Reviewed 2026-12-26. FinOps Foundation AI FinOps overview (https://www.finops.org/wg/finops-for-ai-overview) recommends allocating AI cost at the feature/use-case grain with tags and keys. Langfuse token and cost tracking docs (https://langfuse.com/docs/observability/features/token-and-cost-tracking) show spend by use case, user or metadata. No benchmark run."
 ---
 
 ## What & Why

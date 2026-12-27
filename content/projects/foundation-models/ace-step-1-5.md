@@ -40,7 +40,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card, arXiv 2602.00744 and independent Neomanex test (https://neomanex.com/models/ace-step-1-5), confirming full songs with vocals on consumer GPUs under MIT code/weights. Quality varies by seed and variant; no hands-on run by Arsenal.'
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card, arXiv 2602.00744 and OMNI Labs hands-on test (https://omnilabs.studio/journal/ace-step-music-local): a 90-second vocal song in 9.2 s on an RTX 5060 Ti 16 GB under MIT weights; quality varied by seed and raw output peaked at 0 dBFS. No run by Arsenal.'
 added_date: "2026-12-26"
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

@@ -1,0 +1,26 @@
+# spot2-30 (tips-and-tricks, 25 files)
+content/tips-and-tricks/agents-and-orchestration/compact-tool-outputs-before-adding-to-context.md
+content/tips-and-tricks/agents-and-orchestration/enforce-tool-prerequisites-in-the-runtime-not-the-prompt.md
+content/tips-and-tricks/agents-and-orchestration/give-the-agent-a-scratchpad-for-intermediate-results.md
+content/tips-and-tricks/cost-and-performance/cache-stable-system-prompts.md
+content/tips-and-tricks/cost-and-performance/compress-retrieved-context-before-generation.md
+content/tips-and-tricks/cost-and-performance/measure-first-token-latency.md
+content/tips-and-tricks/debugging-and-observability/log-retrieved-context.md
+content/tips-and-tricks/debugging-and-observability/prefer-id-references-over-copying.md
+content/tips-and-tricks/debugging-and-observability/record-provider-request-ids-in-llm-spans.md
+content/tips-and-tricks/evaluation/measure-progress-against-a-baseline-and-ceiling.md
+content/tips-and-tricks/evaluation/report-confidence-intervals-on-eval-scores.md
+content/tips-and-tricks/evaluation/run-independent-judge-trials-and-report-the-flip-rate.md
+content/tips-and-tricks/fine-tuning/inspect-your-training-data-by-hand.md
+content/tips-and-tricks/fine-tuning/mix-in-general-data-to-prevent-forgetting.md
+content/tips-and-tricks/fine-tuning/set-fresh-lr-schedule-when-resuming.md
+content/tips-and-tricks/fine-tuning/start-with-lora-before-full-fine-tuning.md
+content/tips-and-tricks/inference-and-serving/measure-kv-cache-hit-rate.md
+content/tips-and-tricks/inference-and-serving/prefer-continuous-batching-for-online-serving.md
+content/tips-and-tricks/inference-and-serving/request-stream-usage-chunks.md
+content/tips-and-tricks/prompting/keep-provider-reasoning-items-instead-of-pasting-visible-cot.md
+content/tips-and-tricks/prompting/pin-model-versions-in-prompt-regression-tests.md
+content/tips-and-tricks/prompting/require-an-explicit-abstention-branch-with-evidence.md
+content/tips-and-tricks/rag-and-retrieval/drop-html-boilerplate-before-chunking.md
+content/tips-and-tricks/rag-and-retrieval/filter-chunks-by-validity-date-at-query-time.md
+content/tips-and-tricks/rag-and-retrieval/keep-source-page-and-section-metadata.md

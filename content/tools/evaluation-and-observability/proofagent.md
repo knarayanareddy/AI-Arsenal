@@ -119,4 +119,4 @@ The governance platform, Nano model, and enterprise features are proprietary; on
 
 ## Buzz & Reception
 
-ProofAgent publishes two arXiv papers behind its harness design and lists technology partners on its pricing page. Those are first-party sources; no independent third-party evaluation was fetched for this draft on 2026-12-26.
+ProofAgent publishes two arXiv papers behind its harness design and lists technology partners on its pricing page. Those are first-party sources. An independent RockB comparison of open-source agent eval harnesses covers the 183-trap library and juror consensus; no independent benchmark or hands-on test was found.

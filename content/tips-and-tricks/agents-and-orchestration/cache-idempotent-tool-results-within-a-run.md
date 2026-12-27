@@ -29,7 +29,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Anthropic context-engineering guidance (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and LangChain context-engineering blog (https://blog.langchain.com/context-engineering-for-agents/) confirm repeated tool calls and context bloat; run-scoped memoization is a community pattern. Community-reported pattern; no production trace."
+enrichment_notes: "Reviewed 2026-12-26. Anthropic context-engineering guidance (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and LangChain context-engineering blog (https://blog.langchain.com/context-engineering-for-agents/) confirm repeated tool calls and context bloat; run-scoped memoization is a community pattern. Community-reported; no production trace."
 ---
 
 ## What & Why

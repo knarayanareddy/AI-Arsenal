@@ -1,0 +1,25 @@
+# spot2-26 (research, 24 files)
+content/research/agents-and-reasoning/wu-2023-autogen.md
+content/research/agents-and-reasoning/wu-2026-proactive-memory-agent.md
+content/research/agents-and-reasoning/zeng-2026-cosearch.md
+content/research/architectures/su-2021-rope.md
+content/research/architectures/yuan-2025-native-sparse-attention.md
+content/research/emerging-techniques.md
+content/research/evaluation-and-safety/li-2026-mt-agentrisk-toolshield.md
+content/research/evaluation-and-safety/liu-2026-mcp-execution-control.md
+content/research/evaluation-and-safety/mazaheri-2026-agentatlas.md
+content/research/foundational/mikolov-2013-word2vec.md
+content/research/foundational/radford-2019-gpt2.md
+content/research/foundational/raffel-2019-t5.md
+content/research/foundational/sutskever-2014-seq2seq.md
+content/research/retrieval-and-memory/asai-2023-self-rag.md
+content/research/retrieval-and-memory/belikova-2026-after.md
+content/research/retrieval-and-memory/bi-2026-parameters-vs-context.md
+content/research/retrieval-and-memory/borgeaud-2021-retro.md
+content/research/sota-benchmarks.md
+content/research/surveys/du-2026-agent-memory-survey.md
+content/research/surveys/gao-2023-rag-survey.md
+content/research/surveys/huang-2023-hallucination-survey.md
+content/research/training-and-alignment/ye-2026-opcd.md
+content/research/training-and-alignment/yuan-2024-self-rewarding.md
+content/research/training-and-alignment/zhao-2026-opsd.md

@@ -6,18 +6,18 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [architectures](./architectures/) | 29 entries | 2026-12-26 |
-| [benchmarks](./benchmarks/) | 212 entries | 2026-12-26 |
-| [build examples](./build-examples/) | 11 entries | 2026-12-26 |
-| [community](./community/) | 58 entries | 2026-12-26 |
-| [digests](./digests/) | 2 entries | 2026-12-26 |
-| [observability](./observability/) | 16 entries | 2026-12-26 |
-| [projects](./projects/) | 671 entries | 2026-12-26 |
-| [research](./research/) | 298 entries | 2026-12-26 |
-| [skills](./skills/) | 28 entries | 2026-12-26 |
-| [tips and tricks](./tips-and-tricks/) | 337 entries | 2026-12-26 |
-| [tools](./tools/) | 487 entries | 2026-12-26 |
-| [trending](./trending/) | 4 entries | 2026-12-26 |
+| [architectures](./architectures/) | 29 entries | 2026-12-27 |
+| [benchmarks](./benchmarks/) | 212 entries | 2026-12-27 |
+| [build examples](./build-examples/) | 11 entries | 2026-12-27 |
+| [community](./community/) | 58 entries | 2026-12-27 |
+| [digests](./digests/) | 2 entries | 2026-12-27 |
+| [observability](./observability/) | 16 entries | 2026-12-27 |
+| [projects](./projects/) | 671 entries | 2026-12-27 |
+| [research](./research/) | 298 entries | 2026-12-27 |
+| [skills](./skills/) | 28 entries | 2026-12-27 |
+| [tips and tricks](./tips-and-tricks/) | 337 entries | 2026-12-27 |
+| [tools](./tools/) | 487 entries | 2026-12-27 |
+| [trending](./trending/) | 4 entries | 2026-12-27 |
 
 ## Recently Added
 
@@ -117,7 +117,7 @@
 - [AgentWorld](./benchmarks/agents/agentworld.md) — 
 - [AGIEval](./benchmarks/general-llm/agieval.md) — 
 - [Agno](./tools/orchestration/agno.md) — Python SDK plus AgentOS runtime for building, serving and operating self-hosted agent platforms
-- [AGNT.Hub](./tools/orchestration/agnt-hub.md) — Build and manage secure, private AI agents with custom skills and policies
+- [AGNT.Hub](./tools/orchestration/agnt-hub.md) — Hosted platform for private cloud AI agents with installable skills, isolated VMs and approval queues
 - [Atlas: Multi-Scale Attention Improves Long Context Image Modeling](./research/architectures/agrawal-2025-atlas.md) — Atlas uses multi-scale attention with O(log N) image scales and bidirectional cross-scale communication; at 1024px on high-res ImageNet-100 it reaches 91.04% while running 4.3x faster than ConvNeXt-B.
 - [Agent-ToM: Learning to Monitor Autonomous LLM Agents via Theory-of-Mind Reasoning](./research/agents-and-reasoning/ahmed-2026-agent-tom.md) — Agent-ToM monitors autonomous agents by inferring beliefs, intent hypotheses and deviations from task-consistent behaviour, using a two-call Reason-Verify-Refine pipeline and a persistent guardrail memory.
 - [AI Engineer Learning Path](./skills/learning-paths/ai-engineer.md) — Six-month practical path for becoming an AI engineer who can ship LLM, RAG, and agent systems
@@ -1231,7 +1231,7 @@
 - [ML Engineer — Role Overview](./skills/by-role/ml-engineer-role.md) — Role overview mapping the ML Engineer job to the Arsenal's training, serving, and efficiency content
 - [ml-engineering](./tools/dx-and-tooling/ml-engineering.md) — An open-access engineering manual covering memory optimization, GPU hardware characteristics, cluster networking, PyTorch execution mechanics, and Slurm orches…
 - [mlx](./projects/frameworks/ml-explore-mlx.md) — MIT-licensed array framework with a NumPy-like API and lazy evaluation built on Apple silicon's unified memory
-- [ml-intern](./projects/agent-systems/ml-intern.md) — Retired Hugging Face agent that researched, wrote and shipped ML code, now archived with its CLI and hosted app shut down
+- [ml-intern](./projects/agent-systems/ml-intern.md) — Retired Hugging Face agent that researched, wrote and shipped ML code, now archived and moved to the HuggingChat repo
 - [MLC LLM](./projects/inference-engines/mlc-llm.md) — ML-compilation deployment engine: one model definition compiled to Metal, Vulkan, CUDA, ROCm, WebGPU, OpenCL and WASM for phones, browsers and desktops
 - [MLE-bench](./projects/benchmarks-and-evals/mle-bench.md) — Benchmark for machine-learning engineering agents built from 75 Kaggle competitions, with automated grading and medal-based scoring
 - [MLflow](./tools/model-layer/mlflow.md) — Open-source platform for experiment tracking, model registry, and ML lifecycle management
@@ -1527,7 +1527,7 @@
 - [Prototyping Tools](./tools/by-job/prototyping.md) — Curated tools for prototyping workflows in AI engineering
 - [Provael](./tools/evaluation-and-observability/provael.md) — Open-source red-team CLI with paid independent assessments for AI policy and embodied-agent safety
 - [LLM Evaluation Discrepancies and How to Prevent Them](./research/evaluation-and-safety/psychias-2026-eval-discrepancies.md) — An audit of 46,559 evaluation records finds scoring mode and harness are usually undocumented, scores disagree across sources, and prompt format alone explains 27% of GSM8K score variance; the authors propose EvalSpec.
-- [Puppeteer](./tools/data-ingestion/puppeteer.md) — Node.js browser automation library for Chrome and Chromium workflows
+- [Puppeteer](./tools/data-ingestion/puppeteer.md) — Node.js browser automation library for Chrome, Chromium and Firefox workflows
 - [Put Procedures in Skills and Hard Limits in Tools](./tips-and-tricks/prompting/put-procedures-in-skills-and-hard-limits-in-tools.md) — 
 - [Put Stable Prompt Prefix First for Cache Hits](./tips-and-tricks/prompting/put-stable-prompt-prefix-first-for-cache-hits.md) — 
 - [Place Task Inputs After Stable Instructions, Not Before](./tips-and-tricks/prompting/put-task-inputs-after-instructions.md) — 

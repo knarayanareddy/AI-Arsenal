@@ -36,7 +36,7 @@ alternatives: [claude-code, langchain-tool, autogen, openhands]
 github_url: https://github.com/gi-dellav/zerostack
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official zerostack repo and docs checked (Rust coding agent, provider support, permissions, worktrees). Independent Hlido review (https://hlido.eu/reviews/gi-dellav-zerostack) scored 70/100: strong low-memory Rust design, but earlier-stage and 3 of 5 public claims failed."
+enrichment_notes: "Reviewed 2026-12-26. Official zerostack repo and docs checked (Rust coding agent, provider support, permissions, worktrees; GPL-3.0). Independent Hlido hands-on review (https://hlido.eu/reviews/gi-dellav-zerostack) scored 70/100: strong low-memory Rust design and parallel worktrees, but earlier-stage and 3 of 5 public-surface checks failed."
 ---
 
 ## Overview
@@ -71,7 +71,7 @@ Zerostack is an open-source, CLI-driven coding agent designed in Rust to priorit
 
 ## Getting Started
 
-zerostack is developed at https://github.com/gi-dellav/zerostack. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is rust; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your DX & Tooling tooling.
+zerostack is developed at https://github.com/gi-dellav/zerostack No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is rust; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your DX & Tooling tooling.
 
 
 ## Use Cases
@@ -113,4 +113,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-zerostack has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-11 and last reviewed 2026-11-11; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+[Hlido's independent hands-on review](https://hlido.eu/reviews/gi-dellav-zerostack), reviewed 2026-07-21, scored zerostack 70/100 (STEADY). It praised the low-memory Rust implementation, parallel git worktrees, ACP support and permissioned file access, and flagged GPL-3.0 copyleft, a smaller community and limited long-term reliability evidence.

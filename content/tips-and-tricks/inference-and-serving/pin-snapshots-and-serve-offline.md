@@ -31,7 +31,7 @@ added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables"
-enrichment_notes: "Checked Hugging Face Hub environment variable reference on 2026-12-26: HF_HUB_OFFLINE disables HTTP calls, uses cache only, raises on missing files. Independent Safeguard guide (https://safeguard.sh/resources/blog/hugging-face-offline-mode-for-production-inference) confirms pinned revision then offline load. No hands-on run."
+enrichment_notes: "Checked 2026-12-26. HF Hub env reference (https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables) confirms cache-only reads. HF download guide (https://huggingface.co/docs/huggingface_hub/guides/download) covers revision pinning. Independent: EPRI (https://aiplaybook.epri.com/implementation/offline-deployment.html) runs air-gapped vLLM offline."
 ---
 
 ## What & Why

@@ -158,6 +158,9 @@ Reranking sits downstream of [Choosing an Embedding Model](./choose-embedding-mo
 - [Haystack](../../projects/frameworks/haystack.md)
 - [LlamaIndex](../../projects/frameworks/llamaindex.md)
 - [LangChain](../../projects/frameworks/langchain.md)
+- [Passage Re-ranking with BERT (Nogueira & Cho, 2019)](https://arxiv.org/abs/1901.04085)
+- [Cohere Rerank overview](https://docs.cohere.com/docs/rerank-overview)
+- [Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents](https://arxiv.org/abs/2304.09542)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

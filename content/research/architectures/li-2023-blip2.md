@@ -19,7 +19,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 6000
+citation_count_approx: 13942
 
 tldr: "Connected a frozen image encoder to a frozen LLM with a small trainable Querying Transformer (Q-Former), two-stage trained — reaching strong VQA/captioning with a tiny fraction of trainable parameters, the efficient bridge pattern behind many open VLMs."
 key_contribution: "Introduced the Q-Former: a lightweight transformer with learned query tokens that extracts a fixed set of language-aligned visual features from a frozen image encoder and feeds them to a frozen LLM, trained in two stages (representation learning then generative), achieving VLM capability while training only ~1% of the parameters."
@@ -37,7 +37,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2301.12597, official code github.com/salesforce/LAVIS, and Hugging Face Papers https://huggingface.co/papers/2301.12597 (title, year, code link match). Reproduction status remains reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2301.12597 and official code github.com/salesforce/LAVIS match title, year and claims; OpenAlex W4318718936 (https://openalex.org/W4318718936) records 13,942 citations. Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview

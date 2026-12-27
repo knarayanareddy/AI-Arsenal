@@ -13,7 +13,7 @@ added_date: '2026-07-07'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenTelemetry GenAI semantic conventions (https://opentelemetry.io/docs/specs/semconv/gen-ai/). Independent: Langfuse docs (https://langfuse.com/docs) and linked tracing platforms checked live. Confirmed full-pipeline tracing, version stamping, failure classes, cost tracking and redaction guidance."
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenTelemetry GenAI semantic conventions, client-inference metrics and execute-tool spans (https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai). Third-party docs: Langfuse (https://langfuse.com/docs/observability/overview) and LangSmith (https://docs.smith.langchain.com/). Checked trace/tool-span coverage, cost tracking, alerts and monitoring guidance; no hands-on test."
 enrichment_status: reviewed
 ---
 
@@ -87,6 +87,9 @@ error_class (model | app | upstream | none)
 - [Trace tool inputs and outputs](../../tips-and-tricks/debugging-and-observability/trace-tool-inputs-and-outputs.md)
 - [Track cost per successful outcome](../../tips-and-tricks/cost-and-performance/track-cost-per-successful-outcome.md)
 - [Evals in Production](./evals-in-production.md)
+- [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai)
+- [Langfuse observability overview](https://langfuse.com/docs/observability/overview)
+- [LangSmith observability docs](https://docs.smith.langchain.com/)
 
 ## Buzz & Reception
 

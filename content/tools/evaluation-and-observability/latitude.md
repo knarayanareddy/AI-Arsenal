@@ -53,7 +53,7 @@ avoid_when:
   - You want a closed-source managed-only service with no self-hosting path, because Latitude publishes an MIT-licensed repository and self-hosting is available.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: latitude.so/pricing/docs and github.com/latitude-dev/latitude-llm; MIT; Starter free 20K credits, Pro $99/mo 100K credits, Enterprise; GitHub 2026-12-25: 4,779 stars, last commit 2026-12-16. Independent European Purpose review: https://europeanpurpose.com/tool/latitude — EU data and features. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: latitude.so pricing/docs and github.com/latitude-dev/latitude-llm; MIT; Starter free 20K credits, Pro $99/mo 100K credits, Enterprise. Independent The Agent Times report (https://theagenttimes.com/articles/latitude-v2-ships-open-source-agent-behavior-monitor-under-m-16884578) covers the V2 launch. No hands-on test.'
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -114,4 +114,4 @@ Pricing is credit-based, and a heavy trace or analysis workload can consume the 
 
 ## Buzz & Reception
 
-Latitude publishes a free starter tier, paid credit plans and an MIT-licensed repository. This review uses official pages and the repository license only. No independent benchmark or production deployment was verified.
+Independent report: [The Agent Times](https://theagenttimes.com/articles/latitude-v2-ships-open-source-agent-behavior-monitor-under-m-16884578) covered the June 2026 V2 launch and its MIT-licensed trace analysis and failure clustering. Pricing and repository facts come from Latitude's official pages and license; no independent benchmark or production deployment was verified.

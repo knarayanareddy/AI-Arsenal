@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 20000
+citation_count_approx: 40880
 
 tldr: "Ran diffusion in a compressed latent space rather than pixel space, cutting compute enough to make high-resolution, text-conditioned image generation practical — the architecture behind Stable Diffusion"
 key_contribution: "Introduced a two-stage design: an autoencoder compresses images to a perceptually-equivalent latent space, and a diffusion model operates there with cross-attention conditioning, drastically reducing cost while preserving quality"
@@ -35,7 +35,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2112.10752, CVPR 2022 open-access record, official code github.com/CompVis/latent-diffusion, and Hugging Face Papers https://huggingface.co/papers/2112.10752 (title match). Reproduction status remains reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2112.10752, CVPR 2022 open-access record, official code github.com/CompVis/latent-diffusion, and OpenAlex record https://openalex.org/W4312933868 (40,880 citations; title and CVPR 2022 venue match). Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview

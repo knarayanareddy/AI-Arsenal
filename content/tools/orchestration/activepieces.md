@@ -113,7 +113,7 @@ Use Activepieces as the front door for webhook, schedule and app triggers, then 
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. This entry uses the vendor's product, pricing and documentation pages and the public GitHub repository metadata; it does not claim hands-on production experience.
+Independent review: [AI Workflow Atlas](https://aiworkflowatlas.com/blog/activepieces-review) reports 11 hands-on labs and notes branching limits. This entry uses the vendor's product, pricing and documentation pages and the public GitHub repository metadata; it does not claim hands-on production experience.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

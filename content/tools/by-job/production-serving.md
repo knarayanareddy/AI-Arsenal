@@ -163,7 +163,7 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [Bifrost](../serving-and-deployment/bifrost.md) | serving and deployment | freemium | Yes | Yes | Yes | go | solid-choice |
 | [bitsandbytes](../model-layer/bitsandbytes.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [Cerebras Inference](../model-layer/cerebras-inference.md) | model layer | usage-based | Yes | No | No | python, polyglot | watching |
-| [Cerebrium](../serving-and-deployment/cerebrium.md) | serving and deployment | usage-based | Yes | No | No | python | solid-choice |
+| [Cerebrium](../serving-and-deployment/cerebrium.md) | serving and deployment | usage-based | Yes | No | No | python | use-with-caution |
 | [Chutes](../serving-and-deployment/chutes.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Cloudflare AI Gateway](../serving-and-deployment/cloudflare-ai-gateway.md) | serving and deployment | freemium | Yes | No | No | typescript | recommended |
 | [Cloudflare Workers AI](../serving-and-deployment/cloudflare-workers-ai.md) | serving and deployment | usage-based | Yes | No | No | typescript | solid-choice |

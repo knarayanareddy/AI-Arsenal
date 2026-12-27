@@ -35,7 +35,7 @@ avoid_when:
 github_url: https://github.com/bytebase/dbhub
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked official repo and independent ReviewRamble review (https://www.reviewramble.com/mcp-tools/dbhub). Confirms token-efficient MCP SQL server for seven databases, MIT licence, read-only guardrail caveat, and default write-capable setup; read-only database user is advised."
+enrichment_notes: "Reviewed 2026-12-26. Official repo checked (MIT, token-efficient MCP SQL server for seven databases). Independent: UpGuard Labs research (https://www.upguard.com/labs/research/data-leakage-risks-with-dbhub-mcp-servers) found 31 exposed DBHub instances, 25 with execute_sql active; read-only mode is a guardrail, so a read-only database user is advised."
 ---
 
 ## Overview
@@ -66,7 +66,7 @@ dbhub is an open-source Model Context Protocol (MCP) server developed by Bytebas
 
 ## Getting Started
 
-dbhub is developed at https://github.com/bytebase/dbhub. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your DX & Tooling tooling.
+dbhub is developed at https://github.com/bytebase/dbhub No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your DX & Tooling tooling.
 
 
 ## Use Cases
@@ -108,4 +108,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-dbhub has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-16 and last reviewed 2026-11-16; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+dbhub has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-16 and last reviewed 2026-12-26; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.

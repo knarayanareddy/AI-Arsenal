@@ -43,7 +43,7 @@ avoid_when:
   - You require active, frequent maintenance guarantees — verify recent commit activity before adopting
 version_tracked: null
 verdict: use-with-caution
-verdict_rationale: Useful as a worked example of layered injection detection; archived since August 2024, so its pattern list predates everything released since
+verdict_rationale: Useful as a worked example of layered injection detection; last commit August 2024 and archived May 2025, so its pattern list predates everything released since
 status: archived
 enrichment_status: reviewed
 enrichment_notes: "Reviewed 2026-12-26. Official: protectai/rebuff README (heuristics, LLM, vector and canary checks). Independent: Wester security teardown (https://we5ter.github.io/en/ai-tools/rebuff) confirms archived status and prototype limits. Repo read-only since 2025-05-16; last PyPI 0.1.1 (2024-01); treat as reference design."
@@ -68,7 +68,7 @@ Rebuff is catalogued here on the strength of its own documentation and public re
 
 Incoming prompts/content are scored against injection-detection heuristics and/or a classifier before being passed to the underlying LLM, flagging suspicious inputs.
 
-The flow is request to span to aggregate: spans are written asynchronously, so a dashboard can lag the request that produced it, and any sampling or batching setting changes what the aggregate score represents. The execution model matters more than the feature surface for Rebuff unlike `guardrails-ai`, `llamaguard`; on the security-and-guardrails path; under a open-source cost model; with `rebuff`, `name`, `type`. A call either returns, times out, or is rate-limited, and which of those you get under load is what separates a working integration from a demo.
+Rebuff layers four checks: heuristics filter obviously malicious input, a dedicated LLM judges the prompt, a vector database stores embeddings of previous attacks, and canary tokens detect prompt leakage; a detected leak is stored back in the vector database. The default self-hosted path depends on OpenAI and Pinecone (or Chroma) plus Supabase for the playground server.
 
 ## Getting Started
 
@@ -90,7 +90,7 @@ Follow the official documentation at https://github.com/protectai/rebuff for the
 
 - What Rebuff gives you that its headline description does not: incoming prompts/content are scored against injection-detection heuristics and/or a classifier before being passed to the underlying LLM, flagging suspicious inputs, which is the part to check against your own pipeline before trusting the feature list.
 - Rebuff overlaps `guardrails-ai`, `llamaguard`, `nemo-guardrails` in this phase. Read those entries before choosing: the feature comparison is usually closer than the deployment comparison, and the latter is what you inherit.
-- Rebuff is reached over an API rather than vendored, so replacing it is a client swap; the offset is that its availability and pricing are the vendor's to change.
+- Rebuff is a Python and TypeScript SDK you host yourself, with OpenAI and a vector database as dependencies; replacing it means changing the adapter around those calls.
 - What this entry cannot give you is measured behaviour: measure Rebuff's latency and its error rate under a degraded upstream before it carries production traffic.
 
 ## Limitations / When NOT to Use
@@ -102,9 +102,9 @@ Follow the official documentation at https://github.com/protectai/rebuff for the
 
 ## Integration Patterns
 
-- *Wiring*: adopt Rebuff over an HTTP endpoint from whichever service owns the call site against the `security-and-guardrails` job.  Wire it behind a thin adapter so the rest of your system depends on your interface rather than on this tool's API surface, which keeps a swap or a rollback cheap.
+- *Wiring*: call Rebuff from the service that owns the LLM call site against the `security-and-guardrails` job. Wire it behind a thin adapter so the rest of your system depends on your interface rather than on this tool's API surface, which keeps a swap or a rollback cheap.
 - *Alternatives*: `guardrails-ai`, `llamaguard`, `nemo-guardrails` solve the same job in this phase. The decision between them is usually deployment model and operational cost rather than feature list, so compare what each one asks you to run: a managed service you pay per call, a self-hosted process you operate, or a library you embed in your own service.
-- *Deployment and cost*: The Apache/MIT licence means there is no per-seat or per-call charge to design around; budget for the hosting instead.
+- *Deployment and cost*: The Apache-2.0 licence means there is no per-seat charge to design around; budget for the hosting and the OpenAI/Pinecone calls instead.
 - *Before production*: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.
 
 ## Resources

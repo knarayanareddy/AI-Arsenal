@@ -17,7 +17,7 @@ practical_applicability: medium
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 4000
+citation_count_approx: 14925
 
 tldr: "Introduced selective state-space models with input-dependent dynamics and a hardware-aware parallel scan, achieving Transformer-quality language modeling with linear-time inference — the strongest attention alternative, now shipping in hybrid production models"
 key_contribution: "Made SSM parameters input-dependent (selective), sacrificing convolutional training form but recovering efficiency with a hardware-aware parallel scan — closing the quality gap between state-space models and Transformers on language while keeping O(1) per-token inference state"
@@ -33,7 +33,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2312.00752, official code github.com/state-spaces/mamba, and Hugging Face Papers https://huggingface.co/papers/2312.00752 (title, year, code link match). Reproduction status remains reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2312.00752, official code github.com/state-spaces/mamba, and OpenAlex record https://openalex.org/W4389326242 (title, year match; 14,925 citations). Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview

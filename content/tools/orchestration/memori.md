@@ -52,7 +52,7 @@ avoid_when:
   - "You require a mature self-serve cloud free tier, published hands-on reviews or a Visual memory editor"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: memorilabs.ai pricing/docs and MemoriLabs/Memori repo (Apache-2.0). Independent: MakerStack review (https://makerstack.co/reviews/memori-review) rated 6.3/10, noting a differentiated relational memory model and early product risk. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: memorilabs.ai pricing/docs and MemoriLabs/Memori repo (Apache-2.0). Independent Raja Jeevan evaluation of 35 agent memory platforms (https://rajajeevan.com/ai-agent-memory-platforms) covers Memori's architecture, capabilities and maturity. No hands-on run."
 buzz_sources: []
 ---
 
@@ -99,7 +99,7 @@ Begin with the open-source library and a dedicated test database. Run a small ag
 - Managed production pricing starts at $60,000 per year, putting it out of reach for small teams.
 - The open-source project is a library, not a complete managed memory service with dashboards and tenant controls.
 - The GitHub repository had its latest push in October 2026, so changes are slower than daily-moving projects.
-- No independent third-party evaluation of memory quality was identified; vendor claims were not reproduced.
+- No independent memory-quality benchmark was identified; vendor performance claims were not reproduced.
 
 ## Integration Patterns
 
@@ -114,7 +114,7 @@ Attach Memori to agents through its proxy or trace hooks so tool calls and outco
 
 ## Buzz & Reception
 
-Independent review: [MakerStack](https://makerstack.co/reviews/memori-review). Pricing, deployment and feature claims come from Memori's website, documentation and repository read on that date; memory behaviour and ROI claims were not tested here.
+Independent evaluation: [Raja Jeevan](https://rajajeevan.com/ai-agent-memory-platforms). Pricing, deployment and feature claims come from Memori's website, documentation and repository read on that date; memory behaviour and ROI claims were not tested here.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

@@ -53,7 +53,7 @@ avoid_when:
   - You need a fully open-source runtime with no commercial platform dependency, since Arcade's hosted service and enterprise features are proprietary.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: docs.arcade.dev and arcade.dev/pricing (Free 2,000 calls, Team $25 + $0.01/call, Enterprise). Independent: DBotMaker review (https://dbotmaker.io/review/arcade-dev) scores 8.9/10 for per-action authorization and audit logs; notes per-call fee at high volume. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26: official docs/pricing (Free 2,000 calls, Team $25 + $0.01/call, Enterprise). Independent SiliconANGLE coverage (2026-06-15) https://siliconangle.com/2026/06/15/ai-agent-authorization-startup-arcade-nabs-60m-investment/ confirms the agent authorization platform and $60M Series A. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -114,4 +114,4 @@ Arcade is an action layer, not an agent planner or model gateway. Its hosted cor
 
 ## Buzz & Reception
 
-Arcade documents an enterprise actions runtime with OAuth, governance and MCP support. Pricing was read from the official pricing page on 2026-12-25. No independent penetration test or production case study was verified for this entry.
+Arcade documents an enterprise actions runtime with OAuth, governance and MCP support. SiliconANGLE covered its $60M Series A in June 2026. No independent penetration test or production case study was verified.

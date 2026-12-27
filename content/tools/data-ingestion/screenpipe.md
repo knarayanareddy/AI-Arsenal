@@ -36,7 +36,7 @@ avoid_when:
   - "Storage and battery are tightly constrained, since continuous capture is not free even in a fast language"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against the screenpipe repo and docs; independent Knowledgework review (https://knowledgework.ai/guides/screenpipe-review) confirms local screen/audio capture, MCP/REST access and privacy/resource limits. No hands-on capture run."
+enrichment_notes: "Reviewed 2026-12-26 against the screenpipe repo and docs; independent Forge PC comparison (https://forgepc.co.uk/versus/screenpipe-vs-windows-recall) covers capture, MCP/REST access, privacy and resource estimates. No hands-on capture run."
 buzz_sources: []
 ---
 

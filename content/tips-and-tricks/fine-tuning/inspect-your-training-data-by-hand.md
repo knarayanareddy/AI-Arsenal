@@ -27,7 +27,7 @@ added_date: "2026-07-07"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against LIMA (https://arxiv.org/abs/2305.11206), which documents manual curation and inspection of 1,000 examples, and a practical dataset guide (https://dhii.ai/insights/preparing-a-fine-tuning-dataset) recommending reading a random sample. Status community-reported (no hands-on test)."
+enrichment_notes: "Reviewed 2026-12-26 against LIMA (https://arxiv.org/abs/2305.11206), which documents manual curation of 1,000 examples, and a practical dataset guide (https://dhii.ai/insights/preparing-a-fine-tuning-dataset) recommending reading a random sample before training. Status community-reported (no hands-on test)."
 ---
 
 ## What & Why

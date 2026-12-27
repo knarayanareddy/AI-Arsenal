@@ -26,7 +26,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI prompt-caching docs (cached_tokens/cache_write_tokens). Independent: Anthropic prompt caching docs https://platform.claude.com/docs/en/build-with-claude/prompt-caching confirm separate cache_read_input_tokens, cache_creation_input_tokens and input_tokens fields. No reconciliation run."
+enrichment_notes: "Reviewed 2026-12-26. OpenAI prompt-caching docs expose cached_tokens and cache_write_tokens with separate write pricing. Independent: OpenTelemetry GenAI token metrics (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-token-metrics.md) split cache-read and cache-write input tokens from total input. No reconciliation run."
 ---
 
 ## What & Why

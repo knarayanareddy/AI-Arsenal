@@ -50,7 +50,7 @@ avoid_when:
   - "You want a fully managed ingestion service with no infrastructure ownership; that is a separate Cloud purchase."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against docs.meltano.com, meltano.com/pricing and the GitHub repo; independent MakerStack review (https://makerstack.co/reviews/meltano-review) confirms the MIT-licensed, Git-native Singer ELT workflow and connector-quality limits. No pipeline run performed."
+enrichment_notes: "Reviewed 2026-12-26 against docs.meltano.com, meltano.com/pricing and the GitHub repo; MakerStack review (https://makerstack.co/reviews/meltano-review placement and affiliate funded, disclosed) confirms the MIT-licensed, Git-native Singer ELT workflow and connector-quality limits. No pipeline run performed."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -122,7 +122,7 @@ Meltano is batch-oriented and built around Singer streams; event-driven or strea
 
 ## Buzz & Reception
 
-The GitHub repository showed 2,707 stars, MIT licensing, and a last push on 2026-12-25 via ungh.cc on 2026-12-26. The official docs describe the open-source engine, plugin hub, and Cloud service. No independent benchmark or pipeline run was verified for this entry.
+The GitHub repository showed 2,707 stars, MIT licensing, and a last push on 2026-12-25 via ungh.cc on 2026-12-26. The official docs describe the open-source engine, plugin hub, and Cloud service. MakerStack's review (placement and affiliate funded, disclosed) covers the MIT licence and connector-quality limits; no pipeline run was performed for this review.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

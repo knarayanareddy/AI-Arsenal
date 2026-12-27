@@ -59,7 +59,7 @@ added_date: "2026-07-06"
 added_by: "maintainer"
 status: "active"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Community-reported status confirmed: OneUptime (https://oneuptime.com/blog/post/2026-09-12-set-llm-slos-latency-errors-cost-quality/view) and Interviewsmate (https://interviewsmate.com/learning/ai-engineering/deployment-and-rollouts/alerts-and-dashboards) support burn-rate SLOs plus baseline alerts for cost and quality; review validated the pattern at general SRE level without a named production system case. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Community-reported status confirmed: OneUptime's LLM SLO guide (https://oneuptime.com/blog/post/2026-09-12-set-llm-slos-latency-errors-cost-quality/view) applies burn-rate SLOs and baseline-relative cost/quality alerts to LLM services; Google SRE Workbook's Alerting on SLOs (https://sre.google/workbook/alerting-on-slos/) documents multi-window burn-rate paging. No named production system case; no hands-on test."
 ---
 
 ## Overview
@@ -175,6 +175,8 @@ Consumes the trace/event data captured by [Capture a Structured Event for Every 
 
 - [What is LLM Monitoring? (Braintrust, 2026)](https://www.braintrust.dev/articles/what-is-llm-monitoring) — "alerting works best when tied to SLO burn rates rather than raw thresholds," corroborating this entry's core design choice
 - [How to Track LLM Costs (2026)](https://www.braintrust.dev/articles/how-to-track-llm-costs-2026) — feature-level cost alerting and kill-switch patterns referenced above
+- [Set SLOs and Alerts for LLM Latency, Errors, Cost, and Quality (OneUptime, 2026-09-12)](https://oneuptime.com/blog/post/2026-09-12-set-llm-slos-latency-errors-cost-quality/view)
+- [Alerting on SLOs (Google SRE Workbook)](https://sre.google/workbook/alerting-on-slos/)
 - [Braintrust](../../projects/benchmarks-and-evals/braintrust.md)
 - [Langfuse](../../projects/benchmarks-and-evals/langfuse.md)
 

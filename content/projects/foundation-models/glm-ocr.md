@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - "You need a large general VLM for open-ended visual reasoning beyond documents"
   - "Your documents are simple enough that a lightweight classical OCR already suffices"
-enrichment_notes: "Reviewed 2026-12-26. Official: zai-org/GLM-OCR README and docs.z.ai. Independent: Datalab OmniParseBench (https://www.datalab.to/blog/open-ocr-models-omniparsebench) scored it 81.5 overall; OmniDocBench 94.62 is self-reported on v1.5. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: zai-org/GLM-OCR README and docs.z.ai. Independent: Datalab OmniParseBench v1.0 (https://www.datalab.to/blog/open-ocr-models-omniparsebench) scored it 81.5 overall (lists 1.3B weights vs README 0.9B); the 94.62 OmniDocBench V1.5 score is self-reported. No hands-on run."
 ---
 
 ## Overview

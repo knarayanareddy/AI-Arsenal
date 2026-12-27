@@ -31,7 +31,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked Mercor OWE-Bench post (2026-11-12) on 2026-12-26: 0% baseline, 100% ceiling, mean of 8 attempts, held-out inputs, offline verifier. Independent OpenAI SWE-bench Verified validation (https://openai.com/index/introducing-swe-bench-verified/) uses baseline/reference checks. No run."
+enrichment_notes: "Checked Mercor OWE-Bench post (2026-11-12) on 2026-12-26: 0% baseline, 100% ceiling, mean of 8 attempts, held-out inputs, offline verifier; 39 of 2,912 trials flagged and zeroed for exploits. Independent OpenAI SWE-bench Verified (https://openai.com/index/introducing-swe-bench-verified/) documents human validation of held-out coding tasks. No run."
 ---
 
 ## What & Why

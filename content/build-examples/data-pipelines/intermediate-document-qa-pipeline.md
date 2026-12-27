@@ -31,7 +31,7 @@ related_tips:
   - "store-parser-version-with-every-chunk"
   - "keep-source-page-and-section-metadata"
 enrichment_status: "reviewed"
-enrichment_notes: "Reviewed 2026-12-26. Official: Docling DocumentConverter docs and pgvector-python README (register_vector, CREATE TABLE, <-> query). Independent: phonemaung.com tutorial on Document RAG with Docling-serve and pgvector (https://phonemaung.com/2026/09/05/document-rag-for-laravel-via-docling-serve-and-pgvector, 2026-09-05). Confirmed API and schema patterns; Docling parsing plus a live Postgres+pgvector connection were not run end-to-end, so build_status remains untested."
+enrichment_notes: "Reviewed 2026-12-26. Official: Docling DocumentConverter docs and pgvector-python README (register_vector, CREATE TABLE, <-> query). Independent: phonemaung.com tutorial on Document RAG with Docling-serve and pgvector (https://phonemaung.com/2026/09/05/document-rag-for-laravel-via-docling-serve-and-pgvector 2026-09-05). Official docs confirm API and schema patterns; the tutorial corroborates the Docling-plus-pgvector pipeline. Docling parsing plus a live Postgres+pgvector connection were not run end-to-end, so build_status remains untested."
 ---
 
 ## What You're Building

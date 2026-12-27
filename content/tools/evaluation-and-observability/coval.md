@@ -49,7 +49,7 @@ avoid_when:
   - You cannot commit to a $500/month plan after the trial, since there is no permanent free tier and the Growth plan is the entry paid level.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: coval.ai/pricing and docs.coval.ai; 7-day trial, Growth $500/mo, Enterprise from $4,500/mo, overage $0.25/simulation min, API/CLI/MCP, SOC 2/HIPAA/GDPR. Independent AI Industry Reviews: https://ai-industry-reviews.com/reviews/coval — scores 8.1/10. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: coval.ai/pricing and docs.coval.ai; 7-day trial, Growth $500/mo, Enterprise from $4,500/mo, SOC 2/HIPAA/GDPR. Independent SiliconANGLE report (2026-06-24) on its $28M round covers simulations, live tracking and labelling for voice/chat agents: https://siliconangle.com/2026/06/24/coval-raises-28m-enterprises-push-voice-agents-production No hands-on test.'
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -107,7 +107,8 @@ Coval is a hosted commercial platform with no permanent free tier; the trial req
 - [Coval pricing](https://www.coval.ai/pricing)
 - [Coval documentation](https://docs.coval.ai)
 - [Coval home](https://www.coval.ai)
+- [SiliconANGLE report on the $28M round](https://siliconangle.com/2026/06/24/coval-raises-28m-enterprises-push-voice-agents-production)
 
 ## Buzz & Reception
 
-Coval publishes plan pricing, compliance posture and product details for voice and chat agent evaluation. No independent benchmark or customer reference was verified for this entry; confirm minute costs and retention terms during the trial.
+Coval publishes plan pricing, compliance posture and product details for voice and chat agent evaluation. SiliconANGLE's report on its $28 million round (2026-06-24) describes simulations, live performance tracking and labelling for voice and chat agents, and reports more than 60 organizations as customers, including Zoom and Deepgram, as stated by the company ([SiliconANGLE](https://siliconangle.com/2026/06/24/coval-raises-28m-enterprises-push-voice-agents-production)). No hands-on benchmark was run here; confirm minute costs and retention terms during the trial.

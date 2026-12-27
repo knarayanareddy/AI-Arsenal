@@ -29,7 +29,7 @@ related_communities:
   - "hugging-face-discord"
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: discuss.huggingface.co forum. Independent: ToolPotion community guide (https://toolpotion.ai/en/blog/top-ai-communities) describes it as the discussion layer for 700k+ Hugging Face models, datasets and Spaces. Existing very-active rating from the 2026-07-08 feed remains recorded."
+enrichment_notes: "Reviewed 2026-12-26. Official: discuss.huggingface.co forum. Independent: a 2024 arXiv study of Hugging Face model reuse (https://arxiv.org/abs/2401.13177) calls the forums the community's main discussion platform, and Discourse's 2025-10-30 community feature describes its role and trust levels (https://blog.discourse.org/2025/10/discourse-discover-ai-communities-edition). Existing very-active rating from the 2026-07-08 feed remains recorded."
 ---
 
 ## Overview
@@ -70,3 +70,5 @@ The primary asynchronous support venue behind a large share of this catalog's to
 
 - [Hugging Face Forums](https://discuss.huggingface.co/)
 - [Hugging Face Discord (real-time companion)](https://discord.com/invite/hugging-face-879548962464493619)
+- [Deep Learning Model Reuse in the HuggingFace Community (arXiv:2401.13177)](https://arxiv.org/abs/2401.13177)
+- [Discourse Discover: AI Communities Edition (2025-10-30)](https://blog.discourse.org/2025/10/discourse-discover-ai-communities-edition)

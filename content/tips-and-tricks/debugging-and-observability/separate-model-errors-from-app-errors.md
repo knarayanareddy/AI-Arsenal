@@ -27,7 +27,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. OpenTelemetry GenAI semantic conventions (https://github.com/open-telemetry/semantic-conventions-genai: low-cardinality error.type and exception attributes) and Langfuse best practices (https://langfuse.com/docs/observability/best-practices) confirm distinct provider, timeout, tool and app error classes. Community-reported; no benchmark."
+enrichment_notes: "Reviewed 2026-12-26. OpenTelemetry GenAI semantic conventions (https://github.com/open-telemetry/semantic-conventions-genai) define error.type (provider code, exception type, or low-cardinality error class) and exception attributes for inference and tool spans. Community-reported; app-error classes are design guidance, no benchmark."
 ---
 
 ## What & Why

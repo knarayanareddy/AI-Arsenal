@@ -1,0 +1,20 @@
+{
+  "slice": "35",
+  "checked": 22,
+  "fixed": [
+    {
+      "file": "content/benchmarks/evaluation-methods/babeljudge.md",
+      "reason": "Replaced LLM Digest, a brief that only summarizes the arXiv paper, with the independent Eval Teardown analysis of judge reliability, which covers BabelJudge's degradation method, bias-penalized score and nine trajectory perturbations."
+    },
+    {
+      "file": "content/benchmarks/evaluation-methods/longjudgebench.md",
+      "reason": "Replaced the scime atlas AI-extracted summary with Cantara Labs' independent analysis noting unstable judges across long-form scenarios and the OpenAlex citation record (15 citations)."
+    },
+    {
+      "file": "content/benchmarks/evaluation-methods/mcjudgebench.md",
+      "reason": "Replaced the Emergent Mind AI summary with the independent OpenAlex citation record (2 citations) for the GEM 2026 paper; original and expanded counts remain confirmed by the official dataset card and paper."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 22 benchmark entries against official repos, papers/datasets, live URLs, and independent sources. All cited URLs resolve (mercor.com, samaritan-research.org and one GitHub blob returned 403/429 to curl but loaded through the reader). Verified claims against primary sources: APEX-Agents 480 tasks/33 worlds and Epoch AI v1.1.3 Verified review; BFCL Samaritan Research 24/50 defects and arXiv 2607.02577; MCP-Universe 231 tasks/6 domains/11 servers; MCPMark 127 tasks and Verified split; MCPTox 45 servers/353 tools/1348 cases/10 risk categories/20 agent settings (AAAI abstract); MCP-SafetyBench five domains/20 attack types/multi-turn evaluation; OS-Harm 150 tasks and judge F1; SimpleSafetyTests 100 prompts/five harm areas; C-Eval 2025-07-26 leaderboard closure notice; BenchLeaking 20 benchmarks/four base models. Benchmark Almanac profiles are a transparent, primary-source-backed independent aggregator (about page checked) and were retained, matching the first-pass benchmark slice standard. Main weak-source pattern: paper-summary and AI-summary sites presented as independent evidence. Slice checker: 22 files, 0 failing; all notes <=380 characters."
+}

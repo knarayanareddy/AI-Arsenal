@@ -135,7 +135,7 @@ This table is exhaustive for tools tagged with job = model-registry.
 | [DVC](../model-layer/dvc.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [Hugging Face Hub](../model-layer/hugging-face-hub.md) | model layer | freemium | Yes | No | No | python | best-in-class |
 | [MLflow](../model-layer/mlflow.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
-| [Weights & Biases](../model-layer/weights-biases.md) | model layer | freemium | Yes | No | No | python | recommended |
+| [Weights & Biases](../model-layer/weights-biases.md) | model layer | freemium | Yes | Yes | No | python | recommended |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 
 ## Use Cases

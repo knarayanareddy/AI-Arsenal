@@ -18,20 +18,20 @@ added_by: maintainer
 last_reviewed: '2026-12-26'
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: Hugging Face profile, arXiv papers and Sequoia podcast (https://www.sequoiacap.com/podcast/training-data-thomas-wolf) confirmed cofounder/CSO role, Transformer/RoFormer work and open-source AI advocacy."
+enrichment_notes: "Reviewed 2026-12-26: thomwolf.io (https://thomwolf.io/) and Sequoia's Training Data podcast (https://www.sequoiacap.com/podcast/training-data-thomas-wolf) confirmed the cofounder/CSO role, Transformers and Datasets libraries, and LeRobot work."
 ---
 
 ## Overview
 
-Co-founded Hugging Face and serves as its chief science officer; co-author of the original Transformer and contributor to efficient attention, large-scale pretraining and open-source AI.
+Co-founded Hugging Face and serves as its chief science officer; lead author of the Transformers library paper and contributor to Datasets, BigScience/BLOOM, FineWeb and LeRobot.
 
 ## Why Follow
 
-Useful for the architecture and efficiency lineage behind long-context work, and for a technical view of why training cost constrains the model sizes that are reachable.
+Useful for the architecture and tooling lineage behind practical Transformer software, and for a technical view of why training cost constrains the model sizes that are reachable.
 
 ## Notable Work
 
-The original Transformer; RoFormer and rotary position embeddings; Hugging Face Transformers, BigScience/BLOOM and LeRobot; large-scale pretraining research including the Megatron line.
+The Transformers library and its 2020 paper; the Datasets library; the BigScience workshop and BLOOM; FineWeb; DistilBERT; LeRobot and Reachy Mini.
 
 ## Channels
 
@@ -41,7 +41,7 @@ The original Transformer; RoFormer and rotary position embeddings; Hugging Face 
 
 ## Resources
 
-- [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
-- [RoFormer](https://arxiv.org/abs/2104.09864)
-- [Megatron-LM](https://arxiv.org/abs/1909.08053)
+- [Transformers: State-of-the-Art NLP (paper)](https://arxiv.org/abs/1910.03771)
+- [Datasets: A Community Library for NLP (paper)](https://arxiv.org/abs/2109.02846)
+- [FineWeb datasets (paper)](https://arxiv.org/abs/2406.17557)
 

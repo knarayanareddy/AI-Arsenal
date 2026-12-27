@@ -1,0 +1,80 @@
+{
+  "slice": "22",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/research/agents-and-reasoning/liu-2026-retrybench.md",
+      "reason": "Replaced Hugging Face Papers mirror with verified OpenAlex record W7221791355 (7 citations); updated Resources link and citing-works sentence."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/luo-2026-agentark.md",
+      "reason": "Replaced Hugging Face Papers mirror with verified OpenAlex record W7127918043 (19 citations); updated Resources link and follow-up sentence to reflect citing works."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/mouseli-2026-computation-not-memory.md",
+      "reason": "Replaced ArXivSignals summary with verified OpenAlex record W7223018586 (2 citations); replaced dead huggingface.co/papers/2610.25760 link (HTTP 404) with the OpenAlex record."
+    },
+    {
+      "file": "content/research/architectures/gemma-team-2026-gemma4.md",
+      "reason": "Replaced Hugging Face Papers mirror with OpenAlex W7167604932 (1,651 citations) and verified independent hands-on tests (Dry Ground AI; Andrea Zonca BFCL run). Corrected Apache 2.0 license, audio availability (E2B/E4B/12B only), stale July 2026 review text, and citation count."
+    },
+    {
+      "file": "content/research/architectures/gu-2023-mamba.md",
+      "reason": "Replaced Hugging Face Papers mirror with verified OpenAlex record W4389326242 (14,925 citations); refreshed citation_count_approx."
+    },
+    {
+      "file": "content/research/architectures/guo-2025-log-linear-attention.md",
+      "reason": "Confirmed ICLR 2026 acceptance via official proceedings and OpenAlex; updated venue, year, venue_url, note, Resources, and kept verified 63 citations."
+    },
+    {
+      "file": "content/research/architectures/ho-2020-ddpm.md",
+      "reason": "Replaced Hugging Face Papers mirror with verified OpenAlex record W3036167779 (22,691 citations); refreshed citation_count_approx."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/cui-2026-mma-safetybench.md",
+      "reason": "Confirmed NeurIPS 2026 Evaluations & Datasets Track poster acceptance via arXiv comment and official NeurIPS page; updated venue, venue_url, note and body; verified repo and OpenAlex count (0)."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/dev-2026-judge-reliability-harness.md",
+      "reason": "Confirmed Agents in the Wild workshop at ICLR 2026 acceptance comment; corrected body claims of no peer-reviewed venue and plain-preprint status; updated note; OpenAlex 24 citations matched."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/sun-2026-agent-planning-benchmark.md",
+      "reason": "Refreshed citation_count_approx to 12 to match OpenAlex W7163588320; note already matched."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/xi-2026-agentgym2.md",
+      "reason": "Confirmed ACL 2026 main venue (ACL Anthology) and official code repo linked from arXiv HTML (github.com/hotdog-zz/Agentgym2, MIT); set venue, venue_url, code_url, has_code, reproduction_status, citation count, note and Resources."
+    },
+    {
+      "file": "content/research/inference-and-efficiency/hinton-2015-distillation.md",
+      "reason": "Refreshed OpenAlex citation count from 33,241 to 33,261 in note and citation_count_approx."
+    },
+    {
+      "file": "content/research/inference-and-efficiency/kwon-2023-pagedattention.md",
+      "reason": "Refreshed OpenAlex citation count from 13,395 to 13,423 in note and citation_count_approx."
+    },
+    {
+      "file": "content/research/inference-and-efficiency/lin-2023-awq.md",
+      "reason": "Refreshed OpenAlex citation count from 1,595 to 1,600 in note and citation_count_approx; MLSys 2024 page verified."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/johnson-2017-faiss.md",
+      "reason": "Refreshed OpenAlex citation count from 8,676 to 8,684 in note and citation_count_approx."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/khattab-2020-colbert.md",
+      "reason": "Refreshed OpenAlex citation count from 360 to 362 in note and citation_count_approx."
+    },
+    {
+      "file": "content/research/training-and-alignment/lee-2023-rlaif.md",
+      "reason": "Refreshed OpenAlex citation count from 1,679 to 1,681 in note and citation_count_approx."
+    },
+    {
+      "file": "content/research/training-and-alignment/lester-2021-prompt-tuning.md",
+      "reason": "Refreshed OpenAlex citation count from 7,559 to 7,560 in note and citation_count_approx; ACL Anthology page verified."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 entries. All arXiv IDs, titles, authors, abstracts and venue comments matched live arXiv API records. Fixed weak mirror sources (5 Hugging Face Papers, 1 ArXivSignals, 1 dead HF Papers link), stale OpenAlex citation counts, stale venue metadata (Log-Linear Attention ICLR 2026, AgentGym2 ACL 2026, MMA-SafetyBench NeurIPS 2026 E&D track, Judge Reliability Harness ICLR 2026 workshop), and confirmed factual errors (Gemma 4 is Apache 2.0; audio only on E2B/E4B/12B; AgentGym2 has an official MIT code repo). 7 entries unchanged after verification: cobbe-2021-gsm8k, fan-2026-halluhard, tian-2026-safeclawbench, verma-2026-agentjudgebench, jiang-2026-magma, haverbeck-2026-risk-kv-cache-compression, kim-2026-safedpo. OpenAlex did not return a clean record for GSM8K by DOI or title, so cobbe's approximate count was left unchanged; its note cites the verified GSM-Symbolic critique. All new URLs returned HTTP 200; the two ACM DOIs return 403 to curl but are valid published records. Slice checker: 0 failing; schema, structure and taxonomy validators pass."
+}

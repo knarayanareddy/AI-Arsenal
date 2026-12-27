@@ -52,7 +52,7 @@ ecosystem_role:
   - "RAG pipeline optimizer that complements retrieval libraries and competes with manual benchmark-and-tune workflows"
 best_for: ["You are frustrated by search tools that return file paths and matching lines and force the reader to open files and synthesise an answer by hand.", "You want answers that cite specific documents, pages or line ranges, because the agent opens sources directly to verify ground truth before curating the result.", "You are running the older Python AutoRAG and need to know it still ships, because the repository keeps it in a legacy directory in maintenance mode with PyPI releases."]
 avoid_if: ["You need the RAG AutoML tool that searched pipeline configurations, because new feature development is focused on AutoRAG Agent 2.0 and the Python version is in maintenance mode.", "You want a pure library to embed in a service, because this is an agent built on the Pi framework with its own answer-curation behaviour rather than a retrieval component.", "You need a stable production contract, because the 2.0 line is explicitly the active development target and the older tool's interface is frozen."]
-enrichment_notes: "Reviewed 2026-12-26 against Marker-Inc-Korea/AutoRAG README/docs and metadata (6,736 stars; default-branch commit 2026-04-03). Independent: AIToolMaps profile (https://aitoolmaps.com/open-source/marker-inc-korea-autorag); AutoML results depend on benchmark data and model costs; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26 against Marker-Inc-Korea/AutoRAG README/docs and repo metadata (Apache-2.0, TypeScript; last commit 2026-12-26). Independent: PromptQuorum review (https://www.promptquorum.com/power-local-llm/autorag-review) notes local indexing but hosted default decision and question-splitting models unless reconfigured; it did not test the tool. No hands-on run."
 ---
 
 ## Overview
@@ -82,8 +82,8 @@ pip install AutoRAG
 
 ```bash
 # AutoRAG Agent 2.0
-npm install -g @auto-rag/agent
-auto-rag --help
+npm install -g @autorag/librarian
+autorag tui
 ```
 
 Point the agent at a corpus directory and a configured model, then ask a question and read the numbered cited answer. The legacy README in the legacy directory documents the autoML workflow for anyone still using the pipeline search tool.

@@ -14,7 +14,7 @@ added_date: '2026-07-07'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Effective context engineering for AI agents (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Independent: Lost in the Middle, arXiv:2307.03172 (https://arxiv.org/abs/2307.03172). Checked budgeting, ordering, trust separation and compression guidance; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Effective context engineering for AI agents (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Independent: Lost in the Middle, arXiv:2307.03172 (https://arxiv.org/abs/2307.03172). Checked attention budgeting, ordering, compaction, note-taking and retrieval guidance; no hands-on test."
 enrichment_status: reviewed
 ---
 
@@ -90,6 +90,8 @@ Context template skeleton:
 - [Prompt Engineering Fundamentals](../prompt-engineering/fundamentals.md)
 - [Compress retrieved context before generation](../../tips-and-tricks/cost-and-performance/compress-retrieved-context-before-generation.md)
 - [Choose a memory solution](../../architectures/system-design/choose-memory-solution.md)
+- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Lost in the Middle](https://arxiv.org/abs/2307.03172)
 
 ## Buzz & Reception
 

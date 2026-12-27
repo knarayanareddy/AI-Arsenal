@@ -28,7 +28,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenRAG lineage-metadata proposal (https://github.com/langflow-ai/openrag/issues/1389) records parser and chunker versions per chunk. Independent: Providia metadata guide (https://providia.app/learn/document-processing-for-rag/metadata-schema-and-provenance) confirms parser_version and pipeline_version let teams rebuild only chunks affected by parser fixes."
+enrichment_notes: "Reviewed 2026-12-26. OpenRAG proposal (https://github.com/langflow-ai/openrag/issues/1389) records parser and chunker versions per chunk. Independent: BZ's RAG Engineering post (https://binzhango.github.io/posts/2026/09-02-rag-engineering-03-safe-versioned-ingestion) stores parser/chunker revisions in a transformation manifest hashed apart from content. No hands-on test."
 ---
 
 ## What & Why

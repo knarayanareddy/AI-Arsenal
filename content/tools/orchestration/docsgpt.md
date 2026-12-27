@@ -36,7 +36,7 @@ avoid_when:
   - "Serving capacity is tight and adding Redis, Celery and a metadata database is not affordable"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arc53/DocsGPT repository and docs. Independent: PromptQuorum review (https://www.promptquorum.com/power-local-llm/docsgpt-review) checked self-hosting, formats, connectors and default hosted model; retrieval quality was not benchmarked."
+enrichment_notes: "Reviewed 2026-12-26. Official: arc53/DocsGPT repo and docs; standard installs default to the hosted DocsGPT API and require Python 3.12+. Independent: Hysen Labs analysis (https://hysenlabs.com/projects/arc53-docsgpt) covers the self-hosted stack, formats and connectors. Retrieval quality not benchmarked."
 buzz_sources: []
 ---
 
@@ -64,7 +64,7 @@ It is also a useful baseline for retrieval comparison. When an entry claims a cu
 
 ## Architecture / How It Works
 
-A document upload writes metadata to MongoDB and enqueues a parsing job. Celery workers extract text, split it into chunks, compute embeddings through the configured provider and write vectors to the chosen store; the chat service then embeds the query, retrieves the top passages, assembles a prompt with conversation history and calls the model. The React client talks to the same backend API that external integrations use, so the UI is not a privileged path.
+A document upload writes metadata to PostgreSQL and enqueues a parsing job. Celery workers extract text, split it into chunks, compute embeddings through the configured provider and write vectors to the chosen store; the chat service then embeds the query, retrieves the top passages, assembles a prompt with conversation history and calls the model. The React client talks to the same backend API that external integrations use, so the UI is not a privileged path.
 
 Because ingestion is a queue, indexing throughput scales by adding workers, and the API stays responsive while a large import runs. The cost is more moving parts: a broker, a worker fleet and a metadata store alongside the vector index.
 
@@ -104,4 +104,4 @@ Treat DocsGPT as a service: index from your content pipeline through the API, an
 
 ## Buzz & Reception
 
-Reception here is inferred from repository activity and the platform's visible adoption rather than from an independent evaluation; no retrieval benchmark on a published corpus is recorded for this entry. The number that matters is answer grounding on your own documents, which is cheap to measure before committing to the stack.
+Hysen Labs' independent analysis (2026-09-09) covers the self-hosted stack, formats, connectors and Python 3.12 requirement; no retrieval benchmark on a published corpus is recorded for this entry. The number that matters is answer grounding on your own documents, which is cheap to measure before committing to the stack.

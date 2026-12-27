@@ -31,7 +31,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: LatentEval contamination guide (exact/ID/near-dup/cross-split/n-gram/semantic checks, 13-gram default). Independent: EMNLP 2025 contamination survey https://aclanthology.org/2025.emnlp-main.511/ confirms split overlap inflates scores. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. LatentEval contamination guide (https://latenteval.ai/research/benchmark-contamination) lists exact/ID/near-duplicate/cross-split/n-gram/semantic checks and the 13-gram default. Independent EMNLP 2025 contamination survey (https://aclanthology.org/2025.emnlp-main.511/) covers benchmark contamination; no hands-on run."
 ---
 
 ## What & Why

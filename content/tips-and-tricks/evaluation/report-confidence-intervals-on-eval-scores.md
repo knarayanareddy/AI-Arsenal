@@ -27,7 +27,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Adding Error Bars to Evals (https://arxiv.org/abs/2411.00640) and Anthropic summary (https://www.anthropic.com/research/statistical-approach-to-model-evals) treat eval scores as estimates; report CIs and set size. Bootstrapping omits run variance. Community-reported; no benchmark."
+enrichment_notes: "Reviewed 2026-12-26. Adding Error Bars to Evals (https://arxiv.org/abs/2411.00640) and Anthropic's statistical approach to evals (https://www.anthropic.com/research/statistical-approach-to-model-evals) treat eval scores as estimates and recommend reporting confidence intervals and sample size. Community-reported; no benchmark."
 ---
 
 ## What & Why

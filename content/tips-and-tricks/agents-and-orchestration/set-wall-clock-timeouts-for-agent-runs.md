@@ -28,7 +28,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked AWS Builders' Library timeouts/retries (https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) and AI SDK loop-control stop conditions; confirm per-call and run-level deadlines with checkpoints at step boundaries. Community-reported."
+enrichment_notes: "Reviewed 2026-12-26. Checked AWS Builders' Library timeouts/retries (https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) and AI SDK loop-control stop conditions (https://ai-sdk.dev/docs/agents/loop-control); support per-call timeouts and step-boundary stopping conditions. Community-reported."
 ---
 
 ## What & Why

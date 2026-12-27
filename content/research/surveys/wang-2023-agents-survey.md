@@ -44,7 +44,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: arXiv:2308.11432 v7 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W4393065402 reports 6,611 citations. Confirmed four-module LLM-agent survey scope and published DOI; abstract-level check only."
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2308.11432 v7 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W4393065402 reports 6,621 citations. Confirmed four-module LLM-agent survey scope and published DOI; abstract-level check only."
 ---
 
 ## Overview

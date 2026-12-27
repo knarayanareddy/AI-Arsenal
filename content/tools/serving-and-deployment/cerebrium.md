@@ -8,7 +8,7 @@ job:
 description: Serverless GPU platform for real-time AI apps, with container or Python deploys, autoscaling and per-second billing
 url: https://www.cerebrium.ai/
 cost_model: usage-based
-pricing_detail: Hobby is free plus compute; Standard is $100/month plus compute. GPUs bill per second (H100 $0.000944/s, B200 $0.00167/s); first 100 GB storage is free. Cerebrium is now part of Akamai.
+pricing_detail: Hobby free + compute; Standard $100/mo + compute. H100 $0.000944/s, B200 $0.00167/s; first 100 GB storage free. Akamai acquired Cerebrium; new signups and project creation are disabled while the platform winds down.
 tags:
   - inference
   - serverless
@@ -34,9 +34,9 @@ added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 reviewed_by: ai-assisted
-verdict: solid-choice
-verdict_rationale: Serverless GPU platform for real-time Python and container workloads, with a usable Hobby tier; best for bursty inference and streaming apps, not self-hosted or steady high-utilization clusters.
-status: active
+verdict: use-with-caution
+verdict_rationale: Akamai acquired Cerebrium and is winding down the standalone platform; new signups are disabled, so existing users should plan migration and new teams should choose another provider.
+status: deprecated
 phase: serving-and-deployment
 audience:
   - production
@@ -48,20 +48,21 @@ best_when:
 avoid_when:
   - Policy requires model serving inside your own cloud or VPC; Cerebrium is a hosted platform with no self-hosted edition.
   - You run GPUs at high, steady utilization where reserved or dedicated instances are cheaper than serverless per-second billing.
+  - "You are starting new work: Akamai acquired Cerebrium and disabled new signups and project creation while the standalone platform winds down."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: cerebrium.ai/pricing and docs.cerebrium.ai; now part of Akamai. Independent: AppGradeo serverless GPU comparison (https://appgradeo.com/blog/best-serverless-gpu-cloud-providers) rates Cerebrium B for production apps needing plan headroom. Hobby free + compute, Standard $100/mo + compute. No hands-on benchmark."
+enrichment_notes: "Reviewed 2026-12-26. Official: cerebrium.ai pricing/docs and 2026-11-30 Akamai acquisition post; standalone platform is winding down and new signups are disabled. Independent The Ouut report (https://theouut.com/akamai-acquires-cape-town-founded-ai-infrastructure-startup-cerebrium) confirms. No hands-on benchmark."
 corresponding_project_entry: null
 buzz_sources: []
 ---
 
 ## Overview
 
-Cerebrium is a serverless GPU platform for deploying AI applications as API endpoints. Developers deploy Python functions or custom container images, and Cerebrium builds, runs and autoscales them on GPU or CPU capacity. It is designed around low cold starts, burst scaling and real-time workloads such as voice agents, streaming endpoints and image or video models. The pricing page states that Cerebrium is now part of Akamai.
+Cerebrium is a serverless GPU platform for deploying AI applications as API endpoints. Developers deploy Python functions or custom container images, and Cerebrium builds, runs and autoscales them on GPU or CPU capacity. It is designed around low cold starts, burst scaling and real-time workloads such as voice agents, streaming endpoints and image or video models. On 2026-11-30, Cerebrium announced that Akamai acquired the company and that it will wind down the standalone platform; new signups and project creation are disabled.
 
 ## Why It's in the Arsenal
 
-Running a real-time voice agent or a custom inference container often means either operating Kubernetes with GPU nodes or accepting a simple function platform with weak GPU support. Cerebrium targets the middle: container-level control with a CLI and serverless scaling. Its per-second billing and free Hobby tier make it accessible for teams moving from a local prototype to a hosted endpoint.
+Running a real-time voice agent or a custom inference container often means either operating Kubernetes with GPU nodes or accepting a simple function platform with weak GPU support. Cerebrium targets the middle: container-level control with a CLI and serverless scaling. Its per-second billing and free Hobby tier made it accessible for teams moving from a local prototype to a hosted endpoint, but the Akamai acquisition and wind-down now make it a migration concern for existing users rather than a new option.
 
 ## Key Features
 
@@ -108,7 +109,7 @@ The deploy command packages the app and returns a persistent HTTPS endpoint. You
 - Hosted only, so it does not satisfy teams that need inference inside their own VPC or on-premises hardware.
 - Serverless cold starts remain a factor for large models; checkpointing is labelled beta and needs testing.
 - The Hobby tier caps deployed apps and concurrency, and the Standard platform fee is $100/month before compute.
-- Cerebrium is now part of Akamai; teams making long-term commitments should confirm roadmap, support and contract terms.
+- Akamai acquired Cerebrium on 2026-11-30 and is winding down the standalone platform; new signups and project creation are disabled, and existing customers were promised migration timelines without a shutdown date.
 
 ## Integration Patterns
 
@@ -124,7 +125,8 @@ The deploy command packages the app and returns a persistent HTTPS endpoint. You
 - [Cerebrium documentation](https://docs.cerebrium.ai/)
 - [Cerebrium pricing](https://www.cerebrium.ai/pricing)
 - [Cerebrium introduction for real-time AI workloads](https://docs.cerebrium.ai/getting-started/introduction)
+- [Cerebrium is joining Akamai](https://cerebrium.ai/blog/cerebrium-is-joining-akamai)
 
 ## Buzz & Reception
 
-Cerebrium's pricing page states that it is now part of Akamai; AppGradeo's independent serverless GPU comparison rates it B for production apps. No hands-on test was run here.
+Cerebrium announced on 2026-11-30 that Akamai acquired it and that the standalone platform will wind down; [The Ouut](https://theouut.com/akamai-acquires-cape-town-founded-ai-infrastructure-startup-cerebrium) reported the disabled signups and migration plans. No hands-on test was run here.

@@ -56,7 +56,7 @@ Attach a relevance score to each context section at assembly time (retrieval sim
 
 ## Verification
 
-Theoretical: this entry describes a plausible mechanism (positional/attention bias toward earlier or later context) without independent verification against a named production system or benchmark — flagged `enrichment_status: draft` pending stronger evidence.
+Theoretical: this entry describes a plausible mechanism (positional/attention bias toward earlier or later context) supported by position-bias and re-ranking research; no named production system or benchmark was measured here.
 
 Reviewed against:
 - Primary: https://arxiv.org/abs/2307.03172

@@ -104,7 +104,7 @@ Test cases (prompt + assertions) are defined in config files; the CLI runs them 
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+AI Evals' review covers the MIT licence, OpenAI's March 2026 acquisition and free-tier red-team probe limits.
 
 ---
 *Last reviewed: 2026-06-30 by @maintainer*

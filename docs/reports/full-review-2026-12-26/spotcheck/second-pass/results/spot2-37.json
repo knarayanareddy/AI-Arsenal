@@ -1,0 +1,28 @@
+{
+  "slice": "37",
+  "checked": 21,
+  "fixed": [
+    {
+      "file": "content/benchmarks/agents/tau2-bench.md",
+      "reason": "Removed the fully-AI-generated tomrochette review from the note and Resources. Replaced it with the independent validity audit arXiv:2607.02577 (112 retail tasks, 11 evaluator-human disagreements; brittle state matching) and the independent Benchmark Almanac profile; dropped the unsupported prompt-sensitivity wording."
+    },
+    {
+      "file": "content/benchmarks/agents/long-horizon-terminal-bench.md",
+      "reason": "Corrected the paper citation: arXiv:2607.08964 is the original 46-task LHTB paper while LHTB 2.0 (77 tasks) is arXiv:2610.14146. Added the 2.0 paper to the note, version field and Resources, fixed the 2.0 scope from 'nine categories' to 13 domains and eight task types, and replaced the unsupported 12-hour cutoff sentence with the documented three-hour task budget and 30-minute checkpoint."
+    },
+    {
+      "file": "content/benchmarks/code/swe-rebench.md",
+      "reason": "Tightened the Auto Benchmark Audit summary to the audit's actual scope: 49 major findings in documentation, contamination analysis and reproducibility."
+    },
+    {
+      "file": "content/benchmarks/safety/toolsword.md",
+      "reason": "Updated the OpenAlex citation count from 130 to the live 131."
+    },
+    {
+      "file": "content/benchmarks/general-llm/frontiermath.md",
+      "reason": "Replaced the OWID chart (Epoch AI data with minor processing) labeled as independent coverage with TechCrunch's independent report on the delayed OpenAI funding and access disclosure, and added that report to Resources. Kept OWID as a chart resource. Confirmed v2 counts 338=295+43 and the changelog's 135 corrections / 12 removals."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 21 entries against official repos, papers, leaderboards, datasets, live URLs and independent sources. All cited URLs returned HTTP 200. Benchmark Almanac profiles were accepted as an independent data-backed aggregator (consistent with the first-pass spot-check); its profiles support the agieval saturation/protocol note and the other benchmark claims. JudgeBench's ACL EvalEval 2026 use was confirmed from the paper text. Verified OpenAlex counts for MultiJail (725) and SafetyBench (601), commit0 leaderboard denominators (56/16), FrontierMath v1 page drift, and 2.0/1.0 LHTB task and budget details. Weak patterns: fully AI-generated review pages, an incorrect paper ID carried over from an older version, unsupported scope/time-limit wording, a derivative data chart labeled independent, and a stale citation count. Slice checker: 0 failing; schema, structure and taxonomy validators pass at 2,153 entries."
+}

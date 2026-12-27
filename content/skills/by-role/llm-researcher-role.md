@@ -14,7 +14,7 @@ added_date: '2026-07-07'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_notes: "Reviewed 2026-12-26. Official: Attention Is All You Need arXiv:1706.03762 (https://arxiv.org/abs/1706.03762) and DPO arXiv:2305.18290. Independent: LLM-as-a-Judge arXiv:2306.05685 (https://arxiv.org/abs/2306.05685); linked paper entries checked. Applied-research triage and reproduction guidance remains current."
+enrichment_notes: "Reviewed 2026-12-26. Primary: Attention Is All You Need arXiv:1706.03762 (https://arxiv.org/abs/1706.03762) and DPO arXiv:2305.18290 (https://arxiv.org/abs/2305.18290). Independent: LLM-as-a-Judge arXiv:2306.05685 (https://arxiv.org/abs/2306.05685); linked paper entries checked. Applied-research triage and reproduction guidance remains current."
 enrichment_status: reviewed
 ---
 

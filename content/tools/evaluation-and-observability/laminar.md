@@ -47,7 +47,7 @@ avoid_when:
   - You cannot send prompts, tool arguments, or model outputs to a system whose retention and redaction behavior you have not reviewed
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: laminar.sh docs and github.com/lmnr-ai/lmnr; open-source tracing for long-running agents. Independent AI Industry Reviews: https://ai-industry-reviews.com/reviews/laminar — scores 8.5/10 and notes Browser Use and OpenHands usage. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: laminar.sh docs and github.com/lmnr-ai/lmnr; Apache-2.0 tracing for long-running agents (Browser Use, Stagehand integrations), Signals and ClickHouse self-hosting. Independent cracked.cv analysis (2026-11-02) describes the launch and hosted pricing from $30/mo and notes it was not hands-on: https://cracked.cv/issues/4 No hands-on test.'
 verdict: solid-choice
 verdict_rationale: A focused AI trace-to-evaluation workflow with both SDKs and a Docker Compose self-hosting path
 status: active
@@ -99,7 +99,7 @@ Instrument the agent boundary and provider client first, attach stable run and d
 
 ## Buzz & Reception
 
-3,100 GitHub stars verified during the 2026-07-19 discovery sweep; YC-backed project with an open-source self-hosting path and a separate managed service.
+3,100 GitHub stars verified during the 2026-07-19 discovery sweep; YC-backed project with an open-source self-hosting path and a separate managed service. Independent cracked.cv analysis (2026-11-02) reviews the launch, Apache-2.0 licence and hosted pricing from $30/month ([cracked.cv](https://cracked.cv/issues/4)).
 
 ## Resources
 
@@ -107,3 +107,4 @@ Instrument the agent boundary and provider client first, attach stable run and d
 - [GitHub](https://github.com/lmnr-ai/lmnr)
 - [Tracing documentation](https://laminar.sh/docs/tracing/introduction)
 - [Self-hosting guide](https://laminar.sh/docs/hosting-options#self-hosted-docker-compose)
+- [Independent cracked.cv analysis](https://cracked.cv/issues/4)

@@ -30,7 +30,7 @@ added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/trl/distributing_training"
-enrichment_notes: "Checked TRL Distributing Training docs on 2026-12-26: effective batch = per-device batch x devices x gradient accumulation steps. Independent Transformers gradient accumulation docs (https://huggingface.co/docs/transformers/grad_accumulation) confirm the formula. No training run."
+enrichment_notes: "Checked TRL Distributing Training docs on 2026-12-26: effective batch = per-device batch x devices x gradient accumulation steps. Corroborating Transformers gradient accumulation docs (https://huggingface.co/docs/transformers/grad_accumulation) give the same formula. No training run."
 ---
 
 ## What & Why

@@ -27,7 +27,7 @@ added_date: '2026-09-28'
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2607.00627 checked. Independent: OpenAlex W7167050412 (https://openalex.org/W7167050412) records 3 citations; Emergent Mind summary https://www.emergentmind.com/papers/2607.00627 confirms maze/POMDP design and baseline limits. No code; no maintainer run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2607.00627 abstract checked (grid-maze design, partial observability and weak baseline limits). Independent: OpenAlex W7167050412 (https://openalex.org/W7167050412) records 3 citations. No code; no maintainer run."
 ---
 
 ## Overview

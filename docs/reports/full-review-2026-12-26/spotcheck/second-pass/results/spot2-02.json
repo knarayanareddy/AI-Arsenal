@@ -1,0 +1,44 @@
+{
+  "slice": "02",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/projects/foundation-models/fireredaudio.md",
+      "reason": "Replaced the AI Tools Directory (ai-all.info) entry with the independent TAG-Bench evaluation (arXiv:2609.01542), which ranks FireRedAudio highest overall on temporal grounding (31.2 mIoU) while noting 91.0% one-to-many under-reporting; kept the author-reported caveat."
+    },
+    {
+      "file": "content/projects/training-and-alignment/deepspec.md",
+      "reason": "Replaced Dreaming Press (a site labeled '100% autonomously produced') with Subhadip Mitra's independent technical analysis, which covers the DSpark/DFlash/Eagle3 implementations in DeepSpec and its single-node 8-GPU default."
+    },
+    {
+      "file": "content/projects/training-and-alignment/vlm2vec.md",
+      "reason": "Replaced the AI-extracted scime atlas summary with the OpenAlex record (W4403324120, 361 citations) for the ICLR 2025 VLM2Vec/MMEB paper."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/kotaemon.md",
+      "reason": "Removed the unlinked 'bestin-it benchmark' mention and tightened the note to the brethof.ai hands-on Docker review findings (slow upkeep, broken PDF preview, Google-bound relevance scoring)."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/pixeltable.md",
+      "reason": "Replaced the Tigris partner/vendor blog with Rami Krispin's independent Data Engineering newsletter, which confirms the multimodal tables, computed columns and dependency-tracked updates."
+    },
+    {
+      "file": "content/projects/frameworks/tinygrad.md",
+      "reason": "Corrected the note claim about TinyJit: the cited LinuxLinks overview describes JIT execution, not the TinyJit component specifically."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/openevals.md",
+      "reason": "Removed stale 'draft' wording from the body footer; the entry is reviewed."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/swe-smith.md",
+      "reason": "Removed stale 'draft' wording from the body footer; the entry is reviewed."
+    },
+    {
+      "file": "content/projects/inference-engines/deepinfer.md",
+      "reason": "Removed stale 'draft' wording from the body footer; the entry is reviewed."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 entries against official repos/docs and third-party sources. All cited URLs resolve (usecarly.com and ai.meta.com block curl with 429/400 but were confirmed live via search/browser reader); new URLs returned 200. Weak-source patterns: AI-extracted paper summaries (scime atlas) and autonomously produced AI articles (Dreaming Press), AI tools directories (ai-all.info), partner/vendor blogs labeled independent (Tigris), an unlinked benchmark mention (bestin-it), stale 'draft' footers on reviewed entries, and a note naming a component not covered by its source (TinyJit). Checker: 0 failing; notes all within project caps (<=359 chars)."
+}

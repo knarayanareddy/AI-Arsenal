@@ -2,7 +2,7 @@
 id: xi-2026-agentgym2
 title: 'AgentGym2: Benchmarking Large Language Model Agents in De-Idealized Real-World Environments'
 phase: evaluation-and-safety
-venue: arxiv-preprint
+venue: acl
 year: 2026
 authors:
   - Zhiheng Xi
@@ -33,13 +33,13 @@ authors:
 arxiv_id: '2607.05174'
 arxiv_url: https://arxiv.org/abs/2607.05174
 pdf_url: https://arxiv.org/pdf/2607.05174
-code_url: null
-venue_url: https://arxiv.org/abs/2607.05174
+code_url: https://github.com/hotdog-zz/Agentgym2
+venue_url: https://aclanthology.org/2026.acl-long.2058/
 practical_applicability: high
-reproduction_status: not-reproduced
+reproduction_status: code-available
 result_status: current
-citation_count_approx: 0
-has_code: false
+citation_count_approx: 2
+has_code: true
 tldr: "Evaluates agents in de-idealized environments where tools must be discovered, inputs are noisy or incomplete, and success requires end-to-end procedures rather than clean API calls."
 key_contribution: "Defines an evaluation framework around exploration, tool composition, noisy/underspecified information, and end-to-end execution instead of only reasoning over pre-packaged interfaces."
 superseded_by: null
@@ -55,7 +55,7 @@ added_date: '2026-07-11'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2607.05174v1; independent OpenAlex record confirms bibliographic match and 2 citing works (https://openalex.org/W7167571282). De-idealized environment benchmarks match abstract; no code repository found."
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2607.05174v1 (ACL 2026 acceptance comment) and official code https://github.com/hotdog-zz/Agentgym2 (MIT; HTTP 200). Independent: OpenAlex https://openalex.org/W7167571282 records 2 citing works; ACL Anthology record https://aclanthology.org/2026.acl-long.2058/ matches title. Abstract-level check; no hands-on run."
 ---
 
 ## Overview
@@ -100,3 +100,5 @@ AgentGym2 complements planning, proactive-agent, and long-horizon evaluation wor
 
 - [Primary source](https://arxiv.org/abs/2607.05174)
 - [HTML paper](https://arxiv.org/html/2607.05174v1)
+- [Official code](https://github.com/hotdog-zz/Agentgym2)
+- [ACL Anthology (ACL 2026)](https://aclanthology.org/2026.acl-long.2058/)

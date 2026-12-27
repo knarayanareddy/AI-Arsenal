@@ -52,7 +52,7 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against langchain-ai/langmem README and metadata (1,831 stars; push 2026-12-14). Independent: Agent Systems review (https://agentsystems.blog/langmem-review); notes Python-only package, no release since 2025 and README-sourced memory claims; no agent memory test."
+enrichment_notes: "Reviewed 2026-12-26 against langchain-ai/langmem README and metadata (1,831 stars; push 2026-12-14). Independent: Agent Systems review (https://agentsystems.blog/langmem-review) reports a Python-only package, latest 0.0.30 from October 2025, and measured ~230 ms search and 3-6 s background updates; no agent memory test here."
 added_date: '2026-12-25'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

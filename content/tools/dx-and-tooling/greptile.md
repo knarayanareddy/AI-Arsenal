@@ -109,4 +109,4 @@ Self-serve plans are hosted SaaS, and self-hosting requires Enterprise. Pro char
 
 ## Buzz & Reception
 
-Greptile publishes special programmes for open-source projects and pre-Series A startups on its pricing page. No independent third-party review of its review accuracy was fetched for this draft on 2026-12-26.
+Greptile publishes special programmes for open-source projects and pre-Series A startups on its pricing page. SiliconANGLE's coverage is about the company and funding, not review accuracy; no independent benchmark of its review accuracy was found in this pass.

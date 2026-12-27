@@ -42,7 +42,7 @@ added_date: '2026-07-11'
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2607.02255 and project page https://alayalab.github.io/AgenticSTS/ checked. Independent: OpenAlex W7167282465 (https://openalex.org/W7167282465) records 10 citations; Hugging Face paper page https://huggingface.co/papers/2607.02255 confirms bounded-memory design and 298 trajectories. No maintainer run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2607.02255 (abstract reports 298 trajectories) and project page https://alayalab.github.io/AgenticSTS/ checked. Independent: OpenAlex W7167282465 (https://openalex.org/W7167282465) records 10 citations. No maintainer run."
 ---
 
 ## Overview

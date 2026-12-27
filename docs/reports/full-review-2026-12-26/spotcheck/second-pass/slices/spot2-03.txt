@@ -1,0 +1,26 @@
+# spot2-03 (projects, 25 files)
+content/projects/agent-systems/claw-orchestrator.md
+content/projects/agent-systems/faros.md
+content/projects/agent-systems/hermes-agent.md
+content/projects/agent-systems/symphony.md
+content/projects/agent-systems/zword.md
+content/projects/benchmarks-and-evals/bigcodebench.md
+content/projects/data-and-retrieval/chonkie.md
+content/projects/data-and-retrieval/deeplake.md
+content/projects/data-and-retrieval/hindsight.md
+content/projects/data-and-retrieval/sag.md
+content/projects/data-and-retrieval/supermemory.md
+content/projects/foundation-models/ace-step-1-5.md
+content/projects/foundation-models/deepseek-ocr.md
+content/projects/foundation-models/ltx-2.md
+content/projects/foundation-models/mlx-audio.md
+content/projects/foundation-models/olmicro.md
+content/projects/foundation-models/trellis-2.md
+content/projects/frameworks/a2a-protocol.md
+content/projects/frameworks/amphion.md
+content/projects/frameworks/keras.md
+content/projects/frameworks/mcp-typescript-sdk.md
+content/projects/frameworks/openai-python-sdk.md
+content/projects/inference-engines/iree.md
+content/projects/inference-engines/mllm.md
+content/projects/inference-engines/sie.md

@@ -45,7 +45,7 @@ verdict: recommended
 verdict_rationale: The most mature general PyTorch training framework; the right layer for custom-model teams, one layer too general for pure LLM fine-tuning
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Lightning-AI/pytorch-lightning repo and docs (LightningModule/Trainer, DDP/FSDP/DeepSpeed, callbacks). Independent: The Agent Post review (https://theagentpost.co/posts/pytorch-lightning-review) confirms organization-layer benefits and learning curve. No hands-on run; domain recipe knowledge still needed for LLM tuning."
+enrichment_notes: "Reviewed 2026-12-26. Official: Lightning-AI/pytorch-lightning repo and docs (LightningModule/Trainer, DDP/FSDP/DeepSpeed, callbacks). Independent: DataCamp hands-on tutorial (https://www.datacamp.com/tutorial/pytorch-lightning-tutorial) confirms LightningModule/Trainer organization and multi-GPU support. No hands-on run; domain recipe knowledge still needed for LLM tuning."
 ---
 
 > **TL;DR:** The standard general-purpose PyTorch training framework. Open source. Best for custom-model training discipline; recipe frameworks beat it for pure LLM fine-tuning.

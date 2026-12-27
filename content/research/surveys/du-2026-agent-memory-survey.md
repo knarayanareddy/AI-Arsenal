@@ -77,4 +77,4 @@ This entry belongs in `surveys` and connects to agent-memory research in `agents
 
 - [Paper (PDF)](https://arxiv.org/pdf/2603.07670)
 - [arXiv](https://arxiv.org/abs/2603.07670) — record and abstract checked 2026-12-26
-- [Hugging Face Papers discussion](https://huggingface.co/papers/2603.07670)
+- [OpenAlex record](https://openalex.org/W7134857392)

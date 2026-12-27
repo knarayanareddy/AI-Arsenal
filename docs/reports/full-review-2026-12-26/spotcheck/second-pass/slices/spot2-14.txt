@@ -1,0 +1,24 @@
+# spot2-14 (tools, 23 files)
+content/tools/data-ingestion/bright-data.md
+content/tools/data-ingestion/opensearch.md
+content/tools/data-ingestion/vespa.md
+content/tools/dx-and-tooling/cursor.md
+content/tools/dx-and-tooling/lm-studio.md
+content/tools/dx-and-tooling/tabby-ml.md
+content/tools/evaluation-and-observability/giskard-oss.md
+content/tools/evaluation-and-observability/lm-evaluation-harness.md
+content/tools/evaluation-and-observability/vijil.md
+content/tools/model-layer/guidance.md
+content/tools/model-layer/outlines.md
+content/tools/orchestration/adk-python.md
+content/tools/orchestration/camunda.md
+content/tools/orchestration/haystack-tool.md
+content/tools/orchestration/neuron-ai.md
+content/tools/orchestration/pydantic-ai-tool.md
+content/tools/orchestration/watsonx-orchestrate.md
+content/tools/serving-and-deployment/cloudflare-workers-ai.md
+content/tools/serving-and-deployment/krakend-ai-gateway.md
+content/tools/serving-and-deployment/modal.md
+content/tools/serving-and-deployment/not-diamond.md
+content/tools/serving-and-deployment/rtp-llm.md
+content/tools/serving-and-deployment/vllm-ascend.md

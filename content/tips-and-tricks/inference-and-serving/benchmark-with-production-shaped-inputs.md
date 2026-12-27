@@ -26,7 +26,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26. Official: NVIDIA LLM inference benchmarking guide. Independent: Databricks performance engineering blog uses production-shaped input distributions and prompt lengths (https://www.databricks.com/blog/llm-inference-performance-engineering-best-practices). Confirmed input shape drives latency, memory and capacity."
+enrichment_notes: "Reviewed 2026-12-26. NVIDIA NIM benchmarking docs (https://docs.nvidia.com/nim/benchmarking/llm/parameters) say use real production prompts and match input/output lengths. Databricks blog (https://www.databricks.com/blog/llm-inference-performance-engineering-best-practices) shows sequence lengths change memory needs and output length drives latency. No benchmark."
 ---
 
 ## What & Why

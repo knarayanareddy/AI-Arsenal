@@ -1,0 +1,60 @@
+{
+  "slice": "29",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/verify-tool-side-effects-instead-of-trusting-the-response.md",
+      "reason": "Removed the unlinked 'Research Square failure-recovery review' claim and matched the note to arXiv:2608.02645: postcondition verification, verify-before-retry, and idempotency keys in a simulated failure environment."
+    },
+    {
+      "file": "content/tips-and-tricks/cost-and-performance/batch-embedding-requests-during-ingestion.md",
+      "reason": "Tightened the note to the OpenAI reference's actual limits (1-2,048 inputs, 300,000 total tokens per request) and removed the unsupported per-provider and per-item-retry claim."
+    },
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/summarize-long-running-agent-state.md",
+      "reason": "Tightened the note to Anthropic's compaction guidance (recent files and key decisions); keeping raw side-effect records is now marked as the tip's added safeguard, not the source's claim."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/check-eval-splits-for-duplicates-and-overlap-before-reporting-scores.md",
+      "reason": "Stopped labeling the LatentEval guide as official, added its URL, and corrected the EMNLP 2025 survey description to benchmark-contamination coverage instead of claiming it confirms split-overlap inflation."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/evaluate-the-end-to-end-task-not-only-components.md",
+      "reason": "Rewrote the note to what Ragas (retrieval, faithfulness, generation metrics) and LangSmith (component and output evaluation) actually describe."
+    },
+    {
+      "file": "content/tips-and-tricks/fine-tuning/evaluate-checkpoints-on-task-metrics-not-loss.md",
+      "reason": "Replaced the archived OpenAI SFT claim with Microsoft Foundry's guidance to compare checkpoints on held-out task results and independent arXiv:2609.36569, which finds task-accuracy checkpoint selection beats validation-loss selection."
+    },
+    {
+      "file": "content/tips-and-tricks/fine-tuning/deduplicate-training-data-before-fine-tuning.md",
+      "reason": "Fixed the wrong ACL URL: 2022.acl-long.58 is the HIBRIDS summarization paper; the deduplication paper is 2022.acl-long.577."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/use-three-to-five-diverse-few-shot-examples.md",
+      "reason": "Attributed the 3-5 example and example-tag guidance to the Claude prompting guide and few-shot in-context learning to GPT-3, with direct URLs."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/use-late-chunking-with-long-context-embedding-models.md",
+      "reason": "Replaced the Hugging Face Papers mirror with the Late Chunking paper plus an independent measured Big Iron benchmark showing late chunking can lose to plain and title-prefixed chunks."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/use-sentence-windows-for-dense-manuals.md",
+      "reason": "Added the LlamaIndex SentenceWindowNodeParser URL and corrected the Dense X claim: it compares retrieval granularity rather than confirming neighbor-window expansion."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/benchmark-with-production-shaped-inputs.md",
+      "reason": "Added the NVIDIA NIM benchmarking guide URL and corrected the Databricks description: sequence lengths affect memory needs and output length drives latency."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/ask-the-model-to-critique-and-rewrite-your-prompt.md",
+      "reason": "Added the Anthropic Metaprompt cookbook URL and separated its starting-template claim from Self-Refine's iterative output-refinement finding."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/validate-eval-tasks-with-empty-and-reference-patches.md",
+      "reason": "Removed the unsupported '69 tasks corrected' figure from the body and matched the Scale Labs post: 89 invalid tasks dropped from 731, 211 tasks improved for dependency support, and blind-reader checks."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 tips in this slice against live official and third-party pages. Fixed 13: a wrong ACL paper URL (HIBRIDS instead of the deduplication paper), a Hugging Face Papers mirror replaced with an independent measured benchmark, overstated source claims (compaction preserving side-effect records, Ragas/LangSmith confirming end-to-end necessity, OpenAI checkpoint guidance, split-overlap survey, and a 69-task figure), unlinked sources, and missing official URLs. All 46 original and all 6 newly cited URLs resolve (vLLM docs returned 429 to curl earlier but loaded through the page reader). Notes checker: 0 failing; schema and structure validators pass."
+}

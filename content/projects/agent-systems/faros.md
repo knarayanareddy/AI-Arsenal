@@ -40,7 +40,7 @@ alternatives: [gpt-researcher, stanford-oval-storm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: README in Chinese and English plus ungh.cc (3,000 stars; MIT; push 2026-10-21). Independent: heatdrop review (https://heatdrop.ai/repo/OpenNSWM-Lab/FAROS) calls the architecture modular but the release candidate mostly scaffolding around one workflow. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: README in Chinese and English plus ungh.cc (3,001 stars; MIT; push 2026-10-21). Independent: finds.dev source review (June 2026, https://finds.dev/repo/OpenNSWM-Lab/FAROS) calls the architecture modular but the release candidate mostly scaffolding around one workflow. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

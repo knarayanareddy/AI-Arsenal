@@ -28,7 +28,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked OpenHands Stuck Detector docs (https://docs.openhands.dev/sdk/guides/agent-stuck-detector) and Pydantic loop detection; repeated action-observation or error cycles trigger halt. Confirms normalized argument comparison and progress checks; community-reported, no benchmark."
+enrichment_notes: "Reviewed 2026-12-26. OpenHands Stuck Detector docs (https://docs.openhands.dev/sdk/guides/agent-stuck-detector) halt runs on repeated action/error cycles. Independent: DeLoop (https://arxiv.org/abs/2610.19376) defines loops by repeated canonicalized tool-call plus observation; IAL-Scan (https://arxiv.org/abs/2607.01641) found unbounded loops in 47 projects. No benchmark."
 ---
 
 ## What & Why
@@ -57,4 +57,4 @@ Normalize tool arguments (consistent key ordering, whitespace trimming, rounding
 
 ## Verification
 
-Community-reported: repeated-tool-call detection is a commonly discussed debugging and safety pattern in agent-loop writeups. Reviewed 2026-12-26 against OpenHands Stuck Detector docs and Pydantic loop-detection behavior; no named production deployment was measured here.
+Community-reported: repeated-tool-call detection is a commonly discussed debugging and safety pattern in agent-loop writeups. Reviewed 2026-12-26 against OpenHands Stuck Detector docs, Pydantic DetectLoops, and DeLoop/IAL-Scan research on agent loops; no named production deployment was measured here.

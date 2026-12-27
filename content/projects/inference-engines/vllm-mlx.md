@@ -61,7 +61,7 @@ avoid_if:
 enrichment_status: reviewed
 last_reviewed: '2026-12-26'
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 1,673 stars; pushed 2026-12-01) and rajatsadh24 independent 16GB Mac benchmark (https://github.com/rajatsadh24/vllm-mlx-qwen35-benchmark/blob/main/REPORT.md). Confirms continuous batching, MLX backend, ~35 tok/s single-stream and ~86 tok/s aggregate at 8 concurrent streams; alpha project with memory limits. No local run."
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 1,673 stars; pushed 2026-12-01). Independent: rajatsadh24's 16GB M5 benchmark (https://github.com/rajatsadh24/vllm-mlx-qwen35-benchmark/blob/main/REPORT.md local patch) confirms continuous batching, MLX backend, ~35 tok/s single-stream and ~86 tok/s aggregate at 8 streams; alpha project with memory limits. No local run."
 ---
 
 ## Overview

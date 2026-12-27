@@ -34,7 +34,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2604.18805 (title, authors and abstract checked via arXiv API). Independent: Hugging Face Papers (https://huggingface.co/papers/2604.18805) confirms paper record; abstract-level review, no reproduction attempted."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2604.18805 (title, authors and abstract checked via arXiv API). Independent: OpenAlex record https://openalex.org/W7155183294 reports 68 citations; title matched. Abstract-level review; no reproduction attempted."
 ---
 
 ## Overview
@@ -82,4 +82,4 @@ This entry belongs in `agents-and-reasoning` with reasoning-behavior studies and
 
 - [Paper (PDF)](https://arxiv.org/pdf/2604.18805)
 - [arXiv](https://arxiv.org/abs/2604.18805) — record and abstract checked 2026-12-26
-- [Hugging Face Papers discussion](https://huggingface.co/papers/2604.18805)
+- [OpenAlex record](https://openalex.org/W7155183294)

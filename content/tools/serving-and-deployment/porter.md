@@ -48,7 +48,7 @@ avoid_when:
   - You need GPU inference serving with token billing; Porter is an application platform and compute still comes from your cloud account.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: porter.run/pricing and docs.porter.run confirm BYOC Standard at $13/vCPU and $6/GB RAM plus cloud compute, previews, jobs, MCP server and agents. Independent: bex.co analysis (https://bex.co/blog/2026/09/22/porter-byoc-vs-owned-bare-metal-double-bill) confirms the $20M Series A and double-billing model. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26: porter.run/pricing and docs.porter.run (BYOC Standard $13/vCPU + $6/GB RAM plus cloud compute; previews, jobs, MCP, agents). Independent Menlo Times report (2026-01-28) https://www.menlotimes.com/post/how-porter-is-developing-an-effortless-app-infrastructure-in-any-cloud confirms the $20M Series A led by FirstMark; pricing page excludes cloud cost."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -116,4 +116,4 @@ Create a Porter account, connect an AWS, GCP or Azure account, and let Porter cr
 
 ## Buzz & Reception
 
-Independent analysis by bex.co confirms Porter's $20M Series A in January 2026 and its $13/vCPU plus $6/GB RAM model; cloud compute is billed separately by your cloud provider.
+Independent Menlo Times coverage confirms Porter's $20M Series A in January 2026 led by FirstMark; Porter's pricing page lists $13/vCPU plus $6/GB RAM and bills cloud compute separately.

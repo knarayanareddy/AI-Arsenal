@@ -117,7 +117,7 @@ This table is exhaustive for tools tagged with job = orchestration.
 | [agenticSeek](../orchestration/agenticseek-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | watching |
 | [Agents-Anywhere](../orchestration/agents-anywhere.md) | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
 | [Agno](../orchestration/agno.md) | orchestration | open-source | Yes | Yes | Yes | python | watching |
-| [AGNT.Hub](../orchestration/agnt-hub.md) | orchestration | paid | No | No | No | python | watching |
+| [AGNT.Hub](../orchestration/agnt-hub.md) | orchestration | freemium | Yes | No | No | python | watching |
 | [Apache Airflow](../orchestration/airflow.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [Amp](../dx-and-tooling/amp.md) | dx and tooling | freemium | Yes | No | No | typescript | solid-choice |
 | [ante](../orchestration/ante.md) | orchestration | open-source | Yes | Yes | Yes | rust | recommended |
@@ -140,7 +140,7 @@ This table is exhaustive for tools tagged with job = orchestration.
 | [Composio](../orchestration/composio.md) | orchestration | freemium | Yes | No | Yes | python, typescript | watching |
 | [CopilotKit](../dx-and-tooling/copilotkit-tool.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | best-in-class |
 | [Corsair](../dx-and-tooling/corsair.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | recommended |
-| [Coze](../orchestration/coze.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
+| [Coze](../orchestration/coze.md) | orchestration | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [Dagster](../orchestration/dagster.md) | orchestration | freemium | Yes | Yes | Yes | python | recommended |
 | [DB-GPT](../orchestration/db-gpt.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [DBOS](../orchestration/dbos.md) | orchestration | open-source | Yes | Yes | Yes | polyglot | solid-choice |
@@ -168,7 +168,7 @@ This table is exhaustive for tools tagged with job = orchestration.
 | [Kimi K2.5](../model-layer/kimi-k2-5.md) | model layer | freemium | Yes | No | No | python | watching |
 | [KiroCrew](../dx-and-tooling/kirocrew.md) | dx and tooling | open-source | Yes | Yes | Yes | python | watching |
 | [Kong AI Gateway](../serving-and-deployment/kong-ai-gateway.md) | serving and deployment | paid | No | Yes | No | polyglot | solid-choice |
-| [Koog](../orchestration/koog.md) | orchestration | open-source | Yes | Yes | Yes | kotlin | recommended |
+| [Koog](../orchestration/koog.md) | orchestration | open-source | Yes | Yes | Yes | kotlin | use-with-caution |
 | [KrakenD AI Gateway](../serving-and-deployment/krakend-ai-gateway.md) | serving and deployment | paid | No | Yes | No | go | solid-choice |
 | [LangChain](../orchestration/langchain-tool.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
 | [Langflow](../orchestration/langflow.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
@@ -177,7 +177,7 @@ This table is exhaustive for tools tagged with job = orchestration.
 | [Lindy](../orchestration/lindy.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [LlamaIndex](../orchestration/llama-index.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
 | [Make](../orchestration/make.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
-| [Manus](../orchestration/manus.md) | orchestration | paid | No | No | No | python | watching |
+| [Manus](../orchestration/manus.md) | orchestration | freemium | Yes | No | No | python | watching |
 | [Marvin](../model-layer/marvin.md) | model layer | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Mastra](../orchestration/mastra-tool.md) | orchestration | open-source | Yes | Yes | Yes | typescript | recommended |
 | [MCP Context Forge](../serving-and-deployment/mcp-context-forge.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |

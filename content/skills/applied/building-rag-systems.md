@@ -14,7 +14,7 @@ added_date: '2026-07-07'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_notes: "Reviewed 2026-12-26. Official: RAG paper arXiv:2005.11401 (https://arxiv.org/abs/2005.11401) and BEIR benchmark arXiv:2104.08663. Independent: RAG survey arXiv:2312.10997 (https://arxiv.org/abs/2312.10997). Checked retrieval-first debugging, hybrid search, reranking and grounding guidance."
+enrichment_notes: "Reviewed 2026-12-26. Official: RAG paper arXiv:2005.11401 (https://arxiv.org/abs/2005.11401) and BEIR benchmark arXiv:2104.08663 (https://arxiv.org/abs/2104.08663). Independent: RAG survey arXiv:2312.10997 (https://arxiv.org/abs/2312.10997). Checked retrieval-first evaluation, hybrid/reranking methods and grounding guidance; no hands-on test."
 enrichment_status: reviewed
 ---
 
@@ -89,6 +89,9 @@ Fix in that order. Never start at 4.
 - [Embeddings](../core-concepts/embeddings.md)
 - [Production RAG reference stack](../../architectures/reference-stacks/production-rag.md)
 - [Starter RAG chatbot build example](../../build-examples/rag-systems/starter-basic-rag-chatbot.md)
+- [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
+- [BEIR benchmark](https://arxiv.org/abs/2104.08663)
+- [RAG survey](https://arxiv.org/abs/2312.10997)
 
 ## Buzz & Reception
 

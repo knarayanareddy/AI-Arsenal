@@ -14,7 +14,7 @@ last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: watchlist links checked (DeepSeek-R1, RAPTOR, GraphRAG, Speculative Decoding entries) and frames cross-checked against InfoQ AI/ML Data Engineering Trends 2026 https://www.infoq.com/articles/ai-ml-data-engineering-trends-2026/ — watchlist, not an endorsement; maturity of each technique varies."
+enrichment_notes: "Reviewed 2026-12-26: internal watchlist links (DeepSeek-R1, RAPTOR, GraphRAG, Speculative Decoding) exist; topic frames cross-checked against InfoQ AI/ML Data Engineering Trends 2026 https://www.infoq.com/articles/ai-ml-data-engineering-trends-2026/ (covers reasoning models, RAG/GraphRAG, agents) — watchlist, not an endorsement; maturity varies."
 ---
 
 ## Overview
@@ -89,5 +89,5 @@ flowchart TD
 Research guide pages should be reviewed regularly because SOTA claims and active topics change quickly.
 
 ---
-*Last reviewed: 2026-06-14 by @maintainer*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline.*
 

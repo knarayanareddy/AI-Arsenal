@@ -1,0 +1,44 @@
+{
+  "slice": "21",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/research/agents-and-reasoning/hu-2026-agentfugue.md",
+      "reason": "Replaced Hugging Face Papers mirror (labeled independent) with OpenAlex record W7162439103 (5 citations; title matched) in notes and Resources."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/jung-2026-alar-latent-agentic-reasoning.md",
+      "reason": "Replaced AI-generated ArXivSignals summary with OpenAlex record W7163383542 (5 citations; title matched) and replaced the 404 Hugging Face Papers link in Resources with the OpenAlex record."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/karamchandani-2026-forged-reasoning-memory.md",
+      "reason": "Replaced Hugging Face Papers mirror (labeled independent) with OpenAlex record W7221680053 (16 citations; title matched to published version) in notes and Resources."
+    },
+    {
+      "file": "content/research/architectures/alayrac-2022-flamingo.md",
+      "reason": "Replaced Hugging Face Papers mirror with OpenAlex record W4225323055 (9,753 citations; title and year match) and updated citation_count_approx from 4000 to 9753."
+    },
+    {
+      "file": "content/research/architectures/deepseek-ai-2024-deepseek-v3.md",
+      "reason": "Replaced Hugging Face Papers mirror with OpenAlex record W4405903187 (10,634 citations; title and year match), updated citation_count_approx from 3000 to 10634, and fixed the stale 2026-07-08 body footer."
+    },
+    {
+      "file": "content/research/surveys/wei-2026-agentic-reasoning-survey.md",
+      "reason": "Replaced the Hugging Face Papers discussion link in Resources with the OpenAlex record W7125263063 already cited in notes."
+    },
+    {
+      "file": "content/research/inference-and-efficiency/dao-2022-flashattention.md",
+      "reason": "Removed an auto-generated boilerplate paragraph in Core Contribution that described a template claim-check rather than FlashAttention."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/chen-2026-uniclawbench.md",
+      "reason": "Aligned citation_count_approx from 0 to 7 with the cited OpenAlex record W7167933217 and notes."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/ren-2026-gatemem.md",
+      "reason": "Aligned citation_count_approx from 0 to 46 with the cited OpenAlex record W7165126558 (46 citing works)."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "All 25 entries checked against arXiv API records, live source URLs and OpenAlex works metadata. All 25 arXiv titles, dates and authors match; all cited URLs resolve after removing one 404 Hugging Face link. Replaced five Hugging Face Papers mirrors, one ArXivSignals summary and one Hugging Face body link with live OpenAlex records; refreshed two badly stale citation counts and two inconsistent citation fields; removed one auto-generated boilerplate paragraph. No follow-up entries remain; slice checker reports 0 failing."
+}

@@ -51,7 +51,7 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: 'reviewed'
-enrichment_notes: "Reviewed 2026-12-26. Official: splx-ai/agentic-radar README and PyPI page; Apache-2.0 scanner for LangGraph/CrewAI/n8n/OpenAI Agents/AutoGen, HTML reports and OWASP mapping confirmed. Independent: AppSec Santa review (http://appsecsanta.com/agentic-radar) confirms features; SPLX is now part of Zscaler. No workflow scanned."
+enrichment_notes: "Reviewed 2026-12-26. Official: splx-ai/agentic-radar README and PyPI page; Apache-2.0 scanner for LangGraph/CrewAI/n8n/OpenAI Agents/AutoGen, HTML reports and OWASP mapping confirmed. Independent: AppSec Santa review (http://appsecsanta.com/agentic-radar) confirms features and per-framework coverage. No workflow scanned."
 added_date: '2026-12-25'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

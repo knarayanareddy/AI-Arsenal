@@ -29,7 +29,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: Claude Messages API docs (prefill rejected on 4.6+/Mythos Preview; structured outputs replace it) and independent Everpod guide (https://everpod.ai/guides/assistant-message-prefill-not-supported). Not live-tested."
+enrichment_notes: "Checked 2026-12-26: Claude Messages API docs (https://platform.claude.com/docs/en/build-with-claude/working-with-messages) say Claude 4.5 and earlier accept prefill and all other models return 400; structured outputs replace it. Third-party: OpenCode issue #56250 (https://github.com/anomalyco/opencode/issues/56250) reproduces the 400 on Claude 5.5. Not live-tested."
 ---
 
 ## What & Why

@@ -1,0 +1,26 @@
+# spot2-02 (projects, 25 files)
+content/projects/agent-systems/mobilerun.md
+content/projects/agent-systems/open-code-review.md
+content/projects/agent-systems/qwen-agent.md
+content/projects/benchmarks-and-evals/braintrust.md
+content/projects/benchmarks-and-evals/ifixai.md
+content/projects/benchmarks-and-evals/openevals.md
+content/projects/benchmarks-and-evals/swe-smith.md
+content/projects/data-and-retrieval/kotaemon.md
+content/projects/data-and-retrieval/mirabase.md
+content/projects/data-and-retrieval/pixeltable.md
+content/projects/foundation-models/dia-tts.md
+content/projects/foundation-models/fireredaudio.md
+content/projects/foundation-models/gpt-oss.md
+content/projects/foundation-models/qwen3-omni.md
+content/projects/foundation-models/sam-3d-objects.md
+content/projects/foundation-models/sensenova-loop.md
+content/projects/frameworks/cloudflare-agents.md
+content/projects/frameworks/deer-flow.md
+content/projects/frameworks/gemini-skills.md
+content/projects/frameworks/reverse-api-engineer.md
+content/projects/frameworks/tinygrad.md
+content/projects/inference-engines/deepinfer.md
+content/projects/inference-engines/vllm-omni.md
+content/projects/training-and-alignment/deepspec.md
+content/projects/training-and-alignment/vlm2vec.md

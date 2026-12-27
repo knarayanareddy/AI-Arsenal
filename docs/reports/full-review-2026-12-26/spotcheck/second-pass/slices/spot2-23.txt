@@ -1,0 +1,26 @@
+# spot2-23 (research, 25 files)
+content/research/agents-and-reasoning/nakano-2021-webgpt.md
+content/research/agents-and-reasoning/patil-2023-gorilla.md
+content/research/agents-and-reasoning/ping-2026-rem-moa.md
+content/research/agents-and-reasoning/potapov-2026-agi-maze.md
+content/research/architectures/jolicoeur-martineau-2026-sliding-window-beats-linear-attention.md
+content/research/architectures/lai-2026-minimax-sparse-attention.md
+content/research/architectures/li-2023-blip2.md
+content/research/architectures/liu-2023-llava.md
+content/research/evaluation-and-safety/hendrycks-2020-mmlu.md
+content/research/evaluation-and-safety/huang-2026-regression-accumulation.md
+content/research/evaluation-and-safety/hudson-2026-financial-llm-metabench.md
+content/research/evaluation-and-safety/xiang-2026-memsyco-bench.md
+content/research/evaluation-and-safety/xu-2026-evoarena.md
+content/research/evaluation-and-safety/yang-2026-agentboundary.md
+content/research/inference-and-efficiency/raposo-2024-mixture-of-depths.md
+content/research/inference-and-efficiency/sandler-2025-disparate-speculative-decoding.md
+content/research/inference-and-efficiency/wang-2025-fp4-training.md
+content/research/retrieval-and-memory/kreileder-2026-rag-chunking.md
+content/research/retrieval-and-memory/li-2026-dccd-rag.md
+content/research/retrieval-and-memory/liu-2023-lost-in-the-middle.md
+content/research/retrieval-and-memory/lyu-2026-averaging-not-adding.md
+content/research/training-and-alignment/li-2026-rethinking-opd.md
+content/research/training-and-alignment/liang-2026-mipi.md
+content/research/training-and-alignment/liu-2026-openrubrics.md
+content/research/training-and-alignment/liu-2026-skywork-reward-v2.md

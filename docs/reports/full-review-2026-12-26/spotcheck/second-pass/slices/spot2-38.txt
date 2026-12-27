@@ -1,0 +1,22 @@
+# spot2-38 (benchmarks, 21 files)
+content/benchmarks/agents/mcp-bench.md
+content/benchmarks/agents/vitabench.md
+content/benchmarks/code/kernelbench.md
+content/benchmarks/code/mceval.md
+content/benchmarks/evaluation-methods/agentjudgebench.md
+content/benchmarks/evaluation-methods/llm-as-a-judge.md
+content/benchmarks/general-llm/babilong.md
+content/benchmarks/general-llm/bbeh.md
+content/benchmarks/general-llm/global-mmlu.md
+content/benchmarks/general-llm/lab-bench.md
+content/benchmarks/general-llm/zebra-logic.md
+content/benchmarks/multimodal/mme.md
+content/benchmarks/multimodal/vbench.md
+content/benchmarks/retrieval-rag/coir.md
+content/benchmarks/retrieval-rag/lotte.md
+content/benchmarks/retrieval-rag/miracl.md
+content/benchmarks/safety/decodingtrust.md
+content/benchmarks/safety/or-bench.md
+content/benchmarks/safety/sec-bench.md
+content/benchmarks/safety/shade-arena.md
+content/benchmarks/safety/trustllm.md

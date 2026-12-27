@@ -38,7 +38,7 @@ alternatives: [jax-ml-jax, tensorflow-tensorflow, google-flax]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (64,508 stars, pushed 2026-12-23, Apache-2.0, Python). Independent: dthiyagu.com test (https://dthiyagu.com/blog/2026-12-02-keras-3-one-model-three-backends-zero-rewrites.html) confirms cross-backend parity across TensorFlow/JAX/PyTorch. No model run tested."
+enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (64,508 stars, pushed 2026-12-23, Apache-2.0, Python). Independent: Neurohive's October 2026 run (https://neurohive.io/en/guides/tensorflow-vs-pytorch) tested the same Keras 3.15.1 model on TensorFlow, JAX and PyTorch and got 96.4%, 96.9% and 96.9% accuracy. No model run by Arsenal."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

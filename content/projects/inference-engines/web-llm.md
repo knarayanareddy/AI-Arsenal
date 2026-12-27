@@ -119,4 +119,4 @@ WebLLM is the browser-side option in the inference-engine phase, next to [MLC LL
 - [WebLLM Chat demo](https://chat.webllm.ai/)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

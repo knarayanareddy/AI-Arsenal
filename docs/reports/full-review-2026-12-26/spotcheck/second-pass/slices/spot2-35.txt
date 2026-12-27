@@ -1,0 +1,23 @@
+# spot2-35 (benchmarks, 22 files)
+content/benchmarks/agents/apex-agents.md
+content/benchmarks/agents/bfcl.md
+content/benchmarks/agents/mcp-universe.md
+content/benchmarks/agents/mcpmark.md
+content/benchmarks/code/apps.md
+content/benchmarks/code/multi-swe-bench.md
+content/benchmarks/evaluation-methods/babeljudge.md
+content/benchmarks/evaluation-methods/benchleaking.md
+content/benchmarks/evaluation-methods/longjudgebench.md
+content/benchmarks/evaluation-methods/mcjudgebench.md
+content/benchmarks/general-llm/c-eval.md
+content/benchmarks/general-llm/mmlu-prox.md
+content/benchmarks/multimodal/charxiv.md
+content/benchmarks/multimodal/math-vision.md
+content/benchmarks/multimodal/mmt-bench.md
+content/benchmarks/multimodal/ocrbench-v2.md
+content/benchmarks/retrieval-rag/faithbench.md
+content/benchmarks/retrieval-rag/mtrag.md
+content/benchmarks/safety/mcp-safetybench.md
+content/benchmarks/safety/mcptox.md
+content/benchmarks/safety/os-harm.md
+content/benchmarks/safety/simple-safety-tests.md

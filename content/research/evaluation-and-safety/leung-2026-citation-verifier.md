@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: not-reproduced
 result_status: current
 has_code: false
-citation_count_approx: 0
+citation_count_approx: 3
 tldr: "Compares eight LLM judges on deep-research citation attribution and shows why aggregate F1 is insufficient for controlling verifier bias."
 key_contribution: "Separates source relevance from factual support across 1,248 rubric decisions and exposes judge-specific false-positive and false-negative tendencies that can distort a reward or acceptance loop."
 superseded_by: null

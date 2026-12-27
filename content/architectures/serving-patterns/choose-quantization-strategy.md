@@ -186,6 +186,9 @@ Quantization is executed by the [serving stack](./choose-serving-stack.md) (whic
 - [Unsloth](../../tools/model-layer/unsloth.md)
 - [GPTQ: Post-Training Quantization for Generative Transformers](../../research/inference-and-efficiency/frantar-2022-gptq.md)
 - [AWQ: Activation-aware Weight Quantization](../../research/inference-and-efficiency/lin-2023-awq.md)
+- [Hugging Face Transformers quantization overview](https://huggingface.co/docs/transformers/main/en/quantization/overview)
+- [vLLM quantization support](https://docs.vllm.ai/en/latest/features/quantization/index.html)
+- [SmoothQuant: Accurate and Efficient Post-Training Quantization](https://arxiv.org/abs/2211.10438)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

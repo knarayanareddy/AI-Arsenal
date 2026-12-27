@@ -60,7 +60,7 @@ avoid_if:
 enrichment_status: reviewed
 last_reviewed: '2026-12-26'
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official repo and GitHub metadata (MIT; 11,349 stars; last commit 2025-08-26) plus Home Assistant Piper integration page (https://www.home-assistant.io/integrations/piper/). Confirms Piper serves as the Wyoming TTS engine in Home Assistant with broad voice-assistant integration; repo has slower recent commit cadence. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: rhasspy/piper repo and metadata (MIT; 11,349 stars; archived; last commit 2025-08-26) now points development to OHF-Voice/piper1-gpl; Home Assistant integration page (https://www.home-assistant.io/integrations/piper/) confirms Piper as a Wyoming TTS engine. Successor repo is active. No hands-on run."
 ---
 
 ## Overview
@@ -93,7 +93,7 @@ Very fast on CPUs and ARM boards, fully offline, large multilingual voice librar
 
 ## Limitations
 
-Voices are fixed VITS checkpoints, so there is no zero-shot cloning and limited prosody control; expressiveness trails large generative models; training new voices requires a separate pipeline; and upstream cadence is community-paced. Archived upstream: the voice models still generate speech on a CPU, but nothing will fix a bug in the phonemiser or add a new language.
+Voices are fixed VITS checkpoints, so there is no zero-shot cloning and limited prosody control; expressiveness trails large generative models; training new voices requires a separate pipeline; and upstream cadence is community-paced. The rhasspy/piper repository is archived; development moved to the OHF-Voice/piper1-gpl fork, so new fixes and voice support live there.
 
 ## Relation to the Arsenal
 
@@ -102,4 +102,5 @@ It complements whisper.cpp and sherpa-onnx as the TTS side of the on-device voic
 ## Resources
 
 - [GitHub repository](https://github.com/rhasspy/piper)
+- [Active development: OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)
 - [Voice samples](https://rhasspy.github.io/piper-samples/)

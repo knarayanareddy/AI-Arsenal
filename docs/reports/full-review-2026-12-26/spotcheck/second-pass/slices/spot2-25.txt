@@ -1,0 +1,26 @@
+# spot2-25 (research, 25 files)
+content/research/agents-and-reasoning/ugare-2026-agentic-code-reasoning.md
+content/research/agents-and-reasoning/wang-2022-self-consistency.md
+content/research/agents-and-reasoning/wang-2026-oi-mas-routing.md
+content/research/agents-and-reasoning/wang-2026-specification-satisficing.md
+content/research/architectures/piekos-2025-mosa.md
+content/research/architectures/radford-2021-clip.md
+content/research/architectures/rombach-2022-ldm.md
+content/research/architectures/shen-2026-gated-sparse-attention.md
+content/research/evaluation-and-safety/levi-2026-rift-bench.md
+content/research/evaluation-and-safety/li-2026-agent-safety-benchmark-taxonomy.md
+content/research/evaluation-and-safety/li-2026-atbench.md
+content/research/evaluation-and-safety/li-2026-diagsafe.md
+content/research/foundational/hoffmann-2022-chinchilla.md
+content/research/foundational/kaplan-2020-scaling-laws.md
+content/research/foundational/liu-2019-roberta.md
+content/research/inference-and-efficiency/zhang-2026-mxfp-ptq-benchmark.md
+content/research/inference-and-efficiency/zou-2026-kvbuffer.md
+content/research/must-read-papers.md
+content/research/retrieval-and-memory/salemi-2026-grepseek.md
+content/research/retrieval-and-memory/sulpovar-2026-contextnest.md
+content/research/retrieval-and-memory/xiang-2026-graphrag-bench.md
+content/research/training-and-alignment/steele-2026-lora-subspace.md
+content/research/training-and-alignment/wei-2021-flan.md
+content/research/training-and-alignment/wen-2026-rlvr-correct-reasoning.md
+content/research/training-and-alignment/yang-2024-qwen25-math.md

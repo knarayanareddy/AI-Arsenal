@@ -46,7 +46,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [injecagent, toolemu, agent-security-bench]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against the ToolSword GitHub README, ACL Anthology entry and arXiv 2402.10753 abstract. Confirmed six scenarios, manual metrics and 11-LLM evaluation. Independent OpenAlex citation record (130 citations): https://openalex.org/W4402671901. No run."
+enrichment_notes: "Reviewed 2026-12-26 against the ToolSword GitHub README, ACL Anthology entry and arXiv 2402.10753 abstract. Confirmed six scenarios, manual metrics and 11-LLM evaluation. Independent OpenAlex citation record (131 citations): https://openalex.org/W4402671901 No run."
 tags: [evaluation, security, agents, tool-use]
 ---
 

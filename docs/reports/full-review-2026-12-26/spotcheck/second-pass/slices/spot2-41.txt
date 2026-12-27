@@ -1,0 +1,25 @@
+# spot2-41 (small-verticals, 24 files)
+content/architectures/data-strategy/choose-reranking-strategy.md
+content/architectures/data-strategy/choose-retrieval-strategy.md
+content/architectures/evaluation-strategy/llm-as-judge-vs-human-evaluation.md
+content/architectures/serving-patterns/choose-caching-strategy.md
+content/architectures/serving-patterns/choose-fallback-and-failover-strategy.md
+content/architectures/serving-patterns/choose-quantization-strategy.md
+content/architectures/serving-patterns/choose-serving-stack.md
+content/architectures/system-design/choose-context-window-management-strategy.md
+content/community/people/arvind-narayanan.md
+content/community/people/clem-delangue.md
+content/community/people/dario-amodei.md
+content/community/people/eugene-yan.md
+content/community/people/francois-chollet.md
+content/community/people/harrison-chase.md
+content/community/people/jason-liu.md
+content/community/people/jay-alammar.md
+content/observability/monitoring-alerting/alert-on-streaming-latency-slos.md
+content/observability/monitoring-alerting/alert-on-tool-call-error-and-retry-rate.md
+content/skills/agent-skills/agent-skills-overview.md
+content/skills/applied/agent-design.md
+content/skills/applied/building-rag-systems.md
+content/skills/applied/context-engineering.md
+content/skills/applied/llm-observability.md
+content/skills/applied/structured-output-and-tool-use.md

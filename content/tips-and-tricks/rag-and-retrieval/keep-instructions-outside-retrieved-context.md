@@ -29,7 +29,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OWASP LLM01 prompt-injection guidance (https://genai.owasp.org/llmrisk/llm01-prompt-injection/) recommends separating instructions from untrusted data. Independent: Greshake et al. (https://arxiv.org/abs/2302.12173) shows retrieved documents can inject instructions; structural separation and data framing reduce the risk."
+enrichment_notes: "Reviewed 2026-12-26. OWASP LLM01:2026 (https://genai.owasp.org/llm2026/llm012026-prompt-injection) recommends separate, provenance-labeled channels for external content. Independent: Greshake et al. (https://arxiv.org/abs/2302.12173) shows retrieved text can inject instructions; Spotlighting (https://arxiv.org/abs/2403.14720) cut non-adaptive attack success from >50% to <2%."
 ---
 
 ## What & Why

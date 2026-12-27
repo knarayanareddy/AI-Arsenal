@@ -1,0 +1,25 @@
+# spot2-06 (projects, 24 files)
+content/projects/agent-systems/mistral-vibe.md
+content/projects/agent-systems/octop.md
+content/projects/agent-systems/paperclip.md
+content/projects/benchmarks-and-evals/gbench.md
+content/projects/benchmarks-and-evals/mle-bench.md
+content/projects/benchmarks-and-evals/pipelock.md
+content/projects/data-and-retrieval/memmachine.md
+content/projects/data-and-retrieval/pageindex.md
+content/projects/data-and-retrieval/raglite.md
+content/projects/foundation-models/fara.md
+content/projects/foundation-models/glm-5.md
+content/projects/foundation-models/kimi-k2.md
+content/projects/foundation-models/qwen4.md
+content/projects/foundation-models/sam3.md
+content/projects/foundation-models/tinyasr.md
+content/projects/frameworks/copilotkit.md
+content/projects/frameworks/equinox.md
+content/projects/frameworks/google-adk.md
+content/projects/frameworks/pytorch-ignite.md
+content/projects/frameworks/stable-diffusion-webui.md
+content/projects/inference-engines/basalt.md
+content/projects/inference-engines/tabbyapi.md
+content/projects/inference-engines/xllm.md
+content/projects/training-and-alignment/rllm.md

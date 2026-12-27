@@ -1,0 +1,76 @@
+{
+  "slice": "31",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/require-approval-to-match-the-exact-tool-action-payload.md",
+      "reason": "Relabeled Vercel AI SDK docs as an implementation example, not independent proof; note now matches the OWASP binding fields and signed tool name, call ID and input args."
+    },
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/sandbox-model-generated-code-execution.md",
+      "reason": "Tightened the note to what OWASP LLM01 and arXiv:2506.08837 support (sandboxing with least privilege and restricted network access); added the paper URL."
+    },
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/set-wall-clock-timeouts-for-agent-runs.md",
+      "reason": "Added the AI SDK loop-control URL and limited the note to per-call timeouts and stop conditions; checkpoint wording remains implementation guidance."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/review-data-retention-for-prompts.md",
+      "reason": "Added the verified Langfuse data-retention docs URL; note now matches what OWASP LLM02:2025 and Langfuse say about retention and deletion."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/store-prompt-version-in-every-trace.md",
+      "reason": "Added independent Datadog Prompt Tracking docs; kept Langfuse link-to-traces for per-version metrics and dropped the duplicate vendor URL."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/use-genai-semantic-conventions-for-model-spans.md",
+      "reason": "Relabeled Grafana Cloud as a third-party implementation guide rather than independent evidence; verified gen_ai.* attribute coverage."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/separate-a-frozen-holdout-from-your-dev-eval-set.md",
+      "reason": "Replaced the general Hamel evals link with the Hamel FAQ page that explicitly documents train/dev/test separation."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/use-rubric-anchored-llm-judges.md",
+      "reason": "Removed two sources that did not support rubric anchoring; now cites GEM 2026 on evaluation criteria and the IJCNLP-AACL 2025 position-bias study."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/validate-tool-call-trajectories-against-task-dag-constraints.md",
+      "reason": "Corrected ToolSandbox wording to what its abstract says (intermediate and final milestones over a trajectory) and added the AgentJudgeBench URL."
+    },
+    {
+      "file": "content/tips-and-tricks/fine-tuning/use-inference-chat-template-for-tool-calls.md",
+      "reason": "Relabeled vLLM Tool Calling docs as corroboration; verified TRL tool_calls/tools/assistant-only-loss and vLLM template plus parser requirements."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/benchmark-on-the-user-hardware.md",
+      "reason": "Corrected the paper result: iPhone 16 Pro lost nearly half its throughput and Galaxy S24 Ultra stopped at an OS-enforced GPU frequency floor (not ~15%); fixed note and Verification body."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/scope-prompt-cache-keys-per-tenant.md",
+      "reason": "Relabeled vLLM security docs as corroboration; verified cache_salt and multi-tenant caveats on the page and prompt_cache_key plus cache-hit probing in OpenAI docs."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/set-max-tokens-to-bound-tail-latency-and-cost.md",
+      "reason": "Replaced the Context Wire blog with the peer-reviewed WiOpt 2024 queueing study (arXiv:2407.05347); updated note and Reviewed against line."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/set-temperature-by-decision-risk.md",
+      "reason": "Replaced the AI-extracted scime atlas summary with Song et al., NAACL 2025 (MMLU and high-temperature findings); updated the Reviewed against line."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/store-prompts-with-release-versions.md",
+      "reason": "Relabeled LangSmith prompt management as corroboration, not independent proof; verified commit tags and version history."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/use-json-only-for-machine-parsed-outputs.md",
+      "reason": "Added the OpenAI Structured Outputs guide URL and corrected the paper venue to EMNLP 2024 Industry Track with the ACL link."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/prepend-document-title-and-section-to-each-chunk.md",
+      "reason": "Replaced Dense X Retrieval (does not study title/heading prefixes) with the placebo-controlled structure ablation (arXiv:2610.10170), noting small gains."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 tips entries against official docs, papers and live pages. Main patterns: vendor docs labeled independent, AI-extracted summaries, and notes overstating what a source says. All cited URLs resolved; checker reports 0 failing and all notes are <=380 characters."
+}

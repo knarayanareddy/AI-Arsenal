@@ -1,0 +1,25 @@
+# spot2-40 (small-verticals, 24 files)
+content/architectures/system-design/choose-guardrails-strategy.md
+content/architectures/system-design/choose-structured-output-strategy.md
+content/build-examples/data-pipelines/intermediate-document-qa-pipeline.md
+content/build-examples/production-deployment/starter-local-llm-chat.md
+content/community/chat/llamaindex-discord.md
+content/community/chat/ollama-discord.md
+content/community/creators/deeplearningai-youtube.md
+content/community/creators/gradient-dissent-podcast.md
+content/community/people/jeremy-howard.md
+content/community/people/lilian-weng.md
+content/community/people/logankilpatrick.md
+content/community/people/melanie-mitchell.md
+content/community/people/nathan-lambert.md
+content/community/people/noam-shazeer.md
+content/community/people/sebastian-raschka.md
+content/community/people/shreya-shankar.md
+content/skills/by-role/agent-builder-role.md
+content/skills/by-role/ai-engineer-role.md
+content/skills/by-role/llm-researcher-role.md
+content/skills/core-concepts/alignment-and-rlhf.md
+content/skills/core-concepts/attention.md
+content/skills/core-concepts/context-windows.md
+content/skills/core-concepts/embeddings.md
+content/skills/core-concepts/fine-tuning-methods.md

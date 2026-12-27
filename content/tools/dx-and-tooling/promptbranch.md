@@ -50,7 +50,7 @@ avoid_when:
   - "You need automatic internet sync between remote devices, since multi-device sync only works when devices share a local network or VPN."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against github.com/PromptBranch/promptbranch. MIT; 12 stars; pushed 2026-12-16; desktop/CLI/MCP share SQLite; up to 6 models; humans approve agent changes. Independent: Serverdex health check (2026-12-18; https://serverdex.io/server/io-github-promptbranch-promptbranch) confirms registry listing and maintenance. Early-stage project; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Checked GitHub repo https://github.com/PromptBranch/promptbranch (MIT, 12 stars, pushed 2026-12-16): desktop, CLI and MCP share one SQLite library; runs up to 6 models concurrently; agents propose variations that people approve. No independent third-party review found; early-stage project, no hands-on test."
 corresponding_project_entry: null
 ---
 
@@ -125,4 +125,4 @@ The README warns that PromptBranch is a work in progress with possible bugs and 
 
 ## Buzz & Reception
 
-The PromptBranch repository had 12 stars and a push on 2026-12-16 (ungh.cc snapshot). It is an early open-source project with no independent third-party review fetched for this draft on 2026-12-26.
+The PromptBranch repository had 12 stars and a push on 2026-12-16 (ungh.cc snapshot). It is an early open-source project with no independent third-party review found in this pass.

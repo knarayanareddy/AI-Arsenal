@@ -82,4 +82,4 @@ This survey belongs in `surveys` and connects to earlier foundational entries su
 - [Paper (PDF)](https://arxiv.org/pdf/2601.12538)
 - [arXiv](https://arxiv.org/abs/2601.12538) — record, TMLR acceptance comment, and abstract checked 2026-12-26
 - [Companion repository](https://github.com/weitianxin/Awesome-Agentic-Reasoning) — linked in the arXiv comment; returned HTTP 200 on 2026-12-26
-- [Hugging Face Papers discussion](https://huggingface.co/papers/2601.12538)
+- [OpenAlex record](https://openalex.org/W7125263063)

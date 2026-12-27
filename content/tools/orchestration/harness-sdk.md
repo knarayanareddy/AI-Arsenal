@@ -36,7 +36,7 @@ avoid_when:
   - "You want a framework that decides agent behaviour for you rather than exposing every transition as code you write"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: strands-agents/harness-sdk repo and docs. Independent: Info Agent IA review (https://info-agent-ia.com/en/agents/strands-harness-sdk) scored project health 78/100 and noted the programming requirement. Dual-runtime parity and failover were not exercised here."
+enrichment_notes: "Reviewed 2026-12-26. Official repo and docs checked. Independent: The Register (https://www.theregister.com/ai-and-ml/2026/09/21/aws-bolts-together-open-source-agent-harness-says-it-sips-fewer-tokens-than-rivals/5297915) confirms the open-source Python/TypeScript harness SDK and flags token-efficiency claims as vendor-tested. Parity and failover were not exercised here."
 buzz_sources: []
 ---
 
@@ -103,4 +103,4 @@ Persist harness state in the same store as the rest of your application so resum
 
 ## Buzz & Reception
 
-The entry follows the project's own documentation; no independent production deployment is recorded, and beta status makes the interface a moving target. The property worth verifying first is parity — whether a non-trivial agent really behaves the same on both runtimes.
+The Register reported the Strands harness launch and noted that an independent gauge of its performance was lacking ([The Register](https://www.theregister.com/ai-and-ml/2026/09/21/aws-bolts-together-open-source-agent-harness-says-it-sips-fewer-tokens-than-rivals/5297915)). No independent production deployment is recorded, and beta status makes the interface a moving target. The property worth verifying first is parity — whether a non-trivial agent really behaves the same on both runtimes.

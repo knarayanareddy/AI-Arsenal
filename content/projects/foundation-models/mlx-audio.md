@@ -63,7 +63,7 @@ best_for:
 avoid_if:
   - "You need cross-platform (NVIDIA/CPU) deployment; MLX targets Apple Silicon specifically."
   - "You require guaranteed accuracy for a regulated transcription workload without your own evaluation."
-enrichment_notes: "Reviewed 2026-12-26. Official: Blaizzy/mlx-audio README. Independent: PromptQuorum review (https://www.promptquorum.com/power-local-llm/mlx-audio-review) confirms MIT licence, Apple Silicon requirement and TTS/STT server; performance varies by chip and model. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: Blaizzy/mlx-audio README (MIT; Apple Silicon). Independent: GeekByte hands-on test using mlx-audio 0.6.7 (https://geekbyte.com/post/rumble-2-flash-whisper-silence-noise-music-mlx-audio) measured fewer invented words from Rumble-2-Flash than Whisper on silence, noise and music; results depend on model file and version. No run by Arsenal."
 ---
 
 ## Overview

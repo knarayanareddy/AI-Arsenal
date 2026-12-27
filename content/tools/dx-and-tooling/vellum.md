@@ -33,13 +33,15 @@ avoid_when:
   - You require self-hosting or full data control — Vellum is a hosted, closed product
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against vellum.ai and docs.vellum.ai. Independent: AI Industry Reviews (https://ai-industry-reviews.com/reviews/vellum) reports Vellum shut down its hosted LLMOps platform on 2026-11-02 and now markets a personal assistant; status set deprecated. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official notices: AI development SaaS closed 2026-10-31; assistant subscriptions cancelled 2026-11-02, cloud assistants off from 2026-11-07 (data deleted 2026-12-13). Independent Shutdown Watch tracker (https://shutdownwatch.com/shutdowns/vellum-personal-assistant) confirms closure. Status deprecated. No hands-on test."
 verdict: solid-choice
 verdict_rationale: A capable all-in-one LLM-app platform whose real edge is cross-functional collaboration (non-engineers + engineers); code-first teams may prefer composing open tools instead
 status: deprecated
 ---
 
 > **TL;DR:** A commercial platform for building, evaluating, versioning, and deploying LLM apps, with a visual builder for prompts/workflows plus an SDK — aimed at letting non-engineers and engineers collaborate on the same production app. Freemium; a solid choice when cross-functional prompt iteration matters.
+
+> **Shutdown notice:** Vellum closed its AI development SaaS platform on 2026-10-31, cancelled personal assistant subscriptions on 2026-11-02, and turned off cloud-hosted assistants from 2026-11-07 (data deleted 2026-12-13). The open-source assistant harness remains available for self-hosting.
 
 ## Overview
 

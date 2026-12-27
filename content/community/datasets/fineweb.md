@@ -13,7 +13,7 @@ audience:
   - practitioner
 access: public
 activity_level: quiet
-activity_evidence: "Hugging Face API reports lastModified 2025-07-11, 523,436 downloads and 4,020 likes; sibling FineWeb variants continue while this repo stays quiet (checked 2026-12-26)"
+activity_evidence: "Hugging Face API reports lastModified 2025-07-11, 523,436 downloads and 4,043 likes; sibling FineWeb variants continue while this repo stays quiet (checked 2026-12-26)"
 last_checked: "2026-12-26"
 safety_level: caution
 safety_notes:
@@ -30,7 +30,7 @@ related_communities:
   - "laion"
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Hugging Face dataset API (lastModified 2025-07-11, 523,436 downloads, 4,020 likes). Independent: OpenAlex citation record for the FineWeb paper (2,311 citations) https://openalex.org/W4415798387 confirms the dataset's research use; quiet rating reflects the dated repo metadata."
+enrichment_notes: "Reviewed 2026-12-26. Official: Hugging Face dataset API (lastModified 2025-07-11, 523,436 downloads, 4,043 likes). Independent: OpenAlex citation record for the FineWeb paper (2,320 citations) https://openalex.org/W4415798387 confirms the dataset's research use; quiet rating reflects the dated repo metadata."
 ---
 
 ## Overview
@@ -57,7 +57,7 @@ Don't process the full corpus to prototype -- use the sample subsets. And don't 
 
 ## Activity & health
 
-The Hugging Face API reports lastModified 2025-07-11 with 523,436 downloads and 4,020 likes (checked 2026-12-26), which places this repo in `quiet` territory by update recency. The family's active development has moved to sibling repos (FineWeb-Edu, FineWeb-2) rather than this one -- quiet by updates, not abandoned. OpenAlex records 2,311 citations for the FineWeb paper, confirming continued research use.
+The Hugging Face API reports lastModified 2025-07-11 with 523,436 downloads and 4,043 likes (checked 2026-12-26), which places this repo in `quiet` territory by update recency. The family's active development has moved to sibling repos (FineWeb-Edu, FineWeb-2) rather than this one -- quiet by updates, not abandoned. OpenAlex records 2,320 citations for the FineWeb paper, confirming continued research use.
 
 ## Safety & moderation
 

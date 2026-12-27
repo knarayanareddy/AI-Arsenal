@@ -25,7 +25,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against Anthropic's statistical evals guidance (https://www.anthropic.com/research/statistical-approach-to-model-evals) and Hamel Husain's evals FAQ (https://hamel.dev/blog/posts/evals-faq/). Sources confirm pre-specifying decision criteria and binary pass/fail checks; status community-reported (no hands-on test)."
+enrichment_notes: "Reviewed 2026-12-26. Anthropic statistical evals post (https://www.anthropic.com/research/statistical-approach-to-model-evals) recommends stating a hypothesis and power analysis before running; Hamel evals FAQ (https://hamel.dev/blog/posts/evals-faq/) recommends binary pass/fail checks. Community-reported; no hands-on test."
 ---
 
 ## What & Why

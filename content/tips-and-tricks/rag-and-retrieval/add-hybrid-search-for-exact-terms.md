@@ -28,7 +28,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Qdrant hybrid-search docs (https://qdrant.tech/documentation/concepts/hybrid-queries/). Independent: BEIR benchmark (https://arxiv.org/abs/2104.08663) confirms sparse and dense retrieval are complementary; hybrid fusion improves recall on exact-term queries, while naive concatenation needs a fusion method."
+enrichment_notes: "Reviewed 2026-12-26. Qdrant hybrid-search docs (https://qdrant.tech/documentation/concepts/hybrid-queries/) combine dense and BM25 results with RRF or DBSF and note BM25 wins on identifier-heavy queries. BEIR (https://arxiv.org/abs/2104.08663) finds BM25 a robust baseline and dense/sparse models often underperform alone, supporting hybrid retrieval."
 ---
 
 ## What & Why

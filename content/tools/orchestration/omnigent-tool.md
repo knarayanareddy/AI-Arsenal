@@ -36,7 +36,7 @@ alternatives: [cursor]
 github_url: https://github.com/omnigent-ai/omnigent
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official github.com/omnigent-ai/omnigent checked: open-source meta-harness for Claude Code, Codex and other agents with shared sessions and policies. Independent: 9bests review https://www.9bests.com/blog/omnigent-review confirms multi-agent coordination, session persistence and alpha-stage friction; release cadence is high."
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/omnigent-ai/omnigent checked: open-source meta-harness for Claude Code, Codex and other agents with shared sessions and policies. Independent: Help Net Security (https://www.helpnetsecurity.com/2026/07/06/omnigent-open-source-ai-agent-framework/) reports the open-source meta-harness sits above Claude Code, Codex and Cursor."
 corresponding_project_entry: omnigent
 ---
 
@@ -70,7 +70,7 @@ Architecturally, Omnigent acts as an intermediary supervisor layer between local
 
 ## Getting Started
 
-Omnigent is developed at https://github.com/omnigent-ai/omnigent. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+Omnigent is developed at https://github.com/omnigent-ai/omnigent No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases

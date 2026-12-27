@@ -53,7 +53,7 @@ avoid_when:
   - Your workload is low-volume and CPU-only, where a simple embedding library may be easier than a separate serving process.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: github.com/michaelfeil/infinity README/LICENSE; Python MIT, v3 server uses Infinity Restricted MIT License. Independent: Dreaming Press server comparison (https://dreaming.press/posts/tei-vs-infinity-vs-vllm-embedding-inference.html) confirms broad embedding/reranker/multimodal model coverage. No hands-on benchmark."
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/michaelfeil/infinity README/LICENSE; Python MIT, v3 server uses Infinity Restricted MIT License. Independent Linux Dork review (https://linuxdork.com/self-hosted-apps/infinity) covers embeddings, reranking and classification, with more model architectures than TEI. No hands-on benchmark."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -137,4 +137,4 @@ The README documents additional flags, supported endpoints and the Python v2 dep
 
 ## Buzz & Reception
 
-Infinity's repository notes the 2026-10 native Rust v3 server and model support; Dreaming Press's independent comparison covers its broad model range. No hands-on benchmark was run here.
+Infinity's repository notes the 2026-10 native Rust v3 server and model support; Linux Dork's independent review (https://linuxdork.com/self-hosted-apps/infinity) covers embeddings, reranking and classification, with more model architectures than TEI. No hands-on benchmark was run here.

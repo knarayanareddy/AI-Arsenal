@@ -38,7 +38,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2302.13971 and meta-llama/llama code; independent OpenAlex record confirms 31277 citing works (https://openalex.org/W4322718191). Open-weights and efficiency claims match the paper."
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2302.13971 and meta-llama/llama code; independent OpenAlex record confirms 31290 citing works (https://openalex.org/W4322718191). Open-weights and efficiency claims match the paper."
 ---
 
 ## Overview

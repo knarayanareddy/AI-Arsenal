@@ -1,0 +1,23 @@
+# spot2-36 (benchmarks, 22 files)
+content/benchmarks/agents/core-bench.md
+content/benchmarks/agents/owe-bench.md
+content/benchmarks/code/autocodebench.md
+content/benchmarks/code/bigcodebench-eval.md
+content/benchmarks/code/swe-atlas.md
+content/benchmarks/code/swe-polybench.md
+content/benchmarks/evaluation-methods/eq-bench.md
+content/benchmarks/evaluation-methods/mt-bench-101.md
+content/benchmarks/general-llm/complexbench.md
+content/benchmarks/general-llm/followbench.md
+content/benchmarks/general-llm/multi-if.md
+content/benchmarks/general-llm/musr.md
+content/benchmarks/multimodal/mega-bench.md
+content/benchmarks/multimodal/omnidocbench.md
+content/benchmarks/retrieval-rag/followir.md
+content/benchmarks/retrieval-rag/hotpotqa.md
+content/benchmarks/retrieval-rag/musique.md
+content/benchmarks/safety/medsafetybench.md
+content/benchmarks/safety/polyguard.md
+content/benchmarks/safety/privacy-lens.md
+content/benchmarks/safety/st-webagentbench.md
+content/benchmarks/safety/t2isafety.md

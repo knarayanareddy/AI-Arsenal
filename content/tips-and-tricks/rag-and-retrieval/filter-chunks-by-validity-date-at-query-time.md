@@ -32,7 +32,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: temporal RAG design from Reading Between the Timelines (https://arxiv.org/abs/2507.22917) and Tacnode temporal RAG glossary (https://tacnode.io/glossary/temporal-rag): attach valid_from/valid_to metadata and filter before similarity ranking. No local benchmark run."
+enrichment_notes: "Reviewed 2026-12-26: Reading Between the Timelines (https://arxiv.org/abs/2507.22917) adds temporal logic to RAG retrieval; Tacnode temporal RAG glossary (https://tacnode.io/glossary/temporal-rag) describes valid_from/valid_to metadata filtered before similarity ranking. No local benchmark run."
 ---
 
 ## What & Why

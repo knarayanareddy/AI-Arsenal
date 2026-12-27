@@ -28,7 +28,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: OpenTelemetry GenAI observability guide and Tracekit latency guide confirm per-stage spans and p95/p99 breakdowns expose non-generation bottlenecks; confirmed with docs, no benchmark run. https://opentelemetry.io/blog/2026/genai-observability https://tracekit.dev/blog/monitor-llm-call-latency-production-workflows"
+enrichment_notes: "Reviewed 2026-12-26. OpenTelemetry GenAI observability guide (https://opentelemetry.io/blog/2026/genai-observability) shows chat and tool spans; Tracekit vendor guide (https://tracekit.dev/blog/monitor-llm-call-latency-production-workflows) recommends per-stage spans and p95/p99 breakdowns to separate model time from queue, tool and retry delay. No benchmark run."
 ---
 
 ## What & Why

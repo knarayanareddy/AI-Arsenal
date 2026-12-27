@@ -45,7 +45,7 @@ status: active
 enrichment_status: reviewed
 last_reviewed: '2026-12-26'
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official repo/docs and ungh metadata (34,318 stars; pushed 2026-12-26; MIT); LinuxLinks overview (https://www.linuxlinks.com/tinygrad-compact-end-to-end-deep-learning-stack). Confirms lazy tensors, IR compiler, TinyJit and multiple backends; small hackable stack with fewer transforms than mainstream frameworks. No accelerator run."
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs and ungh metadata (34,318 stars; pushed 2026-12-26; MIT); LinuxLinks overview (https://www.linuxlinks.com/tinygrad-compact-end-to-end-deep-learning-stack). Confirms lazy tensors, IR compiler, JIT execution and multiple backends; small hackable stack with fewer transforms than mainstream frameworks. No accelerator run."
 ---
 
 ## Overview

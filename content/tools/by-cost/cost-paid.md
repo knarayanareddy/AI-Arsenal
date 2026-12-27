@@ -69,7 +69,6 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 <!-- AUTO-GENERATED TOOL TABLE BELOW — do not edit -->
 | Tool | Phase | Jobs | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| [AGNT.Hub](../orchestration/agnt-hub.md) | orchestration | orchestration, security-and-guardrails | paid | No | No | No | python | watching |
 | [Astra Autonomous Pentest](../evaluation-and-observability/astra-autonomous-pentest.md) | evaluation and observability | security-and-guardrails, evaluation | paid | No | No | No | python | watching |
 | [Augment Code](../dx-and-tooling/augment-code.md) | dx and tooling | prototyping | paid | No | No | No | polyglot | solid-choice |
 | [Basedash](../dx-and-tooling/basedash.md) | dx and tooling | structured-output | paid | No | No | No | typescript | watching |
@@ -81,7 +80,6 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Kong AI Gateway](../serving-and-deployment/kong-ai-gateway.md) | serving and deployment | production-serving, deployment, orchestration | paid | No | Yes | No | polyglot | solid-choice |
 | [KrakenD AI Gateway](../serving-and-deployment/krakend-ai-gateway.md) | serving and deployment | production-serving, deployment, orchestration | paid | No | Yes | No | go | solid-choice |
 | [Check Point AI Agent Security (Lakera Guard)](../evaluation-and-observability/lakera-guard.md) | evaluation and observability | security-and-guardrails, evaluation, monitoring | paid | No | No | No | polyglot | solid-choice |
-| [Manus](../orchestration/manus.md) | orchestration | prototyping, orchestration | paid | No | No | No | python | watching |
 | [Monako Glass](../evaluation-and-observability/monako-glass.md) | evaluation and observability | monitoring, evaluation | paid | No | No | No | python | watching |
 | [NVIDIA NIM](../serving-and-deployment/nvidia-nim.md) | serving and deployment | production-serving, deployment | paid | Yes | Yes | No | python, cpp | solid-choice |
 | [Prodigy](../data-ingestion/prodigy.md) | data ingestion | data-labeling | paid | No | Yes | No | python | recommended |

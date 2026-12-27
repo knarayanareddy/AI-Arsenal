@@ -18,7 +18,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: false
-citation_count_approx: 33241
+citation_count_approx: 33261
 
 tldr: "Introduced knowledge distillation — training a small 'student' model to match the soft output distribution of a large 'teacher' — the basis for compressing large models into cheap, fast ones for deployment"
 key_contribution: "Showed a teacher's softened probabilities (logits divided by a temperature) carry 'dark knowledge' about class similarities that lets a much smaller student learn better than training on hard labels alone"
@@ -34,7 +34,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:1503.02531 (arXiv preprint); title and abstract match. Independent: OpenAlex W1821462560 (https://openalex.org/W1821462560) records 33,241 citations and matching title. Foundational status and reproduction retained."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:1503.02531 (arXiv preprint); title and abstract match. Independent: OpenAlex W1821462560 (https://openalex.org/W1821462560) records 33,261 citations and matching title. Foundational status and reproduction retained."
 ---
 
 ## Overview

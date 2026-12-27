@@ -46,7 +46,7 @@ verdict: recommended
 verdict_rationale: Useful option for structured-output workflows when it matches your stack and cost constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: dottxt-ai/outlines repo (FSM token masking for JSON Schema, regex, CFG; local backends). Independent: Dreaming Press comparison (https://dreaming.press/posts/instructor-vs-outlines-vs-baml-structured-outputs.html) confirms need for logit access. No hands-on run; hosted-only APIs lose the hard guarantee."
+enrichment_notes: "Reviewed 2026-12-26. Official dottxt-ai/outlines repo: FSM token masking for JSON Schema, regex and CFG on local backends. Independent KDnuggets comparison (2026-12-23; https://www.kdnuggets.com/top-6-python-libraries-for-structured-llm-outputs) places Outlines token-level constraints on local/self-hosted models. No hands-on run."
 ---
 
 ## Overview

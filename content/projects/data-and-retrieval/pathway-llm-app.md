@@ -65,7 +65,7 @@ best_for:
 avoid_if:
   - You only need a static document index or a small batch RAG script.
   - You cannot define source permissions, connector failure behavior, cost limits, and stale-data SLOs.
-enrichment_notes: 'Reviewed 2026-12-26 against the official serviette repo and docs (formerly Pathway llm-app); independent Hosted Software review (https://hostedsoftware.org/tools/serviette) confirms no-code RAG server, live indexing, MIT license and 8 vector databases. Production fit stays workload-specific.'
+enrichment_notes: 'Reviewed 2026-12-26 against the official serviette repo and docs (formerly Pathway llm-app; MIT; 8 vector databases). Independent: Qiita evaluation memo (https://qiita.com/gitmeshi/items/270767d08ec4b4aa3d40) confirms the no-code YAML server, indexer/server split and live document updates. Production fit stays workload-specific.'
 ---
 
 ## Overview

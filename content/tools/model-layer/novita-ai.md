@@ -109,7 +109,8 @@ Novita is a hosted, proprietary platform with no self-hosted deployment for its 
 - [Novita AI pricing](https://novita.ai/pricing)
 - [Novita AI documentation](https://novita.ai/docs)
 - [Novita AI home](https://novita.ai)
+- [Artificial Analysis Novita provider page](https://artificialanalysis.ai/providers/novita)
 
 ## Buzz & Reception
 
-Novita publishes a detailed pricing page covering model tokens, batch, endpoints and sandbox resources. This review uses official pages only; no independent latency or price benchmark was run.
+Novita publishes a detailed pricing page covering model tokens, batch, endpoints and sandbox resources. Artificial Analysis's Novita provider page lists 25 models with measured model speed and price ([Artificial Analysis](https://artificialanalysis.ai/providers/novita)). No hands-on latency or price test was run here.

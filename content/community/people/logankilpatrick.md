@@ -16,7 +16,7 @@ added_by: maintainer
 last_reviewed: '2026-12-26'
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: Google AI Studio and Gemini API pages plus Business Insider profile (https://www.businessinsider.com/google-logan-kilpatrick-gemini-ai-hype-openai-logangpt-2025-7) confirmed AI Studio product leadership and prior OpenAI developer-relations work."
+enrichment_notes: "Reviewed 2026-12-26: official Google Author profile (https://blog.google/authors/logan-kilpatrick) and Business Insider profile (https://www.businessinsider.com/google-logan-kilpatrick-gemini-ai-hype-openai-logangpt-2025-7) confirmed AI Studio product leadership and prior OpenAI developer-relations work."
 ---
 
 ## Overview
@@ -40,4 +40,5 @@ Google AI Studio and Gemini API product work; OpenAI developer relations and doc
 
 - [Google AI Studio](https://aistudio.google.com/)
 - [Gemini API documentation](https://ai.google.dev/gemini-api/docs)
+- [Google Author profile](https://blog.google/authors/logan-kilpatrick)
 

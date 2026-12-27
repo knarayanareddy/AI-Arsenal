@@ -32,7 +32,7 @@ added_date: "2026-07-09"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. OWASP SSRF Prevention Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) and PortSwigger SSRF guide (https://portswigger.net/web-security/ssrf) confirm DNS-rebinding, redirect and metadata-endpoint risks and the fetch-layer mitigations. Community-reported; no exploit run."
+enrichment_notes: "Reviewed 2026-12-26. OWASP SSRF Prevention Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) covers DNS-rebinding, redirect and cloud metadata risks and fetch-layer mitigations. PortSwigger SSRF guide (https://portswigger.net/web-security/ssrf) covers URL-validation bypasses. Community-reported; no exploit run."
 ---
 
 ## What & Why

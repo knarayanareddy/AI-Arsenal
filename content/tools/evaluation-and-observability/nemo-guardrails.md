@@ -45,7 +45,7 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official NVIDIA-NeMo/Guardrails repo checked (rails, Colang 1.0/2.0, Apache-2.0, v0.24.1). Independent ReviewRamble (https://www.reviewramble.com/github-repos/nemo-guardrails) confirms input/output/retrieval/execution rails and notes about 270 open issues, breaking minor releases and misses on adaptive injections."
+enrichment_notes: "Reviewed 2026-12-26. Official NVIDIA-NeMo/Guardrails repo checked: input, output, dialog, retrieval and execution rails; Colang; Apache-2.0. Independent: MarkTechPost guide (https://www.marktechpost.com/2026/08/22/the-developers-guide-to-nemo-guardrails-for-enterprise-ai-safety/) covers Colang flows for PII handling, retrieval filtering and output rewriting. No hands-on run."
 ---
 
 > **TL;DR:** NeMo Guardrails covers the security-and-guardrails leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.

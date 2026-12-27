@@ -74,7 +74,7 @@ PageIndex is an open-source framework designed to replace or supplement vector-b
 
 ## Getting Started
 
-PageIndex is developed at https://github.com/VectifyAI/PageIndex. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+PageIndex is developed at https://github.com/VectifyAI/PageIndex No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -114,8 +114,9 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 ## Resources
 
 - [PageIndex](https://github.com/VectifyAI/PageIndex)
+- [gsantana.dev FinanceBench benchmark](https://gsantana.dev/en-us/blog/pageindex-vs-vector-rag-benchmark)
 
 
 ## Buzz & Reception
 
-PageIndex has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-10-27 and last reviewed 2026-10-27; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+An independent gsantana.dev benchmark (2026-09-30) measured 87.0% accuracy on 46 FinanceBench questions versus 80.4% for dense vector RAG, at about 40 times the cost; the gap was not statistically significant ([gsantana.dev](https://gsantana.dev/en-us/blog/pageindex-vs-vector-rag-benchmark)).

@@ -27,7 +27,7 @@ added_by: maintainer
 source_url: https://arxiv.org/abs/2311.07911
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Primary: IFEval (https://arxiv.org/abs/2311.07911) shows verifiable negative constraints such as forbidden words can be checked by code. Independent: Google prompt design strategies (https://ai.google.dev/gemini-api/docs/prompting-strategies) recommends precise, testable instructions and consistent structure."
+enrichment_notes: "Reviewed 2026-12-26. Primary: IFEval (https://arxiv.org/abs/2311.07911) shows verifiable negative constraints such as forbidden words can be checked by code. Independent: Guardrails Beat Guidance (https://arxiv.org/abs/2604.11088) finds negative constraints ('do not...') were the individually beneficial rules in its coding-agent study."
 ---
 
 ## What & Why
@@ -60,4 +60,4 @@ Community-reported: phrasing negative constraints as testable rules rather than 
 
 Reviewed against:
 - Primary: https://arxiv.org/abs/2311.07911
-- Independent: https://ai.google.dev/gemini-api/docs/prompting-strategies
+- Independent: https://arxiv.org/abs/2604.11088

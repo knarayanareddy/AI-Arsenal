@@ -115,5 +115,5 @@ Follow the official documentation at https://github.com/Giskard-AI/giskard-oss f
 - Included because this tool appears in current AI engineering tool comparisons for evaluation, security-and-guardrails.
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*
 

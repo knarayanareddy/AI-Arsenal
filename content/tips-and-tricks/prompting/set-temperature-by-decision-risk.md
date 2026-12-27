@@ -27,7 +27,7 @@ added_by: maintainer
 source_url: https://aclanthology.org/2024.findings-emnlp.432/
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Primary: Renze and Guven (https://arxiv.org/abs/2402.05201) found temperature 0.0-1.0 had no significant effect on multiple-choice accuracy across nine LLMs. Independent analysis (https://atlas.scime.ai/paper/147312/the-effect-of-sampling-temperature-on-problem-solving-in-large-language-models) confirms the MCQA scope."
+enrichment_notes: "Reviewed 2026-12-26. Primary: Renze and Guven (https://aclanthology.org/2024.findings-emnlp.432/) found temperature 0.0-1.0 had no significant effect on MCQA accuracy across nine LLMs. Independent: Song et al., NAACL 2025 (https://aclanthology.org/2025.naacl-long.211/) agrees on MMLU and finds high temperature harms reasoning/code but can help open-ended tasks."
 ---
 
 ## What & Why
@@ -60,4 +60,4 @@ Community-reported: setting temperature based on decision risk rather than a fix
 
 Reviewed against:
 - Primary: https://aclanthology.org/2024.findings-emnlp.432/
-- Independent: https://atlas.scime.ai/paper/147312/the-effect-of-sampling-temperature-on-problem-solving-in-large-language-models
+- Independent: Song et al., NAACL 2025: https://aclanthology.org/2025.naacl-long.211/

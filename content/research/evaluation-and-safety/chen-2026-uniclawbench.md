@@ -21,7 +21,7 @@ practical_applicability: high
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 7
 tldr: "Evaluates proactive agents on 400 bilingual real-world tasks in live Docker environments using capability-specific checkpoints and hidden closed-loop supervision."
 key_contribution: "Separates skill usage, exploration, long-context reasoning, multimodal understanding, and cross-platform coordination instead of mixing them into one scenario label."
 superseded_by: null

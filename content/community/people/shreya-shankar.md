@@ -16,12 +16,12 @@ added_by: maintainer
 last_reviewed: '2026-12-26'
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: sh-reya.com, arXiv papers and TWIML interview (https://twimlai.com/podcast/twimlai/ai-agents-for-data-analysis) confirmed DocETL, evaluation research and human-centred data-systems work."
+enrichment_notes: "Reviewed 2026-12-26: sh-reya.com and CMU CSD faculty page (https://csd.cmu.edu/people/faculty/shreya-shankar) confirm her UC Berkeley PhD and upcoming Carnegie Mellon assistant professorship; TWIML interview (https://twimlai.com/podcast/twimlai/ai-agents-for-data-analysis) confirms DocETL, and arXiv:2404.12272 confirms evaluation research."
 ---
 
 ## Overview
 
-AI systems researcher at UC Berkeley working at the intersection of data management, human-computer interaction and evaluation; builds tools that align LLM-powered data analysis with human judgment.
+AI systems researcher working at the intersection of data management, human-computer interaction and evaluation; PhD from UC Berkeley and incoming Assistant Professor at Carnegie Mellon University (starting 2027). Builds tools that align LLM-powered data analysis with human judgment.
 
 ## Why Follow
 
@@ -29,7 +29,7 @@ Useful for rigorous thinking about LLM evaluation, criteria drift and document-p
 
 ## Notable Work
 
-DocETL and DocWrangler for LLM-powered document processing; EvalGen and Who Validates the Validators? on aligning LLM judges with human criteria; The Prompt Report and co-taught AI evals courses.
+DocETL and DocWrangler for LLM-powered document processing; EvalGen and Who Validates the Validators? on aligning LLM judges with human criteria.
 
 ## Channels
 
@@ -41,5 +41,5 @@ DocETL and DocWrangler for LLM-powered document processing; EvalGen and Who Vali
 - [Official website](https://www.sh-reya.com)
 - [DocETL GitHub](https://github.com/ucbepic/docetl)
 - [Who Validates the Validators?](https://arxiv.org/abs/2404.12272)
-- [The Prompt Report](https://arxiv.org/abs/2312.13734)
+- [CMU Computer Science faculty profile](https://csd.cmu.edu/people/faculty/shreya-shankar)
 

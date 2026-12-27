@@ -1,0 +1,76 @@
+{
+  "slice": "16",
+  "checked": 23,
+  "fixed": [
+    {
+      "file": "content/tools/data-ingestion/marqo.md",
+      "reason": "Replaced the automated Hlido public-surface checklist with Sander Gansen's independent research analysis of Marqo's move to a managed ecommerce discovery suite; recorded the README deprecation notice and the November 2026 archive date."
+    },
+    {
+      "file": "content/tools/data-ingestion/scale-ai.md",
+      "reason": "Tightened the note so official docs, not the CNBC article, support the product and no-self-hosted claims; CNBC is cited for customer-concentration risk after the Meta deal."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/chainlit.md",
+      "reason": "Replaced the explicitly AI-produced Dreaming Press article with LinuxSecurity's independent report on the October 2026 archive and unpatched MCP flaw; corrected the archive date from the live GitHub banner."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/headroom.md",
+      "reason": "Aligned the note and Limitations/Buzz text with LanceTek's independent hands-on test: 97% log reduction, 53% JSON reduction, no source-code shrinkage, retrieval cost for dropped lines, and telemetry on by default; removed the claim that no independent evaluation exists."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/coval.md",
+      "reason": "Replaced the AI Industry Reviews score with SiliconANGLE's independent report on Coval's $28M round, which describes simulations, live tracking and labelling for voice/chat agents; updated Buzz to remove the false 'no independent reference' line."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/fiddler-ai.md",
+      "reason": "Replaced the AI Industry Reviews score with PeerSpot's independent user reviews (7 reviews, 4.1/5) on guardrails, and added TechCrunch's report on the CrowdStrike acquisition agreement to Resources/Buzz."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/laminar.md",
+      "reason": "Replaced the AI Industry Reviews score with cracked.cv's independent analysis of the launch, Apache-2.0 licence and $30/month hosted pricing; removed the unsupported OpenHands usage claim and kept Browser Use/Stagehand from the README."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/provael.md",
+      "reason": "Relabeled the OECD.AI record as a third-party catalogue record rather than an independent review, added it to Resources, and aligned the Buzz text with the sources actually used."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/roark.md",
+      "reason": "Replaced the Stork vendor comparison with RuntimeWire's independent Startup Spotlight on Roark's simulation-to-regression QA; updated Buzz to remove the false 'no independent third-party review' line."
+    },
+    {
+      "file": "content/tools/model-layer/deepseek-api.md",
+      "reason": "Replaced the APIbenchmarks automated score with Artificial Analysis's DeepSeek provider page, which reports measured intelligence, speed and blended prices ($0.18-$0.69 per 1M tokens); updated Buzz/Resources."
+    },
+    {
+      "file": "content/tools/model-layer/novita-ai.md",
+      "reason": "Updated Resources and Buzz to cite Artificial Analysis's measured Novita provider data instead of saying no independent benchmark exists."
+    },
+    {
+      "file": "content/tools/model-layer/weights-biases.md",
+      "reason": "Replaced the affiliate AI-drafted Review Galore page with ToolSpotter's review and hands-on notes; corrected the false hosted-only claims, self_hostable=false, generic pricing fields and stale footer, and documented self-managed deployment."
+    },
+    {
+      "file": "content/tools/orchestration/awesome-llm-agents.md",
+      "reason": "Replaced stale 'no third-party buzz sources' boilerplate with the Noureddine Ramdi overview already cited in the note and added it to Resources."
+    },
+    {
+      "file": "content/tools/orchestration/mcp-toolbox.md",
+      "reason": "Tightened the note so heise online is cited for MCP Toolbox and Java SDK 1.0 only, separated the read-only role advice, and replaced stale Buzz boilerplate with the heise report and official docs."
+    },
+    {
+      "file": "content/tools/orchestration/pageindex-tool.md",
+      "reason": "Replaced stale 'no third-party buzz sources' boilerplate with the verified gsantana.dev FinanceBench benchmark results (87.0% vs 80.4%, about 40x cost, not statistically significant) and added it to Resources."
+    },
+    {
+      "file": "content/tools/orchestration/tray-ai.md",
+      "reason": "Replaced the DBotMaker scorecard with Idevnews's independent trade interview covering Tray's enterprise MCP gateway, composite/connector tools and Tray Guardian; updated Resources/Buzz."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/lorax.md",
+      "reason": "Replaced the PromptQuorum directory review with Slav Dubrov's independent updated serving guide; confirmed the repository 404, recorded last release v0.12.1, and set the invalid website value in github_url to null."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 23 entries in this slice against official repos/docs and independent sources. All 23 notes pass the slice checker (0 failing); all notes are within 380 characters. Verified live: every new or changed source returned HTTP 200 (PeerSpot, TechCrunch, SiliconANGLE, RuntimeWire, LinuxSecurity, cracked.cv, Sander Gansen, ToolSpotter, Artificial Analysis DeepSeek, Idevnews, Slav Dubrov, heise, gsantana.dev, OECD.AI, ramdi.fr). Weak-source patterns fixed: AI-drafted scorecard/review sites (AI Industry Reviews, Review Galore, DBotMaker, APIbenchmarks, Dreaming Press), an automated public-surface checklist (Hlido), a vendor comparison (Stork), a directory article (PromptQuorum), unlinked/contradictory 'no independent source' body text, stale pricing/self-hosting claims for W&B, and an invalid github_url for the removed LoRAX repo. Kept verified sources: CNBC (Scale AI), InfoWorld (Prompty), LanceTek (Headroom), heise online (MCP Toolbox), gsantana.dev (PageIndex), AI Sandbox Bench (Beam), PyShine (Xinference), Reviews Now (Dust), Used & Tested (Railway), Geekflare (ToolHive), and Artificial Analysis (Novita). Other slice validators (taxonomy, structure) pass; editorial --all had no findings for this slice's files."
+}

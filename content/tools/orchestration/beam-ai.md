@@ -50,7 +50,7 @@ avoid_when:
   - "You need an open-source engine or a purely usage-based price with granular per-token billing"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: beam.ai pricing and docs.beam.ai concepts/flow setup (Free 20 tasks/mo, Pro $50/mo 200 tasks, Scale $3,990/mo). Independent: The AI Agent Index review (https://theaiagentindex.com/agents/beam-ai) scores 3.9/5 and notes few public reviews. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: beam.ai pricing and docs.beam.ai concepts/flow setup (Free 20 tasks/mo, Pro $50/mo 200 tasks, Scale $3,990/mo). Independent: connect-professional.de (https://www.connect-professional.de/software-services/portraet-beam-ai-erst-prozesse-dann-ki-agenten-405193.html) covered Beam AI's agent platform and enterprise customers. No hands-on run."
 buzz_sources: []
 ---
 
@@ -112,7 +112,7 @@ Use deterministic integration nodes for system writes and LLM nodes for document
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Product and pricing claims come from Beam AI's website and documentation read on that date; self-learning and evaluation behaviour were not tested on a live workspace.
+connect-professional.de profiled Beam AI's process-first agent platform and enterprise customers on 2026-08-19 ([connect-professional](https://www.connect-professional.de/software-services/portraet-beam-ai-erst-prozesse-dann-ki-agenten-405193.html)). Product and pricing claims otherwise come from Beam AI's website and documentation read on 2026-12-26; self-learning and evaluation behaviour were not tested on a live workspace.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

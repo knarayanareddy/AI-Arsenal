@@ -68,7 +68,7 @@ The library hides hardware layout complexities by implementing opaque tensor mem
 
 ## Getting Started
 
-oneDNN is developed at https://github.com/uxlfoundation/oneDNN. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is cpp; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Model Layer tooling.
+oneDNN is developed at https://github.com/uxlfoundation/oneDNN No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is cpp; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Model Layer tooling.
 
 
 ## Use Cases
@@ -110,4 +110,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-oneDNN has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-10 and last reviewed 2026-11-10; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Hassan Dahroug's June 2026 AVX2 INT8 benchmark used oneDNN as its reference kernel, came within 2% at large matrix sizes, and reported that oneDNN failed strict INT32 edge cases on that hardware. The repository had 4.1k GitHub stars (ungh.cc, 2026-12-27). No hands-on test was run for this entry.

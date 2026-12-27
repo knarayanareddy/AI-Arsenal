@@ -29,7 +29,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked OWASP LLM01 Prompt Injection (https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and OWASP AI Agent Security guidance; confirm least privilege, egress control, and resource limits. Community-reported limitation confirmed; no named incident."
+enrichment_notes: "Reviewed 2026-12-26. OWASP LLM01 (https://genai.owasp.org/llmrisk/llm01-prompt-injection/) calls for least-privilege access; OWASP AI Agent Security Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) calls for least-privilege sandboxes, per-tool quotas and timeouts, and egress policy. No named incident confirmed."
 ---
 
 ## What & Why

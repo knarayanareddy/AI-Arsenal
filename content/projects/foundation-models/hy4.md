@@ -42,7 +42,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Tencent-Hunyuan/HY4 README (770B total/49B active, 1M context). Independent: Artificial Analysis (https://artificialanalysis.ai/models/tencent-hy4) scored Intelligence Index 32; Signal65 PINNACLE reports 280/280 agent jobs. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: HY4 README (770B total/49B active, 1M context). Independent: Artificial Analysis Intelligence Index 32 and Signal65 PINNACLE 280/280 agent jobs (https://pinnacle.signal65.com/articles/tencent-hy4-on-signal65-pinnacle-agentic-benchmark-top-of-the-open-weights-field-with-a-bill-to-match). No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
@@ -103,7 +103,7 @@ Start a Hy4 server with the README's vLLM or SGLang instructions first, then poi
 
 - The 770B-A49B footprint requires a multi-GPU serving cluster; this is not a single-GPU model even with FP8.
 - The Tencent Hy License 1.0 is derived from Apache-2.0 but adds commercial terms for large Model-as-a-Service businesses in Section 10, so legal review is required before offering Hy4 as a hosted service.
-- The repository had about 100 GitHub stars at review time and the README's benchmark appendix is author-reported; independent production evidence for this release was not identified as of 2026-12-26.
+- The repository had about 100 GitHub stars at review time and the README's benchmark appendix is author-reported; independent production deployment reports for this release were not identified as of 2026-12-26.
 
 ## Relation to the Arsenal
 

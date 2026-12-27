@@ -29,7 +29,7 @@ added_date: "2026-07-07"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against Hamel Husain's evals guide (https://hamel.dev/blog/posts/evals/) and fast.ai validation-set guide (https://www.fast.ai/posts/2017-11-13-validation-sets.html). Both confirm separating a holdout from iterative dev data; status stays community-reported (no hands-on test)."
+enrichment_notes: "Reviewed 2026-12-26 against Hamel Husain's evals FAQ (https://hamel.dev/blog/posts/evals-faq/how-do-i-know-if-i-can-trust-my-automated-eval.html) and fast.ai's validation-set guide (https://www.fast.ai/posts/2017-11-13-validation-sets.html). Both confirm keeping a test or validation set separate from iterative development data; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

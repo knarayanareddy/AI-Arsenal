@@ -26,7 +26,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI prompt-caching guide (prefix matching, static-before-dynamic, breakpoints). Independent: Anthropic prompt caching docs https://platform.claude.com/docs/en/build-with-claude/prompt-caching confirm stable-prefix ordering and cache breakpoints. No hands-on provider test."
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI prompt-caching guide (prefix matching, static-before-dynamic, breakpoints). Independent: Dong Dai black-box measurements of OpenAI/Anthropic/DeepSeek caches confirm stable prefix first and cache breakpoints (https://daidong.github.io/blog/black-box-llm-serving-caches). No hands-on provider test."
 ---
 
 ## What & Why
@@ -72,4 +72,4 @@ Place cache breakpoints after the stable blocks if your provider requires explic
 
 ## Verification
 
-Send two requests with the same policy block and a different final question, then inspect usage data for cached input tokens on the second call. Move a dynamic timestamp to the top and confirm the next call loses its cache hit. Community-reported ordering pattern based on provider caching documentation; no billing measurement was run.
+Send two requests with the same policy block and a different final question, then inspect usage data for cached input tokens on the second call. Move a dynamic timestamp to the top and confirm the next call loses its cache hit. Community-reported ordering pattern based on provider caching documentation and independent black-box measurements; no billing measurement was run.

@@ -7,7 +7,7 @@ job:
 description: ZenML is an open-source, extensible MLOps framework that decouples machine learning workflow code from underlying execution infrastructure, data stores, and tr…
 url: https://github.com/zenml-io/zenml
 cost_model: freemium
-pricing_detail: Core framework is Apache 2.0 open-source; ZenML Cloud provides managed control plane, RBAC, single sign-on, and hosted artifact lineage.
+pricing_detail: Core framework is Apache 2.0 open-source; ZenML Pro adds a managed control plane, Model Control Plane, multi-workspace setup, RBAC, and SSO.
 tags:
   - orchestration
 maturity: production
@@ -35,7 +35,7 @@ alternatives: [mlflow, weights-biases]
 github_url: https://github.com/zenml-io/zenml
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official github.com/zenml-io/zenml checked: Apache-2.0 Python ML pipeline framework with portable stacks for local, Kubernetes, Airflow, Kubeflow, Vertex AI and SageMaker. Independent: EuropeanStack (2026-08) https://europeanstack.com/software/zenml confirms portability; the visual Model Control Plane, RBAC and multi-user workspaces are paid."
+enrichment_notes: "Reviewed 2026-12-26. Official https://github.com/zenml-io/zenml and https://zenml.io/pricing checked: Apache-2.0 Python pipeline framework with portable stacks; Model Control Plane, multi-workspace setup, RBAC and SSO are paid. Independent: EuropeanStack (2026-08; https://europeanstack.com/software/zenml) reviews portability. No hands-on run."
 ---
 
 ## Overview
@@ -70,7 +70,7 @@ Beyond traditional ML pipelines, ZenML extends its paradigm to GenAI and Agentic
 
 ## Getting Started
 
-ZenML is developed at https://github.com/zenml-io/zenml. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+ZenML is developed at https://github.com/zenml-io/zenml No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -112,4 +112,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-ZenML has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-20 and last reviewed 2026-11-20; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+ZenML has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-20 and last reviewed 2026-12-26; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.

@@ -36,7 +36,7 @@ avoid_when:
   - "Nodes are untrusted third parties, which turns a peer mesh into an adversarial input problem"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: github.com/Mesh-LLM/mesh-llm docs. Independent: AIFoss Mesh LLM review (https://aifoss.dev/blog/mesh-llm-iroh-p2p-distributed-inference-guide-2026) confirms iroh P2P pooling of mixed GPUs and notes experimental, no-SLA status. No hands-on benchmark."
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/Mesh-LLM/mesh-llm docs. Independent: Wavect review (https://wavect.io/blog/mesh-llm-distributed-inference-multiple-computers) covers iroh QUIC, mixed-hardware layer splitting and experimental status; pools capacity, not speed. No hands-on benchmark."
 buzz_sources: []
 ---
 
@@ -104,4 +104,4 @@ Confine a mesh to one broadcast domain or a private network with low, predictabl
 
 ## Buzz & Reception
 
-Interest is concentrated in decentralised-inference circles; AIFoss's independent review covers two-node setup and notes the experimental status, while public-mesh performance claims remain hard to verify. The measurement that decides fitness is split-node token latency on your own network.
+Wavect's Nov 2026 review covers Mesh-LLM v0.79: iroh QUIC transport, layer splitting across mixed hardware, and the limits of pooling capacity rather than speed. Public-mesh performance claims remain hard to verify; the measurement that decides fitness is split-node token latency on your own network.

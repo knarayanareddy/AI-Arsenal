@@ -44,7 +44,7 @@ verdict: recommended
 verdict_rationale: Useful option for vector-search workflows when it matches your stack and cost constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked official site/pricing and independent Dear Tech review (https://dear-tech.com/review-pinecone.html). Confirms managed serverless vector search, metadata filtering, free tier limits and paid minimums; review documents setup simplicity and cost-predictability caveats."
+enrichment_notes: "Reviewed 2026-12-26. Checked official site/pricing and independent Dear Tech free-tier review (https://dear-tech.com/review-pinecone.html), a five-month hands-on test: 748 files and 2,367 vectors within the 2 GB / 1M read-unit free limit, with tagging and cost-predictability caveats. No hands-on run here."
 ---
 
 ## Overview
@@ -105,8 +105,8 @@ The pipeline is fetch to parse to normalise, and each stage drops information; t
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+A five-month free-tier test by [Dear Tech](https://dear-tech.com/review-pinecone.html) kept 748 files and 2,367 vectors within 2 GB of storage and used 489 of 1,000,000 monthly read units; it rates the service 4.0/5 and flags cost predictability as the main caution.
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26 by @repo-maintainer*
 

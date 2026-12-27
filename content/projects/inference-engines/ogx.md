@@ -113,4 +113,4 @@ OGX is the provider-agnostic server layer above engines such as [vLLM](./vllm.md
 - [From Llama Stack to OGX announcement](https://ogx-ai.github.io/blog/from-llama-stack-to-ogx)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer; source documents fetched 2026-12-26.*

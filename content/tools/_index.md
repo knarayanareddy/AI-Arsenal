@@ -6,15 +6,15 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [by cost](./by-cost/) | 5 entries | 2026-12-26 |
-| [by job](./by-job/) | 14 entries | 2026-12-26 |
-| [by stack](./by-stack/) | 9 entries | 2026-12-26 |
-| [data ingestion](./data-ingestion/) | 65 entries | 2026-12-26 |
-| [dx and tooling](./dx-and-tooling/) | 86 entries | 2026-12-26 |
-| [evaluation and observability](./evaluation-and-observability/) | 61 entries | 2026-12-26 |
-| [model layer](./model-layer/) | 52 entries | 2026-12-26 |
-| [orchestration](./orchestration/) | 104 entries | 2026-12-26 |
-| [serving and deployment](./serving-and-deployment/) | 91 entries | 2026-12-26 |
+| [by cost](./by-cost/) | 5 entries | 2026-12-27 |
+| [by job](./by-job/) | 14 entries | 2026-12-27 |
+| [by stack](./by-stack/) | 9 entries | 2026-12-27 |
+| [data ingestion](./data-ingestion/) | 65 entries | 2026-12-27 |
+| [dx and tooling](./dx-and-tooling/) | 86 entries | 2026-12-27 |
+| [evaluation and observability](./evaluation-and-observability/) | 61 entries | 2026-12-27 |
+| [model layer](./model-layer/) | 52 entries | 2026-12-27 |
+| [orchestration](./orchestration/) | 104 entries | 2026-12-27 |
+| [serving and deployment](./serving-and-deployment/) | 91 entries | 2026-12-27 |
 
 ## Recently Added
 
@@ -51,7 +51,7 @@ _No star-tracked entries yet._
 - [AgentOps](./evaluation-and-observability/agentops.md) — Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
 - [Agents-Anywhere](./orchestration/agents-anywhere.md) — Cross-device workbench for driving and monitoring agents on remote machines over ACP
 - [Agno](./orchestration/agno.md) — Python SDK plus AgentOS runtime for building, serving and operating self-hosted agent platforms
-- [AGNT.Hub](./orchestration/agnt-hub.md) — Build and manage secure, private AI agents with custom skills and policies
+- [AGNT.Hub](./orchestration/agnt-hub.md) — Hosted platform for private cloud AI agents with installable skills, isolated VMs and approval queues
 - [AI Engineering From Scratch](./dx-and-tooling/ai-engineering-from-scratch.md) — Dependency-light implementations of transformers, agent loops, RAG and MCP servers written to be read and run
 - [Envoy AI Gateway](./serving-and-deployment/ai-gateway.md) — Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally
 - [AI Infra Guard](./evaluation-and-observability/ai-infra-guard.md) — Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product
@@ -387,7 +387,7 @@ _No star-tracked entries yet._
 - [ProofAgent](./evaluation-and-observability/proofagent.md) — Agent guardrails and multi-turn adversarial evaluation platform with an open-source testing harness
 - [Prototyping Tools](./by-job/prototyping.md) — Curated tools for prototyping workflows in AI engineering
 - [Provael](./evaluation-and-observability/provael.md) — Open-source red-team CLI with paid independent assessments for AI policy and embodied-agent safety
-- [Puppeteer](./data-ingestion/puppeteer.md) — Node.js browser automation library for Chrome and Chromium workflows
+- [Puppeteer](./data-ingestion/puppeteer.md) — Node.js browser automation library for Chrome, Chromium and Firefox workflows
 - [Pydantic AI](./orchestration/pydantic-ai-tool.md) — Typed Python AI SDK with an agent loop, dependency injection, model swapping by string id, and a harness for long-running work
 - [PyRIT](./evaluation-and-observability/pyrit.md) — Microsoft's Python Risk Identification Toolkit for red-teaming generative AI systems, born from its AI Red Team
 - [PyTorch Lightning](./model-layer/pytorch-lightning.md) — The organize-don't-abstract PyTorch training framework — LightningModule structures your code while the Trainer owns distribution and checkpointing

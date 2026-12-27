@@ -21,7 +21,7 @@ practical_applicability: high
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 4031
+citation_count_approx: 4041
 
 tldr: "Framed context-window management as an OS problem: the LLM manages its own memory hierarchy via self-editing function calls, paging information between in-context 'main memory' and external storage — the founding pattern of agent memory systems"
 key_contribution: "Virtual context management — an LLM given tools to edit its own core memory, page conversation history to external storage, and retrieve on demand, with interrupts and self-directed control flow — establishing the agentic-memory design pattern that products (Letta, and memory layers generally) industrialized"
@@ -39,7 +39,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: arXiv:2310.08560 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W4387636003 reports 4,031 citations. Confirmed OS-inspired memory-tier design and the Letta code lineage; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2310.08560 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W4387636003 reports 4,041 citations. Confirmed OS-inspired memory-tier design and the Letta code lineage; no hands-on run."
 ---
 
 ## Overview

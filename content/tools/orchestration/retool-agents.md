@@ -50,7 +50,7 @@ avoid_when:
   - "You want an open-source agent runtime or a simple consumer-style automation builder without enterprise seat and resource complexity"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: retool.com/agents, pricing and docs; Agents public beta, $50 free usage and up to 20 free hours/mo then hourly. Independent: Agent Finder review (https://agent-finder.co/reviews/retool-agents) rated 8/10 for Retool shops and noted the pay-per-hour model. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official retool.com/agents, pricing and docs checked: Agents public beta; $50 free usage and up to 20 free hours/mo, then hourly. Independent: Online Tooling case study (https://www.onlinetooling.com/blog/retool-ai-agents-in-production) deployed a Retool AI Agent in a live client app and reports production caveats. No hands-on run."
 buzz_sources: []
 ---
 
@@ -113,7 +113,7 @@ Wrap existing Retool apps and queries as agent tools and keep permission checks 
 
 ## Buzz & Reception
 
-Independent review: [Agent Finder](https://agent-finder.co/reviews/retool-agents). Product status, feature and billing facts come from Retool's documentation and pricing page read on that date; no agent was run on a Retool account.
+Independent review: [Online Tooling](https://www.onlinetooling.com/blog/retool-ai-agents-in-production), a client deployment case study. Product status, feature and billing facts come from Retool's documentation and pricing page read on that date; no agent was run on a Retool account here.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

@@ -26,7 +26,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: LangSmith prompt management docs (https://docs.langchain.com/langsmith/manage-prompts). Independent: Output prompt-versioning guide (https://output.ai/blog/what-is-prompt-versioning) confirms versioned prompts need diffs, review, model and parameter metadata, test promotion and rollback; log model version too."
+enrichment_notes: "Reviewed 2026-12-26. LangSmith prompt management docs (https://docs.langchain.com/langsmith/manage-prompts) show commit history, diffs, tags, environments and rollback. Independent: SPEAR (arXiv:2508.05012, https://arxiv.org/abs/2508.05012) treats prompts as versioned structured artifacts with version history and provenance metadata."
 ---
 
 ## What & Why

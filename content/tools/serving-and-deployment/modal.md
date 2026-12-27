@@ -52,7 +52,7 @@ verdict: recommended
 verdict_rationale: Useful option for deployment, production-serving workflows when it matches your stack and cost constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: modal.com docs and pricing. Independent: Latent Space interview with CEO Erik Bernhardsson, 2026-10-22 (https://latent.space/p/modal-d), confirms per-second elastic GPU compute and sandbox growth; order of magnitude growth and Series D reported."
+enrichment_notes: "Reviewed 2026-12-26. Official: modal.com docs and pricing. Independent Latent Space interview with CEO Erik Bernhardsson (2026-10-22; https://latent.space/p/modal-d) confirms elastic GPU compute and sandbox growth; reports nearly 3B sandboxes, a $750M Series D at $16B and $1B annualized run rate."
 ---
 
 ## Overview

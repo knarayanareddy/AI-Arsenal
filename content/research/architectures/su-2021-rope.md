@@ -40,7 +40,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2104.09864, official code github.com/ZhuiyiTechnology/roformer, and Hugging Face Papers https://huggingface.co/papers/2104.09864 (title, year, code link match). Reproduction status remains reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2104.09864, official code github.com/ZhuiyiTechnology/roformer, and independent OpenAlex record https://openalex.org/W4388979610 (matching title; Neurocomputing 2023; 9,061 citations). Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview
@@ -89,4 +89,4 @@ Builds directly on `vaswani-2017-attention` (foundational/), replacing its sinus
 - [Code](https://github.com/ZhuiyiTechnology/roformer)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline; metadata checked via arXiv and OpenAlex.*

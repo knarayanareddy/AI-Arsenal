@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 1500
+citation_count_approx: 3801
 
 tldr: "SWE-bench: 2,294 real GitHub issues from 12 Python repos, graded by running the repos' own tests against model-generated patches — the benchmark that replaced toy coding problems and became the scoreboard of the coding-agent era"
 key_contribution: "Built the first execution-graded benchmark of real-world software engineering — resolve an actual issue in a full repository, judged by the project's real test suite — exposing how far models were from practical SWE (sub-2% at release) and defining the metric coding agents now compete on"
@@ -36,7 +36,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: arXiv:2310.06770 abstract checked via arXiv API and SWE-bench/SWE-bench repo is live. Independent OpenAlex record https://openalex.org/W4387561453 reports 3,795 citations. Confirmed execution-graded real-issue benchmark scope; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2310.06770 abstract checked via arXiv API and SWE-bench/SWE-bench repo is live. Independent OpenAlex record https://openalex.org/W4387561453 reports 3,801 citations. Confirmed execution-graded real-issue benchmark scope; no hands-on run."
 ---
 
 ## Overview

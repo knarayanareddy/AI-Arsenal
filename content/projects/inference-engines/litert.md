@@ -114,4 +114,4 @@ LiteRT is the Google edge-runtime option beside [ExecuTorch](./executorch.md), [
 - [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer; source documents fetched 2026-12-26.*

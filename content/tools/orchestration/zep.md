@@ -32,7 +32,7 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official github.com/getzep/zep and help.getzep.com checked: repo holds Zep Cloud examples, integrations, zep-ingest and benchmark harnesses; OSS engine is Graphiti. Independent: Agent Systems (2026-10-17) https://agentsystems.blog/zep-review tested Zep Cloud temporal memory; notes vendor-run benchmarks and ingestion latency. Community Edition is deprecated."
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/getzep/zep and help.getzep.com checked: Zep Cloud examples, integrations and benchmark harnesses; OSS engine is Graphiti. Independent: Agent Systems (https://agentsystems.blog/zep-review) tested Graphiti after failing to create a hosted account; notes a $125 first paid plan and slow ingestion. Community Edition is deprecated."
 ---
 
 ## Overview

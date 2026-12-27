@@ -70,7 +70,7 @@ The collected metrics span critical hardware vectors including GPU compute utili
 
 ## Getting Started
 
-nvidia_gpu_exporter is developed at https://github.com/utkuozdemir/nvidia_gpu_exporter. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is go; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Evaluation & Observability tooling.
+nvidia_gpu_exporter is developed at https://github.com/utkuozdemir/nvidia_gpu_exporter No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is go; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Evaluation & Observability tooling.
 
 
 ## Use Cases
@@ -90,7 +90,7 @@ Lightweight, robust Go binary for exposing low-level NVIDIA GPU metrics to Prome
 
 ## Limitations / When NOT to Use
 
-Lacks Advanced Profiling & MIG Features: Does not natively support fine-grained NVIDIA DCGM features such as Multi-Instance GPU (MIG) slice-level profiling, enterprise health checks, or advanced hardware diagnostic suites.
+Narrower than DCGM: It does not include DCGM's profiling tools or enterprise hardware diagnostics, though it exposes per-process GPU usage and, on the native NVML backend, per-MIG-instance and per-vGPU metrics.
 
 NVML Dynamic Linking Overheads: When compiled with Cgo for NVML mode, host glibc and driver library path alignment is required, which can lead to runtime startup failures if libnvidia-ml.so is not correctly mounted into the container.
 
@@ -112,4 +112,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-nvidia_gpu_exporter has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-27 and last reviewed 2026-11-27; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+[Big Iron's independent guide](https://www.bigiron.cc/guides/monitoring-a-gpu-inference-box-vram-temperature-throttling-and-latency-in-prometheus) used nvidia_gpu_exporter 1.9.0 with Prometheus and promtool-tested alerts on a two-GPU homelab box. The maintainer describes the project as a spare-time side project that may take a long time to answer issues or pull requests.

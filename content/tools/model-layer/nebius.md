@@ -132,7 +132,7 @@ The free allowance is only a $1 trial credit for 30 days, and billing setup requ
 
 ## Buzz & Reception
 
-No independent third-party benchmark was verified in this pass. The official product page, model catalog, quickstart, and billing docs supplied the model counts, trial credit, batch rule, and code example above. No API call was made for this entry.
+Artificial Analysis's Nebius provider page lists measured models, speed and price; no hands-on API call was made for this entry. The official product page, model catalog, quickstart, and billing docs supplied the model counts, trial credit, batch rule, and code example above.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

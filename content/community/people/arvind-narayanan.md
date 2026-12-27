@@ -16,7 +16,7 @@ added_by: maintainer
 last_reviewed: '2026-12-26'
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: cs.princeton.edu/~arvindn and bio. Independent: Quanta Magazine Q&A (https://www.quantamagazine.org/he-protects-privacy-and-ai-fairness-with-statistics-20230310) and Interconnects interview (https://www.interconnects.ai/p/interviewing-arvind-narayanan) confirm Princeton professor, CITP director and AI Snake Oil author."
+enrichment_notes: "Reviewed 2026-12-26. Official: cs.princeton.edu/~arvindn. Independent: Quanta Q&A (https://www.quantamagazine.org/he-protects-privacy-and-ai-fairness-with-statistics-20230310) confirms his Princeton professorship and privacy/fairness research; Interconnects interview (https://www.interconnects.ai/p/interviewing-arvind-narayanan) confirms Princeton CS professor, CITP director and AI Snake Oil co-author."
 ---
 
 ## Overview
@@ -38,6 +38,7 @@ Useful as a corrective when you are making decisions off benchmark and vendor nu
 
 ## Resources
 
-- [Applied ML — essays and papers](https://www.cs.princeton.edu/~arvindn/)
-- [Interconnected AI](https://www.interconnected.ai/)
+- [Personal profile — Princeton](https://www.cs.princeton.edu/~arvindn/)
+- [AI Snake Oil](https://www.aisnakeoil.com/)
+- [Interconnects interview](https://www.interconnects.ai/p/interviewing-arvind-narayanan)
 

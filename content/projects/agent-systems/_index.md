@@ -125,7 +125,7 @@ Before selecting an agent system:
 - [Memvid](./memvid.md) — Single-file memory layer for agents that packs content, embeddings and search structure into an append-only sequence of Smart Frames
 - [mini-swe-agent](./mini-swe-agent.md) — Deliberately minimal software-engineering agent: bash as the only tool, linear message history, stateless action execution
 - [Mistral Vibe](./mistral-vibe.md) — Mistral's open-source terminal coding agent with subagent delegation, a trust-folder model and MCP support
-- [ml-intern](./ml-intern.md) — Retired Hugging Face agent that researched, wrote and shipped ML code, now archived with its CLI and hosted app shut down
+- [ml-intern](./ml-intern.md) — Retired Hugging Face agent that researched, wrote and shipped ML code, now archived and moved to the HuggingChat repo
 - [Mobile-Agent](./mobileagent.md) — Alibaba Tongyi Lab's GUI agent family pairing Mobile-Agent orchestration with GUI-Owl vision-language models
 - [MobileRun](./mobilerun.md) — Open-source mobile agent framework and MCP server that lets AI agents operate Android and iOS phones from plain-language goals
 - [nanobot](./nanobot.md) — Lightweight self-hosted Python agent runtime with WebUI, chat channels, MCP tools, memory and an OpenAI-compatible API in one small core

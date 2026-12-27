@@ -42,7 +42,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [lmarena, mt-bench, alpacaeval]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against eqbench.com, EQ-Bench 4 repository and BenchLM independent profile (https://benchlm.ai/benchmarks/eqbench4). Current board is EQ-Bench 4 while about page still describes version 3; counts and judge settings from official site/repo. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26 against eqbench.com, EQ-Bench 4 repository and BenchLeader independent profile (https://benchleader.com/benchmarks/eqbench4). BenchLeader confirms 120 personas, 16-turn chats and the rotated three-judge panel; official repo agrees. No hands-on run."
 tags: [evaluation, benchmark]
 ---
 
@@ -109,7 +109,7 @@ EQ-Bench is the emotional-intelligence benchmark in the catalog. It complements 
 ## Resources
 
 - [EQ-Bench 4 leaderboard](https://eqbench.com/)
-- [BenchLM EQ-Bench 4 profile](https://benchlm.ai/benchmarks/eqbench4)
+- [BenchLeader EQ-Bench 4 profile](https://benchleader.com/benchmarks/eqbench4)
 - [EQ-Bench 4 methodology](https://github.com/EQ-bench/eqbench4/blob/main/README.md)
 - [EQ-Bench 4 repository](https://github.com/EQ-bench/eqbench4)
 - [EQ-Bench 3 legacy leaderboard](https://eqbench.com/eqbench3.html)

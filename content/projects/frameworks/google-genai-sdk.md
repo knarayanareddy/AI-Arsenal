@@ -38,7 +38,7 @@ alternatives: [openai-python-sdk, anthropic-python-sdk]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (4,165 stars, pushed 2026-12-23, Apache-2.0, Python). Independent: Laptop251 guide (https://laptop251.com/google-gen-ai-python-sdk-a-complete-guide) confirms Interactions API preference, legacy generate_content support and multimodal/tool coverage. No live call tested."
+enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (4,165 stars, pushed 2026-12-23, Apache-2.0, Python). Independent: Goldwater.dev hands-on lab (https://goldwater.dev/labs/interactions-api) confirms Interactions is recommended for new projects while generate_content stays supported, and exercises state, function calling and combined tools. No live call tested here."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

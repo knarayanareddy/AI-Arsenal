@@ -119,4 +119,4 @@ The complete platform is commercial, and the company does not publish module pri
 
 ## Buzz & Reception
 
-Vijil's site lists Gartner Cool Vendor 2025, the CB Insights AI 100, an Intellyx 2026 award, and SOC 2 Type II attestation. These are vendor-published credentials; no independent third-party review was fetched for this draft on 2026-12-26.
+Vijil's site lists Gartner Cool Vendor 2025, the CB Insights AI 100, an Intellyx 2026 award, and SOC 2 Type II attestation. These are vendor-published credentials; llmthreat's editorial coverage maps the product to 5 of 10 OWASP LLM Top 10 risks ([llmthreat](https://llmthreat.com/vendors/vijil)).

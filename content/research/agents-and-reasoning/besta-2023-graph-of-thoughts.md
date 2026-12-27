@@ -36,7 +36,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2308.09687 and code https://github.com/spcl/graph-of-thoughts checked. Independent: OpenAlex W4393160302 (https://openalex.org/W4393160302) records 2,711 citations; GoT operations and results claims match. No maintainer run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2308.09687 and code https://github.com/spcl/graph-of-thoughts checked. Independent: OpenAlex W4393160302 (https://openalex.org/W4393160302) records 2,713 citations; GoT operations and results claims match. No maintainer run."
 ---
 
 ## Overview

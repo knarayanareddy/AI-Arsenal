@@ -64,7 +64,7 @@ best_for:
 avoid_if:
   - You need a conventional metrics backend or distributed trace store with no visual artifact workflow.
   - You cannot control sensitive image, sensor, or user-data retention in the viewer and recorded data.
-enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs (Apache-2.0, Rust). Independent: ReviewRamble (https://www.reviewramble.com/github-repos/rerun) confirms multimodal timeline viewer, MCAP/LeRobot ingestion and 0.x API churn. Deployment and data-retention fit remain workload-specific; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs (Apache-2.0, Rust; MCAP and LeRobot ingestion). Independent: SiliconANGLE (https://siliconangle.com/2025/03/20/rerun-gets-17m-build-essential-data-infrastructure-ai-powered-robots-drones-cars) confirms the open-source multimodal data stack and visual debugging for robotics/vision data. No hands-on test."
 ---
 
 ## Overview

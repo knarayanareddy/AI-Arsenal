@@ -155,6 +155,9 @@ Failover strategy sits alongside [Choosing a Serving Stack](./choose-serving-sta
 
 - [LiteLLM](../../tools/serving-and-deployment/litellm.md)
 - [Portkey](../../tools/serving-and-deployment/portkey.md)
+- [AWS Architecture Blog: Exponential Backoff and Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/)
+- [Azure Architecture Center: Retry pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/retry)
+- [LiteLLM routing and fallbacks](https://docs.litellm.ai/docs/routing)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

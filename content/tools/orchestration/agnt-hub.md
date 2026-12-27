@@ -3,15 +3,15 @@ id: agnt-hub
 name: AGNT.Hub
 type: tool
 job: [orchestration, security-and-guardrails]
-description: Build and manage secure, private AI agents with custom skills and policies
-url: "https://github.com/search?q=agnt.hub"
-cost_model: paid
-pricing_detail: Paid plans
+description: "Hosted platform for private cloud AI agents with installable skills, isolated VMs and approval queues"
+url: "https://platform.agnthub.ai"
+cost_model: freemium
+pricing_detail: "Free plan: BYO Anthropic key, Markdown skills and capability MCPs. Pro $19/mo (5 agents, 100 compute-hours, 10 GB storage); Power $79/mo (25 agents, 500 compute-hours, 50 GB storage). Anthropic tokens billed at zero markup."
 tags: [orchestration, security]
 maturity: beta
 stack: [python]
-free_tier: false
-free_tier_limits: null
+free_tier: true
+free_tier_limits: "Free plan: BYO Anthropic key billed at zero markup, all Markdown skills, all capability MCPs where you supply keys, and community Discord support."
 self_hostable: false
 open_source: false
 source_url: null
@@ -26,79 +26,82 @@ reviewed_by: ai-assisted
 phase: orchestration
 audience: [production]
 best_when:
-  - You need centralized policy and skill governance across many internal AI agents in a regulated org
-  - Multiple teams are building agents independently and you need a shared skill/permission registry
+  - "You want an always-on private agent in the cloud with Gmail, Calendar, Sheets, Notion and market-data skills without running servers."
+  - "You want to bring your own Anthropic key and pay zero markup, with sensitive actions gated by an approval queue."
 avoid_when:
-  - You are a solo developer or small team building a single agent
-  - You need an open-source, self-hostable option for compliance reasons
+  - "You require email/password or SSO sign-in, because the platform uses wallet-only SIWE authentication and a crypto wallet."
+  - "You need a self-hosted or open-source agent platform, or models other than Anthropic Claude."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: agnt.hub product site and pricing. Independent: Toolradar profile (https://toolradar.com/tools/agnt-hub) re-read pricing/plans and notes no review-site ratings; Complete AI Training (https://completeaitraining.com/ai-tools/agnthub) reviews hosted isolated agents. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: platform.agnthub.ai product, skills and safety pages (private cloud agents, skills, isolated Fly Machines, BYO Anthropic key, approval queue). Independent: Toolradar profile (https://toolradar.com/tools/agnt-hub) lists Free, Pro $19/mo and Power $79/mo plans, prices checked 2026-12-20. No hands-on test."
 verdict: watching
-verdict_rationale: Private agent platform; compare against on-prem agent frameworks
+verdict_rationale: "Wallet-only private cloud agents with skills and approval queues suit crypto and personal research; wallet authentication, Anthropic-only BYO keys and early maturity limit wider use."
 status: active
-buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a orchestration tool"}]
+buzz_sources: []
 ---
 
 ## Overview
 
-A platform for centrally governing AI agents across a team or company: defining what skills/tools an agent may use, enforcing policy, and tracking which agents are deployed where.
+AGNT.Hub is a hosted platform for creating private, always-on AI agents in the cloud. Users sign in with a crypto wallet (SIWE), bring their own Anthropic API key, pick a Claude model, and the platform provisions an isolated Fly Machine with its own filesystem, network egress allowlist and approval queue. Agents can install composable skills: procedural Markdown skills and capability MCP tools such as Gmail, Google Calendar, Google Sheets, Notion and crypto market data.
 
 ## Why It's in the Arsenal
 
-The entry exists because AGNT.Hub is a build and manage secure, private AI agents with custom skills and policies. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than evidence of uniqueness. It is marked beta, so pin the interface rather than tracking it.
+Most hosted agent builders put many users in a shared multi-tenant workspace and bill a markup on model tokens. AGNT.Hub takes a different route: one isolated machine per agent, bring-your-own-key billing, and composable skills that mix read/write SaaS tools with crypto market data. It is a useful reference for private agent isolation and approval-queue design, even though its wallet-only onboarding narrows the audience.
 
 ## Key Features
 
-- Centralized skill/permission registry for agents
-- Policy enforcement across multiple deployed agents
-- Audit visibility into agent capabilities org-wide
+- Per-agent isolated Fly Machines with a separate filesystem and network egress allowlist.
+- Wallet-only SIWE sign-in with no email, password or KYC; the Anthropic key is encrypted with envelope KMS.
+- Bring-your-own Anthropic key billed at zero markup, with a choice of Claude model.
+- Composable skills: Markdown procedures and MCP capabilities for Gmail, Calendar, Sheets, Notion and market data.
+- Approval queue for sensitive actions and an append-only audit log.
 
 ## Architecture / How It Works
 
-Acts as a control plane that sits in front of individually deployed agents, mediating which skills/tools each agent is allowed to invoke based on configured policy.
+The platform provisions a dedicated Fly Machine for each agent. Skills installed on that agent define its reasoning procedures (Markdown) or tool access (MCP); per-skill OAuth scopes and egress rules limit what each connector can reach. Sensitive tool calls pause on an approval queue before execution. Model calls go to Anthropic using the user's own key, encrypted with AWS KMS. Pricing covers platform resources such as concurrent agents, compute-hours and persistent storage, while Anthropic bills the user directly for tokens.
 
 ## Getting Started
 
-```bash
-# Open the project page and follow the documented onboarding.
-# https://github.com/search?q=agnt.hub
-```
+Connect a crypto wallet at `platform.agnthub.ai` and sign one SIWE message. Create an agent, pick a Claude model, and add skills such as Gmail or Google Calendar. Install a procedure skill when you want a structured workflow, then test a read-only task before allowing skills that send or write data.
 
 ## Use Cases
 
-1. **What it does in a system**: AGNT.Hub sits on the orchestration, security-and-guardrails leg of the pipeline, so the work is deciding its timeout, retry and degraded-mode behaviour and putting it behind an interface that lets you replace it without a rewrite.
-2. **Knowing when it has failed you**: the failure mode to test for is degraded rather than absent, since AGNT.Hub is most likely to be slow or rate-limited in production rather than simply gone.
-3. **Deciding at all**: nothing is catalogued against AGNT.Hub here, so the honest first step is confirming the orchestration, security-and-guardrails job needs a dedicated tool rather than the simpler approach you already have.
+- Crypto research and market monitoring with market-data skills and Sheets or Notion notes.
+- A personal always-on assistant for Gmail, Calendar and Notion tasks behind approval gates.
+- Small teams that want bring-your-own Anthropic keys and isolated agents instead of a shared chat workspace.
+- Builders who want to publish procedural or MCP skills for other users to install.
 
 ## Strengths
 
-- What AGNT.Hub gives you that its headline description does not: acts as a control plane that sits in front of individually deployed agents, mediating which skills/tools each agent is allowed to invoke based on configured policy, which is the part to check against your own pipeline before trusting the feature list.
-- No direct sibling is catalogued for AGNT.Hub in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.
-- AGNT.Hub is a service call, so its failure surface is timeouts, quotas and key expiry rather than anything you can patch.
-- Marked beta, so AGNT.Hub's interface may still move; pin the version you build against rather than tracking latest.
+- Per-agent VM isolation and egress allowlists limit the blast radius of a bad tool call.
+- Bring-your-own Anthropic key avoids token markup.
+- The approval queue and audit log give explicit control over sensitive actions.
+- Skills compose on one agent, so it can cross-reference a Sheet, a market price and an email draft in one session.
 
 ## Limitations / When NOT to Use
 
-- Depending on AGNT.Hub means depending on someone else's availability and pricing, and the exit cost rises with how deeply it is wired into your call sites.
-- AGNT.Hub's billing makes your workload an input: retries, verbose prompts and agent loops multiply spend quietly, so the metering point decides which optimisations are worth building.
-- AGNT.Hub is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.
+- Wallet-only authentication and crypto-wallet UX exclude teams that need email or SSO sign-in.
+- Agents are tied to Anthropic models and the user's own Anthropic key.
+- The product is early-stage, with a small independent review base; no hands-on test was run here.
+- It is hosted only. Pro and Power plans meter platform resources, with Anthropic token spend billed separately.
 
 ## Integration Patterns
 
-- *Wiring*: adopt AGNT.Hub as a Python dependency or sidecar service against the `orchestration, security-and-guardrails` job.  For an agent or workflow integration, keep the call behind a thin adapter so a provider or model swap is a configuration change rather than a refactor of every call site.
-- *Alternatives*: no direct sibling is catalogued in this phase yet, which makes this entry the reference point for the job. Treat that as a gap to check rather than as evidence of uniqueness: the honest comparison is against whatever your team already runs for this job.
-- *Deployment and cost*: This is a paid line item, so the unit economics belong in the same review as latency: check whether a self-hosted or open-source substitute covers the same job.
-- *Before production*: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.
+- Start with read-only skills, then add write skills behind the approval queue.
+- Keep OAuth scopes per skill and egress allowlists narrow.
+- Use procedural Markdown skills to standardise recurring briefs and cross-reference Sheets with market data.
+- Watch concurrent-agent, compute-hour and storage limits when sizing a plan.
 
 ## Resources
 
-- [AGNT.Hub](https://github.com/search?q=agnt.hub)
+- [AGNT.Hub platform](https://platform.agnthub.ai)
+- [AGNT.Hub pricing](https://platform.agnthub.ai/pricing)
+- [AGNT.Hub profile on Toolradar](https://toolradar.com/tools/agnt-hub)
 
 ## Buzz & Reception
 
-- Featured in [Techpresso](https://toolradar.com/featured/techpresso).
+No independent hands-on review was found as of 2026-12-27. [Toolradar's directory profile](https://toolradar.com/tools/agnt-hub) lists Free, Pro $19/mo and Power $79/mo plans, with prices checked on 2026-12-20; product details above come from AGNT.Hub's own pages.
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

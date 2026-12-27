@@ -29,7 +29,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26. Official: vLLM PagedAttention paper describes continuous batching. Independent: Anyscale explains continuous batching and large throughput gains over static batching (https://www.anyscale.com/blog/continuous-batching-llm-inference). Confirmed default for modern online serving; gains remain workload-specific."
+enrichment_notes: "Checked 2026-12-26. Official: Orca OSDI 2022 introduced iteration-level (continuous) batching (https://www.usenix.org/conference/osdi22/presentation/yu). Independent: Anyscale reports up to 23x throughput over static batching (https://www.anyscale.com/blog/continuous-batching-llm-inference); gains are workload-specific."
 ---
 
 ## What & Why

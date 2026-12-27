@@ -48,7 +48,7 @@ avoid_when:
   - "You need self-hosted code review, since Graphite is a hosted product with no self-host option."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against graphite.com/pricing, /docs/get-started and homepage. Hobby free (limited AI); Starter $20 annual, Team $40 annual with unlimited AI reviews, merge queue, automations; Enterprise SAML/audit/GHES; GitHub-centric. Independent: DBotMaker review (https://dbotmaker.io/review/graphite). No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26: graphite.com/pricing and docs checked; Hobby free (limited AI), Starter $20, Team $40 annual with unlimited AI reviews, merge queue; Enterprise SAML/audit/GHES; GitHub-only. Independent TechHQ guide (2026-12-07) https://techhq.com/news/6-best-tools-to-speed-up-code-review-for-ai-generated-pull-requests/ covers stacked PRs, AI reviewer and merge queue."
 corresponding_project_entry: null
 ---
 
@@ -109,4 +109,4 @@ Self-serve support is limited to GitHub repositories; GitLab, Bitbucket, and Git
 
 ## Buzz & Reception
 
-Graphite's pricing page states that Cursor Cloud Agents are now in Graphite. No independent third-party review was fetched for this draft on 2026-12-26; the product claims come from its own pages.
+Graphite's pricing page states that Cursor Cloud Agents are now in Graphite. TechHQ's 2026-12-07 guide covers Graphite's stacked-PR workflow, AI reviewer and merge queue, and notes the process change required for teams.

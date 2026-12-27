@@ -40,7 +40,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2401.10774 (ICML 2024); title and abstract match. Independent: OpenAlex W4391124766 (https://openalex.org/W4391124766) records 1,389 citations and matching title. Reproduction and current status retained; no maintainer run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2401.10774 (ICML 2024); title and abstract match. Independent: OpenAlex W4391124766 (https://openalex.org/W4391124766) records 1,392 citations and matching title. Reproduction and current status retained; no maintainer run."
 ---
 
 ## Overview

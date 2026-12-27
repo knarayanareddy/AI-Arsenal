@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 44740
 
 tldr: "Shows BERT was significantly undertrained: with more data, longer training, bigger batches, no next-sentence-prediction, and dynamic masking, the same architecture reaches much higher scores -- a lesson that training recipe often matters more than architecture"
 key_contribution: "A rigorous replication study of BERT establishing that pretraining design choices (data size, training duration, batch size, removing next-sentence prediction, dynamic masking) were the real bottleneck, producing a substantially stronger encoder from an unchanged architecture and setting the standard MLM recipe used since"
@@ -36,7 +36,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: checked arXiv 1907.11692 and fairseq code; independent OpenAlex record confirms 44728 citing works (https://openalex.org/W2965373594). Training-recipe and benchmark claims match the paper."
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 1907.11692 and fairseq code; independent OpenAlex record confirms 44740 citing works (https://openalex.org/W2965373594). Training-recipe and benchmark claims match the paper."
 ---
 
 ## Overview

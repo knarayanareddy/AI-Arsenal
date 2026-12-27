@@ -27,7 +27,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: OpenAI compaction guide and MemGPT paper confirm trimming or paging old conversation turns controls token growth; both note risk of losing needed context. Validated against docs; no benchmark run. https://developers.openai.com/api/docs/guides/compaction https://arxiv.org/abs/2310.08560"
+enrichment_notes: "Reviewed 2026-12-26: OpenAI compaction guide (https://developers.openai.com/api/docs/guides/compaction) compacts context and lets clients drop items before the latest compaction item; MemGPT (https://arxiv.org/abs/2310.08560) pages old turns. Trimming can lose needed context. Validated against docs; no benchmark run."
 ---
 
 ## What & Why

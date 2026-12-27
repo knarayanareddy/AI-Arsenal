@@ -32,7 +32,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2610.15884 (title, authors and abstract checked via arXiv API). Independent: Hugging Face Papers (https://huggingface.co/papers/2610.15884) confirms paper record; abstract-level review, no reproduction attempted."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2610.15884 (title, authors and abstract checked via arXiv API). Independent: OpenAlex W7221791355 (https://openalex.org/W7221791355) records 7 citations; paper record matched. Abstract-level review; no reproduction attempted."
 ---
 
 ## Overview
@@ -70,7 +70,7 @@ The authors explicitly limit their findings to four synthetic software-engineeri
 
 ## Reproductions & Follow-up Work
 
-No independent reproduction or third-party evaluation was identified as of 2026-12-26. The authors state that code and all model responses are released, but no code link was extractable from the arXiv metadata record and no repository was verified for this entry. No follow-up work was listed in the arXiv API record.
+No independent reproduction or third-party evaluation was identified as of 2026-12-26. The authors state that code and all model responses are released, but no code link was extractable from the arXiv metadata record and no repository was verified for this entry. OpenAlex lists 7 citing works as of 2026-12-26, but no independent reproduction was verified.
 
 ## Relation to the Arsenal
 
@@ -80,4 +80,4 @@ This entry belongs in `agents-and-reasoning` with tool-use reliability work such
 
 - [Paper (PDF)](https://arxiv.org/pdf/2610.15884)
 - [arXiv](https://arxiv.org/abs/2610.15884) — record and abstract checked 2026-12-26
-- [Hugging Face Papers discussion](https://huggingface.co/papers/2610.15884)
+- [OpenAlex record](https://openalex.org/W7221791355)

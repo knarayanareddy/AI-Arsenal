@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - "You require a fully permissive license for every Plus model variant"
   - "Your target device lacks the CUDA or TensorRT path used by the published latency comparisons"
-enrichment_notes: "Reviewed 2026-12-26. Official: roboflow/rf-detr repo and docs. Independent: Vision Analysis (https://www.visionanalysis.org/articles/rfdetr-vs-rtdetr) measured 1.6 mAP higher than RT-DETR at matched compute on RTX 5070 Ti; core Apache-2.0, Plus PML 1.0; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: roboflow/rf-detr repo and docs. Independent: Vision Analysis (https://www.visionanalysis.org/articles/rfdetr-vs-rtdetr) measured RF-DETR 1.6 mAP higher than RT-DETR at matched parameter counts on an RTX 5070 Ti; core Apache-2.0, Plus PML 1.0. No hands-on run."
 ---
 
 ## Overview

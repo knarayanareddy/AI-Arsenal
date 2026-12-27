@@ -28,7 +28,7 @@ added_by: maintainer
 source_url: https://huggingface.co/docs/transformers/main/en/quantization/overview
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Docs: Hugging Face quantization overview (https://huggingface.co/docs/transformers/main/en/quantization/overview). Independent: Grootendorst visual guide (https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization) confirms small quantized models cheaply validate pipelines; quality must be checked at target size."
+enrichment_notes: "Reviewed 2026-12-26. Hugging Face quantization overview (https://huggingface.co/docs/transformers/main/en/quantization/overview) covers formats and quality tradeoffs. Independent: Chikewa's tested GGUF guide (https://chikewa.com/2026/09/16/gguf-quantization-explained) says a 0.6B Q4_K_M model loads almost instantly and recommends starting with a small model. No benchmark run."
 ---
 
 ## What & Why

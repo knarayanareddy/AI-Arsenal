@@ -1,0 +1,24 @@
+# spot2-15 (tools, 23 files)
+content/tools/data-ingestion/mixedbread.md
+content/tools/data-ingestion/screenpipe.md
+content/tools/data-ingestion/spider.md
+content/tools/dx-and-tooling/coderabbit.md
+content/tools/dx-and-tooling/junie.md
+content/tools/dx-and-tooling/kirocrew.md
+content/tools/dx-and-tooling/serena.md
+content/tools/evaluation-and-observability/galileo.md
+content/tools/evaluation-and-observability/latitude.md
+content/tools/evaluation-and-observability/ultraeval-audio.md
+content/tools/model-layer/featherless-ai.md
+content/tools/model-layer/openai-api.md
+content/tools/orchestration/activepieces.md
+content/tools/orchestration/azure-ai-foundry-agent-service.md
+content/tools/orchestration/gumloop.md
+content/tools/orchestration/memori.md
+content/tools/orchestration/prefect.md
+content/tools/orchestration/vercel-workflows.md
+content/tools/serving-and-deployment/cerebrium.md
+content/tools/serving-and-deployment/infinity-embedding-server.md
+content/tools/serving-and-deployment/mlserver.md
+content/tools/serving-and-deployment/ray.md
+content/tools/serving-and-deployment/uzu.md

@@ -64,7 +64,7 @@ added_date: "2026-07-08"
 added_by: "maintainer"
 status: "active"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked pattern against OpenTelemetry GenAI spans (https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/), Langfuse observability docs (https://langfuse.com/docs/observability/overview), and LangSmith docs (https://docs.smith.langchain.com/). Sources confirm tool-span error/retry attributes and trace-level monitoring; entry's per-tool rate and retry-amplification design matches. verification_status remains production-verified for documented features; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against OpenTelemetry GenAI execute-tool spans and exception events (https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md), Langfuse observability docs (https://langfuse.com/docs/observability/overview), and LangSmith docs (https://docs.smith.langchain.com/). Sources confirm per-tool spans, error/exception attributes and trace-level monitoring; retry amplification is derived from per-attempt events defined here. verification_status remains production-verified for documented features; no hands-on test."
 ---
 
 ## Overview
@@ -198,6 +198,9 @@ Evidence for `verification_status: production-verified`: per-tool error and retr
 
 - [LangSmith](../../tools/evaluation-and-observability/langsmith.md)
 - [Langfuse](../../projects/benchmarks-and-evals/langfuse.md)
+- [OpenTelemetry GenAI execute-tool spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md)
+- [Langfuse observability overview](https://langfuse.com/docs/observability/overview)
+- [LangSmith observability docs](https://docs.smith.langchain.com/)
 
 ---
 *Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

@@ -36,7 +36,7 @@ avoid_when:
 github_url: https://github.com/pathwaycom/serviette
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official github.com/pathwaycom/serviette checked: MIT no-code RAG server on Pathway with YAML config, chat and REST API, updating answers on document changes across 8 vector databases. Independent: AIToolMaps (2026-12-22) https://aitoolmaps.com/open-source/pathwaycom-serviette confirms live indexing, citations and single-team scope."
+enrichment_notes: "Reviewed 2026-12-26: official github.com/pathwaycom/serviette (MIT; YAML config, chat, REST API; live updates across 8 vector databases). Independent dev.to hands-on (2026-11-02) https://dev.to/jj657/building-a-production-rag-server-with-pathways-serviette-real-time-sync-without-the-rebuild-tax-2i6n confirms streaming incremental sync and 8-store support."
 ---
 
 ## Overview
@@ -69,7 +69,7 @@ Serviette is a no-code Retrieval-Augmented Generation (RAG) backend engineered t
 
 ## Getting Started
 
-serviette is developed at https://github.com/pathwaycom/serviette. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python, rust; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+serviette is developed at https://github.com/pathwaycom/serviette No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python, rust; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -111,4 +111,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-serviette has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-24 and last reviewed 2026-11-24; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Independent hands-on write-up: [dev.to](https://dev.to/jj657/building-a-production-rag-server-with-pathways-serviette-real-time-sync-without-the-rebuild-tax-2i6n) reports live incremental sync and tests Qdrant and Pinecone.

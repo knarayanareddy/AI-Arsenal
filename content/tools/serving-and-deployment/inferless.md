@@ -49,7 +49,7 @@ avoid_when:
   - You are choosing a long-term serving vendor and need confirmation of the product roadmap after the Baseten acquisition.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: inferless.com/pricing and docs.inferless.com; Inferless joins Baseten. Independent: NetizensChoice Inferless review (https://netizenschoice.com/inferless-review-2026-serverless-gpu-inference-platform-tested-by-our-team) measured 10-20s cold starts on A10 and competitive warm inference. No hands-on benchmark."
+enrichment_notes: "Reviewed 2026-12-26. Official: inferless.com/pricing and docs.inferless.com; pricing page lists per-second rates, $30 free credit and first-call cold starts of 10-20s; Baseten announced the acquihire. Independent: Seedtable (https://seedtable.com/exits/inferless) records the Baseten acquihire, announced 2026-03-09. No hands-on benchmark."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -117,4 +117,4 @@ Create an account and open the Inferless console. Choose an import source, point
 
 ## Buzz & Reception
 
-Inferless's pricing page states that it has joined Baseten; NetizensChoice's independent review measured 10-20s cold starts on A10. No hands-on test was run here.
+Inferless's pricing page states that it has joined Baseten and lists first-call cold starts of 10-20s; Seedtable records the team acquihire by Baseten, announced 2026-03-09. No hands-on test was run here.

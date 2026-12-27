@@ -28,7 +28,7 @@ added_date: "2026-06-13"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Pinecone chunking guide covers chunk size and overlap as separate controls. Independent: chunking evaluation (https://arxiv.org/abs/2601.14123) finds overlap gave no measurable benefit and increased indexing cost; fix chunk size and content-aware splits before tuning overlap."
+enrichment_notes: "Reviewed 2026-12-26. Pinecone chunking guide (https://www.pinecone.io/learn/chunking-strategies/) recommends testing chunk sizes and methods on a representative dataset. Independent: arXiv:2601.14123 (https://arxiv.org/abs/2601.14123) finds overlap gave no measurable benefit and increased indexing cost; sentence chunking was most cost-effective. Tune size first."
 ---
 
 ## What & Why

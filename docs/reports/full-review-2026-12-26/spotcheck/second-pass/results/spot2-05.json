@@ -1,0 +1,60 @@
+{
+  "slice": "05",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/projects/agent-systems/autoresearchclaw.md",
+      "reason": "Replaced tomrochette.com (tagged fully-AI-generated) with Ry Walker's independent research brief, which documents the self-graded 54.7% ARC-Bench win and missing independent replication."
+    },
+    {
+      "file": "content/projects/agent-systems/future-agi-omega.md",
+      "reason": "Tightened the i10X note to what the article supports (offline install of 1.3.0, docs state recovery is not exactly-once) and removed the unsupported 'spend caps off by default' claim."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/agentic-radar.md",
+      "reason": "Removed the Zscaler acquisition clause that the cited AppSec Santa review does not support; the review does confirm features and per-framework coverage."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/autorag.md",
+      "reason": "Replaced the AIToolMaps AI-assisted directory profile and stale commit date with the PromptQuorum review (local indexing, hosted default decision/question-splitting models), and fixed the wrong install command to npm @autorag/librarian / autorag tui per the official README."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/datachain.md",
+      "reason": "Replaced the AIToolMaps page (about MCAP windows, not typed datasets) with Panoply's hands-on DVC/DataChain review confirming typed versioned datasets and local filtering; corrected last push date."
+    },
+    {
+      "file": "content/projects/foundation-models/clip.md",
+      "reason": "Replaced the weak Arcady Oboukhov page (broken AI-chatbot appendix) with the peer-reviewed ARO study (arXiv 2210.01936) showing CLIP fails at attribute binding, relations and word order; tightened the note accordingly."
+    },
+    {
+      "file": "content/projects/foundation-models/neutts.md",
+      "reason": "Replaced Jiazhuang AI (a compilation of official docs) and the unsupported Gradium claim with Sonic Field's independent benchmark run (1.77% English WER, 33x real-time, 186 ms median) and Tokenstrom's fact-check of the No. 1 leaderboard claim."
+    },
+    {
+      "file": "content/projects/foundation-models/zonos3-small.md",
+      "reason": "Replaced the AI-authored Neural Brew article with the Hugging Face Open ASR Leaderboard as the independent source for the 3rd overall / 1st open-weight multilingual rank."
+    },
+    {
+      "file": "content/projects/frameworks/agentscope.md",
+      "reason": "Removed the unlinked 'AI Frontier Post' claim and corrected the stale push date to 2026-12-25; kept FDEInterviews as the independent paper breakdown and noted that the paper reports no measurements."
+    },
+    {
+      "file": "content/projects/frameworks/burn.md",
+      "reason": "Replaced the shallow Wren Learns Rust 0.20 post with Decebal Dobrica's independent Rust AI crate radar, which credits CubeK/CubeCL and still rates Burn 'Assess'."
+    },
+    {
+      "file": "content/projects/frameworks/google-genai-sdk.md",
+      "reason": "Replaced the Laptop251 affiliate guide with Goldwater.dev's hands-on Interactions API lab, which confirms the recommendation for new projects, continued generate_content support, and exercises state, function calling and combined tools."
+    },
+    {
+      "file": "content/projects/inference-engines/inferrax.md",
+      "reason": "Tightened the CuriousLM citation to describe it as a report that relays the author's and early testers' claims and did not run Inferrax itself."
+    },
+    {
+      "file": "content/projects/inference-engines/shimmy.md",
+      "reason": "Attributed the Airframe v2 runtime to the official repo, limited the CCM test to its v1.9.0 WSL2 findings (Qwen3.5 failure, no SafeTensors inference), and dropped the drifting star count."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 entries in this slice against official repos/docs and the cited third-party sources. Every promoted source URL resolved. Weak-source patterns: AI-assisted directory profiles (AIToolMaps), affiliate/SEO guides (Laptop251), fully AI-generated or AI-authored notes and news (tomrochette, Neural Brew, Jiazhuang), a shallow 2-minute blog post (Wren Learns Rust), a chatbot-contaminated review page (oboukhov), and notes that over-attributed claims (spend caps, Zscaler, Gradium, AI Frontier Post, Airframe v2). Replaced them with verified independent sources: Ry Walker, PromptQuorum, Panoply, arXiv ARO study, Sonic Field + Tokenstrom, HF Open ASR Leaderboard, FDEInterviews, Decebal Dobrica, Goldwater.dev, and relabeled CuriousLM. The notes checker reports 0 failing; all notes are <=380 chars with clean URLs. No hands-on runs were performed."
+}

@@ -1,0 +1,26 @@
+# spot2-24 (research, 25 files)
+content/research/agents-and-reasoning/rios-garcia-2026-ai-scientists-reasoning.md
+content/research/agents-and-reasoning/tewari-2026-ensemble-qsp.md
+content/research/agents-and-reasoning/tieu-2026-reactnet-workflow-graphs.md
+content/research/architectures/nazari-2026-state-reduction-linear-attention.md
+content/research/architectures/next-gpt.md
+content/research/architectures/peng-2023-rwkv.md
+content/research/evaluation-and-safety/jimenez-2023-swe-bench.md
+content/research/evaluation-and-safety/le-2026-pair-bench.md
+content/research/evaluation-and-safety/lee-2026-nrt-bench.md
+content/research/evaluation-and-safety/leung-2026-citation-verifier.md
+content/research/evaluation-and-safety/zhu-2025-safetyflow.md
+content/research/evaluation-and-safety/zou-2025-ai-agent-red-teaming.md
+content/research/foundational/chowdhery-2022-palm.md
+content/research/foundational/dosovitskiy-2020-vit.md
+content/research/inference-and-efficiency/xiao-2022-smoothquant.md
+content/research/inference-and-efficiency/xiao-2023-streamingllm.md
+content/research/inference-and-efficiency/xiao-2025-ptqtp.md
+content/research/inference-and-efficiency/yao-2026-vericache.md
+content/research/retrieval-and-memory/malkov-2016-hnsw.md
+content/research/retrieval-and-memory/ming-2026-llm-wiki.md
+content/research/retrieval-and-memory/packer-2023-memgpt.md
+content/research/retrieval-and-memory/ren-2026-videorag.md
+content/research/training-and-alignment/meng-2024-simpo.md
+content/research/training-and-alignment/schulman-2017-ppo.md
+content/research/training-and-alignment/shenfeld-2026-sdft.md

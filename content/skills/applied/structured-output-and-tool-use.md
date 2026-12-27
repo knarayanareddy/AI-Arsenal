@@ -13,7 +13,7 @@ added_date: '2026-07-07'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI structured outputs guide (https://platform.openai.com/docs/guides/structured-outputs). Independent: Efficient Guided Generation for LLMs arXiv:2307.09702 (https://arxiv.org/abs/2307.09702) and Grammar-Constrained Decoding arXiv:2311.09735. Confirmed schemas, constrained decoding, semantic validation and bounded retries."
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI structured outputs guide (https://platform.openai.com/docs/guides/structured-outputs). Independent: Efficient Guided Generation for LLMs arXiv:2307.09702 (https://arxiv.org/abs/2307.09702) and Grammar-Constrained Decoding arXiv:2305.13971 (https://arxiv.org/abs/2305.13971). Checked schema adherence, guided/constrained decoding, refusal handling and post-parse validation; bounded retries are entry guidance; no hands-on test."
 enrichment_status: reviewed
 ---
 
@@ -89,6 +89,9 @@ Boundary-layer checklist:
 - [Log raw and parsed model outputs](../../tips-and-tricks/debugging-and-observability/log-raw-and-parsed-model-outputs.md)
 - [Agent Design](./agent-design.md)
 - [Toolformer paper](../../research/agents-and-reasoning/schick-2023-toolformer.md)
+- [OpenAI structured outputs guide](https://platform.openai.com/docs/guides/structured-outputs)
+- [Efficient Guided Generation for Large Language Models](https://arxiv.org/abs/2307.09702)
+- [Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning](https://arxiv.org/abs/2305.13971)
 
 ## Buzz & Reception
 

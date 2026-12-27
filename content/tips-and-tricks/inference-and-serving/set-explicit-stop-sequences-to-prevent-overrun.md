@@ -29,7 +29,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26. Official: OpenAI Help Center confirms stop truncates output before the stop sequence and omits it from returned text. Independent: recatools guide tests stop strings, token boundaries and truncation risk (https://recatools.com/guides/stop-strings-token-boundaries-api-limits)."
+enrichment_notes: "Checked 2026-12-26. Official: OpenAI Help Center (https://help.openai.com/en/articles/5072263-how-do-i-use-stop-sequences-in-the-openai-api) confirms stop truncates output and is omitted. Third-party tests: recatools (https://recatools.com/guides/stop-strings-token-boundaries-api-limits) covers token boundaries, streaming and truncation risk."
 ---
 
 ## What & Why

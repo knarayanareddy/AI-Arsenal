@@ -37,7 +37,7 @@ github_url: https://github.com/deepset-ai/haystack
 docs_url: null
 enrichment_status: reviewed
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official: deepset-ai/haystack repo/docs. Independent: InfoWorld review (https://www.infoworld.com/article/3506896/haystack-review-build-rag-pipelines-and-llm-apps.html) confirms explicit pipeline components, broad integrations and production focus; more ceremony for simple prototypes."
+enrichment_notes: "Reviewed 2026-12-26. Official: deepset-ai/haystack repo/docs. Independent InfoWorld review (2024-09-09; https://www.infoworld.com/article/3506896/haystack-review-build-rag-pipelines-and-llm-apps.html) covers explicit pipeline components, owned and community integrations, and deepset Cloud. No hands-on test."
 corresponding_project_entry: haystack
 ---
 
@@ -75,7 +75,7 @@ Haystack is an open-source Python framework engineered by deepset for building m
 
 ## Getting Started
 
-Haystack is developed at https://github.com/deepset-ai/haystack. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+Haystack is developed at https://github.com/deepset-ai/haystack No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases

@@ -34,7 +34,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2603.03078 (title, authors, abstract and KDD 2026 comment checked via arXiv API). Independent: ArXivSignals summary (https://arxivsignals.io/papers/2603.03078) confirms paper record; abstract-level review, no reproduction attempted."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2603.03078 (title, authors, abstract and KDD 2026 submission comment checked via arXiv API). Independent: OpenAlex record https://openalex.org/W7196961203 lists 10 citations; title matched. Abstract-level review, no reproduction attempted."
 ---
 
 ## Overview
@@ -81,4 +81,4 @@ This entry belongs in `agents-and-reasoning` with RL and exploration work for ag
 
 - [Paper (PDF)](https://arxiv.org/pdf/2603.03078)
 - [arXiv](https://arxiv.org/abs/2603.03078) — record, submission comment, and abstract checked 2026-12-26
-- [Hugging Face Papers discussion](https://huggingface.co/papers/2603.03078)
+- [OpenAlex record](https://openalex.org/W7196961203)

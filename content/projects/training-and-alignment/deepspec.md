@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You lack an 8-GPU node or a compatible target model"
   - "Your latency bottleneck is retrieval or networking rather than decode"
-enrichment_notes: "Reviewed 2026-12-26. Official: deepseek-ai/deepspec README and DSpark paper. Independent: Dreaming Press analysis (https://www.dreaming.press/posts/deepseek-deepspec-draft-model-speculative-decoding-qwen3-gemma.html) confirms DSpark/DFlash/Eagle3 training pipeline and single-node GPU scope; speedups are author-reported, not reproduced."
+enrichment_notes: "Reviewed 2026-12-26. Official: deepseek-ai/deepspec README and DSpark paper. Independent: Subhadip Mitra analysis (https://subhadipmitra.com/blog/2026/deepseek-dspark-speculative-decoding-production) covers DeepSpec's DSpark/DFlash/Eagle3 draft implementations and single-node 8-GPU default; speedups are author-reported, not reproduced."
 ---
 
 ## Overview

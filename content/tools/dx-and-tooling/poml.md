@@ -116,4 +116,4 @@ POML is a prompt authoring and rendering format, not a hosted management, tracin
 
 ## Buzz & Reception
 
-The POML repository had 4,963 stars and a push on 2026-12-21 (ungh.cc snapshot). It has an academic paper and Microsoft-backed tooling, but no independent third-party review was fetched for this draft on 2026-12-26.
+The POML repository had 4,963 stars and a push on 2026-12-21 (ungh.cc snapshot). It has an academic paper, Microsoft-backed tooling and an independent Better Stack deep dive.

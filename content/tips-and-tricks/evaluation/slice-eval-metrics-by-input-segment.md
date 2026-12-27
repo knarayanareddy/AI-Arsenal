@@ -27,7 +27,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against Hamel Husain's field guide (https://hamel.dev/blog/posts/field-guide/) and Google's Rules of ML (https://developers.google.com/machine-learning/guides/rules-of-ml). Sources support slicing metrics by failure mode or input segment; status community-reported (no hands-on test)."
+enrichment_notes: "Reviewed 2026-12-26 against Hamel Husain's field guide (https://hamel.dev/blog/posts/field-guide/) and Slice Finder (ICDE 2019, https://ieeexplore.ieee.org/abstract/document/8731353). Error analysis and slicing by failure mode or input segment expose regressions hidden by averages; status community-reported (no hands-on test)."
 ---
 
 ## What & Why

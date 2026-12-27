@@ -48,7 +48,7 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: hiyouga/LlamaFactory repo (Web UI/CLI, broad model coverage, SFT/DPO/PPO). Independent: AI CAKE framework comparison (https://aiwebcool.com/en/posts/open-finetuning-frameworks-comparison-review) confirms breadth and UI. No hands-on fine-tune run; VRAM and config sizing are the user's responsibility."
+enrichment_notes: "Reviewed 2026-12-26. Official: hiyouga/LlamaFactory repo (Web UI/CLI, broad model coverage, SFT/DPO/PPO). Independent: Fixstars hands-on Llama 4 Scout LoRA SFT with llamafactory-cli and DeepSpeed ZeRO-3 on 8x H100 (https://blog.us.fixstars.com/llama-4-scout-fine-tuning-and-performance-engineering). No hands-on run here."
 ---
 
 > **TL;DR:** the fine-tuning entry for LLaMA-Factory. Unified fine-tuning framework and UI for many LLMs and training methods — the deciding factor is operational cost and what you have to run, not the feature list.
@@ -115,8 +115,8 @@ Follow the official documentation at https://github.com/hiyouga/LlamaFactory for
 
 ## Buzz & Reception
 
-- Included because this tool appears in current AI engineering tool comparisons for fine-tuning.
+- [Fixstars' hands-on engineering post](https://blog.us.fixstars.com/llama-4-scout-fine-tuning-and-performance-engineering) fine-tuned Llama 4 Scout with LLaMA-Factory's YAML config and llamafactory-cli, using DeepSpeed ZeRO-3 on eight H100 GPUs.
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26 by @repo-maintainer*
 

@@ -37,7 +37,7 @@ github_url: https://github.com/ai-boost/awesome-prompts
 docs_url: null
 enrichment_status: reviewed
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo. Independent: Hexmos Journal prompt-tools roundup (https://journal.hexmos.com/write-prompts-like-a-pro-checkout-this-prompt-engineering-tools) confirms curated GPT prompts plus prompt-engineering, attack/defence and research resources; mostly single-maintainer curation."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo. Independent: DevTrends review (https://devtrends.ru/unknown/ai-boost-awesome-prompts) confirms the engineering-focused collection of GPT prompts, prompt-engineering papers, frameworks and context-engineering guides."
 ---
 
 ## Overview
@@ -70,7 +70,7 @@ The repository's structure categorizes technical resources into distinct operati
 
 ## Getting Started
 
-awesome-prompts is developed at https://github.com/ai-boost/awesome-prompts. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+awesome-prompts is developed at https://github.com/ai-boost/awesome-prompts No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -112,4 +112,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-awesome-prompts has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-10-30 and last reviewed 2026-10-30; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+DevTrends' May 2026 review describes awesome-prompts as an actively updated, engineering-focused collection of prompts, papers, frameworks and context-engineering guides; it calls the repository a good starting point for LLM products. The repository had 9.5k GitHub stars (ungh.cc, 2026-12-27). No hands-on test was run for this entry.

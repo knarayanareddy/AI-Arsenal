@@ -52,7 +52,7 @@ _No star-tracked entries yet._
 - [agenticSeek](./agenticseek-tool.md) — Fully local autonomous AI agent alternative to proprietary platforms, combining local LLMs, headless web browsing, and code execution without external API depe…
 - [Agents-Anywhere](./agents-anywhere.md) — Cross-device workbench for driving and monitoring agents on remote machines over ACP
 - [Agno](./agno.md) — Python SDK plus AgentOS runtime for building, serving and operating self-hosted agent platforms
-- [AGNT.Hub](./agnt-hub.md) — Build and manage secure, private AI agents with custom skills and policies
+- [AGNT.Hub](./agnt-hub.md) — Hosted platform for private cloud AI agents with installable skills, isolated VMs and approval queues
 - [Apache Airflow](./airflow.md) — Batch DAG orchestrator that schedules Python workflows, retries failed tasks and records lineage across data platforms
 - [ante](./ante.md) — Ante is a self-contained, high-performance agent harness written in Rust. Designed as a zero-dependency alternative to complex agent execution frameworks like…
 - [any-agent](./any-agent.md) — Mozilla AI's thin adapter layer that runs one agent interface across six different agent frameworks

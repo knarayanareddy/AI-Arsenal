@@ -1,0 +1,80 @@
+{
+  "slice": "11",
+  "checked": 23,
+  "fixed": [
+    {
+      "file": "content/tools/data-ingestion/great-expectations.md",
+      "reason": "Corrected GX Cloud status to ended 1 June 2026 after FICO acquisition instead of a paid active platform; corrected supported Python range to 3.10-3.14 with 3.15+ experimental; added Python range to note."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/greptile.md",
+      "reason": "Removed stale 'for this draft' wording and clarified that SiliconANGLE coverage is funding news, not an accuracy review."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/promptbranch.md",
+      "reason": "Removed auto-generated Serverdex directory labeled independent; note now cites official GitHub metadata only and states no independent third-party review was found; removed stale draft wording."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/cekura.md",
+      "reason": "Fixed free-tier facts using cekura.ai/pricing and Cozzo review: one free seat and 300 starting credits (~60 min), not no free allowance; updated free_tier fields, body limitations and stale draft wording."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/proofagent.md",
+      "reason": "Removed stale draft wording and noted the independent RockB comparison of eval harnesses while keeping first-party evidence limits clear."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/rebuff.md",
+      "reason": "Corrected archive timing (last commit August 2024, archived 16 May 2025) and replaced generic API/span boilerplate with the actual four-layer library architecture and self-hosted OpenAI/Pinecone dependencies verified from the repo."
+    },
+    {
+      "file": "content/tools/model-layer/clearml.md",
+      "reason": "Replaced AI Industry Reviews (synthetic representative quotes) with Panoply review; corrected licence claims to Apache-2.0 SDK/agent with SSPL server; added Pro $15/user/month and removed stale Adobe-2.0-throughout wording in body."
+    },
+    {
+      "file": "content/tools/model-layer/mistral-ai.md",
+      "reason": "Replaced The Continuity Layer with the substantive Socket Journal comparison covering pricing, rate-limit tier transparency, training opt-out and 30-day retention; updated Buzz wording."
+    },
+    {
+      "file": "content/tools/model-layer/nebius.md",
+      "reason": "Updated Buzz wording to match the cited independent Artificial Analysis provider page with measured models, speed and price."
+    },
+    {
+      "file": "content/tools/model-layer/voyage-ai.md",
+      "reason": "Replaced placeholder Buzz sentence with the verified AI Multiple 25-model benchmark result and leaderboard context."
+    },
+    {
+      "file": "content/tools/orchestration/atomic-agent-tool.md",
+      "reason": "Adjusted note to say the independent blog covers the project's published GAIA run, not that it independently confirms it; replaced stale metadata Buzz text and removed stale review date."
+    },
+    {
+      "file": "content/tools/orchestration/docsgpt.md",
+      "reason": "Replaced PromptQuorum with Hysen Labs analysis; corrected metadata store from MongoDB to PostgreSQL per current repo docs; noted default hosted API and Python 3.12+ requirement; updated Buzz."
+    },
+    {
+      "file": "content/tools/orchestration/manus.md",
+      "reason": "Corrected free-tier fields and cost model using Manus Help Center and RankDude test: free plan $0 with 300 daily credits, 1,500 monthly cap and 1,000 signup credits; fixed hosted-service wording and added the hands-on RankDude result to Buzz."
+    },
+    {
+      "file": "content/tools/orchestration/orkas.md",
+      "reason": "Corrected stale star count 7,432 to 5,491 and last push date to 2026-12-26; removed stale 'marked draft' wording and added the independent RankAgents review in Buzz."
+    },
+    {
+      "file": "content/tools/orchestration/sim.md",
+      "reason": "Replaced PromptQuorum with RankAgents review; corrected official pricing and licence facts: Free plan exists ($0, 1,000 one-time credits, own keys), Pro $25/user/month, Apache-2.0 core with separately licensed enterprise folder; updated metadata, body and Buzz."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/higress-ai-gateway.md",
+      "reason": "Corrected '100 LLM providers' to '100 LLM models' to match the GatewayScore comparison and official claim."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/portkey.md",
+      "reason": "Corrected entry metadata and body: Portkey Gateway is MIT open source and self-hostable (Geekflare review, GitHub repo), with paid hosted features; removed false 'no self-hosted path' claim; added gateway repo and docs links."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/text-embeddings-inference.md",
+      "reason": "Replaced the Effloow AI-assisted article (no execution) with the lo0.es production write-up covering token-based dynamic batching and reranker cost scaling; kept official stars/push metadata and added the source in Buzz."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 23 entries against live official docs/repos and independent sources; 18 files fixed, 0 follow-up. Main patterns: likely AI content-farm reviews (PromptQuorum, AI Industry Reviews) and auto-generated directories (Serverdex) labeled independent; several notes contradicted official pricing/licence facts (Cekura free credits, Sim Free plan, Manus Free plan, Portkey open-source gateway, ClearML SSPL server, GX Python 3.10-3.14 and GX Cloud closure); stale star counts and draft wording in bodies. Verified clean with no change: Reducto, awesome-opensource-ai, Inspect Petri, Azure AI Studio, LocalAI. PromptBranch has no independent third-party coverage; its note now says so and cites official GitHub metadata only."
+}

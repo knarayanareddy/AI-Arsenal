@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 30000
+citation_count_approx: 69803
 
 tldr: "CLIP: contrastive training on 400M web image-text pairs yields a shared vision-language embedding space enabling zero-shot classification — the component that underlies multimodal LLM vision encoders, text-to-image guidance, and cross-modal retrieval"
 key_contribution: "Showed natural-language supervision at web scale replaces labeled datasets for vision: a contrastive image-text objective produces zero-shot classifiers matching supervised ResNet-50 on ImageNet, and an embedding space that became the standard interface between vision and language systems"
@@ -37,7 +37,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2103.00020, official code github.com/openai/CLIP, and Hugging Face Papers https://huggingface.co/papers/2103.00020 (title, year, code link match). Reproduction status remains reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2103.00020, official code github.com/openai/CLIP, and OpenAlex record https://openalex.org/W3135367836 (69,803 citations; title and year match). Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview
@@ -86,4 +86,4 @@ The architectural bridge behind the multimodal entries: vision-language projects
 - [Code (openai/CLIP)](https://github.com/openai/CLIP)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline.*

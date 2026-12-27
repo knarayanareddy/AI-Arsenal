@@ -50,7 +50,7 @@ avoid_when:
   - You cannot commit to a $1,000/month Scale plan and need high-volume paid API search outside the free MCP tier, so compare pay-as-you-go providers first.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against parallel.ai and docs.parallel.ai; independent pipe0 review (https://pipe0.com/reviews/parallel) confirms strong known-company research but slower list-building than peers. API and pricing checked; no live API call."
+enrichment_notes: "Reviewed 2026-12-26 against parallel.ai and docs.parallel.ai; official pricing checked. Independent: TechCrunch (https://techcrunch.com/2026/04/29/parallel-web-systems-hits-2b-valuation-five-months-after-its-last-big-raise/) reports Parallel's web search and research APIs for AI agents, 100,000+ developers and a $2B valuation. No live API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---

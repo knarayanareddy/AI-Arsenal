@@ -34,7 +34,7 @@ added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: https://arxiv.org/abs/2506.05690 record (title, authors, abstract). Independent: OpenAlex citation record https://openalex.org/W4417097190 (184 citations; ICLR 2026). Code https://github.com/GraphRAG-Bench/GraphRAG-Benchmark resolved. Abstract/metadata check; no reproduction.'
+enrichment_notes: 'Reviewed 2026-12-26: https://arxiv.org/abs/2506.05690 record (title, authors, abstract). Independent: OpenAlex citation record https://openalex.org/W4417097190 (185 citations; ICLR 2026). Code https://github.com/GraphRAG-Bench/GraphRAG-Benchmark resolved. Abstract/metadata check; no reproduction.'
 ---
 
 ## Overview

@@ -49,7 +49,7 @@ avoid_when:
   - "You want an open-source runtime, developer-first SDK or cheap experimental sandbox rather than an enterprise control plane"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: IBM watsonx Orchestrate product/pricing; 30-day trial, Essentials from $578/mo, Standard from $6,930/mo. Independent: DBotMaker review (https://dbotmaker.io/review/ibm-watsonx-orchestrate) scored 7.4/10 and noted weak voice support. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official IBM watsonx Orchestrate product/pricing: 30-day trial, Essentials from $578/mo, Standard from $6,930/mo. Independent PeerSpot user reviews (3.9/5 from 12 reviews, updated 2026-11-17; https://www.peerspot.com/products/ibm-watsonx-orchestrate-reviews) cite pricing and onboarding concerns. No hands-on run."
 buzz_sources: []
 ---
 
@@ -110,7 +110,7 @@ Wrap internal systems as custom tools and publish them through the tools catalog
 
 ## Buzz & Reception
 
-Independent review: [DBotMaker](https://dbotmaker.io/review/ibm-watsonx-orchestrate). Pricing and feature lists come from IBM's product and pricing pages read on that date; IBM's analyst mentions were not independently verified, and no trial was run.
+Independent user reviews: [PeerSpot](https://www.peerspot.com/products/ibm-watsonx-orchestrate-reviews) rate watsonx Orchestrate 3.9/5 from 12 reviews and cite pricing and onboarding concerns. Pricing and feature lists come from IBM's product and pricing pages read on 2026-12-26; IBM's analyst mentions were not independently verified, and no trial was run.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

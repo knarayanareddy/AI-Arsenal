@@ -1,6 +1,6 @@
 # AI Arsenal — Dense Context Summary
 
-Generated: 2026-12-26T19:11:48.352Z | Entries: 2153 | Schema version: 1.0.0
+Generated: 2026-12-27T14:15:03.134Z | Entries: 2153 | Schema version: 1.0.0
 
 AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineering. It is designed for humans browsing GitHub, LLMs ingesting context, autonomous agents routing to files, and future UI/API consumers.
 
@@ -197,7 +197,7 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 ### security-and-guardrails
 - Agent Browser Shield — Secure AI web browsing by cleaning content and masking PII during agent runs
 - Agentic Security — Open-source scanner and fuzzer that probes LLM endpoints with multimodal, multi-step jailbreak and reinforcement-learning attack suites
-- AGNT.Hub — Build and manage secure, private AI agents with custom skills and policies
+- AGNT.Hub — Hosted platform for private cloud AI agents with installable skills, isolated VMs and approval queues
 - AI Infra Guard — Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product
 - Amazon Bedrock AgentCore Gateway — AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
 

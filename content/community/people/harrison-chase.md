@@ -18,7 +18,7 @@ added_by: maintainer
 last_reviewed: '2026-12-26'
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: LangChain blog and GitHub plus Observer profile (https://observer.com/2026/10/harrison-chase-langchain-ai-agents-enterprise-tools) confirmed LangChain/LangGraph work and context-engineering writing."
+enrichment_notes: "Reviewed 2026-12-26: LangChain blog and GitHub plus Observer profile (https://observer.com/2026/10/harrison-chase-langchain-ai-agents-enterprise-tools) confirmed cofounder/CEO role and LangChain/LangGraph/LangSmith work; linked Context Engineering for Agents post supports the writing claim."
 ---
 
 ## Overview
@@ -44,4 +44,5 @@ LangChain and LangGraph; “Context Engineering for Agents” and the related es
 - [Context Engineering for Agents](https://blog.langchain.com/context-engineering-for-agents/)
 - [LangGraph](https://github.com/langchain-ai/langgraph)
 - [LangSmith](https://www.langchain.com/langsmith)
+- [Observer profile](https://observer.com/2026/10/harrison-chase-langchain-ai-agents-enterprise-tools)
 

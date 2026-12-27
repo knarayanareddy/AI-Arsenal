@@ -36,7 +36,7 @@ avoid_when:
   - "The licence terms cannot be cleared for your distribution model before a release date"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: github.com/RunanywhereAI/runanywhere-sdks confirms one C++ core across Swift, Kotlin, React Native, Flutter and WebAssembly with llama.cpp, Whisper and ONNX. Independent: PromptQuorum review (https://www.promptquorum.com/power-local-llm/runanywhere-review) checks SDK scope and the custom RunAnywhere License. No hands-on benchmark."
+enrichment_notes: "Reviewed 2026-12-26. Official repo confirms one C++ core across Swift, Kotlin, React Native, Flutter and WebAssembly with llama.cpp, Whisper and ONNX, under the RunAnywhere License. Independent: Software Mansion benchmark (https://ai.swmansion.com/blog/on-device-ai-react-native-benchmark) tested it; JSON output was 97-99% schema-valid. No hands-on benchmark here."
 buzz_sources: []
 ---
 
@@ -107,4 +107,4 @@ Ship without weights and fetch quantised models on first run so the store binary
 
 ## Buzz & Reception
 
-PromptQuorum's 2026 review covers the SDK scope and custom RunAnywhere License and notes preview-stage risk. No independent cross-platform performance benchmark was verified; resident memory and thermal behaviour on your oldest device still decide adoption.
+Software Mansion's December 2026 React Native benchmark tested RunAnywhere 0.20.27: JSON output reached 97-99% schema-valid through post-generation validation, and Piper TTS voiced the fastest, most natural open voices on both phones. Its vision model answered none of 200 questions on the Galaxy S23. Resident memory and thermal behaviour on your oldest device still decide adoption.

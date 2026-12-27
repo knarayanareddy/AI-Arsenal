@@ -13,7 +13,7 @@ added_date: '2026-07-07'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Agent Skills announcement and spec (https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills, https://agentskills.io/). Independent: community skill repositories listed on the ecosystem page checked live. SKILL.md layout, progressive disclosure and authoring rules confirmed; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Agent Skills announcement (https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) and agentskills.io specification (https://agentskills.io/specification). Independent: Simon Willison's analysis (https://simonwillison.net/2025/Oct/16/claude-skills) and Trail of Bits' security report (https://blog.trailofbits.com/2026/06/03/the-sorry-state-of-skill-distribution) confirmed SKILL.md layout, progressive disclosure, portability and third-party skill risk; no hands-on test."
 enrichment_status: reviewed
 ---
 
@@ -87,6 +87,10 @@ Minimal skill layout:
 - [Agent Design](../applied/agent-design.md)
 - [Prompt Engineering Fundamentals](../prompt-engineering/fundamentals.md)
 - [Sandbox code execution tools](../../tips-and-tricks/agents-and-orchestration/sandbox-code-execution-tools.md)
+- [Anthropic: Equipping agents with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+- [Agent Skills specification](https://agentskills.io/specification)
+- [Simon Willison: Claude Skills are awesome](https://simonwillison.net/2025/Oct/16/claude-skills)
+- [Trail of Bits: The sorry state of skill distribution](https://blog.trailofbits.com/2026/06/03/the-sorry-state-of-skill-distribution)
 
 ## Buzz & Reception
 

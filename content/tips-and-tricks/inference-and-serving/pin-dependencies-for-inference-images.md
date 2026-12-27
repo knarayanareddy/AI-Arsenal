@@ -26,7 +26,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26. Official: Docker docs recommend digest-pinned base images. Independent: Baseten Inference Engineering ch. 7 (https://www.baseten.co/inference-engineering/book/07-production/containerization) documents pinned CUDA, framework, engine and package versions for reproducible inference images."
+enrichment_notes: "Checked 2026-12-26. Official: Docker docs recommend digest-pinned base images; Baseten Inference Engineering ch. 7 documents pinned CUDA, framework, engine and package versions. Independent: Harvard Kempner Institute handbook (https://handbook.eng.kempnerinstitute.harvard.edu/s2_swe_for_research/reproducible_research.html) recommends exact pins and containers."
 ---
 
 ## What & Why
@@ -55,4 +55,4 @@ Audit the full inference image build (base OS/CUDA image, driver assumptions, in
 
 ## Verification
 
-Reviewed 2026-12-26 as production-verified: Docker build best practices and Baseten's Inference Engineering chapter 7 confirm pinning base-image digests, CUDA, frameworks, engines and packages keeps inference images reproducible.
+Reviewed 2026-12-26 as production-verified: Docker build best practices, Baseten's Inference Engineering chapter 7 and the Harvard Kempner Institute computing handbook confirm pinning base-image digests, CUDA, frameworks, engines and packages keeps inference images reproducible.

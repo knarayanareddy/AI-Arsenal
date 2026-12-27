@@ -9,7 +9,7 @@ job:
 description: "Open-source workflow-to-agent platform with 280+ integrations, durable execution, knowledge graph and cloud or self-hosted surfaces"
 url: "https://www.simstudio.ai/"
 cost_model: freemium
-pricing_detail: "Open-source self-hosted edition is free under Apache-2.0; Sim Cloud Pro $25 per user/month ($21 annual, 6,000 credits) and Max $100 per user/month; Enterprise custom."
+pricing_detail: "Open-source self-hosted core is free under Apache-2.0; Sim Cloud Free is $0 with 1,000 one-time credits (own provider keys); Pro $25/user/month ($21 annual, 6,000 credits) and Max $100/user/month; Enterprise custom."
 tags:
   - agents
   - orchestration
@@ -20,7 +20,7 @@ maturity: production
 stack:
   - typescript
 free_tier: true
-free_tier_limits: "The Apache-2.0 self-hosted edition is free; Sim Cloud has no free tier and starts at Pro $25 per user/month with 6,000 credits."
+free_tier_limits: "Sim Cloud Free includes 1,000 one-time credits, one workspace and every integration using your own model keys; self-hosted core is free under Apache-2.0."
 self_hostable: true
 open_source: true
 source_url: "https://github.com/simstudioai/sim"
@@ -39,7 +39,7 @@ last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 reviewed_by: ai-assisted
 verdict: solid-choice
-verdict_rationale: "Open-source background agents with durable execution and 280+ integrations suit self-hosting teams; Sim Cloud has no free plan and the product now targets company workflow automation."
+verdict_rationale: "Open-source background agents with durable execution and 280+ integrations suit self-hosting teams; hosted plans run from a credit-limited Free tier to Pro at $25/user/month."
 status: active
 phase: orchestration
 audience:
@@ -49,17 +49,17 @@ best_when:
   - "You want to self-host an Apache-2.0 workflow and agent builder with durable execution and many pre-built integrations"
   - "Your team needs to turn recurring company processes into background agents that can run through the Sim desktop, cloud or MCP surfaces"
 avoid_when:
-  - "You expect a free hosted tier for evaluation; Sim Cloud starts at $25 per user per month"
+  - "You need Sim-hosted models or hosted Chat on a free plan; the Free plan runs on your own provider keys and self-hosted Chat needs a Sim Cloud key"
   - "You need only a lightweight code library and no visual workspace, knowledge graph or agent maintenance layer"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: simstudio.ai pricing/docs and simstudioai/sim repo (Apache-2.0). Independent: PromptQuorum review (https://www.promptquorum.com/power-local-llm/sim-review) checked self-hosting, local model servers and the cloud-hosted Chat dependency. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: simstudio.ai pricing/docs and simstudioai/sim repo (Apache-2.0 core; enterprise code separately licensed). Independent: RankAgents review (https://rankagents.app/blog/sim-review) checked self-hosting, local model servers and the cloud-hosted Chat dependency. No hands-on run."
 buzz_sources: []
 ---
 
 ## Overview
 
-Sim is a platform for turning company workflows into background agents. Users map processes in a work map or knowledge graph, connect tools from a catalog of more than 280 integrations, and deploy agents through Sim Cloud, the Sim desktop app, an MCP endpoint or a CLI. The codebase is open source under Apache-2.0, so teams can self-host the workspace and durable execution engine instead of buying the hosted plan.
+Sim is a platform for turning company workflows into background agents. Users map processes in a work map or knowledge graph, connect tools from a catalog of more than 280 integrations, and deploy agents through Sim Cloud, the Sim desktop app, an MCP endpoint or a CLI. The core codebase is open source under Apache-2.0 (enterprise features sit under a separate licence), so teams can self-host the workspace and durable execution engine instead of buying the hosted plan.
 
 ## Why It's in the Arsenal
 
@@ -79,7 +79,7 @@ A workflow is composed of blocks that may call integrations, manipulate data, qu
 
 ## Getting Started
 
-For a quick evaluation, create a workflow with a single trigger and one integration, then test it in the editor before adding an agent step. Teams that intend to self-host should start from the GitHub repository and follow the deployment documentation so OAuth callbacks and storage are configured inside their own environment. On Sim Cloud, start on Pro; there is no free hosted tier to absorb experimentation costs.
+For a quick evaluation, create a workflow with a single trigger and one integration, then test it in the editor before adding an agent step. Teams that intend to self-host should start from the GitHub repository and follow the deployment documentation so OAuth callbacks and storage are configured inside their own environment. On Sim Cloud, the Free plan gives 1,000 one-time credits with your own model keys; paid plans start on Pro.
 
 ## Use Cases
 
@@ -97,7 +97,7 @@ For a quick evaluation, create a workflow with a single trigger and one integrat
 
 ## Limitations / When NOT to Use
 
-- Sim Cloud has no free plan, so evaluation costs start at the Pro subscription.
+- The Free plan is a one-time 1,000-credit allowance on your own provider keys; Sim-hosted models and hosted Chat need a paid plan.
 - The product narrative has shifted toward company process automation, which is less relevant to pure developer SDK users.
 - Self-hosting requires operating a database, workers and upgrade process.
 - Advanced multi-user governance and credit terms should be confirmed with sales for Enterprise deployments.
@@ -115,7 +115,7 @@ Connect SaaS systems through native integrations, and expose internal services a
 
 ## Buzz & Reception
 
-Independent review: [PromptQuorum](https://www.promptquorum.com/power-local-llm/sim-review). Product and pricing facts come from Sim's website and documentation read on that date; repository metadata came from the GitHub page. No self-hosted deployment was run.
+Independent review: [RankAgents](https://rankagents.app/blog/sim-review). Product and pricing facts come from Sim's website, documentation and repository; no self-hosted deployment was run.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

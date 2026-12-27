@@ -103,8 +103,8 @@ An application is instrumented with TruLens wrappers; each run's inputs/outputs 
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+AI Evals (2026-11-07) describes TruLens as a community-driven open-source library shepherded by Snowflake since the 2024 TruEra acquisition; it notes that OTLP export replaces the TruLens store rather than fanning out. No hands-on test was run for this entry.
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*
 

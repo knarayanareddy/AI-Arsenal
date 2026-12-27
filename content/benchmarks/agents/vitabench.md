@@ -42,7 +42,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [appworld, tau2-bench, tau-bench]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: vitabench.github.io, meituan-longcat/vitabench, Hugging Face dataset, arXiv:2509.26490 (100 cross-scenario and 300 single-scenario tasks, 66 tools). Independent: Dreaming Press analysis (https://dreaming.press/posts/vitabench-why-best-agents-score-32-percent-reading-tool-use-benchmarks.html) confirms scope and limits. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: vitabench.github.io, meituan-longcat/vitabench, Hugging Face dataset, arXiv:2509.26490 (100 cross-scenario and 300 single-scenario tasks, 66 tools). Independent: Vibrant Labs Paper Club review (https://vibrantlabs.com/paper-club/multi-turn-tool-use) confirms 66 tools, 400 tasks and ~30% top cross-scenario score. No hands-on run."
 tags: [evaluation, agents, tool-use, reasoning, benchmark]
 ---
 

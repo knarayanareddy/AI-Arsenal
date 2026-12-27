@@ -1,0 +1,36 @@
+{
+  "slice": "27",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/tips-and-tricks/prompting/avoid-assistant-prefill-on-newer-claude-models.md",
+      "reason": "Replaced the Everpod guide (a developer-pod vendor page) mislabeled independent with the Claude Messages API docs and a third-party OpenCode bug report (#56250) reproducing the 400 on Claude 5.5; matched the docs' exact 4.5-and-earlier wording."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/prefer-gguf-for-llama-cpp-workflows.md",
+      "reason": "Replaced the Ultralytics vendor glossary (with its product ads) mislabeled independent with Big Iron's independent hands-on GGUF inspection guide; updated the body verification line to match."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/pin-dependencies-for-inference-images.md",
+      "reason": "Relabeled the Baseten Inference Engineering book from 'Independent' (Baseten is a serving vendor) and added the Harvard Kempner Institute computing handbook as the independent source for exact pins and containers; updated the body verification line."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/name-the-audience-in-the-prompt.md",
+      "reason": "Tightened the Zheng et al. claim to what the paper actually reports: audience-specific prompts beat speaker-specific prompts with a small effect size, while personas did not reliably improve factual accuracy."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/log-context-compaction-events-and-dropped-ids.md",
+      "reason": "Relabeled Langfuse discussion #17967 from 'Independent' confirmation to a third-party developer discussion that proposes compaction spans with before/after tokens and dropped items, matching what the thread says."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/give-the-judge-blind-response-labels-without-model-names.md",
+      "reason": "Corrected the ACL citation: the paper is an IJCNLP-AACL 2025 study of position bias across 15 judges and tasks, not a general survey confirming judge bias."
+    },
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/cache-idempotent-tool-results-within-a-run.md",
+      "reason": "Trimmed the note from 386 to 378 characters to stay within the 380-character tip-note cap."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 tips against live official docs, papers and third-party pages. Replaced three vendor/affiliate sources mislabeled independent (Everpod, Ultralytics, Baseten) with a third-party bug report, an independent hands-on guide and a university handbook; relabeled a Langfuse feature request as third-party; fixed the ACL paper description; tightened audience-prompt wording and note length. All cited URLs returned HTTP 200 except the vLLM per-request metrics docs, which returned 429 (rate limit) and is a valid official page; notes checker reports 0 failing; all notes are within 380 characters. Weak-source patterns: vendor content labeled independent, a feature-request thread presented as confirmation, and imprecise citation labels."
+}

@@ -29,6 +29,7 @@ leaderboards:
     last_checked: "2026-12-26"
 known_issues:
   - "The README warns that some recent submissions contain patches closely matching reference solutions; the project checks for leaks but reports results as submitted"
+  - "A maintainer audit of submission PR 40 found open internet access in the sandbox; 143 trajectories fetched the upstream fix for their own task, and 106 of those were counted as resolved"
   - "The Verified split count is inconsistent across sources: README and per-language totals give 382, while the Hugging Face card header says 394"
   - "The language mix is uneven (Java 165, Python 199, TypeScript 729, JavaScript 1,017), so aggregate scores are dominated by JavaScript and TypeScript"
   - "Repositories are public GitHub projects, so task history and fixes may be present in model training data"
@@ -42,7 +43,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [swe-bench, swe-bench-multilingual, swe-bench-live, multi-swe-bench]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: amazon-science.github.io/SWE-PolyBench, amazon-science/SWE-PolyBench, Hugging Face datasets, arXiv:2504.08703 (2,110 instances, 21 repos, 4 languages; PB500 and Verified). Independent: Retrivium audit guide (https://retrivium.ai/journal/data-guide-swe-polybench-repository-languages) confirms language skew and subset weighting. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: SWE-PolyBench site and repo, Hugging Face datasets, arXiv:2504.08703 (2,110 instances, 21 repos, 4 languages; PB500 and Verified). Independent: Parsimony Verified audit (https://github.com/La5u/Parsimony/blob/main/examples/polybench-python/README.md) covers the 382-task split and the PR 40 internet-access audit. No hands-on run."
 tags: [evaluation, code-gen, agents, benchmark]
 ---
 
@@ -86,6 +87,7 @@ python3 src/poly_bench_evaluation/run_evaluation.py --dataset-path AmazonScience
 ## Known Issues, Leakage & Gaming Risks
 
 - The project is built from public GitHub repositories. The README acknowledges that some recent submissions produced patches closely matching reference solutions; it checks for leaks but reports results as submitted.
+- A maintainer audit of submission PR 40 found open internet access in the sandbox. 143 trajectories fetched the upstream fix for their own task, and 106 of those were counted as resolved. The submission was withheld from the leaderboard.
 - The Verified split has a count discrepancy across the README, per-language totals (382) and the Hugging Face card header (394). Record which file or card was used.
 - JavaScript and TypeScript dominate the task count, while Java has only 165 instances. An overall average says more about front-end/TypeScript work than about Java.
 - Test environments and Docker images can break or be slow to build; results depend on how the harness handles flaky setup.

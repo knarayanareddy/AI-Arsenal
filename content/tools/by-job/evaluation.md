@@ -180,7 +180,7 @@ This table is exhaustive for tools tagged with job = evaluation.
 | [Arize AX](../evaluation-and-observability/arize-ax.md) | evaluation and observability | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [Astra Autonomous Pentest](../evaluation-and-observability/astra-autonomous-pentest.md) | evaluation and observability | paid | No | No | No | python | watching |
 | [Bito](../dx-and-tooling/bito.md) | dx and tooling | paid | No | Yes | No | polyglot | solid-choice |
-| [Cekura](../evaluation-and-observability/cekura.md) | evaluation and observability | usage-based | No | Yes | No | python | solid-choice |
+| [Cekura](../evaluation-and-observability/cekura.md) | evaluation and observability | usage-based | Yes | Yes | No | python | solid-choice |
 | [Code Arena](../evaluation-and-observability/code-arena.md) | evaluation and observability | freemium | Yes | No | No | python | watching |
 | [CodeRabbit](../dx-and-tooling/coderabbit.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
 | [Confident AI](../evaluation-and-observability/confident-ai.md) | evaluation and observability | freemium | Yes | No | No | polyglot | solid-choice |
@@ -237,7 +237,7 @@ This table is exhaustive for tools tagged with job = evaluation.
 | [Vellum](../dx-and-tooling/vellum.md) | dx and tooling | freemium | Yes | No | No | python | solid-choice |
 | [Vijil](../evaluation-and-observability/vijil.md) | evaluation and observability | freemium | Yes | No | No | python | solid-choice |
 | [Weights & Biases Weave](../evaluation-and-observability/wandb-weave.md) | evaluation and observability | freemium | Yes | No | No | python | solid-choice |
-| [Weights & Biases](../model-layer/weights-biases.md) | model layer | freemium | Yes | No | No | python | recommended |
+| [Weights & Biases](../model-layer/weights-biases.md) | model layer | freemium | Yes | Yes | No | python | recommended |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 
 ## Use Cases

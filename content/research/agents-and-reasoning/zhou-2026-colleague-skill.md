@@ -35,7 +35,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2605.31264 title/abstract, official code github.com/titanwings/colleague-skill, and Hugging Face Papers record https://huggingface.co/papers/2605.31264 (title, year, code link match). Reproduction status remains code-available; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2605.31264 title/abstract, official code github.com/titanwings/colleague-skill (now titanwings/distilly), and OpenAlex record https://openalex.org/W7163048527 (7 citations; title matched). Reproduction status remains code-available; no hands-on run."
 ---
 
 ## Overview

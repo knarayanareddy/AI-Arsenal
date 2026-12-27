@@ -1,0 +1,48 @@
+{
+  "slice": "40",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/architectures/system-design/choose-guardrails-strategy.md",
+      "reason": "Added verified external references to Resources (OWASP LLM01:2025 Prompt Injection, NVIDIA NeMo Guardrails docs, Guardrails AI repository, Rebuff repository); architecture entries have no enrichment_notes field."
+    },
+    {
+      "file": "content/architectures/system-design/choose-structured-output-strategy.md",
+      "reason": "Added verified external references to Resources (OpenAI Structured Outputs guide, Instructor, Outlines, Guidance, vLLM Structured Outputs, Pydantic AI docs); architecture entries have no enrichment_notes field."
+    },
+    {
+      "file": "content/build-examples/data-pipelines/intermediate-document-qa-pipeline.md",
+      "reason": "Tightened note: official Docling and pgvector docs confirm API and schema patterns, while the phonemaung Laravel tutorial corroborates the Docling-plus-pgvector pipeline but does not show the literal register_vector/CREATE TABLE schema."
+    },
+    {
+      "file": "content/community/chat/llamaindex-discord.md",
+      "reason": "Refreshed Discord invite API counts to approximate live values (about 21.4k members, about 1.2k online) in activity evidence, note, and body; updated last_checked to 2026-12-27. Wikipedia does confirm the framework and its Discord community."
+    },
+    {
+      "file": "content/community/chat/ollama-discord.md",
+      "reason": "Refreshed Discord invite API counts (about 193k members, about 13.6k online) and removed the unsupported claim that Wikipedia confirms a large community; Wikipedia confirms the project and the official API counts support very-active."
+    },
+    {
+      "file": "content/community/people/shreya-shankar.md",
+      "reason": "Removed false authorship of The Prompt Report and the wrong arXiv:2312.13734 link (a DRC2023 dialogue-system paper). Updated affiliation to UC Berkeley PhD and incoming Carnegie Mellon Assistant Professor (starting 2027), cited the CMU CSD faculty page and arXiv:2404.12272, and replaced the bad resource link with her CMU profile."
+    },
+    {
+      "file": "content/community/people/logankilpatrick.md",
+      "reason": "Replaced the note's claim that Google AI Studio and Gemini API pages confirm him (they do not mention him) with the verified official Google Author profile, added that profile to Resources, and kept the independent Business Insider reporting."
+    },
+    {
+      "file": "content/community/people/noam-shazeer.md",
+      "reason": "Removed false Gopher and Flamingo credits (he is not an author on either arXiv paper) and stale 'at Google' framing. Corrected his record: PaLM, Switch Transformer, GShard, Mesh-TensorFlow, Character.AI co-founder, Gemini co-lead 2024-2026, and 2026 move to OpenAI confirmed by Wikipedia and CNBC."
+    },
+    {
+      "file": "content/skills/by-role/ai-engineer-role.md",
+      "reason": "Relabeled the RAG research paper from 'Official' to 'Primary' in enrichment_notes."
+    },
+    {
+      "file": "content/skills/by-role/llm-researcher-role.md",
+      "reason": "Relabeled Attention Is All You Need and DPO from 'Official' to 'Primary' and added the DPO arXiv URL to the note."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 entries against official sources, live metadata APIs, and independent pages. Verified live: Discord invite API counts for both servers, YouTube channel RSS uploads (2026-12-02/09/16), official podcast RSS confirming Gradient Dissent's latest episode 2026-08-18, arXiv IDs and author lists, OpenAlex-cited primary papers, Wikipedia biographies, Business Insider, CNBC, Turing Post, Interconnects, TWIML, and the Local Bench OLLAMA_BASE_URL/compose details. All cited URLs resolve; Muck Rack returns 403 to curl but is a valid public page already labeled as a discrepancy example. Weak patterns: stale person affiliations and false paper credits, drifting community counts, notes overstating what a source says, primary papers mislabeled 'Official', and architecture entries with no external references. No entries need follow-up."
+}

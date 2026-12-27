@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: partially-reproduced
 result_status: challenged
 has_code: false
-citation_count_approx: 7000
+citation_count_approx: 14511
 
 tldr: "Established that language-model loss falls as smooth power laws in parameters, data, and compute across many orders of magnitude — the empirical foundation of the scaling era — though its specific compute-optimal allocation was later corrected by Chinchilla"
 key_contribution: "First systematic demonstration that LM cross-entropy loss scales as predictable power laws in N (parameters), D (data), and C (compute), with performance depending weakly on architecture within the transformer family — turning model development into an extrapolation problem and directly motivating GPT-3"
@@ -36,7 +36,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2001.08361; independent OpenAlex record confirms 14502 citing works (https://openalex.org/W3001279689). Power-law scaling claims match the paper."
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2001.08361; independent OpenAlex record confirms 14511 citing works (https://openalex.org/W3001279689). Power-law scaling claims match the paper."
 ---
 
 ## Overview
@@ -84,4 +84,4 @@ Direct ancestor of `brown-2020-gpt3` (foundational/) and the result corrected by
 - [arXiv](https://arxiv.org/abs/2001.08361)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline.*

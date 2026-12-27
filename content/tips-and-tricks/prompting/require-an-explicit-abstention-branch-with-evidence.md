@@ -31,7 +31,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: Anthropic Reduce hallucinations docs and Self-RAG paper (https://arxiv.org/abs/2310.11511): allow saying you do not know, cite supporting passages, verify claims; abstention needs an explicit branch. No measured test run."
+enrichment_notes: "Checked 2026-12-26: Anthropic Reduce hallucinations docs recommend allowing 'I don't know', grounding answers in quotes, and verifying claims. Independent AbstentionBench (NeurIPS 2025, https://arxiv.org/abs/2506.09038) shows models fail to abstain on unanswerable questions. No measured test run."
 ---
 
 ## What & Why

@@ -49,7 +49,7 @@ avoid_when:
   - You need a Python-native multi-framework server; MLServer or BentoML may fit custom Python runtimes better.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: github.com/openvinotoolkit/model_server README; Apache-2.0. Independent: Hyscaler OpenVINO tutorial (https://hyscaler.com/insights/openvino-tutorial) tested 2026.4.1 on AMD hardware and confirmed Model Server starts serving an OpenAI-style chat endpoint quickly. No hands-on run here."
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/openvinotoolkit/model_server README checked; Apache-2.0. Independent: Hyscaler tutorial (https://hyscaler.com/insights/openvino-tutorial) ran version 2026.4.1 on an AMD Ryzen server and served an OpenAI-style chat request through /v3/chat/completions 26 seconds after launch. No hands-on run here."
 corresponding_project_entry: null
 buzz_sources: []
 ---

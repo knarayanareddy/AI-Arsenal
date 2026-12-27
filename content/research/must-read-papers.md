@@ -14,7 +14,7 @@ last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Verified listed paper links and years against arXiv records, plus Hugging Face Papers (https://huggingface.co/papers/1706.03762) for canonical entries. Curation remains an editorial judgement and the list may age; no hands-on benchmark claim."
+enrichment_notes: "Reviewed 2026-12-26. Verified all listed local entries exist and match the paper years shown; OpenAlex record https://openalex.org/W2626778328 confirms the canonical Transformer (2017) entry. Curation remains an editorial judgement and the list may age; no hands-on benchmark claim."
 ---
 
 ## Overview

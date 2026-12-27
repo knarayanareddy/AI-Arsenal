@@ -29,7 +29,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26. Official: vLLM automatic prefix caching docs confirm shared-prefix reuse and hit-rate metrics. Independent: Databricks reports prefix caching removes up to 90% of cost for agentic coding workloads (https://www.databricks.com/dataaisummit/session/mission-critical-inference-powering-high-scale-ai-production)."
+enrichment_notes: "Checked 2026-12-26. Official: vLLM automatic prefix caching docs (https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html) confirm reuse of shared prefix KV state. Independent: Prompt Cache (https://arxiv.org/abs/2311.04934) reports up to 8x faster first tokens on GPU. Databricks reports up to 90% cost cuts for agentic coding. No benchmark run."
 ---
 
 ## What & Why
@@ -58,4 +58,4 @@ Structure prompts so all stable content leads and all variable content (the user
 
 ## Verification
 
-Reviewed 2026-12-26: vLLM prefix-caching docs and Databricks production reporting confirm shared-prefix reuse and cost reductions up to 90% for agentic coding workloads. Gains depend on prefix-sharing rate.
+Reviewed 2026-12-26: vLLM prefix-caching docs and Prompt Cache confirm shared-prefix reuse; Databricks production reporting cites cost reductions up to 90% for agentic coding workloads. Gains depend on prefix-sharing rate.

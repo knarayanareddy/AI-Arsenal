@@ -14,7 +14,7 @@ added_date: '2026-07-07'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Building effective agents (https://www.anthropic.com/engineering/building-effective-agents). Independent: ReAct arXiv:2210.03629 (https://arxiv.org/abs/2210.03629) and linked SWE-agent paper. Checked loop design, tool interfaces, budgets, approval gates and evaluation guidance; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Building effective agents (https://www.anthropic.com/engineering/building-effective-agents). Independent: ReAct arXiv:2210.03629 (https://arxiv.org/abs/2210.03629) and SWE-agent arXiv:2405.15793 (https://arxiv.org/abs/2405.15793). Checked agent loops, tool interfaces, stopping conditions, human checkpoints and evaluation guidance; no hands-on test."
 enrichment_status: reviewed
 ---
 
@@ -90,6 +90,9 @@ Minimum production agent checklist:
 - [SWE-agent paper](../../research/agents-and-reasoning/yang-2024-swe-agent.md)
 - [Agent Builder learning path](../learning-paths/agent-builder.md)
 - [Multi-agent reference stack](../../architectures/reference-stacks/multi-agent-system.md)
+- [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [ReAct on arXiv](https://arxiv.org/abs/2210.03629)
+- [SWE-agent on arXiv](https://arxiv.org/abs/2405.15793)
 
 ## Buzz & Reception
 

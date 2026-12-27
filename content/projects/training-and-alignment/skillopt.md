@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You need to change model weights or guarantee skill transfer across providers"
   - "You lack reliable task feedback or enough representative trajectories"
-enrichment_notes: "Reviewed 2026-12-26. Official: microsoft.github.io/SkillOpt docs and README. Independent: The Decoder report (https://the-decoder.com/microsofts-skillopt-boosts-gpt-5-5-by-using-nothing-but-a-trained-markdown-file) confirms validation-gated Markdown skill edits with a frozen model; results depend on task rubric and trajectory quality."
+enrichment_notes: "Reviewed 2026-12-26. Official: microsoft.github.io/SkillOpt docs and README. Independent: VentureBeat (https://venturebeat.com/2026/06/11/microsofts-open-source-skillopt-automatically-upgrades-ai-agent-skills-without-touching-model-weights) confirms validation-gated Markdown skill edits with a frozen target model; results need a scorable verifier and representative examples."
 ---
 
 ## Overview

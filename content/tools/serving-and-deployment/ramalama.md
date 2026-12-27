@@ -52,7 +52,7 @@ avoid_when:
   SLA rather than local container orchestration
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: github.com/containers/ramalama and ramalama.ai confirm container-native model runs with Podman/Docker, GPU-aware image selection and REST serving. Independent: InfoWorld (https://www.infoworld.com/article/3853769/how-ramalama-helps-make-ai-model-testing-safer.html) covers its container isolation and local model workflow. No hands-on benchmark."
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/containers/ramalama and ramalama.ai confirm container-native model runs with Podman/Docker, GPU-aware images and REST serving. Independent: dev.to hands-on (https://dev.to/shubham_sharma_94/running-local-llms-with-ramalama-and-docker-on-a-mac-a-hands-on-guide-140p) covers cap-drop isolation and CPU-only macOS containers. No benchmark."
 verdict: solid-choice
 verdict_rationale: A pragmatic bridge between container operations and local model
   serving, especially for Podman-oriented teams
@@ -96,7 +96,7 @@ The model-as-container mental model is the important win: existing registry, ima
 
 ## Limitations / When NOT to Use
 
-Container abstraction does not remove hardware compatibility or model-license obligations; the selected runtime image, accelerator driver, and model format still have to align. Pulling large images and weights can also be expensive in bandwidth and disk space, and the CLI does not replace a production scheduler, multi-tenant gateway, or model-quality evaluation process.
+Container abstraction does not remove hardware compatibility or model-license obligations; the selected runtime image, accelerator driver, and model format still have to align. Pulling large images and weights can also be expensive in bandwidth and disk space, and the CLI does not replace a production scheduler, multi-tenant gateway, or model-quality evaluation process. On Apple Silicon, containerized runs are CPU-only because the Linux VM cannot use Metal; use `--nocontainer` for GPU acceleration.
 
 ## Integration Patterns
 
@@ -104,7 +104,7 @@ Use RamaLama in developer environments and edge nodes, pin the model and runtime
 
 ## Buzz & Reception
 
-InfoWorld covered RamaLama's container isolation and local model workflow in 2025; the project remains a Containers effort with Fedora and macOS distribution paths.
+A dev.to hands-on test on Apple Silicon (Aug 2026) confirmed RamaLama's cap-drop container isolation and OpenAI-compatible server, and found containerized runs CPU-only on macOS. The project remains a Containers effort with Fedora and macOS distribution paths.
 
 ## Resources
 

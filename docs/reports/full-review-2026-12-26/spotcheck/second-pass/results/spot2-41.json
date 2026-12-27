@@ -1,0 +1,92 @@
+{
+  "slice": "41",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/architectures/data-strategy/choose-reranking-strategy.md",
+      "reason": "Added verified external references (Nogueira & Cho cross-encoder paper, Cohere Rerank docs, LLM reranking paper); the architecture entry had only internal links."
+    },
+    {
+      "file": "content/architectures/data-strategy/choose-retrieval-strategy.md",
+      "reason": "Added verified external references (BEIR benchmark, Elasticsearch reciprocal rank fusion)."
+    },
+    {
+      "file": "content/architectures/evaluation-strategy/llm-as-judge-vs-human-evaluation.md",
+      "reason": "Added verified external references (MT-Bench/Chatbot Arena LLM-as-a-judge paper, G-Eval)."
+    },
+    {
+      "file": "content/architectures/serving-patterns/choose-caching-strategy.md",
+      "reason": "Added verified external references (SGLang paper, vLLM automatic prefix caching docs, Anthropic prompt caching docs)."
+    },
+    {
+      "file": "content/architectures/serving-patterns/choose-fallback-and-failover-strategy.md",
+      "reason": "Added verified external references (AWS exponential backoff and jitter, Azure Retry pattern, LiteLLM routing/fallbacks docs)."
+    },
+    {
+      "file": "content/architectures/serving-patterns/choose-quantization-strategy.md",
+      "reason": "Added verified external references (Hugging Face quantization overview, vLLM quantization docs, SmoothQuant paper)."
+    },
+    {
+      "file": "content/architectures/serving-patterns/choose-serving-stack.md",
+      "reason": "Added verified external references (PagedAttention/vLLM paper, SGLang paper, Text Generation Inference docs)."
+    },
+    {
+      "file": "content/architectures/system-design/choose-context-window-management-strategy.md",
+      "reason": "Added verified external references (Lost in the Middle, LLMLingua, Anthropic context-engineering guide)."
+    },
+    {
+      "file": "content/community/people/arvind-narayanan.md",
+      "reason": "Removed the unrelated interconnected.ai link and mislabeled Applied ML link; added AI Snake Oil and the Interconnects interview. Tightened the note so each source supports only the claims it makes."
+    },
+    {
+      "file": "content/community/people/clem-delangue.md",
+      "reason": "Tightened the note: Wikipedia confirms the co-founder role, while the Semafor interview confirms the current co-founder/CEO role; added both sources to Resources."
+    },
+    {
+      "file": "content/community/people/dario-amodei.md",
+      "reason": "Tightened the note to match the cited Wikipedia and Anthropic sources, and added the Wikipedia biography to Resources."
+    },
+    {
+      "file": "content/community/people/eugene-yan.md",
+      "reason": "Corrected the article title to 'Patterns for Building LLM-based Systems & Products' and replaced the duplicated generic writing-index link with the actual article URL; tightened the note's source attribution."
+    },
+    {
+      "file": "content/community/people/harrison-chase.md",
+      "reason": "Tightened the note to separate what the Observer profile confirms (cofounder/CEO, LangChain/LangGraph/LangSmith) from what the LangChain post supports; added the Observer profile to Resources."
+    },
+    {
+      "file": "content/observability/monitoring-alerting/alert-on-streaming-latency-slos.md",
+      "reason": "Replaced the moved OpenTelemetry GenAI metrics stub with the maintained GenAI client-inference metrics page; removed the unsupported claim that entry thresholds 'match' the sources and added the three external sources to Resources."
+    },
+    {
+      "file": "content/observability/monitoring-alerting/alert-on-tool-call-error-and-retry-rate.md",
+      "reason": "Replaced the moved OpenTelemetry GenAI spans stub with the maintained execute-tool spans and exception-events page; scoped the note to per-tool spans and error attributes, noting retry amplification is derived by the entry; added external sources to Resources."
+    },
+    {
+      "file": "content/skills/agent-skills/agent-skills-overview.md",
+      "reason": "Replaced the vague 'community repositories checked live' claim with two live independent sources (Simon Willison's analysis and Trail of Bits' skill-distribution security report), added the specification link, and listed the sources in Resources."
+    },
+    {
+      "file": "content/skills/applied/agent-design.md",
+      "reason": "Added the SWE-agent arXiv URL, scoped the note to what the Anthropic and ReAct/SWE-agent sources support, and added the external sources to Resources."
+    },
+    {
+      "file": "content/skills/applied/building-rag-systems.md",
+      "reason": "Added the missing BEIR URL, tightened the checked-claims wording, and added the three papers to Resources."
+    },
+    {
+      "file": "content/skills/applied/context-engineering.md",
+      "reason": "Tightened the note to the budgeting, ordering, compaction, note-taking and retrieval guidance the two sources support, and added them to Resources."
+    },
+    {
+      "file": "content/skills/applied/llm-observability.md",
+      "reason": "Replaced the moved OpenTelemetry GenAI semantic-conventions stub with the maintained GenAI docs tree; relabeled vendor platform docs as third-party docs, scoped claims to trace/tool-span, cost, alert and monitoring coverage, and added external sources to Resources."
+    },
+    {
+      "file": "content/skills/applied/structured-output-and-tool-use.md",
+      "reason": "Corrected the wrong arXiv paper (2311.09735 is GEO, not Grammar-Constrained Decoding) to arXiv:2305.13971; scoped the note to schema adherence, guided/constrained decoding, refusal handling and post-parse validation (bounded retries are entry guidance); added external sources to Resources."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 entries. Verified every cited URL live plus replacement URLs; all resolve. Fixed 21 files; no follow-up. Main issues: all eight architecture entries had no external references (added 2-3 verified official/paper references each); two observability notes cited OpenTelemetry GenAI pages that now redirect to 'Moved' stubs (replaced with maintained semantic-conventions-genai docs); a skills note cited arXiv:2311.09735 for Grammar-Constrained Decoding when that paper is GEO (replaced with arXiv:2305.13971); people notes had wrong/mislabeled resource links and claims split across sources; and vendor/placeholders were relabeled or tightened. Unchanged after verification: Francois Chollet, Jason Liu, Jay Alammar. Slice checker: 0 failing; schema, taxonomy and structure pass. Editorial --all reports only findings from other slices (dao-2022-flashattention.md, portkey.md), none in this slice."
+}

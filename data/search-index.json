@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-26T21:21:14.369Z",
+  "generated_at": "2026-12-27T14:15:00.872Z",
   "config": {
     "document": {
       "id": "id",
@@ -184,14 +184,14 @@
     "cost_model": {
       "open-source": 849,
       "self-hostable": 24,
-      "freemium": 142,
+      "freemium": 144,
       "usage-based": 93,
-      "paid": 22
+      "paid": 20
     },
     "status": {
-      "active": 1426,
+      "active": 1424,
       "archived": 27,
-      "deprecated": 6,
+      "deprecated": 8,
       "watching": 24,
       "reviewed": 4
     },
@@ -272,9 +272,9 @@
       "superseded": 5
     },
     "reproduction_status": {
-      "not-reproduced": 58,
+      "not-reproduced": 56,
       "no-code": 82,
-      "code-available": 70,
+      "code-available": 72,
       "reproduced": 78,
       "partially-reproduced": 6
     },
@@ -1709,18 +1709,18 @@
       "type": "tool",
       "name": "AGNT.Hub",
       "title": "AGNT.Hub",
-      "description": "Build and manage secure, private AI agents with custom skills and policies",
+      "description": "Hosted platform for private cloud AI agents with installable skills, isolated VMs and approval queues",
       "tags": [
         "orchestration",
         "security"
       ],
       "maturity": "beta",
-      "cost_model": "paid",
+      "cost_model": "freemium",
       "status": "active",
       "phase": "orchestration",
       "path": "content/tools/orchestration/agnt-hub.md",
       "url": "content/tools/orchestration/agnt-hub",
-      "body": "Overview A platform for centrally governing AI agents across a team or company: defining what skills/tools an agent may use, enforcing policy, and tracking which agents are deployed where. Why It's in the Arsenal The entry exists because AGNT.Hub is a build and manage secure, private AI agents with custom skills and policies. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than evidence of uniqueness. It is marked beta, so pin the interface rather than tracking it. Key Features Centralized skill/permission registry for agents Policy enfor…"
+      "body": "Overview AGNT.Hub is a hosted platform for creating private, always on AI agents in the cloud. Users sign in with a crypto wallet (SIWE), bring their own Anthropic API key, pick a Claude model, and the platform provisions an isolated Fly Machine with its own filesystem, network egress allowlist and approval queue. Agents can install composable skills: procedural Markdown skills and capability MCP tools such as Gmail, Google Calendar, Google Sheets, Notion and crypto market data. Why It's in the Arsenal Most hosted agent builders put many users in a shared multi tenant workspace and bill a mar…"
     },
     {
       "id": "agrawal-2025-atlas",
@@ -2402,7 +2402,7 @@
       "status": "active",
       "path": "content/community/people/andrew-ng.md",
       "url": "content/community/people/andrew-ng",
-      "body": "Overview Teaches machine learning as an engineering discipline, organised into courses rather than papers. His influence is largely curricular: the DeepLearning.AI catalogue is the default onboarding path for ML across a lot of companies. Why Follow Useful for the framing that matters when you are teaching ML to an engineering organisation rather than to researchers, and for the clearest public treatment of structuring an ML project around measured error instead of intuition. Notable Work DeepLearning.AI and the Coursera machine learning specialisation; Machine Learning Strategy, on error ana…"
+      "body": "Overview Teaches machine learning as an engineering discipline, organised into courses rather than papers. His influence is largely curricular: the DeepLearning.AI catalogue is the default onboarding path for ML across a lot of companies. Why Follow Useful for the framing that matters when you are teaching ML to an engineering organisation rather than to researchers, and for the clearest public treatment of structuring an ML project around measured error instead of intuition. Notable Work DeepLearning.AI and the Coursera machine learning specialisation; Structuring Machine Learning Projects (…"
     },
     {
       "id": "anomalyco-opencode",
@@ -5369,11 +5369,11 @@
       ],
       "maturity": "production",
       "cost_model": "usage-based",
-      "status": "active",
+      "status": "deprecated",
       "phase": "serving-and-deployment",
       "path": "content/tools/serving-and-deployment/cerebrium.md",
       "url": "content/tools/serving-and-deployment/cerebrium",
-      "body": "Overview Cerebrium is a serverless GPU platform for deploying AI applications as API endpoints. Developers deploy Python functions or custom container images, and Cerebrium builds, runs and autoscales them on GPU or CPU capacity. It is designed around low cold starts, burst scaling and real time workloads such as voice agents, streaming endpoints and image or video models. The pricing page states that Cerebrium is now part of Akamai. Why It's in the Arsenal Running a real time voice agent or a custom inference container often means either operating Kubernetes with GPU nodes or accepting a sim…"
+      "body": "Overview Cerebrium is a serverless GPU platform for deploying AI applications as API endpoints. Developers deploy Python functions or custom container images, and Cerebrium builds, runs and autoscales them on GPU or CPU capacity. It is designed around low cold starts, burst scaling and real time workloads such as voice agents, streaming endpoints and image or video models. On 2026 11 30, Cerebrium announced that Akamai acquired the company and that it will wind down the standalone platform; new signups and project creation are disabled. Why It's in the Arsenal Running a real time voice agent…"
     },
     {
       "id": "chainlit",
@@ -6591,7 +6591,7 @@
       "phase": "model-layer",
       "path": "content/tools/model-layer/clearml.md",
       "url": "content/tools/model-layer/clearml",
-      "body": "Overview ClearML is an Apache 2.0 ML and DL development and production suite organised as five modules plus extras. The Experiment Manager claims automagical tracking from two added lines: Task.init(project name=..., task name=...) followed by a Logger, and the SDK hooks stdout and the framework callback to capture environments, metrics and artifacts. MLOps/LLMOps orchestration and pipelines live in the separate clearml agent repository and run tasks on Kubernetes, cloud or bare metal. Data management provides versioned, differentiable datasets on S3, GCS, Azure or NAS. Model serving is the c…"
+      "body": "Overview ClearML is an open core ML and DL development and production suite (Apache 2.0 SDK and agent; SSPL server) organised as five modules plus extras. The Experiment Manager claims automagical tracking from two added lines: Task.init(project name=..., task name=...) followed by a Logger, and the SDK hooks stdout and the framework callback to capture environments, metrics and artifacts. MLOps/LLMOps orchestration and pipelines live in the separate clearml agent repository and run tasks on Kubernetes, cloud or bare metal. Data management provides versioned, differentiable datasets on S3, GC…"
     },
     {
       "id": "clem-delangue",
@@ -7840,7 +7840,7 @@
       "phase": "orchestration",
       "path": "content/tools/orchestration/coze.md",
       "url": "content/tools/orchestration/coze",
-      "body": "Overview Coze is a hosted, no code platform from ByteDance for building AI bots and workflows in a browser. Users choose models, tools and plugins, collaborate on bots or workflows and consume daily credits as those capabilities run. The product is designed for quick creation and sharing: the Free tier allows a handful of collaborators and three collaborative bots or workflows, while paid Premium tiers raise daily credits and collaboration limits. Why It's in the Arsenal The catalogue already covers developer oriented open source builders such as Flowise and Langflow. Coze is a useful compari…"
+      "body": "Overview Coze is a hosted, no code platform from ByteDance for building AI bots and workflows in a browser. Users choose models, tools and plugins, collaborate on bots or workflows and consume daily credits as those capabilities run. The product is designed for quick creation and sharing: the Free tier allows a handful of collaborators and three collaborative bots or workflows, while paid Premium tiers raise daily credits and collaboration limits. ByteDance also open sourced Coze Studio and Coze Loop under Apache 2.0 in July 2025, giving teams a self hostable edition of the core builder. Why…"
     },
     {
       "id": "coze-loop",
@@ -10519,7 +10519,7 @@
       "status": "active",
       "path": "content/community/people/eugene-yan.md",
       "url": "content/community/people/eugene-yan",
-      "body": "Overview Publishes the Applied ML letter series, a pattern library for how LLM systems are actually built in production: architecture, retrieval, tool use, agents, evaluation, and the failure modes of each. Why Follow Useful as the fastest way to build a working mental model of production LLM system design, and for the pattern catalogue to check your own architecture against before you reinvent a bad version of something already written down. Notable Work The Applied ML series covering LLM architecture, embeddings and retrieval, tool use, agents, and evaluation; “Patterns of Building AI Produ…"
+      "body": "Overview Publishes the Applied ML letter series, a pattern library for how LLM systems are actually built in production: architecture, retrieval, tool use, agents, evaluation, and the failure modes of each. Why Follow Useful as the fastest way to build a working mental model of production LLM system design, and for the pattern catalogue to check your own architecture against before you reinvent a bad version of something already written down. Notable Work The Applied ML series covering LLM architecture, embeddings and retrieval, tool use, agents, and evaluation; “Patterns for Building LLM bas…"
     },
     {
       "id": "evalplus-evalplus",
@@ -12567,7 +12567,7 @@
       "phase": "architectures",
       "path": "content/research/architectures/gemma-team-2026-gemma4.md",
       "url": "content/research/architectures/gemma-team-2026-gemma4",
-      "body": "Overview Gemma 4 is Google DeepMind's fourth generation of open weight models, released July 2026. The suite spans 2.3B to 31B parameters across dense and Mixture of Experts architectures, is natively multimodal (vision and audio encoders at all sizes), integrates a thinking mode that generates reasoning traces before responding, and — the architecturally novel piece — ships a unified, encoder free 12B variant that ingests raw audio and image patches without separate modality encoders. The report claims large gains on STEM, multimodal, and long context benchmarks, rivaling larger frontier ope…"
+      "body": "Overview Gemma 4 is Google DeepMind's fourth generation of open weight models, released July 2026. The suite spans 2.3B to 31B parameters across dense and Mixture of Experts architectures, is natively multimodal (vision at all sizes; audio on E2B, E4B and 12B), integrates a thinking mode that generates reasoning traces before responding, and — the architecturally novel piece — ships a unified, encoder free 12B variant that ingests raw audio and image patches without separate modality encoders. The report claims large gains on STEM, multimodal, and long context benchmarks, rivaling larger fron…"
     },
     {
       "id": "genai-agents",
@@ -14457,7 +14457,7 @@
       "phase": "serving-and-deployment",
       "path": "content/tools/serving-and-deployment/higress-ai-gateway.md",
       "url": "content/tools/serving-and-deployment/higress-ai-gateway",
-      "body": "Overview Higress is an open source, cloud native API gateway with an AI Gateway mode for model APIs, MCP servers and Kubernetes inference workloads. The project is a CNCF Sandbox project, uses an Envoy based data plane, and ships a Docker all in one quickstart. A commercial managed version exists on Alibaba Cloud, but the gateway itself is available under Apache 2.0. Why It's in the Arsenal Most AI gateways either focus on hosted API routing or on Kubernetes ingress. Higress connects those jobs: it can convert and route requests for more than 100 LLM providers, host MCP servers, and apply Gat…"
+      "body": "Overview Higress is an open source, cloud native API gateway with an AI Gateway mode for model APIs, MCP servers and Kubernetes inference workloads. The project is a CNCF Sandbox project, uses an Envoy based data plane, and ships a Docker all in one quickstart. A commercial managed version exists on Alibaba Cloud, but the gateway itself is available under Apache 2.0. Why It's in the Arsenal Most AI gateways either focus on hosted API routing or on Kubernetes ingress. Higress connects those jobs: it can convert and route requests for more than 100 LLM models, host MCP servers, and apply Gatewa…"
     },
     {
       "id": "hindsight",
@@ -16377,7 +16377,7 @@
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/jules.md",
       "url": "content/tools/dx-and-tooling/jules",
-      "body": "Overview Jules is an asynchronous coding agent from Google Labs. A user selects a GitHub repository and branch, writes a prompt, or applies the jules label to an issue. Jules clones the repository into a cloud VM, proposes a plan, makes edits, shows a diff for approval, and can publish a branch and pull request. Why It's in the Arsenal Jules is a clean reference for the issue to PR agent pattern: the task enters from GitHub, runs in an isolated cloud environment, and returns a reviewable diff. Its free tier is unusually concrete, 15 tasks per day and three concurrent tasks, which makes it eas…"
+      "body": "Overview Jules is an asynchronous coding agent from Google Labs. A user selects a GitHub repository and branch, writes a prompt, or applies the jules label to an issue. Jules clones the repository into a cloud VM, proposes a plan, makes edits, shows a diff for approval, and can publish a branch and pull request. Google announced on 2026 10 29 that Jules will wind down on 2026 12 31; after 2026 11 11 it is read only for new tasks. Why It's in the Arsenal Jules is a clean reference for the issue to PR agent pattern: the task enters from GitHub, runs in an isolated cloud environment, and returns…"
     },
     {
       "id": "jung-2026-alar-latent-agentic-reasoning",
@@ -17142,11 +17142,11 @@
       ],
       "maturity": "beta",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "deprecated",
       "phase": "orchestration",
       "path": "content/tools/orchestration/koog.md",
       "url": "content/tools/orchestration/koog",
-      "body": "Overview Koog is JetBrains' open source Kotlin Multiplatform (KMP) framework for building fault tolerant, predictable, and enterprise grade AI agents. Developed from JetBrains' experience building embedded AI capabilities into its IDEs and developer tools, Koog addresses the fragility, state management issues, and runtime untruths common in dynamically typed agent frameworks. It unifies backend microservices (via Ktor or Spring Boot) and client side runtimes (Android, iOS, desktop, browser) under a single, strongly typed orchestration runtime. By leveraging Kotlin's structured concurrency, Ko…"
+      "body": "Maintenance freeze (2026 12 03): JetBrains announced that Koog will receive no new features. Spring AI Agent is its successor; Koog v1 remains Apache 2.0 and supported without breaking changes for at least a year. Overview Koog is JetBrains' open source Kotlin Multiplatform (KMP) framework for building fault tolerant, predictable, and enterprise grade AI agents. Developed from JetBrains' experience building embedded AI capabilities into its IDEs and developer tools, Koog addresses the fragility, state management issues, and runtime untruths common in dynamically typed agent frameworks. It uni…"
     },
     {
       "id": "kornia-kornia",
@@ -20066,7 +20066,7 @@
       "status": "active",
       "path": "content/benchmarks/agents/long-horizon-terminal-bench.md",
       "url": "content/benchmarks/agents/long-horizon-terminal-bench",
-      "body": "Overview Long Horizon Terminal Bench, or LHTB, evaluates agents that must keep working in a terminal for hundreds of steps. Its 2.0 release contains 77 tasks: 46 original tasks and 31 new ones. Tasks span nine categories and use containerized environments where the agent has shell tools but no final answer shortcut. The distinguishing design choice is dense grading. Instead of scoring only whether the final state is correct, LHTB uses a reward rubric that records intermediate progress, plus solve checks. That makes it possible to distinguish an agent that gets most of the way through an insta…"
+      "body": "Overview Long Horizon Terminal Bench, or LHTB, evaluates agents that must keep working in a terminal for hundreds of steps. Its 2.0 release contains 77 tasks: 46 original tasks and 31 new ones. Tasks span 13 domains and eight task types and use containerized environments where the agent has shell tools but no final answer shortcut. The distinguishing design choice is dense grading. Instead of scoring only whether the final state is correct, LHTB uses a reward rubric that records intermediate progress, plus solve checks. That makes it possible to distinguish an agent that gets most of the way…"
     },
     {
       "id": "longbench-v2",
@@ -20594,12 +20594,12 @@
         "agents"
       ],
       "maturity": "production",
-      "cost_model": "paid",
+      "cost_model": "freemium",
       "status": "active",
       "phase": "orchestration",
       "path": "content/tools/orchestration/manus.md",
       "url": "content/tools/orchestration/manus",
-      "body": "Overview An AI platform that takes a natural language brief and autonomously scaffolds, writes, and ships a working full stack web application, aimed at non engineers or rapid internal tooling. Manus is reached over a documented surface on the prototyping, orchestration path; under a paid cost model; with manus, name, type, which means the things to measure are end to end latency at your real request shape, the error rate when the upstream is degraded, and what your system does when the call times out — none of which the feature list tells you. Why It's in the Arsenal Manus is a aI powered pl…"
+      "body": "Overview An AI platform that takes a natural language brief and autonomously scaffolds, writes, and ships a working full stack web application, aimed at non engineers or rapid internal tooling. Manus is a hosted service reached through its web app and API. The things to measure are end to end latency at your real request shape, the error rate when the upstream is degraded, and credit consumption per task — none of which the feature list tells you. Why It's in the Arsenal Manus is a aI powered platform for building full stack web applications and automating tasks. No direct sibling is catalogu…"
     },
     {
       "id": "marimo",
@@ -22706,7 +22706,7 @@
       "type": "project",
       "name": "ml-intern",
       "title": "ml-intern",
-      "description": "Retired Hugging Face agent that researched, wrote and shipped ML code, now archived with its CLI and hosted app shut down",
+      "description": "Retired Hugging Face agent that researched, wrote and shipped ML code, now archived and moved to the HuggingChat repo",
       "tags": [
         "huggingface",
         "agents"
@@ -22782,7 +22782,7 @@
       "phase": "model-layer",
       "path": "content/tools/model-layer/mlflow.md",
       "url": "content/tools/model-layer/mlflow",
-      "body": "TL;DR: MLflow covers the model registry leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded mode handling yourself before adopting it. Overview An open source platform for tracking ML experiments and managing a model registry with stage transitions (e.g. staging to production), self hostable end to end. Why It's in the Arsenal MLflow is catalogued here on the strength of its own documentation and public record rather than an independent measurement, so treat the claims below as what the project states about itself until you have run it. Key Fe…"
+      "body": "TL;DR: MLflow covers the model registry leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded mode handling yourself before adopting it. Overview An open source platform for tracking ML experiments and managing a model registry with stage transitions (e.g. staging to production), self hostable end to end. Why It's in the Arsenal MLflow is catalogued here on its documented tracking and registry role and an independent Panoply review; treat performance claims as what the project states until you have run it. Key Features Experiment tracking with m…"
     },
     {
       "id": "mllm",
@@ -24287,7 +24287,7 @@
       "status": "active",
       "path": "content/community/people/noam-shazeer.md",
       "url": "content/community/people/noam-shazeer",
-      "body": "Overview Author on the original Transformer and on much of the scaling and multimodal work that followed it, at Google. Why Follow Useful as a primary reference for the model architecture lineage itself — context handling, scaling, and multimodal integration as they were actually done rather than as they are summarised later. Notable Work Attention Is All You Need; Gopher; PaLM; Flamingo and the interleaved multimodal approach; TensorFlow and the LLM APIs at Google. Channels Primary profile website Resources Attention Is All You Need Gopher PaLM"
+      "body": "Overview Author on the original Transformer and on much of the scaling work that followed it at Google, including PaLM, Switch Transformer, and GShard. He co founded Character.AI in 2021, returned to Google in 2024 to co lead Gemini, and joined OpenAI in 2026. Why Follow Useful as a primary reference for the model architecture lineage itself — mixture of experts scaling and large model training as they were actually done rather than as they are summarised later. Notable Work Attention Is All You Need; PaLM; Switch Transformer; GShard; Mesh TensorFlow; Gemini (co lead, 2024–2026); Character.AI…"
     },
     {
       "id": "noca",
@@ -28474,7 +28474,7 @@
       "type": "tool",
       "name": "Puppeteer",
       "title": "Puppeteer",
-      "description": "Node.js browser automation library for Chrome and Chromium workflows",
+      "description": "Node.js browser automation library for Chrome, Chromium and Firefox workflows",
       "tags": [
         "data",
         "cloud"
@@ -28485,7 +28485,7 @@
       "phase": "data-ingestion",
       "path": "content/tools/data-ingestion/puppeteer.md",
       "url": "content/tools/data-ingestion/puppeteer",
-      "body": "TL;DR: Puppeteer, for the web scraping job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating. Overview A Node.js library for controlling Chrome/Chromium specifically, commonly used for scraping and automation tasks in JavaScript first stacks before Playwright's cross browser API became dominant. Why It's in the Arsenal The entry exists because Puppeteer is a node.js browser automation library for Chrome and Chromium workflows. Read it beside crawl4ai tool, firecrawl tool, jina reader: the choice between them is…"
+      "body": "TL;DR: Puppeteer, for the web scraping job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating. Overview A Node.js library and API for driving Chrome/Chromium via CDP and Firefox via WebDriver BiDi, commonly used for scraping and automation workflows in JavaScript first stacks. Why It's in the Arsenal The entry exists because Puppeteer is a Node.js browser automation library for Chrome, Chromium and Firefox workflows. Read it beside crawl4ai tool, firecrawl tool, jina reader: the choice between them is a deployme…"
     },
     {
       "id": "put-procedures-in-skills-and-hard-limits-in-tools",
@@ -33059,7 +33059,7 @@
       "status": "active",
       "path": "content/community/people/shreya-shankar.md",
       "url": "content/community/people/shreya-shankar",
-      "body": "Overview AI systems researcher at UC Berkeley working at the intersection of data management, human computer interaction and evaluation; builds tools that align LLM powered data analysis with human judgment. Why Follow Useful for rigorous thinking about LLM evaluation, criteria drift and document processing pipelines, and for research that turns evaluation ideas into usable systems. Notable Work DocETL and DocWrangler for LLM powered document processing; EvalGen and Who Validates the Validators? on aligning LLM judges with human criteria; The Prompt Report and co taught AI evals courses. Chan…"
+      "body": "Overview AI systems researcher working at the intersection of data management, human computer interaction and evaluation; PhD from UC Berkeley and incoming Assistant Professor at Carnegie Mellon University (starting 2027). Builds tools that align LLM powered data analysis with human judgment. Why Follow Useful for rigorous thinking about LLM evaluation, criteria drift and document processing pipelines, and for research that turns evaluation ideas into usable systems. Notable Work DocETL and DocWrangler for LLM powered document processing; EvalGen and Who Validates the Validators? on aligning…"
     },
     {
       "id": "sie",
@@ -33143,7 +33143,7 @@
       "phase": "orchestration",
       "path": "content/tools/orchestration/sim.md",
       "url": "content/tools/orchestration/sim",
-      "body": "Overview Sim is a platform for turning company workflows into background agents. Users map processes in a work map or knowledge graph, connect tools from a catalog of more than 280 integrations, and deploy agents through Sim Cloud, the Sim desktop app, an MCP endpoint or a CLI. The codebase is open source under Apache 2.0, so teams can self host the workspace and durable execution engine instead of buying the hosted plan. Why It's in the Arsenal Sim occupies an unusual point between no code workflow tools and code first agent frameworks. It keeps a visual builder and a hosted cloud, but ships…"
+      "body": "Overview Sim is a platform for turning company workflows into background agents. Users map processes in a work map or knowledge graph, connect tools from a catalog of more than 280 integrations, and deploy agents through Sim Cloud, the Sim desktop app, an MCP endpoint or a CLI. The core codebase is open source under Apache 2.0 (enterprise features sit under a separate licence), so teams can self host the workspace and durable execution engine instead of buying the hosted plan. Why It's in the Arsenal Sim occupies an unusual point between no code workflow tools and code first agent frameworks.…"
     },
     {
       "id": "simon-willison",
@@ -33515,7 +33515,7 @@
       "status": "active",
       "path": "content/research/sota-benchmarks.md",
       "url": "content/research/sota-benchmarks",
-      "body": "Overview This page lists benchmark leaderboards worth checking before making claims about model quality. It intentionally links to benchmark references rather than copying fast changing scores. Why It's in the Arsenal SOTA numbers age quickly. Linking to live benchmark sources is more trustworthy than freezing scores in Markdown without a refresh process. Key Features Benchmark What It Tests Link to Leaderboard / Reference MMLU Broad academic knowledge Papers with Code MMLU HumanEval Python code generation OpenAI HumanEval SWE Bench Real GitHub issue resolution SWE bench GAIA General AI assis…"
+      "body": "Overview This page lists benchmark leaderboards worth checking before making claims about model quality. It intentionally links to benchmark references rather than copying fast changing scores. Why It's in the Arsenal SOTA numbers age quickly. Linking to live benchmark sources is more trustworthy than freezing scores in Markdown without a refresh process. Key Features Benchmark What It Tests Link to Leaderboard / Reference MMLU Broad academic knowledge MMLU paper HumanEval Python code generation OpenAI HumanEval SWE Bench Real GitHub issue resolution SWE bench GAIA General AI assistant tasks…"
     },
     {
       "id": "sourcery",
@@ -35884,7 +35884,7 @@
       "status": "active",
       "path": "content/community/people/thomas-wolf.md",
       "url": "content/community/people/thomas-wolf",
-      "body": "Overview Co founded Hugging Face and serves as its chief science officer; co author of the original Transformer and contributor to efficient attention, large scale pretraining and open source AI. Why Follow Useful for the architecture and efficiency lineage behind long context work, and for a technical view of why training cost constrains the model sizes that are reachable. Notable Work The original Transformer; RoFormer and rotary position embeddings; Hugging Face Transformers, BigScience/BLOOM and LeRobot; large scale pretraining research including the Megatron line. Channels Primary profil…"
+      "body": "Overview Co founded Hugging Face and serves as its chief science officer; lead author of the Transformers library paper and contributor to Datasets, BigScience/BLOOM, FineWeb and LeRobot. Why Follow Useful for the architecture and tooling lineage behind practical Transformer software, and for a technical view of why training cost constrains the model sizes that are reachable. Notable Work The Transformers library and its 2020 paper; the Datasets library; the BigScience workshop and BLOOM; FineWeb; DistilBERT; LeRobot and Reachy Mini. Channels Primary profile github website Resources Transform…"
     },
     {
       "id": "tian-2026-looptitan",
@@ -36951,7 +36951,7 @@
       "phase": "serving-and-deployment",
       "path": "content/tools/serving-and-deployment/tyk-ai-gateway.md",
       "url": "content/tools/serving-and-deployment/tyk-ai-gateway",
-      "body": "Overview Tyk AI Gateway is the AI traffic layer of Tyk AI Studio, Tyk's API management product for platform teams. It places one gateway in front of model providers, internal LLM deployments, MCP servers and ordinary APIs, then applies the same authentication, policy, quota and observability model Tyk uses for REST and GraphQL. It can run in Tyk Cloud, hybrid or self managed modes, and an open source Community Edition is available alongside the paid Core and Enterprise plans. Why It's in the Arsenal Platform teams often inherit Tyk or another API gateway and then face a second stack for model…"
+      "body": "Overview Tyk AI Gateway is the AI traffic layer of Tyk AI Studio, Tyk's API management product for platform teams. It places one gateway in front of model providers, internal LLM deployments, MCP servers and ordinary APIs, then applies the same authentication, policy, quota and observability model Tyk uses for REST and GraphQL. It can run in Tyk Cloud, hybrid or self managed modes. Tyk Gateway and Tyk Pump are MPL 2.0 open source, AI Studio Community Edition is AGPL 3.0, and paid Core and Enterprise plans are sold by quote. Why It's in the Arsenal Platform teams often inherit Tyk or another A…"
     },
     {
       "id": "typesense",
@@ -37029,7 +37029,7 @@
       "phase": "evaluation-and-observability",
       "path": "content/tools/evaluation-and-observability/ultraeval-audio.md",
       "url": "content/tools/evaluation-and-observability/ultraeval-audio",
-      "body": "Overview UltraEval Audio is OpenBMB's evaluation framework for audio foundation models. Its README covers ASR, TTS, audio codecs, speech, sound, medicine, and music across 34 benchmarks and provides replication recipes for named models, making it a specialized alternative to general LLM evaluation suites. Why It's in the Arsenal The project deserves a slot despite its smaller star count because audio evaluation remains fragmented across task specific scripts and metrics. UltraEval Audio combines benchmark acquisition, model specific replication, metric execution, custom datasets, and isolated…"
+      "body": "Overview UltraEval Audio is OpenBMB's evaluation framework for audio foundation models. Its README covers ASR, TTS, audio codecs, speech, sound, medicine, and music across 36 benchmarks and provides replication recipes for named models, making it a specialized alternative to general LLM evaluation suites. Why It's in the Arsenal The project deserves a slot despite its smaller star count because audio evaluation remains fragmented across task specific scripts and metrics. UltraEval Audio combines benchmark acquisition, model specific replication, metric execution, custom datasets, and isolated…"
     },
     {
       "id": "ultralytics",
@@ -37789,7 +37789,7 @@
       "phase": "evaluation",
       "path": "content/tips-and-tricks/evaluation/validate-eval-tasks-with-empty-and-reference-patches.md",
       "url": "content/tips-and-tricks/evaluation/validate-eval-tasks-with-empty-and-reference-patches",
-      "body": "What & Why Benchmark scores are only meaningful if every task is solvable and actually tests a defect. SWE Bench Pro V2 applies a two sided gate: every task's reference patch must pass, and an empty patch must fail. The refresh dropped 89 tasks found invalid from the original 731, corrected 69 tasks whose instructions contradicted their tests, and had a second engineer solve corrected instructions blind from the prompt alone. An empty patch pass or reference patch failure makes a task invalid, not hard. Before / After Before: After: Implementation Run every task through the gate in a pristine…"
+      "body": "What & Why Benchmark scores are only meaningful if every task is solvable and actually tests a defect. SWE Bench Pro V2 applies a two sided gate: every task's reference patch must pass, and an empty patch must fail. The refresh dropped 89 tasks found invalid from the original 731, improved 211 tasks for dependency support, and had a second engineer solve every corrected instruction blind from the prompt alone. An empty patch pass or reference patch failure makes a task invalid, not hard. Before / After Before: After: Implementation Run every task through the gate in a pristine image. First ap…"
     },
     {
       "id": "validate-llm-judges-against-human-labels",
@@ -37986,7 +37986,7 @@
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/vellum.md",
       "url": "content/tools/dx-and-tooling/vellum",
-      "body": "TL;DR: A commercial platform for building, evaluating, versioning, and deploying LLM apps, with a visual builder for prompts/workflows plus an SDK — aimed at letting non engineers and engineers collaborate on the same production app. Freemium; a solid choice when cross functional prompt iteration matters. Overview Vellum is an end to end platform for LLM application development: authoring prompts and multi step workflows (visually or via SDK), running evaluations against test suites, versioning changes, and deploying to production behind an API. It targets the workflow gap where product/domai…"
+      "body": "TL;DR: A commercial platform for building, evaluating, versioning, and deploying LLM apps, with a visual builder for prompts/workflows plus an SDK — aimed at letting non engineers and engineers collaborate on the same production app. Freemium; a solid choice when cross functional prompt iteration matters. Shutdown notice: Vellum closed its AI development SaaS platform on 2026 10 31, cancelled personal assistant subscriptions on 2026 11 02, and turned off cloud hosted assistants from 2026 11 07 (data deleted 2026 12 13). The open source assistant harness remains available for self hosting. Ove…"
     },
     {
       "id": "venus-team-2026-skill-venus",

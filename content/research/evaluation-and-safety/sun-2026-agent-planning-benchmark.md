@@ -21,7 +21,7 @@ venue_url: https://arxiv.org/abs/2606.04874
 practical_applicability: high
 reproduction_status: code-available
 result_status: current
-citation_count_approx: 0
+citation_count_approx: 12
 has_code: true
 tldr: "Separates planning from execution with 4,209 multimodal cases covering feedback, tool noise, broken tools, and unsolvable tasks, then tests whether planning diagnostics improve execution."
 key_contribution: "Defines five planning settings across 22 domains and validates plan-focused refinement on ToolSandbox and tau2-bench tasks rather than inferring planning quality from end-to-end success alone."

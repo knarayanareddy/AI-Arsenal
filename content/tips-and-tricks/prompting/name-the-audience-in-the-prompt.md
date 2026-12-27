@@ -27,7 +27,7 @@ added_by: maintainer
 source_url: https://arxiv.org/abs/2311.10054
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Primary: Zheng et al. (https://arxiv.org/abs/2311.10054) found audience prompts outperformed role prompts in their evaluation, while generic personas did not reliably improve factual accuracy. Independent: PLOS One study (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0325664) confirms effects vary by persona and task."
+enrichment_notes: "Reviewed 2026-12-26. Primary: Zheng et al. (https://arxiv.org/abs/2311.10054) found audience-specific prompts beat speaker-specific prompts with small effect size, while generic personas did not reliably improve factual accuracy. Independent: PLOS One study (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0325664) confirms effects vary by persona and task."
 ---
 
 ## What & Why

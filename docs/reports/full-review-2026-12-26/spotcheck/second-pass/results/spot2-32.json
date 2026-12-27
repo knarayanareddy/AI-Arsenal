@@ -1,0 +1,68 @@
+{
+  "slice": "32",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/block-ssrf-by-validating-outbound-urls.md",
+      "reason": "Tightened attribution: OWASP covers DNS rebinding, redirects and cloud metadata; PortSwigger covers URL-validation bypasses and does not mention DNS rebinding or metadata."
+    },
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/checkpoint-agent-state-after-each-tool-call.md",
+      "reason": "Replaced the unreviewed AI-generated autonomous-agents.org synthesis with the primary Crab paper (arXiv:2604.28138), which shows chat-only recovery misses sandbox filesystem and process state."
+    },
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/use-typed-handoff-payloads-and-filter-transcripts-between-agents.md",
+      "reason": "Replaced the AI-assisted Biegao tutorial with the independent hands-on Agent Loop Notes test of remove_all_tools; attributed nested-history non-redaction to the official OpenAI docs."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/exclude-synthetic-traffic-from-user-metrics.md",
+      "reason": "Corrected the OpenTelemetry claim to deployment.environment.name, added Google SRE guidance on synthetic probes and error budgets, and stopped labelling the vendor Honeycomb blog as independent."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/log-latency-by-pipeline-stage.md",
+      "reason": "Attributed span structure to the OpenTelemetry GenAI guide and the per-stage p95/p99 recommendation to Tracekit, now labelled as a vendor guide."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/block-network-access-during-coding-agent-evaluations.md",
+      "reason": "Corrected the misidentified arXiv:2608.02670 title and claim from 'Permission Denied' to 'The Hardening Tax', which evaluates restricted egress among enterprise policy controls."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/keep-grading-tests-out-of-the-agent-sandbox.md",
+      "reason": "Tightened note to what the SWE-bench paper supports (test patch kept separate and run after the model patch) instead of 'documents isolated evaluation'; added pristine-image grading detail from Scale Labs."
+    },
+    {
+      "file": "content/tips-and-tricks/fine-tuning/establish-a-prompting-baseline-before-fine-tuning.md",
+      "reason": "Corrected the OpenAI statement: its self-serve fine-tuning API shut down on 2026-12-15 and the guide now lists prompting as an alternative while recommending a prompt/eval baseline."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/enable-prefix-caching-for-shared-system-prompts.md",
+      "reason": "Added the official vLLM automatic prefix caching URL, added the independent Prompt Cache paper (arXiv:2311.04934), removed the unsupported hit-rate-metrics claim, stopped labelling the Databricks vendor report as independent and updated the verification sentence."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/match-tool-call-parser-to-model.md",
+      "reason": "Replaced the mislabelled 'Independent OpenAI function-calling guide' with the independent Thinking Concurrently write-up on parser/template mismatches; kept the official vLLM Tool Calling docs."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/pin-snapshots-and-serve-offline.md",
+      "reason": "Replaced the vendor Safeguard blog mislabelled as independent with EPRI's offline deployment guide, and added the official Hugging Face download guide for revision pinning."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/wrap-prompt-data-in-xml-tags-after-escaping-markup.md",
+      "reason": "Tightened the note to the independent 480-test finding: XML vs Markdown made little difference to prompt-injection success, and escaping is hygiene rather than a security boundary."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/add-reranking-after-recall-is-acceptable.md",
+      "reason": "Tightened to what Cohere docs and the Nogueira and Cho paper support; avoided attributing the logical 'cannot recover candidates' limitation to the paper and added the missing no-benchmark note."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/use-query-rewriting-for-vague-questions.md",
+      "reason": "Tightened to Ma et al.'s reported QA gains and noted the extra rewrite call instead of claiming the paper confirms a latency tradeoff; removed the unlinked framework-docs claim."
+    },
+    {
+      "file": "content/tips-and-tricks/cost-and-performance/cache-embeddings-by-content-hash.md",
+      "reason": "Replaced the GPTCache semantic-response-cache paper with Barking Iguana's independent content-hash embedding-cache writeup; kept LangChain docs for the hash-key behavior."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 entries in slice spot2-32 against live official, primary-paper and third-party sources. All URLs resolved (200). Patterns: unreviewed AI-generated research syntheses, vendor blogs mislabelled as independent, an AI-assisted tutorial, a wrong paper title, over-attributed claims, a paper mismatch (semantic response cache used for embedding caching), and official links missing from notes. The slice checker reports 0 failing; schema, structure and taxonomy validation pass at 2,153 entries."
+}

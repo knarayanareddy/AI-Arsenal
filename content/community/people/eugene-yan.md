@@ -18,7 +18,7 @@ added_by: maintainer
 last_reviewed: '2026-12-26'
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: eugeneyan.com writing index plus DataTalks.Club guest profile (https://datatalks.club/people/eugeneyan.html) confirmed applied ML writing on production systems, retrieval, agents and evaluation."
+enrichment_notes: "Reviewed 2026-12-26: eugeneyan.com and writing index (https://eugeneyan.com/writing/) cover applied ML essays on production systems, retrieval, agents and evaluation; DataTalks.Club guest profile (https://datatalks.club/people/eugeneyan.html) confirms his applied ML writing and speaking."
 ---
 
 ## Overview
@@ -31,7 +31,7 @@ Useful as the fastest way to build a working mental model of production LLM syst
 
 ## Notable Work
 
-The Applied ML series covering LLM architecture, embeddings and retrieval, tool use, agents, and evaluation; “Patterns of Building AI Products”; the recurring essay series on designing and operating AI systems.
+The Applied ML series covering LLM architecture, embeddings and retrieval, tool use, agents, and evaluation; “Patterns for Building LLM-based Systems & Products”; the recurring essay series on designing and operating AI systems.
 
 ## Channels
 
@@ -41,6 +41,6 @@ The Applied ML series covering LLM architecture, embeddings and retrieval, tool 
 
 ## Resources
 
-- [Applied ML — essays](https://eugeneyan.com/writing/)
-- [Patterns of Building AI Products](https://eugeneyan.com/writing/)
+- [Writing index](https://eugeneyan.com/writing/)
+- [Patterns for Building LLM-based Systems & Products](https://eugeneyan.com/writing/llm-patterns/)
 

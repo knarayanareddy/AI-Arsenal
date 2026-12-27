@@ -53,7 +53,7 @@ avoid_when:
   - You need self-hosted inference; this entry covers the hosted API, not running open-weight DeepSeek models locally.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: api-docs.deepseek.com quickstart/pricing and deepseek.com; base URLs, model IDs, OpenAI/Anthropic compatibility and rates. Independent APIbenchmarks review: https://apibenchmarks.com/llm/deepseek-api — 72.7/100 for docs, reliability and SDKs. No API call.'
+enrichment_notes: 'Reviewed 2026-12-26: api-docs.deepseek.com quickstart/pricing and deepseek.com; base URLs, model IDs, OpenAI/Anthropic compatibility and rates. Independent Artificial Analysis DeepSeek provider page lists 5 models with measured intelligence, speed and blended prices ($0.18-$0.69 per 1M tokens): https://artificialanalysis.ai/providers/deepseek No API call.'
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -124,10 +124,11 @@ The pricing page lists prepaid billing and a granted balance, but no published f
 - [API pricing](https://api-docs.deepseek.com/quick_start/pricing)
 - [Your first API call](https://api-docs.deepseek.com/)
 - [Documentation](https://api-docs.deepseek.com/)
+- [Artificial Analysis DeepSeek provider page](https://artificialanalysis.ai/providers/deepseek)
 
 ## Buzz & Reception
 
-No independent third-party benchmark was verified in this pass. The official docs supplied the base URLs, model names, compatibility claims, and pricing tiers above. No API call was made for this entry.
+Artificial Analysis's DeepSeek provider page reports measured intelligence, speed and blended prices for DeepSeek's models, from $0.18 to $0.69 per 1 million tokens ([Artificial Analysis](https://artificialanalysis.ai/providers/deepseek)). The official docs supplied the base URLs, model names, compatibility claims, and pricing tiers above. No API call was made for this entry.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

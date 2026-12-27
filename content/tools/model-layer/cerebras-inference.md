@@ -110,7 +110,7 @@ pip install cerebras_cloud_sdk
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Artificial Analysis profiles Cerebras and publishes measured speed and price data.
 
 ---
 *Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*

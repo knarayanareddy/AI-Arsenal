@@ -40,7 +40,7 @@ alternatives: [langchain-tool, llama-index, crewai]
 github_url: https://github.com/Arindam200/awesome-ai-apps
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked GitHub repo and independent Early Signal profile (https://earlysignal.news/s/arindam200-awesome-ai-apps). Confirms 144 runnable LLM app examples across RAG, agents, voice, MCP and fine-tuning, MIT licence, active maintenance, and no single package/API."
+enrichment_notes: "Reviewed 2026-12-26. Checked official repo README (155 runnable LLM apps, MIT; pushed 2026-12-22) and independent write-up by Nathan Putnam (2026-04-05; https://nathanputnam.com/blog/arindam200/awesome-ai-apps). Confirms a multi-category collection of runnable LLM examples rather than one package or API. No hands-on run."
 ---
 
 ## Overview
@@ -115,4 +115,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-awesome-ai-apps has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-05 and last reviewed 2026-11-05; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+The GitHub repository showed 17,339 stars and a push on 2026-12-22 via ungh.cc on 2026-12-27. Independent write-up: [Nathan Putnam](https://nathanputnam.com/blog/arindam200/awesome-ai-apps) (2026-04-05). No hands-on app build was done for this review.

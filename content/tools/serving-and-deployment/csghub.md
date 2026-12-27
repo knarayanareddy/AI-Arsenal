@@ -38,7 +38,7 @@ alternatives: [huggingface-transformers]
 github_url: https://github.com/OpenCSGs/csghub
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenCSGs/csghub README. Independent: Ynteractive OpenCSG overview, 2026-12-04 (https://ynteractive.com/content/ai-tools/tool/opencsg), confirms self-hosted model, dataset and Spaces registry with OpenAI-compatible AI gateway. Multi-service deployment (database, object storage, Git) confirmed."
+enrichment_notes: "Reviewed 2026-12-26. Official repo https://github.com/OpenCSGs/csghub and docs confirm Apache-2.0 self-hosted model, dataset and Spaces hub, multi-service deployment (database, object storage, Git) and an OpenAI-compatible AI Gateway. Independent: Inside China AI profile (2026-12-04; https://insidechinaai.com/opencsg) covers CSGHub. No hands-on run."
 ---
 
 ## Overview
@@ -71,7 +71,7 @@ Architecturally, CSGHub relies on a decoupled microservices setup using Go and P
 
 ## Getting Started
 
-CSGHub is developed at https://github.com/OpenCSGs/csghub. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript, go, python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Serving & Deployment tooling.
+CSGHub is developed at https://github.com/OpenCSGs/csghub No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript, go, python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Serving & Deployment tooling.
 
 
 ## Use Cases
@@ -113,7 +113,7 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-Ynteractive's OpenCSG overview (2026-12-04) confirms CSGHub is an open-source, self-hostable model, dataset and Spaces hub with an OpenAI-compatible AI gateway and offline deployment support ([Ynteractive](https://ynteractive.com/content/ai-tools/tool/opencsg)).
+Inside China AI's OpenCSG profile (2026-12-04) covers CSGHub as an Apache-2.0, self-hostable model and dataset hub; the official docs describe an AI Gateway with OpenAI-compatible model access for the community edition ([Inside China AI](https://insidechinaai.com/opencsg), [AI Gateway docs](https://opencsg.com/docs/en/csghub/101/function/aigateway/intro)).
 
 ---
 *Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

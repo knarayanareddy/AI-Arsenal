@@ -65,7 +65,7 @@ best_for:
 avoid_if:
   - You need one small retrieval library or a deterministic production pipeline with no framework conventions.
   - You cannot inspect generated configs, MCP servers, data access, and model/provider costs.
-enrichment_notes: 'Reviewed 2026-12-26 against official repo/docs and independent M8ven code review (https://m8ven.ai/mcp/openbmb/ultrarag), confirming MCP-based YAML pipelines, pipeline UI and 69 declared tools. Benchmark and deployment claims stay workload-specific.'
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/docs and independent Fuller-Smith analysis (http://fuller-smith.co.uk/news/20261202openbmbsultraragturnsragpipelinebuildingintolowcodemcpassembly) covering MCP component assembly and low-code tradeoffs. Benchmark and deployment claims stay workload-specific.'
 ---
 
 ## Overview

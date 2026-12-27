@@ -187,7 +187,7 @@ This table is exhaustive for tools tagged with job = deployment.
 | [BentoML](../serving-and-deployment/bentoml.md) | serving and deployment | freemium | Yes | Yes | Yes | python | recommended |
 | [Bifrost](../serving-and-deployment/bifrost.md) | serving and deployment | freemium | Yes | Yes | Yes | go | solid-choice |
 | [Camunda](../orchestration/camunda.md) | orchestration | freemium | Yes | Yes | No | java | solid-choice |
-| [Cerebrium](../serving-and-deployment/cerebrium.md) | serving and deployment | usage-based | Yes | No | No | python | solid-choice |
+| [Cerebrium](../serving-and-deployment/cerebrium.md) | serving and deployment | usage-based | Yes | No | No | python | use-with-caution |
 | [Chutes](../serving-and-deployment/chutes.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Cloudflare AI Gateway](../serving-and-deployment/cloudflare-ai-gateway.md) | serving and deployment | freemium | Yes | No | No | typescript | recommended |
 | [Cloudflare Workflows](../orchestration/cloudflare-workflows.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |

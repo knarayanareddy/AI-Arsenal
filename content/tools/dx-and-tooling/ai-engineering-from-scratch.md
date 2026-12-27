@@ -36,7 +36,7 @@ avoid_when:
   - "Adopting the implementations as production dependencies, which transfers maintenance of every edge case to your team"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against the GitHub repo and lesson layout; independent scored.tools review (https://scored.tools/blog/ai-engineering-from-scratch-review-2026) confirms the math-first curriculum, 20 phases and planned-lesson gaps. No hands-on course run."
+enrichment_notes: "Reviewed 2026-12-26 against the GitHub repo and lesson layout (542 lessons, 20 phases, MIT); independent scored.tools review (https://scored.tools/blog/ai-engineering-from-scratch-review-2026) confirms the math-first curriculum and flagged planned-but-empty lessons at its May 2026 publication. No hands-on course run."
 buzz_sources: []
 ---
 

@@ -48,7 +48,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: ["mmlu-pro", "ifeval"]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Zheng et al., MT-Bench/Chatbot Arena (arXiv:2306.05685), Hugging Face mt_bench_human_judgments and AlpacaEval leaderboard. Independent: Judging the Judges, IJCNLP 2025 (https://aclanthology.org/2025.ijcnlp-long.18), confirms position bias and protocol variance. Protocol remains ambiguous; judge scores are not comparable across setups."
+enrichment_notes: "Reviewed 2026-12-26. Official: Zheng et al., MT-Bench/Chatbot Arena (arXiv:2306.05685), Hugging Face mt_bench_human_judgments and AlpacaEval leaderboard. Independent: Judging the Judges, IJCNLP 2025 (https://aclanthology.org/2025.ijcnlp-long.18), finds position bias varies across judges and tasks. Protocol remains ambiguous; judge scores are not comparable across setups."
 tags: [evaluation, llm]
 ---
 

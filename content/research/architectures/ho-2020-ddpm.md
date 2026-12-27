@@ -18,7 +18,7 @@ practical_applicability: medium
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 20000
+citation_count_approx: 22691
 
 tldr: "Made diffusion models practical for high-quality image generation by training a network to reverse a gradual noising process, establishing the denoising-diffusion recipe behind modern image and video generators"
 key_contribution: "Connected diffusion probabilistic models to denoising score matching and showed a simple reweighted training objective (predict the added noise) produces high-fidelity samples, turning diffusion into a competitive generative paradigm"
@@ -33,7 +33,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2006.11239, NeurIPS 2020 proceedings record, official code github.com/hojonathanho/diffusion, and Hugging Face Papers https://huggingface.co/papers/2006.11239 (title, year match). Reproduction status remains reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2006.11239, NeurIPS 2020 proceedings record, official code github.com/hojonathanho/diffusion, and OpenAlex record https://openalex.org/W3036167779 (title, year match; 22,691 citations). Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview

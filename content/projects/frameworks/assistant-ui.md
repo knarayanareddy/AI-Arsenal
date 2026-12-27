@@ -30,7 +30,7 @@ best_for:
   - "You are building a React chat product and need streaming, retries, attachments, markdown, voice dictation and accessible primitives without designing every interaction state."
   - "You want to render tool calls and JSON responses as custom React components and collect inline human approvals inside the thread."
 avoid_if:
-  - "Your frontend is not React or you need only a transport contract; AG-UI covers the event protocol without UI components."
+  - "Your frontend is neither React nor Vue, or you need only a transport contract; AG-UI covers the event protocol without UI components."
   - "You need a full-stack agent runtime or hosted model gateway; assistant-ui supplies the frontend layer and adapters, leaving orchestration to your backend."
 upstream_dependencies: []
 downstream_consumers: []
@@ -90,7 +90,7 @@ The interactive setup scaffolds a Next.js app or adds the components and runtime
 
 ## Limitations
 
-- The library is React and TypeScript only; Vue, Svelte or server-rendered non-React products need a different frontend layer.
+- The library is primarily React and TypeScript; a separate Vue binding package (@assistant-ui/vue) is still at 0.0.x, and Svelte or non-React server-rendered products need a different frontend layer.
 - Adapter coverage depends on the backend: a custom agent endpoint needs the data-stream adapter or a new adapter implementation.
 - Copying registry components means upgrades are deliberate code merges rather than a simple package version bump, and stale third-party tutorials may reference retired packages.
 - This review did not render the components or run an accessibility audit; visual behaviour and screen-reader results still need verification in the target app.

@@ -2,7 +2,7 @@
 id: cui-2026-mma-safetybench
 title: "MMA-SafetyBench: A Benchmark for Multimodal Agent Safety Evaluation"
 phase: evaluation-and-safety
-venue: arxiv-preprint
+venue: neurips
 year: 2026
 authors:
   - "Cui, B."
@@ -14,7 +14,7 @@ arxiv_id: "2610.19384"
 arxiv_url: "https://arxiv.org/abs/2610.19384"
 pdf_url: "https://arxiv.org/pdf/2610.19384"
 code_url: "https://github.com/Alibaba-VELLDEPTH/MMA-SafetyBench"
-venue_url: null
+venue_url: "https://neurips.cc/virtual/2026/poster/139339"
 practical_applicability: high
 reproduction_status: code-available
 result_status: current
@@ -35,7 +35,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2610.19384 (abstract, limitations, conclusion) and the MMA-SafetyBench repository (HTTP 200) on 2026-12-26. Abstract and HTML checked; no hands-on run. Independent: OpenAlex record https://openalex.org/W7221928958 lists 0 citations; title matched."
+enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2610.19384 (abstract, limitations, conclusion; NeurIPS 2026 E&D Track poster acceptance comment) and the MMA-SafetyBench repository (HTTP 200). Abstract and HTML checked; no hands-on run. Independent: OpenAlex record https://openalex.org/W7221928958 lists 0 citations; title matched."
 ---
 
 ## Overview
@@ -73,7 +73,7 @@ The authors note that MMA-SafetyBench measures susceptibility to controlled visu
 
 ## Reproductions & Follow-up Work
 
-The official code is at [Alibaba-VELLDEPTH/MMA-SafetyBench](https://github.com/Alibaba-VELLDEPTH/MMA-SafetyBench) and returned HTTP 200 on 2026-12-26. No independent reproduction was identified on that date. The paper is an arXiv preprint submitted 2026-10-14.
+The official code is at [Alibaba-VELLDEPTH/MMA-SafetyBench](https://github.com/Alibaba-VELLDEPTH/MMA-SafetyBench) and returned HTTP 200 on 2026-12-26. No independent reproduction was identified on that date. The paper was submitted to arXiv on 2026-10-14; the arXiv comment states acceptance to the NeurIPS 2026 Evaluations and Datasets Track (Poster).
 
 ## Relation to the Arsenal
 

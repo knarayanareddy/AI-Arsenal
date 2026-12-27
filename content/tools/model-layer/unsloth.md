@@ -49,7 +49,7 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: unslothai/unsloth repo (optimized kernels for faster, lower-memory LoRA/QLoRA). Independent: Nodus comparison (https://nodus-compute.ai/blog/unsloth-vs-axolotl) confirms single-machine speed/VRAM advantage and multi-node limits. No hands-on run; supported architectures are narrower."
+enrichment_notes: "Reviewed 2026-12-26: unslothai/unsloth repo checked. Independent MarkTechPost comparison (2026-07-22) https://www.marktechpost.com/2026/07/22/unsloth-vs-axolotl-vs-trl-vs-llama-factory-a-fine-tuning-framework-comparison-on-speed-vram-and-multi-gpu confirms single-GPU speed/VRAM gains and multi-GPU limits. No hands-on run."
 ---
 
 > **TL;DR:** Unsloth covers the fine-tuning leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.
@@ -118,7 +118,7 @@ Follow the official documentation at https://github.com/unslothai/unsloth for th
 
 ## Buzz & Reception
 
-- Included because this tool appears in current AI engineering tool comparisons for fine-tuning.
+- MarkTechPost's July 2026 comparison ranks Unsloth first for single-GPU LoRA/QLoRA speed and context length while noting multi-GPU support remains limited.
 
 ---
 *Last reviewed: 2026-06-30 by @maintainer*

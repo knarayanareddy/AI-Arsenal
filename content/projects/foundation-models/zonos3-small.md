@@ -40,7 +40,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: GitHub and README (77 stars, pushed 2026-12-23, Apache-2.0): 61B total/3.9B active, H100 requirement. Independent: Neural Brew (https://neuralbrew.ai/en/articles/2026/12/zyphra-zonos3-small-open-source-audio-61b-moe-apache-2) notes 58 GB 8-bit serving and Open ASR 3rd overall/1st open multilingual. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub, README and Hugging Face model card (77 stars, pushed 2026-12-23, Apache-2.0): 61B total/3.9B active, H100 requirement. Independent: Hugging Face Open ASR Leaderboard (https://huggingface.co/spaces/hf-audio/open_asr_leaderboard) lists ZONOS3-Small 3rd overall and 1st open-weight on multilingual ASR (10.8 mean rank). No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
