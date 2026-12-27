@@ -17,7 +17,7 @@ github_stars: 7542
 github_stars_last_30d: 28
 trending_score: 17
 last_commit: "2026-11-11"
-docs_url: "https://docs.h2o.ai/h2o-3"
+docs_url: "https://github.com/h2oai/h2o-3"
 demo_url: null
 paper_url: null
 paper_id: null
@@ -41,7 +41,7 @@ alternatives: [lightgbm-org-lightgbm, onnxruntime, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 7,542 stars and last push 2026-11-11 verified live via ungh.cc/GitHub. docs_url updated to the H2O-3 docs landing page (docs.h2o.ai/h2o-3); actively-maintained signal removed (last push 2026-11-11); stale \"no alternative catalogued\" bullet corrected. Source-based check; no hands-on run."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 7,542 stars and last push 2026-11-11 verified live via ungh.cc/GitHub. docs_url reset to the GitHub repository after the docs site failed the link check; actively-maintained signal removed (last push 2026-11-11); stale \"no alternative catalogued\" bullet corrected. Source-based check; no hands-on run."
 added_date: "2026-09-28"
 last_reviewed: "2026-12-27"
 added_by: maintainer
@@ -116,7 +116,7 @@ This is the distributed platform entry in content/projects/frameworks, and the c
 
 ## Resources
 
-- [H2O-3 documentation](https://docs.h2o.ai/h2o-3)
+- [H2O-3 README and documentation links](https://github.com/h2oai/h2o-3#readme)
 - [H2O-3 GitHub repository](https://github.com/h2oai/h2o-3)
 - [MOJO model format documentation](https://mojoml.ai/)
 
