@@ -28,7 +28,7 @@ alternatives:
   - jina-reader
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -43,15 +43,15 @@ avoid_when:
   - You want ready-to-use LLM-formatted output with screenshots/actions; that's the newer crawler tools' job
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (6,253), license, and last push (2026-07-01) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (7,383 stars, Apache-2.0, last push 2026-12-22); docs at trafilatura.readthedocs.io live (2.4.0). Feature claims from official docs; no hands-on run."
 verdict: recommended
 verdict_rationale: The quiet workhorse behind many LLM training corpora; still the accuracy/speed reference for text extraction
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/adbar/trafilatura
-    date: '2026-07-08'
-    description: 6,253 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "7,383 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview
@@ -119,7 +119,7 @@ Follow the official documentation at https://trafilatura.readthedocs.io for the 
 
 ## Buzz & Reception
 
-- 6,253 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 7,383 stars on GitHub as of 2026-12-27 (verified via GitHub).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; verified on GitHub.*

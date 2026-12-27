@@ -13,10 +13,10 @@ org_or_maintainer: "danielmiessler"
 tags: [tool-use, agents]
 maturity: production
 cost_model: open-source
-github_stars: 44909
+github_stars: 45024
 github_stars_last_30d: 814
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://docs.fabric.so"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 44095 stars, MIT license, Go primary language, last commit 2026-09-27, 5 GitHub topics, homepage danielmiessler.com. Front matter fields, plugin chain stages, and the web-extraction helper are read from official docs; no pattern was executed in this session."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (45,024 stars, last push 2026-12-26, MIT, Go); docs redirect to fabric.so and resolve. Patterns folder moved to data/patterns and the link was updated. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/danielmiessler/Fabric", "date": "2026-09-28", "description": "44,095 stars and last commit 2026-09-27 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -104,7 +104,7 @@ The lightest-weight agent-side pattern runner in the Arsenal and a natural compa
 
 - [GitHub — danielmiessler/Fabric](https://github.com/danielmiessler/Fabric)
 - [Fabric documentation](https://docs.fabric.so)
-- [Patterns directory](https://github.com/danielmiessler/fabric/tree/main/patterns)
+- [Patterns directory](https://github.com/danielmiessler/fabric/tree/main/data/patterns)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (44,095 stars, last commit 2026-09-27, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (45,024 stars, last commit 2026-12-26, license MIT, verified via GitHub on 2026-12-27)*

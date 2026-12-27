@@ -13,8 +13,8 @@ audience:
   - founder
 access: public
 activity_level: very-active
-activity_evidence: "Publishes a near-daily 'AINews' digest plus weekly essays; RSS feed shows dated entries through 2026-06-14, and the author's own January 2026 post cites 80,000 AINews subscribers and describes daily/weekly/broader publishing cadences (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "RSS feed shows near-daily AINews digests and weekly podcast/essay posts through 2026-12-26, including '[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines' (2026-12-24) and a podcast post on 2026-12-26 (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Subscribe and configure your preferred cadence -- Latent Space explicitly supports opting in/out of the daily AINews digest separately from the weekly podcast-notes and broader essay emails, so pick the frequency that matches how much AI news you actually want daily"
@@ -26,9 +26,9 @@ cost: "free (core); paid tiers available via Substack subscription"
 related_communities:
   - "latent-space-podcast"
   - "ai-engineer-worlds-fair"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Cadence and subscriber-count evidence both come from a first-party 2026 post by the author explicitly describing the newsletter's own publishing structure and subscriber base, a stronger evidence type than third-party inference."
+enrichment_notes: "Refreshed 2026-12-27: RSS feed checked; near-daily AINews digests and weekly posts continue through 2026-12-26. The earlier subscriber figure was not re-verified, so it was dropped from the activity claim. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -55,7 +55,7 @@ Don't default into all three publishing cadences if you want a lighter-touch sig
 
 ## Activity & health
 
-Confirmed near-daily AINews publishing cadence plus weekly essays via a dated RSS feed showing entries through 2026-06-14, and a first-party January 2026 post by the author ("Scaling without Slop") citing 80,000 AINews subscribers and explicitly describing the daily/weekly/broader-essay publishing structure that remains current as of this check (checked 2026-07-06).
+The RSS feed shows near-daily AINews digests plus weekly podcast and essay posts through 2026-12-26, including "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines" (2026-12-24) (checked 2026-12-27). This confirms the near-daily and weekly publishing cadences.
 
 ## Safety & moderation
 
@@ -72,4 +72,4 @@ Paired with [Latent Space (Podcast)](../creators/latent-space-podcast.md), the s
 - ["Scaling without Slop" — author's 2026 post describing subscriber count and publishing cadences](https://www.latent.space/p/2026)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

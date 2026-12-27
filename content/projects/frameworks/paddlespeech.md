@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 63
 trending_score: 20
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: paddlespeech
@@ -53,7 +53,6 @@ relation_to_stack:
   - build-on-top
   - deploy-as-is
 health_signals:
-  - actively-maintained
   - org-backed
   - community-driven
 ecosystem_role:
@@ -64,10 +63,7 @@ best_for:
 avoid_if:
   - Your stack is PyTorch-only and adopting PaddlePaddle is undesirable
   - You need a minimal embedded runtime rather than a full framework
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-06-21 activity verified via the GitHub API on 2026-07-12. Won a NAACL 2022 best-demo award; strongest for Chinese.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 12,704 stars, and last push 2026-08-12 verified live; no commits in the last 30 days, so health signal changed to org-backed + community-driven. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -105,7 +101,7 @@ Install with `pip install paddlespeech` (and PaddlePaddle), then run tasks throu
 
 - Adoption risk for PaddleSpeech is mostly operational rather than technical — resource cost at your scale, dependency failure behaviour, and the upgrade path when interfaces move.
 - Documentation describes intended behaviour, not observed behaviour: latency, memory and failure rates for PaddleSpeech at your scale need measuring before this informs a production decision.
-- No alternative is catalogued alongside PaddleSpeech here, so the entry cannot tell you what it is better than; treat that absence as a gap in the comparison rather than as a verdict.
+- PyTorch speech toolkits such as ESPnet and SpeechBrain have broader community tooling and examples; PaddleSpeech's clearest advantage is Chinese-language coverage inside the PaddlePaddle ecosystem.
 
 ## Relation to the Arsenal
 

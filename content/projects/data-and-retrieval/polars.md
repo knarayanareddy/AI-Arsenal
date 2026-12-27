@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 1839
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: polars
@@ -39,8 +39,8 @@ tags:
   - embeddings
 maturity: production
 cost_model: open-source
-github_stars: 40826
-last_commit: '2026-12-11'
+github_stars: 40915
+last_commit: '2026-12-26'
 docs_url: https://docs.pola.rs/
 phase: data-and-retrieval
 domain:
@@ -59,10 +59,7 @@ best_for:
 avoid_if:
   - You depend heavily on the mature pandas ecosystem of third-party integrations
   - Your data is small enough that pandas' familiarity outweighs any speed gain
-enrichment_notes: |-
-  Repository, MIT license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. API differs from pandas; expect a learning curve.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified via ungh.cc and GitHub: 40,915 stars, last push 2026-12-26, MIT, active; docs.pola.rs returns 200. API differs from pandas; expect a learning curve. Source-based check; no hands-on run."
 ---
 
 ## Overview

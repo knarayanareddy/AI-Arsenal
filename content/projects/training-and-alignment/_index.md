@@ -43,14 +43,14 @@ Before adding an entry here, apply the Frame Decision gate from the projects-ver
 
 ### Most Popular
 
-- [minimind](./jingyaogong-minimind.md) — ⭐ 76708
-- [LlamaFactory](./hiyouga-llamafactory.md) — ⭐ 76528
-- [nanoGPT](./nanogpt.md) — ⭐ 65538
-- [nanochat](./karpathy-nanochat.md) — ⭐ 61281
-- [Colossal-AI (HPC-AI Tech)](./colossalai.md) — ⭐ 41427
-- [lerobot](./huggingface-lerobot.md) — ⭐ 29418
-- [Open R1 (Hugging Face)](./open-r1.md) — ⭐ 26496
-- [verl](./verl.md) — ⭐ 24543
+- [minimind](./jingyaogong-minimind.md) — ⭐ 77907
+- [LlamaFactory](./hiyouga-llamafactory.md) — ⭐ 76723
+- [nanoGPT](./nanogpt.md) — ⭐ 65954
+- [nanochat](./karpathy-nanochat.md) — ⭐ 61586
+- [Colossal-AI (HPC-AI Tech)](./colossalai.md) — ⭐ 41426
+- [lerobot](./huggingface-lerobot.md) — ⭐ 29692
+- [Open R1 (Hugging Face)](./open-r1.md) — ⭐ 26498
+- [verl](./verl.md) — ⭐ 24668
 - [SkillOpt](./skillopt.md) — ⭐ 19869
 - [Agent Lightning](./agent-lightning.md) — ⭐ 19095
 
@@ -84,7 +84,7 @@ Before adding an entry here, apply the Frame Decision gate from the projects-ver
 - [s3prl](./s3prl-s3prl.md) — Research toolkit that wraps dozens of self-supervised speech pretraining methods behind one hidden-state interface, so comparisons run through a single call
 - [SkillOpt](./skillopt.md) — Microsoft's text-space optimizer for improving reusable natural-language agent skills from trajectory feedback while keeping the underlying LLM frozen
 - [torchtitan](./torchtitan.md) — PyTorch-native training platform with clean-room implementations of large-scale parallelism and extension points
-- [Transformer Lab](./transformerlab.md) — An open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models across local hardware and GPU clusters
+- [Transformer Lab](./transformerlab.md) — Archived 2026-12-13: open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models
 - [verl](./verl.md) — ByteDance-initiated RL post-training library implementing HybridFlow, with FSDP/Megatron backends and vLLM/SGLang rollouts for GRPO and PPO
 - [VLM-R1](./vlm-r1.md) — Open framework for training vision-language models with reinforcement learning (GRPO/R1-style) to improve visual reasoning and grounded understanding
 - [VLM2Vec](./vlm2vec.md) — Multimodal embedding and training framework covering VLM2Vec, MMEB, and later multimodal embedding benchmarks

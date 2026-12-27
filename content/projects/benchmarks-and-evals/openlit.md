@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [observability, tracing, monitoring, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 3151
+github_stars: 3187
 github_stars_last_30d: 629
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-27"
 docs_url: "https://docs.openlit.io/"
 demo_url: null
 paper_url: null
@@ -48,9 +48,9 @@ alternatives: [openllmetry, langfuse, phoenix, helicone]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Re-verified 2026-10-25: GitHub API 2881 stars, 170 open issues, last push 2026-10-22, Apache-2.0. Body rewritten from the README, which now positions the project as an agent-harness platform (tracing, evals with CI gates, runtime guardrails, prompt hub, rule engine, vault, GPU monitoring) and documents the coding-agent CLI."
+enrichment_notes: "Refreshed 2026-12-27: GitHub API (stars 3,187, 160 open issues, Apache-2.0, last push 2026-12-27); docs resolve. Removed the dead CLI install-script and `openlit coding` commands (path 404); coding-agent setup now described from current docs. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -68,7 +68,7 @@ Around that spine it has accumulated the pieces an agent team needs after tracin
 
 Most LLM observability products ask you to choose them: the SDK is theirs, the data format is theirs, and the retention policy is theirs. OpenLIT's answer to that is architectural. Because the artifact is OTel, adopting it is reversible — you can run it next to an existing observability stack, and if you stop using its UI the spans keep flowing to whatever collector you point at. That is a materially different adoption risk from a proprietary-format platform, and it is checkable: read a span and see whether it is an OTel span.
 
-The second reason is the coding-agent path. `openlit coding install --vendor=claude-code` (or `cursor`, `codex`, `opencode`) instruments agent sessions that happen in a terminal rather than in your application, which is where a lot of engineering work now happens and where application-level SDKs see nothing.
+The second reason is the coding-agent path. OpenLIT lists Claude Code, Codex and Cursor among the harnesses it supports, and its agent views are trace-derived, so a coding-agent session shows up alongside application traces once spans carry the `gen_ai.*` attributes and a `service.name`.
 
 ## Architecture
 
@@ -101,15 +101,7 @@ import openlit
 openlit.init()   # instruments supported providers, frameworks and vector DBs
 ```
 
-For coding agents, add the CLI and check it worked before trusting the traces:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/openlit/openlit/main/cli/scripts/install.sh | sh
-openlit configure --endpoint http://127.0.0.1:4318
-openlit coding install --vendor=all && openlit doctor
-```
-
-`openlit doctor` is the step people skip; a CLI-style agent that is not emitting spans looks identical to one whose instrumentation failed to install, and the doctor command distinguishes them.
+For coding agents, instrument the process that emits their spans with the SDK (or point its OTel exporter at `http://127.0.0.1:4318`) and check that spans carry `gen_ai.*` attributes with the expected `service.name` — a coding agent that is not emitting spans looks identical to one whose instrumentation failed to install.
 
 ## Key Use Cases
 
@@ -130,7 +122,7 @@ openlit coding install --vendor=all && openlit doctor
 ## Limitations
 
 - **Collector literacy is assumed.** An OTLP endpoint, a collector pipeline and span context are prerequisites the quickstart does not teach; a first-time team burns a day on vocabulary before the first trace lands, and the docs are written for readers who already have it.
-- **170 open issues, no vendor SLA.** Nothing stands behind the project but the maintainers' attention. When a blocker appears while you are debugging a production agent, the escalation path is a GitHub thread — budget for that, or keep a second backend warm.
+- **160 open issues, no vendor SLA.** Nothing stands behind the project but the maintainers' attention. When a blocker appears while you are debugging a production agent, the escalation path is a GitHub thread — budget for that, or keep a second backend warm.
 - **Evaluation is the weak flank.** Datasets, experiment comparison and evaluator curation exist but are shallow relative to purpose-built evaluation products, so the sane arrangement is this project for spans and a specialist next to it for judge design and regression datasets.
 - **Monkey-patching breaks quietly on upgrades.** `openlit.init()` instruments third-party libraries at import time, so a provider SDK release can change the shape of a span, or drop one, without an error. Pin the instrumented SDKs together and re-verify after upgrades.
 - **The UI moved faster than the API.** Screens and navigation changed repeatedly through 2026 as the pitch shifted from LLM observability to agent-harness engineering; bookmarks and dashboard muscle memory do not survive a minor release.

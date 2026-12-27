@@ -16,10 +16,10 @@ tags:
   - inference
 maturity: production
 cost_model: open-source
-github_stars: 15747
+github_stars: 15827
 github_stars_last_30d: 845
 trending_score: 55
-last_commit: '2026-12-08'
+last_commit: '2026-12-26'
 docs_url: https://github.com/SWivid/F5-TTS
 demo_url: https://huggingface.co/spaces/mrfakename/E2-F5-TTS
 paper_url: https://arxiv.org/abs/2410.06885
@@ -50,9 +50,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (14.9k), MIT code license, active development (last push 2026-07-05) verified via the GitHub API on 2026-07-08. Checkpoint data licensing (CC-BY-NC training data for the main release) noted from the repo. Paper arXiv:2410.06885.
+enrichment_notes: "Refreshed 2026-12-27: repo verified (15,827 stars, last push 2026-12-26, MIT code); checkpoint data terms (Emilia CC-BY-NC) still flagged upstream. Paper arXiv:2410.06885. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

@@ -12,7 +12,7 @@ primary_language: Other
 tags: [agents, code-gen, structured-output]
 maturity: production
 cost_model: open-source
-github_stars: 3491
+github_stars: 3574
 github_stars_last_30d: 614
 trending_score: 55
 last_commit: "2026-09-10"
@@ -21,7 +21,7 @@ demo_url: null
 phase: framework
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [community-driven]
 ecosystem_role:
   - "Turns book-length style advice into scoped Markdown rules that a coding agent can actually load and obey."
 best_for:
@@ -38,9 +38,9 @@ alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 2877, MIT, null primary language, last commit 2026-09-10, topics, homepage. From README: mini/nano/full tiers and the Clean Architecture, Clean Code, A Philosophy line and rule counts. Per-book compatibility and installed behavior not run."
+enrichment_notes: "Refreshed 2026-12-27: repo ciembor/agent-rules-books verified (3,574 stars, last push 2026-09-10, MIT); docs site and skills.sh listing resolve. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

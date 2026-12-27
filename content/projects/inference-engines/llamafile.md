@@ -13,10 +13,10 @@ org_or_maintainer: "Mozilla.ai"
 tags: [llm, inference, local, edge]
 maturity: production
 cost_model: open-source
-github_stars: 26869
+github_stars: 26986
 github_stars_last_30d: 384
 trending_score: 46
-last_commit: "2026-12-10"
+last_commit: "2026-12-21"
 docs_url: "https://docs.mozilla.ai/llamafile"
 demo_url: null
 paper_url: null
@@ -47,9 +47,9 @@ alternatives: [llama-cpp, ollama, localai]
 integrates_with: [whisper-cpp]
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Re-verified 2026-10-25: repo is now mozilla-ai/llamafile (26,485 stars, 216 open issues, last push 2026-10-12), README states it is a Mozilla Builders project now revamped by Mozilla.ai. 0.10.x moved to a new build system aligned with upstream llama.cpp; pre-built llamafiles are published under huggingface.co/mozilla-ai/llamafile_0.10."
+enrichment_notes: "Refreshed 2026-12-27: mozilla-ai/llamafile verified via ungh.cc and GitHub (26,986 stars, last push 2026-12-21); Apache-2.0 confirmed from the LICENSE file; docs resolve; open-issue bullet softened. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -125,7 +125,7 @@ Two flags are worth knowing immediately: `--chat` drops into an interactive sess
 - **Single-process, no batching.** One model, one queue; concurrency behaviour is llama.cpp's, with no scheduler to tune. Do not put this behind a team.
 - **Building your own requires the target platform toolchain.** The distribution artifact is portable; producing it is not, and cross-building is not the supported path.
 - **Model choice is whatever has been packaged.** The pre-built set is curated and lags the GGUF ecosystem; anything unusual means building it yourself.
-- **Six-hundred-plus open issues against a small team.** Mozilla.ai's revamp revived activity, but support bandwidth is limited and the issue tracker reflects it.
+- **Hundreds of open issues against a small team.** Mozilla.ai's revamp revived activity, but support bandwidth is limited and the issue tracker reflects it.
 
 ## Relation to the Arsenal
 

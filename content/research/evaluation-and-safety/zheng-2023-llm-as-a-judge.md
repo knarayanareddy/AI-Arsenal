@@ -32,9 +32,10 @@ tags:
   - evaluation
   - llm
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: verified
+enrichment_notes: "Refreshed 2026-12-27: arXiv record, authors, FastChat repo, NeurIPS page and links re-checked; fixed broken Papers With Code link, LMArena link (now arena.ai) and one stale internal reference. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -62,7 +63,7 @@ The paper evaluates LLM-as-judge in two complementary ways (paper Section 3): fi
 
 ## Practical Applicability
 
-If you need to evaluate open-ended LLM output quality at any meaningful scale — comparing prompt variants, model versions, or fine-tuning checkpoints — LLM-as-judge is the validated, scalable default technique this paper established, and it's directly implemented in this catalog's evaluation tooling (`opik`, `deepeval`, and the RAG-specific evaluation approach in `ragas-paper`/`ragas-rag-evaluation`) rather than something you need to build from scratch. You must actively apply this paper's own documented bias mitigations rather than assuming a naive "ask GPT-4 to score this" implementation is unbiased: randomize response order to control for position bias, be skeptical of length-correlated quality judgments (verbosity bias), and avoid or specifically account for a model judging its own outputs (self-enhancement bias) — these are not edge cases, they are the paper's own headline caveats, and ignoring them is a common and avoidable evaluation mistake.
+If you need to evaluate open-ended LLM output quality at any meaningful scale — comparing prompt variants, model versions, or fine-tuning checkpoints — LLM-as-judge is the validated, scalable default technique this paper established, and it's directly implemented in this catalog's evaluation tooling (`opik`, `deepeval`, and the RAG-specific evaluation approach in `es-2023-ragas`/`ragas-rag-evaluation`) rather than something you need to build from scratch. You must actively apply this paper's own documented bias mitigations rather than assuming a naive "ask GPT-4 to score this" implementation is unbiased: randomize response order to control for position bias, be skeptical of length-correlated quality judgments (verbosity bias), and avoid or specifically account for a model judging its own outputs (self-enhancement bias) — these are not edge cases, they are the paper's own headline caveats, and ignoring them is a common and avoidable evaluation mistake.
 
 ## Limitations & Critiques
 
@@ -82,5 +83,5 @@ This paper does not build on another entry in this catalog's research vertical (
 - [arXiv](https://arxiv.org/abs/2306.05685)
 - [Official Code](https://github.com/lm-sys/FastChat)
 - [Venue Proceedings](https://papers.nips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html)
-- [Papers With Code](https://paperswithcode.com/paper/judging-llm-as-a-judge-with-mt-bench-and)
-- [Key Reproduction / Analysis](https://lmarena.ai/) — Chatbot Arena's live, continuously operated successor platform, an ongoing large-scale real-world validation of the human-preference-measurement approach this paper established
+- [Hugging Face Papers](https://huggingface.co/papers/2306.05685)
+- [Key Reproduction / Analysis](https://arena.ai/) — Arena (formerly LMArena and Chatbot Arena)'s live, continuously operated successor platform, an ongoing large-scale real-world validation of the human-preference-measurement approach this paper established

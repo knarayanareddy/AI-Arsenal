@@ -21,7 +21,7 @@ protocol:
 leaderboards:
   - name: openai/simple-evals (reference results)
     url: https://github.com/openai/simple-evals
-    last_checked: '2026-07-08'
+    last_checked: '2026-12-27'
 known_issues:
   - 'Scores depend heavily on the scaffold: search backend, browsing budget, and tool design move results more than the base model'
   - The live web changes – pages get deleted or created, so answer findability drifts over time
@@ -32,7 +32,7 @@ recommended_usage:
   - Report the search/browsing stack alongside the model – numbers are scaffold+model, never model-only
   - Pair with GAIA for general tool-use and with task-completion evals for end-to-end usefulness
   - Re-run baselines periodically; web drift silently shifts difficulty
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -40,10 +40,7 @@ related_benchmarks:
   - gaia
   - webarena
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the BrowseComp paper (arXiv:2504.12516) and openai/simple-evals; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: checked openai/simple-evals repo and arXiv:2504.12516 (both live). No stale factual claims found. Source-based check; no hands-on run."
 tags:
   - evaluation
   - agents

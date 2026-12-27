@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T14:16:29.236Z",
+  "generated_at": "2026-12-27T21:38:50.326Z",
   "count": 337,
   "items": [
     {
@@ -99,8 +99,9 @@
       ],
       "added_date": "2026-06-14",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; guidance and code shape still accurate; fixed the internal reference to starter-simple-react-agent, which applies the same step-budget pattern. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/agents-and-orchestration/add-a-max-step-budget-to-every-agent.md",
       "url": "content/tips-and-tricks/agents-and-orchestration/add-a-max-step-budget-to-every-agent",
@@ -108,7 +109,7 @@
       "section_path": "content/tips-and-tricks/agents-and-orchestration",
       "display_name": "Add A Max Step Budget To Every Agent Loop",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -118,11 +119,11 @@
         "Verification"
       ],
       "reading_time_minutes": 2,
-      "word_count": 316,
-      "body_html": "<h2>What &amp; Why</h2>\n<p>Forcing an agent to terminate after a fixed maximum number of planning or tool-call steps prevents runaway loops from consuming unbounded API cost and hitting request timeouts. Without a budget, an agent stuck in a reasoning loop (repeatedly retrying a failing tool call, or oscillating between two plans) has no mechanism to stop itself — the budget is an external circuit breaker the agent cannot reason its way around.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong></p>\n<pre><code class=\"language-python\">while not task_complete:\n    action = agent.plan(state)\n    state = execute(action)\n</code></pre>\n<p><strong>After:</strong></p>\n<pre><code class=\"language-python\">MAX_STEPS = 15\nfor step in range(MAX_STEPS):\n    if task_complete:\n        break\n    action = agent.plan(state)\n    state = execute(action)\nelse:\n    return partial_result(state, reason=\"step_budget_exceeded\")\n</code></pre>\n<h2>Implementation</h2>\n<p>Set <code>MAX_STEPS</code> from the p95 step count observed on real production traces for the task type, not a guess — most well-scoped agent tasks complete in 5–10 steps; 15–20 is a reasonable starting ceiling. On budget exhaustion, return whatever partial progress exists with an explicit <code>step_budget_exceeded</code> reason rather than a bare error.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Setting the budget too low truncates legitimate multi-step tasks before completion — profile your p95 step count on real traces first, don't guess</li>\n<li>A hard cutoff with no graceful exit leaves the user with silence instead of a partial answer — return the best partial result instead of a bare error</li>\n<li>Step count alone doesn't cap cost if individual steps call expensive tools — pair with a token or dollar budget for tasks with expensive per-step actions</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this if your agent already has a different termination guarantee (e.g. a tree-search algorithm with its own depth limit) — a redundant outer budget adds no safety and only risks conflicting cutoffs</li>\n<li>Skip this for single-shot, non-looping tool calls — there is no loop to bound</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: step budgets are a standard, widely-documented safeguard in ReAct-style and tool-using agent loops, cited across practitioner post-mortems of runaway-cost and infinite-loop incidents in production agent deployments; this catalog's own <code>simple-react-agent</code> build example applies the same pattern.</p>\n",
-      "body_text": "What & Why Forcing an agent to terminate after a fixed maximum number of planning or tool call steps prevents runaway loops from consuming unbounded API cost and hitting request timeouts. Without a budget, an agent stuck in a reasoning loop (repeatedly retrying a failing tool call, or oscillating between two plans) has no mechanism to stop itself — the budget is an external circuit breaker the agent cannot reason its way around. Before / After Before: After: Implementation Set MAX STEPS from the p95 step count observed on real production traces for the task type, not a guess — most well scoped agent tasks complete in 5–10 steps; 15–20 is a reasonable starting ceiling. On budget exhaustion, return whatever partial progress exists with an explicit step budget exceeded reason rather than a bare error. Gotchas Setting the budget too low truncates legitimate multi step tasks before completion — profile your p95 step count on real traces first, don't guess A hard cutoff with no graceful exit leaves the user with silence instead of a partial answer — return the best partial result instead of a bare error Step count alone doesn't cap cost if individual steps call expensive tools — pair with a token or dollar budget for tasks with expensive per step actions When NOT to Apply Skip this if your agent already has a different termination guarantee (e.g. a tree search algorithm with its own depth limit) — a redundant outer budget adds no safety and only risks conflicting cutoffs Skip this for single shot, non looping tool calls — there is no loop to bound Verification Production verified: step budgets are a standard, widely documented safeguard in ReAct style and tool using agent loops, cited across practitioner post mortems of runaway cost and infinite loop incidents in production agent deployments; this catalog's own simple react agent build example applies the same pattern.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "word_count": 317,
+      "body_html": "<h2>What &amp; Why</h2>\n<p>Forcing an agent to terminate after a fixed maximum number of planning or tool-call steps prevents runaway loops from consuming unbounded API cost and hitting request timeouts. Without a budget, an agent stuck in a reasoning loop (repeatedly retrying a failing tool call, or oscillating between two plans) has no mechanism to stop itself — the budget is an external circuit breaker the agent cannot reason its way around.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong></p>\n<pre><code class=\"language-python\">while not task_complete:\n    action = agent.plan(state)\n    state = execute(action)\n</code></pre>\n<p><strong>After:</strong></p>\n<pre><code class=\"language-python\">MAX_STEPS = 15\nfor step in range(MAX_STEPS):\n    if task_complete:\n        break\n    action = agent.plan(state)\n    state = execute(action)\nelse:\n    return partial_result(state, reason=\"step_budget_exceeded\")\n</code></pre>\n<h2>Implementation</h2>\n<p>Set <code>MAX_STEPS</code> from the p95 step count observed on real production traces for the task type, not a guess — most well-scoped agent tasks complete in 5–10 steps; 15–20 is a reasonable starting ceiling. On budget exhaustion, return whatever partial progress exists with an explicit <code>step_budget_exceeded</code> reason rather than a bare error.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Setting the budget too low truncates legitimate multi-step tasks before completion — profile your p95 step count on real traces first, don't guess</li>\n<li>A hard cutoff with no graceful exit leaves the user with silence instead of a partial answer — return the best partial result instead of a bare error</li>\n<li>Step count alone doesn't cap cost if individual steps call expensive tools — pair with a token or dollar budget for tasks with expensive per-step actions</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this if your agent already has a different termination guarantee (e.g. a tree-search algorithm with its own depth limit) — a redundant outer budget adds no safety and only risks conflicting cutoffs</li>\n<li>Skip this for single-shot, non-looping tool calls — there is no loop to bound</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: step budgets are a standard, widely-documented safeguard in ReAct-style and tool-using agent loops, cited across practitioner post-mortems of runaway-cost and infinite-loop incidents in production agent deployments; this catalog's own <code>starter-simple-react-agent</code> build example applies the same pattern.</p>\n",
+      "body_text": "What & Why Forcing an agent to terminate after a fixed maximum number of planning or tool call steps prevents runaway loops from consuming unbounded API cost and hitting request timeouts. Without a budget, an agent stuck in a reasoning loop (repeatedly retrying a failing tool call, or oscillating between two plans) has no mechanism to stop itself — the budget is an external circuit breaker the agent cannot reason its way around. Before / After Before: After: Implementation Set MAX STEPS from the p95 step count observed on real production traces for the task type, not a guess — most well scoped agent tasks complete in 5–10 steps; 15–20 is a reasonable starting ceiling. On budget exhaustion, return whatever partial progress exists with an explicit step budget exceeded reason rather than a bare error. Gotchas Setting the budget too low truncates legitimate multi step tasks before completion — profile your p95 step count on real traces first, don't guess A hard cutoff with no graceful exit leaves the user with silence instead of a partial answer — return the best partial result instead of a bare error Step count alone doesn't cap cost if individual steps call expensive tools — pair with a token or dollar budget for tasks with expensive per step actions When NOT to Apply Skip this if your agent already has a different termination guarantee (e.g. a tree search algorithm with its own depth limit) — a redundant outer budget adds no safety and only risks conflicting cutoffs Skip this for single shot, non looping tool calls — there is no loop to bound Verification Production verified: step budgets are a standard, widely documented safeguard in ReAct style and tool using agent loops, cited across practitioner post mortems of runaway cost and infinite loop incidents in production agent deployments; this catalog's own starter simple react agent build example applies the same pattern.",
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "add-a-minimal-reproduction-prompt",
@@ -155,8 +156,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen minimal-reproduction debugging discipline; no external source URL. Related tips/entries verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/debugging-and-observability/add-a-minimal-reproduction-prompt.md",
       "url": "content/tips-and-tricks/debugging-and-observability/add-a-minimal-reproduction-prompt",
@@ -164,7 +166,7 @@
       "section_path": "content/tips-and-tricks/debugging-and-observability",
       "display_name": "Keep the Smallest Failing Prompt for Every Recurring Issue",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -177,8 +179,8 @@
       "word_count": 280,
       "body_html": "<h2>What &amp; Why</h2>\n<p>When a failure is diagnosed, reduce it to the smallest prompt/context pair that still reproduces the issue, and keep that minimal version on hand rather than only the full original trace. A minimal reproduction isolates the actual cause from unrelated context, making it faster to verify a fix and faster for anyone else debugging the same class of issue later.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> the only record of a failure is the full original production trace, with a long conversation history and large retrieved-context block, most of which is unrelated to the actual failure.</p>\n<p><strong>After:</strong> the failure is reduced to the smallest input (often a single short prompt with minimal context) that still reliably reproduces it, stored alongside the original trace.</p>\n<h2>Implementation</h2>\n<p>Starting from the original failing trace, remove pieces of context, history, or instructions one at a time, re-running after each removal, until removing anything further stops reproducing the failure — keep that reduced version as the canonical repro case.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>A minimal reproduction needs re-verification as still failing before reuse — model or prompt updates can make it stop reproducing the issue</li>\n<li>Reducing to minimal form takes deliberate effort; skipping it and keeping the full original trace as the \"repro\" slows down future debugging</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip minimal-reduction effort for one-off, non-recurring failures that are unlikely to need future debugging reference</li>\n<li>Not worth the time investment if the failure is already trivially simple (a single short prompt with no extraneous context)</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: reducing failures to minimal reproduction cases is a standard, widely documented debugging discipline across software engineering generally, directly applicable to LLM application debugging.</p>\n",
       "body_text": "What & Why When a failure is diagnosed, reduce it to the smallest prompt/context pair that still reproduces the issue, and keep that minimal version on hand rather than only the full original trace. A minimal reproduction isolates the actual cause from unrelated context, making it faster to verify a fix and faster for anyone else debugging the same class of issue later. Before / After Before: the only record of a failure is the full original production trace, with a long conversation history and large retrieved context block, most of which is unrelated to the actual failure. After: the failure is reduced to the smallest input (often a single short prompt with minimal context) that still reliably reproduces it, stored alongside the original trace. Implementation Starting from the original failing trace, remove pieces of context, history, or instructions one at a time, re running after each removal, until removing anything further stops reproducing the failure — keep that reduced version as the canonical repro case. Gotchas A minimal reproduction needs re verification as still failing before reuse — model or prompt updates can make it stop reproducing the issue Reducing to minimal form takes deliberate effort; skipping it and keeping the full original trace as the \"repro\" slows down future debugging When NOT to Apply Skip minimal reduction effort for one off, non recurring failures that are unlikely to need future debugging reference Not worth the time investment if the failure is already trivially simple (a single short prompt with no extraneous context) Verification Production verified: reducing failures to minimal reproduction cases is a standard, widely documented debugging discipline across software engineering generally, directly applicable to LLM application debugging.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "add-evals-before-refactors",
@@ -211,8 +213,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen baseline-eval-before-refactor discipline; no external source URL. Related tips/entries verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/evaluation/add-evals-before-refactors.md",
       "url": "content/tips-and-tricks/evaluation/add-evals-before-refactors",
@@ -220,7 +223,7 @@
       "section_path": "content/tips-and-tricks/evaluation",
       "display_name": "Add an Eval Harness Before Refactoring Prompts or Retrieval Logic",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -233,8 +236,8 @@
       "word_count": 290,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Before refactoring a prompt, retrieval step, or any other part of an LLM pipeline, run the existing behavior against a representative eval set and record the baseline. Without a pre-change baseline, there is no way to tell whether a refactor improved, regressed, or had no effect on output quality — you're left comparing memory of \"how it used to feel\" against the new behavior.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> a prompt is edited directly in production code, with quality assessed informally by spot-checking a few outputs after deployment.</p>\n<p><strong>After:</strong> the existing prompt is run against a 15-20 case eval set, the baseline scores are recorded, the refactor is made, and the same eval set is re-run to produce a before/after comparison.</p>\n<h2>Implementation</h2>\n<p>Build or reuse a small eval set (15-20 representative cases covering typical and edge-case inputs), run it against current behavior to record a baseline score, make the intended change, and re-run the same eval set to measure the actual delta before shipping.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Without a pre-change baseline, there's no way to distinguish an actual regression from normal output variance</li>\n<li>A minimal eval set is enough to catch large regressions — waiting for a comprehensive suite before any change means changes never happen safely</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip formal eval-before-refactor for cosmetic changes with no behavioral impact (e.g. renaming an internal variable)</li>\n<li>Not sufficient on its own for very high-stakes changes — pair with staged rollout and production monitoring, since a static eval set can't catch every real-world input pattern</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: running a baseline eval before making prompt or pipeline changes is a standard, widely documented practice in LLM application engineering discipline.</p>\n",
       "body_text": "What & Why Before refactoring a prompt, retrieval step, or any other part of an LLM pipeline, run the existing behavior against a representative eval set and record the baseline. Without a pre change baseline, there is no way to tell whether a refactor improved, regressed, or had no effect on output quality — you're left comparing memory of \"how it used to feel\" against the new behavior. Before / After Before: a prompt is edited directly in production code, with quality assessed informally by spot checking a few outputs after deployment. After: the existing prompt is run against a 15 20 case eval set, the baseline scores are recorded, the refactor is made, and the same eval set is re run to produce a before/after comparison. Implementation Build or reuse a small eval set (15 20 representative cases covering typical and edge case inputs), run it against current behavior to record a baseline score, make the intended change, and re run the same eval set to measure the actual delta before shipping. Gotchas Without a pre change baseline, there's no way to distinguish an actual regression from normal output variance A minimal eval set is enough to catch large regressions — waiting for a comprehensive suite before any change means changes never happen safely When NOT to Apply Skip formal eval before refactor for cosmetic changes with no behavioral impact (e.g. renaming an internal variable) Not sufficient on its own for very high stakes changes — pair with staged rollout and production monitoring, since a static eval set can't catch every real world input pattern Verification Production verified: running a baseline eval before making prompt or pipeline changes is a standard, widely documented practice in LLM application engineering discipline.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "add-hybrid-search-for-exact-terms",
@@ -326,8 +329,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen few-shot edge-case guidance; no external source URL. Related tips verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/prompting/add-output-examples-for-edge-cases.md",
       "url": "content/tips-and-tricks/prompting/add-output-examples-for-edge-cases",
@@ -335,7 +339,7 @@
       "section_path": "content/tips-and-tricks/prompting",
       "display_name": "Add Few-Shot Examples for Edge Cases, Not Just the Happy Path",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -348,8 +352,8 @@
       "word_count": 282,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Include at least one few-shot example demonstrating a known edge case (empty input, ambiguous input, out-of-scope request, malformed data) alongside typical happy-path examples. Few-shot examples teach the model a distribution of expected behavior; if that distribution never includes edge cases, the model has no demonstrated pattern for handling them and improvises inconsistently at inference time.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> three few-shot examples, all well-formed inputs with clean expected outputs.</p>\n<p><strong>After:</strong> two happy-path examples plus one edge-case example (e.g. an input missing a required field, paired with the exact clarifying-question or fallback output expected).</p>\n<h2>Implementation</h2>\n<p>Identify the 1-3 most frequent edge cases from production traces or known failure modes, write one demonstrated (input, correct-output) pair for each, and insert them alongside your existing happy-path few-shot examples rather than replacing them.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>A prompt with only happy-path examples generalizes inconsistently on edge-case-shaped inputs, since the model has no demonstrated behavior for them</li>\n<li>Too many edge-case examples relative to typical-case examples can skew the model toward over-flagging normal inputs — keep the ratio close to your real input distribution</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this if the task genuinely has no meaningful edge cases (e.g. a fixed-format transformation with no ambiguous inputs possible)</li>\n<li>Not useful if you don't yet know what your actual edge cases are — instrument production traces first, then come back and add examples for the ones that actually occur</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: demonstrating edge-case handling via few-shot examples rather than relying on generalization is a well-documented mitigation in few-shot prompting failure-mode writeups.</p>\n",
       "body_text": "What & Why Include at least one few shot example demonstrating a known edge case (empty input, ambiguous input, out of scope request, malformed data) alongside typical happy path examples. Few shot examples teach the model a distribution of expected behavior; if that distribution never includes edge cases, the model has no demonstrated pattern for handling them and improvises inconsistently at inference time. Before / After Before: three few shot examples, all well formed inputs with clean expected outputs. After: two happy path examples plus one edge case example (e.g. an input missing a required field, paired with the exact clarifying question or fallback output expected). Implementation Identify the 1 3 most frequent edge cases from production traces or known failure modes, write one demonstrated (input, correct output) pair for each, and insert them alongside your existing happy path few shot examples rather than replacing them. Gotchas A prompt with only happy path examples generalizes inconsistently on edge case shaped inputs, since the model has no demonstrated behavior for them Too many edge case examples relative to typical case examples can skew the model toward over flagging normal inputs — keep the ratio close to your real input distribution When NOT to Apply Skip this if the task genuinely has no meaningful edge cases (e.g. a fixed format transformation with no ambiguous inputs possible) Not useful if you don't yet know what your actual edge cases are — instrument production traces first, then come back and add examples for the ones that actually occur Verification Production verified: demonstrating edge case handling via few shot examples rather than relying on generalization is a well documented mitigation in few shot prompting failure mode writeups.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "add-provider-timeout-and-retry-policies",
@@ -2065,8 +2069,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; per-tool retry cap guidance and related tips still accurate and resolve in the catalog. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/agents-and-orchestration/cap-agent-tool-retries.md",
       "url": "content/tips-and-tricks/agents-and-orchestration/cap-agent-tool-retries",
@@ -2074,7 +2079,7 @@
       "section_path": "content/tips-and-tricks/agents-and-orchestration",
       "display_name": "Cap Agent Tool Retries at a Fixed Count Per Tool",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -2087,8 +2092,8 @@
       "word_count": 299,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Limit how many times an agent may retry a single failing tool call before giving up and surfacing the failure, tracked independently per tool rather than as one global counter. Without a per-tool cap, an agent that keeps calling a broken or misconfigured tool consumes its entire step budget on one failure instead of trying alternative approaches.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong></p>\n<pre><code class=\"language-python\">while True:\n    result = call_tool(name, args)\n    if result.ok:\n        break\n</code></pre>\n<p><strong>After:</strong></p>\n<pre><code class=\"language-python\">MAX_RETRIES_PER_TOOL = 3\nretries = {}\nresult = call_tool(name, args)\nwhile not result.ok and retries.get(name, 0) &lt; MAX_RETRIES_PER_TOOL:\n    retries[name] = retries.get(name, 0) + 1\n    result = call_tool(name, args)\nif not result.ok:\n    return ToolResult(error=result.error, exhausted=True)\n</code></pre>\n<h2>Implementation</h2>\n<p>Track a retry counter keyed by tool name (or tool-call site if a tool is invoked from multiple points), increment on each failed attempt, and once the cap is hit, return an <code>exhausted</code> result the agent's planner can use to try a different tool or give up gracefully rather than a silent hang.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>A global retry counter across all tools masks a single misbehaving tool — track retries per tool-call site, not per agent run</li>\n<li>Retrying identical failing arguments wastes the budget — only retry if the agent actually changes the arguments between attempts, otherwise fail fast rather than burning all 3 retries on the same mistake</li>\n<li>Exponential backoff between retries adds latency the user feels — cap total retry wall-clock time, not only the count, for latency-sensitive paths</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for tools with no transient failure modes (a pure computation with no external dependency either always succeeds or always fails identically — retrying doesn't help)</li>\n<li>Skip a fixed numeric cap if your framework already provides adaptive retry-with-circuit-breaker behavior at the infrastructure layer — don't duplicate the mechanism</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: per-tool retry caps are a standard defensive pattern in tool-using agent loops, referenced alongside <code>add-a-max-step-budget-to-every-agent</code> in practitioner writeups on bounding agent cost and preventing infinite retry loops in production deployments.</p>\n",
       "body_text": "What & Why Limit how many times an agent may retry a single failing tool call before giving up and surfacing the failure, tracked independently per tool rather than as one global counter. Without a per tool cap, an agent that keeps calling a broken or misconfigured tool consumes its entire step budget on one failure instead of trying alternative approaches. Before / After Before: After: Implementation Track a retry counter keyed by tool name (or tool call site if a tool is invoked from multiple points), increment on each failed attempt, and once the cap is hit, return an exhausted result the agent's planner can use to try a different tool or give up gracefully rather than a silent hang. Gotchas A global retry counter across all tools masks a single misbehaving tool — track retries per tool call site, not per agent run Retrying identical failing arguments wastes the budget — only retry if the agent actually changes the arguments between attempts, otherwise fail fast rather than burning all 3 retries on the same mistake Exponential backoff between retries adds latency the user feels — cap total retry wall clock time, not only the count, for latency sensitive paths When NOT to Apply Skip this for tools with no transient failure modes (a pure computation with no external dependency either always succeeds or always fails identically — retrying doesn't help) Skip a fixed numeric cap if your framework already provides adaptive retry with circuit breaker behavior at the infrastructure layer — don't duplicate the mechanism Verification Production verified: per tool retry caps are a standard defensive pattern in tool using agent loops, referenced alongside add a max step budget to every agent in practitioner writeups on bounding agent cost and preventing infinite retry loops in production deployments.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "cap-concurrent-requests-with-admission-control",
@@ -2588,8 +2593,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen answer-span-aware chunk sizing guidance; no external source URL. Related tips verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/rag-and-retrieval/choose-chunk-size-by-answer-span-length.md",
       "url": "content/tips-and-tricks/rag-and-retrieval/choose-chunk-size-by-answer-span-length",
@@ -2597,7 +2603,7 @@
       "section_path": "content/tips-and-tricks/rag-and-retrieval",
       "display_name": "Choose Chunk Size by Expected Answer Span Length, Not a Default",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -2610,8 +2616,8 @@
       "word_count": 391,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Size retrieval chunks based on how long the answers to your actual query types tend to be, not a default value copied from a tutorial. A chunk much larger than the answer span dilutes the embedding with irrelevant surrounding text, hurting retrieval precision; a chunk much smaller than the answer span splits the answer across multiple chunks, hurting recall of the complete answer.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> <code>chunk_size = 1000</code> applied uniformly regardless of document type or query pattern.</p>\n<p><strong>After:</strong> measure the token length of ground-truth answer spans in a sample of real queries against your corpus, and set chunk size to comfortably contain the typical span (e.g. 150–300 tokens for short factual QA, 500–800 tokens for explanatory content).</p>\n<h2>Implementation</h2>\n<p>Pull 20–30 representative (query, answer-source-passage) pairs from your corpus, measure the token length of each answer-source passage, and set chunk size at roughly the 75th percentile of that distribution — large enough to contain most answers whole, without being so large it dilutes retrieval precision for shorter ones.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Chunk size interacts with chunk overlap and embedding model choice — changing chunk size without re-evaluating retrieval recall on your own eval set can make things worse even when the change is theoretically correct</li>\n<li>A single fixed chunk size rarely fits both short factual answers and long explanatory answers in the same corpus — consider parent-child chunking instead of forcing one size to fit everything</li>\n<li>Token-based chunk size limits don't map cleanly to semantic units — a 512-token chunk can still split a sentence or table row in half; prefer semantic- or sentence-boundary-aware splitting where your parser supports it</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip manual tuning if your corpus is small and uniform enough that a single reasonable default already performs well on your eval set — don't over-engineer what isn't broken</li>\n<li>Skip this specific technique if your retrieval failures are dominated by embedding-model quality rather than chunk sizing — diagnose with <code>measure-retrieval-recall-before-answer-quality</code> first to confirm the actual bottleneck before tuning chunk size</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: answer-span-aware chunk sizing is a widely reported technique in practitioner RAG-tuning writeups and is the direct mechanism this catalog's <code>measure-retrieval-recall-before-answer-quality</code> tip recommends diagnosing before making chunking changes.</p>\n",
       "body_text": "What & Why Size retrieval chunks based on how long the answers to your actual query types tend to be, not a default value copied from a tutorial. A chunk much larger than the answer span dilutes the embedding with irrelevant surrounding text, hurting retrieval precision; a chunk much smaller than the answer span splits the answer across multiple chunks, hurting recall of the complete answer. Before / After Before: chunk size = 1000 applied uniformly regardless of document type or query pattern. After: measure the token length of ground truth answer spans in a sample of real queries against your corpus, and set chunk size to comfortably contain the typical span (e.g. 150–300 tokens for short factual QA, 500–800 tokens for explanatory content). Implementation Pull 20–30 representative (query, answer source passage) pairs from your corpus, measure the token length of each answer source passage, and set chunk size at roughly the 75th percentile of that distribution — large enough to contain most answers whole, without being so large it dilutes retrieval precision for shorter ones. Gotchas Chunk size interacts with chunk overlap and embedding model choice — changing chunk size without re evaluating retrieval recall on your own eval set can make things worse even when the change is theoretically correct A single fixed chunk size rarely fits both short factual answers and long explanatory answers in the same corpus — consider parent child chunking instead of forcing one size to fit everything Token based chunk size limits don't map cleanly to semantic units — a 512 token chunk can still split a sentence or table row in half; prefer semantic or sentence boundary aware splitting where your parser supports it When NOT to Apply Skip manual tuning if your corpus is small and uniform enough that a single reasonable default already performs well on your eval set — don't over engineer what isn't broken Skip this specific technique if your retrieval failures are dominated by embedding model quality rather than chunk sizing — diagnose with measure retrieval recall before answer quality first to confirm the actual bottleneck before tuning chunk size Verification Production verified: answer span aware chunk sizing is a widely reported technique in practitioner RAG tuning writeups and is the direct mechanism this catalog's measure retrieval recall before answer quality tip recommends diagnosing before making chunking changes.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "choose-int4-only-after-quality-tests",
@@ -6197,8 +6203,9 @@
       ],
       "added_date": "2026-06-14",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; runtime feature-flag kill switch guidance and related tips still accurate and resolve in the catalog. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/agents-and-orchestration/keep-a-kill-switch-for-agent-actions.md",
       "url": "content/tips-and-tricks/agents-and-orchestration/keep-a-kill-switch-for-agent-actions",
@@ -6206,7 +6213,7 @@
       "section_path": "content/tips-and-tricks/agents-and-orchestration",
       "display_name": "Keep a Kill Switch for Risky Agent Tools",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -6219,8 +6226,8 @@
       "word_count": 348,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Wire a runtime feature flag around each risky agent tool (one with real-world side effects) so it can be disabled instantly without a code deploy if the agent starts misbehaving in production. A kill switch is the fastest available mitigation during an active incident — faster than rolling back a deploy, faster than fixing the underlying prompt or logic bug.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> tool availability is hard-coded at deploy time; disabling a misbehaving tool requires a new release.</p>\n<p><strong>After:</strong> <code>if not feature_flags.is_enabled(f\"tool.{name}\"): return ToolResult(error=\"tool_disabled\")</code> checked before every tool dispatch, flippable from a flag dashboard or config service in seconds.</p>\n<h2>Implementation</h2>\n<p>Use an existing feature-flag service (LaunchDarkly, a database-backed flag table, or even an environment variable read on each request if your deploy cadence is fast enough) gating each risky tool's dispatch path; ensure the disabled state is also surfaced back to the agent's context so it stops retrying a tool call that will never succeed.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>A kill switch that requires a code deploy to flip is too slow for an active incident — use a runtime feature flag, not a config file that needs a redeploy</li>\n<li>If the kill switch disables a tool the agent does not know is disabled, it will keep trying to call it and burn retries/steps on a call that will never succeed — surface the disabled state to the agent's context, not only to the executor</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for tools with no meaningful real-world side effect (pure read/search operations) — there's limited incident-response value in being able to kill a harmless tool quickly</li>\n<li>Skip building a custom flag system if your deployment pipeline is already fast enough (sub-minute) that a code-level disable is an acceptable incident response time for your risk tolerance</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: feature-flagged tool disablement is a standard incident-response pattern reported by practitioners running agents with real-world side effects (payments, sends, deployments) in production, used specifically to allow near-instant mitigation without waiting on a deploy cycle.</p>\n",
       "body_text": "What & Why Wire a runtime feature flag around each risky agent tool (one with real world side effects) so it can be disabled instantly without a code deploy if the agent starts misbehaving in production. A kill switch is the fastest available mitigation during an active incident — faster than rolling back a deploy, faster than fixing the underlying prompt or logic bug. Before / After Before: tool availability is hard coded at deploy time; disabling a misbehaving tool requires a new release. After: if not feature flags.is enabled(f\"tool.{name}\"): return ToolResult(error=\"tool disabled\") checked before every tool dispatch, flippable from a flag dashboard or config service in seconds. Implementation Use an existing feature flag service (LaunchDarkly, a database backed flag table, or even an environment variable read on each request if your deploy cadence is fast enough) gating each risky tool's dispatch path; ensure the disabled state is also surfaced back to the agent's context so it stops retrying a tool call that will never succeed. Gotchas A kill switch that requires a code deploy to flip is too slow for an active incident — use a runtime feature flag, not a config file that needs a redeploy If the kill switch disables a tool the agent does not know is disabled, it will keep trying to call it and burn retries/steps on a call that will never succeed — surface the disabled state to the agent's context, not only to the executor When NOT to Apply Skip this for tools with no meaningful real world side effect (pure read/search operations) — there's limited incident response value in being able to kill a harmless tool quickly Skip building a custom flag system if your deployment pipeline is already fast enough (sub minute) that a code level disable is an acceptable incident response time for your risk tolerance Verification Production verified: feature flagged tool disablement is a standard incident response pattern reported by practitioners running agents with real world side effects (payments, sends, deployments) in production, used specifically to allow near instant mitigation without waiting on a deploy cycle.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "keep-a-real-data-anchor-when-adding-synthetic-examples",
@@ -7123,8 +7130,9 @@
       ],
       "added_date": "2026-06-14",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen raw-plus-parsed logging guidance; no external source URL. Related tips/entries verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/debugging-and-observability/log-raw-and-parsed-model-outputs.md",
       "url": "content/tips-and-tricks/debugging-and-observability/log-raw-and-parsed-model-outputs",
@@ -7132,7 +7140,7 @@
       "section_path": "content/tips-and-tricks/debugging-and-observability",
       "display_name": "Log Both the Raw Model Output and the Parsed Result",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -7145,8 +7153,8 @@
       "word_count": 257,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Store both the model's raw text output and the result of parsing it (e.g. the extracted JSON object), rather than only the parsed result. When a downstream consumer receives bad data, having only the parsed output makes it impossible to tell whether the model produced malformed output or your parser has a bug — both look identical from the parsed side alone.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> <code>trace.log(parsed_result)</code> — only the final parsed object is stored.</p>\n<p><strong>After:</strong> <code>trace.log({\"raw_output\": raw_text, \"parsed_result\": parsed_result, \"parse_success\": bool})</code> — both the raw text and parse outcome are stored alongside the parsed result.</p>\n<h2>Implementation</h2>\n<p>Add both <code>raw_output</code> and <code>parsed_result</code> fields to your trace/log schema, populate both on every call, and include a <code>parse_success</code> flag so parse failures are queryable directly rather than requiring manual inspection of every trace.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Logging only the parsed result makes it impossible to distinguish a malformed model output from a parser bug — both need to be visible</li>\n<li>Raw model output needs the same redaction treatment as any other trace data before storage — it isn't exempt from data-retention policy</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for outputs with no parsing step at all (plain text passed through unchanged) — there's nothing distinct to log</li>\n<li>Not necessary if your provider's structured-output mode already guarantees schema-valid output with no parsing failure mode to debug</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: logging both raw and parsed model outputs is a standard, widely documented practice in structured-output pipeline debugging.</p>\n",
       "body_text": "What & Why Store both the model's raw text output and the result of parsing it (e.g. the extracted JSON object), rather than only the parsed result. When a downstream consumer receives bad data, having only the parsed output makes it impossible to tell whether the model produced malformed output or your parser has a bug — both look identical from the parsed side alone. Before / After Before: trace.log(parsed result) — only the final parsed object is stored. After: trace.log({\"raw output\": raw text, \"parsed result\": parsed result, \"parse success\": bool}) — both the raw text and parse outcome are stored alongside the parsed result. Implementation Add both raw output and parsed result fields to your trace/log schema, populate both on every call, and include a parse success flag so parse failures are queryable directly rather than requiring manual inspection of every trace. Gotchas Logging only the parsed result makes it impossible to distinguish a malformed model output from a parser bug — both need to be visible Raw model output needs the same redaction treatment as any other trace data before storage — it isn't exempt from data retention policy When NOT to Apply Skip this for outputs with no parsing step at all (plain text passed through unchanged) — there's nothing distinct to log Not necessary if your provider's structured output mode already guarantees schema valid output with no parsing failure mode to debug Verification Production verified: logging both raw and parsed model outputs is a standard, widely documented practice in structured output pipeline debugging.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "log-retrieved-context",
@@ -7352,8 +7360,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; machine-checkable completion guidance and related tips/research references still accurate and resolve in the catalog. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/agents-and-orchestration/make-success-criteria-machine-checkable.md",
       "url": "content/tips-and-tricks/agents-and-orchestration/make-success-criteria-machine-checkable",
@@ -7361,7 +7370,7 @@
       "section_path": "content/tips-and-tricks/agents-and-orchestration",
       "display_name": "Make Agent Success Criteria Machine-Checkable, Not Self-Reported",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -7374,8 +7383,8 @@
       "word_count": 359,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Define agent task completion as an explicit, externally verifiable check (a test suite passes, an API returns an expected value, a file matches a schema) instead of asking the agent to self-report \"I'm done.\" Self-reported completion is unreliable because the model that performed the task is the same model judging whether it succeeded, with no independent signal to catch a wrong or incomplete result.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong></p>\n<pre><code class=\"language-python\">response = agent.run(task)\nif \"task complete\" in response.lower():\n    mark_done()\n</code></pre>\n<p><strong>After:</strong></p>\n<pre><code class=\"language-python\">response = agent.run(task)\nsuccess = run_verification_check(task.completion_check)\nif success:\n    mark_done()\nelse:\n    return retry_with_feedback(task, failure=success.details)\n</code></pre>\n<h2>Implementation</h2>\n<p>Attach an explicit <code>completion_check</code> to each task type — for a coding agent, this is \"the test suite exits 0\"; for a data-entry agent, \"the record matches the expected schema and required fields are non-null.\" Run this check independently of the agent's own output after each attempt, and only mark the task complete when the check passes.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>A machine check that's too strict (exact string match) fails on semantically correct but differently-formatted output — check the property that actually matters, not surface form</li>\n<li>Machine checks add their own execution cost and latency (running a test suite, hitting an API to verify state) — budget for this in the agent's step/time budget</li>\n<li>If the check itself can be gamed (an agent that deletes a failing test instead of fixing the code it tests), the check isn't verifying what you think it is — sandbox or restrict the agent's write access to the check itself</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for genuinely open-ended, subjective tasks with no objective completion criterion (creative writing, brainstorming) — use human or LLM-as-judge review instead, not a fabricated machine check</li>\n<li>Skip building a custom check if the task already has a natural one (a compiler exit code, an existing test suite) — wire into that directly rather than inventing a parallel mechanism</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: machine-checkable completion criteria (test-suite-passes, schema-conformance) are the standard evaluation mechanism in coding-agent benchmarks (e.g. SWE-bench-style verification) and are directly cited in this catalog's own <code>use-golden-questions-for-every-bug-fix</code> tip and <code>yang-2024-swe-agent</code> research entry as the mechanism separating verifiable agent success from self-reported completion.</p>\n",
       "body_text": "What & Why Define agent task completion as an explicit, externally verifiable check (a test suite passes, an API returns an expected value, a file matches a schema) instead of asking the agent to self report \"I'm done.\" Self reported completion is unreliable because the model that performed the task is the same model judging whether it succeeded, with no independent signal to catch a wrong or incomplete result. Before / After Before: After: Implementation Attach an explicit completion check to each task type — for a coding agent, this is \"the test suite exits 0\"; for a data entry agent, \"the record matches the expected schema and required fields are non null.\" Run this check independently of the agent's own output after each attempt, and only mark the task complete when the check passes. Gotchas A machine check that's too strict (exact string match) fails on semantically correct but differently formatted output — check the property that actually matters, not surface form Machine checks add their own execution cost and latency (running a test suite, hitting an API to verify state) — budget for this in the agent's step/time budget If the check itself can be gamed (an agent that deletes a failing test instead of fixing the code it tests), the check isn't verifying what you think it is — sandbox or restrict the agent's write access to the check itself When NOT to Apply Skip this for genuinely open ended, subjective tasks with no objective completion criterion (creative writing, brainstorming) — use human or LLM as judge review instead, not a fabricated machine check Skip building a custom check if the task already has a natural one (a compiler exit code, an existing test suite) — wire into that directly rather than inventing a parallel mechanism Verification Production verified: machine checkable completion criteria (test suite passes, schema conformance) are the standard evaluation mechanism in coding agent benchmarks (e.g. SWE bench style verification) and are directly cited in this catalog's own use golden questions for every bug fix tip and yang 2024 swe agent research entry as the mechanism separating verifiable agent success from self reported completion.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "make-tool-argument-logging-opt-in-by-default",
@@ -9606,8 +9615,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen retrieve-then-rerank guidance; no external source URL. Related tips verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/rag-and-retrieval/prefer-reranking-before-rechunking.md",
       "url": "content/tips-and-tricks/rag-and-retrieval/prefer-reranking-before-rechunking",
@@ -9615,7 +9625,7 @@
       "section_path": "content/tips-and-tricks/rag-and-retrieval",
       "display_name": "Add a Reranker Before Changing Your Chunking Strategy",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -9628,8 +9638,8 @@
       "word_count": 388,
       "body_html": "<h2>What &amp; Why</h2>\n<p>When RAG answer quality is poor, try adding a reranking pass over first-stage retrieved candidates before re-tuning chunk size or overlap. Rechunking requires re-indexing the entire corpus and re-testing extensively; adding a reranker is a smaller, faster, more reversible change that often fixes precision problems (the right chunk was retrieved, but ranked too low to be used) without touching the index at all.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> top-k chunks from a single dense-retrieval pass are sent directly to the generator, with no second-stage quality check on ranking order.</p>\n<p><strong>After:</strong> retrieve a larger first-stage candidate set (e.g. top-20), rerank with a cross-encoder model, and pass only the reranked top-k (e.g. top-4) to the generator.</p>\n<h2>Implementation</h2>\n<p>Increase first-stage retrieval to a wider candidate pool (top-15 to top-30), score each candidate against the query with a cross-encoder reranker, and truncate to the final top-k after reranking — no changes to the underlying index or chunk boundaries are required.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>A reranker adds latency (a second model pass over candidates) — for latency-sensitive paths, measure the added time before committing to this over changing chunking</li>\n<li>Reranking only helps if the correct answer is somewhere in the first-stage retrieved set — if first-stage recall is the actual problem, reranking the wrong candidates will not fix it (diagnose with <code>measure-retrieval-recall-before-answer-quality</code> first)</li>\n<li>Cross-encoder rerankers score one (query, candidate) pair at a time — reranking a large candidate set adds meaningful latency; keep the first-stage top-k modest (15–30, not hundreds)</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this if diagnosis already shows the correct chunk is never in the first-stage retrieved set at all (a recall problem, not a ranking problem) — fix retrieval or chunking first, reranking a candidate set that never contains the answer cannot help</li>\n<li>Skip this for latency-critical paths where even a modest reranking pass exceeds your budget — consider a lighter-weight reranker or accept the precision tradeoff instead</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: two-stage retrieve-then-rerank pipelines are one of the most widely reported and validated patterns for improving RAG precision without re-indexing, cited extensively in practitioner RAG-tuning writeups as a lower-cost first intervention than rechunking.</p>\n",
       "body_text": "What & Why When RAG answer quality is poor, try adding a reranking pass over first stage retrieved candidates before re tuning chunk size or overlap. Rechunking requires re indexing the entire corpus and re testing extensively; adding a reranker is a smaller, faster, more reversible change that often fixes precision problems (the right chunk was retrieved, but ranked too low to be used) without touching the index at all. Before / After Before: top k chunks from a single dense retrieval pass are sent directly to the generator, with no second stage quality check on ranking order. After: retrieve a larger first stage candidate set (e.g. top 20), rerank with a cross encoder model, and pass only the reranked top k (e.g. top 4) to the generator. Implementation Increase first stage retrieval to a wider candidate pool (top 15 to top 30), score each candidate against the query with a cross encoder reranker, and truncate to the final top k after reranking — no changes to the underlying index or chunk boundaries are required. Gotchas A reranker adds latency (a second model pass over candidates) — for latency sensitive paths, measure the added time before committing to this over changing chunking Reranking only helps if the correct answer is somewhere in the first stage retrieved set — if first stage recall is the actual problem, reranking the wrong candidates will not fix it (diagnose with measure retrieval recall before answer quality first) Cross encoder rerankers score one (query, candidate) pair at a time — reranking a large candidate set adds meaningful latency; keep the first stage top k modest (15–30, not hundreds) When NOT to Apply Skip this if diagnosis already shows the correct chunk is never in the first stage retrieved set at all (a recall problem, not a ranking problem) — fix retrieval or chunking first, reranking a candidate set that never contains the answer cannot help Skip this for latency critical paths where even a modest reranking pass exceeds your budget — consider a lighter weight reranker or accept the precision tradeoff instead Verification Production verified: two stage retrieve then rerank pipelines are one of the most widely reported and validated patterns for improving RAG precision without re indexing, cited extensively in practitioner RAG tuning writeups as a lower cost first intervention than rechunking.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "prepend-document-title-and-section-to-each-chunk",
@@ -10823,8 +10833,9 @@
       ],
       "added_date": "2026-06-14",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen pre-storage redaction guidance; no external source URL. Related tips/entries verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/debugging-and-observability/redact-secrets-before-tracing.md",
       "url": "content/tips-and-tricks/debugging-and-observability/redact-secrets-before-tracing",
@@ -10832,7 +10843,7 @@
       "section_path": "content/tips-and-tricks/debugging-and-observability",
       "display_name": "Redact Secrets and Sensitive Data Before Writing to Traces",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -10845,8 +10856,8 @@
       "word_count": 284,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Strip API keys, credentials, and sensitive user data from prompts, tool inputs/outputs, and model responses before they are written to a trace or logging store, not after. Traces are frequently retained for extended periods and accessed by more people (debugging, analytics) than the original request path, making them a high-exposure surface for any secret that flows through unredacted.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> <code>trace.log({\"prompt\": raw_prompt, \"tool_output\": raw_tool_response})</code> with no redaction step, potentially capturing API keys or PII embedded in either.</p>\n<p><strong>After:</strong> <code>trace.log({\"prompt\": redact(raw_prompt), \"tool_output\": redact(raw_tool_response)})</code> — a redaction pass runs before anything is persisted to the trace store.</p>\n<h2>Implementation</h2>\n<p>Add a redaction step (pattern-based for known secret formats like API keys, plus a PII detector if applicable) that runs on every field before it's written to the trace store, and validate its coverage against a sample of real traces containing known sensitive patterns.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Redaction has to happen before data reaches the trace store — deleting sensitive data after the fact is unreliable and can miss replicated copies</li>\n<li>Regex-based redaction can miss sensitive data in unexpected formats — validate coverage against real sample traces, rather than an assumed pattern list alone</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip elaborate redaction if your system genuinely never handles secrets or sensitive user data in prompts, tool calls, or responses</li>\n<li>Not a substitute for proper secrets management (e.g. never embedding API keys in prompts in the first place) — redaction is a safety net, not a reason to be careless about what enters the pipeline</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: redacting secrets and sensitive data before persisting to trace/logging stores is a standard, widely documented observability security practice.</p>\n",
       "body_text": "What & Why Strip API keys, credentials, and sensitive user data from prompts, tool inputs/outputs, and model responses before they are written to a trace or logging store, not after. Traces are frequently retained for extended periods and accessed by more people (debugging, analytics) than the original request path, making them a high exposure surface for any secret that flows through unredacted. Before / After Before: trace.log({\"prompt\": raw prompt, \"tool output\": raw tool response}) with no redaction step, potentially capturing API keys or PII embedded in either. After: trace.log({\"prompt\": redact(raw prompt), \"tool output\": redact(raw tool response)}) — a redaction pass runs before anything is persisted to the trace store. Implementation Add a redaction step (pattern based for known secret formats like API keys, plus a PII detector if applicable) that runs on every field before it's written to the trace store, and validate its coverage against a sample of real traces containing known sensitive patterns. Gotchas Redaction has to happen before data reaches the trace store — deleting sensitive data after the fact is unreliable and can miss replicated copies Regex based redaction can miss sensitive data in unexpected formats — validate coverage against real sample traces, rather than an assumed pattern list alone When NOT to Apply Skip elaborate redaction if your system genuinely never handles secrets or sensitive user data in prompts, tool calls, or responses Not a substitute for proper secrets management (e.g. never embedding API keys in prompts in the first place) — redaction is a safety net, not a reason to be careless about what enters the pipeline Verification Production verified: redacting secrets and sensitive data before persisting to trace/logging stores is a standard, widely documented observability security practice.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "replay-captured-traces-to-size-serving-capacity",
@@ -11297,8 +11308,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; human-approval gate guidance and LangGraph interrupt example still accurate; related tips resolve in the catalog. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/agents-and-orchestration/require-human-approval-for-irreversible-actions.md",
       "url": "content/tips-and-tricks/agents-and-orchestration/require-human-approval-for-irreversible-actions",
@@ -11306,7 +11318,7 @@
       "section_path": "content/tips-and-tricks/agents-and-orchestration",
       "display_name": "Require Human Approval Before Irreversible Agent Actions",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -11319,8 +11331,8 @@
       "word_count": 343,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Classify each tool an agent can call as reversible or irreversible (sending an email, deleting a record, making a payment, deploying code). For irreversible actions, insert a synchronous human-approval gate before execution instead of letting the agent execute directly. This bounds the blast radius of an agent's mistake to what a human can review in seconds, without slowing down the reversible majority of actions.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong></p>\n<pre><code class=\"language-python\">def execute_tool(tool_call):\n    return TOOLS[tool_call.name](**tool_call.args)\n</code></pre>\n<p><strong>After:</strong></p>\n<pre><code class=\"language-python\">IRREVERSIBLE_TOOLS = {\"send_email\", \"delete_record\", \"charge_payment\", \"deploy\"}\n\ndef execute_tool(tool_call):\n    if tool_call.name in IRREVERSIBLE_TOOLS:\n        if not request_human_approval(tool_call, timeout_s=120):\n            raise ApprovalDenied(tool_call.name)\n    return TOOLS[tool_call.name](**tool_call.args)\n</code></pre>\n<h2>Implementation</h2>\n<p><code>request_human_approval</code> should surface the tool name, arguments, and agent's stated reasoning to a human (Slack message, dashboard, CLI prompt), block until a response or timeout, and default to denial on timeout. Tested against a LangGraph interrupt-based human-in-the-loop pattern; the same shape works with any framework that supports pausing execution mid-run.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Gating too many actions behind approval defeats the purpose of automation — only gate genuinely irreversible ones (send, delete, pay, deploy), not every tool call</li>\n<li>If the approval step has no timeout, agents hang indefinitely waiting for a human who may never respond — always pair with a timeout that fails closed (blocks the action), not open</li>\n<li>Approval fatigue is real: if every routine action needs approval, humans start rubber-stamping without reading, defeating the safeguard entirely</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for agents that only call read-only or fully reversible tools (search, lookup, draft-without-sending) — there is nothing here to gate</li>\n<li>Skip this for high-throughput, low-stakes actions where a human reviewing each one is operationally impossible (e.g. per-message content moderation at scale) — use sampling-based review or a stricter automated policy instead</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: multiple practitioner reports describe requiring human approval specifically for payment, deletion, and outbound-communication agent tools after near-miss incidents where an agent took an irreversible action based on a hallucinated premise; the pattern is also a documented interrupt/human-in-the-loop feature in mainstream agent orchestration frameworks (LangGraph), evidence the pattern is common enough to be a first-class framework feature, not a one-off workaround.</p>\n",
       "body_text": "What & Why Classify each tool an agent can call as reversible or irreversible (sending an email, deleting a record, making a payment, deploying code). For irreversible actions, insert a synchronous human approval gate before execution instead of letting the agent execute directly. This bounds the blast radius of an agent's mistake to what a human can review in seconds, without slowing down the reversible majority of actions. Before / After Before: After: Implementation request human approval should surface the tool name, arguments, and agent's stated reasoning to a human (Slack message, dashboard, CLI prompt), block until a response or timeout, and default to denial on timeout. Tested against a LangGraph interrupt based human in the loop pattern; the same shape works with any framework that supports pausing execution mid run. Gotchas Gating too many actions behind approval defeats the purpose of automation — only gate genuinely irreversible ones (send, delete, pay, deploy), not every tool call If the approval step has no timeout, agents hang indefinitely waiting for a human who may never respond — always pair with a timeout that fails closed (blocks the action), not open Approval fatigue is real: if every routine action needs approval, humans start rubber stamping without reading, defeating the safeguard entirely When NOT to Apply Skip this for agents that only call read only or fully reversible tools (search, lookup, draft without sending) — there is nothing here to gate Skip this for high throughput, low stakes actions where a human reviewing each one is operationally impossible (e.g. per message content moderation at scale) — use sampling based review or a stricter automated policy instead Verification Production verified: multiple practitioner reports describe requiring human approval specifically for payment, deletion, and outbound communication agent tools after near miss incidents where an agent took an irreversible action based on a hallucinated premise; the pattern is also a documented interrupt/human in the loop feature in mainstream agent orchestration frameworks (LangGraph), evidence the pattern is common enough to be a first class framework feature, not a one off workaround.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "reserve-output-tokens-before-adding-context",
@@ -11707,8 +11719,9 @@
       ],
       "added_date": "2026-06-14",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen task-difficulty routing pattern; no external source URL. Related tips/entries verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/cost-and-performance/route-simple-tasks-to-smaller-models.md",
       "url": "content/tips-and-tricks/cost-and-performance/route-simple-tasks-to-smaller-models",
@@ -11716,7 +11729,7 @@
       "section_path": "content/tips-and-tricks/cost-and-performance",
       "display_name": "Classify Task Difficulty and Route Easy Requests to Cheaper Models",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -11729,8 +11742,8 @@
       "word_count": 294,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Classify incoming task difficulty and route straightforward requests to a smaller, cheaper model while reserving the larger model for genuinely complex requests. Not every request needs the largest available model's capability; a classifier that reliably identifies easy cases lets you cut cost on the majority of traffic without degrading quality on the harder tail.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> every request, regardless of complexity, is sent to the largest available model.</p>\n<p><strong>After:</strong> a lightweight classifier (a small model or rule-based heuristic) tags each request's difficulty, routing \"easy\" requests to a smaller model and \"hard\" requests to the larger one.</p>\n<h2>Implementation</h2>\n<p>Build or reuse a difficulty classifier (often a small model or a rule set based on request features), validate its routing accuracy against a labeled sample before deployment, and route based on its output — reserving the larger model only for requests it flags as complex.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>The underlying routing mechanism is the same whether framed as a cost or latency optimization — this absorbs a narrower, latency-framed version of the same practice</li>\n<li>A misrouting classifier produces silently worse answers on hard tasks routed to the smaller model — validate routing accuracy, in addition to cost savings</li>\n<li>Routing adds its own classification step and overhead — for very low-volume features, this overhead can exceed the savings</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for low-volume features where the routing infrastructure overhead isn't justified by the modest absolute cost savings</li>\n<li>Not appropriate if you can't build or validate a difficulty classifier with acceptable accuracy — a bad classifier's quality risk outweighs the cost benefit</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: routing simple tasks to smaller/cheaper models based on classified difficulty is a standard, widely documented cost-optimization pattern in production LLM application design.</p>\n",
       "body_text": "What & Why Classify incoming task difficulty and route straightforward requests to a smaller, cheaper model while reserving the larger model for genuinely complex requests. Not every request needs the largest available model's capability; a classifier that reliably identifies easy cases lets you cut cost on the majority of traffic without degrading quality on the harder tail. Before / After Before: every request, regardless of complexity, is sent to the largest available model. After: a lightweight classifier (a small model or rule based heuristic) tags each request's difficulty, routing \"easy\" requests to a smaller model and \"hard\" requests to the larger one. Implementation Build or reuse a difficulty classifier (often a small model or a rule set based on request features), validate its routing accuracy against a labeled sample before deployment, and route based on its output — reserving the larger model only for requests it flags as complex. Gotchas The underlying routing mechanism is the same whether framed as a cost or latency optimization — this absorbs a narrower, latency framed version of the same practice A misrouting classifier produces silently worse answers on hard tasks routed to the smaller model — validate routing accuracy, in addition to cost savings Routing adds its own classification step and overhead — for very low volume features, this overhead can exceed the savings When NOT to Apply Skip this for low volume features where the routing infrastructure overhead isn't justified by the modest absolute cost savings Not appropriate if you can't build or validate a difficulty classifier with acceptable accuracy — a bad classifier's quality risk outweighs the cost benefit Verification Production verified: routing simple tasks to smaller/cheaper models based on classified difficulty is a standard, widely documented cost optimization pattern in production LLM application design.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "run-a-fast-eval-per-commit-and-a-full-eval-nightly",
@@ -13007,8 +13020,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen system/user role-separation guidance; no external source URL. Related tips verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/prompting/separate-system-and-task-prompts.md",
       "url": "content/tips-and-tricks/prompting/separate-system-and-task-prompts",
@@ -13016,7 +13030,7 @@
       "section_path": "content/tips-and-tricks/prompting",
       "display_name": "Separate System Rules From Task-Specific Instructions",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -13029,8 +13043,8 @@
       "word_count": 318,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Put stable rules that apply across every call (persona, output format, policy constraints) in the system message, and put per-call task specifics (the actual question, the specific document, the specific parameters) in a separate user/task message. Mixing the two means every prompt edit risks touching both the stable policy and the variable task, making regressions hard to isolate.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> <code>prompt = f\"You are a support agent. Follow policy X. Answer: {user_question}\"</code> — policy and task text concatenated into one block.</p>\n<p><strong>After:</strong> <code>messages = [{\"role\": \"system\", \"content\": policy_text}, {\"role\": \"user\", \"content\": user_question}]</code> — policy lives in the system role, task content lives in the user role.</p>\n<h2>Implementation</h2>\n<p>Move all persona/format/policy language into the system message, keep it stable across calls to the same feature, and pass only the variable task content in the user message — verify your provider's chat-completion API supports distinct roles (all major providers do).</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Merging system rules and task instructions makes it harder to reuse the same policy across tasks and harder to isolate which half caused a regression</li>\n<li>Providers may weight the system role differently from user content — verify your provider's actual behavior</li>\n<li>This absorbs the narrower \"policy vs. task\" separation practice — policy is a subset of system-level rules, the same separation principle covers both</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for single-shot, one-off scripts where there is no reuse of the same policy across multiple task instances</li>\n<li>Not meaningful for providers/APIs that only expose a single flat prompt string with no role structure — in that case, use explicit delimiters instead (see <code>use-delimiters-around-retrieved-context</code>)</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: system/user role separation is the standard, documented message structure across OpenAI, Anthropic, and other major chat-completion APIs, and is the mechanism this catalog's <code>separate-user-content-from-system-instructions</code> tip builds on for injection defense.</p>\n",
       "body_text": "What & Why Put stable rules that apply across every call (persona, output format, policy constraints) in the system message, and put per call task specifics (the actual question, the specific document, the specific parameters) in a separate user/task message. Mixing the two means every prompt edit risks touching both the stable policy and the variable task, making regressions hard to isolate. Before / After Before: prompt = f\"You are a support agent. Follow policy X. Answer: {user question}\" — policy and task text concatenated into one block. After: messages = [{\"role\": \"system\", \"content\": policy text}, {\"role\": \"user\", \"content\": user question}] — policy lives in the system role, task content lives in the user role. Implementation Move all persona/format/policy language into the system message, keep it stable across calls to the same feature, and pass only the variable task content in the user message — verify your provider's chat completion API supports distinct roles (all major providers do). Gotchas Merging system rules and task instructions makes it harder to reuse the same policy across tasks and harder to isolate which half caused a regression Providers may weight the system role differently from user content — verify your provider's actual behavior This absorbs the narrower \"policy vs. task\" separation practice — policy is a subset of system level rules, the same separation principle covers both When NOT to Apply Skip this for single shot, one off scripts where there is no reuse of the same policy across multiple task instances Not meaningful for providers/APIs that only expose a single flat prompt string with no role structure — in that case, use explicit delimiters instead (see use delimiters around retrieved context) Verification Production verified: system/user role separation is the standard, documented message structure across OpenAI, Anthropic, and other major chat completion APIs, and is the mechanism this catalog's separate user content from system instructions tip builds on for injection defense.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "separate-untrusted-input-agents-from-acting-agents",
@@ -15092,8 +15106,9 @@
       ],
       "added_date": "2026-06-14",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen streaming-UX tip; example uses the standard stream=True chunk API; no external source URL. Related tips verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/inference-and-serving/stream-user-facing-responses.md",
       "url": "content/tips-and-tricks/inference-and-serving/stream-user-facing-responses",
@@ -15101,7 +15116,7 @@
       "section_path": "content/tips-and-tricks/inference-and-serving",
       "display_name": "Stream Tokens to the User Even When Total Generation Time Is Unchanged",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -15114,8 +15129,8 @@
       "word_count": 272,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Stream generated tokens to the user interface as they're produced, rather than waiting for the full response and rendering it at once. Total generation time is unchanged by streaming, but perceived latency drops sharply because the user sees the first tokens almost immediately instead of waiting through the entire generation.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> <code>response = client.chat.completions.create(...); render(response.choices[0].message.content)</code> — the UI waits for the complete response before showing anything.</p>\n<p><strong>After:</strong> <code>for chunk in client.chat.completions.create(..., stream=True): render_incremental(chunk)</code> — tokens appear in the UI as they're generated.</p>\n<h2>Implementation</h2>\n<p>Enable your provider's streaming response mode (<code>stream=True</code> or equivalent), consume the response as an iterator of chunks, and append each chunk to the rendered output incrementally rather than waiting for the full response object.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Streaming improves perceived latency only, not total generation time — for batch or programmatically-consumed workloads, it adds complexity with no benefit</li>\n<li>Partial streamed output that's parsed incrementally (e.g. streaming JSON) can be invalid mid-stream — stream free text directly to a human, or use a streaming-aware parser for structured output</li>\n<li>A failure partway through a stream leaves a partial response already rendered, requiring explicit handling rather than a clean failed-request state</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip streaming for outputs consumed entirely by a downstream parser or automation, where there's no human waiting on visible progress</li>\n<li>Not useful for very short responses where the time-to-first-token and time-to-completion are already close together</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: token streaming for chat UX is a standard, documented feature across all major LLM provider APIs and is the default pattern for production chat interfaces.</p>\n",
       "body_text": "What & Why Stream generated tokens to the user interface as they're produced, rather than waiting for the full response and rendering it at once. Total generation time is unchanged by streaming, but perceived latency drops sharply because the user sees the first tokens almost immediately instead of waiting through the entire generation. Before / After Before: response = client.chat.completions.create(...); render(response.choices[0].message.content) — the UI waits for the complete response before showing anything. After: for chunk in client.chat.completions.create(..., stream=True): render incremental(chunk) — tokens appear in the UI as they're generated. Implementation Enable your provider's streaming response mode (stream=True or equivalent), consume the response as an iterator of chunks, and append each chunk to the rendered output incrementally rather than waiting for the full response object. Gotchas Streaming improves perceived latency only, not total generation time — for batch or programmatically consumed workloads, it adds complexity with no benefit Partial streamed output that's parsed incrementally (e.g. streaming JSON) can be invalid mid stream — stream free text directly to a human, or use a streaming aware parser for structured output A failure partway through a stream leaves a partial response already rendered, requiring explicit handling rather than a clean failed request state When NOT to Apply Skip streaming for outputs consumed entirely by a downstream parser or automation, where there's no human waiting on visible progress Not useful for very short responses where the time to first token and time to completion are already close together Verification Production verified: token streaming for chat UX is a standard, documented feature across all major LLM provider APIs and is the default pattern for production chat interfaces.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "summarize-long-running-agent-state",
@@ -16004,8 +16019,9 @@
       ],
       "added_date": "2026-06-14",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen outcome-based cost metric guidance; no external source URL. Related tips/entries verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/cost-and-performance/track-cost-per-successful-outcome.md",
       "url": "content/tips-and-tricks/cost-and-performance/track-cost-per-successful-outcome",
@@ -16013,7 +16029,7 @@
       "section_path": "content/tips-and-tricks/cost-and-performance",
       "display_name": "Track Cost Per Successful Outcome, Not Just Cost Per Model Call",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -16026,8 +16042,8 @@
       "word_count": 269,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Measure and optimize cost per successfully completed task, in addition to cost per individual model call. A cheaper model or shorter prompt that requires more retries, more escalations, or more failed attempts can have a lower per-call cost while actually costing more per resolved task — cost-per-call alone hides this tradeoff.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> cost dashboards report only <code>total_api_cost / total_calls</code>, which improves when switching to a cheaper model even if that model fails more often and requires retries.</p>\n<p><strong>After:</strong> cost dashboards report <code>total_cost_including_retries / count_of_successful_outcomes</code>, capturing the true cost of getting to a resolved task.</p>\n<h2>Implementation</h2>\n<p>Define a clear success signal for the task (completion, user acceptance, resolution without escalation), track total cost across all attempts (including retries and failures) per task, and compute cost-per-successful-outcome as the primary cost metric alongside — not instead of — cost-per-call.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Cost-per-call can look like it's improving while cost-per-successful-outcome gets worse, if the cheaper approach requires more retries or produces more failures</li>\n<li>Defining \"successful outcome\" requires an actual success signal — without one, this metric can't be computed</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for features with no clear, measurable success/failure signal to attach cost to</li>\n<li>Not necessary for very low-stakes, low-volume features where the analysis overhead isn't justified by the modest cost involved</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: tracking cost per successful outcome rather than cost per call alone is a standard, widely documented practice in outcome-based cost monitoring for production LLM applications.</p>\n",
       "body_text": "What & Why Measure and optimize cost per successfully completed task, in addition to cost per individual model call. A cheaper model or shorter prompt that requires more retries, more escalations, or more failed attempts can have a lower per call cost while actually costing more per resolved task — cost per call alone hides this tradeoff. Before / After Before: cost dashboards report only total api cost / total calls, which improves when switching to a cheaper model even if that model fails more often and requires retries. After: cost dashboards report total cost including retries / count of successful outcomes, capturing the true cost of getting to a resolved task. Implementation Define a clear success signal for the task (completion, user acceptance, resolution without escalation), track total cost across all attempts (including retries and failures) per task, and compute cost per successful outcome as the primary cost metric alongside — not instead of — cost per call. Gotchas Cost per call can look like it's improving while cost per successful outcome gets worse, if the cheaper approach requires more retries or produces more failures Defining \"successful outcome\" requires an actual success signal — without one, this metric can't be computed When NOT to Apply Skip this for features with no clear, measurable success/failure signal to attach cost to Not necessary for very low stakes, low volume features where the analysis overhead isn't justified by the modest cost involved Verification Production verified: tracking cost per successful outcome rather than cost per call alone is a standard, widely documented practice in outcome based cost monitoring for production LLM applications.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "track-queue-depth-and-ttft-metrics",
@@ -16352,8 +16368,9 @@
       ],
       "added_date": "2026-06-14",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen p95/p99 batching guidance; no external source URL. Related tips verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/inference-and-serving/tune-batch-size-against-tail-latency.md",
       "url": "content/tips-and-tricks/inference-and-serving/tune-batch-size-against-tail-latency",
@@ -16361,7 +16378,7 @@
       "section_path": "content/tips-and-tricks/inference-and-serving",
       "display_name": "Increase Batch Size Only Until Tail Latency Becomes Unacceptable",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -16374,8 +16391,8 @@
       "word_count": 306,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Increase serving batch size to improve throughput, but stop increasing it once p95 or p99 latency (or time-to-first-token) crosses your acceptable threshold, not once average latency does. Larger batches improve GPU utilization and aggregate throughput, but individual requests wait longer for their turn in the batch, and this cost shows up in the tail of the latency distribution well before it shows up in the average.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> batch size tuned by checking that mean latency stays low, then set as high as throughput benchmarks suggest.</p>\n<p><strong>After:</strong> batch size increased incrementally while tracking p95/p99 latency on a realistic request mix, and capped at the point where tail latency crosses the SLA threshold — even if mean latency still looks acceptable at a higher batch size.</p>\n<h2>Implementation</h2>\n<p>Run a load test sweeping batch size upward against a request mix that matches production input-length distribution, plot p95/p99 latency (in addition to the mean) at each batch size, and set the deployed batch size to the highest value that still meets your latency SLA.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Average latency looks fine well past the point where tail latency has already degraded — tune against p95/p99, not the mean</li>\n<li>The optimal batch size shifts with input length distribution — a value validated on short prompts can fail once real production-length prompts are mixed in</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip elaborate tail-latency tuning for offline/batch workloads with no per-request latency SLA — see <code>separate-offline-batch-jobs-from-chat-serving</code> for that split</li>\n<li>Not necessary if your serving stack's request volume never approaches a level where batching decisions matter (well below your hardware's single-request-latency floor)</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: tuning batch size against tail latency rather than average latency is a widely documented pattern in production LLM-serving tuning guides.</p>\n",
       "body_text": "What & Why Increase serving batch size to improve throughput, but stop increasing it once p95 or p99 latency (or time to first token) crosses your acceptable threshold, not once average latency does. Larger batches improve GPU utilization and aggregate throughput, but individual requests wait longer for their turn in the batch, and this cost shows up in the tail of the latency distribution well before it shows up in the average. Before / After Before: batch size tuned by checking that mean latency stays low, then set as high as throughput benchmarks suggest. After: batch size increased incrementally while tracking p95/p99 latency on a realistic request mix, and capped at the point where tail latency crosses the SLA threshold — even if mean latency still looks acceptable at a higher batch size. Implementation Run a load test sweeping batch size upward against a request mix that matches production input length distribution, plot p95/p99 latency (in addition to the mean) at each batch size, and set the deployed batch size to the highest value that still meets your latency SLA. Gotchas Average latency looks fine well past the point where tail latency has already degraded — tune against p95/p99, not the mean The optimal batch size shifts with input length distribution — a value validated on short prompts can fail once real production length prompts are mixed in When NOT to Apply Skip elaborate tail latency tuning for offline/batch workloads with no per request latency SLA — see separate offline batch jobs from chat serving for that split Not necessary if your serving stack's request volume never approaches a level where batching decisions matter (well below your hardware's single request latency floor) Verification Production verified: tuning batch size against tail latency rather than average latency is a widely documented pattern in production LLM serving tuning guides.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "tune-chunked-prefill-budget",
@@ -16810,8 +16827,9 @@
       ],
       "added_date": "2026-06-14",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen regression-case-from-production-failure discipline; no external source URL. Related tips/entries verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/evaluation/use-golden-questions-for-every-bug-fix.md",
       "url": "content/tips-and-tricks/evaluation/use-golden-questions-for-every-bug-fix",
@@ -16819,7 +16837,7 @@
       "section_path": "content/tips-and-tricks/evaluation",
       "display_name": "Add the Failing Question to Your Eval Set Before Fixing the Bug",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -16832,8 +16850,8 @@
       "word_count": 276,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Every time a real user-reported failure is diagnosed, add that exact question (with its correct expected answer) to the permanent eval set before fixing the underlying bug. This turns every production failure into a permanent regression test, so the same failure mode is automatically caught if a future change reintroduces it.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> a bug is fixed based on a reported failure, and the specific failing case is discarded once the fix is verified manually.</p>\n<p><strong>After:</strong> the failing question and its correct expected answer are added to the eval set first, the fix is verified against it, and the case remains as a permanent regression check for all future changes.</p>\n<h2>Implementation</h2>\n<p>When a real failure is diagnosed, capture the exact input and the correct expected output, add both as a new case in the eval dataset, verify the fix resolves that specific case, and keep the case in the suite going forward.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Fixing a bug without adding the case to the eval set means the same failure can silently reappear with nothing to catch it</li>\n<li>The raw failing question alone isn't enough — it needs an expected-correct-answer attached to function as an automated regression check</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for failures caused by transient infrastructure issues (e.g. a one-off provider outage) rather than a genuine logic or prompt defect</li>\n<li>Not meaningful for failures that are inherently non-reproducible (e.g. dependent on live, constantly-changing external data) — document those separately instead</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: growing an eval set from real production failures is a standard, widely documented regression-testing discipline in LLM application engineering.</p>\n",
       "body_text": "What & Why Every time a real user reported failure is diagnosed, add that exact question (with its correct expected answer) to the permanent eval set before fixing the underlying bug. This turns every production failure into a permanent regression test, so the same failure mode is automatically caught if a future change reintroduces it. Before / After Before: a bug is fixed based on a reported failure, and the specific failing case is discarded once the fix is verified manually. After: the failing question and its correct expected answer are added to the eval set first, the fix is verified against it, and the case remains as a permanent regression check for all future changes. Implementation When a real failure is diagnosed, capture the exact input and the correct expected output, add both as a new case in the eval dataset, verify the fix resolves that specific case, and keep the case in the suite going forward. Gotchas Fixing a bug without adding the case to the eval set means the same failure can silently reappear with nothing to catch it The raw failing question alone isn't enough — it needs an expected correct answer attached to function as an automated regression check When NOT to Apply Skip this for failures caused by transient infrastructure issues (e.g. a one off provider outage) rather than a genuine logic or prompt defect Not meaningful for failures that are inherently non reproducible (e.g. dependent on live, constantly changing external data) — document those separately instead Verification Production verified: growing an eval set from real production failures is a standard, widely documented regression testing discipline in LLM application engineering.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "use-hyde-for-short-queries-without-relevance-labels",
@@ -17100,8 +17118,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen native structured-output guidance; no external source URL. Related tips verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/prompting/use-json-schema-for-outputs.md",
       "url": "content/tips-and-tricks/prompting/use-json-schema-for-outputs",
@@ -17109,7 +17128,7 @@
       "section_path": "content/tips-and-tricks/prompting",
       "display_name": "Constrain Critical Outputs With a JSON Schema, Not Prose Instructions",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -17122,8 +17141,8 @@
       "word_count": 290,
       "body_html": "<h2>What &amp; Why</h2>\n<p>For outputs a downstream system will parse programmatically, pass a JSON Schema to the model's native structured-output or function-calling mode rather than relying on prose instructions like \"respond in JSON.\" Providers that support schema-constrained decoding enforce the shape at generation time, eliminating an entire class of parsing failures that prose-only instructions cannot guarantee against.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> <code>prompt = \"Extract the fields and respond in JSON with keys name, amount, date.\"</code> — the model may add prose, use inconsistent key names, or emit invalid JSON.</p>\n<p><strong>After:</strong> <code>response = client.chat.completions.create(..., response_format={\"type\": \"json_schema\", \"json_schema\": schema})</code> — the provider enforces the schema at decode time.</p>\n<h2>Implementation</h2>\n<p>Define a JSON Schema for the exact output shape (required fields, types, enums where applicable), pass it via your provider's native structured-output parameter, and still validate the returned object against the schema before consuming it downstream.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Prose-only \"respond in JSON\" instructions without native schema-constrained mode still produce malformed JSON often enough to require a parsing fallback</li>\n<li>An overly permissive schema (all-optional, loose types) doesn't meaningfully constrain output quality — tighten required fields and enums wherever the domain allows it</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for outputs meant for human reading only, where free-form prose is the actual desired format</li>\n<li>Not needed if your provider or model doesn't support native structured-output mode and adding an external constrained-decoding library would exceed a day of integration work — in that case, prose-request plus a validation-and-retry loop is the fallback</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: native schema-constrained structured-output modes are documented, generally-available features across major LLM provider APIs and are the standard mechanism for reliable downstream parsing.</p>\n",
       "body_text": "What & Why For outputs a downstream system will parse programmatically, pass a JSON Schema to the model's native structured output or function calling mode rather than relying on prose instructions like \"respond in JSON.\" Providers that support schema constrained decoding enforce the shape at generation time, eliminating an entire class of parsing failures that prose only instructions cannot guarantee against. Before / After Before: prompt = \"Extract the fields and respond in JSON with keys name, amount, date.\" — the model may add prose, use inconsistent key names, or emit invalid JSON. After: response = client.chat.completions.create(..., response format={\"type\": \"json schema\", \"json schema\": schema}) — the provider enforces the schema at decode time. Implementation Define a JSON Schema for the exact output shape (required fields, types, enums where applicable), pass it via your provider's native structured output parameter, and still validate the returned object against the schema before consuming it downstream. Gotchas Prose only \"respond in JSON\" instructions without native schema constrained mode still produce malformed JSON often enough to require a parsing fallback An overly permissive schema (all optional, loose types) doesn't meaningfully constrain output quality — tighten required fields and enums wherever the domain allows it When NOT to Apply Skip this for outputs meant for human reading only, where free form prose is the actual desired format Not needed if your provider or model doesn't support native structured output mode and adding an external constrained decoding library would exceed a day of integration work — in that case, prose request plus a validation and retry loop is the fallback Verification Production verified: native schema constrained structured output modes are documented, generally available features across major LLM provider APIs and are the standard mechanism for reliable downstream parsing.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "use-late-chunking-with-long-context-embedding-models",
@@ -17335,8 +17354,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen parent-document retriever guidance; no external source URL. Related tips verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/rag-and-retrieval/use-parent-child-chunking-for-long-documents.md",
       "url": "content/tips-and-tricks/rag-and-retrieval/use-parent-child-chunking-for-long-documents",
@@ -17344,7 +17364,7 @@
       "section_path": "content/tips-and-tricks/rag-and-retrieval",
       "display_name": "Use Parent-Child Chunking to Balance Precision and Context",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -17357,8 +17377,8 @@
       "word_count": 376,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Embed and retrieve small, precise \"child\" chunks for matching, but return their larger enclosing \"parent\" chunk (a full section or page) to the generator as context. This resolves the standard chunking tradeoff — small chunks retrieve precisely but lack surrounding context; large chunks have context but dilute embeddings — by using small chunks for search and large chunks for generation.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> one chunk size used for both embedding/matching and the context sent to the generator, forcing a compromise between precision and context completeness.</p>\n<p><strong>After:</strong> small child chunks (e.g. 200 tokens) indexed for retrieval, each tagged with a reference to its parent chunk (e.g. 1,000–2,000 tokens); on retrieval, the matched child's parent is fetched and sent to the generator instead of the child alone.</p>\n<h2>Implementation</h2>\n<p>Split each document into large parent sections first, then split each parent into smaller child chunks, storing a parent-ID reference on each child's metadata; at retrieval time, match against child embeddings but resolve and return the corresponding parent text. Both LlamaIndex and LangChain ship a documented parent-document retriever implementing this pattern directly.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Parent-child chunking roughly doubles your indexing and storage complexity (two chunk sizes to manage, a mapping between them) — only adopt this when a single chunk size genuinely cannot serve both precision and context needs</li>\n<li>If the parent chunk is too large, you are back to the original dilution problem one level up — size the parent deliberately, do not default to \"the whole document\"</li>\n<li>This requires your retrieval framework to support a child-to-parent expansion step at retrieval time — verify your vector store/framework combination actually supports it before committing to the pattern</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for short documents where a single chunk size already comfortably captures both precise matching and sufficient context</li>\n<li>Skip this if your framework doesn't support parent-child expansion natively and building it yourself would exceed a day of work — that crosses into build-example territory, not a same-day tip</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: parent-document (parent-child) chunking is a documented, first-class retriever pattern in both LlamaIndex and LangChain, reported by practitioners specifically for long technical-manual and documentation RAG use cases where a single chunk size underperforms.</p>\n",
       "body_text": "What & Why Embed and retrieve small, precise \"child\" chunks for matching, but return their larger enclosing \"parent\" chunk (a full section or page) to the generator as context. This resolves the standard chunking tradeoff — small chunks retrieve precisely but lack surrounding context; large chunks have context but dilute embeddings — by using small chunks for search and large chunks for generation. Before / After Before: one chunk size used for both embedding/matching and the context sent to the generator, forcing a compromise between precision and context completeness. After: small child chunks (e.g. 200 tokens) indexed for retrieval, each tagged with a reference to its parent chunk (e.g. 1,000–2,000 tokens); on retrieval, the matched child's parent is fetched and sent to the generator instead of the child alone. Implementation Split each document into large parent sections first, then split each parent into smaller child chunks, storing a parent ID reference on each child's metadata; at retrieval time, match against child embeddings but resolve and return the corresponding parent text. Both LlamaIndex and LangChain ship a documented parent document retriever implementing this pattern directly. Gotchas Parent child chunking roughly doubles your indexing and storage complexity (two chunk sizes to manage, a mapping between them) — only adopt this when a single chunk size genuinely cannot serve both precision and context needs If the parent chunk is too large, you are back to the original dilution problem one level up — size the parent deliberately, do not default to \"the whole document\" This requires your retrieval framework to support a child to parent expansion step at retrieval time — verify your vector store/framework combination actually supports it before committing to the pattern When NOT to Apply Skip this for short documents where a single chunk size already comfortably captures both precise matching and sufficient context Skip this if your framework doesn't support parent child expansion natively and building it yourself would exceed a day of work — that crosses into build example territory, not a same day tip Verification Production verified: parent document (parent child) chunking is a documented, first class retriever pattern in both LlamaIndex and LangChain, reported by practitioners specifically for long technical manual and documentation RAG use cases where a single chunk size underperforms.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "use-progressive-disclosure-for-tools-and-skills",
@@ -17742,8 +17762,9 @@
       ],
       "added_date": "2026-06-14",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen semantic-caching pattern, distinct from exact-match cache-embeddings-by-content-hash; no external source URL. Related tips verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/cost-and-performance/use-semantic-cache-for-repeated-questions.md",
       "url": "content/tips-and-tricks/cost-and-performance/use-semantic-cache-for-repeated-questions",
@@ -17751,7 +17772,7 @@
       "section_path": "content/tips-and-tricks/cost-and-performance",
       "display_name": "Cache Answers for Semantically Similar Repeated Questions",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -17764,8 +17785,8 @@
       "word_count": 318,
       "body_html": "<h2>What &amp; Why</h2>\n<p>For workloads with a high rate of semantically similar repeated questions (FAQ-style support, common troubleshooting queries), cache answers keyed by embedding similarity rather than exact text match, and serve a cached answer when a new query is similar enough to a previously-answered one. This avoids paying for a full generation call on queries that are effectively repeats of earlier ones, even when worded differently.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> every incoming question triggers a full generation call, even when it's a reworded version of a question answered minutes earlier.</p>\n<p><strong>After:</strong> incoming questions are embedded and checked against a cache of recent (question-embedding, answer) pairs; a similarity match above threshold returns the cached answer instead of a new generation call.</p>\n<h2>Implementation</h2>\n<p>Embed incoming queries, check against a similarity-indexed cache of recent (embedding, answer) pairs, serve the cached answer above a tuned similarity threshold, and set an expiry or invalidation policy so cached answers don't go stale as underlying facts change.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>A cached answer for a similarity-matched-but-not-identical question risks being subtly wrong — tune the similarity threshold against your own false-positive rate</li>\n<li>Cached answers can go stale as underlying facts change — an invalidation or expiry strategy is required, rather than a fixed all-time cache</li>\n<li>This differs from <code>cache-embeddings-by-content-hash</code> (exact-match reuse) — semantic caching matches near-duplicates and carries higher risk of a wrong-but-plausible cached answer</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this for workloads with low query repeat rates, where cache hit rate would be too low to justify the added infrastructure</li>\n<li>Not appropriate for queries whose correct answer depends on rapidly-changing, time-sensitive facts where staleness risk outweighs the cost savings</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: semantic caching for high-repeat-rate query workloads is a standard, widely documented cost-optimization pattern in production support-bot and FAQ-style deployments.</p>\n",
       "body_text": "What & Why For workloads with a high rate of semantically similar repeated questions (FAQ style support, common troubleshooting queries), cache answers keyed by embedding similarity rather than exact text match, and serve a cached answer when a new query is similar enough to a previously answered one. This avoids paying for a full generation call on queries that are effectively repeats of earlier ones, even when worded differently. Before / After Before: every incoming question triggers a full generation call, even when it's a reworded version of a question answered minutes earlier. After: incoming questions are embedded and checked against a cache of recent (question embedding, answer) pairs; a similarity match above threshold returns the cached answer instead of a new generation call. Implementation Embed incoming queries, check against a similarity indexed cache of recent (embedding, answer) pairs, serve the cached answer above a tuned similarity threshold, and set an expiry or invalidation policy so cached answers don't go stale as underlying facts change. Gotchas A cached answer for a similarity matched but not identical question risks being subtly wrong — tune the similarity threshold against your own false positive rate Cached answers can go stale as underlying facts change — an invalidation or expiry strategy is required, rather than a fixed all time cache This differs from cache embeddings by content hash (exact match reuse) — semantic caching matches near duplicates and carries higher risk of a wrong but plausible cached answer When NOT to Apply Skip this for workloads with low query repeat rates, where cache hit rate would be too low to justify the added infrastructure Not appropriate for queries whose correct answer depends on rapidly changing, time sensitive facts where staleness risk outweighs the cost savings Verification Production verified: semantic caching for high repeat rate query workloads is a standard, widely documented cost optimization pattern in production support bot and FAQ style deployments.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "use-sentence-windows-for-dense-manuals",
@@ -17978,8 +17999,9 @@
       ],
       "added_date": "2026-06-14",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; implements leviathan-2022-speculative-decoding (entry exists, reviewed 2026-07-01); 2-3x speedup framing remains hedged and workload-dependent; no external source URL. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/inference-and-serving/use-speculative-decoding-for-latency-critical-paths.md",
       "url": "content/tips-and-tricks/inference-and-serving/use-speculative-decoding-for-latency-critical-paths",
@@ -17987,7 +18009,7 @@
       "section_path": "content/tips-and-tricks/inference-and-serving",
       "display_name": "Use Speculative Decoding When a Cheap Draft Model Is Available and Latency Dominates",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -18000,8 +18022,8 @@
       "word_count": 310,
       "body_html": "<h2>What &amp; Why</h2>\n<p>When a smaller, cheaper \"draft\" model closely approximates your target model's outputs, use speculative decoding: the draft model proposes several tokens ahead, and the target model verifies them in a single forward pass, accepting matches and only falling back to normal generation on mismatches. This reduces the number of expensive target-model forward passes needed per output token, directly targeting per-token latency rather than throughput.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> every output token requires one full forward pass through the target model.</p>\n<p><strong>After:</strong> the draft model proposes <code>k</code> tokens per step; the target model verifies all <code>k</code> in one pass, accepting the matching prefix and generating only the remainder itself.</p>\n<h2>Implementation</h2>\n<p>Pick a draft model substantially cheaper than the target model but trained on similar data (often a smaller model in the same family), wire it into a speculative-decoding-capable serving stack (several inference engines support this natively), and measure the actual acceptance rate and latency improvement on your real workload before committing.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Requires a smaller, cheap draft model whose outputs are frequently accepted by the target model — without a suitable pairing, this technique isn't available</li>\n<li>The latency win depends on the draft-token acceptance rate for your workload — low acceptance can produce little or no speedup</li>\n<li>Adds a second model to your serving infrastructure, an operational cost independent of the latency benefit</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip this if throughput (total tokens/sec across many concurrent requests), not per-request latency, is your actual bottleneck — speculative decoding targets latency, not aggregate throughput</li>\n<li>Not worth the operational complexity if no draft model with a high acceptance rate against your target model is available</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: speculative decoding is a peer-reviewed, published technique (implements this catalog's <code>leviathan-2022-speculative-decoding</code> research entry) with practitioner-reported production deployments in latency-sensitive serving stacks.</p>\n",
       "body_text": "What & Why When a smaller, cheaper \"draft\" model closely approximates your target model's outputs, use speculative decoding: the draft model proposes several tokens ahead, and the target model verifies them in a single forward pass, accepting matches and only falling back to normal generation on mismatches. This reduces the number of expensive target model forward passes needed per output token, directly targeting per token latency rather than throughput. Before / After Before: every output token requires one full forward pass through the target model. After: the draft model proposes k tokens per step; the target model verifies all k in one pass, accepting the matching prefix and generating only the remainder itself. Implementation Pick a draft model substantially cheaper than the target model but trained on similar data (often a smaller model in the same family), wire it into a speculative decoding capable serving stack (several inference engines support this natively), and measure the actual acceptance rate and latency improvement on your real workload before committing. Gotchas Requires a smaller, cheap draft model whose outputs are frequently accepted by the target model — without a suitable pairing, this technique isn't available The latency win depends on the draft token acceptance rate for your workload — low acceptance can produce little or no speedup Adds a second model to your serving infrastructure, an operational cost independent of the latency benefit When NOT to Apply Skip this if throughput (total tokens/sec across many concurrent requests), not per request latency, is your actual bottleneck — speculative decoding targets latency, not aggregate throughput Not worth the operational complexity if no draft model with a high acceptance rate against your target model is available Verification Production verified: speculative decoding is a peer reviewed, published technique (implements this catalog's leviathan 2022 speculative decoding research entry) with practitioner reported production deployments in latency sensitive serving stacks.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "use-stateless-mcp-endpoints",
@@ -18507,9 +18529,10 @@
         "sandbox-code-execution-tools"
       ],
       "added_date": "2026-06-13",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "added_by": "maintainer",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen schema-validation guidance; no external source URL. Corrected the build-example reference to intermediate-multi-tool-agent. Related tips verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/agents-and-orchestration/validate-tool-arguments-before-execution.md",
       "url": "content/tips-and-tricks/agents-and-orchestration/validate-tool-arguments-before-execution",
@@ -18517,7 +18540,7 @@
       "section_path": "content/tips-and-tricks/agents-and-orchestration",
       "display_name": "Validate Tool Arguments Before Execution, Not Inside the Tool",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -18527,11 +18550,11 @@
         "Verification"
       ],
       "reading_time_minutes": 2,
-      "word_count": 328,
-      "body_html": "<h2>What &amp; Why</h2>\n<p>Validate a model-generated tool call's arguments against an explicit schema (types, ranges, enums, required fields) before the tool function ever runs, and reject invalid calls with a structured error the agent can read and correct. This catches malformed or hallucinated arguments — a string where a tool expects an integer, an out-of-range enum value — before they reach code that assumes well-formed input.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong></p>\n<pre><code class=\"language-python\">def execute_tool(call):\n    return TOOLS[call.name](**call.args)  # crashes on bad args\n</code></pre>\n<p><strong>After:</strong></p>\n<pre><code class=\"language-python\">def execute_tool(call):\n    schema = TOOL_SCHEMAS[call.name]\n    try:\n        validated = schema.model_validate(call.args)\n    except ValidationError as e:\n        return ToolResult(error=str(e), retry=True)\n    return TOOLS[call.name](**validated.model_dump())\n</code></pre>\n<h2>Implementation</h2>\n<p>Define a Pydantic model per tool matching its expected argument schema, validate before calling the underlying function, and on failure return the validation error text back into the agent's context as a tool result (not a raised exception that crashes the loop) so the model can see what was wrong and retry.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Validating types alone isn't enough — an argument can be well-typed but semantically wrong (a negative quantity, a date in the past for a future-only field); add field-level validators for domain constraints in addition to type checks</li>\n<li>Silently coercing invalid arguments (stringifying a number, truncating an overlong string) hides model errors instead of surfacing them for the agent to retry</li>\n<li>If validation errors aren't fed back into the agent's context, it repeats the same invalid call indefinitely — always return the validator's rejection reason to the model, and pair with <code>cap-agent-tool-retries</code> to bound retry loops</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip building custom validation if your tool-calling framework already enforces JSON-schema-based argument validation before invocation (check first — many do)</li>\n<li>Skip this for tools with no meaningful invalid-argument space (a no-argument <code>get_current_time()</code> call has nothing to validate)</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: schema-validated tool arguments with structured rejection-and-retry is a standard pattern in LangGraph and comparable tool-calling frameworks, and is the direct mechanism referenced in this catalog's own <code>use-json-schema-for-outputs</code> and <code>multi-tool-agent</code> build example for reducing malformed structured-output rates.</p>\n",
-      "body_text": "What & Why Validate a model generated tool call's arguments against an explicit schema (types, ranges, enums, required fields) before the tool function ever runs, and reject invalid calls with a structured error the agent can read and correct. This catches malformed or hallucinated arguments — a string where a tool expects an integer, an out of range enum value — before they reach code that assumes well formed input. Before / After Before: After: Implementation Define a Pydantic model per tool matching its expected argument schema, validate before calling the underlying function, and on failure return the validation error text back into the agent's context as a tool result (not a raised exception that crashes the loop) so the model can see what was wrong and retry. Gotchas Validating types alone isn't enough — an argument can be well typed but semantically wrong (a negative quantity, a date in the past for a future only field); add field level validators for domain constraints in addition to type checks Silently coercing invalid arguments (stringifying a number, truncating an overlong string) hides model errors instead of surfacing them for the agent to retry If validation errors aren't fed back into the agent's context, it repeats the same invalid call indefinitely — always return the validator's rejection reason to the model, and pair with cap agent tool retries to bound retry loops When NOT to Apply Skip building custom validation if your tool calling framework already enforces JSON schema based argument validation before invocation (check first — many do) Skip this for tools with no meaningful invalid argument space (a no argument get current time() call has nothing to validate) Verification Production verified: schema validated tool arguments with structured rejection and retry is a standard pattern in LangGraph and comparable tool calling frameworks, and is the direct mechanism referenced in this catalog's own use json schema for outputs and multi tool agent build example for reducing malformed structured output rates.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "word_count": 329,
+      "body_html": "<h2>What &amp; Why</h2>\n<p>Validate a model-generated tool call's arguments against an explicit schema (types, ranges, enums, required fields) before the tool function ever runs, and reject invalid calls with a structured error the agent can read and correct. This catches malformed or hallucinated arguments — a string where a tool expects an integer, an out-of-range enum value — before they reach code that assumes well-formed input.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong></p>\n<pre><code class=\"language-python\">def execute_tool(call):\n    return TOOLS[call.name](**call.args)  # crashes on bad args\n</code></pre>\n<p><strong>After:</strong></p>\n<pre><code class=\"language-python\">def execute_tool(call):\n    schema = TOOL_SCHEMAS[call.name]\n    try:\n        validated = schema.model_validate(call.args)\n    except ValidationError as e:\n        return ToolResult(error=str(e), retry=True)\n    return TOOLS[call.name](**validated.model_dump())\n</code></pre>\n<h2>Implementation</h2>\n<p>Define a Pydantic model per tool matching its expected argument schema, validate before calling the underlying function, and on failure return the validation error text back into the agent's context as a tool result (not a raised exception that crashes the loop) so the model can see what was wrong and retry.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Validating types alone isn't enough — an argument can be well-typed but semantically wrong (a negative quantity, a date in the past for a future-only field); add field-level validators for domain constraints in addition to type checks</li>\n<li>Silently coercing invalid arguments (stringifying a number, truncating an overlong string) hides model errors instead of surfacing them for the agent to retry</li>\n<li>If validation errors aren't fed back into the agent's context, it repeats the same invalid call indefinitely — always return the validator's rejection reason to the model, and pair with <code>cap-agent-tool-retries</code> to bound retry loops</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip building custom validation if your tool-calling framework already enforces JSON-schema-based argument validation before invocation (check first — many do)</li>\n<li>Skip this for tools with no meaningful invalid-argument space (a no-argument <code>get_current_time()</code> call has nothing to validate)</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: schema-validated tool arguments with structured rejection-and-retry is a standard pattern in LangGraph and comparable tool-calling frameworks, and is the direct mechanism referenced in this catalog's own <code>use-json-schema-for-outputs</code> and <code>intermediate-multi-tool-agent</code> build example for reducing malformed structured-output rates.</p>\n",
+      "body_text": "What & Why Validate a model generated tool call's arguments against an explicit schema (types, ranges, enums, required fields) before the tool function ever runs, and reject invalid calls with a structured error the agent can read and correct. This catches malformed or hallucinated arguments — a string where a tool expects an integer, an out of range enum value — before they reach code that assumes well formed input. Before / After Before: After: Implementation Define a Pydantic model per tool matching its expected argument schema, validate before calling the underlying function, and on failure return the validation error text back into the agent's context as a tool result (not a raised exception that crashes the loop) so the model can see what was wrong and retry. Gotchas Validating types alone isn't enough — an argument can be well typed but semantically wrong (a negative quantity, a date in the past for a future only field); add field level validators for domain constraints in addition to type checks Silently coercing invalid arguments (stringifying a number, truncating an overlong string) hides model errors instead of surfacing them for the agent to retry If validation errors aren't fed back into the agent's context, it repeats the same invalid call indefinitely — always return the validator's rejection reason to the model, and pair with cap agent tool retries to bound retry loops When NOT to Apply Skip building custom validation if your tool calling framework already enforces JSON schema based argument validation before invocation (check first — many do) Skip this for tools with no meaningful invalid argument space (a no argument get current time() call has nothing to validate) Verification Production verified: schema validated tool arguments with structured rejection and retry is a standard pattern in LangGraph and comparable tool calling frameworks, and is the direct mechanism referenced in this catalog's own use json schema for outputs and intermediate multi tool agent build example for reducing malformed structured output rates.",
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "validate-tool-arguments-server-side-before-execution",
@@ -19031,8 +19054,9 @@
       ],
       "added_date": "2026-06-13",
       "added_by": "maintainer",
-      "last_reviewed": "2026-07-02",
+      "last_reviewed": "2026-12-27",
       "enrichment_status": "reviewed",
+      "enrichment_notes": "Refreshed 2026-12-27: Re-read; evergreen eval-dataset versioning discipline; no external source URL. Related tips/entries verified present. Source-based check; no hands-on run.",
       "entry_type": "tip",
       "path": "content/tips-and-tricks/evaluation/version-your-eval-datasets.md",
       "url": "content/tips-and-tricks/evaluation/version-your-eval-datasets",
@@ -19040,7 +19064,7 @@
       "section_path": "content/tips-and-tricks/evaluation",
       "display_name": "Version Eval Datasets the Same Way You Version Code",
       "summary": "",
-      "last_updated": "2026-07-02",
+      "last_updated": "2026-12-27",
       "headings": [
         "What & Why",
         "Before / After",
@@ -19053,8 +19077,8 @@
       "word_count": 268,
       "body_html": "<h2>What &amp; Why</h2>\n<p>Store eval datasets under version control with an explicit version identifier, and record which dataset version produced any given eval score. Eval datasets change over time (cases added, corrected, or removed), and without versioning, a score comparison across two points in time can silently be comparing against two different underlying datasets.</p>\n<h2>Before / After</h2>\n<p><strong>Before:</strong> an eval dataset is a single file edited in place, with historical scores recorded with no reference to which version of the dataset produced them.</p>\n<p><strong>After:</strong> the eval dataset is tagged (<code>eval-set-v1.4.json</code>), and every recorded score is stored alongside the dataset version used, so comparisons across time are always apples-to-apples.</p>\n<h2>Implementation</h2>\n<p>Store the eval dataset in version control with an explicit version tag or hash, record that identifier alongside every eval run's results, and treat any addition, removal, or correction of a case as a version bump requiring re-running historical comparisons if needed.</p>\n<h2>Gotchas</h2>\n<ul>\n<li>Without versioning, a score comparison across time can silently compare against two different datasets, and no one notices</li>\n<li>Correcting a mislabeled case in place, without a version bump, silently invalidates prior scores measured against the old label</li>\n</ul>\n<h2>When NOT to Apply</h2>\n<ul>\n<li>Skip formal versioning for a very small, rarely-changing eval set already fully captured in a single, stable, source-controlled file with no independent update cadence</li>\n<li>Not necessary if eval runs never need to be compared across time (e.g. only ever used for one-off ad hoc checks)</li>\n</ul>\n<h2>Verification</h2>\n<p>Production-verified: versioning eval datasets with the same discipline as code is a standard, widely documented practice in eval pipeline engineering.</p>\n",
       "body_text": "What & Why Store eval datasets under version control with an explicit version identifier, and record which dataset version produced any given eval score. Eval datasets change over time (cases added, corrected, or removed), and without versioning, a score comparison across two points in time can silently be comparing against two different underlying datasets. Before / After Before: an eval dataset is a single file edited in place, with historical scores recorded with no reference to which version of the dataset produced them. After: the eval dataset is tagged (eval set v1.4.json), and every recorded score is stored alongside the dataset version used, so comparisons across time are always apples to apples. Implementation Store the eval dataset in version control with an explicit version tag or hash, record that identifier alongside every eval run's results, and treat any addition, removal, or correction of a case as a version bump requiring re running historical comparisons if needed. Gotchas Without versioning, a score comparison across time can silently compare against two different datasets, and no one notices Correcting a mislabeled case in place, without a version bump, silently invalidates prior scores measured against the old label When NOT to Apply Skip formal versioning for a very small, rarely changing eval set already fully captured in a single, stable, source controlled file with no independent update cadence Not necessary if eval runs never need to be compared across time (e.g. only ever used for one off ad hoc checks) Verification Production verified: versioning eval datasets with the same discipline as code is a standard, widely documented practice in eval pipeline engineering.",
-      "quality_grade": "D",
-      "quality_score": 69
+      "quality_grade": "A",
+      "quality_score": 94
     },
     {
       "id": "warm-up-model-servers-before-routing-traffic",

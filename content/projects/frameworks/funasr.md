@@ -24,7 +24,7 @@ featured: false
 github_stars_last_30d: 2122
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: funasr
@@ -44,8 +44,8 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 21289
-last_commit: '2026-12-08'
+github_stars: 21473
+last_commit: '2026-12-27'
 docs_url: https://modelscope.github.io/FunASR/
 phase: framework
 domain:
@@ -64,7 +64,7 @@ best_for:
 avoid_if:
   - Your priority is a tiny embeddable runtime rather than a full Python framework, where whisper.cpp or sherpa-onnx fit better
   - You need best-in-class accuracy on a language poorly covered by the shipped models
-enrichment_notes: Repository, MIT license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. Speed multiples (e.g. 170x realtime) are project-reported and hardware-dependent.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license, 21,473 stars and last push 2026-12-27 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 ---
 
 ## Overview

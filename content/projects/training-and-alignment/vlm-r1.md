@@ -24,7 +24,7 @@ featured: false
 github_stars_last_30d: 41
 trending_score: 18
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: vlm-r1
@@ -45,7 +45,7 @@ tags:
   - training
 maturity: beta
 cost_model: open-source
-github_stars: 6046
+github_stars: 6041
 last_commit: '2026-07-07'
 docs_url: https://github.com/om-ai-lab/VLM-R1
 phase: training-and-alignment
@@ -58,7 +58,6 @@ relation_to_stack:
   - fork-and-adapt
 health_signals:
   - research-origin
-  - actively-maintained
   - community-driven
 ecosystem_role:
   - A training framework applying R1-style reinforcement learning with verifiable rewards (GRPO) to vision-language models for visual reasoning and grounding.
@@ -68,10 +67,7 @@ best_for:
 avoid_if:
   - You only need supervised fine-tuning or inference; RL training adds significant complexity and compute.
   - You lack the reward-verification setup and GPU budget that RL fine-tuning requires.
-enrichment_notes: |-
-  Official repository, Apache-2.0 license, and 2026-07-07 activity were reviewed on 2026-07-12. Results are research-reported and workload-dependent.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 6,041 stars, last push 2026-07-07, Apache-2.0. Results are research-reported and workload-dependent. Source-based check; no hands-on run."
 ---
 
 ## Overview

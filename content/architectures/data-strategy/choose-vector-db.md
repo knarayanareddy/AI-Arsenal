@@ -101,7 +101,7 @@ decision_tree: |
       Scale -->|"Over 100M, distributed"| Milvus["Use Milvus / Zilliz"]
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Postgres-Native (pgvector)"
@@ -146,7 +146,7 @@ common_mistakes:
   - "Ignoring data residency or compliance constraints until after committing to a managed vendor, then discovering the constraint rules out that vendor's infrastructure entirely."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -203,4 +203,4 @@ This decision is directly downstream of [RAG vs Fine-Tuning](../system-design/ra
 - [Milvus](../../projects/data-and-retrieval/milvus.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

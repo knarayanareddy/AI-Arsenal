@@ -13,10 +13,10 @@ org_or_maintainer: "cvat-ai"
 tags: [vision, data]
 maturity: production
 cost_model: open-source
-github_stars: 17294
+github_stars: 17365
 github_stars_last_30d: 486
 trending_score: 54
-last_commit: "2026-12-12"
+last_commit: "2026-12-25"
 docs_url: "https://www.cvat.ai"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (16808), MIT license, last commit 2026-09-28, Python as primary language and the topic list were API-verified. Task and job hierarchy, consensus, review workflow, annotation dump storage, and the SDK surface come from official docs and source reading; no instance was deployed and no labelling throughput was measured for this entry."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 17,365 stars, last commit 2026-12-25, MIT; cvat.ai live. Task/review/consensus claims match docs. Source-based check; no instance was deployed."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/cvat-ai/cvat", "date": "2026-09-28", "description": "16,808 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/cvat-ai/cvat", "date": "2026-12-27", "description": "17,365 stars and last commit 2026-12-25 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -120,4 +120,4 @@ This is the labelling half of content/projects/data-and-retrieval, sitting upstr
 - [CVAT documentation](https://docs.cvat.ai/docs/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (16,808 stars, last commit 2026-09-28, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (17,365 stars, last commit 2026-12-25, license MIT, verified via GitHub API on 2026-12-27)*

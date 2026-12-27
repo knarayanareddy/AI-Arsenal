@@ -23,10 +23,10 @@ protocol:
 leaderboards:
   - name: "BEIR – GitHub / Papers with Code"
     url: "https://github.com/beir-cellar/beir"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "MTEB Retrieval leaderboard (includes BEIR subsets)"
     url: "https://huggingface.co/spaces/mteb/leaderboard"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "18 heterogeneous datasets – aggregate nDCG hides large per-domain variance; always check per-dataset breakdown"
   - "English-only – does not measure multilingual retrieval"
@@ -37,12 +37,13 @@ recommended_usage:
   - "Always report per-dataset nDCG@10, not just the average – a high average can hide catastrophic failure on your target domain"
   - "Pair with a RAG end-to-end eval (e.g. RAGAS) – good retrieval ≠ good answers"
   - "For production RAG, run BEIR-style evaluation on your own corpus – BEIR is a proxy, not a guarantee"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: []
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: verified beir-cellar/beir repo, HF BeIR dataset, MTEB leaderboard and NeurIPS 2021 paper live; claims unchanged. Source-based check; no hands-on run."
 tags: [evaluation, retrieval, rag, benchmark]
 ---
 
@@ -88,7 +89,7 @@ python -m beir.retrieval.evaluation --model your-embedding-model
 ## How to Interpret Scores
 
 - Report per-dataset nDCG@10, not just the average – check your target domain specifically
-- As of **2026-07-06**, check the **BEIR GitHub** and **MTEB Retrieval leaderboard** for current model rankings – embedding model leaderboards turn over frequently
+- Re-checked **2026-12-27**: check the **BEIR GitHub** and **MTEB Retrieval leaderboard** for current model rankings – embedding model leaderboards turn over frequently
 - A 1-2 point average nDCG difference is rarely significant given the 18-dataset variance
 - Good BEIR scores do not guarantee good RAG answers – always run end-to-end eval
 

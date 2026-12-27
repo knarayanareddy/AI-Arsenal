@@ -20,10 +20,10 @@ protocol:
 leaderboards:
   - name: "MMMU Leaderboard"
     url: "https://mmmu-benchmark.github.io/"
-    last_checked: "2026-07-06"
-  - name: "MMMU-Pro – Hugging Face"
-    url: "https://huggingface.co/spaces/MMMU/MMMU-Pro"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
+  - name: "MMMU-Pro – Hugging Face dataset & leaderboard"
+    url: "https://huggingface.co/datasets/MMMU/MMMU_Pro"
+    last_checked: "2026-12-27"
 known_issues:
   - "Some questions are answerable from text alone without the image – MMMU-Pro filters these out, prefer MMMU-Pro for vision-required evaluation"
   - "College-level expert knowledge required – scores below ~40% are near random for many subjects"
@@ -34,12 +34,13 @@ recommended_usage:
   - "Prefer MMMU-Pro over vanilla MMMU when you need vision-required questions only"
   - "Report per-discipline breakdown – aggregate accuracy hides domain-specific failure modes"
   - "Pair with a text-only benchmark (e.g. MMLU-Pro) to isolate the vision contribution"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: ["mmlu-pro"]
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: verified MMMU dataset, repo, CVPR 2024 paper and official leaderboard live; replaced the 401 Hugging Face MMMU-Pro space with the MMMU_Pro dataset/leaderboard page. Source-based check; no hands-on run."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 
@@ -85,7 +86,7 @@ Dataset: https://huggingface.co/datasets/MMMU/MMMU
 ## How to Interpret Scores
 
 - Report per-discipline breakdown – aggregate hides domain failures
-- As of **2026-07-06**, check the **MMMU Leaderboard** at https://mmmu-benchmark.github.io/ for current scores
+- Re-checked **2026-12-27**: check the **MMMU Leaderboard** at https://mmmu-benchmark.github.io/ for current scores
 - Scores below ~40% are near-random for many subjects
 - Pair with a text-only benchmark to isolate the vision contribution
 - Use the official eval script for comparable numbers

@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [agents, memory, security, voice]
 maturity: production
 cost_model: open-source
-github_stars: 38747
+github_stars: 38762
 github_stars_last_30d: 3426
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-25"
 docs_url: "https://qwenpaw.agentscope.io/"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [agentscope, langchain]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (Apache-2.0), last commit, primary language, topics and issue count came from the GitHub API. Feature pillars, channel list, memory layers, guard components, Python version range, telemetry scope and local model sizes are read from the official README and release notes; the assistant was not installed."
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 licence and README claims checked via GitHub; stars 38,762, last push 2026-12-25. Source-based check; assistant not installed."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

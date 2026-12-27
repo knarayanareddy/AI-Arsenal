@@ -30,7 +30,7 @@ integrates_with:
   - langchain
   - llamaindex
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -47,15 +47,15 @@ avoid_when:
   - You are not prepared to own index lifecycle, because choosing an index, training quantisers and rebuilding are all decisions Faiss deliberately leaves to you.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (40,464), license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (42,183 stars, MIT, last push 2026-12-24); faiss.ai documentation live. Feature claims from official docs; no hands-on run."
 verdict: best-in-class
 verdict_rationale: The reference ANN library the vector-DB industry builds on; unmatched for in-process and research use
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/facebookresearch/faiss
-    date: '2026-07-08'
-    description: 40,464 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "42,183 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview

@@ -13,10 +13,10 @@ org_or_maintainer: "lightgbm-org"
 tags: [evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 19075
+github_stars: 19124
 github_stars_last_30d: 257
 trending_score: 36
-last_commit: "2026-12-12"
+last_commit: "2026-12-25"
 docs_url: "https://lightgbm.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [catboost-catboost, h2oai-h2o-3, scikit-learn-scikit-learn, dvc]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (18818), MIT license, last commit 2026-09-27, C++ as primary language and the topic list were API-verified. Histogram subtraction, GOSS/EFB, lambdarank, and the GPU build details are from the official documentation and parameter reference; no training run or benchmark was executed for this entry."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license, 19,124 stars and last push 2026-12-25 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/lightgbm-org/LightGBM", "date": "2026-09-28", "description": "18,818 stars and last commit 2026-09-27 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source":"github-trending","url":"https://github.com/lightgbm-org/LightGBM","date":"2026-12-27","description":"19,124 stars and last commit 2026-12-25 on GitHub as of 2026-12-27 (verified via GitHub and ungh.cc)"}]
 featured: false
 status: active
 ---
@@ -120,4 +120,4 @@ This is the tabular workhorse that content/projects/evaluation entries and the A
 - [Parameters and tunable knobs reference](https://lightgbm.readthedocs.io/en/latest/Parameters.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (18,818 stars, last commit 2026-09-27, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (19,124 stars, last commit 2026-12-25, license MIT, verified via GitHub on 2026-12-27)*

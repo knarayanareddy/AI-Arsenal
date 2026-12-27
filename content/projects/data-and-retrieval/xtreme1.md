@@ -12,7 +12,7 @@ primary_language: TypeScript
 tags: [vision, rlhf, multimodal]
 maturity: beta
 cost_model: open-source
-github_stars: 1402
+github_stars: 1403
 github_stars_last_30d: 80
 trending_score: 21
 last_commit: "2026-09-29"
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 1322, Apache-2.0, TypeScript, last commit 2026-09-28, topics, homepage. From README: v0.9.3, YOLOR pre-labeling, OpenPCDet and AB3DMOT, MobileNetV3 and openTSNE curation, Ontology Center, RLHF beta, 2 GB/10 GB floors, Docker requirements, T4-class GPU for model containers. Not confirmed."
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 1,403 stars, last push 2026-09-29, Apache-2.0, active; docs return 200. Feature list (YOLOR pre-labeling, OpenPCDet, AB3DMOT, Ontology Center, RLHF beta, CUDA containers) re-read from README. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

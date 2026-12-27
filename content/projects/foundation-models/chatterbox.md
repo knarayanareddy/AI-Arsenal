@@ -17,10 +17,10 @@ tags:
   - local
 maturity: production
 cost_model: open-source
-github_stars: 28705
+github_stars: 29300
 github_stars_last_30d: 2105
 trending_score: 55
-last_commit: '2026-11-04'
+last_commit: '2026-12-26'
 docs_url: https://huggingface.co/ResembleAI/Chatterbox-Multilingual-TTS
 demo_url: https://huggingface.co/spaces/ResembleAI/Chatterbox
 paper_url: null
@@ -53,16 +53,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (25.4k), MIT, last push 2026-06-10 verified via the GitHub API on 2026-07-08. Benchmark claim (preferred over ElevenLabs in side-by-side evals) is the vendor's published result, flagged as such. Multilingual v2 coverage per official README.
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 29,300 stars, last push 2026-12-26, MIT, active. Vendor benchmark claim (preferred over ElevenLabs) remains flagged as the vendor's own result; multilingual coverage per README. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/resemble-ai/chatterbox
-    date: '2026-07-08'
-    description: 25.4k stars; Resemble AI's open production TTS, a 2025 breakout release
+    date: '2026-12-27'
+    description: 29,300 stars and last push 2026-12-26 on GitHub as of 2026-12-27 (ungh.cc/GitHub); Resemble AI's open production TTS
 featured: false
 status: active
 ---

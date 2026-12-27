@@ -9,7 +9,7 @@ tags:
   - data
 related_entries: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-13"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -136,7 +136,7 @@ This table is exhaustive for tools tagged with job = memory-management.
 | [Letta](../orchestration/letta.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [Mem0](../orchestration/mem0.md) | orchestration | freemium | Yes | Yes | Yes | python, typescript | recommended |
 | [Memori](../orchestration/memori.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
-| [Memoriq](../orchestration/memoriq.md) | orchestration | freemium | Yes | No | No | python | watching |
+| [Memoriq](../orchestration/memoriq.md) | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
 | [Mixedbread](../data-ingestion/mixedbread.md) | data ingestion | usage-based | Yes | No | No | python, typescript | solid-choice |
 | [Redis](../orchestration/redis-memory.md) | orchestration | self-hostable | Yes | Yes | Yes | polyglot | recommended |
 | [Screenpipe](../data-ingestion/screenpipe.md) | data ingestion | open-source | Yes | Yes | Yes | rust | solid-choice |

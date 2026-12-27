@@ -13,10 +13,10 @@ org_or_maintainer: "ggml-org"
 tags: [llm, inference, quantization, local]
 maturity: production
 cost_model: open-source
-github_stars: 138970
+github_stars: 140827
 github_stars_last_30d: 22576
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://llama.app"
 demo_url: null
 paper_url: null
@@ -47,9 +47,9 @@ alternatives: [vllm, sglang, ollama, llamafile, mlc-llm, exllamav2]
 integrates_with: [hugging-face-hub, llama-cpp]
 corresponding_tool_entry: null
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: 132,303 stars, 2,581 open issues, MIT, last push 2026-10-25. README documents the 2026 `llama` unified CLI (`llama cli -hf …`, `llama serve -hf …`, install scripts at llama.app), 1.5- to 8-bit quantisation, CUDA/HIP/MUSA/Vulkan/SYCL/Metal backends, CPU+GPU hybrid inference, and the built-in web UI."
+enrichment_notes: "Refreshed 2026-12-27: ggml-org/llama.cpp verified via ungh.cc and GitHub (140,827 stars, last push 2026-12-26, MIT); stale 132k-star and open-issue prose corrected; llama.app resolves. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -126,12 +126,12 @@ If you build from source instead, the CMake flags decide which backends exist at
 - The quantisation range — 1.5-bit to 8-bit with k-quants — lets you trade quality for fit deliberately rather than picking from two options.
 - CPU+GPU hybrid inference runs models larger than VRAM, which saves a hardware purchase in the common case where the model is slightly too big.
 - MIT licence, no telemetry, no account, no network requirement after the weights are on disk.
-- 132,000 stars and a daily merge cadence mean any bug you hit on mainstream hardware has likely been reported and fixed.
+- 140,000 stars and a daily merge cadence mean any bug you hit on mainstream hardware has likely been reported and fixed.
 
 ## Limitations
 
 - **Concurrency is the wrong shape for serving.** Batching is limited and there is no paged KV cache or prefix sharing, so request latency degrades quickly as concurrent users rise.
-- **Two thousand five hundred open issues.** The project moves fast and the tracker is enormous; a niche backend bug can sit indefinitely, and the maintainers' priorities follow the hardware vendors who contribute.
+- **Thousands of open issues.** The project moves fast and the tracker is enormous; a niche backend bug can sit indefinitely, and the maintainers' priorities follow the hardware vendors who contribute.
 - **Quantisation quality needs measuring.** 4-bit k-quants are good, but degradation is workload-dependent and shows up in structured output and long-context recall rather than in perplexity — the metric people check.
 - **The build matrix is the hard part.** Backend flags, CUDA toolkit versions, ROCm quirks and per-architecture compile options are where most first attempts fail, and the error messages are compiler errors rather than guidance.
 - **CLI churn.** The unified `llama` binary replaced the older `llama-cli`/`llama-server` invocations; tutorials, scripts and LLM-generated commands still reference the old names and will fail.

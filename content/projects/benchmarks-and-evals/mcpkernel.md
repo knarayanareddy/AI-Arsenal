@@ -21,7 +21,7 @@ demo_url: null
 phase: benchmark-and-eval
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [experimental]
 ecosystem_role:
   - "Makes the agent-to-tool boundary the control point, scanning results before the model ever sees them."
 best_for:
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 2, Apache-2.0, Python, last commit 2026-06-16, topics, homepage. From README: v0.3.0 features, PL001-PL007 lint codes, RFC 8707 default, Sigstore/DSSE in-toto, CycloneDX 1.6 SBOM, 718 tests and 86% coverage badges, Python 3.12+. OWASP claim unverified."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 2, last push 2026-06-16, Apache-2.0, Python); docs site resolves; README still shows v0.3.0. No push in 30 days, so actively-maintained was replaced with experimental. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

@@ -25,7 +25,7 @@ protocol:
 leaderboards:
   - name: AgentBench leaderboard
     url: https://docs.google.com/spreadsheets/d/e/2PACX-1vRR3Wl7wsCgHpwUw1_eUXW_fptAPLL3FkhnW_rua0O1Ji_GIVrpTjY5LaKAhwO-WeARjnY_KNw0SYNJ/pubhtml
-    last_checked: '2026-07-19'
+    last_checked: '2026-12-27'
 known_issues:
   - The current FC release is not directly comparable with original v0.1/v0.2 scores because prompts, task coverage, and deployment differ
   - 'Environment dependencies are heavy: Docker workers, Redis, MySQL, operating-system images, and a Freebase database may be required'
@@ -36,7 +36,7 @@ recommended_usage:
   - Use the function-calling release to test multi-turn tool interaction across several environment types
   - Record container images, database snapshots, model prompt format, and resource limits with every run
   - Pair it with focused benchmarks such as WebArena or OSWorld when a deployment depends on one environment family
-last_reviewed: '2026-07-19'
+last_reviewed: '2026-12-27'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -46,10 +46,7 @@ related_benchmarks:
   - osworld
   - tau-bench
 enrichment_status: reviewed
-enrichment_notes: |-
-  Based on THUDM/AgentBench README and AgentBench, arXiv:2308.03688; title verified 2026-07-19.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: re-read entry; checked THUDM/AgentBench repo, arXiv:2308.03688, and the FC leaderboard sheet (all live, HTTP 200). No stale factual claims found. Source-based check; no hands-on run."
 tags:
   - evaluation
   - agents

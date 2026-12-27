@@ -13,7 +13,7 @@ org_or_maintainer: null
 tags: [agents, orchestration, planning, code-gen]
 maturity: production
 cost_model: open-source
-github_stars: 71634
+github_stars: 71871
 github_stars_last_30d: 2865
 trending_score: 55
 last_commit: "2026-01-21"
@@ -24,7 +24,7 @@ paper_id: null
 phase: framework
 domain: [language, reasoning]
 relation_to_stack: [study-and-reference, deploy-as-is]
-health_signals: [research-origin, community-driven, actively-maintained]
+health_signals: [research-origin, community-driven]
 ecosystem_role:
   - Multi-agent framework modeling a software company's roles (PM, architect, engineer, QA) to collaboratively generate software from a requirement
 best_for:
@@ -39,9 +39,9 @@ alternatives: [langgraph, crewai]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "MetaGPT originated as a paper ('MetaGPT: Meta Programming for a Multi-Agent Collaborative Framework') with continued academic output (AFlow accepted at ICLR 2025, further papers at NeurIPS/ICML 2025 per third-party coverage), and the GitHub repo shows active issue activity through June 2026, confirming both research-origin and ongoing maintenance."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo and MIT license confirmed; 71,871 stars, last push 2026-01-21 (no commits in 11 months), 182 open issues. Dormant-repo caveat and research lineage rechecked. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-26"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -95,11 +95,11 @@ pip install metagpt
 
 ## Limitations
 
-- **Development has effectively stopped.** The last push was 2026-01-21, nine months before this review; the release notes stop at product announcements from 2025, and the Python ceiling is `<3.12`, which increasingly means an unsupported interpreter.
+- **Development has effectively stopped.** The last push was 2026-01-21, eleven months before this review; the release notes stop at product announcements from 2025, and the Python ceiling is `<3.12`, which increasingly means an unsupported interpreter.
 - **The commercial successor is the real product.** The team's energy went to MGX (mgx.dev) and the research papers, so the open repository is a reference implementation you inherit rather than a maintained dependency.
 - **Role-play is not engineering.** The pipeline generates plausible documents; whether they correspond to working software is a separate question, and the published evaluations target benchmark tasks rather than production codebases.
 - **Token cost grows with role count.** Every role reads and writes into the shared message pool, so a five-role run is many model calls before any code exists.
-- **137 open issues with no active triage** is consistent with an archived-in-practice project; bugs you hit are yours.
+- **182 open issues with no active triage** is consistent with an archived-in-practice project; bugs you hit are yours.
 - **Alternatives have moved on.** `langgraph`, `crewai` and `openhands` all cover adjacent ground with active maintenance, and the honest reason to pick MetaGPT now is research reproduction, not production use.
 
 ## Relation to the Arsenal

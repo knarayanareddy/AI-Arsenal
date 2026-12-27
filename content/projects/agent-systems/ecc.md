@@ -12,10 +12,10 @@ primary_language: Other
 tags: [agents, code-gen, security]
 maturity: production
 cost_model: open-source
-github_stars: 321761
+github_stars: 329877
 github_stars_last_30d: 52964
 trending_score: 55
-last_commit: "2026-12-10"
+last_commit: "2026-12-23"
 docs_url: "https://ecc.tools"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [autogen, crewai, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics and issue count came from the GitHub API. Asset counts (68 agents, 286 skills, 94 commands), the workflow loop, install commands, adapter list, AgentShield scope and identifier scheme are read from the official README; nothing was installed during authoring."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 329,877 stars, last push 2026-12-23, MIT. Asset counts, workflow loop, install commands, adapters and AgentShield scope unchanged in README. Source-based check; nothing installed."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

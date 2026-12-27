@@ -13,10 +13,10 @@ org_or_maintainer: "shap"
 tags: [evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 25924
+github_stars: 25950
 github_stars_last_30d: 143
 trending_score: 26
-last_commit: "2026-12-11"
+last_commit: "2026-12-26"
 docs_url: "https://shap.readthedocs.io"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 25781 stars, MIT license, Python primary language, last commit 2026-09-27, 8 GitHub topics including explainability, shapley, gradient-boosting, interpretability. Explainer variants, masker abstraction, kernel weighting, and global plots are from official docs; the code sample was not executed and no timing was measured."
+enrichment_notes: "Refreshed 2026-12-27: repo, MIT license, docs, and activity verified via GitHub; 25,950 stars, last push 2026-12-26. Explainer variants and global plots remain from official docs. Source-based check; no timing was measured."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/shap/shap", "date": "2026-09-28", "description": "25,781 stars and last commit 2026-09-27 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/shap/shap", "date": "2026-12-27", "description": "25,950 stars and last push 2026-12-26 on GitHub as of 2026-12-27"}]
 featured: false
 status: active
 ---
@@ -114,4 +114,4 @@ The explainability layer that the evaluation phase in content/projects/evaluatio
 - [Shapley values and the original paper](https://arxiv.org/abs/1705.07874)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (25,781 stars, last commit 2026-09-27, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (25,950 stars, last commit 2026-12-26, license MIT, verified on GitHub)*

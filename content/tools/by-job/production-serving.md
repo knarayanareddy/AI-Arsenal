@@ -9,7 +9,7 @@ tags:
   - data
 related_entries: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-13"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -152,11 +152,11 @@ This table is exhaustive for tools tagged with job = production-serving.
 | Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|
 | [agentgateway](../serving-and-deployment/agentgateway.md) | serving and deployment | freemium | Yes | Yes | Yes | rust | recommended |
-| [Envoy AI Gateway](../serving-and-deployment/ai-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | go | recommended |
+| [Agent Router (formerly Envoy AI Gateway)](../serving-and-deployment/ai-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | go | recommended |
 | [Anthropic API](../model-layer/anthropic-api.md) | model layer | usage-based | No | No | No | python, typescript, polyglot | recommended |
 | [Anyscale](../serving-and-deployment/anyscale.md) | serving and deployment | usage-based | Yes | No | No | python | solid-choice |
 | [Apache APISIX AI Gateway](../serving-and-deployment/apache-apisix-ai-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | polyglot | solid-choice |
-| [Baseten](../serving-and-deployment/baseten.md) | serving and deployment | usage-based | Yes | No | No | python | recommended |
+| [Baseten](../serving-and-deployment/baseten.md) | serving and deployment | usage-based | No | No | No | python | recommended |
 | [Beam](../serving-and-deployment/beam-cloud.md) | serving and deployment | usage-based | No | Yes | No | python, typescript | solid-choice |
 | [Amazon Bedrock AgentCore Gateway](../serving-and-deployment/bedrock-agentcore-gateway.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [BentoML](../serving-and-deployment/bentoml.md) | serving and deployment | freemium | Yes | Yes | Yes | python | recommended |
@@ -229,7 +229,6 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [RamaLama](../serving-and-deployment/ramalama.md) | serving and deployment | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Ray](../serving-and-deployment/ray.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [Ray Serve](../serving-and-deployment/ray-serve.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
-| [Recursi](../dx-and-tooling/recursi.md) | dx and tooling | freemium | Yes | No | No | python | watching |
 | [Replicate](../serving-and-deployment/replicate.md) | serving and deployment | usage-based | No | No | No | python, typescript | solid-choice |
 | [Requesty](../serving-and-deployment/requesty.md) | serving and deployment | usage-based | Yes | No | No | polyglot | solid-choice |
 | [rtp-llm](../serving-and-deployment/rtp-llm.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | recommended |
@@ -242,7 +241,7 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [Superlinked Inference Engine (SIE)](../serving-and-deployment/sie-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [Text Embeddings Inference (TEI)](../serving-and-deployment/text-embeddings-inference.md) | serving and deployment | open-source | Yes | Yes | Yes | rust | recommended |
 | [Together AI](../model-layer/together-ai.md) | model layer | usage-based | Yes | No | No | python, polyglot | recommended |
-| [NVIDIA Triton Inference Server](../serving-and-deployment/triton-inference-server.md) | serving and deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
+| [NVIDIA Dynamo-Triton (formerly Triton Inference Server)](../serving-and-deployment/triton-inference-server.md) | serving and deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
 | [trnrt](../serving-and-deployment/trnrt.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | watching |
 | [TrueFoundry MCP Gateway](../serving-and-deployment/truefoundry-mcp-gateway.md) | serving and deployment | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [Tyk AI Gateway](../serving-and-deployment/tyk-ai-gateway.md) | serving and deployment | freemium | Yes | Yes | Yes | go | solid-choice |
@@ -253,7 +252,7 @@ This table is exhaustive for tools tagged with job = production-serving.
 | [vLLM](../serving-and-deployment/vllm-tool.md) | serving and deployment | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
 | [Voyage AI](../model-layer/voyage-ai.md) | model layer | usage-based | Yes | No | No | python, polyglot | recommended |
 | [xAI API](../model-layer/xai.md) | model layer | usage-based | No | No | No | python, typescript, polyglot | solid-choice |
-| [XiuRouter](../serving-and-deployment/xiurouter.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
+| [XiuAI](../serving-and-deployment/xiurouter.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 
 ## Use Cases

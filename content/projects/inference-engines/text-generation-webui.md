@@ -16,7 +16,7 @@ tags:
   - inference
 maturity: production
 cost_model: open-source
-github_stars: 47761
+github_stars: 47769
 github_stars_last_30d: 0
 trending_score: 15
 last_commit: '2026-08-17'
@@ -32,7 +32,6 @@ relation_to_stack:
   - study-and-reference
 health_signals:
   - community-driven
-  - actively-maintained
 ecosystem_role:
   - 'The power-user workbench of local LLMs — the AUTOMATIC1111 of text generation: where Ollama hides knobs, it exposes all of them (loaders, quantization formats, samplers, LoRA hot-loading), which made it the community''s model-experimentation bench'
 best_for:
@@ -50,16 +49,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (47.4k), AGPL-3.0, and maintenance state (last push 2026-06-02 — slower cadence than its 2023-24 peak but still active) verified via the GitHub API on 2026-07-08. Positioning claims are community-consensus characterization.
+enrichment_notes: "Refreshed 2026-12-27: repo verified at oobabooga/textgen; 47,769 stars, AGPL-3.0, last push 2026-08-17 (actively-maintained removed). Note the repo now overlaps with the separate oobabooga-textgen entry. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/oobabooga/textgen
-    date: '2026-07-08'
-    description: 47.4k stars; the long-standing community local-LLM workbench
+    date: '2026-12-27'
+    description: 47,769 stars on GitHub as of 2026-12-27; the long-standing community local-LLM workbench
 featured: false
 status: active
 ---

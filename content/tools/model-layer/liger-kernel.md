@@ -30,7 +30,7 @@ integrates_with:
   - trl
   - axolotl
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -45,15 +45,15 @@ avoid_when:
   - You're not on a supported GPU/Triton stack, or you need bit-exact parity with reference layers for a sensitive experiment
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (6,489), BSD-2-Clause license, and last push (2026-07-06) verified via the GitHub API on 2026-07-08. Throughput/memory claims are the project's; not independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: linkedin/Liger-Kernel verified (6,748 stars, BSD-2-Clause, last push 2026-12-16) via ungh.cc and GitHub. Throughput/memory claims are the project's; not independently benchmarked here. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: High-leverage, low-friction training speedup for supported HF models; benefit is bounded to the layers it fuses and the hardware it supports
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/linkedin/Liger-Kernel
-    date: '2026-07-08'
-    description: 6,489 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 6,748 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -118,7 +118,7 @@ pip install liger-kernel
 
 ## Buzz & Reception
 
-- 6,489 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 6,748 stars on GitHub as of 2026-12-27 (verified via the GitHub API).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer*

@@ -13,7 +13,7 @@ org_or_maintainer: "Hugging Face"
 tags: [llm, inference, streaming, batching]
 maturity: production
 cost_model: open-source
-github_stars: 10867
+github_stars: 10865
 github_stars_last_30d: 4
 trending_score: 15
 last_commit: "2026-03-21"
@@ -45,9 +45,9 @@ alternatives: [vllm, sglang, llama-cpp, vllm-mlx]
 integrates_with: [hugging-face-hub]
 corresponding_tool_entry: null
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: github.com/huggingface/text-generation-inference is archived (last push 2026-03-21, 10,882 stars, 324 open issues). README carries the maintenance-mode caution block naming vLLM, SGLang, llama.cpp and MLX as the engines it recommends. HF docs record the maintenance-mode date as 2025-12-11."
+enrichment_notes: "Refreshed 2026-12-27: repo verified and remains archived (public archive, last push 2026-03-21); 10,865 stars, Apache-2.0. README maintenance-mode notice still names vLLM, SGLang, llama.cpp and MLX. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -68,7 +68,7 @@ Not because it is a good deployment target in 2026 — it is not — but because
 
 TGI's own retirement note credits the project with pushing optimized engines to load `transformers` model architectures directly, instead of maintaining a separate architecture implementation per engine. That idea won: vLLM, SGLang, llama.cpp and MLX all read Hugging Face architecture definitions now. The consequence is that a catalog reader evaluating engines can stop asking "which one supports model X" and start asking which one schedules work the way their workload needs, because architecture support converged.
 
-An archived entry also does real work in a catalog: it stops people adopting something because it has ten thousand stars and a familiar name. Stars do not decay when a project is archived — 10,882 of them still sit on a repository that will never support the model you just downloaded.
+An archived entry also does real work in a catalog: it stops people adopting something because it has ten thousand stars and a familiar name. Stars do not decay when a project is archived — 10,865 of them still sit on a repository that will never support the model you just downloaded.
 
 ## Architecture
 
@@ -128,7 +128,7 @@ Pin the image tag rather than using `latest`; no further tags are coming, and a 
 - **Forking is a trap.** A fork inherits a Rust router and a Python shard layer that must track upstream `transformers` changes indefinitely — a permanent maintenance obligation for a project the original maintainer judged not worth continuing.
 - **Performance figures are historical.** Published throughput comparisons predate PagedAttention-era scheduling and prefix caching, so treating them as current guidance will pick the wrong engine.
 - **Memory behaviour was its weakest point even when current.** Without paged KV allocation, long-context concurrency fragmented badly, which is precisely the problem vLLM was built to solve.
-- **Stars mislead here more than anywhere.** 10,882 stars and a Hugging Face logo make it look maintained; the archived banner and a last push in March 2026 say otherwise.
+- **Stars mislead here more than anywhere.** 10,865 stars and a Hugging Face logo make it look maintained; the archived banner and a last push in March 2026 say otherwise.
 
 ## Relation to the Arsenal
 

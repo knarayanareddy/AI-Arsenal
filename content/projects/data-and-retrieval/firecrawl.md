@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [data, retrieval, tool-use]
 maturity: production
 cost_model: freemium
-github_stars: 219728
+github_stars: 224332
 github_stars_last_30d: 33788
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://docs.firecrawl.dev"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [chandra-ocr]
 integrates_with: []
 corresponding_tool_entry: firecrawl-tool
 enrichment_status: reviewed
-enrichment_notes: Documents the same project as the firecrawl-tool entry in the tools vertical; this entry covers architecture/ecosystem position, the tool entry covers usage-oriented job guidance. Firecrawl is widely adopted across RAG tutorials and production ingestion pipelines.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 224,332 stars, last commit 2026-12-26, AGPL-3.0; docs.firecrawl.dev live. Pairs with the firecrawl-tool entry. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

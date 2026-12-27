@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 677
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-10-26'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: flyte
@@ -29,7 +29,7 @@ name: Flyte
 artifact_type: platform
 category: data-pipelines
 subcategory: platforms
-description: Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced
+description: Durable Python runtime for ML pipelines, model serving and agents; Flyte 2 is GA with an open-source Kubernetes backend
 github_url: https://github.com/flyteorg/flyte
 license: Apache-2.0
 primary_language: Go
@@ -38,8 +38,8 @@ tags:
   - fine-tuning
 maturity: production
 cost_model: open-source
-github_stars: 7812
-last_commit: '2026-12-11'
+github_stars: 7815
+last_commit: '2026-12-26'
 docs_url: https://docs.flyte.org/
 phase: framework
 domain:
@@ -58,10 +58,7 @@ best_for:
 avoid_if:
   - You do not have or want a Kubernetes environment to operate
   - You need a lightweight local scheduler rather than a full platform
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. Requires Kubernetes and operational investment.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 7,815 stars and last push 2026-12-26 verified live via ungh.cc/GitHub. README confirms Flyte 2 is GA and its open-source Kubernetes backend is in the repo; stale \"backend not released\" limitation rewritten. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -100,17 +97,17 @@ Author tasks and workflows with the `flytekit` Python SDK, test locally, then re
 - Durable execution with caching and lineage is the strongest technical claim here, and it is the property that distinguishes an orchestrator from a cron job with retries.
 - Serving and pipelines in one system avoids the usual second deployment mechanism for inference.
 - A genuine local path — `flyte.init()`, a devbox, a TUI for development — which Kubernetes-native tools often treat as an afterthought.
-- LF AI & Data graduated project, Apache-2.0, 7.7k stars: governance and licensing are not the risk.
+- LF AI & Data graduated project, Apache-2.0, 7.8k stars: governance and licensing are not the risk.
 - Flyte 1 remains maintained on the `master` branch, so an existing deployment is not stranded by the 2.0 rewrite.
 
 ## Limitations
 
-- **The open-source backend for Flyte 2 is not released yet.** The README says it is "coming soon" and that a production backend is available through Union.ai — so the open path today is a local devbox or Flyte 1, and that gap is the single most important fact for a self-hosting decision.
+- **The open-source Flyte 2 backend ships in the repository but still expects you to operate Kubernetes.** The README now points to the in-repo backend with Helm deployment docs, while an enterprise-ready production backend remains a Union.ai offering — so self-hosting is possible, but it is a cluster you own.
 - **Kubernetes is still the assumed substrate.** The promise is "no YAML", not "no cluster": someone owns the control plane, the object store and the image builds.
 - **Flyte 1 to Flyte 2 is a migration, not an upgrade.** Different execution model, different SDK surface, documented separately — budget the port.
-- **Adoption is small relative to the alternatives.** 7.7k stars against Airflow's ecosystem or Dagster's tooling means fewer answers when something breaks, and hiring for it is narrower.
+- **Adoption is small relative to the alternatives.** 7.8k stars against Airflow's ecosystem or Dagster's tooling means fewer answers when something breaks, and hiring for it is narrower.
 - **Developer experience is uneven across versions.** The docs moved to Union's site, which mixes open-source and commercial material, and Flyte 1 pages are easy to land on by mistake.
-- **204 open issues** with a small maintainer team: the direction is clear (2.0), and edge cases in the 1.x line are unlikely to be prioritised.
+- **Open issues accumulate with a small maintainer team**: the direction is clear (2.0), and edge cases in the 1.x line are unlikely to be prioritised.
 
 ## Relation to the Arsenal
 

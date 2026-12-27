@@ -12,10 +12,10 @@ primary_language: Python
 tags: [local, planning]
 maturity: beta
 cost_model: self-hostable
-github_stars: 27746
+github_stars: 27768
 github_stars_last_30d: 384
 trending_score: 46
-last_commit: "2026-12-09"
+last_commit: "2026-12-24"
 docs_url: "https://github.com/Fosowl/agenticSeek#readme"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [browser-use, llama-cpp, ollama, langgraph]
 integrates_with: []
 corresponding_tool_entry: agenticseek-tool
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics, open-issue count and creation date came from the GitHub API. Install commands, the Docker service list, config.ini keys, the provider table and the VRAM figures are read from the official README; agent quality on local models was not tested here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 27,768 stars, last push 2026-12-24, GPL-3.0, Python. README quick-start, Docker services and config claims unchanged. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

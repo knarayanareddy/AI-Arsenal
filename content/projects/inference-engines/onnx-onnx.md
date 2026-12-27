@@ -13,10 +13,10 @@ org_or_maintainer: "onnx"
 tags: [onnx, inference]
 maturity: production
 cost_model: open-source
-github_stars: 21841
+github_stars: 21877
 github_stars_last_30d: 302
 trending_score: 39
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://onnx.ai/onnx/"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [onnxruntime, sglang, vllm, nvidia-tensorrt]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (21539), Apache-2.0 license, last commit 2026-09-27, Python as primary language and the topic list were API-verified. Opset history, external-data requirements, and converter names come from the official documentation and spec, not from hands-on runs of this entry."
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 21,877 stars, Apache-2.0, last push 2026-12-26. Opset history, external-data requirements and converter names from the official docs and spec; source-based check; no hands-on runs."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/onnx/onnx", "date": "2026-09-28", "description": "21,539 stars and last commit 2026-09-27 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/onnx/onnx", "date": "2026-09-28", "description": "21,877 stars and last commit 2026-12-26 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -120,4 +120,4 @@ This entry is the format contract that sits between content/projects/inference-e
 - [ONNX Runtime documentation](https://onnxruntime.ai/docs/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (21,539 stars, last commit 2026-09-27, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (21,877 stars, last commit 2026-12-26, license Apache-2.0, verified via GitHub API on 2026-12-27)*

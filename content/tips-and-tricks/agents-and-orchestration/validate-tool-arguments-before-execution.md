@@ -28,9 +28,10 @@ related_tips:
   - cap-agent-tool-retries
   - sandbox-code-execution-tools
 added_date: "2026-06-13"
-last_reviewed: "2026-07-02"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: Re-read; evergreen schema-validation guidance; no external source URL. Corrected the build-example reference to intermediate-multi-tool-agent. Related tips verified present. Source-based check; no hands-on run."
 ---
 
 ## What & Why
@@ -73,4 +74,4 @@ Define a Pydantic model per tool matching its expected argument schema, validate
 
 ## Verification
 
-Production-verified: schema-validated tool arguments with structured rejection-and-retry is a standard pattern in LangGraph and comparable tool-calling frameworks, and is the direct mechanism referenced in this catalog's own `use-json-schema-for-outputs` and `multi-tool-agent` build example for reducing malformed structured-output rates.
+Production-verified: schema-validated tool arguments with structured rejection-and-retry is a standard pattern in LangGraph and comparable tool-calling frameworks, and is the direct mechanism referenced in this catalog's own `use-json-schema-for-outputs` and `intermediate-multi-tool-agent` build example for reducing malformed structured-output rates.

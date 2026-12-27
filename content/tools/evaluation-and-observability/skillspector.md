@@ -25,7 +25,7 @@ github_url: https://github.com/NVIDIA/SkillSpector
 alternatives: []
 integrates_with: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -39,15 +39,15 @@ avoid_when:
   - You only run first-party skills you authored — review effort is better spent on your agents' tool permissions
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (12.2k), Apache-2.0 license, NVIDIA ownership, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-07; on GitHub monthly trending. Detection-capability claims from the project's own documentation; coverage not independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: NVIDIA/SkillSpector verified (30,727 stars, Apache-2.0, last push 2026-12-18) via ungh.cc and GitHub. Detection-capability claims from the project's own docs; coverage not independently benchmarked here. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: First serious org-backed answer to a real new attack surface (malicious agent skills), but young — pattern coverage and false-negative rate are unproven
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=monthly
-    date: '2026-07-07'
-    description: On GitHub monthly trending; 12.2k stars
+    date: '2026-12-27'
+    description: 30.7k stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 > **TL;DR:** SkillSpector, for the security-and-guardrails job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.
@@ -110,4 +110,4 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ## Buzz & Reception
 
-On GitHub monthly trending with 12.2k stars as of 2026-07-07; notable as the first major-vendor security tool aimed specifically at the agent-skills supply chain.
+30.7k stars on GitHub as of 2026-12-27 (up from 12.2k in July); notable as the first major-vendor security tool aimed specifically at the agent-skills supply chain.

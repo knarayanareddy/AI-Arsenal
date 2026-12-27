@@ -13,10 +13,10 @@ org_or_maintainer: "NVIDIA"
 tags: [pytorch, transformers]
 maturity: production
 cost_model: open-source
-github_stars: 3635
+github_stars: 3642
 github_stars_last_30d: 81
 trending_score: 21
-last_commit: "2026-12-12"
+last_commit: "2026-12-24"
 docs_url: "https://docs.nvidia.com/deeplearning/transformer-engine/"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [deepspeed, megatron-lm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (3554), Apache-2.0 license, last commit 2026-09-25, primary language Python, and all ten topics were read from the GitHub API. Scaling modes, amax history and delayed scaling, the fused module set, framework integrations, and checkpoint state come from the official README and user guide; no FP8 run was executed on GPU here."
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 3,642 stars, Apache-2.0, last push 2026-12-24. Scaling modes, amax history, fused modules and framework integrations from the official README and user guide; source-based check; no GPU run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/TransformerEngine", "date": "2026-09-28", "description": "3,554 stars and last commit 2026-09-25 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/TransformerEngine", "date": "2026-09-28", "description": "3,642 stars and last commit 2026-12-24 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -132,4 +132,4 @@ This is an inference-engine phase entry in the same layer as FlashInfer: one sup
 - [FP8 formats and scaling primer](https://docs.nvidia.com/deeplearning/transformer-engine/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (3,554 stars, last commit 2026-09-25, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (3,642 stars, last commit 2026-12-24, license Apache-2.0, verified via GitHub API on 2026-12-27)*

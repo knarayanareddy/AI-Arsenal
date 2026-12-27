@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 3739
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: index-tts
@@ -41,7 +41,7 @@ tags:
   - streaming
 maturity: beta
 cost_model: open-source
-github_stars: 25542
+github_stars: 25684
 last_commit: '2026-09-29'
 docs_url: https://github.com/index-tts/index-tts
 phase: foundation-model
@@ -51,7 +51,6 @@ relation_to_stack:
   - deploy-as-is
   - build-on-top
 health_signals:
-  - actively-maintained
   - org-backed
 ecosystem_role:
   - A production-oriented zero-shot TTS system emphasizing stability, efficiency, and character-level pronunciation control for CJK and English.
@@ -61,7 +60,7 @@ best_for:
 avoid_if:
   - You cannot verify the repository's non-standard license terms for commercial use
   - You need broad coverage of many non-CJK languages, where multilingual-first models fit better
-enrichment_notes: Repository and 2026-07-08 activity verified via the GitHub API on 2026-07-12. License metadata is NOASSERTION; confirm terms before adoption. Efficiency claims are project-reported.
+enrichment_notes: "Refreshed 2026-12-27: repo verified (25,684 stars, last push 2026-09-29, license metadata NOASSERTION); Bilibili origin and pinyin-control claims match README. Source-based check; no hands-on run."
 ---
 
 ## Overview

@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 1419
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: ocrmypdf
@@ -39,9 +39,9 @@ tags:
   - data
 maturity: production
 cost_model: open-source
-github_stars: 35558
-last_commit: '2026-12-06'
-docs_url: http://ocrmypdf.readthedocs.io/
+github_stars: 35624
+last_commit: '2026-12-27'
+docs_url: "https://ocrmypdf.readthedocs.io/"
 phase: data-and-retrieval
 domain:
   - vision
@@ -60,10 +60,7 @@ best_for:
 avoid_if:
   - You need structured data extraction (tables, fields) rather than a searchable text overlay
   - Your inputs are images or non-PDF formats needing bespoke recognition rather than PDF-in/PDF-out
-enrichment_notes: |-
-  Repository, MPL-2.0 license, and 2026-07-03 activity verified via the GitHub API on 2026-07-12. Wraps Tesseract; recognition quality follows that engine.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: ocrmypdf/OCRmyPDF verified on GitHub (35,624 stars, last push 2026-12-27, MPL-2.0); stars and last_commit updated; docs_url switched to HTTPS. Source-based check; no hands-on run."
 ---
 
 ## Overview

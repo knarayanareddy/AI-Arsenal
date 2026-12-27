@@ -15,10 +15,10 @@ tags:
   - security
 maturity: beta
 cost_model: freemium
-github_stars: 80166
+github_stars: 82447
 github_stars_last_30d: 14788
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-24'
 docs_url: https://docs.strix.ai
 demo_url: null
 paper_url: null
@@ -49,16 +49,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (38.4k), Apache-2.0 license, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-07; appeared on GitHub weekly trending the same day. Exploitation-validation claims come from the project's own documentation and have not been independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 licence and docs checked via GitHub; stars 82,447, last push 2026-12-24; PyPI package strix-agent verified. Exploitation-validation claims come from project documentation; not independently benchmarked here."
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=weekly
-    date: '2026-07-07'
-    description: On GitHub weekly and monthly trending; 38.4k stars
+    date: '2026-12-27'
+    description: 82,447 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: active
 ---

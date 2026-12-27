@@ -12,7 +12,7 @@ verification_status: production-verified
 data_sensitivity:
   - internal
   - pii
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 
 instrumentation_contract:
   sampling: "100% of spans for structural/timing fields (span name, duration, status); 100% of errors for full span attribute capture; 5-10% of successful traces for full attribute capture including retrieved-chunk content and tool arguments"
@@ -84,6 +84,7 @@ added_date: "2026-07-06"
 added_by: "maintainer"
 status: "active"
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: entry re-read; OpenTelemetry agent tracing article link returned 200 and related tool, project, build-example and tip links were verified. No stale claims found. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -217,4 +218,4 @@ Evidence for `verification_status: production-verified`: per-step span tracing (
 - [OpenLIT](../../projects/benchmarks-and-evals/openlit.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

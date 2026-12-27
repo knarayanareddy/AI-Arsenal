@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 159
 trending_score: 28
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: h2o-llmstudio
@@ -42,7 +42,7 @@ tags:
 maturity: beta
 cost_model: open-source
 github_stars: 5199
-last_commit: '2026-12-12'
+last_commit: '2026-12-25'
 docs_url: https://docs.h2o.ai/h2o-llmstudio/
 phase: training-and-alignment
 domain:
@@ -61,10 +61,7 @@ best_for:
 avoid_if:
   - You need to embed training programmatically in a larger automated pipeline, where a library API is better
   - You require the absolute newest training techniques the moment they appear
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. GUI-first; still requires GPU resources for training.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 5,199 stars, last push 2026-12-25, Apache-2.0; docs resolve. GUI-first; still requires GPU resources for training. Source-based check; no hands-on run."
 ---
 
 ## Overview

@@ -28,7 +28,7 @@ protocol:
 leaderboards:
   - name: Official Mind2Web site + leaderboard
     url: https://osu-nlp-group.github.io/Mind2Web/
-    last_checked: '2026-07-08'
+    last_checked: '2026-12-27'
 known_issues:
   - Offline v1 grading marks alternative-but-valid action sequences wrong – underestimates real agents
   - Cached 2023 snapshots drift ever further from today's live sites
@@ -39,7 +39,7 @@ recommended_usage:
   - Use v1 for cheap reproducible iteration; confirm on Mind2Web 2 or WebArena before claiming real-web competence
   - State whether HTML-only or HTML+screenshot input was used – multimodal grounding changes results materially
   - Never mix v1 and v2 numbers in one comparison
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -48,7 +48,7 @@ related_benchmarks:
   - osworld
   - browsecomp
 enrichment_status: reviewed
-enrichment_notes: Authored from the Mind2Web paper (arXiv:2306.06070), official site, and HF dataset card; URLs verified 2026-07-08. protocol_confidence=evolving due to the v1→v2 protocol shift.
+enrichment_notes: "Refreshed 2026-12-27: checked official site, OSU-NLP-Group repo, HF dataset, and arXiv:2306.06070 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags:
   - evaluation
   - agents

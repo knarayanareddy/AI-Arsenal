@@ -3,20 +3,19 @@ id: qursor
 name: Qursor
 type: tool
 job:
-  - orchestration
   - structured-output
-description: AI-powered UI context for faster front-end development with agents
-url: https://qursor.com
+description: Chrome extension that turns annotated UI elements into structured, code-aware context for AI coding agents
+url: https://qursor.xyz/
 cost_model: freemium
-pricing_detail: Free tier with paid upgrades
+pricing_detail: "Free plan (3 picks per day); Yearly $29/year or Lifetime $39 one-time for unlimited picks"
 tags:
-  - orchestration
-  - agents
+  - structured-output
+  - code-gen
 maturity: beta
 stack:
   - typescript
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
+free_tier_limits: "3 picks per day on the free plan"
 self_hostable: false
 open_source: false
 source_url: null
@@ -25,94 +24,98 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
 audience:
   - prototype
 best_when:
-  - You want AI agents to have better UI context for faster front-end development tasks
-  - You're building agent-assisted UI code generation and need richer context than raw DOM/code alone
+  - You want to point at a UI element on a live site, staging build or localhost and give an AI agent the exact selectors, classes, styles and annotations instead of a screenshot
+  - You want a cheap browser extension for front-end fix loops, with a free tier and a one-time lifetime option
 avoid_when:
-  - Your front-end workflow doesn't involve agent-assisted UI generation
-  - You need an open-source or self-hostable tool
+  - Your workflow needs a programmatic API or self-hosted service — Qursor is a closed-source Chrome extension with no documented API
+  - You work outside Chrome-based browsers or cannot install extensions in your environment
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source niche product sourced from a curated newsletter; not independently verified.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: qursor.com is parked; official site is qursor.xyz. Chrome extension is live with Free (3 picks/day), Yearly $29/yr and Lifetime $39 pricing. Closed-source; no API. Source-based check; no hands-on run."
 verdict: watching
-verdict_rationale: Niche UI-coding tool; useful if it integrates with your stack
+verdict_rationale: Low-cost Chrome extension that turns UI annotations into structured context for agents; useful niche, but a small vendor and no API
 status: active
 buzz_sources:
   - source: newsletter
     url: https://toolradar.com/featured/techpresso
     date: '2026-06-14'
-    description: Featured in Techpresso as a orchestration tool
+    description: Featured in Techpresso as an orchestration tool
 ---
 
 ## Overview
 
-A tool that gives AI coding agents richer UI context — beyond raw DOM/code — to speed up agent-assisted front-end development tasks.
-
-Qursor is reached over a documented surface on the orchestration, structured-output path; under a freemium cost model; with `qursor`, `name`, `type`, which means the things to measure are end-to-end latency at your real request shape, the error rate when the upstream is degraded, and what your system does when the call times out — none of which the feature list tells you.
+Qursor is a Chrome extension that gives AI coding agents precise UI context. Instead of describing a change or uploading a screenshot, you hover or click an element on any page — production, staging or localhost — see its fonts, colours, spacing and layout, optionally edit styles in place, add a note, and copy structured, code-aware context: selectors, classes, surrounding markup and your annotations. It can also export components as HTML, CSS or JSX, pick colours, detect fonts and download page assets. Pricing is a free plan with 3 picks per day, or $29/year or $39 one-time for unlimited picks. The official site is qursor.xyz; the qursor.com domain resolves to a parked lander.
 
 ## Why It's in the Arsenal
 
-Qursor is catalogued here on the strength of its own documentation and public record rather than an independent measurement, so treat the claims below as what the project states about itself until you have run it.
+Front-end fixes done by agents fail in a predictable way: the agent cannot see the rendered page and guesses the wrong element, wasting tokens on screenshots or codebase-wide searches. Qursor's mechanism is a small deterministic bridge — extract the target's real selectors, classes, computed styles and the user's note, and paste that into the agent's prompt. It is a lightweight, low-cost tool for a specific loop rather than a full design or browser-automation platform.
 
 ## Key Features
 
-- Enriched UI context for agent-assisted front-end work
-- Aimed at speeding up agent-generated UI code quality
+- Hover or click any element to see fonts, colours, spacing, padding and margins
+- Copy structured context with selectors, classes, styles and surrounding markup
+- Annotate elements and make quick style edits before copying, so the note travels with the context
+- Export components as HTML, CSS or JSX; pick colours, detect fonts and download images/SVGs
+- Works on production sites, staging and localhost from the same extension
 
 ## Architecture / How It Works
 
-Captures additional structured context about a UI (beyond raw markup) and supplies it to an agent's prompt/tool-call context during front-end development tasks.
+A content script in the Chrome extension inspects the page DOM and computed styles for the selected element, builds a structured description (selectors, classes, styles, nearby markup and any annotation), and puts it on the clipboard as formatted Markdown/text. JSX/CSS extraction transforms the selected node into component code. There is no backend model or account required for the core flow: the extension runs in the browser, and the output is pasted into whichever agent the developer already uses. That also means there is no API, no server-side storage and no self-hosted edition.
 
 ## Getting Started
 
-```bash
-# Open the project page and follow the documented onboarding.
-# https://qursor.com
+Install Qursor from the Chrome Web Store, open any page, activate the extension, hover an element, add a note or style edit if needed, and copy the generated context into your AI coding agent.
+
+```text
+https://qursor.xyz/
+https://chromewebstore.google.com/detail/qursor/hombhnppflgpncghdihdoclanondbkmf
 ```
 
 ## Use Cases
 
-1. **Where it sits**: on the orchestration, structured-output leg, which means the decisions that matter are timeout, retry and degraded-mode behaviour, plus an interface boundary so Qursor can be swapped without touching callers.
-2. **Validating the choice**: put Qursor and its named alternatives on the same task with the same data, and record the number that would make you switch — that criterion, not the feature list, is the decision.
-3. **Deciding at all**: nothing is catalogued against Qursor here, so the honest first step is confirming the orchestration, structured-output job needs a dedicated tool rather than the simpler approach you already have.
+1. **Precise front-end fixes**: point at the exact button or card that is wrong, copy context, and ask the agent to make the change.
+2. **Client or designer annotations**: let a reviewer annotate live UI elements and hand the structured notes to the developer or agent.
+3. **Component extraction**: pull a live element out as HTML/CSS/JSX for a quick prototype or comparison.
+4. **Design QA**: inspect fonts, colours and spacing without opening DevTools.
 
 ## Strengths
 
-- The implementation detail worth reading before adopting Qursor is specific — captures additional structured context about a UI (beyond raw markup) and supplies it to an agent's prompt/tool-call context during front-end development tasks — and that is where a capability claim either survives contact with your data or does not.
-- No direct sibling is catalogued for Qursor in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.
-- Qursor is a service call, so its failure surface is timeouts, quotas and key expiry rather than anything you can patch.
-- Marked beta, so Qursor's interface may still move; pin the version you build against rather than tracking latest.
+- Replaces vague descriptions and screenshots with exact selectors, classes and styles, which cuts failed attempts by agents.
+- Very low cost: free for light use, $29/year or a $39 lifetime plan for unlimited picks.
+- No account or backend model required for the core copy-context flow.
+- Works on any Chrome-reachable page, including localhost.
 
 ## Limitations / When NOT to Use
 
-- Depending on Qursor means depending on someone else's availability and pricing, and the exit cost rises with how deeply it is wired into your call sites.
-- Documentation for Qursor describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
-- Qursor is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.
+- Chrome extension only; not available for Firefox/Safari or headless CI.
+- Closed-source with no documented API, so it cannot be scripted or integrated into automated pipelines.
+- The exported context is a snapshot; dynamic state, auth-gated flows and canvas/WebGL content are not fully represented.
+- Small vendor and young product; long-term support is not guaranteed.
+- The qursor.com domain is parked — use qursor.xyz.
 
 ## Integration Patterns
 
-- *Wiring*: adopt Qursor as a TypeScript package in the same runtime as your API against the `orchestration, structured-output` job.  For an agent or workflow integration, keep the call behind a thin adapter so a provider or model swap is a configuration change rather than a refactor of every call site.
-- *Alternatives*: no direct sibling is catalogued in this phase yet, which makes this entry the reference point for the job. Treat that as a gap to check rather than as evidence of uniqueness: the honest comparison is against whatever your team already runs for this job.
-- *Deployment and cost*: Confirm which tier you are on before committing: free-tier limits change, and a self-hosted option usually exists if the hosted quota becomes the constraint.
-- *Before production*: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.
+- *Agent loop*: Qursor → clipboard → paste into Claude Code, Codex, Cursor or any chat agent, then let the agent edit the repo and verify in the browser.
+- *Design feedback*: have a designer or client annotate a staging page with Qursor and send the copied Markdown to the implementing team.
+- *Pairing*: use it with a browser inspector such as `chrome-devtools-mcp` when you need runtime traces or console data in addition to element context.
 
 ## Resources
 
-- [Qursor](https://qursor.com)
+- [Qursor](https://qursor.xyz/)
+- [Qursor — Chrome Web Store](https://chromewebstore.google.com/detail/qursor/hombhnppflgpncghdihdoclanondbkmf)
+- [Qursor — Product Hunt](https://www.producthunt.com/products/qursor)
 
 ## Buzz & Reception
 
-- Featured in [Techpresso](https://toolradar.com/featured/techpresso).
+- Launched on Product Hunt in June 2026 (593 followers) and covered as a lightweight UI-context extension for AI coding agents; pricing listed as Free (3 picks/day), $29/year or $39 lifetime as of December 2026.
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer; verified via qursor.xyz, the Chrome Web Store listing and third-party pricing trackers._

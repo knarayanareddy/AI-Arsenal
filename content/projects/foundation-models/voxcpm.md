@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 10832
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: voxcpm
@@ -40,7 +40,7 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 44026
+github_stars: 44726
 last_commit: '2026-11-09'
 docs_url: https://voxcpm.com
 phase: foundation-model
@@ -50,7 +50,6 @@ relation_to_stack:
   - deploy-as-is
   - build-on-top
 health_signals:
-  - actively-maintained
   - research-origin
 ecosystem_role:
   - A tokenizer-free TTS model that predicts continuous acoustic representations rather than discrete codec tokens, aiming for higher naturalness.
@@ -60,7 +59,7 @@ best_for:
 avoid_if:
   - You need a long track record in production; the model line is new and still maturing
   - You require ultra-low-latency streaming on constrained hardware, where lighter models may be preferable
-enrichment_notes: Repository, Apache-2.0 license, and 2026-07-08 activity verified via the GitHub API on 2026-07-12. Quality claims are project-reported and not independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: repo OpenBMB/VoxCPM verified (44,726 stars, last push 2026-11-09, Apache-2.0; README now describes VoxCPM2); project site resolves. Source-based check; no hands-on run."
 ---
 
 ## Overview

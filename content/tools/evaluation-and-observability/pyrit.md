@@ -28,7 +28,7 @@ alternatives:
   - promptfoo
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -43,15 +43,15 @@ avoid_when:
   - Non-Python security teams; the orchestration model assumes engineering investment
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (4,074), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: microsoft/PyRIT verified (5,459 stars, MIT, last push 2026-12-27) via ungh.cc and GitHub; docs at azure.github.io/PyRIT resolve. Feature claims from official docs. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: The most capable open framework for programmatic, multi-turn AI red teaming; complements rather than replaces scanners
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/microsoft/PyRIT
-    date: '2026-07-08'
-    description: 4,074 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 5,459 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -65,6 +65,7 @@ The case for PyRIT rests on its documentation and observed adoption rather than 
 ## Key Features
 
 - Attack orchestrators: multi-turn, adversarial-LLM, skeleton-key strategies
+- Web UI plus automated scans for running campaigns without writing orchestration code
 - Converters mutate payloads (base64, leetspeak, translation) to bypass filters
 - Pluggable targets (APIs, Azure, local) and scorers; memory of all attempts
 
@@ -113,7 +114,7 @@ pip install pyrit-ai
 
 ## Buzz & Reception
 
-- 4,074 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 5,459 stars on GitHub as of 2026-12-27 (verified via the GitHub API).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer*

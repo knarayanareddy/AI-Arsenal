@@ -20,7 +20,7 @@ github_url: "https://github.com/treeverse/dvc"
 alternatives: [hugging-face-hub, mlflow, weights-biases]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -37,7 +37,7 @@ verdict: recommended
 verdict_rationale: The best answer to "version the data without putting it in Git"; it stops short of a model registry by design, which is the main thing to plan around
 status: active
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: repo is treeverse/dvc (15,942 stars, 226 open issues, Apache-2.0, last push 2026-10-19). Behaviour claims — .dvc pointer files, dvc.yaml/dvc.lock pipeline graph, dvc repro, exp run, metrics/plots, import/update registry pattern — are from the DVC documentation."
+enrichment_notes: "Re-verified 2026-12-27: repo is treeverse/dvc (16,066 stars, Apache-2.0, last push 2026-12-25); docs at dvc.org/doc resolve. Behaviour claims — .dvc pointer files, dvc.yaml/dvc.lock pipeline graph, dvc repro, exp run, metrics/plots, import/update registry pattern — are from the DVC documentation. Source-based check; no hands-on run."
 ---
 
 > **TL;DR:** Git for data, minus the pain: small pointer files in the repository, content in a cache and an object store, and a pipeline graph that tells you what to re-run.
@@ -171,4 +171,4 @@ Commit `dvc.lock` after every reproduction — it is the record that makes a lat
 - The recurring criticism is that it stops short of registry semantics, which is fair and is a scope decision rather than a defect.
 
 ---
-*Last reviewed: 2026-10-25 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

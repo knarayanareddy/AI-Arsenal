@@ -30,15 +30,15 @@
 ## Most Popular
 
 - [REA](./agent-systems/rea.md) — ⭐ 510700
-- [OpenClaw](./agent-systems/openclaw.md) — ⭐ 396068
-- [ECC](./agent-systems/ecc.md) — ⭐ 321761
-- [DeepSeek Harness](./agent-systems/deepseek-harness.md) — ⭐ 293978
+- [OpenClaw](./agent-systems/openclaw.md) — ⭐ 396886
+- [ECC](./agent-systems/ecc.md) — ⭐ 329877
+- [DeepSeek Harness](./agent-systems/deepseek-harness.md) — ⭐ 300835
 - [Hermes Agent](./agent-systems/hermes-agent.md) — ⭐ 271052
-- [opencode](./agent-systems/anomalyco-opencode.md) — ⭐ 232645
-- [opencode](./agent-systems/opencode.md) — ⭐ 232645
-- [Firecrawl](./data-and-retrieval/firecrawl.md) — ⭐ 219728
-- [ponytail](./frameworks/ponytail.md) — ⭐ 210428
-- [tensorflow](./frameworks/tensorflow-tensorflow.md) — ⭐ 201296
+- [opencode](./agent-systems/anomalyco-opencode.md) — ⭐ 236615
+- [opencode](./agent-systems/opencode.md) — ⭐ 236615
+- [Firecrawl](./data-and-retrieval/firecrawl.md) — ⭐ 224332
+- [ponytail](./frameworks/ponytail.md) — ⭐ 220186
+- [tensorflow](./frameworks/tensorflow-tensorflow.md) — ⭐ 200314
 
 ## Browse All
 
@@ -234,7 +234,7 @@
 - [FLiTo](./foundation-models/flito.md) — Apple's one-step image-to-3D model that predicts 3D Gaussians and meshes in 0.2 seconds on a B200 GPU or 3.2 seconds on an M5 Max MacBook
 - [flue](./frameworks/flue.md) — A TypeScript agent harness where an agent is a function that composes its own model, sandbox, skills, tools, and durability
 - [FLUX (Black Forest Labs)](./foundation-models/flux.md) — Black Forest Labs' rectified-flow image generation family — FLUX.1 [dev]/[schnell] set the open-weights quality bar after Stable Diffusion's momentum stalled
-- [Flyte](./frameworks/flyte.md) — Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced
+- [Flyte](./frameworks/flyte.md) — Durable Python runtime for ML pipelines, model serving and agents; Flyte 2 is GA with an open-source Kubernetes backend
 - [Freefall](./agent-systems/freefall.md) — Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model
 - [Freehand](./agent-systems/freehand.md) — Minimal shell-only agent harness that gives the model bash, self-managed context and timeouts instead of preset workflows
 - [FunASR](./frameworks/funasr.md) — An industrial speech-recognition toolkit from Alibaba DAMO offering ASR, VAD, punctuation, diarization
@@ -310,7 +310,7 @@
 - [IREE](./inference-engines/iree.md) — MLIR-based compiler and runtime that lowers ML models to a portable IR for CPUs, GPUs, and edge accelerators
 - [Janus](./foundation-models/janus.md) — DeepSeek's unified multimodal model that decouples visual understanding from generation, letting one model both interpret images and generate them
 - [jax](./frameworks/jax-ml-jax.md) — Apache-2.0 composable array framework whose jit, grad, vmap, and pmap transformations differentiate and compile Python programs
-- [Jina-serve](./frameworks/jina-serve.md) — A cloud-native framework for building and serving multimodal AI services and pipelines as scalable microservices with gRPC/HTTP/WebSocket APIs and Kubernetes
+- [Jina-serve](./frameworks/jina-serve.md) — Cloud-native framework for multimodal AI services as scalable gRPC/HTTP/WebSocket microservices; repository archived by its owner
 - [minimind](./training-and-alignment/jingyaogong-minimind.md) — Apache-2.0 minimal LLM codebase that pretrains and instruction-tunes a 64M-parameter model on one consumer GPU in roughly two hours
 - [kagent](./agent-systems/kagent-dev-kagent.md) — Kubernetes-native platform that runs AI agents as cluster workloads with declared tools, scheduled tasks, and event-driven triggers
 - [micrograd](./frameworks/karpathy-micrograd.md) — Tiny scalar autograd engine plus neural-network layers with a PyTorch-shaped API, in a few hundred lines
@@ -491,8 +491,8 @@
 - [OpenLLMetry](./benchmarks-and-evals/openllmetry.md) — OpenTelemetry instrumentation for GenAI and LLM applications from Traceloop
 - [OpenMAIC](./agent-systems/openmaic.md) — Multi-agent interactive classroom platform that turns lessons into immersive agent-led learning scenarios
 - [OpenMontage](./agent-systems/openmontage.md) — AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant
-- [OpenOSINT](./agent-systems/openosint.md) — Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph
-- [OpenPhone](./foundation-models/openphone.md) — HKUDS phone-agent models plus PhoneCLI, which exposes Android and iOS app actions as callable commands for mobile agents
+- [OpenOSINT](./agent-systems/openosint.md) — Python OSINT agent wrapping 22 real investigation tools behind a REPL, CLI, MCP server, Claude Code plugin and web UI, with a statement-layer entity graph
+- [PhoneGo (formerly OpenPhone)](./foundation-models/openphone.md) — HKUDS phone-use agent: the PhoneGo Android app, OpenPhone model/dataset, and PhoneCLI command layer for mobile agents
 - [OpenRLHF](./training-and-alignment/openrlhf.md) — High-performance RLHF/RL training framework built on Ray, vLLM and DeepSpeed for PPO, GRPO and DPO at scale
 - [openscience](./frameworks/openscience.md) — A local-first research agent with a visible trace, real Python and R kernels, and bundled domain skills across biology and chemistry
 - [OpenShell](./frameworks/openshell.md) — NVIDIA's Rust sandboxed runtime for autonomous agents, governed by declarative YAML policies for files, network, and data exfiltration
@@ -659,7 +659,7 @@
 - [toon](./frameworks/toon.md) — A compact serialization of the JSON data model using CSV-style tabular rows, with a spec, TypeScript SDK, CLI, and benchmarks
 - [torchtitan](./training-and-alignment/torchtitan.md) — PyTorch-native training platform with clean-room implementations of large-scale parallelism and extension points
 - [Tracely](./benchmarks-and-evals/tracely.md) — Trace-native CI/CD for AI agents that turns production failures into regression tests and release gates
-- [Transformer Lab](./training-and-alignment/transformerlab.md) — An open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models across local hardware and GPU clusters
+- [Transformer Lab](./training-and-alignment/transformerlab.md) — Archived 2026-12-13: open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models
 - [TranslateGemma](./foundation-models/translategemma.md) — Open translation model family built on Gemma 3 supporting 55 languages efficiently
 - [TRELLIS.2](./foundation-models/trellis-2.md) — Microsoft's 4B image-to-3D generative model using a field-free sparse-voxel representation and physically based materials
 - [TrendRadar](./data-and-retrieval/trendradar.md) — A self-hosted trend and news aggregator with AI filtering, translation, push delivery to chat platforms, and an MCP server

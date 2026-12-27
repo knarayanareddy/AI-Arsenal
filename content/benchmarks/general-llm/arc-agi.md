@@ -22,7 +22,7 @@ protocol:
 leaderboards:
   - name: ARC Prize leaderboard
     url: https://arcprize.org/
-    last_checked: '2026-07-08'
+    last_checked: '2026-12-27'
 known_issues:
   - Exact-match grid scoring is strict; near-correct reasoning earns zero, which can understate partial competence
   - Results are only meaningful with the compute/cost constraints stated — brute-force program search can inflate uncapped scores
@@ -33,7 +33,7 @@ recommended_usage:
   - Always report the compute/cost regime alongside the score — it is meaningless without it
   - Use ARC-AGI-2 for current frontier comparison; ARC-AGI-1 is largely solved under high compute
   - Treat big jumps skeptically until verified on the private set under the stated budget
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -41,10 +41,7 @@ related_benchmarks:
   - gpqa-diamond
   - mmlu-pro
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from 'On the Measure of Intelligence' (arXiv:1911.01547), the fchollet/ARC-AGI repo, and arcprize.org; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: checked arcprize.org, fchollet/ARC-AGI repo, and arXiv:1911.01547 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags:
   - evaluation
   - reasoning

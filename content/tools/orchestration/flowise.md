@@ -5,10 +5,10 @@ type: tool
 job:
   - orchestration
   - prototyping
-description: Archived Node.js visual builder for LangChain-style agent graphs, now superseded by the Flowise successor
-url: https://flowiseai.com
+description: Archived Node.js visual builder for LangChain-style agent graphs; the company wound down in August 2026
+url: https://github.com/FlowiseAI/Flowise
 cost_model: open-source
-pricing_detail: Apache-2.0 self-hosted free; Flowise Cloud from ~$35/mo
+pricing_detail: "Apache-2.0 self-hosted code is free; hosted Flowise Cloud was discontinued with the August 2026 wind-down"
 tags:
   - orchestration
   - langchain
@@ -16,11 +16,11 @@ maturity: production
 stack:
   - typescript
 free_tier: true
-free_tier_limits: Self-hosting is free; cloud has prediction/storage quotas per tier
+free_tier_limits: "Self-hosting the archived Apache-2.0 code is free; the hosted cloud service is no longer offered"
 self_hostable: true
 open_source: true
 source_url: https://github.com/FlowiseAI/Flowise
-docs_url: https://docs.flowiseai.com
+docs_url: https://github.com/FlowiseAI/Flowise#readme
 github_url: https://github.com/FlowiseAI/Flowise
 alternatives:
   - langflow
@@ -29,7 +29,7 @@ alternatives:
 integrates_with:
   - langchain
 added_date: '2026-07-08'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -45,15 +45,15 @@ avoid_when:
   - You want a typed, testable definition of your agent graph, because a canvas-authored JSON flow gives you no unit-test surface and no static typing on the node contracts.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (54,424), license, and last push (2026-07-06) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: repo archived 2026-08-13; Flowise announced wind-down (code freeze 2026-07-29, EOL 2026-08-31) in discussion #6727. 55,626 stars; flowiseai.com and docs.flowiseai.com no longer resolve, so links now target the repo. Source-based check; no hands-on run."
 verdict: use-with-caution
 verdict_rationale: 'Still the widest visual agent builder, but the open repository is archived: budget for the fact that the code you run will not receive upstream fixes'
 status: archived
 buzz_sources:
   - source: github-trending
     url: https://github.com/FlowiseAI/Flowise
-    date: '2026-07-08'
-    description: 54,424 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 55,626 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -98,7 +98,7 @@ It competed with Langflow and Dify in the visual LLM-app builder category, and w
 
 ## Limitations / When NOT to Use
 
-The repository is archived, which is the defining constraint: no new features, no security cadence you can rely on, and no node updates when LangChain.js makes breaking changes. The GitHub license field reports NOASSERTION, so redistribution terms need to be confirmed from the repository's own LICENSE text before any commercial embedding. Node 20.0.0 is the floor, and building from source in the monorepo needs an explicit heap-size bump, which is an early signal of how heavy the build is. A JSON graph authored in a GUI also gives you no diffs, no tests, and no compile-time checking on node contracts. The open repository is archived, so the star count reflects past popularity rather than a shipping cadence; treat the hosted product and the archived code as two different things with the same name.
+The company wound down operations: code freeze was 2026-07-29, the repository was archived 2026-08-13, and end of life was 2026-08-31, with npm packages and Docker images marked deprecated and the flowiseai.com and docs.flowiseai.com domains no longer resolving. The showcase GitHub license field reports NOASSERTION, so redistribution terms need to be confirmed from the repository's own LICENSE text before any commercial embedding. Node 20.0.0 is the floor, and building from source in the monorepo needs an explicit heap-size bump, which is an early signal of how heavy the build is. A JSON graph authored in a GUI also gives you no diffs, no tests, and no compile-time checking on node contracts. The open repository is archived, so the star count reflects past popularity rather than a shipping cadence; treat the hosted product and the archived code as two different things with the same name.
 
 ## Integration Patterns
 
@@ -107,7 +107,6 @@ This entry sits in content/tools/orchestration next to langflow, which is the li
 ## Resources
 
 - [GitHub — FlowiseAI/Flowise (archived)](https://github.com/FlowiseAI/Flowise)
-- [Docs — docs.flowiseai.com](https://docs.flowiseai.com)
 - [Future of Flowise discussion](https://github.com/FlowiseAI/Flowise/discussions/6727)
 
 ## Buzz & Reception

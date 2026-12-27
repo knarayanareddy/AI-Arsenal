@@ -26,7 +26,7 @@ alternatives:
   - gradio
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -41,15 +41,15 @@ avoid_when:
   - Cells with expensive side effects you don't want auto-re-executed (mitigable with lazy mode, but it changes the model)
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (21,735), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: verified marimo-team/marimo live (24.1k stars, last push 2026-12-24, Apache-2.0) and docs.marimo.io. Feature claims are from official docs; no hands-on run."
 verdict: recommended
 verdict_rationale: The strongest rethink of the Python notebook; reactive execution eliminates the reproducibility failure class LLM-era workflows keep hitting
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/marimo-team/marimo
-    date: '2026-07-08'
-    description: 21,735 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 24,067 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -115,7 +115,7 @@ Follow the official documentation at https://docs.marimo.io for the authenticati
 
 ## Buzz & Reception
 
-- 21,735 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 24,067 stars on GitHub as of 2026-12-27 (verified via the GitHub API); last push 2026-12-24.
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

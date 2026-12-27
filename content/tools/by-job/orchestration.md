@@ -9,7 +9,7 @@ tags:
   - data
 related_entries: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-13"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -144,7 +144,7 @@ This table is exhaustive for tools tagged with job = orchestration.
 | [Dagster](../orchestration/dagster.md) | orchestration | freemium | Yes | Yes | Yes | python | recommended |
 | [DB-GPT](../orchestration/db-gpt.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [DBOS](../orchestration/dbos.md) | orchestration | open-source | Yes | Yes | Yes | polyglot | solid-choice |
-| [DocETL](../data-ingestion/docetl.md) | data ingestion | usage-based | Yes | Yes | Yes | python | watching |
+| [DocETL](../data-ingestion/docetl.md) | data ingestion | open-source | Yes | Yes | Yes | python | watching |
 | [DocsGPT](../orchestration/docsgpt.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [Dropstone 3](../dx-and-tooling/dropstone-3.md) | dx and tooling | freemium | Yes | No | No | typescript | watching |
 | [dstack](../serving-and-deployment/dstack.md) | serving and deployment | open-source | Yes | Yes | Yes | python | solid-choice |
@@ -208,7 +208,6 @@ This table is exhaustive for tools tagged with job = orchestration.
 | [Prompt flow (Microsoft)](../orchestration/promptflow.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Pydantic AI](../orchestration/pydantic-ai-tool.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [Qovery](../serving-and-deployment/qovery.md) | serving and deployment | freemium | Yes | No | No | polyglot | solid-choice |
-| [Qursor](../dx-and-tooling/qursor.md) | dx and tooling | freemium | Yes | No | No | typescript | watching |
 | [Ray](../serving-and-deployment/ray.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [REEF](../orchestration/reef.md) | orchestration | open-source | Yes | Yes | Yes | python | watching |
 | [Relevance AI](../orchestration/relevance-ai.md) | orchestration | paid | No | No | No | typescript | solid-choice |
@@ -219,7 +218,7 @@ This table is exhaustive for tools tagged with job = orchestration.
 | [RubyLLM](../orchestration/ruby-llm.md) | orchestration | open-source | Yes | Yes | Yes | ruby | recommended |
 | [Salesforce Agentforce](../orchestration/salesforce-agentforce.md) | orchestration | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Scalekit AgentKit](../orchestration/scalekit.md) | orchestration | freemium | Yes | Yes | No | python, typescript | solid-choice |
-| [SeaTicket](../orchestration/seaticket.md) | orchestration | freemium | Yes | No | No | python | watching |
+| [SeaTicket](../orchestration/seaticket.md) | orchestration | freemium | Yes | Yes | Yes | python | watching |
 | [serviette](../orchestration/serviette.md) | orchestration | open-source | Yes | Yes | Yes | python, rust | recommended |
 | [Sim](../orchestration/sim.md) | orchestration | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [Stack AI](../orchestration/stack-ai.md) | orchestration | freemium | Yes | Yes | No | typescript | solid-choice |

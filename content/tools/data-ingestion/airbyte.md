@@ -5,10 +5,10 @@ type: tool
 job:
   - data-labeling
   - web-scraping
-description: Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations
+description: "Open-source ELT platform with a 700+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations"
 url: https://airbyte.com
 cost_model: open-source
-pricing_detail: Self-hosted open source free; Airbyte Cloud usage-based
+pricing_detail: "Airbyte Core self-hosted free; Airbyte Cloud from $20/month (14-day trial, 400 credits)"
 tags:
   - agents
   - embeddings
@@ -17,7 +17,7 @@ stack:
   - java
   - python
 free_tier: true
-free_tier_limits: Self-hosted community edition free; cloud trial credits
+free_tier_limits: "Airbyte Core self-hosted free; Cloud 14-day trial with 400 credits, no card required"
 self_hostable: true
 open_source: true
 source_url: https://github.com/airbytehq/airbyte
@@ -31,7 +31,7 @@ integrates_with:
   - pinecone
   - weaviate
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -47,20 +47,20 @@ avoid_when:
   - You cannot operate a stateful service or Kubernetes workloads, because both the open-source deployment and the cloud product carry persistent connector state you must run.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (21,592), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (22,567 stars, last push 2026-12-24); airbyte.com pricing checked (Core free to self-host; Cloud from $20/mo, 14-day trial) and 700+ connectors listed. Feature claims from official docs; no hands-on run."
 verdict: solid-choice
 verdict_rationale: The connector-breadth leader for structured-source ingestion; heavier to operate than code-native alternatives
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/airbytehq/airbyte
-    date: '2026-07-08'
-    description: 21,592 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "22,567 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview
 
-Airbyte is an open-source data movement platform whose stated premise is that only an open-source solution can cover the long tail of data sources while letting engineers customise existing connectors. It publishes a catalogue of 600+ connectors spanning APIs, databases, data warehouses, data lakes and AI applications, and the vision is stated as moving data from any source to any destination. The README splits the product into two clear paths. For ELT into warehouses, lakes and databases, you use Airbyte Open Source from this repository or Airbyte Cloud. For giving AI agents, LLMs or MCP clients real-time access to business data such as CRMs, support tools, SaaS APIs and databases, you use Airbyte Agents, the managed data and context layer, or the open-source Agent SDK installed with uv, which embeds type-safe connectors as LLM tools with built-in retry, exception translation and output-size guardrails and works with pydantic-ai, LangChain, OpenAI Agents and FastMCP.
+Airbyte is an open-source data movement platform whose stated premise is that only an open-source solution can cover the long tail of data sources while letting engineers customise existing connectors. It publishes a catalogue of 700+ connectors spanning APIs, databases, data warehouses, data lakes and AI applications, and the vision is stated as moving data from any source to any destination. The README splits the product into two clear paths. For ELT into warehouses, lakes and databases, you use Airbyte Open Source from this repository or Airbyte Cloud. For giving AI agents, LLMs or MCP clients real-time access to business data such as CRMs, support tools, SaaS APIs and databases, you use Airbyte Agents, the managed data and context layer, or the open-source Agent SDK installed with uv, which embeds type-safe connectors as LLM tools with built-in retry, exception translation and output-size guardrails and works with pydantic-ai, LangChain, OpenAI Agents and FastMCP.
 
 ## Why It's in the Arsenal
 

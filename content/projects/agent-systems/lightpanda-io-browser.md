@@ -13,10 +13,10 @@ org_or_maintainer: "lightpanda-io"
 tags: [agents]
 maturity: beta
 cost_model: open-source
-github_stars: 43146
+github_stars: 43886
 github_stars_last_30d: 7520
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://lightpanda.io"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [playwright, puppeteer]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 35626 stars, AGPL-3.0 license, primary language reported as Other (Zig repo), last commit 2026-09-28, 7 GitHub topics including cdp, playwright, puppeteer, zig. CDP support, the absence of a rendering path, and Playwright/Puppeteer adapters come from the official README and site; speed and memory figures are the project's own claims."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (43,886 stars, AGPL-3.0, last push 2026-12-27); CDP support and Playwright/Puppeteer adapters from official README and site; speed and memory figures are project claims. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/lightpanda-io/browser", "date": "2026-09-28", "description": "35,626 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -105,4 +105,4 @@ The fast-navigation substrate for the browser-agent work in content/projects/age
 - [Client integrations and adapters](https://github.com/lightpanda-io)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (35,626 stars, last commit 2026-09-28, license AGPL-3.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (43,886 stars, last commit 2026-12-27, license AGPL-3.0, verified via GitHub API on 2026-12-27)*

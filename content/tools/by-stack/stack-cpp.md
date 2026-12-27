@@ -8,7 +8,7 @@ tags:
   - llm
   - data
 added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -82,7 +82,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [rtp-llm](../serving-and-deployment/rtp-llm.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [RunAnywhere SDKs](../serving-and-deployment/runanywhere-sdks.md) | serving and deployment | deployment | open-source | Yes | Yes | Yes | cpp | solid-choice |
 | [SGLang](../serving-and-deployment/sglang-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | best-in-class |
-| [NVIDIA Triton Inference Server](../serving-and-deployment/triton-inference-server.md) | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
+| [NVIDIA Dynamo-Triton (formerly Triton Inference Server)](../serving-and-deployment/triton-inference-server.md) | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
 | [trnrt](../serving-and-deployment/trnrt.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | watching |
 | [Typesense](../data-ingestion/typesense.md) | data ingestion | vector-search | freemium | Yes | Yes | Yes | cpp | solid-choice |
 | [uzu](../serving-and-deployment/uzu.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | rust, cpp | watching |

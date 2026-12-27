@@ -13,7 +13,7 @@ org_or_maintainer: "huggingface"
 tags: [evaluation, huggingface]
 maturity: production
 cost_model: open-source
-github_stars: 2497
+github_stars: 2503
 github_stars_last_30d: 12
 trending_score: 16
 last_commit: "2026-11-16"
@@ -24,7 +24,7 @@ paper_id: null
 phase: benchmark-and-eval
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained, org-backed]
+health_signals: [org-backed, community-driven]
 ecosystem_role:
   - "Thin evaluation layer pairing metrics with datasets, so classifier, regression, and retrieval scores are computed the same way across projects."
 best_for:
@@ -41,9 +41,9 @@ alternatives: [braintrust, deepeval, phoenix, ragas]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (2485), Apache-2.0 license, last commit 2026-09-23, primary language Python, and both topics were read from the GitHub API. The metric-plus-dataset pairing, the pure metric function contract, accumulation in the evaluation module, and the MetricInfo metadata shape come from the official docs; no metric was computed here and no module was fetched from the Hub."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 2,503, last push 2026-11-16, Apache-2.0, Python); docs resolve. No push in 30 days, so actively-maintained was replaced with community-driven. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/huggingface/evaluate", "date": "2026-09-28", "description": "2,485 stars and last commit 2026-09-23 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -141,7 +141,7 @@ This is a benchmarks-and-evals phase entry and is the metric-computation layer t
 
 - [Evaluate GitHub repository](https://github.com/huggingface/evaluate)
 - [Evaluate documentation](https://huggingface.co/docs/evaluate)
-- [Evaluate metric gallery](https://huggingface.co/spaces/evaluate-metric/evaluate-metric-gallery)
+- [Hugging Face metrics hub](https://huggingface.co/metrics)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (2,485 stars, last commit 2026-09-23, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (2,503 stars, last commit 2026-11-16, license Apache-2.0, verified via GitHub on 2026-12-27)*

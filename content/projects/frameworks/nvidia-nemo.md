@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 221
 trending_score: 33
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: nvidia-nemo
@@ -41,8 +41,8 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 18832
-last_commit: '2026-12-12'
+github_stars: 18867
+last_commit: '2026-12-24'
 docs_url: https://docs.nvidia.com/nemo/
 phase: framework
 domain:
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - You are not on NVIDIA hardware or want a vendor-neutral, lightweight toolkit
   - You only need inference of a single model, where a smaller runtime avoids the framework's weight
-enrichment_notes: Repository, Apache-2.0 license, and 2026-10-24 activity verified via the GitHub API on 2026-10-24 (canonical URL redirects to the NeMo org). GPU-centric; benefits are largest on NVIDIA hardware.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo (NVIDIA-NeMo/Speech), Apache-2.0 license, 18,867 stars, and last push 2026-12-24 verified live; docs.nvidia.com/nemo resolves. GPU-centric caveat rechecked. Source-based check; no hands-on run."
 ---
 
 ## Overview

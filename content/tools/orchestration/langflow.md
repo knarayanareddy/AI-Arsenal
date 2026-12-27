@@ -30,7 +30,7 @@ alternatives:
 integrates_with:
   - langchain
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -46,15 +46,15 @@ avoid_when:
   - You are deploying to a locked-down Kubernetes cluster with no egress, because Langflow pulls model providers, vector stores and MCP clients at runtime rather than bundling them.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (151,361), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: langflow-ai/langflow 157,540 stars, MIT, last push 2026-12-27 via GitHub; langflow.org and docs.langflow.org resolve. Metadata refresh only. Source-based check; no hands-on run."
 verdict: solid-choice
 verdict_rationale: The leading Python-side visual flow builder; excellent for prototyping, but treat complex visual flows as tech debt in production
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/langflow-ai/langflow
-    date: '2026-07-08'
-    description: 151,361 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 157,540 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview

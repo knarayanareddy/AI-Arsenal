@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 35028
+github_stars: 35037
 github_stars_last_30d: 429
 trending_score: 49
-last_commit: '2026-12-08'
+last_commit: "2026-12-22"
 docs_url: https://detectron2.readthedocs.io/en/latest/
 demo_url: null
 paper_url: null
@@ -50,9 +50,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 34.6k stars, Apache-2.0, last push 2026-06-07 verified via the GitHub API on 2026-07-08. Maintenance is steady but conservative; the model zoo reflects the R-CNN era. Included as the reference vision research framework.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (35,037 stars, last push 2026-12-22, Apache-2.0, Python); docs resolve. Model-zoo and architecture claims unchanged. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

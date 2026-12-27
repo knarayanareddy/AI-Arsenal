@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 124
 trending_score: 25
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: paddlex
@@ -42,8 +42,8 @@ tags:
   - inference
 maturity: beta
 cost_model: open-source
-github_stars: 6315
-last_commit: '2026-12-10'
+github_stars: 6322
+last_commit: '2026-12-24'
 docs_url: https://paddlepaddle.github.io/PaddleX/
 phase: framework
 domain:
@@ -64,10 +64,7 @@ best_for:
 avoid_if:
   - You are standardized on PyTorch and do not want a PaddlePaddle dependency
   - You need to build highly custom architectures rather than use packaged pipelines
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-06-25 activity verified via the GitHub API on 2026-07-12. Tied to the PaddlePaddle framework.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 6,322 stars, and last push 2026-12-24 verified live; docs site resolves. Pipeline and deployment claims rechecked. Source-based check; no hands-on run."
 ---
 
 ## Overview

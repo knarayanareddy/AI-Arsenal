@@ -46,14 +46,14 @@ Before selecting an agent system:
 ### Most Popular
 
 - [REA](./rea.md) — ⭐ 510700
-- [OpenClaw](./openclaw.md) — ⭐ 396068
-- [ECC](./ecc.md) — ⭐ 321761
-- [DeepSeek Harness](./deepseek-harness.md) — ⭐ 293978
+- [OpenClaw](./openclaw.md) — ⭐ 396886
+- [ECC](./ecc.md) — ⭐ 329877
+- [DeepSeek Harness](./deepseek-harness.md) — ⭐ 300835
 - [Hermes Agent](./hermes-agent.md) — ⭐ 271052
-- [opencode](./anomalyco-opencode.md) — ⭐ 232645
-- [opencode](./opencode.md) — ⭐ 232645
+- [opencode](./anomalyco-opencode.md) — ⭐ 236615
+- [opencode](./opencode.md) — ⭐ 236615
+- [Browser Use](./browser-use.md) — ⭐ 124468
 - [Paperclip](./paperclip.md) — ⭐ 124414
-- [Browser Use](./browser-use.md) — ⭐ 123313
 - [Open Design](./open-design.md) — ⭐ 113526
 
 ### Browse All
@@ -143,7 +143,7 @@ Before selecting an agent system:
 - [OpenGUI](./opengui.md) — Kotlin backend and Android accessibility client that lets a vision-language agent read and operate real Android app interfaces
 - [OpenMAIC](./openmaic.md) — Multi-agent interactive classroom platform that turns lessons into immersive agent-led learning scenarios
 - [OpenMontage](./openmontage.md) — AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant
-- [OpenOSINT](./openosint.md) — Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph
+- [OpenOSINT](./openosint.md) — Python OSINT agent wrapping 22 real investigation tools behind a REPL, CLI, MCP server, Claude Code plugin and web UI, with a statement-layer entity graph
 - [opensquilla](./opensquilla.md) — Python microkernel agent whose local SquillaRouter picks the cheapest capable model per turn, with tool compression and one shared runtime
 - [Orchestrator](./orchestrator-ao.md) — Local desktop workspace that runs fleets of coding agents with isolated branches, worktrees, review, and CI feedback
 - [PageAgent](./page-agent.md) — JavaScript in-page GUI agent from Alibaba that controls web interfaces with natural language

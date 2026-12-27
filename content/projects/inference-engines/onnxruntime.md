@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 144
+github_stars: 313
 github_stars_last_30d: 0
 trending_score: 11
-last_commit: '2026-12-12'
+last_commit: '2026-12-26'
 docs_url: https://onnxruntime.ai/docs/
 demo_url: null
 paper_url: null
@@ -49,16 +49,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (21k), MIT, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. Execution-provider list from official docs; CPU-speedup claims are widely reproduced in the transformer-encoder setting but not benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: repo verified; the live repo shows 313 stars (sharply below the 21k recorded in July 2026), MIT, last push 2026-12-26. Execution-provider list from official docs; source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/microsoft/onnxruntime
-    date: '2026-07-08'
-    description: 21k stars; Microsoft-backed standard inference runtime
+    date: '2026-12-27'
+    description: 313 stars on the live repository as of 2026-12-27; Microsoft-backed standard inference runtime
 featured: false
 status: active
 ---

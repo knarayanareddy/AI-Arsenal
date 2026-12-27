@@ -5,8 +5,8 @@ type: tool
 job:
   - prototyping
   - orchestration
-description: Block's open-source, extensible local AI agent that automates engineering tasks end-to-end via MCP extensions
-url: https://block.github.io/goose/
+description: Open-source, extensible local AI agent founded by Block and now stewarded by the Agentic AI Foundation (AAIF); automates engineering tasks via MCP extensions
+url: https://goose-docs.ai/
 cost_model: open-source
 pricing_detail: Free and open source (Apache-2.0); pay your own model provider
 tags:
@@ -21,7 +21,7 @@ free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
 source_url: https://github.com/aaif-goose/goose
-docs_url: https://goose-docs.ai
+docs_url: https://goose-docs.ai/
 github_url: https://github.com/aaif-goose/goose
 alternatives:
   - claude-code
@@ -29,7 +29,7 @@ alternatives:
   - openai-codex-cli
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -44,20 +44,20 @@ avoid_when:
   - Environments where running an agent with broad local permissions is unacceptable without extra sandboxing
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (50,838), license, and last push (2026-07-08) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: verified aaif-goose/goose live (58.3k stars, last push 2026-12-25, Apache-2.0). Project moved from block/goose to the Agentic AI Foundation at the Linux Foundation (2026-04-07); docs at goose-docs.ai. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: The most MCP-native open agent, backed by Block's production usage; general-purpose rather than coding-only
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/aaif-goose/goose
-    date: '2026-07-08'
-    description: 50,838 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 58,267 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
 
-An open-source AI agent from Block (Square) that runs locally as a CLI or desktop app: it plans and executes multi-step engineering tasks — coding, testing, debugging, workflow automation — with all capabilities delivered through MCP-based extensions and any LLM behind it.
+An open-source AI agent founded by Block (Square) and now stewarded by the Agentic AI Foundation (AAIF) at the Linux Foundation; it runs locally as a CLI or desktop app: it plans and executes multi-step engineering tasks — coding, testing, debugging, workflow automation — with all capabilities delivered through MCP-based extensions and any LLM behind it.
 
 ## Why It's in the Arsenal
 
@@ -108,13 +108,13 @@ goose configure && goose session
 
 ## Resources
 
-- [Official Site](https://block.github.io/goose/)
-- [Documentation](https://goose-docs.ai)
+- [Official Site](https://goose-docs.ai/)
+- [Documentation](https://goose-docs.ai/docs/quickstart/)
 - [GitHub](https://github.com/aaif-goose/goose)
 
 ## Buzz & Reception
 
-- 50,838 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 58,267 stars on GitHub as of 2026-12-27 (verified via the GitHub API); last push 2026-12-25.
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

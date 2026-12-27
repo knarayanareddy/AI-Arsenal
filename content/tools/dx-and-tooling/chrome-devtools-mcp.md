@@ -7,7 +7,7 @@ job:
 description: 'Google''s MCP server that gives a coding agent Chrome DevTools itself: trace recording, network and console inspection, heap snapshots and Puppeteer-driven input'
 url: https://github.com/ChromeDevTools/chrome-devtools-mcp
 cost_model: open-source
-pricing_detail: Free and open source (Apache-2.0)
+pricing_detail: Free and open source (BSD-3-Clause)
 tags:
   - tool-use
   - observability
@@ -28,7 +28,7 @@ alternatives:
   - puppeteer
 integrates_with: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -45,20 +45,20 @@ avoid_when:
   - You have a policy against outbound telemetry to Google, because usage statistics are on by default and performance tools can send trace URLs to the Chrome UX Report API unless you pass the opt-out flags.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (46.2k), Apache-2.0 license, Chrome team ownership, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-07; on GitHub weekly trending the same day.
+enrichment_notes: "Refreshed 2026-12-27: verified ChromeDevTools/chrome-devtools-mcp live (64.8k stars, last push 2026-12-25), BSD-3-Clause license, Chrome team ownership, docs and tool-reference links. Feature claims from official docs; no hands-on run."
 verdict: recommended
 verdict_rationale: First-party Chrome team MCP server; closes the "agent can't see its own frontend bugs" loop with official DevTools capabilities
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=weekly
-    date: '2026-07-07'
-    description: On GitHub weekly trending; 46.2k stars
+    date: '2026-12-27'
+    description: 64,816 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
 
-Chrome DevTools MCP is a Google-maintained Model Context Protocol server, Apache-2.0, that hands an MCP client (Antigravity, Claude, Cursor, Copilot) the full DevTools surface plus Puppeteer-driven input automation, and it also ships a standalone CLI. The tool reference is much wider than browser control: 10 input tools (click, drag, fill, fill_form, handle_dialog, hover, press_key, type_text, upload_file, click_at), 6 navigation tools, 2 emulation tools, 3 performance tools (performance_start_trace, performance_stop_trace, performance_analyze_insight), 2 network tools, 9 debugging tools (evaluate_script, get_console_message, get_css_styles, lighthouse_audit, list_console_messages, take_screenshot, take_snapshot, screencast_start, screencast_stop), 14 memory tools covering the full heap-snapshot workflow including dominators, retainers, retaining paths, duplicate strings and snapshot comparison, 5 extension tools, third-party developer-tool bridges, WebMCP and four PWA tools. Several categories are opt-in behind flags such as `--experimentalVision`, `--categoryExperimentalWebmcp` and `--categoryPwa`.
+Chrome DevTools MCP is a Google-maintained Model Context Protocol server, BSD-3-Clause, that hands an MCP client (Antigravity, Claude, Cursor, Copilot) the full DevTools surface plus Puppeteer-driven input automation, and it also ships a standalone CLI. The tool reference is much wider than browser control: 10 input tools (click, drag, fill, fill_form, handle_dialog, hover, press_key, type_text, upload_file, click_at), 6 navigation tools, 2 emulation tools, 3 performance tools (performance_start_trace, performance_stop_trace, performance_analyze_insight), 2 network tools, 9 debugging tools (evaluate_script, get_console_message, get_css_styles, lighthouse_audit, list_console_messages, take_screenshot, take_snapshot, screencast_start, screencast_stop), 14 memory tools covering the full heap-snapshot workflow including dominators, retainers, retaining paths, duplicate strings and snapshot comparison, 5 extension tools, third-party developer-tool bridges, WebMCP and four PWA tools. Several categories are opt-in behind flags such as `--experimentalVision`, `--categoryExperimentalWebmcp` and `--categoryPwa`.
 
 ## Why It's in the Arsenal
 
@@ -122,4 +122,4 @@ This is the browser-instrumentation tool in content/tools/dx-and-tooling, and it
 
 ## Buzz & Reception
 
-Replaces an agent's guesswork about why the page is slow or throwing with the same performance trace, console output and heap graph a human developer would read.
+Replaces an agent's guesswork about why the page is slow or throwing with the same performance trace, console output and heap graph a human developer would read. 64,816 stars on GitHub as of 2026-12-27 (verified via the GitHub API).

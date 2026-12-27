@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 927
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: langchain4j
@@ -42,8 +42,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 13505
-last_commit: '2026-12-11'
+github_stars: 13569
+last_commit: '2026-12-26'
 docs_url: https://docs.langchain4j.dev/
 phase: framework
 domain:
@@ -62,10 +62,7 @@ best_for:
 avoid_if:
   - Your stack is Python-first, where the original LangChain/LlamaIndex ecosystems are more mature
   - You want a no-code visual builder rather than a code-first library
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. Independent project inspired by LangChain, not an official port.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 13,569 stars and last push 2026-12-26 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 ---
 
 ## Overview

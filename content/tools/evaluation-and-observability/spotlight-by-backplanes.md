@@ -5,10 +5,10 @@ type: tool
 job:
   - tracing
   - monitoring
-description: Understand, improve, and track AI agent sessions with observability tooling
-url: https://github.com/search?q=backplanes.ai
+description: "Session reports for Claude Code and Codex that show what the coding agent built, what to fix, and where tokens went"
+url: https://backplanes.com/
 cost_model: freemium
-pricing_detail: Free tier with paid upgrades
+pricing_detail: Free for individuals and teams; organization pricing on request
 tags:
   - tracing
   - monitoring
@@ -16,16 +16,16 @@ maturity: beta
 stack:
   - python
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
+free_tier_limits: Free for individuals and teams; no credit card required; org-wide attribution and controls are paid
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: null
+docs_url: https://backplanes.com/features/session-reports
 github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -39,10 +39,7 @@ avoid_when:
   - You already have a tracing platform (LangSmith/Langfuse/Phoenix) that covers your agent's framework
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source product sourced from a curated newsletter; not independently verified.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: Spotlight by Backplanes verified at backplanes.com (session reports for Claude Code and Codex; free for individuals and teams; org pricing on request); backplanes.ai is not the site. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Agent-observability niche; compare with Langfuse and Phoenix
 status: active
@@ -55,7 +52,7 @@ buzz_sources:
 
 ## Overview
 
-A closed-source observability tool for understanding and tracking AI agent sessions in production, focused on session-level visibility rather than individual request logs.
+A hosted reporting tool from Backplanes that reads Claude Code and Codex session transcripts and turns each session into a short report: what got built, which files and services were touched, flagged issues such as exposed credentials, and what to change next run. Session data is processed in Backplanes' backend, and there is no public API for exporting or querying the reports.
 
 ## Why It's in the Arsenal
 
@@ -63,20 +60,21 @@ The case for Spotlight by Backplanes rests on its documentation and observed ado
 
 ## Key Features
 
-- Session-level (not just request-level) agent visibility
-- Aimed at production debugging of multi-step agent runs
+- Per-session reports covering work done, security flags and token habits
+- Reads Claude Code and Codex sessions; one-line CLI install
+- Free for individuals and teams; org-wide attribution and controls are paid
 
 ## Architecture / How It Works
 
-Instrumented agent sessions report step-by-step activity to Spotlight's backend, which reconstructs and visualizes the full session for debugging.
+The Spotlight CLI captures each coding-agent session as it finishes and sends it to Backplanes' backend, which analyses the transcript and returns a report; the report arrives about two minutes after the first session ends.
 
-The flow is request to span to aggregate: spans are written asynchronously, so a dashboard can lag the request that produced it, and any sampling or batching setting changes what the aggregate score represents. Data crosses a boundary you do not control on the tracing, monitoring path; under a freemium cost model; with `spotlight-by-backplanes`, `name`, `spotlight`, which makes the failure modes specific: timeouts, exhausted quotas and expired credentials. Decide what your system does in each case before the first request, because a dependency that is slow and one that is absent need different handling.
+Because analysis happens after the session ends, the report is retrospective: it reviews commands, edits, external domains reached and flagged secrets rather than streaming live. Session data leaves the local machine for Backplanes' backend; the CLI supports macOS, Linux and WSL 2.
 
 ## Getting Started
 
 ```bash
-# Open the project page and follow the documented onboarding.
-# https://github.com/search?q=backplanes.ai
+# Install the CLI, then authenticate in the browser:
+# curl -fsSL https://backplanes.com/spotlight/install.sh | sh
 ```
 
 ## Use Cases
@@ -87,27 +85,30 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ## Strengths
 
-- The implementation detail worth reading before adopting Spotlight by Backplanes is specific — instrumented agent sessions report step-by-step activity to Spotlight's backend, which reconstructs and visualizes the full session for debugging — and that is where a capability claim either survives contact with your data or does not.
+- Reports are generated from the real session transcript, so they flag what the agent actually did — files touched, commands run and exposed credentials — rather than what a prompt claimed.
 - No direct sibling is catalogued for Spotlight by Backplanes in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.
-- Spotlight by Backplanes is a service call, so its failure surface is timeouts, quotas and key expiry rather than anything you can patch.
+- The CLI install is one line and the first report needs no configuration beyond browser login.
 - Marked beta, so Spotlight by Backplanes's interface may still move; pin the version you build against rather than tracking latest.
 
 ## Limitations / When NOT to Use
 
-- There is no self-hosted path to Spotlight by Backplanes, so quota and rate-limit changes are the vendor's to make and yours to absorb.
-- Documentation for Spotlight by Backplanes describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
+- There is no self-hosted path; sessions are analysed in Backplanes' hosted backend.
+- Only Claude Code and Codex sessions are supported; other agents and tools are not observed.
+- Reports arrive after a session finishes, so this is review tooling rather than a live debugging HUD.
+- Session transcripts leave your machine for Backplanes' backend; check the trust page before using it on sensitive repositories.
 - Spotlight by Backplanes is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.
 
 ## Integration Patterns
 
-- *Wiring*: adopt Spotlight by Backplanes as a Python dependency or sidecar service against the `tracing, monitoring` job.  For evaluation or tracing, emit spans and scores from your own service so a bad generation is traceable back to the prompt, the model and the parameters that produced it, rather than only visible as an aggregate score.
+- *Wiring*: run the Spotlight CLI on the machine where Claude Code or Codex runs; it captures finished sessions automatically and needs no instrumentation in your codebase.
 - *Alternatives*: no direct sibling is catalogued in this phase yet, which makes this entry the reference point for the job. Treat that as a gap to check rather than as evidence of uniqueness: the honest comparison is against whatever your team already runs for this job.
-- *Deployment and cost*: Confirm which tier you are on before committing: free-tier limits change, and a self-hosted option usually exists if the hosted quota becomes the constraint.
+- *Deployment and cost*: The core product is free for individuals and teams; pay only if you need org-wide attribution or controls.
 - *Before production*: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.
 
 ## Resources
 
-- [Spotlight by Backplanes](https://github.com/search?q=backplanes.ai)
+- [Spotlight by Backplanes](https://backplanes.com/)
+- [Session reports](https://backplanes.com/features/session-reports)
 
 ## Buzz & Reception
 
@@ -115,4 +116,4 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer_

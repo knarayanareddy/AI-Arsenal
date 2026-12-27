@@ -37,9 +37,10 @@ tags:
   - foundational
   - llm
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record, authors, NeurIPS PDF and resource links re-checked; fixed broken Papers With Code link and stale internal reference ids. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -59,7 +60,7 @@ Prior knowledge-intensive NLP work either baked all knowledge into a large param
 
 - RAG models with 626M trainable parameters (BART-large plus a DPR query encoder) substantially outperformed T5-large (770M parameters), which scored 28.9 Exact Match on Natural Questions (2020) — the paper's headline efficiency claim, showing retrieval augmentation beat a larger closed-book model with fewer trainable parameters
 - Ablation studies in the paper showed that allowing gradients to propagate into the retriever (rather than freezing it) produced the largest improvements specifically on question-answering tasks (2020) — this is the result most directly superseded in practice, since most current production systems use a frozen, independently-trained retriever
-- These Natural-Questions-era exact-match numbers are not comparable to how RAG systems are evaluated today (see `ragas-rag-evaluation` and the `llm-as-a-judge`/`ragas-paper` entries in `evaluation-and-safety/` for current RAG evaluation approaches) and should not be cited as a benchmark for current retrieval quality.
+- These Natural-Questions-era exact-match numbers are not comparable to how RAG systems are evaluated today (see `ragas-rag-evaluation` and the `zheng-2023-llm-as-a-judge`/`es-2023-ragas` entries in `evaluation-and-safety/` for current RAG evaluation approaches) and should not be cited as a benchmark for current retrieval quality.
 
 ## Methodology
 
@@ -98,5 +99,5 @@ This paper builds on `vaswani-2017-attention` (foundational/) for its Transforme
 - [arXiv](https://arxiv.org/abs/2005.11401)
 - [Official Code](https://github.com/huggingface/transformers)
 - [Venue Proceedings](https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf)
-- [Papers With Code](https://paperswithcode.com/paper/retrieval-augmented-generation-for)
+- [Hugging Face Papers](https://huggingface.co/papers/2005.11401)
 - [Key Reproduction / Analysis](https://liner.com/review/retrievalaugmented-generation-for-knowledgeintensive-nlp-tasks) — independent review noting the paper's ~7,500 citations and summarizing why joint retriever fine-tuning was the standout ablation result, the specific design choice least preserved in later production systems

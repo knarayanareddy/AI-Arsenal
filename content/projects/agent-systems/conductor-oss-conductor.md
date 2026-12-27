@@ -13,10 +13,10 @@ org_or_maintainer: "conductor-oss"
 tags: [orchestration, agents]
 maturity: production
 cost_model: open-source
-github_stars: 32578
+github_stars: 32612
 github_stars_last_30d: 340
 trending_score: 42
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://docs.conductor-oss.org/"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 32238 stars, Apache-2.0 license, Java primary language, last commit 2026-09-28, 14 GitHub topics including durable-execution, grpc, spring-boot. Task types, definition versioning, retry semantics, and the custom-task SDK are from official documentation; no server was started and no example image tag was verified."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 32,612 stars, last push 2026-12-26, Apache-2.0, Java. Task types, definition versioning, retry semantics and custom-task SDK unchanged in docs. Source-based check; server not started."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/conductor-oss/conductor", "date": "2026-09-28", "description": "32,238 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -113,4 +113,4 @@ The reliability substrate under the agent entries in content/projects/agent-syst
 - [Building custom task workers](https://docs.conductor-oss.org/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (32,238 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (32,612 stars, last commit 2026-12-26, license Apache-2.0, verified via GitHub on 2026-12-27)*

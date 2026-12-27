@@ -24,7 +24,7 @@ featured: false
 github_stars_last_30d: 387
 trending_score: 46
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: vosk-api
@@ -43,8 +43,8 @@ tags:
   - streaming
 maturity: production
 cost_model: open-source
-github_stars: 15318
-last_commit: '2026-12-10'
+github_stars: 15342
+last_commit: '2026-12-15'
 docs_url: https://alphacephei.com/vosk/
 phase: inference-engine
 domain:
@@ -63,10 +63,7 @@ best_for:
 avoid_if:
   - You need top-tier accuracy on noisy or accented audio, where larger Whisper-class models do better
   - You require rich features like diarization or emotion, which broader toolkits provide
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-02 activity verified via the GitHub API on 2026-07-12. Accuracy depends on the chosen model pack.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 15,342 stars, Apache-2.0, last push 2026-12-15. Accuracy depends on the chosen model pack. Source-based check; no hands-on run."
 ---
 
 ## Overview

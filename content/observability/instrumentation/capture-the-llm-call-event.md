@@ -14,7 +14,7 @@ data_sensitivity:
   - internal
   - pii
   - secrets
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 
 instrumentation_contract:
   sampling: "100% of calls for metadata-only fields (model, tokens, latency, status); 100% of errors for full content capture; 5-10% of successful calls for full prompt/completion content capture (opt-in, gated behind an explicit env var, per OpenTelemetry GenAI semantic conventions' capture-is-off-by-default default)"
@@ -65,6 +65,7 @@ added_date: "2026-07-06"
 added_by: "maintainer"
 status: "active"
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: entry re-read; OpenTelemetry GenAI conventions blog link returned 200 and related tool, project, build-example and tip links were verified. No stale claims found. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -217,4 +218,4 @@ This is the foundational event every other observability category assumes exists
 - [Phoenix](../../projects/benchmarks-and-evals/phoenix.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

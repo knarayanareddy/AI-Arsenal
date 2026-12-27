@@ -4,14 +4,14 @@ title: "AI Arsenal Hall of Fame"
 entry_type: "trend"
 kind: "hall-of-fame"
 status: "reviewed"
-as_of: "2026-07-06"
+as_of: "2026-12-27"
 signals_used:
   - github-stars-total
   - github-activity
 sources:
   - source: "github"
     url: "https://github.com/trending"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
     notes: "Star totals and long-run activity underpin the evergreen ranking."
 ranked_entries:
   - rank: 1
@@ -28,7 +28,7 @@ ranked_entries:
     why_here: "Evergreen decision guide for model selection that routes dozens of downstream entries."
 watchlist:
   - qdrant
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_date: "2026-06-13"
 added_by: "maintainer"
 enrichment_status: "reviewed"
@@ -69,4 +69,4 @@ Start here for foundational context, then follow the linked canonical entries. C
 
 ## Sources
 
-- [GitHub Trending](https://github.com/trending) — last_checked 2026-07-06
+- [GitHub Trending](https://github.com/trending) — last_checked 2026-12-27

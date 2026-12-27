@@ -16,10 +16,10 @@ tags:
   - local
 maturity: production
 cost_model: open-source
-github_stars: 4661
+github_stars: 4665
 github_stars_last_30d: 80
 trending_score: 21
-last_commit: '2026-03-04'
+last_commit: "2026-03-04"
 docs_url: https://github.com/turboderp-org/exllamav2#readme
 demo_url: null
 paper_url: null
@@ -38,7 +38,7 @@ best_for:
   - You run big models on consumer NVIDIA cards (24GB and under) — EXL2's fractional-bit quantization lets you dial model size precisely to your VRAM with measured perplexity trade-offs
   - You want the design lesson rather than the binary — reading EXL2 quantisation and the dynamic generator explains why later engines added paged attention, prompt caching and speculative decoding
 avoid_if:
-  - You need a maintained stack — the repository is archived; ExLlamaV3 plus TabbyAPI is the continuation, and llama.cpp is the portable alternative
+  - You need a maintained stack — the README says the project is archived for now; ExLlamaV3 plus TabbyAPI is the continuation, and llama.cpp is the portable alternative
   - You are serving many concurrent users in production — vLLM-class continuous batching and operational tooling are stronger for multi-tenant serving
 upstream_dependencies: []
 downstream_consumers: []
@@ -48,16 +48,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Re-verified 2026-10-26: the repository is archived (4,647 stars, 162 open issues, last push 2026-03-04) and the README redirects development to ExLlamaV3 (MIT, 1,752 stars, pushed 2026-10-25). TabbyAPI (AGPL-3.0, 1,496 stars) remains the recommended OpenAI-compatible server.'
+enrichment_notes: "Refreshed 2026-12-27: README says project is archived for now and points to ExLlamaV3; GitHub repo is not flagged archived (isArchived:false), 4,665 stars, last push 2026-03-04, MIT. TabbyAPI remains the server. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-10-26'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/turboderp-org/exllamav2
     date: '2026-07-08'
-    description: 4,581 stars on GitHub as of 2026-07-08 (GitHub API)
+    description: 4,665 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: archived
 ---
@@ -98,12 +98,12 @@ python examples/chat.py -m <path-to-exl2-model> -mode llama3
 - EXL2 quantisation is the contribution: bitrate is allocated per layer and per matrix by optimising measured KL-divergence against calibration data, so a 6-bit-ish mix usually beats a flat 4-bit model of the same size — that is the claim to test, not accept, and it is reproducible with the repo's own tooling.
 - Consumer-GPU focus throughout: kernels are written for one or two cards, not a datacentre node, and the memory budget assumes VRAM you actually have.
 - The dynamic generator consolidated batching, prompt caching, K/V cache deduplication and speculative decoding into one API — features that later became table stakes in every local runtime.
-- A clean handover: the README states the archive and names the successor, which is more than most archived projects manage.
+- A clean handover: the README states the project is archived for now and names the successor, which is more than most archived projects manage.
 - MIT licensed and small enough to read; the quantisation code is a usable reference for anyone writing a runtime.
 
 ## Limitations / When NOT to Use
 
-- **It is archived.** Development continues in ExLlamaV3; anything built on this API is frozen, and EXL2-specific tooling is where the risk concentrates.
+- **Upstream declares the project archived for now.** The GitHub repository is not flagged archived (checked 2026-12-27) and its last push was 2026-03-04; development continues in ExLlamaV3, so anything built on this API is frozen.
 - **CUDA and consumer GPUs only.** No Apple Silicon, no ROCm path worth the name, no CPU fallback — a portability ceiling that `llama.cpp` does not have.
 - **The serving layer was always separate.** The official server is TabbyAPI (AGPL-3.0), so a deployment is two projects with two licences and two release cycles.
 - **Smaller ecosystem than llama.cpp or vLLM.** Fewer quantised releases, fewer integrations, and less documentation written by other people.
@@ -122,7 +122,7 @@ The serving layer that consumes it belongs to `tools/serving-and-deployment/` �
 
 ## Limitations
 
-- **The repository is archived.** No fixes, no new model architectures, no security patches — the README points to ExLlamaV3, and anything built against this API is frozen.
+- **No further development.** The README says the project is archived for now and points to ExLlamaV3; there have been no pushes since 2026-03-04, so anything built against this API is frozen.
 - **CUDA-only in practice.** No Apple Silicon path, no usable CPU fallback, so the portability ceiling is the hardware you bought.
 - **Two projects, two licences, one deployment.** The serving layer is TabbyAPI under AGPL-3.0, which is a real licensing question for a commercial product.
 - **The ecosystem moved.** Quantised EXL2 releases are still published, but integration effort follows the maintained successors (`vllm`, `sglang`, `llama.cpp`).
@@ -140,4 +140,4 @@ ExLlamaV2 is the enthusiast quantized-inference engine, using the variable-bitra
 - [TabbyAPI server](https://github.com/theroyallab/tabbyAPI)
 
 ---
-*Last reviewed: 2026-10-26 by @maintainer — repository confirmed archived via the GitHub API (4,647 stars, last push 2026-03-04); development continues in ExLlamaV3.*
+*Last reviewed: 2026-12-27 by @maintainer — README states the project is archived for now; GitHub repo is not flagged archived; 4,665 stars, last push 2026-03-04; development continues in ExLlamaV3.*

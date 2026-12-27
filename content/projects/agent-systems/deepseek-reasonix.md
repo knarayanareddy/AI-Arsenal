@@ -12,7 +12,7 @@ primary_language: Go
 tags: [code-gen, llm, caching, training]
 maturity: beta
 cost_model: open-source
-github_stars: 35977
+github_stars: 35858
 github_stars_last_30d: 273
 trending_score: 37
 last_commit: "2026-11-12"
@@ -38,9 +38,9 @@ alternatives: [codewhale, langgraph, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language (Go), topics and issue count came from the GitHub API. Install commands, subcommands, ACP support, maintenance-mode notice and the 435M-token case-study figures are read from the official README and architecture doc; the cost case study was not independently reproduced."
+enrichment_notes: "Refreshed 2026-12-27: repo verified; 35,858 stars, last push 2026-11-12, MIT, Go. Repository is archived (public archive); Go rewrite remains on main-v2. README maintenance notice and cost study claims otherwise unchanged. Source-based check; cost study not reproduced."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -92,7 +92,7 @@ Use reasonix doctor to check Node, API key and MCP wiring; reasonix update upgra
 
 ## Limitations
 
-DeepSeek-only is the central constraint: there is no provider fallback, so an outage, a rate limit or a regional unavailability stops the agent, and the README treats that narrowness as a feature. The project has migrated from TypeScript to Go, so the TypeScript line is in maintenance mode and current development sits on a different default branch; anyone tracking issues or docs on the old line is looking at a stale surface. Checkpoint storage grows with run length and is not characterised. The published cost case study is one user's single day, which is evidence but not a benchmark. A moderate open-issue count on a fast-moving repo signals active churn.
+DeepSeek-only is the central constraint: there is no provider fallback, so an outage, a rate limit or a regional unavailability stops the agent, and the README treats that narrowness as a feature. The project has migrated from TypeScript to Go, so the TypeScript line is in maintenance mode and current development sits on a different default branch; anyone tracking issues or docs on the old line is looking at a stale surface. Checkpoint storage grows with run length and is not characterised. The published cost case study is one user's single day, which is evidence but not a benchmark. A moderate open-issue count on a fast-moving repo signals active churn. The GitHub repository is now archived (public archive), so issues and pull requests are closed and the archived code is kept for reference.
 
 ## Relation to the Arsenal
 

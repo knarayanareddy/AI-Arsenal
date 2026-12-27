@@ -21,7 +21,7 @@ protocol:
 leaderboards:
   - name: BBH results (paper + repo)
     url: https://github.com/suzgunmirac/BIG-Bench-Hard
-    last_checked: '2026-07-08'
+    last_checked: '2026-12-27'
 known_issues:
   - 'Effectively saturated: frontier models exceed 90% with CoT as of 2025-2026, so frontier headroom is gone (treat as contested for top models)'
   - Contamination is pervasive; BBH has been in training corpora for years
@@ -32,7 +32,7 @@ recommended_usage:
   - Always state shot count and whether CoT was used
   - For frontier models, prefer BBEH or GPQA Diamond as the reasoning stress test
   - Per-task breakdowns are more informative than the macro average – saturation is uneven
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -41,7 +41,7 @@ related_benchmarks:
   - gsm8k
   - mmlu-pro
 enrichment_status: reviewed
-enrichment_notes: Authored from the BBH paper (arXiv:2210.09261) and repo; URLs verified 2026-07-08. status kept active to match the benchmark vertical's taxonomy (Status Values); frontier saturation/contamination documented in known_issues.
+enrichment_notes: "Refreshed 2026-12-27: checked suzgunmirac/BIG-Bench-Hard repo and arXiv:2210.09261 (both live). No stale factual claims found. Source-based check; no hands-on run."
 tags:
   - evaluation
   - reasoning

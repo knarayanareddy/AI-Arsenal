@@ -13,10 +13,10 @@ org_or_maintainer: "google"
 tags: [rlhf, jax, vision, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 3279
+github_stars: 3291
 github_stars_last_30d: 38
 trending_score: 18
-last_commit: "2026-12-05"
+last_commit: "2026-12-21"
 docs_url: "https://github.com/google/brax"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (3241), Apache-2.0 license, last commit 2026-09-15, and primary language Python were read from the GitHub API; the topics array is empty upstream and no homepage is declared. The pytree state, vmap-over-environments design, generalized versus mjx backends, collider and actuator systems, and export tooling come from the official README and docs; no environment was run here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 3,291 stars and last push 2026-12-21 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/google/brax", "date": "2026-09-28", "description": "3,241 stars and last commit 2026-09-15 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source":"github-trending","url":"https://github.com/google/brax","date":"2026-12-27","description":"3,291 stars and last commit 2026-12-21 on GitHub as of 2026-12-27 (verified via GitHub and ungh.cc)"}]
 featured: false
 status: active
 ---
@@ -135,4 +135,4 @@ This is a framework-phase entry whose upstream dependencies are the Flax and JAX
 - [MJX, a differentiable physics backend, as a reference](https://github.com/google/mjx)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (3,241 stars, last commit 2026-09-15, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (3,291 stars, last commit 2026-12-21, license Apache-2.0, verified via GitHub on 2026-12-27)*

@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 146
 trending_score: 27
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: gptcache
@@ -42,8 +42,8 @@ tags:
   - observability
 maturity: beta
 cost_model: open-source
-github_stars: 8240
-last_commit: '2026-09-22'
+github_stars: 8244
+last_commit: "2026-12-18"
 docs_url: https://gptcache.readthedocs.io/
 phase: inference-engine
 domain:
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - Your queries are highly unique so cache hit rates would be low
   - Serving slightly stale or approximate answers is unacceptable for your use case
-enrichment_notes: Repository, MIT license, and 2025-07-11 activity verified via the GitHub API on 2026-07-12. Upstream cadence has slowed; validate similarity thresholds to avoid wrong-answer hits.
+enrichment_notes: "Refreshed 2026-12-27: gptcache verified via ungh.cc and GitHub (8,244 stars, last push 2026-12-18, MIT); docs at gptcache.readthedocs.io resolve. Source-based check; no hands-on run."
 ---
 
 ## Overview

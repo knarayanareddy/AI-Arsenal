@@ -13,10 +13,10 @@ org_or_maintainer: "google-deepmind"
 tags: [vision, research, multimodal]
 maturity: alpha
 cost_model: open-source
-github_stars: 8866
+github_stars: 8921
 github_stars_last_30d: 270
 trending_score: 37
-last_commit: "2026-12-10"
+last_commit: "2026-12-21"
 docs_url: null
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (8596), Apache-2.0, last commit 2026-09-21, Python, and the topic list were API-verified; no homepage field. Pipeline stages, Pairformer and Triformer blocks, the diffusion module, predicted lDDT and PAE, and gated-weights licensing are from the official repo and technical report. Database-size and failure-mode claims are from official docs, not reproduced here."
+enrichment_notes: "Refreshed 2026-12-27: google-deepmind/alphafold3 verified via ungh.cc and GitHub (8,921 stars, last push 2026-12-21, Apache-2.0); repo resolves. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/google-deepmind/alphafold3", "date": "2026-09-28", "description": "8,596 stars and last commit 2026-09-21 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/google-deepmind/alphafold3", "date": "2026-09-28", "description": "8,921 stars and last commit 2026-12-21 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -113,4 +113,4 @@ This is the structural-prediction entry in content/projects/inference-engines, w
 - [AlphaFold Server, for predictions without local setup](https://alphafoldserver.com/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (8,596 stars, last commit 2026-09-21, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (8,921 stars, last commit 2026-12-21, license Apache-2.0, verified via GitHub on 2026-12-27)*

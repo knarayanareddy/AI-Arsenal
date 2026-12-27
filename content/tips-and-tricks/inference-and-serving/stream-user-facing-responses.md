@@ -26,8 +26,9 @@ related_tips:
   - measure-first-token-latency
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: Re-read; evergreen streaming-UX tip; example uses the standard stream=True chunk API; no external source URL. Related tips verified present. Source-based check; no hands-on run."
 ---
 
 ## What & Why

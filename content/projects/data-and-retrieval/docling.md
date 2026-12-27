@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [vision, chunking]
 maturity: production
 cost_model: open-source
-github_stars: 71884
+github_stars: 72473
 github_stars_last_30d: 3752
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://docling-project.github.io/docling"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Docling is developed and backed by IBM Research, giving credible org-backing signal; it's increasingly cited alongside Unstructured and LlamaParse as a leading open-source document-parsing option specifically for RAG pipelines dealing with complex layouts.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 72,473 stars, last commit 2026-12-26, MIT; docs site live. DoclingDocument, table/OCR claims match official docs. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

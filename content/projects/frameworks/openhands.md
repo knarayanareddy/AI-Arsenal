@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, code-gen, tool-use, planning]
 maturity: production
 cost_model: open-source
-github_stars: 95430
+github_stars: 96452
 github_stars_last_30d: 18576
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://docs.all-hands.dev/"
 demo_url: null
 paper_url: null
@@ -39,9 +39,9 @@ alternatives: [metagpt, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: OpenHands has a substantial GitHub star count (76K+) and is frequently referenced in coding-agent benchmark comparisons (e.g. SWE-bench leaderboards), which is a stronger signal of real usage than star count alone, though a specific named enterprise production deployment was not independently confirmed.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license (open-core with Enterprise tier), 96,452 stars, last push 2026-12-27, and 1,520 open issues verified live. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-26"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -94,14 +94,14 @@ pip install openhands
 - Automation triggers (schedule and webhook) with Slack, GitHub, Linear and Notion integrations turn an agent into infrastructure rather than a toy.
 - Backend flexibility is treated as a first-class concept: local, Docker, VM or cloud, switchable from one frontend.
 - MIT licensed core with a hosted and enterprise tier, so the open path is real and the commercial boundary is documented rather than hidden.
-- 91.9k stars and an active repository (pushed 2026-10-26) — this is one of the few agent platforms with both scale and a regular release cadence.
+- 96.5k stars and an active repository (pushed 2026-12-27) — this is one of the few agent platforms with both scale and a regular release cadence.
 
 ## Limitations
 
 - **Security is your job.** The README warns that the no-sandbox install gives the agent full filesystem access, and a self-hosted control centre with Slack and GitHub tokens is a privileged system. Hardening guidance exists in `SELF_HOSTING.md`; applying it is a project.
 - **The product moved under the entry.** OpenHands 1.0 re-centred the project on Agent Canvas; documentation, blog posts and third-party guides still describe the earlier single-agent workspace, so instructions found online may not match the current release.
 - **A platform, not a library.** Node.js 24, `uv`, a frontend, agent servers and container backends are all part of the install — the operational surface is much larger than an agent SDK.
-- **1,123 open issues.** Fast-moving and heavily used: expect to encounter rough edges, and expect to diagnose them yourself on the community edition.
+- **1,520 open issues.** Fast-moving and heavily used: expect to encounter rough edges, and expect to diagnose them yourself on the community edition.
 - **Agent quality is inherited.** The canvas orchestrates models and agents; it does not make a weak model good at your codebase, and benchmark results for a coding agent rarely transfer unchanged to your repository.
 - **Enterprise features sit behind the commercial tier.** Some governance and multi-tenant capabilities are OpenHands Enterprise, which matters if the plan assumes the open-core covers them.
 

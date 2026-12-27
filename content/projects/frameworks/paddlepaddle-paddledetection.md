@@ -13,7 +13,7 @@ org_or_maintainer: "PaddlePaddle"
 tags: [vision]
 maturity: production
 cost_model: open-source
-github_stars: 14508
+github_stars: 14510
 github_stars_last_30d: 74
 trending_score: 21
 last_commit: "2026-05-28"
@@ -41,12 +41,12 @@ alternatives: [detectron2, mmdetection, nvidia-tensorrt, onnxruntime]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (14434), Apache-2.0, last commit 2026-05-28, Python, and the topic list were API-verified; no homepage field. Model family names, the config-driven pipeline, Deepsort and fairmot composition, and export targets are from the official repo docs and configs. Relative model-quality claims reflect published comparisons, not runs done here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 14,510 stars, and last push 2026-05-28 verified live; docs and model descriptions rechecked. Model-quality claims reflect published comparisons, not runs here. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/PaddlePaddle/PaddleDetection", "date": "2026-09-28", "description": "14,434 stars and last commit 2026-05-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/PaddlePaddle/PaddleDetection", "date": "2026-12-27", "description": "14,510 stars and last commit 2026-05-28 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -114,4 +114,4 @@ This is the detection entry in content/projects/frameworks and the counterpart t
 - [PaddlePaddle documentation](https://www.paddlepaddle.org.cn/documentation/docs/en/index.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (14,434 stars, last commit 2026-05-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (14,510 stars, last commit 2026-05-28, license Apache-2.0, verified via GitHub on 2026-12-27)*

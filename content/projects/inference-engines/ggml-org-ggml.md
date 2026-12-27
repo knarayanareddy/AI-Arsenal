@@ -13,10 +13,10 @@ org_or_maintainer: "ggml-org"
 tags: [inference, quantization, local]
 maturity: production
 cost_model: open-source
-github_stars: 16439
+github_stars: 16453
 github_stars_last_30d: 1023
 trending_score: 55
-last_commit: "2026-12-04"
+last_commit: "2026-12-24"
 docs_url: "https://github.com/ggml-org/ggml"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [llama-cpp, ollama, onnxruntime, openvino]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (15416), MIT license, last commit 2026-09-24, C++ as primary language and the topic list were API-verified. Context arenas, backend scheduling, GGUF block quantisation, and the graph-optimizer pass are described from the repository source and docs; the multi-backend C snippet is illustrative of the documented API and was not compiled for this entry."
+enrichment_notes: "Refreshed 2026-12-27: ggml-org/ggml verified via ungh.cc and GitHub (16,453 stars, last push 2026-12-24, MIT); repo resolves. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/ggml-org/ggml", "date": "2026-09-28", "description": "15,416 stars and last commit 2026-09-24 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/ggml-org/ggml", "date": "2026-09-28", "description": "16,453 stars and last commit 2026-12-24 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -123,4 +123,4 @@ Read this immediately before llama-cpp and ollama in content/projects/inference-
 - [ggml organization overview](https://github.com/ggml-org)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (15,416 stars, last commit 2026-09-24, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (16,453 stars, last commit 2026-12-24, license MIT, verified via GitHub on 2026-12-27)*

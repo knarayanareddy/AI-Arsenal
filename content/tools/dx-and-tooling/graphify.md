@@ -20,7 +20,7 @@ github_url: "https://github.com/Graphify-Labs/graphify"
 alternatives: [codebase-memory-mcp, repomix]
 integrates_with: [claude-code]
 added_date: "2026-10-24"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -35,11 +35,11 @@ avoid_when:
   - "You want a maintained, low-churn dependency — the project is months old with a four-figure open-issue count, so treat the graph format and the skill interface as moving"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (134,381), forks (12,834), open issues (1,615), licence (Apache-2.0), primary language (Python), contributors (100) and last push (2026-10-23) verified via the GitHub API on 2026-10-24 for a repository created 2026-04-03. Install commands, the tree-sitter/EXTRACTED-INFERRED claims and the cloud/store split come from the README; no hands-on run."
+enrichment_notes: "Refreshed 2026-12-27: Graphify-Labs/graphify live (165,451 stars, 15,957 forks, Apache-2.0, last push 2026-12-26); docs and PyPI links live. Install commands and graph claims from the README; no hands-on run."
 verdict: watching
 verdict_rationale: "A different retrieval shape for code — deterministic AST graph with explained edges, local by default — but young, high-churn, and the hosted cloud is where the company's roadmap points"
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/Graphify-Labs/graphify", "date": "2026-10-24", "description": "134,381 stars and 12,834 forks by 2026-10-24 (GitHub API); Y Combinator S26 company"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/Graphify-Labs/graphify", "date": "2026-12-27", "description": "165,451 stars and 15,957 forks by 2026-12-27 (GitHub API); Y Combinator S26 company"}]
 ---
 
 ## Overview
@@ -92,7 +92,7 @@ Python 3.10+ and `uv` (or `pipx`) are the prerequisites; the CLI writes the grap
 
 ## Limitations / When NOT to Use
 
-- It is a young project with a large backlog: 1,615 open issues and a repository created in April 2026 mean the graph format and skill contract should be expected to change.
+- It is a young project with a large open-issue backlog and a repository created in April 2026, so the graph format and skill contract should be expected to change.
 - Non-code material is not local unless you run a local model: the semantic pass calls your assistant's model or a configured API key, so PDFs and images cross that boundary.
 - The graph is a snapshot: it has to be regenerated as the repository changes, and nothing in the CLI keeps it continuously in sync — that is the hosted product's job.
 - Graph traversal is not similarity search; if the question is "find chunks semantically close to this one", an embedding index is the right tool and this is not.
@@ -114,5 +114,5 @@ Python 3.10+ and `uv` (or `pipx`) are the prerequisites; the CLI writes the grap
 
 ## Buzz & Reception
 
-- 134,381 stars and 12,834 forks as of 2026-10-24 (GitHub API), on a repository created 2026-04-03 — growth driven by the "query instead of grepping" pitch and the skill distribution model.
+- 165,451 stars and 15,957 forks as of 2026-12-27 (GitHub API), on a repository created 2026-04-03 — growth driven by the "query instead of grepping" pitch and the skill distribution model.
 - Backed by Graphify Labs (Y Combinator S26), with the hosted Graphify Cloud as the commercial product.

@@ -21,7 +21,7 @@ protocol:
 leaderboards:
   - name: RULER results table (repo)
     url: https://github.com/NVIDIA/RULER
-    last_checked: '2026-07-08'
+    last_checked: "2026-12-27"
 known_issues:
   - Synthetic tasks – passing RULER at 128k does not guarantee real-document reasoning at 128k
   - Task weighting is uniform; real workloads are not – aggregate scores can hide category-specific collapse
@@ -32,17 +32,14 @@ recommended_usage:
   - Read the per-category breakdown – aggregation typically collapses before needle retrieval
   - Use effective length (last bucket ≥85%) rather than the marketing context window in RAG capacity planning
   - Pair with a real-document long-context eval before finalizing chunking/window decisions
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks:
   - beir
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the RULER paper (arXiv:2404.06654) and NVIDIA/RULER repo; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: verified NVIDIA/RULER repo and arXiv:2404.06654 live; claims unchanged. Source-based check; no hands-on run."
 tags:
   - evaluation
   - retrieval

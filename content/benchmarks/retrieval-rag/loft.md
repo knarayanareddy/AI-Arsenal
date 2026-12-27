@@ -21,7 +21,7 @@ protocol:
 leaderboards:
   - name: LOFT repo (results & harness)
     url: https://github.com/google-deepmind/loft
-    last_checked: '2026-07-08'
+    last_checked: "2026-12-27"
 known_issues:
   - Feeding million-token contexts is expensive and slow; a strong LOFT score may be economically impractical to serve
   - Corpora placed in context can overlap with pretraining data, aiding models unfairly on some tasks
@@ -32,7 +32,7 @@ recommended_usage:
   - Always weigh the score against the token cost and latency of the required context length
   - Read per-length curves — most models degrade sharply past their comfortable context window
   - Pair with RULER (capacity) and a real RAG eval before dropping a retrieval pipeline
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -40,10 +40,7 @@ related_benchmarks:
   - ruler
   - beir
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the LOFT paper (arXiv:2406.13121) and google-deepmind/loft repo; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: verified google-deepmind/loft repo and arXiv:2406.13121 live; claims unchanged. Source-based check; no hands-on run."
 tags:
   - evaluation
   - retrieval

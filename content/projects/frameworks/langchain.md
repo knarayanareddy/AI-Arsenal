@@ -13,10 +13,10 @@ org_or_maintainer: "LangChain, Inc."
 tags: [llm, rag, agents, orchestration]
 maturity: production
 cost_model: open-source
-github_stars: 150709
+github_stars: 151227
 github_stars_last_30d: 11503
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://docs.langchain.com/oss/python/langchain/overview"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [langgraph, llamaindex, dspy, pydantic-ai, smolagents]
 integrates_with: [langsmith-platform, huggingface-transformers]
 corresponding_tool_entry: langchain-tool
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: 148,417 stars, 677 open issues, MIT, last push 2026-10-25. README now headlines 'the agent engineering platform', quickstarts with `uv add langchain` and `init_chat_model`, and points to Deep Agents, LangGraph, integrations, LangSmith and LangSmith Deployment. Prior body was generator template prose."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license, 151,227 stars and last push 2026-12-27 verified live via ungh.cc/GitHub. Body star counts updated to 151,000; unverified open-issue count replaced with a qualitative statement. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -64,7 +64,7 @@ The catalog's value here is calibration. LangChain is the most-installed Python 
 
 Breadth is what makes a prototype fast. The common shape of an application (load documents, chunk, embed, retrieve, prompt, call a model, parse structured output) exists as maintained code, and the provider surface means the model choice is a string. For the first version of anything, that is days saved.
 
-Breadth is also what makes a production audit hard: 148,000 stars attract contributors and pull requests, the integration catalogue is enormous, and the abstraction layers sit between you and the HTTP call when something goes wrong at 3 a.m. That tension is the entry's real content, and it is why the framework is catalogued with `langgraph` beside it rather than as a single monolith.
+Breadth is also what makes a production audit hard: 151,000 stars attract contributors and pull requests, the integration catalogue is enormous, and the abstraction layers sit between you and the HTTP call when something goes wrong at 3 a.m. That tension is the entry's real content, and it is why the framework is catalogued with `langgraph` beside it rather than as a single monolith.
 
 ## Architecture
 
@@ -129,7 +129,7 @@ If you use a coding agent, install the documentation skill rather than letting i
 - `init_chat_model` plus the Runnable protocol give genuine provider portability and composability without inheritance tricks.
 - The product split (LangGraph, LangSmith, Deep Agents) means the core framework stays relatively thin while the hard problems get purpose-built tools.
 - Callback and tracing hooks are first-class, so observability is available from day one rather than bolted on.
-- 148,000 stars and 325-package-strong ecosystem: nearly every problem you hit has an answered issue or a Stack Overflow thread.
+- 151,000 stars and 325-package-strong ecosystem: nearly every problem you hit has an answered issue or a Stack Overflow thread.
 - MIT licensed with an actively maintained release cadence — last push on the day this was reviewed.
 
 ## Limitations
@@ -137,7 +137,7 @@ If you use a coding agent, install the documentation skill rather than letting i
 - **Abstraction depth is the tax.** When a call fails, the stack trace runs through several layers before reaching the provider; teams without framework fluency debug the wrapper instead of the problem.
 - **Version churn has a real cost.** The 1.0 reorganisation moved agents behind `create_agent` and pushed orchestration into LangGraph, so tutorials, blog posts and LLM-generated code frequently import modules that no longer exist in the same place.
 - **Dependency surface is a supply-chain decision.** Hundreds of partner packages, each with its own dependencies, is a large audit and patching job; pin and review rather than resolve loosely.
-- **677 open issues with a commercial maintainer.** Priorities follow the company's product roadmap, and an issue that matters to you but not to LangSmith's positioning can sit.
+- **A large open-issue backlog with a commercial maintainer.** Priorities follow the company's product roadmap, and an issue that matters to you but not to LangSmith's positioning can sit.
 - **It will not force good architecture.** The framework happily assembles a chain that should have been a graph, and the resulting code is hard to test — the guidance to move to LangGraph is documentation, not a constraint.
 - **Benchmark-free.** Nothing here tells you whether your pipeline is good; evaluation is a separate product.
 

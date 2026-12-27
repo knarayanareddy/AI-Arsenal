@@ -12,10 +12,10 @@ primary_language: Other
 tags: [memory, edge, tool-use, code-gen]
 maturity: beta
 cost_model: open-source
-github_stars: 1007
+github_stars: 1012
 github_stars_last_30d: 69
 trending_score: 21
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://repoprompt.com"
 demo_url: null
 phase: framework
@@ -38,9 +38,9 @@ alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 938, Apache-2.0, Swift, last commit 2026-09-28, topics, homepage. From README: macOS 26+ gate, Homebrew tap and cask, repoprompt-ce-updates repo, launcher, conductor relaunch, ALLOW_ADHOC_SIGNING and SIGN_IDENTITY, in-memory secure storage, CodeMaps, MCP harness. CE feature gap undocumented."
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 license, and project site verified via GitHub; 1,012 stars, last push 2026-12-27. macOS 26+ gate, Homebrew cask, and MCP harness claims remain from README. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

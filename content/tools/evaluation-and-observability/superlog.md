@@ -5,10 +5,10 @@ type: tool
 job:
   - monitoring
   - tracing
-description: Real-time log aggregation platform designed for serverless debugging
-url: https://superlog.io
-cost_model: freemium
-pricing_detail: Free tier with paid upgrades
+description: "AI telemetry analysis that scans logs, finds production issues alerts miss, and posts findings with root cause to Slack"
+url: https://superlog.sh
+cost_model: open-source
+pricing_detail: Apache-2.0 community edition (self-hosted); hosted Cloud Pro $100/month, Team $200/month; telemetry pay-as-you-go $0.04/GB after a 7-day trial
 tags:
   - monitoring
   - tracing
@@ -16,16 +16,16 @@ maturity: beta
 stack:
   - typescript
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
-self_hostable: false
-open_source: false
-source_url: null
-docs_url: null
-github_url: null
+free_tier_limits: Community edition is free to self-host; hosted Cloud has a 7-day trial, then $0.04/GB pay-as-you-go or paid plans from $100/month
+self_hostable: true
+open_source: true
+source_url: https://github.com/superloglabs/superlog
+docs_url: https://docs.superlog.sh/introduction
+github_url: https://github.com/superloglabs/superlog
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -39,10 +39,7 @@ avoid_when:
   - You need an open-source or self-hostable logging platform
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source product sourced from a curated newsletter; not independently verified.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: Superlog is now at superlog.sh with an Apache-2.0 community edition (superloglabs/superlog) and hosted Cloud; Pro $100/mo, Team $200/mo, telemetry $0.04/GB after 7-day trial. Scans logs and posts findings to Slack. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Serverless-focused logging; compare with Datadog and Honeycomb
 status: active
@@ -55,7 +52,7 @@ buzz_sources:
 
 ## Overview
 
-A real-time log aggregation platform purpose-built for serverless AI workloads, addressing the difficulty of correlating logs across short-lived, distributed serverless invocations.
+An open-core observability tool that ingests logs, traces and metrics over OpenTelemetry (or from Sentry, Datadog, CloudWatch and similar sources), scans them for production issues that alerts miss, and posts findings with impact, root cause and a suggested fix to Slack. The community edition is Apache-2.0 and self-hosted; Superlog Cloud is the hosted option.
 
 Superlog is reached over a documented surface on the monitoring, tracing path; under a freemium cost model; with `superlog`, `name`, `type`, which means the things to measure are end-to-end latency at your real request shape, the error rate when the upstream is degraded, and what your system does when the call times out — none of which the feature list tells you.
 
@@ -65,12 +62,13 @@ The entry exists because Superlog is a real-time log aggregation platform design
 
 ## Key Features
 
-- Real-time aggregation across serverless invocations
-- Purpose-built for the serverless debugging model
+- Scans logs and telemetry continuously and posts findings to Slack
+- Community edition (Apache-2.0) self-hosted; hosted Cloud with Pro/Team plans
+- OpenTelemetry ingest plus connectors for common log sources
 
 ## Architecture / How It Works
 
-Logs emitted by individual serverless function invocations are streamed to a central aggregation backend that correlates them by request/session for unified viewing.
+Logs flow in via OTLP or existing sources into ClickHouse-backed storage; workers group noisy signals into incidents, and an agent runner investigates each incident and posts the finding. The community edition ships a local summary runner; the hosted edition runs the managed investigation agents.
 
 The flow is request to span to aggregate: spans are written asynchronously, so a dashboard can lag the request that produced it, and any sampling or batching setting changes what the aggregate score represents. Data crosses a boundary you do not control on the monitoring, tracing path; under a freemium cost model; with `superlog`, `name`, `type`, which makes the failure modes specific: timeouts, exhausted quotas and expired credentials. Decide what your system does in each case before the first request, because a dependency that is slow and one that is absent need different handling.
 
@@ -78,7 +76,7 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ```bash
 # Open the project page and follow the documented onboarding.
-# https://superlog.io
+# https://superlog.sh/
 ```
 
 ## Use Cases
@@ -91,12 +89,12 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 - Beyond the marketing, Superlog's own notes are the useful part: logs emitted by individual serverless function invocations are streamed to a central aggregation backend that correlates them by request/session for unified viewing.
 - No direct sibling is catalogued for Superlog in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.
-- Depending on Superlog means depending on a service rather than a package, which makes substitution easy and outage handling someone else's.
+- The Apache-2.0 community edition can run inside your own infrastructure, while the hosted Cloud plan offloads operation of the ClickHouse store and investigation agents.
 - Marked beta, so Superlog's interface may still move; pin the version you build against rather than tracking latest.
 
 ## Limitations / When NOT to Use
 
-- There is no self-hosted path to Superlog, so quota and rate-limit changes are the vendor's to make and yours to absorb.
+- Hosted plans are priced per finding (Pro/Team from $100/month) and extra telemetry is $0.04/GB, so cost tracks volume and incident count; self-hosting the community edition avoids the bill but makes you operate the stack.
 - Documentation for Superlog describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
 - Superlog is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.
 
@@ -109,7 +107,9 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ## Resources
 
-- [Superlog](https://superlog.io)
+- [Superlog](https://superlog.sh/)
+- [Documentation](https://docs.superlog.sh/introduction)
+- [GitHub — superloglabs/superlog](https://github.com/superloglabs/superlog)
 
 ## Buzz & Reception
 
@@ -117,4 +117,4 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer_

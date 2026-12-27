@@ -13,10 +13,10 @@ org_or_maintainer: "567-labs"
 tags: [structured-output, llm, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 14186
+github_stars: 14224
 github_stars_last_30d: 233
 trending_score: 34
-last_commit: "2026-12-12"
+last_commit: "2026-12-22"
 docs_url: "https://python.useinstructor.com/"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [portkey-gateway, litellm, portkey]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (13953), MIT license, last commit 2026-09-27, Python as primary language and the topic list were API-verified. Mode selection, the retry-with-errors loop, partial streaming, and the adapter list come from the official docs; retry-cost and schema-versioning caveats are engineering judgement about this pattern, not measured here."
+enrichment_notes: "Refreshed 2026-12-27: repo 567-labs/instructor verified (14,224 stars, last push 2026-12-22, MIT); docs site and reask-validation page resolve. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/567-labs/instructor", "date": "2026-09-28", "description": "13,953 stars and last commit 2026-09-27 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/567-labs/instructor", "date": "2026-12-27", "description": "14,224 stars and last commit 2026-12-22 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -125,4 +125,4 @@ This is the structured-output entry in content/projects/frameworks, and it is th
 - [Reask and validation recipes](https://python.useinstructor.com/concepts/reask_validation/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (13,953 stars, last commit 2026-09-27, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (14,224 stars, last commit 2026-12-22, license MIT, verified via GitHub API on 2026-12-27)*

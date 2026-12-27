@@ -10,7 +10,7 @@ signal_types:
 verification_status: production-verified
 data_sensitivity:
   - internal
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 
 instrumentation_contract:
   sampling: "100% of calls -- cost attribution requires every call, not a sample, since aggregates computed from a sample can hide small-but-frequent regressions"
@@ -61,6 +61,7 @@ added_date: "2026-07-06"
 added_by: "maintainer"
 status: "active"
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: entry re-read; related tools, projects, build example, tips and cross-entry links verified; no stale external claims found. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -196,4 +197,4 @@ Evidence for `verification_status: production-verified`: per-feature and per-use
 - [Braintrust](../../projects/benchmarks-and-evals/braintrust.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

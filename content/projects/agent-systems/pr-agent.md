@@ -17,10 +17,10 @@ tags:
   - guardrails
 maturity: production
 cost_model: open-source
-github_stars: 17037
+github_stars: 17305
 github_stars_last_30d: 4205
 trending_score: 55
-last_commit: '2026-12-07'
+last_commit: '2026-12-23'
 docs_url: https://github.com/The-PR-Agent/pr-agent#readme
 demo_url: null
 paper_url: null
@@ -54,23 +54,23 @@ integrates_with:
   - langfuse
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (12,832), forks (1,797), licence (MIT), language (Python), created 2023-07-05, last commit (2026-09-03) verified via the GitHub API on 2026-09-03. The canonical repo resolves to The-PR-Agent/pr-agent; qodo-ai/pr-agent redirects there.
+enrichment_notes: "Refreshed 2026-12-27: repo and README checked via GitHub; stars 17,305, last push 2026-12-23, MIT licence; canonical repo remains The-PR-Agent/pr-agent (qodo-ai/pr-agent redirects there). Source-based check; no hands-on run."
 added_date: '2026-09-03'
-last_reviewed: '2026-09-03'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/The-PR-Agent/pr-agent
-    date: '2026-09-03'
-    description: 12,832 stars on GitHub as of 2026-09-03 (GitHub API); the longest-running open PR reviewer surveyed, created 2023-07-05
+    date: '2026-12-27'
+    description: 17,305 stars on GitHub as of 2026-12-27 (GitHub API); the longest-running open PR reviewer surveyed, created 2023-07-05
 featured: false
 status: active
 ---
 
 ## Overview
 
-PR-Agent is an open-source reviewer for pull requests, written in Python under the MIT licence. It is deliberately narrow: given a diff, it produces a structured description of the change, a walkthrough of affected components, a review with findings, and optional inline improvement suggestions posted back to the hosting platform. Interaction is command-driven — a reviewer or author invokes a specific operation in a comment rather than conversing with an agent — which keeps each run bounded and auditable. It has been under continuous development since 2023-07-05, making it the longest-running project in this lane, and reached roughly 12,800 stars by 2026-09-03.
+PR-Agent is an open-source reviewer for pull requests, written in Python under the MIT licence. It is deliberately narrow: given a diff, it produces a structured description of the change, a walkthrough of affected components, a review with findings, and optional inline improvement suggestions posted back to the hosting platform. Interaction is command-driven — a reviewer or author invokes a specific operation in a comment rather than conversing with an agent — which keeps each run bounded and auditable. It has been under continuous development since 2023-07-05, making it the longest-running project in this lane, and reached roughly 17,300 stars by 2026-12-27.
 
 ## Why it's in the Arsenal
 
@@ -122,4 +122,4 @@ Catalogued as an agent-system because it is deployed as a running integration ra
 - [README and command reference](https://github.com/The-PR-Agent/pr-agent#readme)
 
 ---
-*Facts recorded from the GitHub API on 2026-09-03 by @maintainer — enrichment_status: draft. 12,832 stars, 1,797 forks, MIT, Python, created 2023-07-05, last commit 2026-09-03.*
+*Last reviewed: 2026-12-27 by @maintainer.*

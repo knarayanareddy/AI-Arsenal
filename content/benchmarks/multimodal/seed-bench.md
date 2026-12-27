@@ -20,10 +20,10 @@ protocol:
 leaderboards:
   - name: "SEED-Bench – GitHub"
     url: "https://github.com/AILab-CVC/SEED-Bench"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "Open VLM Leaderboard"
     url: "https://opencompass-open-vlm-leaderboard.hf.space/"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Graded by an LLM judge, which adds variance and can disagree with humans"
   - "Combines image and video subsets – aggregate accuracy hides which modality a model is weak on; report them separately"
@@ -34,13 +34,13 @@ recommended_usage:
   - "Report image vs video subset separately – never just the aggregate"
   - "Pair with MMBench (general) and MathVista (visual math) for coverage"
   - "Re-check the live leaderboard – VLM video capability is improving fast"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmmu]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official SEED-Bench repo and the primary paper. Judge-variance and image-vs-video protocol notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: verified AILab-CVC/SEED-Bench repo, Open VLM Leaderboard and arXiv:2307.16125 live; corrected the paper title to Generative Comprehension. Snapshot scores unchanged (2026-07). Source-based check; no hands-on run."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 
@@ -109,8 +109,8 @@ Multimodal evaluation benchmark. Complements multimodal projects and build examp
 ## Resources
 
 - [GitHub – SEED-Bench](https://github.com/AILab-CVC/SEED-Bench)
-- Paper: Li et al., "SEED-Bench: Benchmarking Multimodal LLMs with Generative Images", arXiv:2307.16125
+- Paper: Li et al., "SEED-Bench: Benchmarking Multimodal LLMs with Generative Comprehension", arXiv:2307.16125
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

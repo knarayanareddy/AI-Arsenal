@@ -13,10 +13,10 @@ org_or_maintainer: "vllm-project"
 tags: [benchmark, efficiency, inference, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 1844
+github_stars: 1878
 github_stars_last_30d: 192
 trending_score: 30
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://vllm-project.github.io/guidellm/"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (1652), Apache-2.0 license, last commit 2026-09-28, and primary language Python were read from the GitHub API; the topics array is empty upstream. Time-to-first-token and inter-token latency metrics, concurrency sweeping, request profiles, OpenAI-compatible targeting, and offline mode come from the official README and docs; no server was started and no benchmark was run here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 1,878 stars, last commit 2026-12-26, Apache-2.0; docs page live. Latency, concurrency-sweep and offline-mode claims match official docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/vllm-project/guidellm", "date": "2026-09-28", "description": "1,652 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/vllm-project/guidellm", "date": "2026-12-27", "description": "1,878 stars and last commit 2026-12-26 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -148,4 +148,4 @@ This is a benchmarks-and-evals phase entry and is the serving-performance counte
 - [vLLM benchmarking documentation](https://docs.vllm.ai/en/latest/benchmarking/cli.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (1,652 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (1,878 stars, last commit 2026-12-26, license Apache-2.0, verified via GitHub API on 2026-12-27)*

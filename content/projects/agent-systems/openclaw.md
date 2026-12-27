@@ -17,10 +17,10 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: self-hostable
-github_stars: 396068
+github_stars: 396886
 github_stars_last_30d: 7366
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-27'
 docs_url: https://github.com/openclaw/openclaw#readme
 demo_url: null
 paper_url: null
@@ -53,9 +53,9 @@ integrates_with:
   - ollama
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (388,702), forks (81,624), primary language (TypeScript), and last commit (2026-09-03) verified via the GitHub API on 2026-09-03. The API reports licence NOASSERTION; the repository's LICENSE file states MIT, copyright OpenClaw Foundation, and that is what is recorded here. Architecture and channel claims are from the README and topic list, not hands-on verification.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (396,886 stars, TypeScript, last push 2026-12-27). The API reports licence NOASSERTION; the repository LICENSE file states MIT, copyright OpenClaw Foundation. Architecture and channel claims from README and topics, not hands-on verified."
 added_date: '2026-09-03'
-last_reviewed: '2026-09-03'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -123,4 +123,4 @@ Catalogued as an agent-system because it is something you deploy and keep runnin
 - [README and deployment notes](https://github.com/openclaw/openclaw#readme)
 
 ---
-*Verified 2026-09-03 against the GitHub API by @maintainer — enrichment_status: draft. 388,702 stars, 81,624 forks, TypeScript, last commit 2026-09-03. Licence recorded as MIT from the repository LICENSE file, which the GitHub API reports as NOASSERTION.*
+*Verified 2026-12-27 against the GitHub API by @maintainer — enrichment_status: reviewed. 396,886 stars, TypeScript, last commit 2026-12-27. Licence recorded as MIT from the repository LICENSE file, which the GitHub API reports as NOASSERTION.*

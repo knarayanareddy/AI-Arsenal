@@ -12,7 +12,7 @@ primary_language: TypeScript
 tags: [edge, agents, guardrails]
 maturity: beta
 cost_model: freemium
-github_stars: 1826
+github_stars: 1801
 github_stars_last_30d: 19
 trending_score: 17
 last_commit: "2026-11-16"
@@ -38,9 +38,9 @@ alternatives: [deepseek-harness, browser-harness, open-codex-computer-use]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, licence as reported by the GitHub API (NOASSERTION, resolved from the repo to BUSL-1.1 with a 2030-04-29 change date), last commit, primary language and topics are API-verified. DSH version support, serialisation limits, model ranking, installer behaviour and system requirements are read from the official README; no Android device run was performed."
+enrichment_notes: "Refreshed 2026-12-27: repo, licence (NOASSERTION; README states BUSL-1.1 with a 2030-04-29 change date) and last commit verified via GitHub; stars 1,801, last push 2026-11-16. README claims unchanged. Source-based check; no Android device run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

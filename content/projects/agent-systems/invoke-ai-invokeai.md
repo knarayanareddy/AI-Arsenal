@@ -13,10 +13,10 @@ org_or_maintainer: "invoke-ai"
 tags: [vision, tool-use, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 29335
+github_stars: 29507
 github_stars_last_30d: 1026
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://invoke-ai.github.io/InvokeAI/"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 28309 stars, Apache-2.0 license, Python primary language, last commit 2026-09-27, 12 GitHub topics including img2img, inpainting, outpainting, latent-diffusion. Asset database, boards, metadata provenance, node canvas, and API are from official docs; the install command name and the linked nodes URL were not verified against a running install."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (29,507 stars, Apache-2.0, Python, last push 2026-12-27); asset database, boards, metadata provenance and API from official docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/invoke-ai/InvokeAI", "date": "2026-09-28", "description": "28,309 stars and last commit 2026-09-27 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -108,4 +108,4 @@ The provenance-first image generation entry for the Arsenal, sitting alongside t
 - [Invocation and configuration reference](https://invoke-ai.github.io/InvokeAI/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (28,309 stars, last commit 2026-09-27, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (29,507 stars, last commit 2026-12-27, license Apache-2.0, verified via GitHub API on 2026-12-27)*

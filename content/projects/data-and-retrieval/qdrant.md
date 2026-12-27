@@ -17,10 +17,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 36011
+github_stars: 36193
 github_stars_last_30d: 3862
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-26'
 docs_url: https://qdrant.tech/documentation/
 demo_url: null
 paper_url: null
@@ -61,9 +61,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Re-verified 2026-10-25: GitHub API 35239 stars, 799 open issues, last push 2026-10-23. Architecture and quantization sections rewritten from the current docs (TurboQuant from v1.18, 8-bit encoding from v1.20, rescoring defaults, Query API fusion) rather than the generator frames.'
+enrichment_notes: 'Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 36,193 stars, last push 2026-12-26, Apache-2.0, active; docs return 200. Architecture and quantization sections re-read against current docs (TurboQuant v1.18, 8-bit v1.20, rescoring, Query API fusion). Source-based check; no hands-on run.'
 added_date: '2026-06-13'
-last_reviewed: '2026-10-25'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -136,7 +136,7 @@ Create the payload index before loading data if you intend to filter on it, and 
 
 - **Recall is a tuning exercise, not a setting.** HNSW parameters, quantization bit depth and rescoring interact, and the defaults are chosen for general embeddings. A collection that looks fine on a benchmark of 100k vectors can lose recall on 100M with a different embedding model, so an offline recall measurement against exact search belongs in your release process.
 - **Quantization trades accuracy for memory, and the vendor's table is a starting point.** The 4-bit TurboQuant default is described as roughly equivalent to scalar quantization at twice the compression, with results varying by dataset and model; only your data says which is right.
-- **Memory is still the cost driver.** 799 open issues, an aggressive release cadence and a feature surface that grows quickly (TurboQuant arrived in v1.18 and its 8-bit encoding in v1.20) mean version choices matter and quantization features are worth pinning rather than adopting implicitly.
+- **Memory is still the cost driver.** A large open-issue backlog, an aggressive release cadence and a feature surface that grows quickly (TurboQuant arrived in v1.18 and its 8-bit encoding in v1.20) mean version choices matter and quantization features are worth pinning rather than adopting implicitly.
 - **The cluster is yours to operate.** Raft-based distribution removes an external dependency but not the operational work: snapshots, disk planning, shard balancing and upgrade ordering are on you, and a managed alternative exists precisely because that work is real.
 - **Not a database in the relational sense.** Payload filtering is not SQL, joins and aggregations are limited, and teams that expect analytical queries over metadata eventually add a second store and a reconciliation job.
 

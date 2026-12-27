@@ -17,10 +17,10 @@ tags:
   - edge
 maturity: production
 cost_model: open-source
-github_stars: 21594
+github_stars: 21605
 github_stars_last_30d: 476
 trending_score: 53
-last_commit: '2026-12-12'
+last_commit: "2026-12-17"
 docs_url: https://huggingface.github.io/candle/guide/installation.html
 demo_url: null
 paper_url: null
@@ -54,16 +54,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (20.6k), Apache-2.0, and active maintenance (last push 2026-07-06) verified via the GitHub API on 2026-07-08. Its role under text-embeddings-inference is documented in that project's repository; performance positioning is qualitative.
+enrichment_notes: "Refreshed 2026-12-27: huggingface/candle verified via ungh.cc and GitHub (21,605 stars, last push 2026-12-17, Apache-2.0; README notes MIT/Apache dual licensing); install guide resolves. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/huggingface/candle
     date: '2026-07-08'
-    description: 20.6k stars, Hugging Face's core Rust ML framework
+    description: 21,605 stars, Hugging Face's core Rust ML framework
 featured: false
 status: active
 ---

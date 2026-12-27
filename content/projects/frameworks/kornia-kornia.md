@@ -13,10 +13,10 @@ org_or_maintainer: "kornia"
 tags: [vision, pytorch]
 maturity: production
 cost_model: open-source
-github_stars: 12548
+github_stars: 12578
 github_stars_last_30d: 1163
 trending_score: 55
-last_commit: "2026-12-10"
+last_commit: "2026-12-27"
 docs_url: "https://kornia.readthedocs.io"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [onnxruntime]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (11385), Apache-2.0 license, last commit 2026-09-28, Python as primary language and the topic list were API-verified. grid_sample-based warps, SVD homography solving, pose decomposition, and the geometry and feature namespaces are from the official docs and source; conditioning and export caveats are engineering judgement, not measured here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 12,578 stars and last push 2026-12-27 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/kornia/kornia", "date": "2026-09-28", "description": "11,385 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source":"github-trending","url":"https://github.com/kornia/kornia","date":"2026-12-27","description":"12,578 stars and last commit 2026-12-27 on GitHub as of 2026-12-27 (verified via GitHub and ungh.cc)"}]
 featured: false
 status: active
 ---
@@ -120,4 +120,4 @@ This is the geometric-vision layer in content/projects/frameworks, sitting on to
 - [Geometric computer vision tutorials](https://kornia.readthedocs.io/en/latest/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (11,385 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (12,578 stars, last commit 2026-12-27, license Apache-2.0, verified via GitHub on 2026-12-27)*

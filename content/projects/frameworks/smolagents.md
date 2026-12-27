@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, tool-use, reasoning, local]
 maturity: production
 cost_model: open-source
-github_stars: 30792
+github_stars: 30996
 github_stars_last_30d: 2953
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-24"
 docs_url: "https://huggingface.co/docs/smolagents"
 demo_url: null
 paper_url: null
@@ -39,9 +39,9 @@ alternatives: [langgraph, crewai]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Backed by Hugging Face (a major, well-established AI infrastructure org), which supports the org-backed signal despite the project's intentionally small scope and correspondingly modest production case-study footprint.
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 license, docs, and activity verified via GitHub; 30,996 stars, last push 2026-12-24. Hugging Face org-backed; code-agent design claims remain from official docs. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

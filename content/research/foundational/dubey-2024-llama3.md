@@ -36,9 +36,10 @@ tags:
   - llm
   - multimodal
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record, title, code repo and resource links re-checked; author order follows arXiv v1 (Dubey first). Source-based check; no hands-on run."
 ---
 
 ## Overview

@@ -13,7 +13,7 @@ org_or_maintainer: "karpathy"
 tags: [pytorch]
 maturity: experimental
 cost_model: open-source
-github_stars: 19356
+github_stars: 19547
 github_stars_last_30d: 1670
 trending_score: 55
 last_commit: "2026-08-03"
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (17686), MIT license, last commit 2026-08-03, Python as primary language and the topic list were API-verified; the repo has no homepage field. The engine design, layer set, optimizers, and API surface come from reading the source and the official repo; the performance order-of-magnitude claim is an engineering estimate, not a measured benchmark for this entry."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license, 19,547 stars and last push 2026-08-03 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/karpathy/micrograd", "date": "2026-09-28", "description": "17,686 stars and last commit 2026-08-03 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source":"github-trending","url":"https://github.com/karpathy/micrograd","date":"2026-12-27","description":"19,547 stars and last commit 2026-08-03 on GitHub as of 2026-12-27 (verified via GitHub and ungh.cc)"}]
 featured: false
 status: active
 ---
@@ -122,4 +122,4 @@ Read this as the conceptual predecessor to every entry in content/projects/frame
 - [The Micrograd Explained series](https://www.micrograd.xyz/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (17,686 stars, last commit 2026-08-03, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (19,547 stars, last commit 2026-08-03, license MIT, verified via GitHub on 2026-12-27)*

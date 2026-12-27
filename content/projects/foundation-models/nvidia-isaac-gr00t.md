@@ -13,7 +13,7 @@ org_or_maintainer: "NVIDIA"
 tags: [vision, data, agents]
 maturity: alpha
 cost_model: open-source
-github_stars: 8470
+github_stars: 8532
 github_stars_last_30d: 334
 trending_score: 42
 last_commit: "2026-12-08"
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (8136), Apache-2.0, last commit 2026-08-20, Python, and the topic list were API-verified. The VLA policy with a diffusion action head, post-training path, Isaac Lab integration, data schema, and Gr00t-Dreams are described from the official repo and developer page. The model version string and config filenames are as published in the README and were not executed here."
+enrichment_notes: "Refreshed 2026-12-27: repo NVIDIA/Isaac-GR00T verified (8,532 stars, last push 2026-12-08, Apache-2.0; README now describes NVIDIA Isaac GR00T N1.7); developer page and Isaac Lab docs resolve. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/Isaac-GR00T", "date": "2026-09-28", "description": "8,136 stars and last commit 2026-08-20 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/Isaac-GR00T", "date": "2026-12-27", "description": "8,532 stars and last commit 2026-12-08 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -122,4 +122,4 @@ This is the embodied-agents entry in content/projects/foundation-models, and it 
 - [Isaac Lab documentation](https://isaac-sim.github.io/IsaacLab/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (8,136 stars, last commit 2026-08-20, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (8,532 stars, last commit 2026-12-08, license Apache-2.0, verified via GitHub API on 2026-12-27)*

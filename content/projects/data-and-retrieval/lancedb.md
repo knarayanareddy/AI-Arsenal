@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [retrieval, data, self-hosted, efficiency]
 maturity: production
 cost_model: open-source
-github_stars: 12077
+github_stars: 12151
 github_stars_last_30d: 528
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://lancedb.com/docs"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [crawl4ai, duckdb, polars]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Architecture (Lance columnar format, zero-copy versioning, serverless-embedded model with S3/GCS backing) is documented directly in LanceDB's own technical documentation and is architecturally distinct enough from competitors to be independently verifiable from the public repo structure, not just marketing framing.
+enrichment_notes: "Refreshed 2026-12-27: lancedb/lancedb verified on GitHub (12,151 stars, last push 2026-12-27, Apache-2.0); stars and last_commit updated; docs URL resolves. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

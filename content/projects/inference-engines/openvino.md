@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 3350
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: openvino
@@ -40,8 +40,8 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 13851
-last_commit: '2026-12-12'
+github_stars: 13939
+last_commit: '2026-12-25'
 docs_url: https://docs.openvino.ai/
 phase: inference-engine
 domain:
@@ -62,10 +62,7 @@ best_for:
 avoid_if:
   - You are deploying on NVIDIA GPUs, where TensorRT and CUDA-native runtimes are the better fit
   - You need training rather than inference optimization
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. Optimized for Intel hardware; benefits are hardware-specific.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 13,939 stars, Apache-2.0, last push 2026-12-25. Optimized for Intel hardware; benefits are hardware-specific. Source-based check; no hands-on run."
 ---
 
 ## Overview

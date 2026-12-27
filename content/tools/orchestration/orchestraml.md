@@ -25,7 +25,7 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -40,13 +40,10 @@ avoid_when:
   - You need an open-source or self-hostable orchestration platform
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source product sourced from a curated newsletter; not independently verified against production usage.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: orchestraml.com now redirects to a parked lander page with no product content; no live product found, so status is set to deprecated. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Agent-driven ML pipelines; verify against existing MLOps platforms
-status: active
+status: deprecated
 buzz_sources:
   - source: newsletter
     url: https://toolradar.com/featured/techpresso
@@ -56,7 +53,7 @@ buzz_sources:
 
 ## Overview
 
-A platform that uses AI agents to automate steps of a classic ML workflow — data preparation through deployment — rather than requiring engineers to script each pipeline stage by hand.
+A platform that used AI agents to automate steps of a classic ML workflow — data preparation through deployment — rather than requiring engineers to script each pipeline stage by hand. As of 2026-12-27 the orchestraml.com domain serves a parked landing page and no live product is reachable; treat this entry as historical.
 
 ## Why It's in the Arsenal
 
@@ -93,6 +90,7 @@ An orchestrating layer of agents executes and chains together ML lifecycle steps
 
 ## Limitations / When NOT to Use
 
+- The orchestraml.com domain is parked as of 2026-12-27; there is no live service to evaluate or adopt.
 - There is no self-hosted path to OrchestraML, so quota and rate-limit changes are the vendor's to make and yours to absorb.
 - Documentation for OrchestraML describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
 - OrchestraML is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.
@@ -106,7 +104,7 @@ An orchestrating layer of agents executes and chains together ML lifecycle steps
 
 ## Resources
 
-- [OrchestraML](https://orchestraml.com)
+  - [OrchestraML (domain now parked)](https://orchestraml.com)
 
 ## Buzz & Reception
 
@@ -114,4 +112,4 @@ An orchestrating layer of agents executes and chains together ML lifecycle steps
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer._

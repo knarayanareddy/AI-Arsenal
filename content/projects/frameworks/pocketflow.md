@@ -12,7 +12,7 @@ primary_language: Python
 tags: [agents, orchestration, community-favorite, pytorch]
 maturity: production
 cost_model: open-source
-github_stars: 11396
+github_stars: 11467
 github_stars_last_30d: 195
 trending_score: 31
 last_commit: "2026-07-26"
@@ -21,7 +21,7 @@ demo_url: null
 phase: framework
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [community-driven]
 ecosystem_role:
   - "Lets you read the entire abstraction surface in one file instead of adopting a framework to express a five-step loop."
 best_for:
@@ -38,9 +38,9 @@ alternatives: [langchain]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 11201, MIT, Python, last commit 2026-07-26, topics, homepage. From README: 100-line single file, Node/Flow/connect/two_or_parallel, zero dependencies, pip install or copy source, nested Flow in Node, seven language ports. Line count and port fidelity unverified."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license, 11,467 stars, Python, and last push 2026-07-26 verified live; no commits in last 30 days, so health signal changed to community-driven. README claims rechecked. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

@@ -12,7 +12,7 @@ primary_language: Rust
 tags: [code-gen, retrieval, tool-use, inference]
 maturity: alpha
 cost_model: open-source
-github_stars: 764
+github_stars: 726
 github_stars_last_30d: 0
 trending_score: 14
 last_commit: "2026-11-16"
@@ -38,9 +38,9 @@ alternatives: [lancedb]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 768, MIT, Rust, last commit 2026-08-02, topics. From README: npm wrapper, platform matrix, tree-sitter, BM25/dense/RRF/reranker, LanceDB and cross-encoder topics, MD5 incremental index, command table. Language list and index accuracy not confirmed."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 726 stars, last commit 2026-11-16, MIT, Rust. README claims unchanged; npm listing blocked automated check (HTTP 403). Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

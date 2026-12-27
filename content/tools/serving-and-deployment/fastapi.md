@@ -20,7 +20,7 @@ github_url: "https://github.com/fastapi/fastapi"
 alternatives: [chainlit, gradio, mesop, streamlit]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -37,7 +37,7 @@ verdict: recommended
 verdict_rationale: The default Python HTTP layer for model endpoints; it does not serve models, it exposes them, and understanding that boundary is what keeps a deployment simple
 status: active
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: fastapi/fastapi 104,138 stars, 62 open issues, MIT, last push 2026-10-23. Capability claims — Starlette/ASGI base, Pydantic validation, generated OpenAPI and Swagger UI, dependency injection, StreamingResponse, lifespan handlers, TestClient — are from the official documentation."
+enrichment_notes: "Refreshed 2026-12-27: re-verified fastapi/fastapi 105,776 stars, MIT, last push 2026-12-25 via GitHub; docs resolve. Capability claims — Starlette/ASGI base, Pydantic validation, generated OpenAPI and Swagger UI, dependency injection, StreamingResponse, lifespan handlers, TestClient — are from the official documentation. Source-based check; no hands-on run."
 ---
 
 > **TL;DR:** An HTTP framework, not an inference server — it gives a model endpoint validation, docs and token streaming, and leaves scheduling and GPU memory to the thing behind it.
@@ -142,7 +142,7 @@ Three things to set before this is a real service: a timeout on the upstream (a 
 - ASGI and async support make streaming and upstream proxying a first-class pattern rather than a workaround.
 - Dependency injection is genuinely useful for AI services: a provider client, a rate limiter, an auth check and a request-scoped logger compose cleanly.
 - The `TestClient` and dependency overrides make an LLM endpoint testable without a network call, which is usually the hardest part of testing such a service.
-- 104,000 stars and 62 open issues: an unusually supported project with a small bug surface and an enormous answer corpus.
+- 105,000+ stars: an unusually supported project with an enormous answer corpus.
 - Small enough that the framework does not become the architecture — a reviewer sees the model logic.
 
 ## Limitations / When NOT to Use
@@ -178,4 +178,4 @@ Three things to set before this is a real service: a timeout on the upstream (a 
 - The recurring criticism is not about the framework but about misuse: people put a model in an endpoint and discover that HTTP frameworks do not schedule GPUs.
 
 ---
-*Last reviewed: 2026-10-25 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

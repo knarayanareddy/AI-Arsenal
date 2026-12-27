@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 151
 trending_score: 27
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 status: active
 id: espnet
@@ -41,8 +41,8 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 10038
-last_commit: '2026-12-12'
+github_stars: 10040
+last_commit: "2026-12-26"
 docs_url: https://espnet.github.io/espnet/
 phase: framework
 domain:
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - You want a simple inference package rather than a Kaldi-influenced recipe framework with a steep learning curve
   - You need edge deployment, where an exported-model runtime is more appropriate
-enrichment_notes: Repository, Apache-2.0 license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. A long-standing academic speech toolkit with extensive published recipes.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (10,040 stars, last push 2026-12-26, Apache-2.0, Python); docs resolve. Recipe and architecture claims unchanged. Source-based check; no hands-on run."
 ---
 
 ## Overview

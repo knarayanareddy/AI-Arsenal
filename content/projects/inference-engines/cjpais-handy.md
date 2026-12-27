@@ -13,10 +13,10 @@ org_or_maintainer: "cjpais"
 tags: [voice]
 maturity: production
 cost_model: open-source
-github_stars: 42328
+github_stars: 43992
 github_stars_last_30d: 9981
 trending_score: 55
-last_commit: "2026-12-09"
+last_commit: "2026-12-22"
 docs_url: "https://handy.computer"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [whisper, faster-whisper]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 32347 stars, MIT license, Rust primary language, last commit 2026-09-28, 4 GitHub topics including cross-platform, speech-to-text, tauri-v2, accessibility. Tauri v2 shell, local Whisper variants, and native insertion are described in the official README; the app was not built or run in this session."
+enrichment_notes: "Refreshed 2026-12-27: cjpais/Handy verified via ungh.cc and GitHub (43,992 stars, last push 2026-12-22, MIT); handy.computer resolves; offline dictation claims unchanged. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/cjpais/Handy", "date": "2026-09-28", "description": "32,347 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/cjpais/Handy", "date": "2026-09-28", "description": "43,992 stars and last commit 2026-12-22 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -107,4 +107,4 @@ The desktop, privacy-first end of the voice and audio surface in the Arsenal, si
 - [Releases for packaged desktop builds](https://github.com/cjpais/Handy/releases)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (32,347 stars, last commit 2026-09-28, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (43,992 stars, last commit 2026-12-22, license MIT, verified via GitHub on 2026-12-27)*

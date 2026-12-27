@@ -20,7 +20,7 @@ github_url: "https://github.com/microsoft/playwright"
 alternatives: [crawl4ai-tool, firecrawl-tool, jina-reader, puppeteer]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -38,7 +38,7 @@ verdict_rationale: The most reliable browser automation layer available in both 
 status: active
 buzz_sources: [{"source":"newsletter","url":"https://toolradar.com/featured/techpresso","date":"2026-06-14","description":"Featured in Techpresso as a developer tool used for browser automation"}]
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: microsoft/playwright 98,470 stars, 209 open issues, Apache-2.0, last push 2026-10-25. Positioning claims are from the project documentation — cross-engine single API, actionability-based auto-waiting, trace viewer with DOM snapshots, codegen, storageState reuse and context isolation."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (103,546 stars, Apache-2.0, last push 2026-12-26); playwright.dev docs live. Positioning claims are from project documentation: cross-engine API, auto-waiting, trace viewer, storageState. Source-based check; no hands-on run."
 ---
 
 > **TL;DR:** When the content you need only exists after a browser has run, Playwright is the most reliable way to drive one — and its trace viewer is the reason debugging that script is a five-minute job instead of an afternoon.
@@ -123,7 +123,7 @@ Record the login once with `playwright codegen --save-storage=auth.json https://
 - The trace viewer is the best debugging artifact in the category — DOM snapshots, network and console in one file.
 - Python and TypeScript parity with first-class support in both, which matters more than it sounds when the scraper and the service are different languages.
 - `storageState`, request interception and context isolation make authenticated, concurrent crawling tractable without a proxy-and-cookie framework.
-- Apache-2.0, Microsoft-backed, active daily development, with 209 open issues — unusually low for a project of this size.
+- Apache-2.0, Microsoft-backed, active daily development, with an open-issue count unusually low for a project of this size.
 
 ## Limitations / When NOT to Use
 
@@ -158,4 +158,4 @@ Record the login once with `playwright codegen --save-storage=auth.json https://
 - The recurring criticism is resource cost and the upgrade cadence, which is the correct trade for a tool whose purpose is fidelity rather than throughput.
 
 ---
-*Last reviewed: 2026-10-25 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

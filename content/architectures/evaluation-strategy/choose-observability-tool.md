@@ -86,7 +86,7 @@ decision_tree: |
       Need -->|"Evaluation-first workflow"| EvalFirst["Use Braintrust or Opik"]
 
 confidence: "emerging-consensus"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Self-Hosted, Full-Lifecycle (Langfuse, Opik)"
@@ -134,7 +134,7 @@ common_mistakes:
   - "Choosing an evaluation-first platform for a team whose primary need is production debugging, or vice versa — these are related but distinct primary use cases, and the tools in this category differentiate meaningfully on which one they optimize for."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -193,4 +193,4 @@ This decision is closely related to [Choosing an Evaluation Strategy](./choose-e
 - [OpenLIT](../../projects/benchmarks-and-evals/openlit.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

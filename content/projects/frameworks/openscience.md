@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [agents, research, local, observability]
 maturity: beta
 cost_model: open-source
-github_stars: 4499
+github_stars: 4519
 github_stars_last_30d: 704
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://openscience.sh/docs"
 demo_url: null
 phase: framework
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 3795, Apache-2.0, TypeScript, last commit 2026-09-28, topics, homepage. From README: npm @synsci/openscience, npx synsci, curl installer, keys add and local add and run, Python and R kernels, read/write grants, ChEMBL/UniProt/PubMed/arXiv, Ace paid option. Accuracy unverified."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo (synthetic-sciences/openscience), Apache-2.0 license, 4,519 stars, TypeScript, last push 2026-12-27 verified live; openscience.sh/docs resolves. Features from README only; accuracy unverified. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -100,6 +100,6 @@ This framework-phase entry is a domain application built on agent patterns rathe
 
 ## Resources
 
-- [Repository](https://github.com/synthetic-sciences/OpenScience)
+- [Repository](https://github.com/synthetic-sciences/openscience)
 - [Documentation](https://openscience.sh/docs)
 - [Quickstart](https://openscience.sh/docs/#/openscience/quickstart)

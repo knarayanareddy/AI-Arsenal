@@ -17,10 +17,10 @@ tags:
   - batching
 maturity: production
 cost_model: open-source
-github_stars: 7692
+github_stars: 7723
 github_stars_last_30d: 300
 trending_score: 39
-last_commit: '2026-12-11'
+last_commit: '2026-12-25'
 docs_url: https://opencompass.readthedocs.io/en/latest/
 demo_url: https://rank.opencompass.org.cn/home
 paper_url: null
@@ -54,9 +54,9 @@ integrates_with:
   - vllm
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (7,392), forks (860), licence (Apache-2.0), language (Python), created 2023-06-15, last commit (2026-09-03) verified via the GitHub API on 2026-09-03. Dataset-coverage and model-support claims come from the README. Architecture claims derive from README and docs, not hands-on verification.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 7,723, last push 2026-12-25, Apache-2.0, Python); docs and leaderboard resolve. Dataset-coverage and model-support claims re-read; no hands-on run."
 added_date: '2026-09-03'
-last_reviewed: '2026-09-03'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -70,7 +70,7 @@ status: active
 
 ## Overview
 
-OpenCompass is an evaluation platform for large language models: a single configuration-driven runner that executes a corpus of more than a hundred benchmark datasets against many model families and reports comparable scores. Its value is uniformity — every model in a run sees the same prompt template, the same sampling settings, and the same scoring implementation, which is what makes a cross-model table defensible rather than merely suggestive. It drives open-weight checkpoints and hosted APIs through one code path, and publishes a public leaderboard alongside the code. It has been developed since 2023-06-15 and reached roughly 7,400 stars by 2026-09-03.
+OpenCompass is an evaluation platform for large language models: a single configuration-driven runner that executes a corpus of more than a hundred benchmark datasets against many model families and reports comparable scores. Its value is uniformity — every model in a run sees the same prompt template, the same sampling settings, and the same scoring implementation, which is what makes a cross-model table defensible rather than merely suggestive. It drives open-weight checkpoints and hosted APIs through one code path, and publishes a public leaderboard alongside the code. It has been developed since 2023-06-15 and had about 7,700 stars as of 2026-12-27.
 
 ## Why it's in the Arsenal
 
@@ -122,4 +122,4 @@ Catalogued in the benchmark-and-eval phase because it is a harness you run rathe
 - [CompassRank leaderboard](https://rank.opencompass.org.cn/home)
 
 ---
-*GitHub API verification by @maintainer on 2026-09-03 — enrichment_status: draft. 7,392 stars, 860 forks, Apache-2.0, Python, created 2023-06-15, last commit 2026-09-03.*
+*Last reviewed: 2026-12-27 by @maintainer; github_stars 7,723 as of 2026-12-27; last commit 2026-12-25; verified via GitHub.*

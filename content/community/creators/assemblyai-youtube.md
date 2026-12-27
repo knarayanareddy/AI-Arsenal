@@ -12,23 +12,20 @@ audience:
   - practitioner
 access: public
 activity_level: active
-activity_evidence: No dated upload evidence for the YouTube channel specifically was found; the company's own blog shows dated technical posts through 2026-03-17 (Universal-3 Pro streaming API) and 2026-02-26, used as an organizational-activity proxy (checked 2026-07-06)
-last_checked: '2026-07-06'
+activity_evidence: YouTube channel resolves and its videos page shows recent uploads (3 days, 13 days and 2 weeks ago as of 2026-12-27); company blog shows dated technical posts through 2026-11-20 (checked 2026-12-27)
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - Use the channel for applied ML/AI coding tutorials and speech-AI-specific explainers -- AssemblyAI's own product area (speech-to-text, diarization) is where its tutorial content is strongest and most current
-  - Cross-reference tutorial content against the company's blog, which shows more frequent, dated technical posts than could be confirmed for the YouTube channel directly
+  - Cross-reference tutorial content against the company's blog, which posts dated technical content in the same product area
 what_to_avoid:
   - Don't expect broad, general AI-engineering coverage -- content skews toward the company's own product area (speech/voice AI) rather than general LLM or agent topics
 owner_org: AssemblyAI
 cost: free
 related_communities: []
-last_reviewed: '2026-07-06'
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: |-
-  No direct, dated upload-frequency evidence for the YouTube channel specifically was found; activity_level is inferred from the company's confirmed active blog cadence (dated posts through March 2026) as a proxy, a weaker evidence type than a direct channel measurement. Flagged as draft accordingly.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: YouTube channel and videos page checked live; recent uploads (3 days ago, 13 days ago) and company blog posts through 2026-11-20 confirm activity_level: active. Promoted draft->reviewed on 2026-12-13. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -55,7 +52,7 @@ Don't expect broad general-purpose AI engineering coverage (agents, general RAG,
 
 ## Activity & health
 
-No dated upload evidence for the YouTube channel specifically was found within a reasonable search effort. As a proxy signal, the company's own blog shows dated, current technical posts through 2026-03-17 (a Universal-3 Pro streaming multilingual speech-to-text API post) and 2026-02-26, consistent with an actively maintained content operation, though this does not directly measure YouTube upload frequency (checked 2026-07-06). Rated `active` with `enrichment_status: draft` to reflect this indirect evidence honestly.
+Direct dated upload evidence is available: the YouTube channel's videos page shows recent uploads (3 days, 13 days and 2 weeks ago as of 2026-12-27), and the company's blog shows dated technical posts through 2026-11-20, consistent with an actively maintained content operation (checked 2026-12-27). Rated `active`.
 
 ## Safety & moderation
 
@@ -68,7 +65,7 @@ Complements this Arsenal's tool/project coverage of speech-to-text and voice-AI 
 ## Resources
 
 - [AssemblyAI (YouTube)](https://www.youtube.com/@AssemblyAI)
-- [AssemblyAI blog (proxy activity signal, dated technical posts)](https://www.assemblyai.com/blog/multilingual-speech-to-text-api-universal-3-pro)
+- [AssemblyAI blog (dated technical posts)](https://www.assemblyai.com/blog/multilingual-speech-to-text-api-universal-3-pro)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

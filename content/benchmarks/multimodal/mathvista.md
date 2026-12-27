@@ -20,10 +20,10 @@ protocol:
 leaderboards:
   - name: "MathVista Leaderboard"
     url: "https://mathvista.github.io/"
-    last_checked: "2026-07-06"
-  - name: "Papers With Code – MathVista"
+    last_checked: "2026-12-27"
+  - name: "Papers With Code mirror – MathVista"
     url: "https://paperswithcode.co/benchmark/mathvista"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Some questions are answerable from the text/title without the figure – pair with vision-required splits when isolating visual math"
   - "Free-form answers require exact-match/grading; minor formatting differences can be marked wrong – use the official grader"
@@ -34,13 +34,13 @@ recommended_usage:
   - "Report sub-splits (math-only vs visual-required) to localize weakness"
   - "Use the official grader for comparable numbers"
   - "Pair with MMMU (expert knowledge) and MMBench (general) for coverage"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmmu]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official MathVista repo/leaderboard, Papers With Code, and the primary paper. Vision-required and grader-protocol notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: verified MathVista repo, official leaderboard and arXiv:2310.02255 live; paperswithcode.co mirror still serves the MathVista leaderboard. Snapshot scores unchanged (2026-07). Source-based check; no hands-on run."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 
@@ -84,7 +84,7 @@ git clone https://github.com/lupantech/MathVista
 ## How to Interpret Scores
 
 - Report math-only vs visual-required sub-splits
-- As of **2026-07-06**, check the live leaderboard – frontier VLMs ~85-90%
+- Re-checked **2026-12-27**: check the live leaderboard – frontier VLMs ~85-90%
 - Use the official grader for comparability
 - Pair with MMMU and MMBench
 
@@ -115,4 +115,4 @@ Multimodal evaluation benchmark. Complements multimodal projects and build examp
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

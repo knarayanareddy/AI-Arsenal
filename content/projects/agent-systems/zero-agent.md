@@ -6,17 +6,17 @@ artifact_type: library
 category: agents
 subcategory: autonomous
 description: "Go terminal coding agent supporting 25+ providers, scriptable exec mode, permission policies and durable local sessions"
-github_url: "https://github.com/Gitlawb/zero"
+github_url: "https://github.com/Twigpine/zero"
 license: MIT
 primary_language: Go
 tags: [code-gen, inference, security]
 maturity: beta
 cost_model: open-source
-github_stars: 1793
+github_stars: 1797
 github_stars_last_30d: 110
 trending_score: 24
-last_commit: "2026-12-12"
-docs_url: "https://github.com/Gitlawb/zero/blob/main/docs/INSTALL.md"
+last_commit: "2026-12-22"
+docs_url: "https://github.com/Twigpine/zero/blob/main/docs/INSTALL.md"
 demo_url: null
 phase: agent-system
 domain: [general-purpose]
@@ -31,16 +31,16 @@ best_for:
 avoid_if:
   - "You need native ARM64 Windows, because the x64 build runs under emulation there."
   - "You want a Graphical interface, because this is a terminal tool with a TUI rather than a desktop application."
-  - "You need a guaranteed-stable release, because source builds require Go 1.26.6+ and the installer depends on published GitHub Release assets."
+  - "You need a guaranteed-stable release, because source builds require Go 1.26.12+ and the installer depends on published GitHub Release assets."
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: [ollama, qwen, dao-code, codewhale]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language (Go), topics and issue count came from the GitHub API. Install commands, provider list, permission/sandbox model, exec flags and Go version requirement are read from the official README and docs; the binary was not installed."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo and npm package moved from Gitlawb/@gitlawb to Twigpine/@twigpine. Verified stars 1,797, last push 2026-12-22, MIT, Go 1.26.12+, provider list and docs links resolve. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -66,10 +66,10 @@ Zero competes directly with Claude Code and with the provider-neutral entries in
 
 ## Getting Started
 
-npm, an install script, or a source build (Go 1.26.6+). The npm wrapper fetches a platform build as an optional dependency:
+npm, an install script, or a source build (Go 1.26.12+). The npm wrapper fetches a platform build as an optional dependency:
 
 ```bash
-npm install -g @gitlawb/zero
+npm install -g @twigpine/zero
 zero
 zero exec "fix the failing test in ./pkg"
 zero exec --output-format stream-json < turns.jsonl
@@ -92,7 +92,7 @@ For native Linux sandboxing from source, also build the helper and seccomp wrapp
 
 ## Limitations
 
-Broad provider support means broad surface for provider-specific failures: an edge case in one vendor's tool-call format can cost you time debugging Zero rather than your agent. Windows on ARM runs the x64 build under emulation, so it is not a first-class target. Source builds need Go 1.26.6+, which is a specific and fairly recent toolchain requirement, and the installers depend on published GitHub Release assets existing. The sandbox helper is a separate binary you must build and place on PATH, and macOS users get weaker isolation than Linux users as a result. It is a terminal tool with no GUI, and at roughly 1,700 stars with 110 open issues it is young and actively changing.
+Broad provider support means broad surface for provider-specific failures: an edge case in one vendor's tool-call format can cost you time debugging Zero rather than your agent. Windows on ARM runs the x64 build under emulation, so it is not a first-class target. Source builds need Go 1.26.12+, which is a specific and fairly recent toolchain requirement, and the installers depend on published GitHub Release assets existing. The sandbox helper is a separate binary you must build and place on PATH, and macOS users get weaker isolation than Linux users as a result. It is a terminal tool with no GUI, and at roughly 1,800 stars it is young and actively changing.
 
 ## Relation to the Arsenal
 
@@ -100,6 +100,6 @@ This is the provider-neutral reference point in content/projects/agent-systems: 
 
 ## Resources
 
-- [GitHub — Gitlawb/zero](https://github.com/Gitlawb/zero)
-- [Install guide — docs/INSTALL.md](https://github.com/Gitlawb/zero/blob/main/docs/INSTALL.md)
-- [npm packaging notes — docs/NPM_PACKAGING.md](https://github.com/Gitlawb/zero/blob/main/docs/NPM_PACKAGING.md)
+- [GitHub — Twigpine/zero](https://github.com/Twigpine/zero)
+- [Install guide — docs/INSTALL.md](https://github.com/Twigpine/zero/blob/main/docs/INSTALL.md)
+- [npm packaging notes — docs/NPM_PACKAGING.md](https://github.com/Twigpine/zero/blob/main/docs/NPM_PACKAGING.md)

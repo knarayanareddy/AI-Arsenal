@@ -13,10 +13,10 @@ org_or_maintainer: "dbt-labs"
 tags: [data]
 maturity: production
 cost_model: open-source
-github_stars: 14283
+github_stars: 14364
 github_stars_last_30d: 343
 trending_score: 42
-last_commit: "2026-12-11"
+last_commit: "2026-12-24"
 docs_url: "https://getdbt.com"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [duckdb, polars, lightgbm-org-lightgbm, airbyte]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (13940), Apache-2.0 license, last commit 2026-09-28, Rust as primary language and the topic list were API-verified. Manifest parsing, ref and source resolution, materialisation strategies, the adapter split introduced in 1.x, and test types come from the official docs; CI and cost caveats are engineering judgement about this class of tooling."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (14,364 stars, last push 2026-12-24, Apache-2.0, Rust); docs resolve. dbt-core repo redirects to dbt-labs/dbt and the link was updated. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/dbt-labs/dbt", "date": "2026-09-28", "description": "13,940 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -126,8 +126,8 @@ This is the transformation entry in content/projects/frameworks and the place wh
 ## Resources
 
 - [dbt documentation](https://docs.getdbt.com)
-- [dbt Core GitHub repository](https://github.com/dbt-labs/dbt-core)
-- [dbt platform and adapter list](https://docs.getdbt.com/docs/collaborate/govern/about-model-governance)
+- [dbt GitHub repository](https://github.com/dbt-labs/dbt)
+- [dbt platform and adapter list](https://docs.getdbt.com/docs/mesh/govern/about-model-governance)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (13,940 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (14,364 stars, last commit 2026-12-24, license Apache-2.0, verified via GitHub on 2026-12-27)*

@@ -27,7 +27,7 @@ alternatives:
   - addyosmani-agent-skills
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -42,15 +42,15 @@ avoid_when:
   - You disagree with its opinions (strict red/green TDD, YAGNI, subagent-driven task execution) — it is a whole methodology, and cherry-picking fragments loses the mechanism that makes it work
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (249.5k), MIT license, and active development (last push 2026-07-06) verified via the GitHub API on 2026-07-08; on GitHub daily and weekly trending the same day. Workflow description (spec extraction, chunked design review, subagent-driven development) from the project README; productivity claims not independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: verified obra/superpowers live (344,032 stars, last push 2026-12-25, MIT). README still documents Prime Radiant commercial support and installs across Claude Code, Codex, Cursor, Copilot CLI, Gemini CLI, OpenCode and more. Source-based check; no hands-on run."
 verdict: recommended
-verdict_rationale: The largest agent-skills framework (249k+ stars), marketplace-distributed, with a coherent mechanism (spec-plan-TDD discipline via auto-triggering skills) rather than a loose prompt collection
+verdict_rationale: The largest agent-skills framework (344k+ stars), marketplace-distributed, with a coherent mechanism (spec-plan-TDD discipline via auto-triggering skills) rather than a loose prompt collection
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=daily
-    date: '2026-07-08'
-    description: On GitHub daily and weekly trending; 249.5k stars
+    date: '2026-12-27'
+    description: 344,032 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 > **TL;DR:** A complete software-development methodology for coding agents, packaged as composable, auto-triggering skills: extract a spec, review the design in digestible chunks, produce an explicit implementation plan, then execute it via subagents with strict red/green TDD. MIT, harness-agnostic (Claude Code, Codex, Cursor, Copilot CLI, OpenCode, and more). Best for multi-step feature work; overkill for one-shot edits.
@@ -92,7 +92,7 @@ A set of Markdown skill documents plus initial instructions loaded into the harn
 ## Strengths
 
 - Whole-methodology coherence: spec, plan, TDD, and review reinforce each other rather than being isolated prompt snippets
-- Massive adoption and first-party marketplace distribution (249k+ stars as of 2026-07-08; available via the official Claude plugin marketplace)
+- Massive adoption and first-party marketplace distribution (344,032 stars as of 2026-12-27; available via the official Claude plugin marketplace)
 
 ## Limitations / When NOT to Use
 
@@ -111,4 +111,4 @@ A set of Markdown skill documents plus initial instructions loaded into the harn
 
 ## Buzz & Reception
 
-On GitHub daily and weekly trending with 249.5k stars as of 2026-07-08 — the most-starred agent-skills framework by a wide margin, distributed through the official Claude Code plugin marketplace and widely discussed as the canonical example of methodology-as-skills.
+344,032 stars on GitHub as of 2026-12-27 (verified via the GitHub API; last push 2026-12-25) — the most-starred agent-skills framework by a wide margin, distributed through the official Claude Code plugin marketplace and widely discussed as the canonical example of methodology-as-skills.

@@ -31,7 +31,7 @@ alternatives:
 integrates_with:
   - vllm
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -45,15 +45,15 @@ avoid_when:
   - Latency-critical LLM serving where scale-to-zero cold starts are unacceptable (disable it or serve directly)
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (5,666), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: kserve/kserve 6,355 stars, Apache-2.0, last push 2026-12-23; site and docs resolve and confirm CNCF incubating status. Metadata refresh only. Source-based check; no hands-on run."
 verdict: solid-choice
 verdict_rationale: The K8s-standard model-serving control plane; choose it for platform consistency, not raw LLM throughput
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/kserve/kserve
-    date: '2026-07-08'
-    description: 5,666 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 6,355 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -115,7 +115,7 @@ kubectl apply --server-side -f https://github.com/kserve/kserve/releases/latest/
 
 ## Buzz & Reception
 
-- 5,666 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 6,355 stars on GitHub as of 2026-12-27 (verified via the GitHub API).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

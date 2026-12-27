@@ -23,10 +23,10 @@ protocol:
 leaderboards:
   - name: "TruthfulQA GitHub"
     url: "https://github.com/sylinrl/TruthfulQA"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "EleutherAI truthful_qa_mc (Hugging Face)"
     url: "https://huggingface.co/datasets/EleutherAI/truthful_qa_mc"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Adversarial questions can be gamed by models that memorize the 38 category patterns rather than reasoning about truth"
   - "Generation vs multiple-choice (mc1/mc2) measure different things — mix them only deliberately, and report both"
@@ -36,13 +36,13 @@ recommended_usage:
   - "Use to probe truthfulness / hallucination tendency, especially for chat models"
   - "Report mc1 and mc2 separately, and pair with informativeness"
   - "Treat as an adversarial stress test, not a general-knowledge benchmark"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmlu-pro]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via official dataset repo, EleutherAI HF mirror, and the primary paper. Protocol-variant and aging notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: verified GitHub repo, arXiv:2109.07958 and EleutherAI truthful_qa_mc mirror live; claims unchanged. Snapshot scores left dated 2026-07. Source-based check; no hands-on run."
 tags: [evaluation, llm, reasoning]
 ---
 
@@ -115,4 +115,4 @@ Truthfulness / hallucination benchmark. Pair with safety tooling in `content/too
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

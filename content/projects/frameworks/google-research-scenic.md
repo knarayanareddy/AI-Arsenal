@@ -13,10 +13,10 @@ org_or_maintainer: "google-research"
 tags: [vision, jax, research, training]
 maturity: production
 cost_model: open-source
-github_stars: 3853
+github_stars: 3856
 github_stars_last_30d: 15
 trending_score: 16
-last_commit: "2026-10-31"
+last_commit: "2026-12-23"
 docs_url: "https://github.com/google-research/scenic"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [mmdetection]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (3838), Apache-2.0 license, last commit 2026-09-28, primary language Python, and all seven topics were read from the GitHub API. The functional input pipeline, model, loss, and metrics contract, whole-step compilation, pure callback mixed precision, and scan-based accumulation come from the official README and source layout; no baseline was trained here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 3,856 stars and last push 2026-12-23 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/google-research/scenic", "date": "2026-09-28", "description": "3,838 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source":"github-trending","url":"https://github.com/google-research/scenic","date":"2026-12-27","description":"3,856 stars and last commit 2026-12-23 on GitHub as of 2026-12-27 (verified via GitHub and ungh.cc)"}]
 featured: false
 status: active
 ---
@@ -124,4 +124,4 @@ This is a framework-phase entry that sits directly on top of the Flax entry, con
 - [JAX documentation](https://jax.readthedocs.io)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (3,838 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (3,856 stars, last commit 2026-12-23, license Apache-2.0, verified via GitHub on 2026-12-27)*

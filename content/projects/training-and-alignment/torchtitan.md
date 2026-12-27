@@ -17,10 +17,10 @@ tags:
   - efficiency
 maturity: beta
 cost_model: open-source
-github_stars: 6082
+github_stars: 6131
 github_stars_last_30d: 385
 trending_score: 46
-last_commit: '2026-12-12'
+last_commit: '2026-12-27'
 docs_url: https://github.com/pytorch/torchtitan#readme
 demo_url: null
 paper_url: https://arxiv.org/abs/2410.06511
@@ -55,23 +55,23 @@ integrates_with:
   - torchtune
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (5,697), forks (979), licence (BSD-3-Clause), language (Python), created 2023-12-13, last commit (2026-09-03) verified via the GitHub API on 2026-09-03. The README records an ICLR 2025 paper (arXiv 2410.06511), a TitanRL experiment directory, and an AMD GPU fork. Architecture claims derive from README and docs, not hands-on verification.
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 6,131 stars, BSD-3-Clause, Python, last push 2026-12-27. README still records the arXiv 2410.06511 paper (ICLR 2025), an RL stack and an AMD fork. Architecture claims derive from README/docs, not hands-on run."
 added_date: '2026-09-03'
-last_reviewed: '2026-09-03'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: arxiv
     url: https://arxiv.org/abs/2410.06511
-    date: '2026-09-03'
-    description: torchtitan paper, accepted at ICLR 2025; repository at 5,697 stars as of 2026-09-03 (GitHub API)
+    date: '2026-12-27'
+    description: torchtitan paper, accepted at ICLR 2025; repository at 6,131 stars as of 2026-12-27 (GitHub)
 featured: false
 status: active
 ---
 
 ## Overview
 
-torchtitan is a PyTorch-native platform for training generative models, maintained under the PyTorch organisation and released under BSD-3-Clause. Its stated purpose is not to be the easiest way to train a model but to be the most legible one: it provides minimal clean-room implementations of the scaling techniques — tensor, pipeline, context, and data parallelism — so that a developer can read how they compose and then change them. The design is published rather than only documented, with an accompanying paper accepted at ICLR 2025. It has been developed since 2023-12-13 and reached roughly 5,700 stars by 2026-09-03.
+torchtitan is a PyTorch-native platform for training generative models, maintained under the PyTorch organisation and released under BSD-3-Clause. Its stated purpose is not to be the easiest way to train a model but to be the most legible one: it provides minimal clean-room implementations of the scaling techniques — tensor, pipeline, context, and data parallelism — so that a developer can read how they compose and then change them. The design is published rather than only documented, with an accompanying paper accepted at ICLR 2025. It has been developed since 2023-12-13 and reached roughly 6,100 stars by 2026-12-27.
 
 ## Why it's in the Arsenal
 
@@ -120,7 +120,7 @@ Catalogued in the training-and-alignment phase because it is a training platform
 
 - [GitHub](https://github.com/pytorch/torchtitan)
 - [Paper (arXiv 2410.06511, ICLR 2025)](https://arxiv.org/abs/2410.06511)
-- [Extension documentation](https://github.com/pytorch/torchtitan/blob/main/docs/extension.md)
+- [Model extension documentation](https://github.com/pytorch/torchtitan/blob/main/torchtitan/models/README.md)
 
 ---
-*Verified via the GitHub API on 2026-09-03 by @maintainer — enrichment_status: draft. 5,697 stars, 979 forks, BSD-3-Clause, Python, created 2023-12-13, last commit 2026-09-03.*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed. 6,131 stars, BSD-3-Clause, Python, last commit 2026-12-27, verified via GitHub on 2026-12-27.*

@@ -7,7 +7,7 @@ job:
 description: Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference
 url: https://dlthub.com
 cost_model: open-source
-pricing_detail: Apache-2.0 open source; dltHub cloud offerings optional
+pricing_detail: "Apache-2.0 open source; dltHub cloud pay-as-you-go $10/runtime hour after a 14-day free trial with $50 credits"
 tags:
   - agents
   - inference
@@ -26,7 +26,7 @@ alternatives:
 integrates_with:
   - langchain
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -43,15 +43,15 @@ avoid_when:
   - You need real-time streaming ingestion, because dlt is built around batch-style extraction with incremental state.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (5,578), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (6,251 stars, last push 2026-12-27); dlthub.com/docs and pricing checked (Apache-2.0 library; dltHub cloud $10/runtime hour after 14-day trial). Feature claims from official docs; no hands-on run."
 verdict: recommended
 verdict_rationale: The best code-first ingestion library in the Python ecosystem; the natural ELT layer inside agentic/data apps
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/dlt-hub/dlt
-    date: '2026-07-08'
-    description: 5,578 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "6,251 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview

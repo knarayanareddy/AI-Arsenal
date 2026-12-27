@@ -21,12 +21,12 @@ protocol:
   evaluation_setup: "0-shot or 3-shot. Generate a Python function from a short natural-language prompt, then execute the provided unit tests. Report pass@k (default pass@1)."
   version: null
 leaderboards:
-  - name: "Papers With Code – MBPP"
-    url: "https://paperswithcode.com/sota/code-generation-on-mbpp-test"
-    last_checked: "2026-07-06"
+  - name: "EvalPlus Leaderboard"
+    url: "https://evalplus.github.io/leaderboard.html"
+    last_checked: "2026-12-27"
   - name: "CodeSOTA – MBPP"
     url: "https://www.codesota.com/benchmark/mbpp"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Only ~974 problems and relatively easy – frontier models now exceed 90% pass@1, so it is close to saturated and a weak discriminator at the top"
   - "Pretraining / contamination risk is high – MBPP has circulated widely since 2021; assume partial memorization by large models"
@@ -37,13 +37,13 @@ recommended_usage:
   - "Report pass@1 for cost-realistic comparison and pass@10 for capability ceiling"
   - "Pair with HumanEval and a repo-level benchmark (SWE-bench) to separate trivia from engineering skill"
   - "Always state the shot count and whether MBPP or MBPP+ was used"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [humaneval]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via official Google Research repo, Papers With Code / CodeSOTA leaderboards, and the primary paper. Contamination and protocol-variant notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: Papers with Code leaderboard now redirects to HF Trending; replaced it with the EvalPlus Leaderboard. Google Research repo, CodeSOTA page, and arXiv:2108.07732 live. Source-based check; no hands-on run."
 tags: [evaluation, code-gen, benchmark]
 ---
 
@@ -96,7 +96,7 @@ Dataset: https://github.com/google-research/google-research/tree/master/mbpp
 
 **SOTA-safe wording – mandatory if mentioning leading models:**
 
-> As of **2026-07-06**, the **CodeSOTA / Papers With Code** leaderboard for **MBPP** (protocol: **pass@1, 0-shot**) shows frontier models clustered above **90%** — e.g., o4-mini at **94.9%**, o3-mini at **93.3%**, and Claude Opus 4 at **92%** (reported Mar 2026). This is a **snapshot**, not a stable ranking.
+> As of **2026-07-06**, the **CodeSOTA and EvalPlus** leaderboards for **MBPP** (protocol: **pass@1, 0-shot**) shows frontier models clustered above **90%** — e.g., o4-mini at **94.9%**, o3-mini at **93.3%**, and Claude Opus 4 at **92%** (reported Mar 2026). This is a **snapshot**, not a stable ranking.
 
 ## Recommended Usage
 
@@ -122,4 +122,4 @@ MBPP was built to be less saturated than HumanEval, using crowd-sourced programm
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

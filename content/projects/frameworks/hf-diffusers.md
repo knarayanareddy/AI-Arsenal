@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 1047
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: hf-diffusers
@@ -40,8 +40,8 @@ tags:
   - inference
 maturity: production
 cost_model: open-source
-github_stars: 35093
-last_commit: '2026-12-11'
+github_stars: 35201
+last_commit: '2026-12-24'
 docs_url: https://huggingface.co/docs/diffusers
 phase: framework
 domain:
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - You want a full GUI application rather than a library, where a web UI is more appropriate
   - You need the absolute lowest-latency serving, which may require specialized inference stacks
-enrichment_notes: Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. The standard diffusion library; individual model weights carry their own licenses.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 35,201 stars and last push 2026-12-24 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 ---
 
 ## Overview

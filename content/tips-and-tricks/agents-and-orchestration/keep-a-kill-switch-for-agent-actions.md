@@ -27,8 +27,9 @@ related_tips:
   - allowlist-tools-per-agent-role
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: Re-read; runtime feature-flag kill switch guidance and related tips still accurate and resolve in the catalog. Source-based check; no hands-on run."
 ---
 
 ## What & Why

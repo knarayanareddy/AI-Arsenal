@@ -55,7 +55,7 @@ decision_tree: |
       Complexity -->|"No"| SingleAgent
 
 confidence: "evolving"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Multi-Agent System Stack"
@@ -88,7 +88,7 @@ common_mistakes:
   - "Treating this stack's human-review stage as decorative rather than a real safety gate — the getting-started guidance explicitly says 'add human approval before high-impact actions,' and skipping this while keeping the rest of the stack undermines its core safety rationale."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -165,4 +165,4 @@ Directly related to [Choosing an Agent Framework](../model-selection/choose-agen
 - [Langfuse](../../projects/benchmarks-and-evals/langfuse.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

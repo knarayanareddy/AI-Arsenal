@@ -12,7 +12,7 @@ primary_language: TypeScript
 tags: [multimodal, code-gen, voice]
 maturity: beta
 cost_model: open-source
-github_stars: 1591
+github_stars: 1688
 github_stars_last_30d: 255
 trending_score: 35
 last_commit: "2026-10-14"
@@ -38,9 +38,9 @@ alternatives: [whisper-cpp, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics and issue count came from the GitHub API. Backend table, free-tier quota, slash commands, install flow and the ffmpeg/audio parallel architecture are read from the official README; no video was processed during authoring."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 1,688 stars, last push 2026-10-14, MIT, TypeScript. Backend table, free-tier quota, slash commands and install flow unchanged in README. Source-based check; no video processed."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -92,7 +92,7 @@ The MCP server auto-installs from npm via npx on first use. For local developmen
 
 ## Limitations
 
-Frame extraction cost scales with duration, fps and resolution, so long or high-resolution footage produces a large multimodal payload even when audio stays local. Only three audio backends exist, and the Gemini path is capped at 1,500 requests per day on the free tier, which a batch job will exhaust quickly. Local Whisper needs whisper.cpp or openai-whisper installed plus a one-off model download. The plugin is Claude-Code-specific by construction: there is no Codex, Cursor or standalone CLI surface, and the repository's last recorded commit is around a month behind several peers in this phase, so upstream API changes are the main breakage risk.
+Frame extraction cost scales with duration, fps and resolution, so long or high-resolution footage produces a large multimodal payload even when audio stays local. Only three audio backends exist, and the Gemini path is capped at 1,500 requests per day on the free tier, which a batch job will exhaust quickly. Local Whisper needs whisper.cpp or openai-whisper installed plus a one-off model download. The plugin is Claude-Code-specific by construction: there is no Codex, Cursor or standalone CLI surface, and the repository's last push was 2026-10-14, now well behind active peers in this phase, so upstream API changes are the main breakage risk.
 
 ## Relation to the Arsenal
 

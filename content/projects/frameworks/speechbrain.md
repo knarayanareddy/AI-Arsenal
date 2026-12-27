@@ -24,7 +24,7 @@ featured: false
 github_stars_last_30d: 304
 trending_score: 39
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: speechbrain
@@ -43,7 +43,7 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 11982
+github_stars: 12002
 last_commit: '2026-11-25'
 docs_url: https://speechbrain.github.io
 phase: framework
@@ -53,7 +53,6 @@ relation_to_stack:
   - build-on-top
   - fork-and-adapt
 health_signals:
-  - actively-maintained
   - research-origin
   - community-driven
 ecosystem_role:
@@ -64,10 +63,7 @@ best_for:
 avoid_if:
   - You need a tiny embeddable runtime for edge devices, where onnxruntime-based tools fit better
   - You want a turnkey product; SpeechBrain is a toolkit that expects you to assemble and train pipelines
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-06-15 activity verified via the GitHub API on 2026-07-12. A widely used academic and applied speech framework.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 license, docs, and activity verified via GitHub; 12,002 stars, last push 2026-11-25. Broad task coverage and recipe claims remain from official docs. Source-based check; no training run."
 ---
 
 ## Overview

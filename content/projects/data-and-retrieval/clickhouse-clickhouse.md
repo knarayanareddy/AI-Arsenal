@@ -13,10 +13,10 @@ org_or_maintainer: "ClickHouse"
 tags: [data, observability, embeddings]
 maturity: production
 cost_model: open-source
-github_stars: 51525
+github_stars: 51786
 github_stars_last_30d: 1402
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://clickhouse.com/docs"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [duckdb]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 50123 stars, Apache-2.0 license, C++ primary language, last commit 2026-09-28, 16 GitHub topics. Engine names, merge and PREWHERE behavior, and vector HNSW support are drawn from official ClickHouse documentation; no server was run in this session."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 51,786 stars, last commit 2026-12-26, Apache-2.0; docs site live. Engine, merge and vector-index claims match official docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/ClickHouse/ClickHouse", "date": "2026-09-28", "description": "50,123 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/ClickHouse/ClickHouse", "date": "2026-12-27", "description": "51,786 stars and last commit 2026-12-26 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -126,4 +126,4 @@ The analytical and observability substrate for content/projects/evaluation/ entr
 - [MergeTree engine family reference](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (50,123 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (51,786 stars, last commit 2026-12-26, license Apache-2.0, verified via GitHub API on 2026-12-27)*

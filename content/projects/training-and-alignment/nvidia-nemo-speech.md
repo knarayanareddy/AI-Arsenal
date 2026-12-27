@@ -13,10 +13,10 @@ org_or_maintainer: "NVIDIA-NeMo"
 tags: [voice, training, inference]
 maturity: production
 cost_model: open-source
-github_stars: 18832
+github_stars: 18867
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: "2026-12-12"
+last_commit: "2026-12-24"
 docs_url: "https://docs.nvidia.com/nemo/speech/nightly/index.html"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [espnet, faster-whisper, speech-to-speech, whisper]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (18518), Apache-2.0 license, last commit 2026-09-24, Python as primary language and the topic list were API-verified. The .nemo archive format, model collections, chunk and stride streaming knobs, and the Triton service layout come from official docs and the repository README; hardware and upgrade-pain notes are engineering judgement, not measured here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 18,867 stars, last push 2026-12-24, Apache-2.0; docs resolve. The .nemo format, model collections and streaming knobs come from official docs/README; hardware notes are engineering judgement. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA-NeMo/Speech", "date": "2026-09-28", "description": "18,518 stars and last commit 2026-09-24 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA-NeMo/Speech", "date": "2026-12-27", "description": "18,867 stars and last commit 2026-12-24 on GitHub as of 2026-12-27 (GitHub)"}]
 featured: false
 status: active
 ---
@@ -115,4 +115,4 @@ This is the training-and-alignment phase entry for audio: it overlaps content/pr
 - [NeMo Framework GitHub repository](https://github.com/NVIDIA/NeMo)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (18,518 stars, last commit 2026-09-24, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (18,867 stars, last commit 2026-12-24, license Apache-2.0, verified via GitHub on 2026-12-27)*

@@ -21,7 +21,7 @@ protocol:
 leaderboards:
   - name: RewardBench leaderboard (Hugging Face)
     url: https://huggingface.co/spaces/allenai/reward-bench
-    last_checked: '2026-07-08'
+    last_checked: '2026-12-27'
 known_issues:
   - High RewardBench accuracy does not guarantee better downstream RLHF outcomes — it measures ranking, not policy improvement
   - The Chat-Hard and adversarial slices are where models differ; the overall average can look saturated
@@ -32,7 +32,7 @@ recommended_usage:
   - Read Chat-Hard, Safety, and Reasoning separately — the overall number hides the discriminative slices
   - 'Confirm with a downstream check: a better ranker should yield a better tuned policy on your data'
   - Watch for self-preference when the judge and the policy come from the same model family
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -40,10 +40,7 @@ related_benchmarks:
   - llm-as-a-judge
   - mt-bench
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the RewardBench paper (arXiv:2403.13787) and allenai/reward-bench repo + HF leaderboard; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: checked allenai/reward-bench repo, HF leaderboard Space, and arXiv:2403.13787 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags:
   - evaluation
   - alignment

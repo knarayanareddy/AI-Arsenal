@@ -3,7 +3,7 @@ id: "latent-space-podcast"
 title: "Latent Space (Podcast)"
 entry_type: community
 kind: creator
-url: "https://www.latent.space/podcast"
+url: "https://latent.space/podcasts/"
 topics:
   - llm-engineering
   - agents
@@ -13,8 +13,8 @@ audience:
   - founder
 access: public
 activity_level: very-active
-activity_evidence: "Weekly episode cadence confirmed: latest episode published 2026-06-29 (Databricks/Data + AI Summit episode), consistent with an established weekly release schedule (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "Weekly episode cadence confirmed via the podcast RSS feed: latest episode published 2026-12-26 (Daniel Balsam, Goodfire CTO), with prior episodes on 2026-12-24, 2026-12-21, 2026-12-18 and 2026-12-17 (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Subscribe via your podcast app of choice (feed available via Substack/api.substack.com); episodes typically feature named engineers/founders from labs and infra companies, not just the hosts"
@@ -26,9 +26,9 @@ cost: "free"
 related_communities:
   - "latent-space-newsletter"
   - "ai-engineer-worlds-fair"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Weekly cadence confirmed via a dated latest-episode check; corroborated by the newsletter's own first-party description of a weekly podcast cadence."
+enrichment_notes: "Refreshed 2026-12-27: podcast RSS feed checked; weekly episodes continue through 2026-12-26. URL updated to the canonical latent.space/podcasts/ page after the old /podcast path redirected there. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -55,7 +55,7 @@ Don't start here if you're new to AI engineering concepts -- episodes assume a w
 
 ## Activity & health
 
-Weekly episode cadence confirmed via a dated latest-episode check (2026-06-29, a Databricks-focused episode recorded around the Data + AI Summit), consistent with the show's established weekly release pattern (checked 2026-07-06).
+Weekly episode cadence confirmed via the podcast RSS feed: the latest episode was published 2026-12-26 (Daniel Balsam, Goodfire CTO), with prior episodes on 2026-12-24, 2026-12-21, 2026-12-18 and 2026-12-17, consistent with the show's established weekly release pattern (checked 2026-12-27).
 
 ## Safety & moderation
 
@@ -67,8 +67,8 @@ Paired with [Latent Space (Newsletter)](../newsletters/latent-space-newsletter.m
 
 ## Resources
 
-- [Latent Space Podcast](https://www.latent.space/podcast)
-- [Podcast RSS feed showing dated episodes](https://api.substack.com/feed/podcast/1084089.rss)
+- [Latent Space Podcast](https://latent.space/podcasts/)
+- [Podcast RSS feed showing dated episodes](https://podcast.latent.space/feed.xml)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

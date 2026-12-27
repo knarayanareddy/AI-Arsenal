@@ -16,7 +16,7 @@ repo_url: null
 demo_url: null
 added_date: "2026-06-14"
 added_by: "maintainer"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 status: "active"
 phase: "rag-systems"
 build_status: "tested"
@@ -41,7 +41,7 @@ related_tips:
   - "measure-retrieval-recall-before-answer-quality"
   - "log-raw-and-parsed-model-outputs"
 enrichment_status: "reviewed"
-enrichment_notes: "Loading/chunking/embedding/indexing/retrieval steps were executed end-to-end on the pinned tested_on versions and correctly ranked the relevant doc highest (0.63 vs 0.48). Gradio ChatInterface build was executed. The final LLM-generation call (Step 4) was NOT run against a live model here -- no API key/local model in the sandbox -- so treat that step as reviewed, not independently executed."
+enrichment_notes: "Loading/chunking/embedding/indexing/retrieval steps were executed end-to-end on the pinned tested_on versions and correctly ranked the relevant doc highest (0.63 vs 0.48). Gradio ChatInterface build was executed. The final LLM-generation call (Step 4) was NOT run against a live model here -- no API key/local model in the sandbox -- so treat that step as reviewed, not independently executed. Refreshed 2026-12-27: links checked live; no re-run. Source-based check; no hands-on run."
 ---
 
 ## What You're Building
@@ -214,4 +214,4 @@ Once this works, the natural next steps (in roughly the order most teams take th
 - Extends into: [Production RAG API](../rag-systems/intermediate-production-rag-api.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

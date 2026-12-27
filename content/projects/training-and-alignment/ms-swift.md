@@ -16,10 +16,10 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 16305
+github_stars: 16371
 github_stars_last_30d: 1554
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-26'
 docs_url: https://swift.readthedocs.io/en/latest/
 demo_url: null
 paper_url: null
@@ -51,16 +51,16 @@ integrates_with:
   - vllm
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (14,751), primary language, license, and last commit (2026-07-08) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 16,371 stars, last push 2026-12-26, Apache-2.0; docs resolve. Architecture and positioning claims are from official docs/README; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/modelscope/ms-swift
-    date: '2026-07-08'
-    description: 14,751 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 16,371 stars and last commit 2026-12-26 on GitHub as of 2026-12-27 (GitHub)
 featured: false
 status: active
 ---
@@ -116,4 +116,4 @@ This is the training-and-alignment entry for ms-swift in this phase, and the hon
 - [Documentation](https://swift.readthedocs.io/en/latest/)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; github_stars 14751 as of 2026-07-08; last commit 2026-07-08; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; github_stars 16371 as of 2026-12-27; last commit 2026-12-26; both verified via GitHub.*

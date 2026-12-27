@@ -24,7 +24,7 @@ protocol:
 leaderboards:
   - name: AlpacaEval leaderboard
     url: https://tatsu-lab.github.io/alpaca_eval/
-    last_checked: '2026-07-08'
+    last_checked: '2026-12-27'
 known_issues:
   - 'Judge-model bias: shares blind spots with the judge (style, formatting, self-preference)'
   - Length control corrects verbosity but not all stylistic gaming (headers, hedging, flattery)
@@ -35,7 +35,7 @@ recommended_usage:
   - Use for fast, cheap ranking of instruction-tuned/chat models during development
   - Confirm promising models on a human-preference benchmark (Chatbot Arena) before shipping claims
   - Fix judge and reference model versions across all compared runs
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -44,10 +44,7 @@ related_benchmarks:
   - arena-hard
   - llm-as-a-judge
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the length-controlled AlpacaEval paper (arXiv:2404.04475) and repo/leaderboard; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: checked tatsu-lab/alpaca_eval repo, AlpacaEval leaderboard, and arXiv:2404.04475 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags:
   - evaluation
   - llm

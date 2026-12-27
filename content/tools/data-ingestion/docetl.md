@@ -6,7 +6,7 @@ job:
   - orchestration
 description: Declarative map-reduce framework where each pipeline step is a natural-language operation with a typed output schema
 url: https://www.docetl.org
-cost_model: usage-based
+cost_model: open-source
 pricing_detail: MIT open source; free (you pay your own LLM provider costs). A hosted playground (DocWrangler) is available
 tags:
   - data
@@ -29,7 +29,7 @@ alternatives:
 integrates_with:
   - litellm
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -46,15 +46,15 @@ avoid_when:
   - You cannot call a hosted LLM, because the documented install sets a provider key and the optimisation story depends on comparing model outputs.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (3,880), MIT license, and last push (2026-06-26) verified via the GitHub API on 2026-07-08. Feature claims from official docs/paper; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (4,354 stars, MIT, last push 2026-12-18); docetl.org and llms-full.txt resolve (free; you pay LLM provider costs). Feature claims from official docs/paper; no hands-on run."
 verdict: watching
 verdict_rationale: Novel LLM-operator + optimizer approach to unstructured-data ETL from a strong research group; still alpha-stage for production use
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/ucbepic/docetl
-    date: '2026-07-08'
-    description: 3,880 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "4,354 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview
@@ -110,7 +110,7 @@ DocETL competes with a hand-written async pipeline plus a provider SDK, which is
 
 ## Limitations / When NOT to Use
 
-The optimiser is the tradeoff you are accepting: because it rewrites prompts, decomposes operations and swaps models underneath, a wrong answer is hard to trace to a specific prompt, and reproducibility between runs is weaker than a fixed script. Cost is real and the framework's promise is to reduce it, not eliminate it - a large corpus still means a large number of model calls, and the rate-limit declarations are an upper bound you set rather than a saving. The whole optimisation story depends on being able to compare model outputs, which means hosted inference and a provider key. Being a young project with a September 2026 commit, the API surface in the README may still move between minor versions.
+The optimiser is the tradeoff you are accepting: because it rewrites prompts, decomposes operations and swaps models underneath, a wrong answer is hard to trace to a specific prompt, and reproducibility between runs is weaker than a fixed script. Cost is real and the framework's promise is to reduce it, not eliminate it - a large corpus still means a large number of model calls, and the rate-limit declarations are an upper bound you set rather than a saving. The whole optimisation story depends on being able to compare model outputs, which means hosted inference and a provider key. Being a young project with a December 2026 commit, the API surface in the README may still move between minor versions.
 
 ## Integration Patterns
 

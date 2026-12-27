@@ -8,15 +8,15 @@ job:
 description: Managed platform to deploy and autoscale ML/LLM models in production, built on the open-source Truss packaging format with scale-to-zero
 url: https://www.baseten.co
 cost_model: usage-based
-pricing_detail: Usage-based GPU/compute billing; pay for active inference with autoscaling and scale-to-zero
+pricing_detail: "Usage-based GPU/compute billing; new workspaces receive one-time testing credits (amount not published); no ongoing free tier"
 tags:
   - inference
   - cloud
 maturity: production
 stack:
   - python
-free_tier: true
-free_tier_limits: Starter credits for evaluation; usage-based GPU billing thereafter
+free_tier: false
+free_tier_limits: null
 self_hostable: false
 open_source: false
 source_url: https://github.com/basetenlabs/truss
@@ -29,7 +29,7 @@ alternatives:
   - bentoml
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -43,7 +43,7 @@ avoid_when:
   - Your workload is a trivial prototype where a simpler hosted inference endpoint or a single always-on box is cheaper and simpler
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Truss (basetenlabs/truss) verified ~1.2k stars, MIT, last push 2026-07-08 via GitHub API. The Baseten platform itself is a closed managed service; performance/autoscaling behavior is vendor-described. Starter-credit amounts are directional.
+enrichment_notes: "Refreshed 2026-12-27: basetenlabs/truss 1,263 stars, MIT, last push 2026-12-23 via GitHub. Baseten billing docs state there is no separate free tier or perpetual plan; new workspaces receive one-time credits of unpublished size. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: A strong managed serving layer for teams that want production GPU autoscaling and scale-to-zero with code-defined deployments (Truss), without running their own inference infrastructure
 status: active
@@ -113,4 +113,4 @@ pip install truss baseten
 
 ## Buzz & Reception
 
-Baseten is an established name in managed model serving; its open Truss packaging format sits at ~1.2k stars (GitHub API, 2026-07-08) and is the portable, community-visible piece of an otherwise closed platform.
+Baseten is an established name in managed model serving; its open Truss packaging format sits at 1,263 stars (GitHub API, 2026-12-27) and is the portable, community-visible piece of an otherwise closed platform.

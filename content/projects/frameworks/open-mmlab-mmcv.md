@@ -13,10 +13,10 @@ org_or_maintainer: "open-mmlab"
 tags: [vision, pytorch]
 maturity: production
 cost_model: open-source
-github_stars: 6487
+github_stars: 6489
 github_stars_last_30d: 12
 trending_score: 16
-last_commit: "2026-09-28"
+last_commit: "2026-12-22"
 docs_url: "https://mmcv.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [detectron2, nvidia-dali]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (6475), Apache-2.0 license, last commit 2026-09-28, and primary language Python were read from the GitHub API; the topics array is empty upstream. The 2.x split to mmengine, the MMCV_WITH_OPS build flag, and the operator list come from the official README and hosted docs; no build or operator test was run here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 6,489 stars, and last push 2026-12-22 verified live. The 2.x split to mmengine, MMCV_WITH_OPS build flag, and operator list rechecked against README and docs; no build run. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/open-mmlab/mmcv", "date": "2026-09-28", "description": "6,475 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/open-mmlab/mmcv", "date": "2026-12-27", "description": "6,489 stars and last commit 2026-12-22 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -120,4 +120,4 @@ This is a framework-phase entry that sits underneath the OpenMMLab model entries
 - [OpenMMLab installation matrix for CUDA and torch versions](https://mmcv.readthedocs.io/en/latest/get_started/installation.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (6,475 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (6,489 stars, last commit 2026-12-22, license Apache-2.0, verified via GitHub on 2026-12-27)*

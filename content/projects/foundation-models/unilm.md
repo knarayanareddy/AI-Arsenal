@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 99
 trending_score: 23
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: unilm
@@ -39,8 +39,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 22256
-last_commit: '2026-09-21'
+github_stars: 22254
+last_commit: '2026-12-23'
 docs_url: https://github.com/microsoft/unilm
 phase: foundation-model
 domain:
@@ -61,10 +61,7 @@ best_for:
 avoid_if:
   - You want a single packaged product, since this is a research monorepo of many separate models
   - You need long-term maintenance guarantees for a specific sub-project
-enrichment_notes: |-
-  Repository, MIT license, and 2026-01-23 activity verified via the GitHub API on 2026-07-12. A monorepo; individual sub-projects vary in maintenance.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo microsoft/unilm verified (22,254 stars, last push 2026-12-23, MIT); README sub-project list re-read. Source-based check; no hands-on run."
 ---
 
 ## Overview

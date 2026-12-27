@@ -16,10 +16,10 @@ tags:
   - retrieval
 maturity: production
 cost_model: open-source
-github_stars: 15851
+github_stars: 16037
 github_stars_last_30d: 951
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-27'
 docs_url: https://docs.unstructured.io/
 demo_url: null
 paper_url: null
@@ -55,9 +55,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'production-proven requires third-party adoption evidence; only a RevOps/growth-marketing story was found (Reo.Dev customer story), not a genuine production-usage case study. Not claimed. Last reviewed: 2026-07-01.'
+enrichment_notes: 'Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 16,037 stars, last push 2026-12-27, Apache-2.0, active; docs return 200. production-proven still not claimed (no third-party production case study found). Source-based check; no hands-on run.'
 added_date: '2026-06-13'
-last_reviewed: '2026-07-01'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

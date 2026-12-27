@@ -13,10 +13,10 @@ org_or_maintainer: "2FastLabs"
 tags: [agents, routing, orchestration]
 maturity: beta
 cost_model: open-source
-github_stars: 7812
+github_stars: 7823
 github_stars_last_30d: 37
 trending_score: 18
-last_commit: "2026-11-11"
+last_commit: "2026-12-16"
 docs_url: "https://2fastlabs.github.io/agent-squad/"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [autogen, langgraph, openai-agents-sdk, langchain]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (7775), Apache-2.0 license, last commit 2026-09-23, Python as primary language and the topic list were API-verified. Orchestrator, router, agent handler, team agent, and the FastAPI and Lambda service layer come from the official docs and repo examples; cost, latency, and routing-fragility caveats are engineering judgement about multi-agent patterns, not measured here."
+enrichment_notes: "Refreshed 2026-12-27: repo 2FastLabs/agent-squad verified (7,823 stars, last push 2026-12-16, Apache-2.0); docs site resolves. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/2FastLabs/agent-squad", "date": "2026-09-28", "description": "7,775 stars and last commit 2026-09-23 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/2FastLabs/agent-squad", "date": "2026-12-27", "description": "7,823 stars and last commit 2026-12-16 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -134,4 +134,4 @@ This is the multi-agent entry in content/projects/frameworks, and the comparison
 - [Multi-agent team examples](https://2fastlabs.github.io/agent-squad/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (7,775 stars, last commit 2026-09-23, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (7,823 stars, last commit 2026-12-16, license Apache-2.0, verified via GitHub API on 2026-12-27)*

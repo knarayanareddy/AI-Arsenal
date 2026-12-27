@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 561
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: hunyuanvideo
@@ -40,7 +40,7 @@ tags:
   - inference
 maturity: beta
 cost_model: open-source
-github_stars: 12891
+github_stars: 12990
 last_commit: '2026-10-08'
 docs_url: https://aivideo.hunyuan.tencent.com
 phase: foundation-model
@@ -50,7 +50,6 @@ relation_to_stack:
   - deploy-as-is
   - study-and-reference
 health_signals:
-  - actively-maintained
   - org-backed
 ecosystem_role:
   - A large diffusion-transformer video model targeting high-fidelity text-to-video generation you can self-host.
@@ -60,10 +59,7 @@ best_for:
 avoid_if:
   - You need fast generation on a single modest GPU, where lighter models like LTX-Video fit better
   - You cannot verify the model's non-standard license terms for your use case
-enrichment_notes: |-
-  Repository and 2026-06-29 activity verified via the GitHub API on 2026-07-12. License is NOASSERTION (custom Tencent terms); verify before use. Very GPU-heavy.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo and project site verified (12,990 stars, last push 2026-10-08, license metadata NOASSERTION/custom Tencent terms); GPU requirements unchanged. Source-based check; no hands-on run."
 ---
 
 ## Overview

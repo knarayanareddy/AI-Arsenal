@@ -26,7 +26,7 @@ github_url: https://github.com/DeusData/codebase-memory-mcp
 alternatives: []
 integrates_with: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -41,15 +41,15 @@ avoid_when:
   - Your language isn't covered by its tree-sitter grammars — verify language support before adopting
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (27.8k), MIT license, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-07; on GitHub weekly and monthly trending. Architecture (tree-sitter AST parsing into a SQLite-backed graph, Cypher-style queries) from the project's own documentation; latency claims not independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: verified DeusData/codebase-memory-mcp live (50.4k stars, last push 2026-12-26, MIT) and docs site. Architecture claims from project docs; latency claims not benchmarked here. No hands-on run."
 verdict: use-with-caution
 verdict_rationale: Fast-growing and genuinely useful mechanism (persistent structural code index for agents), but young — verify index freshness behavior and language coverage on your repos
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=monthly
-    date: '2026-07-07'
-    description: On GitHub weekly and monthly trending; 27.8k stars
+    date: '2026-12-27'
+    description: 50,396 stars and 4,194 forks on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 > **TL;DR:** Codebase Memory MCP, for the memory-management job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.
@@ -111,4 +111,4 @@ An indexing pass parses the repo with tree-sitter grammars and writes symbols, f
 
 ## Buzz & Reception
 
-On GitHub weekly and monthly trending with 27.8k stars as of 2026-07-07; rapid adoption across the MCP coding-agent ecosystem since its 2026-02 launch.
+50,396 stars and 4,194 forks on GitHub as of 2026-12-27 (verified via the GitHub API) on a repository created in early 2026; rapid adoption across the MCP coding-agent ecosystem since its launch.

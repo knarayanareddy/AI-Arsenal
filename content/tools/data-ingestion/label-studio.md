@@ -6,12 +6,12 @@ job: [data-labeling]
 description: "Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling"
 url: "https://labelstud.io"
 cost_model: freemium
-pricing_detail: Open-source Community edition self-hosted; paid Starter Cloud and Enterprise editions add SSO, cloud storage and analytics
+pricing_detail: "Community edition self-hosted free; Starter Cloud from $99/month; Enterprise custom (adds SSO, cloud storage, analytics and support)"
 tags: [data, cloud, self-hosted]
 maturity: production
 stack: [python]
 free_tier: true
-free_tier_limits: The self-hosted Community edition is free with no seat limit; the hosted Starter Cloud trial is time-limited
+free_tier_limits: "The self-hosted Community edition is free with no seat limit; Starter Cloud from $99/month with a free trial"
 self_hostable: true
 open_source: true
 source_url: "https://github.com/HumanSignal/label-studio"
@@ -20,7 +20,7 @@ github_url: "https://github.com/HumanSignal/label-studio"
 alternatives: [argilla, prodigy, scale-ai]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -37,7 +37,7 @@ verdict: recommended
 verdict_rationale: The default self-hosted annotation platform when you need multi-modal coverage and template flexibility more than a polished single-modality workflow
 status: active
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: HumanSignal/label-studio 28,544 stars, 959 open issues, Apache-2.0, last push 2026-10-23. README confirms Docker image heartexlabs/label-studio on :8080, docker-compose with Nginx + PostgreSQL, MinIO profile, pip install, and the Community/Starter Cloud/Enterprise editions split."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (28,928 stars, 929 open issues, Apache-2.0, last push 2026-12-25); HumanSignal pricing checked (Community free; Starter Cloud from $99/mo). Source-based check; no hands-on run."
 ---
 
 > **TL;DR:** A self-hosted annotation web app where the labelling interface is a configuration file, not code — flexible enough to cover text, image, audio, video and time series, and deliberately not a workforce.
@@ -121,7 +121,7 @@ For anything shared, switch to the compose stack (`docker-compose up` gives Labe
 - ML backend integration is documented and language-agnostic — any service that returns predictions in the right JSON shape participates.
 - Import/export converters cover the formats trainers actually consume, so the handoff to `ultralytics-yolo`, spaCy or a fine-tuning stack is not bespoke code.
 - The SDK and webhooks make it automatable; a pipeline can create projects, load tasks and react to new annotations without a human clicking.
-- Nine hundred open issues against a project with a commercial entity behind it means the community edition is not abandoned, which is the usual failure mode for open annotation tools.
+- More than nine hundred open issues against a project with a commercial entity behind it means the community edition is not abandoned, which is the usual failure mode for open annotation tools.
 
 ## Limitations / When NOT to Use
 
@@ -130,7 +130,7 @@ For anything shared, switch to the compose stack (`docker-compose up` gives Labe
 - **Performance degrades on large projects without care.** SQLite and in-app media storage are fine for thousands of tasks and painful for millions; the storage decision is architectural and ideally made before ingestion.
 - **The XML configuration is a learning curve and a lock-in.** Complex interfaces become long XML documents that only this application understands, and porting them elsewhere means rebuilding the interface.
 - **Active learning is a pattern, not a feature.** The pre-annotation loop is something you build on top of the ML backend interface; the scheduling and uncertainty sampling are yours.
-- **959 open issues.** The Community edition moves slower than the commercial product, and an awkward bug can persist for releases.
+- **929 open issues.** The Community edition moves slower than the commercial product, and an awkward bug can persist for releases.
 - **Not a data-curation library.** If you want deduplication, label-error detection and dataset slicing programmatically, `cleanlab`-style tooling or a dataframe is the right tool, not a web application.
 
 ## Integration Patterns
@@ -157,4 +157,4 @@ For anything shared, switch to the compose stack (`docker-compose up` gives Labe
 - Practitioners consistently report the same two friction points — the XML configuration learning curve and the jump from Community to paid editions when storage or SSO is needed.
 
 ---
-*Last reviewed: 2026-10-25 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

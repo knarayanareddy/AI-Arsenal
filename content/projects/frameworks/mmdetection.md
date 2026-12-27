@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 61
 trending_score: 20
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: watching
 id: mmdetection
@@ -41,7 +41,7 @@ tags:
   - inference
 maturity: production
 cost_model: open-source
-github_stars: 33066
+github_stars: 33071
 last_commit: '2024-08-21'
 docs_url: https://mmdetection.readthedocs.io
 phase: framework
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - You need open-vocabulary or promptable detection, where Grounding DINO and SAM fit better
   - You want a lightweight single-model dependency rather than a large framework
-enrichment_notes: Repository, Apache-2.0 license, and 2024-08-21 activity verified via the GitHub API on 2026-07-12. A canonical detection framework; upstream cadence slowed after 2024. Dormancy re-checked 2026-10-24, when the GitHub API reported 33005 stars and last push 2024-08-21; claims in the entry re-read against the repository.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 33,071 stars, and last push 2024-08-21 verified live; upstream remains dormant. Detection model zoo and closed-set scope rechecked. Source-based check; no hands-on run."
 ---
 
 ## Overview

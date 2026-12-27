@@ -16,7 +16,7 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 12416
+github_stars: 12442
 github_stars_last_30d: 503
 trending_score: 55
 last_commit: '2026-10-27'
@@ -53,16 +53,16 @@ integrates_with:
   - qdrant
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (11.9k), MIT, last push 2026-04-22 verified via the GitHub API on 2026-07-08. Paper is the BGE-M3 report (arXiv:2402.03216). "Default self-hosted choice" reflects sustained HF download rankings for bge-m3/bge-reranker; not re-benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 12,442 stars, last push 2026-10-27, MIT, active; BGE-M3 paper URL (arXiv:2402.03216) returns 200. 'Default self-hosted choice' reflects HF download rankings; not re-benchmarked here. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/FlagOpen/FlagEmbedding
-    date: '2026-07-08'
-    description: 11.9k stars; BAAI's BGE embedding/reranker family repo
+    date: '2026-12-27'
+    description: 12,442 stars and last push 2026-10-27 on GitHub as of 2026-12-27 (ungh.cc/GitHub)
 featured: false
 status: active
 ---

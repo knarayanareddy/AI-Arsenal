@@ -12,10 +12,10 @@ primary_language: Python
 tags: [data, tool-use, self-hosted]
 maturity: production
 cost_model: self-hostable
-github_stars: 64341
+github_stars: 64832
 github_stars_last_30d: 1743
 trending_score: 55
-last_commit: "2026-12-06"
+last_commit: "2026-12-26"
 docs_url: "https://trendradar.sandev.cc/zh/"
 demo_url: null
 phase: data-and-retrieval
@@ -38,9 +38,9 @@ alternatives: [n8n]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 62598, GPL-3.0, Python, last commit 2026-09-13, topics, homepage. From README: v6.10.0, MCP v4.1.0, RSS v4.5.0, AI push v5.0.0, multilingual v5.2.0, screening v6.5.0, push channels, GitHub Actions and Docker deployment, wantcat images. Source list unverified."
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 64,832 stars, last push 2026-12-26, GPL-3.0, active; docs site, Docker Hub image and README feature list (MCP, RSS, AI push, screening, channels) return 200. Source list not re-verified. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 101
 trending_score: 23
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: oumi
@@ -42,8 +42,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 9443
-last_commit: '2026-12-12'
+github_stars: 9456
+last_commit: '2026-12-24'
 docs_url: https://oumi.ai/docs
 phase: training-and-alignment
 domain:
@@ -63,10 +63,7 @@ best_for:
 avoid_if:
   - You only need a single narrow step (e.g. just eval), where a focused tool is lighter
   - You want a no-code GUI rather than a config-and-code platform
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-11 activity verified via the GitHub API on 2026-07-12. Young but active; breadth means depth varies by step.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 9,456 stars, last push 2026-12-24, Apache-2.0; docs redirect resolves. Young but active; breadth means depth varies by step. Source-based check; no hands-on run."
 ---
 
 ## Overview

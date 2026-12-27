@@ -7,7 +7,7 @@ job:
 description: Python SDK plus AgentOS runtime for building, serving and operating self-hosted agent platforms
 url: https://agno.com
 cost_model: open-source
-pricing_detail: MPL-2.0 open source; free self-hosted runtime (AgentOS), commercial control-plane options
+pricing_detail: Apache-2.0 open source; free self-hosted runtime (AgentOS); commercial control plane from $150/month
 tags:
   - agents
   - security
@@ -16,7 +16,7 @@ maturity: production
 stack:
   - python
 free_tier: true
-free_tier_limits: Open-source software; no imposed usage limits
+free_tier_limits: Open-source runtime is free at any scale; commercial control plane costs from $150/month
 self_hostable: true
 open_source: true
 source_url: https://github.com/agno-agi/agno
@@ -27,7 +27,7 @@ alternatives:
   - letta
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -44,15 +44,15 @@ avoid_when:
   - You must avoid the Database and never run Postgres, since the starter templates persist sessions, memory, knowledge and traces in your own SQL database.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (41,053), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: agno-agi/agno verified (43,625 stars, Apache-2.0 per LICENSE, last push 2026-12-26); agno.com and docs.agno.com resolve; control plane listed at $150/month. Feature claims from official docs. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Fast-growing full-stack agent framework with strong performance claims; API surface still evolving quickly
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/agno-agi/agno
-    date: '2026-07-08'
-    description: 41,053 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 43,625 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -96,7 +96,7 @@ Agno competes with LangGraph and CrewAI in the agent-framework column, but its c
 
 ## Limitations / When NOT to Use
 
-The dependency floor is real: Postgres is required for the documented starter stack, and the runtime carries 50+ endpoints whose surface you inherit whether you need them or not. Integration count is a claim, not a quality signal — 100+ toolkits means many thin wrappers you will still have to read before trusting an action. Approval and multi-tenancy are platform features you configure, not guarantees; RBAC mistakes remain your responsibility, and there is no independent audit of the security posture in the README. Context providers pull live external data, so token cost per turn varies with whatever Slack or Drive content happens to be large.
+The dependency floor is real: Postgres is required for the documented starter stack, and the runtime carries 50+ endpoints whose surface you inherit whether you need them or not. Integration count is a claim, not a quality signal — 100+ toolkits means many thin wrappers you will still have to read before trusting an action. Approval and multi-tenancy are platform features you configure, not guarantees; RBAC mistakes remain your responsibility, and there is no independent audit of the security posture in the README. Context providers pull live external data, so token cost per turn varies with whatever Slack or Drive content happens to be large. The control plane is a separate commercial option (from $150/month); the runtime itself is free and open source.
 
 ## Integration Patterns
 

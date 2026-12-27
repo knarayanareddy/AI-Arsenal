@@ -30,7 +30,7 @@ integrates_with:
   - bentoml
   - vllm
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -45,15 +45,15 @@ avoid_when:
   - Local laptop experimentation without GPUs; Ollama's quantized-first workflow fits better
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (12,386), license, and last push (2026-06-29) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: bentoml/OpenLLM 12,638 stars, Apache-2.0, last push 2026-12-21; README quickstart uses openllm hello while openllm serve <model> stays documented. Source-based check; no hands-on run."
 verdict: solid-choice
 verdict_rationale: A clean convenience layer over vLLM for teams in the Bento ecosystem; direct engine use wins for maximum control
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/bentoml/OpenLLM
-    date: '2026-07-08'
-    description: 12,386 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 12,638 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -76,10 +76,12 @@ OpenLLM maintains a repo of model recipes (engine config, quantization, prompts)
 
 ## Getting Started
 
-Install the Python package and its runtime dependencies first, then make one call to confirm the credentials, network path and configuration are reachable before wiring OpenLLM into anything else. The command below runs against the `production-serving` job and returns a result you can inspect directly.
+Install the Python package, then run the interactive quickstart or serve a specific model directly. The README now opens with `openllm hello`; `openllm serve` remains the documented path for a named model such as `llama3.2:1b`.
 
 ```bash
 pip install openllm
+openllm hello
+# or serve a specific model:
 openllm serve llama3.2:1b
 ```
 
@@ -120,7 +122,7 @@ Follow the official documentation at https://github.com/bentoml/OpenLLM#readme f
 
 ## Buzz & Reception
 
-- 12,386 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 12,638 stars on GitHub as of 2026-12-27 (verified via the GitHub API).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

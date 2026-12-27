@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 2892
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: fish-speech
@@ -41,7 +41,7 @@ tags:
   - streaming
 maturity: beta
 cost_model: open-source
-github_stars: 34126
+github_stars: 34368
 last_commit: '2026-12-07'
 docs_url: https://speech.fish.audio
 phase: foundation-model
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - You cannot resolve non-standard licensing; the repository license is reported as NOASSERTION and must be verified before commercial use
   - You need a stable, unchanging API, since the model line iterates quickly across versions
-enrichment_notes: Repository and 2026-06-09 activity verified via the GitHub API on 2026-07-12. License metadata is NOASSERTION (custom terms); confirm licensing and any model-weight terms before adoption.
+enrichment_notes: "Refreshed 2026-12-27: repo and docs (speech.fish.audio) verified (34,368 stars, last push 2026-12-07, license metadata NOASSERTION/custom terms); README architecture claims match. Source-based check; no hands-on run."
 ---
 
 ## Overview

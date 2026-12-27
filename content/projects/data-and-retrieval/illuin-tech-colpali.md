@@ -13,11 +13,11 @@ org_or_maintainer: "illuin-tech"
 tags: [retrieval, rag]
 maturity: production
 cost_model: open-source
-github_stars: 2867
+github_stars: 2872
 github_stars_last_30d: 49
 trending_score: 19
 last_commit: "2026-09-21"
-docs_url: "https://docs.colpali.ai"
+docs_url: "https://github.com/illuin-tech/colpali#readme"
 demo_url: null
 paper_url: null
 paper_id: null
@@ -41,9 +41,9 @@ alternatives: [stanford-futuredata-colbert]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (2818), MIT license, last commit 2026-09-21, primary language Python, and all six topics were read from the GitHub API. Per-patch embeddings, MaxSim scoring, the ColQwen2 and ColSmol variants, and page-proxy indexing come from the official README and docs; no checkpoint was downloaded and no page was indexed here."
+enrichment_notes: "Refreshed 2026-12-27: illuin-tech/colpali verified on GitHub (2,872 stars, last push 2026-09-21, MIT). docs.colpali.ai no longer resolves, so docs_url now points to the repo README, which notes Sentence Transformers v6 multi-vector support replaces colpali-engine. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/illuin-tech/colpali", "date": "2026-09-28", "description": "2,818 stars and last commit 2026-09-21 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -133,9 +133,9 @@ This is a data-and-retrieval phase entry in the advanced-RAG subcategory, and it
 ## Resources
 
 - [ColPali GitHub repository](https://github.com/illuin-tech/colpali)
-- [ColPali documentation](https://docs.colpali.ai)
+- [Sentence Transformers multi-vector guide](https://www.sbert.net/docs/multi_vector_encoder/usage/usage.html)
 - [ViDoRe model collection on Hugging Face](https://huggingface.co/vidore)
     
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (2,818 stars, last commit 2026-09-21, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (2,872 stars, last commit 2026-09-21, license MIT, verified via GitHub API on 2026-12-27)*

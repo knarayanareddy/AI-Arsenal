@@ -16,10 +16,10 @@ tags:
   - inference
 maturity: production
 cost_model: open-source
-github_stars: 50835
+github_stars: 51156
 github_stars_last_30d: 3420
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: "2026-12-26"
 docs_url: https://localai.io
 demo_url: null
 paper_url: null
@@ -51,16 +51,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: localai-tool
 enrichment_status: reviewed
-enrichment_notes: Stars (47.4k), MIT, Go, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. Multi-modality endpoint coverage per official docs; throughput comparisons are qualitative positioning, not benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: mudler/LocalAI verified via ungh.cc and GitHub (51,156 stars, last push 2026-12-26, MIT); localai.io resolves. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/mudler/LocalAI
     date: '2026-07-08'
-    description: 47.4k stars, MIT, active daily development
+    description: 51,156 stars, MIT, active daily development
 featured: false
 status: active
 ---

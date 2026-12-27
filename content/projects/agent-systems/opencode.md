@@ -17,10 +17,10 @@ tags:
   - streaming
 maturity: production
 cost_model: open-source
-github_stars: 232645
+github_stars: 236615
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: '2026-12-12'
+last_commit: '2026-12-26'
 docs_url: https://github.com/anomalyco/opencode#readme
 demo_url: null
 paper_url: null
@@ -54,9 +54,9 @@ integrates_with:
   - mcp-servers
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (203,399), forks (26,532), licence (MIT), primary language (TypeScript), and last commit (2026-09-03) verified via the GitHub API on 2026-09-03. The canonical repository resolves to anomalyco/opencode; earlier references to sst/opencode redirect there after the project moved organisations. Architecture claims derive from the README and repository layout, not hands-on verification.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (236,615 stars, MIT, TypeScript, last push 2026-12-26); canonical repo anomalyco/opencode. Architecture claims from README and repository layout; not hands-on verified."
 added_date: '2026-09-03'
-last_reviewed: '2026-09-03'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -122,4 +122,4 @@ Catalogued as an agent-system because it is a deployable, self-contained runtime
 - [README](https://github.com/anomalyco/opencode#readme)
 
 ---
-*Checked 2026-09-03 via the GitHub API by @maintainer — enrichment_status: draft. 203,399 stars, 26,532 forks, MIT, TypeScript, last commit 2026-09-03.*
+*Checked 2026-12-27 via the GitHub API by @maintainer — enrichment_status: reviewed. 236,615 stars, MIT, TypeScript, last commit 2026-12-26.*

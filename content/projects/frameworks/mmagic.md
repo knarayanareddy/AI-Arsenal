@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 10
 trending_score: 16
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: watching
 id: mmagic
@@ -40,7 +40,7 @@ tags:
   - inference
 maturity: beta
 cost_model: open-source
-github_stars: 7486
+github_stars: 7491
 last_commit: '2024-08-06'
 docs_url: https://mmagic.readthedocs.io/en/latest/
 phase: framework
@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - You only need mainstream diffusion inference, where the Diffusers library is more current and convenient
   - You want an actively evolving project, since upstream cadence slowed after 2024
-enrichment_notes: Repository, Apache-2.0 license, and 2024-08-06 activity verified via the GitHub API on 2026-07-12. Broad but upstream cadence slowed; treat as a reference toolbox. Dormancy re-checked 2026-10-24, when the GitHub API reported 7476 stars and last push 2024-08-06; claims in the entry re-read against the repository.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 7,491 stars, and last push 2024-08-06 verified live; upstream remains dormant. Broad toolbox caveat rechecked. Source-based check; no hands-on run."
 ---
 
 ## Overview

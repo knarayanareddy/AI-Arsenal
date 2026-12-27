@@ -7,7 +7,7 @@ job:
 description: Lightning-fast open-source search engine with built-in hybrid keyword+vector search and typo tolerance
 url: https://www.meilisearch.com
 cost_model: freemium
-pricing_detail: MIT open source self-hosted; Meilisearch Cloud from ~$30/mo
+pricing_detail: "MIT open source self-hosted; Meilisearch Cloud from $20/month with a 14-day free trial"
 tags:
   - retrieval
   - rag
@@ -16,7 +16,7 @@ maturity: production
 stack:
   - rust
 free_tier: true
-free_tier_limits: Self-hosted free; cloud trial available
+free_tier_limits: "Self-hosted free; Cloud 14-day free trial from $20/month"
 self_hostable: true
 open_source: true
 source_url: https://github.com/meilisearch/meilisearch
@@ -29,7 +29,7 @@ integrates_with:
   - langchain
   - llamaindex
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -44,15 +44,15 @@ avoid_when:
   - Log analytics/aggregation workloads; that's Elasticsearch/OpenSearch territory
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (58,458), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (60,336 stars, last push 2026-12-23); meilisearch.com pricing checked (Cloud from $20/mo, 14-day trial; self-hosted free). Feature claims from official docs; no hands-on run."
 verdict: recommended
 verdict_rationale: The best developer-experience search engine at its scale; hybrid search makes it a legitimate RAG retrieval layer
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/meilisearch/meilisearch
-    date: '2026-07-08'
-    description: 58,458 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "60,336 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview
@@ -113,7 +113,7 @@ curl -L https://install.meilisearch.com | sh && ./meilisearch
 
 ## Buzz & Reception
 
-- 58,458 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 60,336 stars on GitHub as of 2026-12-27 (verified via GitHub).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; verified on GitHub.*

@@ -53,7 +53,7 @@ decision_tree: |
       Validated -->|"Yes, real users and traffic"| ProdRAG["Graduate to the Production RAG Stack"]
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Lean MVP Stack"
@@ -78,7 +78,7 @@ common_mistakes:
   - "Treating the lean stack's component choices as permanent architecture decisions rather than deliberately swappable placeholders — the whole point of choosing Gradio/Chroma/a simple host is that each is easy to replace once real requirements emerge."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -149,4 +149,4 @@ Directly precedes [Production RAG Stack](./production-rag.md) as the natural gra
 - [Railway](../../tools/serving-and-deployment/railway.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

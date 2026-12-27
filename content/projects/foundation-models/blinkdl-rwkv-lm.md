@@ -13,10 +13,10 @@ org_or_maintainer: "BlinkDL"
 tags: [attention, llm]
 maturity: beta
 cost_model: open-source
-github_stars: 14806
+github_stars: 14819
 github_stars_last_30d: 77
 trending_score: 21
-last_commit: "2026-11-04"
+last_commit: "2026-12-25"
 docs_url: null
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [llama-3, llama-cpp, mistral-models, ollama]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (14729), Apache-2.0, last commit 2026-09-21, Python, and the topic list were API-verified; no homepage field. The RWKV-7 delta-rule update, parallel training formulation, infctx trainer, and no-KV-cache decoding come from the official README and repo code. Benchmark-gap statements are read from published comparisons, not reproduced here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 14,819 stars, last push 2026-12-25, Apache-2.0, active. RWKV-7 Goose delta-rule update, parallel training and no-KV-cache decoding re-read from README/repo code. Benchmark-gap statements from published comparisons, not reproduced here. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/BlinkDL/RWKV-LM", "date": "2026-09-28", "description": "14,729 stars and last commit 2026-09-21 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/BlinkDL/RWKV-LM", "date": "2026-12-27", "description": "14,819 stars and last commit 2026-12-25 on GitHub as of 2026-12-27 (ungh.cc/GitHub)"}]
 featured: false
 status: active
 ---
@@ -121,4 +121,4 @@ This is the foundation-model entry that answers the same question llama-3, qwen,
 - [RWKV Hugging Face organisation](https://huggingface.co/blinkdl)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (14,729 stars, last commit 2026-09-21, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (14,819 stars, last commit 2026-12-25, license Apache-2.0, verified via GitHub on 2026-12-27)*

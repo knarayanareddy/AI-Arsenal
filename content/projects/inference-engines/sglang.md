@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, batching, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 39750
+github_stars: 40235
 github_stars_last_30d: 10783
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://docs.sglang.ai/"
 demo_url: null
 paper_url: null
@@ -45,9 +45,9 @@ alternatives: [vllm]
 integrates_with: []
 corresponding_tool_entry: sglang-tool
 enrichment_status: reviewed
-enrichment_notes: 2026 independent benchmark comparisons (buildmvpfast.com, techsy.io) confirm SGLang shows measurable throughput and latency advantages over vLLM in specific scenarios (smaller models, structured output, prefix-heavy workloads), giving concrete third-party technical evidence beyond the project's own claims.
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 40,235 stars, Apache-2.0, last push 2026-12-27. Independent 2026 benchmarks (buildmvpfast.com, techsy.io) cited for throughput/latency vs vLLM; source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

@@ -12,7 +12,7 @@ primary_language: Python
 tags: [agents, data, research, inference]
 maturity: beta
 cost_model: open-source
-github_stars: 3402
+github_stars: 3406
 github_stars_last_30d: 12
 trending_score: 16
 last_commit: "2026-08-16"
@@ -38,9 +38,9 @@ alternatives: [crewai, dify, langchain, flowise]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (Apache-2.0), last commit, primary language, topics, issue count and creation date came from the GitHub API. Feature list, MODEL_CONFIGS format, install commands, port numbers and integration names are read from the official README; the stack was not deployed here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (3,406 stars, Apache-2.0, last push 2026-08-16). Feature list, MODEL_CONFIGS format, install commands and integration names read from the official README; stack not deployed."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

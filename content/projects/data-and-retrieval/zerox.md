@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 0
 trending_score: 15
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: watching
 id: zerox
@@ -40,7 +40,7 @@ tags:
   - data
 maturity: beta
 cost_model: open-source
-github_stars: 12247
+github_stars: 12252
 last_commit: '2025-05-20'
 docs_url: https://github.com/getomni-ai/zerox
 phase: data-and-retrieval
@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - You need cheap, offline, high-volume OCR, since per-page vision-LLM calls cost tokens and add latency
   - You require deterministic output, as generative extraction can vary run to run
-enrichment_notes: 'Repository, MIT license and activity checked via the GitHub API on 2026-10-24: 12249 stars, 91 open issues, not archived, last push 2025-05-20. docs_url moved off getomni.ai, which now redirects to monumint.com; status set to watching and the vendor link replaced with the README.'
+enrichment_notes: 'Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 12,252 stars, last push 2025-05-20, MIT, not archived. Still dormant; status watching. docs point to the repo README because getomni.ai redirects to a different product. Source-based check; no hands-on run.'
 ---
 
 ## Overview
@@ -93,7 +93,7 @@ Handles complex layouts and tables well, model-agnostic across vision providers,
 
 ## Limitations
 
-Per-page vision-LLM calls incur token cost and latency, output is nondeterministic and can hallucinate, quality tracks the chosen model, and it is unsuitable for very high-volume or strictly offline workloads without a local model. Maintenance is the larger constraint: 91 issues are open and the last push was 2025-05-20, so provider API changes after that date are unhandled upstream and you would carry the fixes yourself.
+Per-page vision-LLM calls incur token cost and latency, output is nondeterministic and can hallucinate, quality tracks the chosen model, and it is unsuitable for very high-volume or strictly offline workloads without a local model. Maintenance is the larger constraint: an open-issue backlog and the last push was 2025-05-20, so provider API changes after that date are unhandled upstream and you would carry the fixes yourself.
 
 ## Relation to the Arsenal
 

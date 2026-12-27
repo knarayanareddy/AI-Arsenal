@@ -13,10 +13,10 @@ org_or_maintainer: "jingyaogong"
 tags: [llm, pytorch, fine-tuning]
 maturity: beta
 cost_model: open-source
-github_stars: 76708
+github_stars: 77907
 github_stars_last_30d: 13898
 trending_score: 55
-last_commit: "2026-11-26"
+last_commit: "2026-12-17"
 docs_url: "https://jingyaogong.github.io/minimind"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [huggingface-transformers, litgpt, hiyouga-llamafactory, karpathy-
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 62810 stars, Apache-2.0 license, Python primary language, last commit 2026-09-22, only 2 GitHub topics. Architecture details (RMSNorm, RoPE, GQA, SwiGLU, MoE and distillation scripts) come from the repository README and code layout; the two-hour 64M training claim is the project's own README figure and was not reproduced."
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 77,907 stars, last push 2026-12-17, Apache-2.0; docs site resolves. Architecture details and the two-hour 64M training claim come from the README and were not reproduced."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/jingyaogong/minimind", "date": "2026-09-28", "description": "62,810 stars and last commit 2026-09-22 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/jingyaogong/minimind", "date": "2026-12-27", "description": "77,907 stars and last commit 2026-12-17 on GitHub as of 2026-12-27 (GitHub)"}]
 featured: false
 status: active
 ---
@@ -108,4 +108,4 @@ The teaching counterpart to the production fine-tuning workbench in content/proj
 - [nanoGPT, the comparable minimal codebase](https://github.com/karpathy/nanoGPT)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (62,810 stars, last commit 2026-09-22, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (77,907 stars, last commit 2026-12-17, license Apache-2.0, verified via GitHub on 2026-12-27)*

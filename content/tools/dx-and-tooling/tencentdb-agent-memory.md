@@ -4,7 +4,7 @@ name: TencentDB Agent Memory
 type: tool
 job:
   - memory-management
-description: Fully local long-term memory for AI agents combining symbolic short-term compression with a layered (persona/scene) long-term store
+description: Fully local agent memory hub combining symbolic short-term compression with a layered long-term store and shared skill, wiki and code-graph assets
 url: https://github.com/TencentCloud/TencentDB-Agent-Memory
 cost_model: open-source
 pricing_detail: Free and open source; runs fully locally
@@ -25,7 +25,7 @@ alternatives:
   - openclaw
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -40,15 +40,15 @@ avoid_when:
   - You need a battle-tested, harness-agnostic memory API — its headline benchmarks and deepest integration target one specific harness (OpenClaw); portability elsewhere is less proven
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (7.4k) and last push (2026-06-26) verified via the GitHub API on 2026-07-08; on GitHub daily trending same day. GitHub reports license NOASSERTION despite the README's MIT badge — verify before adopting. Benchmark numbers (−61% tokens, PersonaMem 48%→76%) are self-reported with OpenClaw, not reproduced here.
+enrichment_notes: "Refreshed 2026-12-27: TencentCloud/TencentDB-Agent-Memory verified (31,698 stars, last push 2026-12-27); README still claims −61% tokens and PersonaMem 48%→76% with OpenClaw; GitHub still reports NOASSERTION vs README MIT badge. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: The two-mechanism design (symbolic tool-log compression plus layered persona/scene memory) is a genuine alternative to flat vector memory, but evidence is self-reported and harness-specific
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=daily
-    date: '2026-07-08'
-    description: On GitHub daily trending; 7.4k stars
+    date: '2026-12-27'
+    description: 31.7k stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 > **TL;DR:** Tencent's fully local agent memory with two distinct mechanisms: symbolic short-term memory that condenses heavy tool logs into compact structured symbols (cutting tokens), and layered long-term memory that distills conversations into structured personas and scenes instead of flat vector piles. Self-reported: −61% tokens, PersonaMem 48%→76% with OpenClaw. Watch-status: promising design, self-reported evidence.
@@ -88,7 +88,8 @@ npm install @tencentdb-agent-memory/memory-tencentdb
 ## Strengths
 
 - Attacks tool-log bloat, the dominant context cost in tool-heavy agents, with structured compression rather than truncation
-- Org-backed (Tencent Cloud) and fully local — no memory-as-a-service dependency (7.4k stars as of 2026-07-08)
+- Org-backed (Tencent Cloud) and fully local — no memory-as-a-service dependency (31.7k stars as of 2026-12-27)
+- Current README frames the hub as four reusable assets — Chat Memory, Skill, LLM-Wiki and Code-Graph — shared across agents and frameworks
 
 ## Limitations / When NOT to Use
 
@@ -107,4 +108,4 @@ npm install @tencentdb-agent-memory/memory-tencentdb
 
 ## Buzz & Reception
 
-On GitHub daily trending with 7.4k stars as of 2026-07-08, three months after its April 2026 creation — one of several org-backed entries in the fast-moving agent-memory category this year.
+31.7k stars on GitHub as of 2026-12-27 — one of several org-backed entries in the fast-moving agent-memory category this year.

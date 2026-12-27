@@ -17,10 +17,10 @@ tags:
   - local
 maturity: production
 cost_model: open-source
-github_stars: 33972
+github_stars: 34213
 github_stars_last_30d: 2837
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: "2026-12-27"
 docs_url: https://www.cognee.ai
 demo_url: null
 paper_url: null
@@ -52,16 +52,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (27,350), primary language, license, and last commit (2026-07-08) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 34,213 stars, last commit 2026-12-27, Apache-2.0; docs site live. Graph-memory claims from official docs/README. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/topoteretes/cognee
-    date: '2026-07-08'
-    description: 27,350 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 34,213 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: active
 ---
@@ -110,7 +110,7 @@ The add, cognify, search sequence is the documented local flow, and it needs no 
 
 ## Limitations
 
-The zero-cost default is also the quality ceiling: CPU-sized small models will be weaker embedders and generators than the hosted frontier models most memory systems assume, and you will feel that on entity resolution and multi-hop answers. A knowledge graph built by extraction is only as good as the extractor, and errors compound as the graph grows, so re-indexing a changed corpus is a real cost. It is a self-hosted stack with a graph database dependency and a plugin surface you have to secure. The competitive claim is a README assertion - at 31k stars with a September 2026 commit the project is active, but no independent benchmark is cited for the memory quality.
+The zero-cost default is also the quality ceiling: CPU-sized small models will be weaker embedders and generators than the hosted frontier models most memory systems assume, and you will feel that on entity resolution and multi-hop answers. A knowledge graph built by extraction is only as good as the extractor, and errors compound as the graph grows, so re-indexing a changed corpus is a real cost. It is a self-hosted stack with a graph database dependency and a plugin surface you have to secure. The competitive claim is a README assertion - at 34k stars with a December 2026 commit the project is active, but no independent benchmark is cited for the memory quality.
 
 ## Relation to the Arsenal
 

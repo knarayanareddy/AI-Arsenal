@@ -13,7 +13,7 @@ org_or_maintainer: null
 tags: [agents, orchestration, planning, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 61989
+github_stars: 62047
 github_stars_last_30d: 3064
 trending_score: 55
 last_commit: "2026-11-12"
@@ -39,21 +39,21 @@ alternatives: [microsoft-agent-framework]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Multiple 2026 sources (Visual Studio Magazine's April 2026 Agent Framework 1.0 launch coverage, community 'Is AutoGen Deprecated' analysis from May 2026) confirm Microsoft has moved AutoGen to maintenance-mode status with Microsoft Agent Framework as the designated successor; the existing entry's own description already reflected this correctly.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo is archived (read-only); 62,047 stars, last push 2026-11-12. Microsoft Agent Framework remains the successor; docs resolve. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - {"source":"github-trending","url":"https://github.com/microsoft/autogen/discussions/7066","date":"2026-06-13","description":"AutoGen update discussion"}
   - {"source":"conference","url":"https://visualstudiomagazine.com/articles/2026/04/06/microsoft-ships-production-ready-agent-framework-1-0-for-net-and-python.aspx","date":"2026-04-06","description":"Visual Studio Magazine reports Microsoft Agent Framework 1.0 as the official successor, with migration guides for existing AutoGen users"}
 featured: false
-status: deprecated
+status: "archived"
 ---
 
 ## Overview
 
-Microsoft's early open-source framework for building multi-agent conversational systems, notable for popularizing patterns like agent-to-agent dialogue, role-based coordination, and tool use, now in maintenance mode as Microsoft consolidates around a newer framework.
+Microsoft's early open-source framework for building multi-agent conversational systems, notable for popularizing patterns like agent-to-agent dialogue, role-based coordination, and tool use, now archived on GitHub (read-only) and in maintenance mode as Microsoft consolidates around a newer framework.
 
 ## Why it's in the Arsenal
 
@@ -98,6 +98,7 @@ user.initiate_chat(assistant, message="Draft a 3-step plan.")
 - Adoption risk for AutoGen is mostly operational rather than technical — resource cost at your scale, dependency failure behaviour, and the upgrade path when interfaces move.
 - Documentation describes intended behaviour, not observed behaviour: latency, memory and failure rates for AutoGen at your scale need measuring before this informs a production decision.
 - Where AutoGen overlaps `microsoft-agent-framework`, the overlap is real and choosing between them on feature lists alone is the mistake; the deciding axis is usually operational.
+- The GitHub repository is archived and read-only, so new issues and pull requests are closed; fixes now come from the AG2 fork or a migration to Microsoft Agent Framework.
 
 ## Relation to the Arsenal
 

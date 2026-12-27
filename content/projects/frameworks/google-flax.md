@@ -13,10 +13,10 @@ org_or_maintainer: "google"
 tags: [jax, research, training]
 maturity: production
 cost_model: open-source
-github_stars: 7384
+github_stars: 7395
 github_stars_last_30d: 52
 trending_score: 19
-last_commit: "2026-12-10"
+last_commit: "2026-12-22"
 docs_url: "https://flax.readthedocs.io"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [nvidia-tensorrt]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (7332), Apache-2.0 license, last commit 2026-09-25, primary language Python, and the jax topic were read from the GitHub API. The Linen/nnx split, pytree parameters, class registry JSON serialization, and initializers come from the official README and hosted docs; nothing was installed or run hands-on."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 7,395 stars and last push 2026-12-22 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/google/flax", "date": "2026-09-28", "description": "7,332 stars and last commit 2026-09-25 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source":"github-trending","url":"https://github.com/google/flax","date":"2026-12-27","description":"7,395 stars and last commit 2026-12-22 on GitHub as of 2026-12-27 (verified via GitHub and ungh.cc)"}]
 featured: false
 status: active
 ---
@@ -122,4 +122,4 @@ Within the frameworks phase, Scenic and Brax are written on top of Flax and are 
 - [nnx migration guide](https://flax.readthedocs.io/en/latest/nnx/index.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (7,332 stars, last commit 2026-09-25, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (7,395 stars, last commit 2026-12-22, license Apache-2.0, verified via GitHub on 2026-12-27)*

@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [caching, huggingface]
 maturity: production
 cost_model: open-source
-github_stars: 4128
+github_stars: 4170
 github_stars_last_30d: 189
 trending_score: 30
-last_commit: "2026-12-12"
+last_commit: "2026-12-23"
 docs_url: "https://huggingface.co/docs/huggingface_hub"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [accelerate, gradio]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (3939), Apache-2.0 license, last commit 2026-09-28, primary language Python, and all eight topics were read from the GitHub API. The two-level cache layout, snapshot symlinks, revision pinning, gated access, and hf_transfer come from the official documentation; no download was performed and no cache inspected here."
+enrichment_notes: "Refreshed 2026-12-27: huggingface/huggingface_hub verified on GitHub (4,170 stars, last push 2026-12-23, Apache-2.0); stars, last_commit and footer updated; docs URL resolves. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/huggingface/huggingface_hub", "date": "2026-09-28", "description": "3,939 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -126,4 +126,4 @@ This is a data-and-retrieval phase entry and is the distribution layer beneath t
 - [Managing cache and offline mode](https://huggingface.co/docs/huggingface_hub/guides/cache)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (3,939 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (4,170 stars, last commit 2026-12-23, license Apache-2.0, verified via GitHub API on 2026-12-27)*

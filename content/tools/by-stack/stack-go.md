@@ -8,7 +8,7 @@ tags:
   - llm
   - data
 added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -70,7 +70,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | Tool | Phase | Jobs | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|---|
 | [ADK for Go (Agent Development Kit)](../orchestration/adk-go.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | go | recommended |
-| [Envoy AI Gateway](../serving-and-deployment/ai-gateway.md) | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | go | recommended |
+| [Agent Router (formerly Envoy AI Gateway)](../serving-and-deployment/ai-gateway.md) | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | go | recommended |
 | [AxonHub](../serving-and-deployment/axonhub.md) | serving and deployment | deployment | open-source | Yes | Yes | Yes | go | solid-choice |
 | [Bifrost](../serving-and-deployment/bifrost.md) | serving and deployment | production-serving, deployment | freemium | Yes | Yes | Yes | go | solid-choice |
 | [Cog (Replicate)](../serving-and-deployment/cog.md) | serving and deployment | deployment | open-source | Yes | Yes | Yes | python, go | solid-choice |

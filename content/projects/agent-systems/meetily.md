@@ -12,10 +12,10 @@ primary_language: Rust
 tags: [data, voice, security]
 maturity: production
 cost_model: open-source
-github_stars: 33459
+github_stars: 33749
 github_stars_last_30d: 2256
 trending_score: 55
-last_commit: "2026-12-08"
+last_commit: "2026-12-25"
 docs_url: "https://github.com/Zackriya-Solutions/meetily/blob/main/docs/architecture.md"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [ollama, whisper]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (MIT), last commit, primary language, topics and issue count came from the GitHub API. Feature list, platform acceleration details, provider options, source-build commands and PRO positioning are read from the official README; the app was not installed."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (33,749 stars, MIT, last push 2026-12-25); feature list, platform acceleration, provider options and PRO positioning read from official README; app not installed."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -50,7 +50,7 @@ status: active
 
 ## Overview
 
-Meetily is a Tauri desktop application with a Rust backend and a Next.js frontend that records system and microphone audio simultaneously with ducking and clipping prevention. Transcription runs locally through either NVIDIA Parakeet (using the community ONNX conversion) or Whisper, with Vulkan-enabled Whisper builds on Windows, Metal and CoreML on macOS, and CUDA available through a configured source build on Linux. Summaries come from a selectable provider: Ollama locally, or Claude, Groq, OpenRouter, OpenAI or any custom OpenAI-compatible endpoint. It adds an import-and-enhance path to re-transcribe recorded audio with a different model or language, plus an editor view for summary generation. Roughly 31k stars and an MIT community edition sit alongside paid PRO and Enterprise tiers.
+Meetily is a Tauri desktop application with a Rust backend and a Next.js frontend that records system and microphone audio simultaneously with ducking and clipping prevention. Transcription runs locally through either NVIDIA Parakeet (using the community ONNX conversion) or Whisper, with Vulkan-enabled Whisper builds on Windows, Metal and CoreML on macOS, and CUDA available through a configured source build on Linux. Summaries come from a selectable provider: Ollama locally, or Claude, Groq, OpenRouter, OpenAI or any custom OpenAI-compatible endpoint. It adds an import-and-enhance path to re-transcribe recorded audio with a different model or language, plus an editor view for summary generation. Roughly 33.7k stars and an MIT community edition sit alongside paid PRO and Enterprise tiers.
 
 ## Why it's in the Arsenal
 

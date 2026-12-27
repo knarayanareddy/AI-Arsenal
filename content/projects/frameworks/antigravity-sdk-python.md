@@ -12,7 +12,7 @@ primary_language: Python
 tags: [agents, llm]
 maturity: alpha
 cost_model: open-source
-github_stars: 4551
+github_stars: 4771
 github_stars_last_30d: 994
 trending_score: 55
 last_commit: "2026-11-19"
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 3557, Apache-2.0, Python, last commit 2026-09-27, topics, homepage. From README: pip name google-antigravity, Agent/LocalAgentConfig/ChatResponse, Express vs Standard auth, env-var precedence, PyPI-only binary. Hook and tool-registration internals not read."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (4,771 stars, last push 2026-11-19, Apache-2.0); docs and PyPI pages resolve. README claims unchanged. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

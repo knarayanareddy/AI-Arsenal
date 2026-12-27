@@ -13,10 +13,10 @@ org_or_maintainer: "google-ai-edge"
 tags: [vision, streaming]
 maturity: production
 cost_model: open-source
-github_stars: 38131
+github_stars: 38357
 github_stars_last_30d: 1026
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-25"
 docs_url: "https://ai.google.dev/edge/mediapipe"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 37105 stars, Apache-2.0 license, C++ primary language, last commit 2026-09-25, 17 GitHub topics, homepage ai.google.dev. Calculator and graph model, task bundle format, delegate choices, and the two API generations are read from official docs; nothing was run on a device."
+enrichment_notes: "Refreshed 2026-12-27: google-ai-edge/mediapipe verified via ungh.cc and GitHub (38,357 stars, last push 2026-12-25, Apache-2.0); ai.google.dev/edge/mediapipe resolves. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/google-ai-edge/mediapipe", "date": "2026-09-28", "description": "37,105 stars and last commit 2026-09-25 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/google-ai-edge/mediapipe", "date": "2026-09-28", "description": "38,357 stars and last commit 2026-12-25 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -114,4 +114,4 @@ The on-device perception branch of the Arsenal, and the counterpart to the serve
 - [Solutions guide with the task list](https://ai.google.dev/edge/mediapipe/solutions)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (37,105 stars, last commit 2026-09-25, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (38,357 stars, last commit 2026-12-25, license Apache-2.0, verified via GitHub on 2026-12-27)*

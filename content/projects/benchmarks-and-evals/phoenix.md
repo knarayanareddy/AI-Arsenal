@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [observability, tracing, evaluation, monitoring]
 maturity: production
 cost_model: open-source
-github_stars: 12634
+github_stars: 12825
 github_stars_last_30d: 2510
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://arize.com/docs/phoenix"
 demo_url: null
 paper_url: null
@@ -46,9 +46,9 @@ alternatives: [langfuse, langsmith-platform, helicone, opik]
 integrates_with: []
 corresponding_tool_entry: arize-ax
 enrichment_status: reviewed
-enrichment_notes: Backed by Arize AI, an established ML observability company with a broader commercial platform beyond Phoenix, giving credible org-backing and production-tooling-experience signal even though a specific named third-party production case study for Phoenix itself was not independently confirmed during this migration's research.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 12,825, last push 2026-12-26, Elastic-2.0 confirmed in LICENSE, Python); docs resolve. Arize backing and OTel/notebook positioning re-read; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

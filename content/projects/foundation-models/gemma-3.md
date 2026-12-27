@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, multimodal, local]
 maturity: production
 cost_model: open-source
-github_stars: 5926
+github_stars: 5970
 github_stars_last_30d: 516
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-24"
 docs_url: "https://ai.google.dev/gemma"
 demo_url: null
 paper_url: null
@@ -45,9 +45,9 @@ alternatives: [gemma, qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Architecture details (5:1 local:global sliding-window attention interleaving, 128K context except 1B model at 32K, GQA with QK-norm, RoPE base frequency split between local/global layers) are drawn directly from the Gemma 3 Technical Report (arXiv 2503.19786) and corroborated by independent technical write-ups, not vendor marketing copy."
+enrichment_notes: "Refreshed 2026-12-27: repo verified (5,970 stars, last push 2026-12-24, Apache-2.0 code; Gemma weights use custom terms); architecture claims remain from the Gemma 3 technical report (arXiv:2503.19786). Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

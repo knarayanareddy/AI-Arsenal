@@ -29,8 +29,9 @@ related_tips:
   - sandbox-code-execution-tools
 added_date: "2026-06-13"
 added_by: maintainer
-last_reviewed: "2026-07-02"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: Re-read; human-approval gate guidance and LangGraph interrupt example still accurate; related tips resolve in the catalog. Source-based check; no hands-on run."
 ---
 
 ## What & Why

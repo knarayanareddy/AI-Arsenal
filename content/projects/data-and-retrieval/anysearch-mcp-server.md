@@ -12,10 +12,10 @@ primary_language: Other
 tags: [tool-use, retrieval, research]
 maturity: production
 cost_model: freemium
-github_stars: 2078
+github_stars: 2050
 github_stars_last_30d: 224
 trending_score: 33
-last_commit: "2026-12-04"
+last_commit: "2026-12-25"
 docs_url: "https://www.anysearch.com"
 demo_url: null
 phase: data-and-retrieval
@@ -38,9 +38,9 @@ alternatives: [exa, playwright, tavily]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 1854, Apache-2.0, null primary language, last commit 2026-09-17, topics, homepage. From README: four capabilities, key priority order, registration endpoint, 42901 and 409 error handling, hosted endpoint. Rate limits and result quality not measured."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 2,050 stars, last commit 2026-12-25, Apache-2.0; service site live. Capabilities and key-order claims match the README. Rate limits and result quality not measured. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

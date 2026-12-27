@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, local, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 7738
+github_stars: 7748
 github_stars_last_30d: 110
 trending_score: 24
-last_commit: "2026-02-11"
+last_commit: "2026-12-25"
 docs_url: "https://www.llama.com/"
 demo_url: null
 paper_url: null
@@ -45,9 +45,9 @@ alternatives: [llama-cpp, ollama, sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Llama 4 (Scout/Maverick MoE, April 2025) and reports of an internal 'Muse Spark' replacement (Wikipedia, April 2026) indicate Llama 3.x is not Meta's current frontier line as of mid-2026, though it remains the most widely deployed and tooled open-weight generation.
+enrichment_notes: "Refreshed 2026-12-27: repo verified (7,748 stars, last push 2026-12-25, custom Meta licence); llama.com resolves; Llama 4 remains Meta's newer line and Llama 3.x stays the widely deployed generation. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

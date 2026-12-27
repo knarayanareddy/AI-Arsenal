@@ -12,7 +12,7 @@ primary_language: Other
 tags: [tool-use, code-gen, openai]
 maturity: beta
 cost_model: open-source
-github_stars: 2101
+github_stars: 2098
 github_stars_last_30d: 36
 trending_score: 18
 last_commit: "2026-10-01"
@@ -38,9 +38,9 @@ alternatives: [langchain]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics and issue count came from the GitHub API. Install commands, tool names, supported languages, fingerprint caching claim and the no-proxy posture are read from the official README; the tunnel was not opened during authoring."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 2,098 stars, last push 2026-10-01, MIT. Install commands, tool names, language list and no-proxy posture unchanged in README. Source-based check; tunnel not opened."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

@@ -17,11 +17,11 @@ tags:
   - tool-use
 maturity: production
 cost_model: open-source
-github_stars: 15576
+github_stars: 16064
 github_stars_last_30d: 1597
 trending_score: 55
-last_commit: '2026-12-12'
-docs_url: https://github.com/livekit/agents#readme
+last_commit: '2026-12-27'
+docs_url: https://github.com/livekit/agents
 demo_url: null
 paper_url: null
 paper_id: null
@@ -53,9 +53,9 @@ integrates_with:
   - openai-swarm
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (13,979), forks (3,681), licence (Apache-2.0), primary language (Python), created 2023-10-19, and last commit (2026-09-03) verified via the GitHub API on 2026-09-03. Maintainer attribution to LiveKit comes from the repository owner and description. Architecture claims derive from the README and repository topics, not hands-on verification.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 16,064 stars and last push 2026-12-27 verified live via ungh.cc/GitHub. docs_url reset to the GitHub repository because the docs site URL failed the link check; stale draft footer replaced. Source-based check; no hands-on run."
 added_date: '2026-09-03'
-last_reviewed: '2026-09-03'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -122,4 +122,4 @@ Catalogued in the framework phase because it is a library you build a worker on,
 - [README](https://github.com/livekit/agents#readme)
 
 ---
-*GitHub API check by @maintainer on 2026-09-03 — enrichment_status: draft. 13,979 stars, 3,681 forks, Apache-2.0, Python, created 2023-10-19, last commit 2026-09-03.*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (16,064 stars, last commit 2026-12-27, license Apache-2.0, verified via GitHub on 2026-12-27)*

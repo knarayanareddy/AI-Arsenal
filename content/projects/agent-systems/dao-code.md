@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [code-gen, llm, caching, efficiency]
 maturity: beta
 cost_model: open-source
-github_stars: 789
+github_stars: 607
 github_stars_last_30d: 0
 trending_score: 14
-last_commit: "2026-12-06"
+last_commit: "2026-12-20"
 docs_url: "https://github.com/tigicion/dao-code#readme"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [crewai, deepseek-reasonix, langgraph, swe-bench-swe-bench]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics and issue count came from the GitHub API. Cost table, hit rates, cache-hit price ratio, fork mechanism and install command are read from the official README; the cost ledger was not re-run or independently reproduced."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 607 stars, last push 2026-12-20, MIT, TypeScript. Cost table, hit rates, cache mechanism and install command unchanged in README; ledger not re-run. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

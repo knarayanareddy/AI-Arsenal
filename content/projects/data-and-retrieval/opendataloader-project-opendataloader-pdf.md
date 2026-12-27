@@ -13,10 +13,10 @@ org_or_maintainer: "opendataloader-project"
 tags: [rag]
 maturity: production
 cost_model: open-source
-github_stars: 30448
+github_stars: 30805
 github_stars_last_30d: 1057
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-23"
 docs_url: "https://opendataloader.org"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 29391 stars, Apache-2.0 license, Java primary language, last commit 2026-09-28, 18 GitHub topics including a11y, eaa, pdf-ua, tagged-pdf, ocr-recognition. Output formats, the tagging and PDF/UA goal, and the OCR routing are from official docs; the exact CLI flag names may vary by release and were not executed."
+enrichment_notes: "Refreshed 2026-12-27: opendataloader-project/opendataloader-pdf verified on GitHub (30,805 stars, last push 2026-12-23, Apache-2.0); stars, last_commit and footer updated; docs URL resolves. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/opendataloader-project/opendataloader-pdf", "date": "2026-09-28", "description": "29,391 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -108,4 +108,4 @@ The PDF ingestion stage of the data-and-retrieval phase, feeding the vector stor
 - [PDF/UA specification overview from the PDF Association](https://pdfa.org/resource/tagged-pdf-best-practice-guide-syntax/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (29,391 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (30,805 stars, last commit 2026-12-23, license Apache-2.0, verified via GitHub API on 2026-12-27)*

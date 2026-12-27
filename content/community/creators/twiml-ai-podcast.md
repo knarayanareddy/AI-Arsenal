@@ -12,21 +12,21 @@ audience:
   - practitioner
   - researcher
 access: public
-activity_level: active
-activity_evidence: "Episodes confirmed through 2026: #762 (2026-02-26, Sebastian Raschka), #763 (2026-03-10), #764 (2026-04-16/17); roughly monthly-to-six-weekly cadence in 2026 rather than strictly weekly (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_level: very-active
+activity_evidence: "Weekly cadence confirmed via the podcast RSS feed: #785 (2026-11-17), #786 (2026-11-24), #787 (2026-12-01), #788 (2026-12-08) and #789 (2026-12-16); latest episode #789 (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Prioritize episodes featuring named researchers/authors (e.g. Sebastian Raschka, Yejin Choi) discussing specific technical trends -- this show's strength is deep guest-led technical discussion, not host commentary"
   - "Check twimlai.com/go/{episode-number} for full show notes and links referenced in each episode"
 what_to_avoid:
-  - "Don't expect a strict weekly release schedule -- 2026 cadence has run closer to monthly-to-six-weekly between episodes rather than weekly"
+  - "Don't rely on the show for hands-on implementation walkthroughs -- it is interview-driven discussion with researchers and authors rather than a code tutorial"
 owner_org: "TWIML (Sam Charrington)"
 cost: "free"
 related_communities: []
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Cadence evidence spans three dated 2026 episodes; explicitly noted as slower than weekly rather than assuming a weekly default, to avoid overstating activity_level."
+enrichment_notes: "Refreshed 2026-12-27: podcast RSS feed shows weekly episodes #785-#789 from 2026-11-17 to 2026-12-16; activity_level raised from active to very-active based on the current weekly cadence. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -40,7 +40,7 @@ Practitioners and researchers who want deep, guest-led technical discussion on c
 ## What you'll get
 
 - In-depth interviews with named researchers on specific technical topics (e.g. reasoning in small language models, agentic AI system design)
-- A long publication history (750+ episodes as of 2026) covering the evolution of ML/AI research trends over several years
+- A long publication history (780+ episodes; latest is #789 on 2026-12-16) covering the evolution of ML/AI research trends over several years
 - Detailed show notes with links to referenced papers and tools
 
 ## How to get value fast
@@ -49,11 +49,11 @@ Prioritize episodes featuring named researchers or paper authors discussing a sp
 
 ## What to avoid
 
-Don't expect a strict weekly cadence -- 2026 episode dates show gaps of roughly a month to six weeks between releases rather than a consistent weekly schedule.
+Don't rely on the show for hands-on implementation walkthroughs -- it is interview-driven discussion with researchers and authors rather than a code tutorial.
 
 ## Activity & health
 
-Episode dates confirmed through 2026: #762 published 2026-02-26 (featuring Sebastian Raschka on 2026 LLM trends), #763 published 2026-03-10, and #764 published 2026-04-16/17 (checked 2026-07-06). This roughly monthly-to-six-weekly cadence supports `activity_level: active` rather than `very-active`.
+Weekly cadence confirmed via the podcast RSS feed: #785 (2026-11-17), #786 (2026-11-24), #787 (2026-12-01), #788 (2026-12-08) and #789 (2026-12-16, the latest episode) (checked 2026-12-27). This weekly cadence supports `activity_level: very-active`.
 
 ## Safety & moderation
 
@@ -66,7 +66,8 @@ Complements this Arsenal's research vertical as a long-form, interview-based com
 ## Resources
 
 - [The TWIML AI Podcast](https://twimlai.com/podcast/twimlai/)
-- [Episode #762 show notes example](https://twimlai.com/go/762)
+- [TWIML podcast RSS feed](https://twimlai.com/feed/podcast)
+- [Episode #789 show notes example](https://twimlai.com/go/789)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

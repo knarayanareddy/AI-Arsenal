@@ -13,10 +13,10 @@ org_or_maintainer: "enricoros"
 tags: [llm, self-hosted, multimodal, agents]
 maturity: production
 cost_model: open-source
-github_stars: 7180
+github_stars: 7192
 github_stars_last_30d: 47
 trending_score: 19
-last_commit: "2026-12-11"
+last_commit: "2026-12-26"
 docs_url: "https://big-agi.com"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [librechat, llama-cpp, ollama, open-webui]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (7133), MIT license, last commit 2026-09-28, primary language TypeScript, and all listed topics were read from the GitHub API. Beam multi-model comparison, personas, modalities, code execution, and the Docker deployment path come from the official README; the app was not run here and provider behavior was not tested."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 7,192 stars, last push 2026-12-26, MIT, TypeScript. Beam comparison, personas, modalities, code execution and Docker path unchanged in README. Source-based check; app not run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/enricoros/big-AGI", "date": "2026-09-28", "description": "7,133 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -113,4 +113,4 @@ This belongs to the agent-systems phase as a deployable end-user surface, sittin
 - [big-AGI Docker image on GitHub Packages](https://github.com/enricoros/big-AGI/pkgs/container/big-agi)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (7,133 stars, last commit 2026-09-28, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (7,192 stars, last commit 2026-12-26, license MIT, verified via GitHub on 2026-12-27)*

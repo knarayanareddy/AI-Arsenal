@@ -57,7 +57,7 @@ decision_tree: |
       Timeline -->|"No, but need production reliability"| ProdRAG
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Enterprise-Scale Stack (identity, gateway, guardrails, audit as first-class layers)"
@@ -84,7 +84,7 @@ common_mistakes:
   - "Assuming enterprise cloud platform lock-in is unavoidable once chosen — the gateway layer (LiteLLM/Portkey-style) exists specifically to decouple application code from a single cloud provider's model API, and skipping it reintroduces the lock-in this stack is designed to avoid."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -157,4 +157,4 @@ Directly related to [Production RAG Stack](./production-rag.md) as the lighter-w
 - [NeMo Guardrails](../../tools/evaluation-and-observability/nemo-guardrails.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

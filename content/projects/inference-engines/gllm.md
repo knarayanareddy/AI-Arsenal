@@ -15,7 +15,7 @@ cost_model: open-source
 github_stars: 76
 github_stars_last_30d: 3
 trending_score: 10
-last_commit: "2026-12-12"
+last_commit: "2026-12-24"
 docs_url: "https://github.com/gty111/gLLM"
 demo_url: null
 phase: inference-engine
@@ -38,9 +38,9 @@ alternatives: [lmdeploy, vllm, vllm-omni, sglang]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "GitHub API verified stars, license string, primary language, topics, last commit, homepage and issue count. Feature claims, model-support dates and install instructions are taken from the README and changelog; throughput and latency were not benchmarked here, and the LICENSE text was not read."
+enrichment_notes: "Refreshed 2026-12-27: gty111/gLLM verified via ungh.cc and GitHub (76 stars, last push 2026-12-24, Apache-2.0); repo resolves. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

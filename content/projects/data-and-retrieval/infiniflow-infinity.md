@@ -13,10 +13,10 @@ org_or_maintainer: "infiniflow"
 tags: [embeddings, retrieval, rag]
 maturity: production
 cost_model: open-source
-github_stars: 4794
+github_stars: 4806
 github_stars_last_30d: 69
 trending_score: 21
-last_commit: "2026-12-12"
+last_commit: "2026-12-25"
 docs_url: "https://infinityai.org"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [pgvector, langchain, llamaindex, milvus]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (4725), Apache-2.0 license, last commit 2026-09-23, primary language C++, and all 20 topics were read from the GitHub API. The C++20 modules design, per-column-type index structures, single-table hybrid DSL, and embedded mode come from the official README and docs; no server was started and no query was run here."
+enrichment_notes: "Refreshed 2026-12-27: infiniflow/infinity verified on GitHub (4,806 stars, last push 2026-12-25, Apache-2.0); stars, last_commit and footer updated; docs URL resolves. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/infiniflow/infinity", "date": "2026-09-28", "description": "4,725 stars and last commit 2026-09-23 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -125,4 +125,4 @@ This is a data-and-retrieval phase entry in the vector-databases subcategory, re
 - [Infinity hybrid search guide](https://infinityai.dev/docs/hybridsearch)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (4,725 stars, last commit 2026-09-23, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (4,806 stars, last commit 2026-12-25, license Apache-2.0, verified via GitHub API on 2026-12-27)*

@@ -20,10 +20,10 @@ protocol:
 leaderboards:
   - name: "Artificial Analysis GPQA Diamond"
     url: "https://artificialanalysis.ai/evaluations/gpqa-diamond"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "GPQA Diamond – intuitionlabs overview"
     url: "https://intuitionlabs.ai/articles/gpqa-diamond-ai-benchmark"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Small test set (198 questions) – variance is higher than large benchmarks like MMLU-Pro"
   - "Rapid saturation: frontier models exceeded PhD-expert accuracy in 2025, now clustering above 90%"
@@ -34,12 +34,13 @@ recommended_usage:
   - "Require at least 3 independent runs or report confidence intervals due to small n=198"
   - "Pair with a broader benchmark like MMLU-Pro – GPQA alone is too narrow"
   - "Do not use undated scores – the leaderboard moved from ~40% (GPT-4, 2023) to >90% (2026)"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: ["mmlu-pro"]
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: checked HF GPQA dataset, Artificial Analysis page, IntuitionLabs overview, and arXiv:2311.12022 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags: [evaluation, reasoning, benchmark]
 ---
 

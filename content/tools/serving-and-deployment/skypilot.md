@@ -6,7 +6,7 @@ job:
   - deployment
   - fine-tuning
 description: Run AI workloads on any cloud or Kubernetes with automatic cheapest-GPU selection, spot handling, and one YAML interface
-url: https://skypilot.readthedocs.io
+url: https://docs.skypilot.ai/en/latest/
 cost_model: open-source
 pricing_detail: Apache-2.0 open source; you pay only your cloud bills
 tags:
@@ -22,7 +22,7 @@ free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
 source_url: https://github.com/skypilot-org/skypilot
-docs_url: https://docs.skypilot.co
+docs_url: https://docs.skypilot.ai/en/latest/
 github_url: https://github.com/skypilot-org/skypilot
 alternatives:
   - modal
@@ -30,7 +30,7 @@ alternatives:
 integrates_with:
   - vllm
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -45,15 +45,15 @@ avoid_when:
   - Fully serverless developer experience is the goal; Modal-style platforms hide more infrastructure
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (10,264), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: skypilot-org/skypilot 11,012 stars, Apache-2.0, last push 2026-12-26. skypilot.readthedocs.io and docs.skypilot.co now redirect to docs.skypilot.ai. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: The best open framework for multi-cloud GPU portability and cost arbitrage; widely used for LLM fine-tuning and serving fleets
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/skypilot-org/skypilot
-    date: '2026-07-08'
-    description: 10,264 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 11,012 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -112,13 +112,13 @@ sky check && sky launch -c dev --gpus A100:1 -- nvidia-smi
 
 ## Resources
 
-- [Official Site](https://skypilot.readthedocs.io)
-- [Documentation](https://docs.skypilot.co)
+- [Official Site](https://docs.skypilot.ai/en/latest/)
+- [Documentation](https://docs.skypilot.ai/en/latest/)
 - [GitHub](https://github.com/skypilot-org/skypilot)
 
 ## Buzz & Reception
 
-- 10,264 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 11,012 stars on GitHub as of 2026-12-27 (verified via the GitHub API).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

@@ -5,17 +5,17 @@ version_tracked: null
 artifact_type: library
 category: agents
 subcategory: autonomous
-description: "Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph"
+description: "Python OSINT agent wrapping 22 real investigation tools behind a REPL, CLI, MCP server, Claude Code plugin and web UI, with a statement-layer entity graph"
 github_url: "https://github.com/OpenOSINT/OpenOSINT"
 license: MIT
 primary_language: Python
 tags: [security, tool-use, data]
 maturity: beta
 cost_model: open-source
-github_stars: 2091
+github_stars: 2142
 github_stars_last_30d: 429
 trending_score: 49
-last_commit: "2026-12-12"
+last_commit: "2026-12-25"
 docs_url: "https://openosint.tech"
 demo_url: null
 phase: agent-system
@@ -30,7 +30,7 @@ best_for:
   - "You need to see where a finding came from, because every entity statement records its dataset, extractor, run id and confidence in a graph you can audit."
 avoid_if:
   - "You do not have explicit authorisation for the target, because the project states it is for authorized security research only and the tools include username and email enumeration."
-  - "You need the tool catalogue to be the largest available, because twenty tools is a curated set, not a wrapper around every OSINT project."
+  - "You need the tool catalogue to be the largest available, because twenty-two tools is a curated set, not a wrapper around every OSINT project."
   - "You cannot supply a model key or run Ollama locally, because the natural-language layer needs one even though the underlying tools work standalone from the CLI."
 upstream_dependencies: []
 downstream_consumers: []
@@ -38,9 +38,9 @@ alternatives: [ollama, cursor]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (MIT), last commit, primary language, topics and issue count came from the GitHub API. Tool count, install commands, REPL/CLI/web surfaces, MCP registry entry and the statement-layer graph description are read from the official README; no investigation was run during authoring."
+enrichment_notes: "Refreshed 2026-12-27: repo, MIT licence and README checked; 22 tools now listed, plus a Claude Code plugin surface; stars 2,142, last push 2026-12-25. Source-based check; no investigation run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -50,7 +50,7 @@ status: active
 
 ## Overview
 
-OpenOSINT exposes twenty investigation tools (including wrappers around Sherlock for username search, holehe for email enumeration, maigret and whois/DNS-style lookups) behind four surfaces: an interactive Python REPL, a direct CLI, an MCP server, and a browser web UI. Its correctness argument is structural rather than prompt-level: the model can only issue hard-stop tool calls, and a real subprocess produces each result, so an invented finding is not reachable. Beyond single lookups it maintains a statement-layer entity graph where two datasets observing the same organisation are linked by a same_as candidate edge with a score, and a human review card compares the two records field by field before the reviewer accepts the merge. It is MIT, published to the MCP registry, with a paid Apify-hosted variant for teams who do not want to install anything.
+OpenOSINT exposes twenty-two investigation tools (including wrappers around Sherlock for username search, holehe for email enumeration, maigret and whois/DNS-style lookups) behind five surfaces: an interactive Python REPL, a direct CLI, an MCP server, a Claude Code plugin, and a browser web UI. Its correctness argument is structural rather than prompt-level: the model can only issue hard-stop tool calls, and a real subprocess produces each result, so an invented finding is not reachable. Beyond single lookups it maintains a statement-layer entity graph where two datasets observing the same organisation are linked by a same_as candidate edge with a score, and a human review card compares the two records field by field before the reviewer accepts the merge. It is MIT, published to the MCP registry, with a paid Apify-hosted variant for teams who do not want to install anything.
 
 ## Why it's in the Arsenal
 
@@ -58,7 +58,7 @@ In OSINT the dangerous failure is a confident invention, and LLMs make it easy t
 
 ## Architecture
 
-Each tool is a thin Python wrapper around an installed binary or library; invoking it shells out and captures stdout, so the model never fabricates tool output. A statement layer records what each extractor asserted (dataset, extractor, run id, confidence) rather than a single merged record, which is what allows two independent observations of the same entity to be compared. The graph UI renders those statements as nodes with candidate same_as edges scored by a feature match; accepting an edge clusters the pair and converts the dashed candidate into a solid verified link. Four front ends (REPL, CLI, MCP server, web UI) all sit on that same tool layer.
+Each tool is a thin Python wrapper around an installed binary or library; invoking it shells out and captures stdout, so the model never fabricates tool output. A statement layer records what each extractor asserted (dataset, extractor, run id, confidence) rather than a single merged record, which is what allows two independent observations of the same entity to be compared. The graph UI renders those statements as nodes with candidate same_as edges scored by a feature match; accepting an edge clusters the pair and converts the dashed candidate into a solid verified link. Five front ends (REPL, CLI, MCP server, web UI and Claude Code plugin) all sit on that same tool layer.
 
 ## Ecosystem Position
 
@@ -90,12 +90,12 @@ Bring an Anthropic, OpenRouter or Ollama key. A live demo exists if you would ra
 
 - Hard-stop tool calls with real subprocess execution make hallucinated findings structurally impossible rather than merely discouraged.
 - Statement-layer provenance records dataset, extractor, run id and confidence per assertion, which is rare in this category.
-- Four surfaces over one tool layer, including an MCP server so no OpenOSINT-specific client is required.
+- Five surfaces over one tool layer, including an MCP server and Claude Code plugin so no OpenOSINT-specific client is required.
 - MIT licensed with a published MCP registry entry and a no-install hosted option for evaluation.
 
 ## Limitations
 
-This is for authorised research only, and the tool set includes username and email enumeration, so misuse is a legal rather than a technical problem; the constraint is on the operator. Coverage is a curated twenty tools, which will be narrower than a full collection pipeline. Usability gains depend on the wrapper binaries being installed and on network reachability of their targets, and many OSINT sites rate-limit aggressively, so results degrade under repeated querying. Attribution claims from third-party datasets inherit whatever those datasets are worth, and the provenance graph tells you where a fact came from without telling you whether it is true. The hosted Apify variant is priced per run, which changes the cost model for teams that would otherwise self-host for free.
+This is for authorised research only, and the tool set includes username and email enumeration, so misuse is a legal rather than a technical problem; the constraint is on the operator. Coverage is a curated twenty-two tools, which will be narrower than a full collection pipeline. Usability gains depend on the wrapper binaries being installed and on network reachability of their targets, and many OSINT sites rate-limit aggressively, so results degrade under repeated querying. Attribution claims from third-party datasets inherit whatever those datasets are worth, and the provenance graph tells you where a fact came from without telling you whether it is true. The hosted Apify variant is priced per run, which changes the cost model for teams that would otherwise self-host for free.
 
 ## Relation to the Arsenal
 

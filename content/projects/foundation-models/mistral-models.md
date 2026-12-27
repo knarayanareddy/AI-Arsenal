@@ -13,7 +13,7 @@ org_or_maintainer: null
 tags: [llm, inference, local, efficiency]
 maturity: production
 cost_model: open-source
-github_stars: 10821
+github_stars: 10828
 github_stars_last_30d: 5
 trending_score: 15
 last_commit: "2026-06-16"
@@ -30,7 +30,7 @@ api_compatible: null
 phase: foundation-model
 domain: [language, vision]
 relation_to_stack: [deploy-as-is, build-on-top, study-and-reference]
-health_signals: [org-backed, actively-maintained]
+health_signals: [org-backed]
 ecosystem_role:
   - Mistral AI's open-weight model family, notable for early and influential sparse Mixture-of-Experts (Mixtral) releases
 best_for:
@@ -45,9 +45,9 @@ alternatives: [qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Mistral's 2025-2026 release cadence (Mistral Large 3 in Dec 2025, Ministral 3 and Devstral 2 in Dec 2025, Mistral Small 4 in March 2026, per Wikipedia's Mistral AI page) confirms the 7B/Mixtral generation catalogued here is now a legacy tier relative to Mistral's current lineup, though it remains widely deployed and referenced as the influential early MoE release.
+enrichment_notes: "Refreshed 2026-12-27: mistralai/mistral-inference is archived by its owner (10,828 stars, last push 2026-06-16, Apache-2.0); docs.mistral.ai resolves. The 7B/Mixtral generation remains a legacy reference tier. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

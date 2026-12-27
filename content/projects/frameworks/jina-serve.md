@@ -21,15 +21,15 @@ featured: false
 github_stars_last_30d: 0
 trending_score: 15
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
-status: watching
+status: archived
 id: jina-serve
 name: Jina-serve
 artifact_type: framework
 category: multimodal
 subcategory: platforms
-description: A cloud-native framework for building and serving multimodal AI services and pipelines as scalable microservices with gRPC/HTTP/WebSocket APIs and Kubernetes
+description: Cloud-native framework for multimodal AI services as scalable gRPC/HTTP/WebSocket microservices; repository archived by its owner
 github_url: https://github.com/jina-ai/serve
 license: Apache-2.0
 primary_language: Python
@@ -39,7 +39,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 21847
+github_stars: 21843
 last_commit: '2025-03-24'
 docs_url: https://jina.ai/serve
 phase: framework
@@ -56,14 +56,14 @@ best_for:
   - You need to wrap models into scalable microservices with gRPC/HTTP/WebSocket APIs and pipeline them
   - You are serving multimodal (text, image, audio) inference and want built-in scaling and Kubernetes export
 avoid_if:
-  - You want a very actively maintained framework, since upstream cadence has slowed since 2025
+  - You need a maintained upstream, since the repository is archived by its owner (last push 2025-03-24)
   - You only need to serve a single model, where a lighter server is simpler
-enrichment_notes: Repository, Apache-2.0 license, and 2025-03-24 activity verified via the GitHub API on 2026-07-12. Upstream cadence slowed; evaluate maintenance for new production use. Dormancy re-checked 2026-10-24, when the GitHub API reported 21852 stars and last push 2025-03-24; claims in the entry re-read against the repository.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 21,843 stars and last push 2025-03-24 verified live via ungh.cc/GitHub. Repo is a public archive (last push 2025-03-24): status set to archived and body/limitations updated. Source-based check; no hands-on run."
 ---
 
 ## Overview
 
-Jina-serve (formerly Jina) is a cloud-native framework for building and serving multimodal AI services and pipelines. It lets developers wrap models into components called Executors, compose them into Flows, and expose them as scalable microservices over gRPC, HTTP, and WebSocket, with built-in scaling, streaming, and export to Docker/Kubernetes for production multimodal inference.
+Jina-serve (formerly Jina) is a cloud-native framework for building and serving multimodal AI services and pipelines; the GitHub repository was archived by its owner, so this entry is a reference for existing deployments. It lets developers wrap models into components called Executors, compose them into Flows, and expose them as scalable microservices over gRPC, HTTP, and WebSocket, with built-in scaling, streaming, and export to Docker/Kubernetes for production multimodal inference.
 
 ## Why it's in the Arsenal
 
@@ -91,7 +91,7 @@ Cloud-native microservice model, multimodal DocArray pipelines, gRPC/HTTP/WebSoc
 
 ## Limitations
 
-Upstream activity has slowed since 2025, its DocArray/Executor abstractions have a learning curve, and for a single model a lighter server is simpler, so evaluate maintenance before new production adoption.
+Because jina-ai/serve became a public archive in March 2025, the Executor and DocArray APIs are frozen at their last release: no security patches, Kubernetes client updates, or Python version bumps will arrive, and the generated deploy manifests can drift from current cluster APIs. The DocArray document model also locks pipelines to a specific schema version, so migrating away means rewriting Flow definitions for BentoML, Ray Serve, or plain FastAPI workers. Existing clusters can keep running their pinned images, but new builds should budget for replacing the serving layer.
 
 ## Relation to the Arsenal
 

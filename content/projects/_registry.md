@@ -196,7 +196,7 @@
 | `flito` | [FLiTo](./foundation-models/flito.md) | Apple's one-step image-to-3D model that predicts 3D Gaussians and meshes in 0.2 seconds on a B200 GPU or 3.2 seconds on an M5 Max MacBook |
 | `flue` | [flue](./frameworks/flue.md) | A TypeScript agent harness where an agent is a function that composes its own model, sandbox, skills, tools, and durability |
 | `flux` | [FLUX (Black Forest Labs)](./foundation-models/flux.md) | Black Forest Labs' rectified-flow image generation family — FLUX.1 [dev]/[schnell] set the open-weights quality bar after Stable Diffusion's momentum stalled |
-| `flyte` | [Flyte](./frameworks/flyte.md) | Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced |
+| `flyte` | [Flyte](./frameworks/flyte.md) | Durable Python runtime for ML pipelines, model serving and agents; Flyte 2 is GA with an open-source Kubernetes backend |
 | `freefall` | [Freefall](./agent-systems/freefall.md) | Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model |
 | `freehand` | [Freehand](./agent-systems/freehand.md) | Minimal shell-only agent harness that gives the model bash, self-managed context and timeouts instead of preset workflows |
 | `funasr` | [FunASR](./frameworks/funasr.md) | An industrial speech-recognition toolkit from Alibaba DAMO offering ASR, VAD, punctuation, diarization |
@@ -272,7 +272,7 @@
 | `iree` | [IREE](./inference-engines/iree.md) | MLIR-based compiler and runtime that lowers ML models to a portable IR for CPUs, GPUs, and edge accelerators |
 | `janus` | [Janus](./foundation-models/janus.md) | DeepSeek's unified multimodal model that decouples visual understanding from generation, letting one model both interpret images and generate them |
 | `jax-ml-jax` | [jax](./frameworks/jax-ml-jax.md) | Apache-2.0 composable array framework whose jit, grad, vmap, and pmap transformations differentiate and compile Python programs |
-| `jina-serve` | [Jina-serve](./frameworks/jina-serve.md) | A cloud-native framework for building and serving multimodal AI services and pipelines as scalable microservices with gRPC/HTTP/WebSocket APIs and Kubernetes |
+| `jina-serve` | [Jina-serve](./frameworks/jina-serve.md) | Cloud-native framework for multimodal AI services as scalable gRPC/HTTP/WebSocket microservices; repository archived by its owner |
 | `jingyaogong-minimind` | [minimind](./training-and-alignment/jingyaogong-minimind.md) | Apache-2.0 minimal LLM codebase that pretrains and instruction-tunes a 64M-parameter model on one consumer GPU in roughly two hours |
 | `kagent-dev-kagent` | [kagent](./agent-systems/kagent-dev-kagent.md) | Kubernetes-native platform that runs AI agents as cluster workloads with declared tools, scheduled tasks, and event-driven triggers |
 | `karpathy-micrograd` | [micrograd](./frameworks/karpathy-micrograd.md) | Tiny scalar autograd engine plus neural-network layers with a PyTorch-shaped API, in a few hundred lines |
@@ -453,8 +453,8 @@
 | `openllmetry` | [OpenLLMetry](./benchmarks-and-evals/openllmetry.md) | OpenTelemetry instrumentation for GenAI and LLM applications from Traceloop |
 | `openmaic` | [OpenMAIC](./agent-systems/openmaic.md) | Multi-agent interactive classroom platform that turns lessons into immersive agent-led learning scenarios |
 | `openmontage` | [OpenMontage](./agent-systems/openmontage.md) | AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant |
-| `openosint` | [OpenOSINT](./agent-systems/openosint.md) | Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph |
-| `openphone` | [OpenPhone](./foundation-models/openphone.md) | HKUDS phone-agent models plus PhoneCLI, which exposes Android and iOS app actions as callable commands for mobile agents |
+| `openosint` | [OpenOSINT](./agent-systems/openosint.md) | Python OSINT agent wrapping 22 real investigation tools behind a REPL, CLI, MCP server, Claude Code plugin and web UI, with a statement-layer entity graph |
+| `openphone` | [PhoneGo (formerly OpenPhone)](./foundation-models/openphone.md) | HKUDS phone-use agent: the PhoneGo Android app, OpenPhone model/dataset, and PhoneCLI command layer for mobile agents |
 | `openrlhf` | [OpenRLHF](./training-and-alignment/openrlhf.md) | High-performance RLHF/RL training framework built on Ray, vLLM and DeepSpeed for PPO, GRPO and DPO at scale |
 | `openscience` | [openscience](./frameworks/openscience.md) | A local-first research agent with a visible trace, real Python and R kernels, and bundled domain skills across biology and chemistry |
 | `openshell` | [OpenShell](./frameworks/openshell.md) | NVIDIA's Rust sandboxed runtime for autonomous agents, governed by declarative YAML policies for files, network, and data exfiltration |
@@ -621,7 +621,7 @@
 | `toon` | [toon](./frameworks/toon.md) | A compact serialization of the JSON data model using CSV-style tabular rows, with a spec, TypeScript SDK, CLI, and benchmarks |
 | `torchtitan` | [torchtitan](./training-and-alignment/torchtitan.md) | PyTorch-native training platform with clean-room implementations of large-scale parallelism and extension points |
 | `tracely` | [Tracely](./benchmarks-and-evals/tracely.md) | Trace-native CI/CD for AI agents that turns production failures into regression tests and release gates |
-| `transformerlab` | [Transformer Lab](./training-and-alignment/transformerlab.md) | An open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models across local hardware and GPU clusters |
+| `transformerlab` | [Transformer Lab](./training-and-alignment/transformerlab.md) | Archived 2026-12-13: open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models |
 | `translategemma` | [TranslateGemma](./foundation-models/translategemma.md) | Open translation model family built on Gemma 3 supporting 55 languages efficiently |
 | `trellis-2` | [TRELLIS.2](./foundation-models/trellis-2.md) | Microsoft's 4B image-to-3D generative model using a field-free sparse-voxel representation and physically based materials |
 | `trendradar` | [TrendRadar](./data-and-retrieval/trendradar.md) | A self-hosted trend and news aggregator with AI filtering, translation, push delivery to chat platforms, and an MCP server |

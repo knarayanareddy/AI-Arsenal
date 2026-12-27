@@ -13,10 +13,10 @@ org_or_maintainer: "pytorch"
 tags: [voice, pytorch]
 maturity: production
 cost_model: open-source
-github_stars: 2974
+github_stars: 2981
 github_stars_last_30d: 25
 trending_score: 17
-last_commit: "2026-12-12"
+last_commit: "2026-12-25"
 docs_url: "https://pytorch.org/audio"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [espnet, s3prl-s3prl]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (2949), BSD-2-Clause license, last commit 2026-09-28, primary language Python, and all seven topics were read from the GitHub API. Backend dispatch, the functional versus transformations split, the learnable separation and VAD components, and the multi-resolution STFT loss come from the official docs; no audio was processed and no backend probed here."
+enrichment_notes: "Refreshed 2026-12-27: repo, BSD-2-Clause license, and docs.pytorch.org/audio verified via GitHub; 2,981 stars, last push 2026-12-25. Backend-dispatch and transform API claims remain from official docs. Source-based check; no audio was processed."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/pytorch/audio", "date": "2026-09-28", "description": "2,949 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/pytorch/audio", "date": "2026-12-27", "description": "2,981 stars and last push 2026-12-25 on GitHub as of 2026-12-27"}]
 featured: false
 status: active
 ---
@@ -129,4 +129,4 @@ This is a framework-phase entry in the voice-audio category, and it is the signa
 - [Torchaudio audio backends guide](https://docs.pytorch.org/audio/stable/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (2,949 stars, last commit 2026-09-28, license BSD-2-Clause, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (2,981 stars, last commit 2026-12-25, license BSD-2-Clause, verified on GitHub)*

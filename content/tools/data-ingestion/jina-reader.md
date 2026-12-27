@@ -6,12 +6,12 @@ job: [web-scraping]
 description: URL-to-Markdown reader endpoint at r.jina.ai, with per-request controls for extraction, caching, proxies and PDF pagination
 url: "https://jina.ai/reader/"
 cost_model: freemium
-pricing_detail: Rate-limited free tier without a key; token-based billing with an API key, and OCR extraction costs 40x the token rate
+pricing_detail: "Keyless requests limited to 20 RPM; free API key includes 10M tokens (500 RPM), then token-based billing; OCR extraction costs 40x the token rate"
 tags: [data, rag, cloud]
 maturity: production
 stack: [polyglot]
 free_tier: true
-free_tier_limits: Unauthenticated requests work at a low rate limit; an API key raises it, then usage is billed per token
+free_tier_limits: "Keyless requests are limited to 20 RPM; a free API key gives 500 RPM and 10M free tokens, then usage is billed per token"
 self_hostable: false
 open_source: false
 source_url: null
@@ -20,7 +20,7 @@ github_url: null
 alternatives: [crawl4ai-tool, firecrawl-tool, playwright, puppeteer]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -37,7 +37,7 @@ verdict: recommended
 verdict_rationale: The best-in-class single-page reader when a hosted fetch is acceptable; the per-request controls are what make it worth using over a naive fetch-and-strip script
 status: active
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25 from jina.ai/reader: header controls (X-Engine, X-Return-Format, X-Timeout, X-Token-Budget, X-Target-Selector, X-Wait-For-Selector, X-Remove-Selector, X-Proxy, X-No-Cache, X-Cache-Tolerance, X-Respond-Timing, DNT), jina-ocr-v1 at 40x token cost, X-Page for PDFs, s.jina.ai search and mcp.jina.ai MCP surface."
+enrichment_notes: "Refreshed 2026-12-27: jina.ai/reader verified (keyless 20 RPM, free API key 500 RPM and 10M free tokens; token-based billing; OCR at 40x token rate); reader, rate-limit and status links resolve. Source-based check; no hands-on run."
 ---
 
 > **TL;DR:** Prepend `r.jina.ai/` to a URL and get Markdown back — the value is not the one-liner, it is that extraction, caching, proxying and pagination are all per-request headers you can change without deploying code.
@@ -146,11 +146,11 @@ Validate extraction before trusting it: fetch two pages from the same site with 
 - [Rate limits](https://jina.ai/api-dashboard/rate-limit)
 - [Status](https://status.jina.ai/)
 - [Issue tracker](https://github.com/jina-ai/reader/issues)
-- [OpenAI-compatible citation mode](https://cookbook.openai.com/articles/openai-harmony#browser-tool)
+- [OpenAI-compatible citation mode](https://developers.openai.com/cookbook/articles/openai-harmony)
 
 ## Buzz & Reception
 
 - Widely used as the default "read a URL" tool in agent frameworks and MCP tool lists, largely because the no-key prefix form makes it the lowest-friction option in a prompt or a shell.
 
 ---
-*Last reviewed: 2026-10-25 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

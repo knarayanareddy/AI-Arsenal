@@ -13,7 +13,7 @@ org_or_maintainer: null
 tags: [data, cloud, featured]
 maturity: production
 cost_model: paid
-github_stars: 4268
+github_stars: 4269
 github_stars_last_30d: 1
 trending_score: 15
 last_commit: "2026-11-10"
@@ -34,16 +34,16 @@ health_signals: [org-backed, production-proven]
 ecosystem_role:
   - LlamaIndex's commercial, managed document-parsing service, specializing in complex PDF/document layouts for RAG ingestion
 best_for: ["You are evaluating managed document parsing and want the vendor's own migration path documented, because this repository states exactly which package replaces it and when maintenance ends.", "You need LlamaParse's current client and this entry tells you the old import is wrong, since the successor is a differently named Python package and a scoped npm package.", "You are auditing dependencies and found this package installed, because the README carries an explicit deprecation notice with a stated maintenance deadline rather than a silent rot."]
-avoid_if: ["You are starting anything new, because the repository states the packages are deprecated and maintained only until May 1, 2026, with migration to differently named packages as the only path forward.", "You need a self-hosted parser, because this is a client for a hosted service rather than an implementation you can run.", "You need an open-source dependency you can vendor, because the value here is the API contract against a commercial backend, not code you own."]
+avoid_if: ["You are starting anything new, because the repository states the packages are deprecated and maintained only until May 1, 2026 (now past, and the repository is archived), with migration to differently named packages as the only path forward.", "You need a self-hosted parser, because this is a client for a hosted service rather than an implementation you can run.", "You need an open-source dependency you can vendor, because the value here is the API contract against a commercial backend, not code you own."]
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: [chandra-ocr, crawl4ai, docling, unstructured]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: LlamaParse is referenced in independent production case studies as a component of larger LlamaIndex-based systems (e.g. StackAI's use of LlamaParse for high-accuracy retrieval in enterprise document agents, per LlamaIndex's own case-study blog, corroborating real customer usage beyond marketing claims).
+enrichment_notes: "Refreshed 2026-12-27: run-llama/llama_cloud_services verified on GitHub (4,269 stars, last push 2026-11-10); repository is archived and the README deprecation notice and May 2026 deadline stand. status kept archived. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -54,7 +54,7 @@ status: archived
 
 ## Overview
 
-This repository holds the deprecated packages for Llama Cloud Services, which front LlamaParse - the hosted document parsing and knowledge-agent service. The entire README is a deprecation notice: the packages are deprecated, maintenance runs until May 1, 2026, and users are pointed to successor packages - a new Python package for Python and a scoped npm package for TypeScript - which the notice says provide the same functionality with better performance and active development. The GitHub topics describe what the service does rather than what the client is: PDF to markdown, text, JSON and Excel, DOCX to markdown, PPTX to JSON, and structured table extraction. That mapping is the useful part of this entry: it is a compact, vendor-stated description of the managed parsing surface and how to reach its current client.
+This repository holds the deprecated packages for Llama Cloud Services, which front LlamaParse - the hosted document parsing and knowledge-agent service. The entire README is a deprecation notice: the packages are deprecated, maintenance was scheduled to end on May 1, 2026 (now past, and the repository is archived), and users are pointed to successor packages - a new Python package for Python and a scoped npm package for TypeScript - which the notice says provide the same functionality with better performance and active development. The GitHub topics describe what the service does rather than what the client is: PDF to markdown, text, JSON and Excel, DOCX to markdown, PPTX to JSON, and structured table extraction. That mapping is the useful part of this entry: it is a compact, vendor-stated description of the managed parsing surface and how to reach its current client.
 
 ## Why it's in the Arsenal
 
@@ -97,7 +97,7 @@ If you are migrating an existing integration, this repository is the place that 
 
 ## Limitations
 
-The repository is deprecated with a stated maintenance end date, so it will not receive fixes and installing it puts you on a path to a breaking upgrade. It is a client, not an implementation: no parsing logic, no model and no local execution mode, so none of the quality characteristics can be inspected or reproduced from the code. The service is metered and hosted, which means a cost per document and a data-residency decision, neither of which is documented in this repository. Any capability claim here describes the service's advertised surface as reflected in the repository topics, not a verified behaviour.
+The repository is deprecated and archived after its stated maintenance end date (May 1, 2026), so it will not receive fixes and installing it puts you on a path to a breaking upgrade. It is a client, not an implementation: no parsing logic, no model and no local execution mode, so none of the quality characteristics can be inspected or reproduced from the code. The service is metered and hosted, which means a cost per document and a data-residency decision, neither of which is documented in this repository. Any capability claim here describes the service's advertised surface as reflected in the repository topics, not a verified behaviour.
 
 ## Relation to the Arsenal
 

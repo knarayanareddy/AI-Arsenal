@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [observability, tracing, evaluation, langchain]
 maturity: production
 cost_model: freemium
-github_stars: 35
+github_stars: 40
 github_stars_last_30d: 18
 trending_score: 9
-last_commit: "2026-12-12"
+last_commit: "2026-12-23"
 docs_url: "https://docs.langchain.com/langsmith/observability"
 demo_url: null
 paper_url: null
@@ -48,9 +48,9 @@ alternatives: [langfuse, phoenix, helicone, opik]
 integrates_with: [langchain, langgraph]
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Re-verified 2026-10-25 against docs.langchain.com: Cloud/BYOC/self-hosted topologies (self-hosted and BYOC need the enterprise plan), 14-day base vs 180-day extended retention with automatic upgrades, plus Engine and Deployment. github_url moved to the Python SDK repo after langsmith-sdk was archived on 2026-10-16."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 40, last push 2026-12-23, MIT); docs pages resolve. Cloud/BYOC/self-hosted topologies and 14/180-day retention claims re-read; source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

@@ -25,15 +25,15 @@ known_issues:
   - Chart rendering resolution affects whether small labels/values are legible to the model
   - Widely used and public, so contamination is likely in recent models
 leaderboards:
-  - name: ChartQA (Papers with Code)
-    url: https://paperswithcode.com/sota/chart-question-answering-on-chartqa
-    last_checked: '2026-07-08'
+  - name: ChartQA — Hugging Face dataset
+    url: https://huggingface.co/datasets/HuggingFaceM4/ChartQA
+    last_checked: "2026-12-27"
 recommended_usage:
   - Report human-split and machine-split accuracy separately — the human split is the meaningful difficulty
   - Use it to gauge document/chart-reading ability for RAG-over-documents and analytics assistants
   - Feed charts at high resolution; degraded input disproportionately hurts value-reading questions
   - Pair with a broader multimodal benchmark to avoid over-indexing on chart-specific skill
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -42,10 +42,7 @@ related_benchmarks:
   - mathvista
   - mmbench
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the ChartQA paper (arXiv:2203.10244) and vis-nlp/ChartQA repo; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: verified vis-nlp/ChartQA and arXiv:2203.10244 live; replaced dead Papers With Code link with the Hugging Face ChartQA dataset page. Claims unchanged. Source-based check; no hands-on run."
 tags:
   - evaluation
   - multimodal
@@ -113,6 +110,6 @@ Chart/document-understanding benchmark in the multimodal category; relevant to m
 
 ## Resources
 
-- [ChartQA (Papers with Code)](https://paperswithcode.com/sota/chart-question-answering-on-chartqa)
+- [ChartQA dataset — Hugging Face](https://huggingface.co/datasets/HuggingFaceM4/ChartQA)
 - [vis-nlp/ChartQA repo](https://github.com/vis-nlp/ChartQA)
 - [ChartQA paper — Masry et al., 2022](https://arxiv.org/abs/2203.10244)

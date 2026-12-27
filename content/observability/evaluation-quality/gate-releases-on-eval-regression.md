@@ -11,7 +11,7 @@ verification_status: production-verified
 data_sensitivity:
   - internal
   - pii
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 
 instrumentation_contract:
   sampling: "100% of CI-gate eval runs (every prompt/model/retriever change triggers a full run against the golden dataset); 1-5% of production traffic sampled continuously into a candidate pool for promotion into the golden dataset after review"
@@ -57,6 +57,7 @@ added_date: "2026-07-06"
 added_by: "maintainer"
 status: "active"
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: entry re-read; related projects (RAGAS, DeepEval), build example, architecture and tip links verified; guidance unchanged. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -173,4 +174,4 @@ Evidence for `verification_status: production-verified`: CI-gated evaluation aga
 - [DeepEval](../../projects/benchmarks-and-evals/deepeval.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

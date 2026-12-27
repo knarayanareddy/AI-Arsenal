@@ -4,10 +4,10 @@ name: Taste Lab
 type: tool
 job:
   - web-scraping
-description: Extracts and analyzes the design DNA of any website for AI agent consumption
-url: https://taste-lab.com
-cost_model: freemium
-pricing_detail: Free tier with paid upgrades
+description: "Claude Code skill that reverse-engineers any website's design DNA and trade-offs for AI agent consumption"
+url: https://www.tastelab.xyz/
+cost_model: open-source
+pricing_detail: "MIT open-source Claude Code skill (free); requires Playwright MCP; a paid v2 is in beta"
 tags:
   - agents
   - retrieval
@@ -15,16 +15,16 @@ maturity: beta
 stack:
   - python
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
-self_hostable: false
-open_source: false
-source_url: null
-docs_url: null
-github_url: null
+free_tier_limits: "Free and open source; you pay only your own model and tool usage"
+self_hostable: true
+open_source: true
+source_url: "https://github.com/senlindesign/taste-skill"
+docs_url: "https://www.tastelab.xyz/"
+github_url: "https://github.com/senlindesign/taste-skill"
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -35,13 +35,10 @@ best_when:
   - You're building a design-aware agent and need structured 'design DNA' rather than raw screenshots
 avoid_when:
   - You need general-purpose web scraping/crawling (this tool is narrowly scoped to design extraction)
-  - You need an open-source or self-hostable option
+  - You do not use Claude Code or Gemini CLI — it installs as an agent skill and requires Playwright MCP
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source niche product sourced from a curated newsletter; not independently verified.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: taste-lab.com is a parked page; the product lives at tastelab.xyz and github.com/senlindesign/taste-skill (MIT, 615 stars, last push 2026-07-07). The repo documents the /taste four-step design-DNA skill for Claude Code and Gemini CLI. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Newly listed on Techpresso; evaluate for design-aware agent pipelines
 status: active
@@ -54,7 +51,7 @@ buzz_sources:
 
 ## Overview
 
-A niche tool that extracts a website's visual/design system — colors, typography, layout patterns — into structured data an AI agent can reuse, rather than working from raw screenshots.
+Taste Lab (the /taste skill) reverse-engineers a website's visual design taste for AI agents. Running `/taste <url>` in Claude Code or Gemini CLI drives Playwright MCP through a four-step pipeline — Extract Measurements, Detect Patterns, Infer Taste, Observer — and writes a Design Map plus a Taste DNA file in Markdown and JSON, with concrete tokens and the trade-offs behind them.
 
 ## Why It's in the Arsenal
 
@@ -62,20 +59,20 @@ The case for Taste Lab rests on its documentation and observed adoption rather t
 
 ## Key Features
 
-- Extracts structured 'design DNA' from a live website
-- Output intended for direct agent consumption
+- Produces a Design Map (colors, typography, spacing, radius, shadows) and a Taste DNA of four principles with trigger, decision, reason, evidence and trade-off
+- Runs as a /taste slash command in Claude Code and Gemini CLI via Playwright MCP
+- Outputs Markdown and JSON files that can feed CLAUDE.md, Cursor/Windsurf rules or design pipelines
 
 ## Architecture / How It Works
 
-Analyzes a target site's rendered styles and layout, then outputs a structured summary of its design system for downstream use by a design-aware agent.
-
-The pipeline is fetch to parse to normalise, and each stage drops information; the stage that drops the most is usually the one that matters for your corpus. Inspect the normalised output at each boundary, because a parser that silently loses a table looks exactly like one that worked on clean input. Data crosses a boundary you do not control on the web-scraping path; under a freemium cost model; with `taste-lab`, `name`, `taste`, which makes the failure modes specific: timeouts, exhausted quotas and expired credentials. Decide what your system does in each case before the first request, because a dependency that is slow and one that is absent need different handling.
+The skill runs a four-step agent pipeline on the target URL: Extract Measurements, Detect Patterns, Infer Taste and Observer. Playwright MCP loads the page and captures screenshots, an anti-slop check validates the output, and the skill writes `{domain}.md` and `{domain}.json` and can copy the Taste DNA section into `CLAUDE.md`.
 
 ## Getting Started
 
 ```bash
-# Open the project page and follow the documented onboarding.
-# https://taste-lab.com
+git clone https://github.com/senlindesign/taste-skill ~/.claude/skills/taste
+# install Playwright MCP, then in Claude Code:
+/taste https://linear.app
 ```
 
 ## Use Cases
@@ -88,25 +85,26 @@ The pipeline is fetch to parse to normalise, and each stage drops information; t
 
 - The implementation detail worth reading before adopting Taste Lab is specific — analyzes a target site's rendered styles and layout, then outputs a structured summary of its design system for downstream use by a design-aware agent — and that is where a capability claim either survives contact with your data or does not.
 - No direct sibling is catalogued for Taste Lab in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.
-- Depending on Taste Lab means depending on a service rather than a package, which makes substitution easy and outage handling someone else's.
+- It is an open-source MIT skill: it runs locally inside your agent with no account, API key or hosted service to depend on.
 - Marked beta, so Taste Lab's interface may still move; pin the version you build against rather than tracking latest.
 
 ## Limitations / When NOT to Use
 
-- There is no self-hosted path to Taste Lab, so quota and rate-limit changes are the vendor's to make and yours to absorb.
+- It requires an agent host that supports skills plus a Playwright MCP setup, and the README documents Claude Code and Gemini CLI rather than every agent.
 - Documentation for Taste Lab describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
-- Taste Lab is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.
+- Repository activity is slow (last push 2026-07-07), so pin the commit you install and expect to maintain any fixes yourself.
 
 ## Integration Patterns
 
-- *Wiring*: adopt Taste Lab as a Python dependency or sidecar service against the `web-scraping` job.  For a RAG pipeline this is the retrieval leg: keep the embedding model and the index in separate services so you can re-embed the corpus without touching the query path, and re-run the benchmark after any change to the chunking or the vector store.
+- *Wiring*: clone the skill into your agent's skills directory and connect Playwright MCP; no API key or service is required.
 - *Alternatives*: no direct sibling is catalogued in this phase yet, which makes this entry the reference point for the job. Treat that as a gap to check rather than as evidence of uniqueness: the honest comparison is against whatever your team already runs for this job.
-- *Deployment and cost*: Confirm which tier you are on before committing: free-tier limits change, and a self-hosted option usually exists if the hosted quota becomes the constraint.
+- *Deployment and cost*: The skill is MIT-licensed and free; budget only your own model and Playwright usage.
 - *Before production*: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.
 
 ## Resources
 
-- [Taste Lab](https://taste-lab.com)
+- [Taste Lab site](https://www.tastelab.xyz/)
+- [GitHub — senlindesign/taste-skill](https://github.com/senlindesign/taste-skill)
 
 ## Buzz & Reception
 
@@ -114,4 +112,4 @@ The pipeline is fetch to parse to normalise, and each stage drops information; t
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer; site and repository verified live._

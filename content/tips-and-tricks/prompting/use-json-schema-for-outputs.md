@@ -25,8 +25,9 @@ related_tips:
   - separate-system-and-task-prompts
 added_date: "2026-06-13"
 added_by: maintainer
-last_reviewed: "2026-07-02"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: Re-read; evergreen native structured-output guidance; no external source URL. Related tips verified present. Source-based check; no hands-on run."
 ---
 
 ## What & Why

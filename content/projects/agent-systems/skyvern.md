@@ -15,10 +15,10 @@ tags:
   - llm
 maturity: production
 cost_model: freemium
-github_stars: 23661
+github_stars: 23769
 github_stars_last_30d: 571
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-26'
 docs_url: https://www.skyvern.com/docs/
 demo_url: null
 paper_url: null
@@ -51,16 +51,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (22.1k), AGPL-3.0, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. Anti-fragility claims describe the mechanism (vision-based grounding vs selectors) per official docs; per-task reliability not independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: repo, AGPL-3.0 licence and docs verified via GitHub; stars 23,769, last push 2026-12-26. Anti-fragility claims describe the mechanism per official docs; per-task reliability not independently benchmarked here."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/Skyvern-AI/skyvern
-    date: '2026-07-08'
-    description: 22.1k stars, YC-backed company, active development
+    date: '2026-12-27'
+    description: 23.8k stars on GitHub as of 2026-12-27, YC-backed company, active development
 featured: false
 status: active
 ---

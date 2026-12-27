@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 10
 trending_score: 16
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: nunchaku
@@ -39,7 +39,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 3971
+github_stars: 3975
 last_commit: '2026-09-06'
 docs_url: https://nunchaku.tech/docs/nunchaku/
 phase: inference-engine
@@ -49,7 +49,6 @@ relation_to_stack:
   - deploy-as-is
   - build-on-top
 health_signals:
-  - actively-maintained
   - research-origin
 ecosystem_role:
   - A 4-bit inference engine for diffusion transformers that cuts VRAM and speeds up image generation with minimal quality loss.
@@ -59,7 +58,7 @@ best_for:
 avoid_if:
   - You need broad model coverage rather than diffusion-transformer-specific kernels
   - You require lossless full-precision fidelity, since 4-bit quantization introduces small quality trade-offs
-enrichment_notes: Repository, Apache-2.0 license, and 2026-09-06 activity verified via the GitHub API on 2026-10-24. ICLR 2025 Spotlight (SVDQuant). Quality/speed depend on model and hardware.
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 3,975 stars, Apache-2.0, last push 2026-09-06 (no longer within 30 days, so actively-maintained was removed). ICLR 2025 Spotlight (SVDQuant); source-based check; no hands-on run."
 ---
 
 ## Overview

@@ -13,10 +13,10 @@ org_or_maintainer: "jax-ml"
 tags: [research, training]
 maturity: production
 cost_model: open-source
-github_stars: 36763
+github_stars: 36844
 github_stars_last_30d: 405
 trending_score: 47
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://docs.jax.dev"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 36358 stars, Apache-2.0 license, Python primary language, last commit 2026-09-28, single topic 'jax', homepage docs.jax.dev. Tracing, jaxpr lowering, XLA compilation, pure callbacks, and sharding annotations are described in official docs; no accelerator kernel was benchmarked."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 36,844 stars and last push 2026-12-27 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/jax-ml/jax", "date": "2026-09-28", "description": "36,358 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source":"github-trending","url":"https://github.com/jax-ml/jax","date":"2026-12-27","description":"36,844 stars and last commit 2026-12-27 on GitHub as of 2026-12-27 (verified via GitHub and ungh.cc)"}]
 featured: false
 status: active
 ---
@@ -115,4 +115,4 @@ The functional and compile-first counterpart to the general framework entry in t
 - [Neural network, optimization, and data pipeline libraries](https://docs.jax.dev/en/latest/index.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (36,358 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (36,844 stars, last commit 2026-12-27, license Apache-2.0, verified via GitHub on 2026-12-27)*

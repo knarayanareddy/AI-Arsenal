@@ -13,7 +13,7 @@ org_or_maintainer: "PaddlePaddle"
 tags: [llm, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 13005
+github_stars: 13016
 github_stars_last_30d: 26
 trending_score: 17
 last_commit: "2026-05-23"
@@ -41,12 +41,12 @@ alternatives: [onnxruntime, langchain, llamaindex]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (12979), Apache-2.0, last commit 2026-05-23, Python, and the topic list were API-verified. LLM collection classes, the inference library with HTTP and gRPC plus streaming, the compression utilities, retrieval components, and AutoModel factories come from the official docs. Framework-commitment and release-lag caveats are engineering judgement."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 13,016 stars, and last push 2026-05-23 verified live; docs resolve. LLM/inference/retrieval claims rechecked against docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/PaddlePaddle/PaddleNLP", "date": "2026-09-28", "description": "12,979 stars and last commit 2026-05-23 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/PaddlePaddle/PaddleNLP", "date": "2026-12-27", "description": "13,016 stars and last commit 2026-05-23 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -117,4 +117,4 @@ This is the language-model entry in content/projects/frameworks for the Paddle s
 - [PaddleNLP large model development guide](https://paddlenlp.readthedocs.io/zh/latest/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (12,979 stars, last commit 2026-05-23, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (13,016 stars, last commit 2026-05-23, license Apache-2.0, verified via GitHub on 2026-12-27)*

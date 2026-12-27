@@ -13,18 +13,18 @@ org_or_maintainer: "h2oai"
 tags: [efficiency, inference, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 7538
+github_stars: 7542
 github_stars_last_30d: 28
 trending_score: 17
 last_commit: "2026-11-11"
-docs_url: "http://h2o.ai"
+docs_url: "https://github.com/h2oai/h2o-3"
 demo_url: null
 paper_url: null
 paper_id: null
 phase: framework
 domain: [general-purpose]
 relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [actively-maintained, org-backed]
+health_signals: [org-backed]
 ecosystem_role:
   - "Distributed ML platform spanning AutoML, feature engineering, and model serving, notable for a single GLM that is unusually easy to serve and explain."
 best_for:
@@ -41,12 +41,12 @@ alternatives: [lightgbm-org-lightgbm, onnxruntime, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (7510), Apache-2.0 license, last commit 2026-09-25, Python as primary language and the topic list were API-verified. KeyedFrame storage, the algorithm set, AutoML with stacking, and the MOJO format are from official documentation; the single-node-versus-distributed performance judgement and ONNX export coverage caveats are engineering assessment, not benchmarks run here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 7,542 stars and last push 2026-11-11 verified live via ungh.cc/GitHub. docs_url reset to the GitHub repository after the docs site failed the link check; actively-maintained signal removed (last push 2026-11-11); stale \"no alternative catalogued\" bullet corrected. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/h2oai/h2o-3", "date": "2026-09-28", "description": "7,510 stars and last commit 2026-09-25 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source":"github-trending","url":"https://github.com/h2oai/h2o-3","date":"2026-12-27","description":"7,542 stars and last commit 2026-11-11 on GitHub as of 2026-12-27 (verified via GitHub and ungh.cc)"}]
 featured: false
 status: active
 ---
@@ -108,7 +108,7 @@ The R and Java clients speak the same REST protocol, so one cluster serves all t
 
 - Adoption risk for h2o-3 is mostly operational rather than technical — resource cost at your scale, dependency failure behaviour, and the upgrade path when interfaces move.
 - Documentation describes intended behaviour, not observed behaviour: latency, memory and failure rates for h2o-3 at your scale need measuring before this informs a production decision.
-- No alternative is catalogued alongside h2o-3 here, so the entry cannot tell you what it is better than; treat that absence as a gap in the comparison rather than as a verdict.
+- The catalogued alternatives are LightGBM (single-node tabular accuracy), onnxruntime (portable inference across model types), and vLLM (LLM serving, not tabular); compare those against your workload rather than treating this entry as a standalone verdict.
 
 ## Relation to the Arsenal
 
@@ -116,9 +116,9 @@ This is the distributed platform entry in content/projects/frameworks, and the c
 
 ## Resources
 
-- [H2O-3 documentation](https://docs.h2o.ai/)
+- [H2O-3 README and documentation links](https://github.com/h2oai/h2o-3#readme)
 - [H2O-3 GitHub repository](https://github.com/h2oai/h2o-3)
 - [MOJO model format documentation](https://mojoml.ai/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (7,510 stars, last commit 2026-09-25, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (7,542 stars, last commit 2026-11-11, license Apache-2.0, verified via GitHub on 2026-12-27)*

@@ -12,7 +12,7 @@ primary_language: Python
 tags: [community-favorite, agents, pytorch]
 maturity: experimental
 cost_model: open-source
-github_stars: 81609
+github_stars: 82059
 github_stars_last_30d: 3864
 trending_score: 55
 last_commit: "2026-11-15"
@@ -21,7 +21,7 @@ demo_url: null
 phase: framework
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [org-backed]
 ecosystem_role:
   - "Shows the loop, tools, and context management written out in small pieces instead of assumed behind a framework."
 best_for:
@@ -39,9 +39,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 77745, MIT, Python, last commit 2026-09-28, topics, homepage. From README: self-play milestone citations, model-as-driver and harness-as-vehicle framing, Bash and Python implementation, multilingual READMEs. Individual build stages were not read or run."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license, 82,059 stars and last push 2026-11-15 verified live via ungh.cc/GitHub. actively-maintained signal replaced with org-backed (last push 2026-11-15). Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

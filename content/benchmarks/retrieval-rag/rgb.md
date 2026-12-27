@@ -23,10 +23,10 @@ protocol:
 leaderboards:
   - name: "RGB — GitHub (Chen et al.)"
     url: "https://github.com/chen700564/RGB"
-    last_checked: "2026-07-06"
-  - name: "RGB — arXiv:2312.10336"
-    url: "https://arxiv.org/abs/2312.10336"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
+  - name: "RGB — arXiv:2309.01431"
+    url: "https://arxiv.org/abs/2309.01431"
+    last_checked: "2026-12-27"
 known_issues:
   - "English and Chinese only — no multilingual coverage beyond those two; results may not transfer to other languages"
   - "Answer is derived from a fixed small retrieved context (default 5 passages) — robustness depends heavily on the retriever and noise_rate, which must be stated"
@@ -38,13 +38,13 @@ recommended_usage:
   - "Always report all four abilities separately and state noise_rate / passage_num / language"
   - "Pair with an end-to-end RAG eval (e.g. RAGAS) — RGB isolates robustness, not answer quality"
   - "Re-check the live repository before citing any 'SOTA' — it has no single maintained leaderboard"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [beir]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official RGB GitHub repo and the primary paper (arXiv:2312.10336). Protocol-variant, language-coverage, and aging/robustness-slice notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: verified chen700564/RGB repo live; corrected the paper arXiv ID from 2312.10336 to 2309.01431 in links and notes. Snapshot observations unchanged (2026-07). Source-based check; no hands-on run."
 tags: [evaluation, retrieval, rag, benchmark]
 ---
 
@@ -115,8 +115,8 @@ RGB is the controlled counterpart to Natural Questions: same retrieval setting, 
 ## Resources
 
 - [Dataset – GitHub (chen700564/RGB)](https://github.com/chen700564/RGB)
-- [Paper – Chen et al., "Benchmarking Large Language Models in Retrieval-Augmented Generation", arXiv:2312.10336](https://arxiv.org/abs/2312.10336)
+- [Paper – Chen et al., "Benchmarking Large Language Models in Retrieval-Augmented Generation", arXiv:2309.01431](https://arxiv.org/abs/2309.01431)
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

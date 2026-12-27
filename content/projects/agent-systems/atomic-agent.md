@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [local, inference, memory]
 maturity: alpha
 cost_model: open-source
-github_stars: 3639
+github_stars: 3671
 github_stars_last_30d: 1124
 trending_score: 55
-last_commit: "2026-12-09"
+last_commit: "2026-12-18"
 docs_url: "https://github.com/AtomicBot-ai/atomic-agent#readme"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [openclaw, codewhale, crewai, langgraph]
 integrates_with: []
 corresponding_tool_entry: atomic-agent-tool
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics and issue count came from the GitHub API. Install commands, TurboQuant and GAIA figures, dependency list (Playwright, better-sqlite3, grammY, pdf.js, Tauri) and import targets are read from the official README and acknowledgements; the GAIA score was not reproduced here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 3,671 stars, last push 2026-12-18, MIT, TypeScript. Install commands, GAIA claim, dependencies and import targets unchanged in README. Source-based check; GAIA score not reproduced."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

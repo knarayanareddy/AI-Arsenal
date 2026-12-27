@@ -13,10 +13,10 @@ org_or_maintainer: "hiyouga"
 tags: [fine-tuning, rlhf, llm]
 maturity: production
 cost_model: open-source
-github_stars: 76528
+github_stars: 76723
 github_stars_last_30d: 1386
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-25"
 docs_url: "https://llamafactory.readthedocs.io"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [ms-swift, jingyaogong-minimind, karpathy-nanochat, peft]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 75142 stars, Apache-2.0 license, Python primary language, last commit 2026-09-28, 19 GitHub topics including lora, qlora, rlhf, peft, quantization. Model-count, backend, and export-path claims come from the official README and docs; no fine-tuning run was executed here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 76,723 stars, last push 2026-12-25, Apache-2.0; docs resolve. Model-count, backend and export-path claims come from the official README and docs; no fine-tuning run executed."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/hiyouga/LlamaFactory", "date": "2026-09-28", "description": "75,142 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/hiyouga/LlamaFactory", "date": "2026-12-27", "description": "76,723 stars and last commit 2026-12-25 on GitHub as of 2026-12-27 (GitHub)"}]
 featured: false
 status: active
 ---
@@ -113,4 +113,4 @@ The primary training-and-alignment entry for the Arsenal's model-definition laye
 - [Hugging Face TRL, the RL trainer library it configures](https://huggingface.co/docs/trl/index)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (75,142 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (76,723 stars, last commit 2026-12-25, license Apache-2.0, verified via GitHub on 2026-12-27)*

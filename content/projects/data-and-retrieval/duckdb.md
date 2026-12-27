@@ -25,7 +25,7 @@ featured: false
 github_stars_last_30d: 2179
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 status: active
 id: duckdb
@@ -44,8 +44,8 @@ tags:
   - local
 maturity: production
 cost_model: open-source
-github_stars: 43942
-last_commit: '2026-12-11'
+github_stars: 44491
+last_commit: "2026-12-24"
 docs_url: http://www.duckdb.org
 phase: data-and-retrieval
 domain:
@@ -66,10 +66,7 @@ avoid_if:
   - You need multi-writer concurrent access over a network, because this is an embedded, single-process engine rather than a server other machines connect to.
   - Your data already lives in a warehouse, because moving a warehouse workload onto a local engine is a rewrite rather than a query, and the warehouse is already solving the concurrency problem.
   - You are on an unsupported platform without a build path, since development needs CMake, Python 3 and a C++17 compiler and the project recommends consulting its endoflife page for support status.
-enrichment_notes: |-
-  Repository, MIT license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. OLAP-focused, single-node by design.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 44,491 stars, last commit 2026-12-24, MIT; docs site live. In-process OLAP claims unchanged. Source-based check; no hands-on run."
 ---
 
 ## Overview

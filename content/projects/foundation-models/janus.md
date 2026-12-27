@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 13
 trending_score: 16
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: watching
 id: janus
@@ -40,7 +40,7 @@ tags:
   - inference
 maturity: beta
 cost_model: open-source
-github_stars: 17775
+github_stars: 17770
 last_commit: '2025-02-01'
 docs_url: https://github.com/deepseek-ai/Janus
 phase: foundation-model
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - You need best-in-class quality on either understanding or generation alone, where specialized models lead
   - You need production stability rather than a research release
-enrichment_notes: Repository, MIT license, and 2025-02-01 activity verified via the GitHub API on 2026-07-12. Research release; quality varies by task. Dormancy re-checked 2026-10-24, when the GitHub API reported 17762 stars and last push 2025-02-01; claims in the entry re-read against the repository.
+enrichment_notes: "Refreshed 2026-12-27: repo verified (17,770 stars, last push 2025-02-01, MIT); dormancy unchanged and Janus-Pro lineage still noted in README. Source-based check; no hands-on run."
 ---
 
 ## Overview

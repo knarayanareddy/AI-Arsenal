@@ -8,7 +8,7 @@ tags:
   - llm
   - data
 added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -102,7 +102,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Fly.io](../serving-and-deployment/fly-io.md) | serving and deployment | deployment, production-serving | usage-based | Yes | No | No | polyglot | recommended |
 | [FuzzyAI](../evaluation-and-observability/fuzzyai.md) | evaluation and observability | security-and-guardrails, evaluation | open-source | Yes | Yes | Yes | polyglot | use-with-caution |
 | [GitHub Copilot](../dx-and-tooling/github-copilot.md) | dx and tooling | prototyping | freemium | Yes | No | No | typescript, python, polyglot | solid-choice |
-| [Google Vertex AI](../serving-and-deployment/google-vertex-ai.md) | serving and deployment | deployment | usage-based | Yes | No | No | polyglot | solid-choice |
+| [Google Vertex AI (Gemini Enterprise Agent Platform)](../serving-and-deployment/google-vertex-ai.md) | serving and deployment | deployment | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Graphite](../dx-and-tooling/graphite.md) | dx and tooling | evaluation, monitoring | freemium | Yes | No | No | polyglot | solid-choice |
 | [Greptile](../dx-and-tooling/greptile.md) | dx and tooling | evaluation, monitoring | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [Groq](../model-layer/groq.md) | model layer | production-serving | usage-based | Yes | No | No | python, polyglot | recommended |
@@ -161,6 +161,6 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Warp](../dx-and-tooling/warp.md) | dx and tooling | prototyping, orchestration | freemium | Yes | No | No | polyglot | solid-choice |
 | [IBM watsonx Orchestrate](../orchestration/watsonx-orchestrate.md) | orchestration | orchestration, deployment | paid | No | No | No | polyglot | solid-choice |
 | [xAI API](../model-layer/xai.md) | model layer | production-serving, prototyping | usage-based | No | No | No | python, typescript, polyglot | solid-choice |
-| [XiuRouter](../serving-and-deployment/xiurouter.md) | serving and deployment | production-serving, prototyping | usage-based | No | No | No | polyglot | watching |
+| [XiuAI](../serving-and-deployment/xiurouter.md) | serving and deployment | production-serving, prototyping | usage-based | No | No | No | polyglot | watching |
 | [Zapier MCP](../orchestration/zapier-mcp.md) | orchestration | orchestration | freemium | Yes | No | No | polyglot | solid-choice |
 | [Zyte](../data-ingestion/zyte.md) | data ingestion | web-scraping | usage-based | Yes | No | No | python, polyglot | recommended |

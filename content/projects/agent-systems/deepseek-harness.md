@@ -13,10 +13,10 @@ org_or_maintainer: "DeepSeek AI"
 tags: [agents, tool-use, code-gen]
 maturity: beta
 cost_model: open-source
-github_stars: 293978
+github_stars: 300835
 github_stars_last_30d: 33553
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://deepseek-harness.github.io/deepseek-harness/"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2608.25512"
@@ -41,9 +41,9 @@ alternatives: [claude-code, openai-codex-cli, gemini-cli, opencode]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (260,425), forks (31,458), licence (MIT), primary language (TypeScript), contributors (48) and last push (2026-10-23) verified via the GitHub API on 2026-10-24 for a repository created 2026-08-13. Behavioural claims come from the README and docs/architecture.md; nothing here was run hands-on, and the developer-preview warning means the plugin surface should be expected to move."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 300,835 stars, last push 2026-12-26, MIT, TypeScript. README and docs/architecture.md claims unchanged; developer-preview warning still present. Source-based check; no hands-on run."
 added_date: "2026-10-24"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/deepseek-ai/deepseek-harness", "date": "2026-10-24", "description": "260,425 stars and 31,458 forks within ten weeks of the 2026-08-13 repository creation (GitHub API)"}]
@@ -102,7 +102,7 @@ Read `SAFETY.md` before the first run: the base bundle installs a sandbox and an
 - The Cordis model is the barrier to entry. Understanding profiles, bundles, patch precedence and effect unwinding is prerequisite knowledge, and the ecosystem of people who have it is small.
 - Extensibility is not the same as fitness: the shipped tools and permission defaults are tuned for general software work, and a constrained tool budget still has to be configured deliberately.
 - Community and third-party plugins are early — the `dsh-plugin` topic is the discovery mechanism, not a registry with review or versioning — so supply-chain review is on you.
-- The repository is ten weeks old at the time of writing, with no long-running release history to judge stability against.
+- The repository was created in August 2026, so it has no long-running release history to judge stability against.
 
 ## Relation to the Arsenal
 

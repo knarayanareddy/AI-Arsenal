@@ -4,26 +4,26 @@ name: Code Arena
 type: tool
 job:
   - evaluation
-description: Benchmark and compare AI models in a competitive coding environment
-url: https://codearena.ai
+description: Benchmark and compare AI coding models by having them build apps side by side, with community votes feeding public leaderboards
+url: https://arena.ai/code
 cost_model: freemium
-pricing_detail: Free tier with paid upgrades
+pricing_detail: Free to use; no paid tier advertised
 tags:
   - evaluation
 maturity: beta
 stack:
   - python
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
+free_tier_limits: Free to use; a free account is optional to save work
 self_hostable: false
 open_source: false
-source_url: null
-docs_url: null
+source_url: https://arena.ai/
+docs_url: https://arena.ai/blog/code-arena
 github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -37,10 +37,7 @@ avoid_when:
   - You need an open-source or self-hostable evaluation harness
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source product sourced from a curated newsletter; not independently verified.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: Code Arena is Arena's (formerly LMArena) coding workspace at arena.ai/code; codearena.ai resolves. Models build apps side by side; anonymous votes feed public WebDev and Fullstack leaderboards. Free to use. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Benchmarking tool; useful alongside existing evaluation frameworks
 status: active
@@ -53,7 +50,7 @@ buzz_sources:
 
 ## Overview
 
-A platform for benchmarking and comparing AI models' coding ability head-to-head in a competitive format, intended to give comparative signal when choosing a code-generation model.
+Arena's Code Arena (formerly LMArena) is a free workspace where AI coding models build apps side by side from the same prompt. In Battle mode two anonymous models answer, the user votes, and the votes feed public WebDev and Fullstack leaderboards; Fullstack builds add PostgreSQL, auth and deployments.
 
 ## Why It's in the Arsenal
 
@@ -61,12 +58,13 @@ The case for Code Arena rests on its documentation and observed adoption rather 
 
 ## Key Features
 
-- Head-to-head competitive coding benchmarks
-- Comparative signal across multiple models
+- Battle mode: two anonymous models build the same app and your vote ranks them
+- Public WebDev and Fullstack leaderboards driven by community votes
+- Side-by-side and direct modes for non-ranked comparisons
 
 ## Architecture / How It Works
 
-Models are pitted against shared coding tasks or against each other, with results aggregated into comparative rankings.
+Models act as agents inside controlled environments: they plan, create and edit files through tool calls and render a live preview. Votes cast while model names are hidden feed the leaderboard.
 
 The flow is request to span to aggregate: spans are written asynchronously, so a dashboard can lag the request that produced it, and any sampling or batching setting changes what the aggregate score represents. Internally the work is request to normalisation to result: the input is transformed into the shape the backend expects and returned in a form your code can parse on the evaluation path; under a freemium cost model; with `code-arena`, `name`, `code`. That intermediate representation is the thing to log when the output is wrong, because a silent transformation is the usual reason a result cannot be reproduced.
 
@@ -74,7 +72,7 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ```bash
 # Open the project page and follow the documented onboarding.
-# https://codearena.ai
+# https://arena.ai/code
 ```
 
 ## Use Cases
@@ -105,7 +103,8 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ## Resources
 
-- [Code Arena](https://codearena.ai)
+- [Code Arena](https://arena.ai/code)
+- [How Code Arena works](https://arena.ai/blog/code-arena)
 
 ## Buzz & Reception
 
@@ -113,4 +112,4 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer_

@@ -16,10 +16,10 @@ tags:
   - efficiency
 maturity: beta
 cost_model: open-source
-github_stars: 19769
+github_stars: 19824
 github_stars_last_30d: 2385
 trending_score: 55
-last_commit: '2026-12-10'
+last_commit: "2026-12-22"
 docs_url: https://kvcache-ai.github.io/ktransformers/
 demo_url: null
 paper_url: null
@@ -50,16 +50,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (17.3k), Apache-2.0, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-08. Performance claims (DeepSeek-671B on 24GB GPU + large RAM, AMX speedups) are the project's published benchmarks from the MADSys/Approaching-AI team; not independently reproduced here.
+enrichment_notes: "Refreshed 2026-12-27: kvcache-ai/ktransformers verified via ungh.cc and GitHub (19,824 stars, last push 2026-12-22, Apache-2.0); docs site resolves. Performance claims not re-measured. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/kvcache-ai/ktransformers
     date: '2026-07-08'
-    description: 17.3k stars; trended on the DeepSeek-local wave; Tsinghua MADSys research origin
+    description: 19,824 stars; trended on the DeepSeek-local wave; Tsinghua MADSys research origin
 featured: false
 status: active
 ---

@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [agents, inference, security, stateful]
 maturity: beta
 cost_model: open-source
-github_stars: 8739
+github_stars: 8753
 github_stars_last_30d: 351
 trending_score: 43
-last_commit: "2026-12-11"
+last_commit: "2026-12-21"
 docs_url: "https://flueframework.com"
 demo_url: null
 phase: framework
@@ -38,9 +38,9 @@ alternatives: [braintrust, crewai, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 8388, Apache-2.0, TypeScript, last commit 2026-09-25, topics, homepage. From README: use-agent directive, useModel/useSandbox/useSkill/useTool, @flue/runtime and /node, claude-sonnet-4-6 example, feature and deployment lists. Durability internals untested."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (8,753 stars, last push 2026-12-21, Apache-2.0, TypeScript); docs resolve. README hook and deployment claims unchanged; durability untested. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

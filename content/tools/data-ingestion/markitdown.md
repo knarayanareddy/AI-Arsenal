@@ -29,7 +29,7 @@ alternatives:
   - llamaparse
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -44,15 +44,15 @@ avoid_when:
   - You need chunking, element metadata, or OCR pipelines built in; MarkItDown is conversion-only
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (163,979), license, and last push (2026-06-24) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (204,676 stars, MIT, last push 2026-12-14); README still documents the Office/PDF/image/audio converters. Feature claims from official docs; no hands-on run."
 verdict: solid-choice
 verdict_rationale: The pragmatic default for quick file-to-Markdown conversion; step up to layout-aware parsers when PDF fidelity matters
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/microsoft/markitdown
-    date: '2026-07-08'
-    description: 163,979 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "204,676 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview
@@ -118,7 +118,7 @@ Follow the official documentation at https://github.com/microsoft/markitdown#rea
 
 ## Buzz & Reception
 
-- 163,979 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 204,676 stars on GitHub as of 2026-12-27 (verified via GitHub).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; verified on GitHub.*

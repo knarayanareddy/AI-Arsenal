@@ -13,10 +13,10 @@ org_or_maintainer: "SWE-agent"
 tags: [code-gen, evaluation, research, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 20971
+github_stars: 21041
 github_stars_last_30d: 538
 trending_score: 55
-last_commit: "2026-12-08"
+last_commit: "2026-12-21"
 docs_url: "https://swe-agent.com"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [mini-swe-agent, openhands, swe-bench-swe-bench, aider]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (20433), MIT license, last commit 2026-09-21, Python as primary language and the topic list were API-verified. ACI commands, YAML config fields, batch mode, and the NeurIPS 2024 venue come from the official README and docs; the low hit-rate and token-cost claims are read from the project's own results, not reproduced here."
+enrichment_notes: "Refreshed 2026-12-27: repo and MIT licence verified via GitHub; stars 21,041, last push 2026-12-21; docs and config reference checked. ACI and config claims unchanged; low hit-rate and token-cost claims are from project results, not reproduced."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/SWE-agent/SWE-agent", "date": "2026-09-28", "description": "20,433 stars and last commit 2026-09-21 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/SWE-agent/SWE-agent",     "date": "2026-12-27", "description": "21,041 stars and last commit 2026-12-21 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -107,4 +107,4 @@ Read this next to the other agent-system entries in content/projects/agent-syste
 - [Configuration reference and command set](https://swe-agent.com/latest/config/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (20,433 stars, last commit 2026-09-21, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (21,041 stars, last commit 2026-12-21, license MIT, verified via GitHub API on 2026-12-27)*

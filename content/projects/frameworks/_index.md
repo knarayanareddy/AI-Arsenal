@@ -46,16 +46,16 @@ Before selecting a framework:
 
 ### Most Popular
 
-- [ponytail](./ponytail.md) — ⭐ 210428
-- [tensorflow](./tensorflow-tensorflow.md) — ⭐ 201296
-- [AutoGPT](./autogpt.md) — ⭐ 188473
-- [transformers](./huggingface-transformers.md) — ⭐ 169754
+- [ponytail](./ponytail.md) — ⭐ 220186
+- [tensorflow](./tensorflow-tensorflow.md) — ⭐ 200314
+- [AutoGPT](./autogpt.md) — ⭐ 188748
+- [transformers](./huggingface-transformers.md) — ⭐ 170334
 - [Stable Diffusion WebUI](./stable-diffusion-webui.md) — ⭐ 165431
-- [Dify](./dify.md) — ⭐ 162911
-- [ComfyUI](./comfy-org-comfyui.md) — ⭐ 151046
-- [ComfyUI](./comfyui.md) — ⭐ 151046
-- [LangChain](./langchain.md) — ⭐ 150709
-- [caveman](./caveman.md) — ⭐ 126368
+- [Dify](./dify.md) — ⭐ 163782
+- [ComfyUI](./comfy-org-comfyui.md) — ⭐ 153210
+- [ComfyUI](./comfyui.md) — ⭐ 153210
+- [LangChain](./langchain.md) — ⭐ 151227
+- [caveman](./caveman.md) — ⭐ 128901
 
 ### Browse All
 
@@ -111,7 +111,7 @@ Before selecting a framework:
 - [Gymnasium](./farama-foundation-gymnasium.md) — Standard API for reinforcement-learning environments with spaces, vectorisation, and a curated env registry
 - [FastMCP](./fastmcp.md) — Prefect's Python framework for building MCP servers, clients and interactive tools with generated schemas and built-in auth
 - [flue](./flue.md) — A TypeScript agent harness where an agent is a function that composes its own model, sandbox, skills, tools, and durability
-- [Flyte](./flyte.md) — Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced
+- [Flyte](./flyte.md) — Durable Python runtime for ML pipelines, model serving and agents; Flyte 2 is GA with an open-source Kubernetes backend
 - [FunASR](./funasr.md) — An industrial speech-recognition toolkit from Alibaba DAMO offering ASR, VAD, punctuation, diarization
 - [Gemini API Skills](./gemini-skills.md) — Library of agent skills for the Gemini API, SDK, and model interactions that installs into coding agents and skills CLIs
 - [GenAI Processors](./genai-processors.md) — Lightweight Python library from Google for building asynchronous, streaming, multimodal content-processing pipelines around Gemini and other models
@@ -128,7 +128,7 @@ Before selecting a framework:
 - [pytorch-image-models](./huggingface-pytorch-image-models.md) — Apache-2.0 collection of PyTorch image encoders with matched training, validation, and ONNX export scripts for fair comparison
 - [transformers](./huggingface-transformers.md) — Apache-2.0 model-definition layer exposing one AutoModel API over thousands of text, vision, audio, and multimodal checkpoints
 - [jax](./jax-ml-jax.md) — Apache-2.0 composable array framework whose jit, grad, vmap, and pmap transformations differentiate and compile Python programs
-- [Jina-serve](./jina-serve.md) — A cloud-native framework for building and serving multimodal AI services and pipelines as scalable microservices with gRPC/HTTP/WebSocket APIs and Kubernetes
+- [Jina-serve](./jina-serve.md) — Cloud-native framework for multimodal AI services as scalable gRPC/HTTP/WebSocket microservices; repository archived by its owner
 - [micrograd](./karpathy-micrograd.md) — Tiny scalar autograd engine plus neural-network layers with a PyTorch-shaped API, in a few hundred lines
 - [Kedro](./kedro.md) — A Python framework that applies software-engineering best practices to data science, structuring reproducible, maintainable
 - [Keras](./keras.md) — Multi-backend deep learning API that runs the same Keras 3 models on JAX, TensorFlow, PyTorch or OpenVINO

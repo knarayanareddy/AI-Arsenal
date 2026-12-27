@@ -9,7 +9,7 @@ tags:
   - data
 related_entries: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-13"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -132,15 +132,14 @@ This table is exhaustive for tools tagged with job = structured-output.
 |---|---|---|---|---|---|---|---|
 | [Anthropic API](../model-layer/anthropic-api.md) | model layer | usage-based | No | No | No | python, typescript, polyglot | recommended |
 | [BAML](../dx-and-tooling/baml.md) | dx and tooling | open-source | Yes | Yes | Yes | python, typescript | recommended |
-| [Basedash](../dx-and-tooling/basedash.md) | dx and tooling | paid | No | No | No | typescript | watching |
-| [Claude Artifact Player](../dx-and-tooling/claude-artifact-player.md) | dx and tooling | freemium | Yes | No | No | typescript | watching |
+| [Basedash](../dx-and-tooling/basedash.md) | dx and tooling | paid | No | Yes | No | typescript | watching |
+| [Vesta Player (formerly Claude Artifact Player)](../dx-and-tooling/claude-artifact-player.md) | dx and tooling | freemium | Yes | No | No | typescript | watching |
 | [DB-GPT](../orchestration/db-gpt.md) | orchestration | open-source | Yes | Yes | Yes | python | recommended |
 | [Extend](../data-ingestion/extend-ai.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Gemini API](../model-layer/gemini-api.md) | model layer | usage-based | Yes | No | No | python, typescript, java, go | recommended |
-| [Google Pomelli 2.0](../dx-and-tooling/google-pomelli-2-0.md) | dx and tooling | freemium | Yes | No | No | python | watching |
 | [Guardrails AI](../evaluation-and-observability/guardrails-ai.md) | evaluation and observability | freemium | Yes | Yes | Yes | python | recommended |
 | [Guidance](../model-layer/guidance.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
-| [Honen](../dx-and-tooling/honen.md) | dx and tooling | freemium | Yes | No | No | python | watching |
+| [Honen](../dx-and-tooling/honen.md) | dx and tooling | paid | No | No | No | python | watching |
 | [Instructor](../dx-and-tooling/instructor.md) | dx and tooling | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
 | [LM Format Enforcer](../model-layer/lm-format-enforcer.md) | model layer | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Marvin](../model-layer/marvin.md) | model layer | open-source | Yes | Yes | Yes | python | solid-choice |
@@ -153,7 +152,7 @@ This table is exhaustive for tools tagged with job = structured-output.
 | [Qursor](../dx-and-tooling/qursor.md) | dx and tooling | freemium | Yes | No | No | typescript | watching |
 | [Reducto](../data-ingestion/reducto.md) | data ingestion | usage-based | Yes | No | No | python | solid-choice |
 | [RubyLLM](../orchestration/ruby-llm.md) | orchestration | open-source | Yes | Yes | Yes | ruby | recommended |
-| [Vaani](../dx-and-tooling/vaani.md) | dx and tooling | freemium | Yes | No | No | python | watching |
+| [Vaani](../dx-and-tooling/vaani.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | watching |
 | [XGrammar](../model-layer/xgrammar.md) | model layer | open-source | Yes | Yes | Yes | python, cpp | recommended |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 

@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [cloud, code-gen, data]
 maturity: beta
 cost_model: freemium
-github_stars: 13385
+github_stars: 13409
 github_stars_last_30d: 361
 trending_score: 44
-last_commit: "2026-12-09"
+last_commit: "2026-12-24"
 docs_url: "https://insforge.dev"
 demo_url: null
 paper_url: null
@@ -35,9 +35,9 @@ alternatives: [supabase]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Architecture (MCP Server + CLI/Skills interface for agent-driven backend operations) confirmed directly from InsForge's own GitHub README; a third-party benchmark (MCPMark, per altools.ai coverage) reports InsForge outperforming Supabase on speed/token-efficiency/accuracy for agent-driven backend tasks specifically, giving independent comparative evidence beyond vendor claims.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (13,409 stars, Apache-2.0, last push 2026-12-24); MCP server and CLI/Skills interface re-read from README. MCPMark comparison remains third-party coverage (altools.ai). Source-based check; no hands-on run."
 added_date: "2026-06-14"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

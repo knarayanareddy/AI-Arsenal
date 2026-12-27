@@ -13,10 +13,10 @@ org_or_maintainer: "explosion"
 tags: [battle-tested]
 maturity: production
 cost_model: open-source
-github_stars: 34138
+github_stars: 34169
 github_stars_last_30d: 211
 trending_score: 32
-last_commit: "2026-12-09"
+last_commit: "2026-12-25"
 docs_url: "https://spacy.io"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 33927 stars, MIT license, Python primary language, last commit 2026-08-24, 18 GitHub topics. Component list, Doc/Span offset semantics, floret vectors, and CLI training commands are from official documentation; no pipeline was trained or benchmarked here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (34,169 stars, last push 2026-12-25, MIT, Python); docs and model pages resolve. Claims from official docs; no pipeline trained here. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/explosion/spaCy", "date": "2026-09-28", "description": "33,927 stars and last commit 2026-08-24 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -115,4 +115,4 @@ The classical text-processing layer beneath the LLM work in the Arsenal: the doc
 - [Trained pipelines and model packages](https://spacy.io/models)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (33,927 stars, last commit 2026-08-24, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (34,169 stars, last commit 2026-12-25, license MIT, verified via GitHub on 2026-12-27)*

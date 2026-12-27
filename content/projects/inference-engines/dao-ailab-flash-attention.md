@@ -13,10 +13,10 @@ org_or_maintainer: "Dao-AILab"
 tags: [attention, pytorch, efficiency]
 maturity: production
 cost_model: open-source
-github_stars: 25426
+github_stars: 25477
 github_stars_last_30d: 401
 trending_score: 47
-last_commit: "2026-12-12"
+last_commit: "2026-12-23"
 docs_url: null
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [headroom]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 25025 stars, BSD-3-Clause license, Python primary language, last commit 2026-09-28, empty topics, no homepage. IO-awareness, online softmax, triangular causal scheduling, and the MQA/GQA and sliding-window variants are from the published papers and README; no kernel was compiled or benchmarked in this session."
+enrichment_notes: "Refreshed 2026-12-27: Dao-AILab/flash-attention verified via ungh.cc and GitHub (25,477 stars, last push 2026-12-23, BSD-3-Clause); arXiv links checked. Kernel claims not re-benchmarked. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/Dao-AILab/flash-attention", "date": "2026-09-28", "description": "25,025 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/Dao-AILab/flash-attention", "date": "2026-09-28", "description": "25,477 stars and last commit 2026-12-23 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -116,4 +116,4 @@ The kernel layer underneath the long-context work in the Arsenal: the serving en
 - [FlashAttention-2 paper on arXiv](https://arxiv.org/abs/2307.08691)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (25,025 stars, last commit 2026-09-28, license BSD-3-Clause, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (25,477 stars, last commit 2026-12-23, license BSD-3-Clause, verified via GitHub on 2026-12-27)*

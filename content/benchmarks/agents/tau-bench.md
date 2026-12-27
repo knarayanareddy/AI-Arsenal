@@ -20,10 +20,10 @@ protocol:
 leaderboards:
   - name: "τ-bench Leaderboard"
     url: "https://github.com/sierra-research/tau-bench"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "CodeSOTA – τ2-bench"
     url: "https://www.codesota.com/browse/agentic/tool-use/tau2-bench"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Scores depend heavily on the user simulator and the judge model – swapping the simulator (e.g., GPT-4.1 vs GPT-5.2) shifts the whole ranking"
   - "The simulated user can be inconsistent across runs; pass@k variance is large, so report trials, not a single number"
@@ -34,13 +34,13 @@ recommended_usage:
   - "Report pass@1..pass@4 over multiple trials – single-run numbers are noisy"
   - "Use to test tool-use reliability and policy compliance under changing requirements"
   - "Pair with WebArena / OSWorld for GUI-action agents and GAIA for general assistance"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [gaia]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official τ-bench repo, the public leaderboard, and the primary paper. User-simulator / judge-protocol variance emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: checked sierra-research/tau-bench repo, CodeSOTA tau2 page, and arXiv:2406.12045 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags: [evaluation, agents, tool-use, benchmark]
 ---
 
@@ -114,4 +114,4 @@ Tool-use agent benchmark. Complements agent frameworks and orchestration tips.
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

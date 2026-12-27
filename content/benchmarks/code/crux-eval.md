@@ -24,7 +24,7 @@ protocol:
 leaderboards:
   - name: CRUXEval leaderboard
     url: https://crux-eval.github.io/
-    last_checked: '2026-07-08'
+    last_checked: '2026-12-27'
 known_issues:
   - Functions are short and simple by design; strong scores don't imply reasoning about large or stateful programs
   - Chain-of-thought prompting substantially changes scores, so numbers must state the prompting setup
@@ -35,7 +35,7 @@ recommended_usage:
   - Always report whether CoT was used — it is one of the largest score levers
   - Track the gap between output and input prediction; input prediction is typically harder and more discriminative
   - Pair with a generation benchmark for a fuller picture of coding ability
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -43,10 +43,7 @@ related_benchmarks:
   - humaneval
   - mbpp
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the CRUXEval paper (arXiv:2401.03065) and facebookresearch/cruxeval repo + site; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: checked crux-eval.github.io, facebookresearch/cruxeval repo, and arXiv:2401.03065 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags:
   - evaluation
   - code-gen

@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 98
 trending_score: 23
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: internvideo
@@ -43,7 +43,7 @@ tags:
   - embeddings
 maturity: production
 cost_model: open-source
-github_stars: 2427
+github_stars: 2430
 last_commit: '2026-07-02'
 docs_url: https://github.com/OpenGVLab/InternVideo
 phase: foundation-model
@@ -56,7 +56,6 @@ relation_to_stack:
 health_signals:
   - research-origin
   - org-backed
-  - actively-maintained
 ecosystem_role:
   - A video foundation-model family combining masked and contrastive pretraining to produce transferable video representations for understanding and retrieval.
 best_for:
@@ -65,10 +64,7 @@ best_for:
 avoid_if:
   - You only need image or text understanding, where lighter single-modality models are more efficient.
   - You require a turnkey hosted video API rather than research checkpoints you must serve yourself.
-enrichment_notes: |-
-  Official OpenGVLab repository (ECCV 2024 lineage), Apache-2.0 license, and 2026-07-02 activity were reviewed on 2026-07-12. Benchmark results are paper-reported.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo verified (2,430 stars, last push 2026-07-02, Apache-2.0, Python); README describes the InternVideo2 family and checkpoints. Source-based check; no hands-on run."
 ---
 
 ## Overview

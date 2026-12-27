@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [embeddings, retrieval, rag]
 maturity: production
 cost_model: freemium
-github_stars: 29868
+github_stars: 29945
 github_stars_last_30d: 1450
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-25"
 docs_url: "https://docs.trychroma.com"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [qdrant]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Chroma is the most frequently used vector database in RAG tutorials, LangChain/LlamaIndex quickstarts, and starter templates across the ecosystem, which is strong practical-adoption evidence for the prototyping/small-scale niche it targets.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 29,945 stars, last commit 2026-12-25, Apache-2.0; docs site live. Adoption claim is qualitative; no benchmark run. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, rag, cloud]
 maturity: production
 cost_model: open-source
-github_stars: 162911
+github_stars: 163782
 github_stars_last_30d: 17830
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://docs.dify.ai/"
 demo_url: null
 paper_url: null
@@ -39,9 +39,9 @@ alternatives: [langgraph, crewai]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Dify's very high GitHub star count (145K+) and active documentation site (docs.dify.ai) reflect substantial community adoption; specific enterprise production case studies were not independently verified beyond the project's own marketing, so production-proven is not claimed here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (163,782 stars, last push 2026-12-27, 1,761 open issues, license unclassified/Modified Apache-2.0); docs resolve. Open-issue and star counts in the body updated. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-26"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -94,14 +94,14 @@ pip install dify
 - Hundreds of model providers plus any OpenAI-compatible endpoint, so model choice is configuration rather than a refactor.
 - Backend-as-a-Service: every app has an API, so Dify can sit behind an existing product instead of replacing it.
 - Observability integrations are vendor-neutral at the evaluation layer (Opik, Langfuse, Phoenix), which is more than most platforms of this type offer.
-- The plugin and marketplace model means tool integrations are contributed rather than maintained by your team — 159k stars worth of ecosystem is a real asset here.
+- The plugin and marketplace model means tool integrations are contributed rather than maintained by your team — 164k stars worth of ecosystem is a real asset here.
 
 ## Limitations
 
 - **The licence is not plain Apache-2.0.** Dify's own licence adds conditions on top of Apache-2.0 (multi-tenant operation and logo/branding are restricted), so "open source" needs a lawyer's read before you resell it as a service. The GitHub API reports the licence as unclassified for exactly that reason.
 - **It is a platform, not a library.** Adopting it means owning Postgres, Redis, a vector store, several services and their upgrades; the Python-framework alternative is a dependency, not an installation.
 - **The canvas is a ceiling.** Anything the node types do not express becomes a code node or an external service, and the visual graph is harder to review, test and version-control than code. Teams routinely outgrow it in the direction they started from.
-- **1,197 open issues.** The volume is proportionate to adoption, and it also means a bug you hit is one you wait on or fix yourself; the enterprise edition is where the support contract lives.
+- **1,761 open issues.** The volume is proportionate to adoption, and it also means a bug you hit is one you wait on or fix yourself; the enterprise edition is where the support contract lives.
 - **Release cadence breaks upgrades.** Self-hosted deployments need a migration plan between minor versions, and the community edition lags the cloud on features, so documentation and behaviour can disagree.
 - **Agent quality depends on the model and the sandbox.** A general workflow platform cannot tune per-corpus like a purpose-built pipeline; the sandbox also inherits the security posture you give it, which is a hardening job, not a checkbox.
 

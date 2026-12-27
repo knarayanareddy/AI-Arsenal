@@ -15,10 +15,10 @@ tags:
   - retrieval
 maturity: production
 cost_model: open-source
-github_stars: 31153
+github_stars: 31361
 github_stars_last_30d: 1443
 trending_score: 55
-last_commit: '2026-11-28'
+last_commit: '2026-12-26'
 docs_url: https://docs.gptr.dev
 demo_url: null
 paper_url: null
@@ -50,9 +50,9 @@ integrates_with:
   - langgraph
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (28,151), primary language, license, and last commit (2026-07-05) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (31,361 stars, Apache-2.0, last push 2026-12-26); README and docs checked for the planner/executor/publisher flow and install paths. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

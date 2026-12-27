@@ -21,7 +21,7 @@ demo_url: null
 phase: data-and-retrieval
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [experimental]
 ecosystem_role:
   - "Treats the expensive model call as a distributed transaction with leases, fencing tokens, and versioned snapshots."
 best_for:
@@ -38,14 +38,14 @@ alternatives: [pgvector, fastapi, redis-memory]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 1061, MIT, Java, last commit 2026-09-02, topics. From README: Java 17, Spring Boot 3.3.5, pgvector, named classes WorkflowOrchestrator, RedisBackedWorkflowLeaseService, StockAiAnalysisService, HybridRetrievalGateway, Redis Lua lease, snapshot hashes, FastAPI sidecar. Source files not read."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo juanjuandog/FinSight-AI returns 404 (deleted or private); author account has no replacement repo. Entry kept as a design reference; status set to deprecated. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-status: active
+status: deprecated
 ---
 
 ## Overview
@@ -66,10 +66,9 @@ FinSight overlaps with Bloomberg-style terminals and research platforms like Alp
 
 ## Getting Started
 
-Clone the repository, start PostgreSQL with pgvector plus Redis and RabbitMQ, then run the Spring Boot backend and the FastAI sidecar. Both are documented in the repository docs.
+The upstream repository was deleted by 2026-12-27 (the GitHub URL returns 404), so the setup below can no longer be run from upstream. It is kept to show how the stack was started: PostgreSQL with pgvector plus Redis and RabbitMQ, the Spring Boot backend, and the FastAPI sidecar.
 
 ```bash
-git clone https://github.com/juanjuandog/FinSight-AI.git && cd FinSight-AI
 docker compose up -d          # PostgreSQL (pgvector), Redis, RabbitMQ
 ./mvnw -f backend/pom.xml spring-boot:run
 uvicorn ai-service.app.main:app --app-dir ai-service
@@ -92,7 +91,7 @@ See docs/architecture.md for the component map and docs/api.md for the HTTP surf
 
 ## Limitations
 
-Market coverage is narrow: the data sources, filings, and metrics target A-share listed companies, so this does not generalize to US or European equities without new ingestion work. Java and Python in one stack means two deployment pipelines and two failure surfaces to operate. Redis Lua single-flight is correct but adds latency on the hot path and depends on Redis availability, so Redis becomes part of the critical path for every expensive call. The project self-describes as a research aid and not investment advice, and no accuracy evidence for the generated analyses is published. GPL-adjacent concerns do not apply under MIT, but the Java stack is heavier to run than a Python-only equivalent.
+Market coverage is narrow: the data sources, filings, and metrics target A-share listed companies, so this does not generalize to US or European equities without new ingestion work. Java and Python in one stack means two deployment pipelines and two failure surfaces to operate. Redis Lua single-flight is correct but adds latency on the hot path and depends on Redis availability, so Redis becomes part of the critical path for every expensive call. The project self-describes as a research aid and not investment advice, and no accuracy evidence for the generated analyses is published. The upstream GitHub repository returns 404 as of 2026-12-27 (deleted or private) and the author has no replacement repo, so the code, docs and named classes can no longer be inspected; the entry is kept as a design reference only. GPL-adjacent concerns do not apply under MIT, but the Java stack is heavier to run than a Python-only equivalent.
 
 ## Relation to the Arsenal
 
@@ -100,6 +99,4 @@ This data-and-retrieval-phase entry is a vertical application whose retrieval an
 
 ## Resources
 
-- [Repository](https://github.com/juanjuandog/FinSight-AI)
-- [Architecture documentation](https://github.com/juanjuandog/FinSight-AI/blob/master/docs/architecture.md)
-- [API documentation](https://github.com/juanjuandog/FinSight-AI/blob/master/docs/api.md)
+- Repository removed from GitHub; no current upstream link (checked 2026-12-27).

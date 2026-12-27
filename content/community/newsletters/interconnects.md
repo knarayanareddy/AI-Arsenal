@@ -13,8 +13,8 @@ audience:
   - practitioner
 access: public
 activity_level: active
-activity_evidence: "Multiple posts confirmed through June 2026: 'State of the blog' (2026-06-17), 'Welcome to the AGI era of AI governance' (2026-06-14), 'Notes from inside China's AI labs' (2026-05-07) -- roughly several posts per month (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "RSS feed shows five posts between 2026-12-07 and 2026-12-19, including 'Anthropic's guardrails against open science will rapidly increase AI risk' (2026-12-19) and 'Can you trust Hugging Face downloads as a metric of success?' (2026-12-15); several posts per month (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Subscribe via Substack; some posts are free and some are paid-only, so expect a mix"
@@ -24,9 +24,9 @@ what_to_avoid:
 owner_org: "Nathan Lambert (independent)"
 cost: "free (some); paid tier for full archive"
 related_communities: []
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Cadence evidence spans multiple dated posts across May-June 2026, including the author's own June 2026 'state of the blog' post describing ongoing publishing intent -- a first-party statement of continued activity, not just inferred from post dates."
+enrichment_notes: "Refreshed 2026-12-27: RSS feed checked; five posts were published between 2026-12-07 and 2026-12-19, confirming the several-posts-per-month cadence. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -49,11 +49,11 @@ Subscribe via Substack. Expect a mix of free and paid-only posts. Prioritize pos
 
 ## What to avoid
 
-Don't expect a fixed weekly cadence -- publishing frequency is closer to several posts per month and can vary around the author's other commitments (the author's own June 2026 "state of the blog" post explicitly discusses this).
+Don't expect a fixed weekly cadence -- publishing frequency is closer to several posts per month and can vary around the author's other commitments.
 
 ## Activity & health
 
-Multiple dated posts confirm ongoing activity through mid-2026: "State of the blog" (2026-06-17), "Welcome to the AGI era of AI governance" (2026-06-14), "How open model ecosystems compound" (2026-05-12), and "Notes from inside China's AI labs" (2026-05-07) (checked 2026-07-06). The author's own June 2026 post explicitly reaffirms ongoing publishing intent. Cadence is roughly several posts per month rather than strictly weekly, supporting `activity_level: active` rather than `very-active`.
+The RSS feed shows five posts between 2026-12-07 and 2026-12-19, including "Anthropic's guardrails against open science will rapidly increase AI risk" (2026-12-19), "Can you trust Hugging Face downloads as a metric of success?" (2026-12-15) and "Latest open artifacts (#26)" (2026-12-14) (checked 2026-12-27). Cadence is roughly several posts per month rather than strictly weekly, supporting `activity_level: active` rather than `very-active`.
 
 ## Safety & moderation
 
@@ -69,4 +69,4 @@ Complements this Arsenal's research vertical, particularly training-and-alignmen
 - ["State of the blog" post confirming ongoing publishing intent as of mid-2026](https://www.interconnects.ai/p/state-of-the-blog-mid-2026)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

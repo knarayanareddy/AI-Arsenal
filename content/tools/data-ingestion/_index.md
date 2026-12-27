@@ -46,7 +46,7 @@ _No star-tracked entries yet._
 
 - [Agent Browser Shield](./agent-browser-shield.md) — Secure AI web browsing by cleaning content and masking PII during agent runs
 - [Agent Reach](./agent-reach.md) — Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site
-- [Airbyte](./airbyte.md) — Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations
+- [Airbyte](./airbyte.md) — Open-source ELT platform with a 700+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations
 - [Hugging Face AI Sheets](./aisheets.md) — Spreadsheet-style web app for building, enriching and transforming datasets with LLM columns, deployable from Docker or pnpm against Hub or local models
 - [Apify](./apify.md) — Web scraping and automation platform with ready-made Actors, datasets, proxies and an MCP server
 - [Argilla](./argilla.md) — Human feedback and dataset curation UI in maintenance mode, with script-defined annotation and evaluation workflows
@@ -100,7 +100,7 @@ _No star-tracked entries yet._
 - [Spider](./spider.md) — Low-cost crawling and search API for LLMs with scrape, crawl, links, transform, and deep-research endpoints
 - [Steel](./steel.md) — Open-source browser API for AI agents with cloud sessions, stealth, proxies, and an Apache-2.0 self-hosted core
 - [Tabstack](./tabstack.md) — Empower AI systems to autonomously browse, search, and interact with the web via API
-- [Taste Lab](./taste-lab.md) — Extracts and analyzes the design DNA of any website for AI agent consumption
+- [Taste Lab](./taste-lab.md) — Claude Code skill that reverse-engineers any website's design DNA and trade-offs for AI agent consumption
 - [Tavily](./tavily.md) — Search API purpose-built for LLMs and agents — returns ranked, cleaned, LLM-ready results (and optional extracted content) from a single query call
 - [Trafilatura](./trafilatura.md) — Python library for fast, accurate extraction of main text and metadata from web pages — the standard for LLM corpus building
 - [turbovec](./turbovec.md) — In-process vector index that searches 2- or 4-bit TurboQuant codes directly, at a fraction of float32 memory

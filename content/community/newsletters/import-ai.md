@@ -14,8 +14,8 @@ audience:
   - founder
 access: public
 activity_level: very-active
-activity_evidence: "Confirmed weekly cadence: issue 463 published 2026-06-29, 462 on 2026-06-22, 461 on 2026-06-15, 460 on 2026-06-08 -- four consecutive weekly issues immediately preceding this check (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "Weekly Monday cadence confirmed via RSS feed: issues 480 (2026-11-09), 481 (2026-11-16), 482 (2026-11-23), 483 (2026-11-30) and 484 (2026-12-07); latest issue 484 (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Subscribe via Substack for the free weekly tier -- the core research-roundup content is free, with some analysis pieces reserved for paid subscribers"
@@ -25,9 +25,9 @@ what_to_avoid:
 owner_org: "Jack Clark (independent; Anthropic co-founder)"
 cost: "free (core issues); paid tier for some additional analysis"
 related_communities: []
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Cadence verified via four consecutive weekly issue dates immediately preceding the check date, the strongest recency evidence used for any newsletter in this batch."
+enrichment_notes: "Refreshed 2026-12-27: RSS feed checked; issues 480-484 were published weekly on Mondays from 2026-11-09 to 2026-12-07, confirming the weekly cadence. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -42,7 +42,7 @@ Researchers, practitioners, and founders who want a weekly, detail-oriented dige
 
 - Detailed weekly summaries of specific AI research papers, often more technical than mainstream AI news coverage
 - Consistent "why this matters" framing connecting individual papers to broader capability and safety trends
-- A long publication history (450+ issues as of mid-2026) providing a searchable record of how specific research trends developed over time
+- A long publication history (480+ issues; latest is issue 484 on 2026-12-07) providing a searchable record of how specific research trends developed over time
 
 ## How to get value fast
 
@@ -54,7 +54,7 @@ Don't skip the safety and policy sections if you're only interested in capabilit
 
 ## Activity & health
 
-Confirmed weekly cadence via four consecutive dated issues immediately preceding this check: issue 463 (2026-06-29), 462 (2026-06-22), 461 (2026-06-15), and 460 (2026-06-08) (checked 2026-07-06). This is among the most current and best-corroborated activity evidence in this batch.
+Weekly Monday cadence confirmed via the RSS feed: issues 480 (2026-11-09), 481 (2026-11-16), 482 (2026-11-23), 483 (2026-11-30) and 484 (2026-12-07, the latest issue) (checked 2026-12-27).
 
 ## Safety & moderation
 
@@ -70,4 +70,4 @@ Complements this Arsenal's research vertical (`content/research/`) as a lower-la
 - [Import AI author/about page](https://importai.substack.com/about)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

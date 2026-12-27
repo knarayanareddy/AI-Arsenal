@@ -13,10 +13,10 @@ org_or_maintainer: "zenml-io"
 tags: [data, orchestration]
 maturity: production
 cost_model: open-source
-github_stars: 5665
+github_stars: 5674
 github_stars_last_30d: 71
 trending_score: 21
-last_commit: "2026-12-12"
+last_commit: "2026-12-24"
 docs_url: "https://docs.zenml.io"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [flyte, metaflow]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (5594), Apache-2.0 license, last commit 2026-09-28, primary language Python, and all 20 topics were read from the GitHub API. Stack components, materializers, step caching, and agent-step integration come from the official docs; no pipeline was run and no stack was deployed here."
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 license, docs, and activity verified via GitHub; 5,674 stars, last push 2026-12-24. Stack, materializer and caching claims remain from official docs. Source-based check; no pipeline run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/zenml-io/zenml", "date": "2026-09-28", "description": "5,594 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/zenml-io/zenml", "date": "2026-12-27", "description": "5,674 stars and last push 2026-12-24 on GitHub as of 2026-12-27"}]
 featured: false
 status: active
 ---
@@ -133,4 +133,4 @@ This is a framework-phase entry that connects the pipeline-definition concern to
 - [ZenML stack integrations overview](https://docs.zenml.io/stack-components/integrations)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (5,594 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (5,674 stars, last commit 2026-12-24, license Apache-2.0, verified on GitHub)*

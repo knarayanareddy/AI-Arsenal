@@ -6,7 +6,7 @@ artifact_type: model
 category: multimodal
 subcategory: models
 description: Efficient open vision-language model series from OpenBMB that runs strong image/video/OCR understanding on-device, including phones
-github_url: https://github.com/OpenBMB/MiniCPM-V
+github_url: https://github.com/OpenBMB/MiniCPM-o
 license: Apache-2.0
 primary_language: Python
 org_or_maintainer: OpenBMB
@@ -17,11 +17,11 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 27247
+github_stars: 27434
 github_stars_last_30d: 1446
 trending_score: 55
-last_commit: '2026-11-27'
-docs_url: https://github.com/OpenBMB/MiniCPM-V
+last_commit: '2026-12-23'
+docs_url: https://github.com/OpenBMB/MiniCPM-o
 demo_url: null
 paper_url: https://arxiv.org/abs/2408.01800
 paper_id: null
@@ -58,23 +58,23 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (25,801), Apache-2.0 license, and last commit (2026-06-25) verified via the GitHub API on 2026-07-08. Capability claims from the paper/README; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: repo moved to OpenBMB/MiniCPM-o (27,434 stars, last push 2026-12-23, Apache-2.0), covering the MiniCPM-V and o models; arXiv 2408.01800 title checked. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
-    url: https://github.com/OpenBMB/MiniCPM-V
-    date: '2026-07-08'
-    description: 25,801 stars on GitHub as of 2026-07-08 (GitHub API)
+    url: https://github.com/OpenBMB/MiniCPM-o
+    date: '2026-12-27'
+    description: 27,434 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: active
 ---
 
 ## Overview
 
-MiniCPM-V is an open vision-language model series from OpenBMB focused on efficiency: it delivers strong single-image, multi-image, video, and OCR understanding at small parameter counts, with builds designed to run on-device — including phones — via quantization and GGUF.
+MiniCPM-V is an open vision-language model series from OpenBMB focused on efficiency: it delivers strong single-image, multi-image, video, and OCR understanding at small parameter counts, with builds designed to run on-device — including phones — via quantization and GGUF. The repository now lives at OpenBMB/MiniCPM-o, which covers the MiniCPM-V and MiniCPM-o models.
 
 ## Why it's in the Arsenal
 
@@ -121,5 +121,5 @@ It competes with other open VLMs (Qwen-VL, InternVL, Llama-based VLMs) and, at t
 
 ## Resources
 
-- [GitHub Repository](https://github.com/OpenBMB/MiniCPM-V)
+- [GitHub Repository](https://github.com/OpenBMB/MiniCPM-o)
 - [Paper (arXiv)](https://arxiv.org/abs/2408.01800)

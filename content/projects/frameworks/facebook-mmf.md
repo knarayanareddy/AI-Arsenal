@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 0
 trending_score: 15
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 status: active
 id: facebook-mmf
@@ -40,7 +40,7 @@ tags:
 maturity: beta
 cost_model: open-source
 github_stars: 5636
-last_commit: '2026-10-06'
+last_commit: "2026-12-16"
 docs_url: https://mmf.sh/
 phase: framework
 domain:
@@ -61,10 +61,7 @@ best_for:
 avoid_if:
   - You need modern large VLM inference/serving, where current multimodal models and libraries fit better
   - You want a production system rather than a research framework
-enrichment_notes: |-
-  Repository and 2026-07-07 activity verified via the GitHub API on 2026-07-12; license metadata is NOASSERTION. Research-focused; predates the current large-VLM era.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (5,636 stars, last push 2026-12-16, license metadata NOASSERTION, Python); docs resolve. Research-era framework; license remains non-standard. Source-based check; no hands-on run."
 ---
 
 ## Overview

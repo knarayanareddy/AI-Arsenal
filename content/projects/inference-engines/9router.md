@@ -12,10 +12,10 @@ primary_language: Other
 tags: [routing, efficiency]
 maturity: beta
 cost_model: open-source
-github_stars: 33396
+github_stars: 33690
 github_stars_last_30d: 3445
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-22"
 docs_url: "https://9router.com"
 demo_url: null
 phase: inference-engine
@@ -38,9 +38,9 @@ alternatives: [helicone, claude-code, cline, cursor]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "GitHub API verified stars, license, primary language, topics, last commit, open-issue count and homepage. The tier ladder, port number, install command and token-saving percentages are read from the README and project site; none were exercised on this machine."
+enrichment_notes: "Refreshed 2026-12-27: repo, MIT license, site, and activity verified via GitHub; 33,690 stars, last push 2026-12-22. Three-tier routing, RTK and private serving-package claims remain from README. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -91,7 +91,7 @@ In Claude Code, Codex or Cline set the endpoint to http://localhost:20128/v1, pa
 
 ## Limitations
 
-The most consequential constraint is reviewability: the README states the serving package is published private as 9router-app, so the code that actually handles your prompts and provider credentials is not fully in the public repository. The free and promotional tiers it prefers come with third-party terms of service, and routing agent traffic through them is a policy decision your legal team should see. The project is young, created in January 2026, and carries more than two thousand open issues against roughly thirty thousand stars, so expect sharp edges in provider-specific behaviour. Multi-account rotation is a throughput trick, not an identity story, and it will not satisfy anyone who needs per-user attribution. It also adds a hop in front of every token, which is latency you cannot remove, and it does nothing for output-token cost.
+The most consequential constraint is reviewability: the README states the serving package is published private as 9router-app, so the code that actually handles your prompts and provider credentials is not fully in the public repository. The free and promotional tiers it prefers come with third-party terms of service, and routing agent traffic through them is a policy decision your legal team should see. The project is young, created in January 2026, and carries more than two thousand open issues against roughly thirty-four thousand stars, so expect sharp edges in provider-specific behaviour. Multi-account rotation is a throughput trick, not an identity story, and it will not satisfy anyone who needs per-user attribution. It also adds a hop in front of every token, which is latency you cannot remove, and it does nothing for output-token cost.
 
 ## Relation to the Arsenal
 

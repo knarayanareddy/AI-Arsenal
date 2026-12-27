@@ -30,7 +30,7 @@ alternatives:
 integrates_with:
   - langchain
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -47,15 +47,15 @@ avoid_when:
   - You need a library to embed in your own service, because this is a full platform with its own execution engine, credential store and editor, not a component you import.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (195,670), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: n8n-io/n8n 215,685 stars, last push 2026-12-27 via GitHub; README still states 1,500+ integrations and 9,000+ templates; n8n.io and docs.n8n.io resolve. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: The workflow-automation platform that captured the AI wave; unmatched integration breadth for glue-plus-agents jobs
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/n8n-io/n8n
-    date: '2026-07-08'
-    description: 195,670 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 215,685 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview

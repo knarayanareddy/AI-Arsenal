@@ -25,7 +25,7 @@ featured: false
 github_stars_last_30d: 0
 trending_score: 15
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: archived
 id: gpt-engineer
@@ -43,7 +43,7 @@ tags:
   - research
 maturity: experimental
 cost_model: open-source
-github_stars: 54917
+github_stars: 54897
 last_commit: '2025-05-14'
 docs_url: https://github.com/AntonOsika/gpt-engineer
 phase: agent-system
@@ -66,9 +66,7 @@ avoid_if:
   - You are on Python 3.8 or 3.9, since the README states the actively supported range is 3.10 to 3.12 and the last release covering 3.8 and 3.9 was 0.2.6.
   - You need agentic file editing with search, subagents and git awareness, because this generation of the tool predates all of that and its loop is a single generate-then-execute pass.
 enrichment_notes: |-
-  Repository, MIT license, and 2025-05-14 activity verified via the GitHub API on 2026-10-24. Historically pivotal (precursor to Lovable); upstream cadence slowed.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+  Refreshed 2026-12-27: archived status, MIT license, 54,897 stars and last push 2025-05-14 verified live on GitHub. Historically pivotal (precursor to Lovable); upstream is frozen. Source-based check; no hands-on run.
 ---
 
 ## Overview

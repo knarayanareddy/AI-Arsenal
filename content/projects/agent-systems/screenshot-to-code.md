@@ -16,7 +16,7 @@ tags:
   - vision
 maturity: production
 cost_model: open-source
-github_stars: 81764
+github_stars: 81946
 github_stars_last_30d: 8553
 trending_score: 55
 last_commit: '2026-11-15'
@@ -49,23 +49,23 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (73.2k), MIT, and active maintenance (last push 2026-07-07) verified via the GitHub API on 2026-07-08. Output-quality characterization is qualitative community consensus; no formal benchmark exists for design-to-code fidelity.
+enrichment_notes: "Refreshed 2026-12-27: repo and MIT licence verified via GitHub; stars 81,946, last push 2026-11-15; hosted site checked. Output-quality characterization is qualitative community consensus; no formal benchmark exists for design-to-code fidelity."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/abi/screenshot-to-code
-    date: '2026-07-08'
-    description: 73.2k stars, one of the most-starred AI codegen applications
+    date: '2026-12-27'
+    description: 81.9k stars on GitHub as of 2026-12-27, one of the most-starred AI codegen applications
 featured: false
 status: active
 ---
 
 ## Overview
 
-screenshot-to-code takes a UI image — screenshot, mockup, Figma export, even a screen recording — and prompts a multimodal LLM (Claude, GPT-4o class) to emit working frontend code in a chosen stack (HTML+Tailwind, React, Vue, Bootstrap, Ionic), with an update loop for iterating via natural-language instructions. React/FastAPI app, self-hostable, with a hosted version; at 73k+ stars it's among the most adopted AI codegen applications anywhere.
+screenshot-to-code takes a UI image — screenshot, mockup, Figma export, even a screen recording — and prompts a multimodal LLM (Claude, GPT-4o class) to emit working frontend code in a chosen stack (HTML+Tailwind, React, Vue, Bootstrap, Ionic), with an update loop for iterating via natural-language instructions. React/FastAPI app, self-hostable, with a hosted version; at 81.9k+ stars it's among the most adopted AI codegen applications anywhere.
 
 ## Why it's in the Arsenal
 

@@ -22,7 +22,7 @@ protocol:
 leaderboards:
   - name: Official HLE leaderboard
     url: https://lastexam.ai
-    last_checked: '2026-07-08'
+    last_checked: '2026-12-27'
 known_issues:
   - Frontier models progressed from <10% (early 2025) to 25-40%+ within a year – scores stale quickly; always date them
   - A private held-out set guards against contamination, but the 2,500 public questions can leak into training data
@@ -33,7 +33,7 @@ recommended_usage:
   - Report accuracy and calibration error together – high-confidence wrong answers are the failure mode HLE surfaces
   - Pair with GPQA Diamond and MMLU-Pro to separate 'expert reasoning' from 'knowledge breadth'
   - Always state model version and date – the leaderboard moves monthly
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -41,10 +41,7 @@ related_benchmarks:
   - gpqa-diamond
   - mmlu-pro
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the HLE paper (arXiv:2501.14249), official site, and HF dataset card; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: checked lastexam.ai, HF cais/hle dataset, CAIS repo, and arXiv:2501.14249 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags:
   - evaluation
   - reasoning

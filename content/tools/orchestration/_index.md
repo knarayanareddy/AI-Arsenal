@@ -68,9 +68,9 @@ _No star-tracked entries yet._
 - [BeeAI Framework](./beeai-framework.md) — Agent framework with matching Python and TypeScript SDKs, event-stream telemetry and schema-validated tools
 - [Camunda](./camunda.md) — Process orchestration platform that coordinates AI agents, people and systems across end-to-end business workflows
 - [Cloudflare Workflows](./cloudflare-workflows.md) — Durable multi-step execution engine on Cloudflare Workers with retries, sleeps, approvals and persisted state
-- [Cloudskill](./cloudskill.md) — Manage, govern, and distribute skills for AI agents across teams
+- [Cloudskill](./cloudskill.md) — Hosted catalogue that versions, reviews, distributes and audits AI agent skills across a team
 - [commonly](./commonly.md) — An open-source, self-hostable team pod environment for hosting and collaborating with autonomous AI agents like Claude Code, OpenClaw, and custom LLM runtimes
-- [Composio](./composio.md) — Hosted tool layer supplying agents with pre-authenticated OAuth sessions for more than a thousand apps
+- [Composio](./composio.md) — Hosted tool layer supplying agents with pre-authenticated OAuth sessions for 2,500+ apps and toolkits
 - [Coze](./coze.md) — ByteDance no-code platform for building collaborative AI bots and workflows with daily credit-based pricing
 - [Dagster](./dagster.md) — Asset-oriented Python orchestrator where data assets are typed functions with parameter-derived lineage
 - [DB-GPT](./db-gpt.md) — Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving
@@ -78,8 +78,8 @@ _No star-tracked entries yet._
 - [DocsGPT](./docsgpt.md) — Self-hostable RAG platform with ingestion workers, an agent builder and a ready-made chat UI
 - [Dust](./dust.md) — Hosted team platform for agents over company data, with connectors, permission-aware retrieval and credit pricing
 - [E2B](./e2b.md) — Firecracker-microVM sandboxes for running model-generated code, plus code-interpreter and desktop-control SDKs for agents
-- [Empromptu AI](./empromptu-ai.md) — Build, deploy, and manage custom AI applications that improve over time
-- [Flowise](./flowise.md) — Archived Node.js visual builder for LangChain-style agent graphs, now superseded by the Flowise successor
+- [Empromptu AI](./empromptu-ai.md) — Managed platform for building, deploying and continuously improving custom AI apps, focused on regulated industries and VPC deployment
+- [Flowise](./flowise.md) — Archived Node.js visual builder for LangChain-style agent graphs; the company wound down in August 2026
 - [GenAI Agents Repository](./genai-agents.md) — Comprehensive reference repository featuring over 50 educational Jupyter Notebooks and executable implementations of multi-agent architectures, RAG pipelines,…
 - [Firebase Genkit](./genkit-tool.md) — Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - [Gumloop](./gumloop.md) — No-code agent and workflow builder with hosted MCP servers, 35+ models and credit-based pricing
@@ -102,7 +102,7 @@ _No star-tracked entries yet._
 - [mcp-toolbox](./mcp-toolbox.md) — An open-source Model Context Protocol (MCP) server written in Go that exposes standardized query, schema inspection, and data interaction tools across major da…
 - [Mem0](./mem0.md) — Memory layer for agents using add-only fact extraction with entity linking and fused multi-signal retrieval
 - [Memori](./memori.md) — Open-source, agent-native memory layer that turns execution traces into reusable state and offers managed production tiers
-- [Memoriq](./memoriq.md) — Private AI memory layer that learns from your conversations and documents
+- [Memoriq](./memoriq.md) — Encrypted personal vault that saves, searches and organizes AI chats from ChatGPT, Claude, Gemini and Grok; hosted or self-hosted
 - [Metaflow](./metaflow-tool.md) — Human-centric framework for building, managing, and executing production data science and ML pipelines with native multi-cloud compute offloading
 - [Microsoft Copilot Studio](./microsoft-copilot-studio.md) — Low-code Microsoft platform for building custom agents and workflows with generative orchestration and multi-agent handoffs
 - [Mirascope](./mirascope.md) — Decorator-based LLM interface with typed provider/model strings, Pydantic structured output and resumable tool loops
@@ -131,7 +131,7 @@ _No star-tracked entries yet._
 - [RubyLLM](./ruby-llm.md) — Idiomatic Ruby client for multi-provider chat, tool calling, structured output and embeddings
 - [Salesforce Agentforce](./salesforce-agentforce.md) — Salesforce platform for building, deploying and metering AI agents with Agent Script, CRM actions and Flex Credits
 - [Scalekit AgentKit](./scalekit.md) — Hosted OAuth and tool-calling layer that lets agents act on per-user SaaS accounts through SDKs or MCP
-- [SeaTicket](./seaticket.md) — Unify and resolve customer-support issues with autonomous AI agents
+- [SeaTicket](./seaticket.md) — Open-source AI support center that syncs GitHub, Discord, Discourse and email into one workspace and drafts replies for your team to approve
 - [serviette](./serviette.md) — A no-code RAG engine built on Pathway that keeps vector indices in sync with streaming documents across 8 vector databases
 - [Sim](./sim.md) — Open-source workflow-to-agent platform with 280+ integrations, durable execution, knowledge graph and cloud or self-hosted surfaces
 - [Stack AI](./stack-ai.md) — Enterprise agent factory for building, deploying and governing AI workflows across cloud, VPC or on-premise

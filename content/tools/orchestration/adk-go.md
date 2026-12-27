@@ -22,16 +22,16 @@ free_tier_limits: Apache-2.0 source is unrestricted; the underlying Gemini and V
 self_hostable: true
 open_source: true
 source_url: https://github.com/google/adk-go
-docs_url: null
+docs_url: https://google.github.io/adk-docs/
 github_url: https://github.com/google/adk-go
 alternatives:
   - adk-python
   - adk-java
 integrates_with: []
 added_date: '2026-10-09'
-last_reviewed: '2026-10-09'
+last_reviewed: '2026-12-27'
 added_by: repo-maintainer
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: recommended
 verdict_rationale: Type-safe goroutine runtime for teams already on Go, MCP-native and tuned for Gemini, at the cost of a much thinner Go integration ecosystem
 status: active
@@ -46,10 +46,7 @@ avoid_when:
   - You want a catalogue of ready-made agent recipes rather than writing routing and state transitions yourself
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Behaviour described from the repository README and ADK documentation; no independent production deployment was reviewed here.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: google/adk-go verified (9,130 stars, Apache-2.0, last push 2026-12-26) via ungh.cc and GitHub; docs at google.github.io/adk-docs resolve. Behaviour from repo README and ADK docs. Source-based check; no hands-on run."
 buzz_sources: []
 ---
 

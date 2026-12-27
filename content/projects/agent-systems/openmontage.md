@@ -6,17 +6,17 @@ artifact_type: library
 category: agents
 subcategory: autonomous
 description: "AGPL-3.0 agentic video production system driving twelve pipelines, 100+ tools and Remotion composition from a coding assistant"
-github_url: "https://github.com/calesthio/OpenMontage"
+github_url: "https://github.com/OpenMontageInc/OpenMontage"
 license: AGPL-3.0
 primary_language: Python
 tags: [multimodal, agents, voice]
 maturity: beta
 cost_model: usage-based
-github_stars: 87195
+github_stars: 91312
 github_stars_last_30d: 25500
 trending_score: 55
-last_commit: "2026-12-11"
-docs_url: "https://github.com/calesthio/OpenMontage/blob/main/docs/ARCHITECTURE.md"
+last_commit: "2026-12-24"
+docs_url: "https://github.com/OpenMontageInc/OpenMontage/blob/main/docs/ARCHITECTURE.md"
 demo_url: null
 phase: agent-system
 domain: [general-purpose]
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (AGPL-3.0), last commit, primary language, topics and issue count came from the GitHub API. Pipeline and tool counts, manifest structure, verification stages, provider list and published cost figures are read from the official README and docs; no video was produced during authoring."
+enrichment_notes: "Refreshed 2026-12-27: repo moved to OpenMontageInc/OpenMontage (old calesthio URL redirects); stars 91,312, AGPL-3.0, last push 2026-12-24 verified via GitHub; docs links checked. Source-based check; no video was produced."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -69,7 +69,7 @@ OpenMontage competes with the hosted AI video products (Runway, Pika, Synthesia)
 Clone, run make setup, then open the directory in your coding assistant and describe the video:
 
 ```bash
-git clone https://github.com/calesthio/OpenMontage.git
+git clone https://github.com/OpenMontageInc/OpenMontage.git
 cd OpenMontage
 make setup
 # then, inside Claude Code / Cursor / Codex:
@@ -101,6 +101,6 @@ This is the creative-media production entry in content/projects/agent-systems, a
 
 ## Resources
 
-- [GitHub — calesthio/OpenMontage](https://github.com/calesthio/OpenMontage)
+- [GitHub — OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage)
 - [Project site — openmontage.video](https://www.openmontage.video)
-- [Agent guide and provider setup](https://github.com/calesthio/OpenMontage/blob/main/docs/PROVIDERS.md)
+- [Agent guide and provider setup](https://github.com/OpenMontageInc/OpenMontage/blob/main/docs/PROVIDERS.md)

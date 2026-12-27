@@ -13,7 +13,7 @@ org_or_maintainer: "oobabooga"
 tags: [local, llm, quantization, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 47761
+github_stars: 47769
 github_stars_last_30d: 41
 trending_score: 18
 last_commit: "2026-08-17"
@@ -41,12 +41,12 @@ alternatives: [text-generation-webui, exllamav2, llama-cpp, ollama]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 47720 stars, AGPL-3.0 license, Python primary language, last commit 2026-08-17, empty topics, no homepage. Supported backends, API endpoints, and launcher options come from the repository README and wiki; no model was loaded in this session."
+enrichment_notes: "Refreshed 2026-12-27: repo verified; 47,769 stars, AGPL-3.0, last push 2026-08-17. Supported backends, API endpoints and launcher options from the repository README and wiki; source-based check; no model was loaded."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/oobabooga/textgen", "date": "2026-09-28", "description": "47,720 stars and last commit 2026-08-17 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/oobabooga/textgen", "date": "2026-09-28", "description": "47,769 stars and last commit 2026-08-17 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -106,4 +106,4 @@ The local-evaluation and chat surface for the checkpoints in content/projects/fo
 - [Releases and one-click installers](https://github.com/oobabooga/text-generation-webui/releases)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (47,720 stars, last commit 2026-08-17, license AGPL-3.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (47,769 stars, last commit 2026-08-17, license AGPL-3.0, verified via GitHub API on 2026-12-27)*

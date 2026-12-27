@@ -1,12 +1,12 @@
 ---
 id: ai-gateway
-name: Envoy AI Gateway
+name: Agent Router (formerly Envoy AI Gateway)
 type: tool
 job:
   - production-serving
   - deployment
 description: Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally
-url: https://aigateway.envoyproxy.io
+url: https://theagentrouter.ai
 cost_model: open-source
 pricing_detail: Open source (Apache-2.0); infrastructure, provider, and cluster costs are separate
 tags:
@@ -26,7 +26,7 @@ alternatives:
   - litellm
 integrates_with: []
 added_date: '2026-07-19'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 verdict: recommended
@@ -46,10 +46,7 @@ avoid_when:
   - You need deep provider-specific semantics beyond the OpenAI shape, because compatibility is expressed through that one API surface, so providers that diverge from it surface as rough edges rather than handled cases.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  README and official documentation reviewed 2026-07-19; two-tier gateway and Envoy Gateway dependency are load-bearing placement details.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: theagentrouter/agent-router 2,563 stars, Apache-2.0, last push 2026-12-25 via GitHub; aigateway.envoyproxy.io redirects to theagentrouter.ai and docs resolve. Source-based check; no hands-on run."
 ---
 
 ## Overview

@@ -13,7 +13,7 @@ org_or_maintainer: "togethercomputer"
 tags: [training, data]
 maturity: production
 cost_model: open-source
-github_stars: 4997
+github_stars: 4995
 github_stars_last_30d: 5
 trending_score: 15
 last_commit: "2026-06-03"
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (4992), Apache-2.0 license, last commit 2026-06-03, and primary language Python were read from the GitHub API; the topics array is empty upstream and no separate homepage is declared. Source mix, dedup approach, and the V2 classifier and curriculum claims come from the official README and technical report; no corpus was downloaded and no filter was run here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 4,995 stars, last push 2026-06-03, Apache-2.0, active. Source mix, dedup and V2 classifier claims re-read from README/technical report; no corpus downloaded or filter run. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/togethercomputer/RedPajama-Data", "date": "2026-09-28", "description": "4,992 stars and last commit 2026-06-03 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/togethercomputer/RedPajama-Data", "date": "2026-12-27", "description": "4,995 stars and last commit 2026-06-03 on GitHub as of 2026-12-27 (ungh.cc/GitHub)"}]
 featured: false
 status: active
 ---
@@ -127,4 +127,4 @@ This sits in the data-and-retrieval phase as a data-pipelines entry, upstream of
 - [RedPajama V2 technical report](https://github.com/togethercomputer/RedPajama-Data/blob/main/RedPajama-V2.pdf)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (4,992 stars, last commit 2026-06-03, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (4,995 stars, last commit 2026-06-03, license Apache-2.0, verified via GitHub on 2026-12-27)*

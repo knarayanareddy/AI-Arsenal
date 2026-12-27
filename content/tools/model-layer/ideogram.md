@@ -7,14 +7,14 @@ job:
 description: AI image generation with reliable text rendering in outputs
 url: https://ideogram.ai
 cost_model: freemium
-pricing_detail: Free tier with paid subscriptions
+pricing_detail: Free starter credits; paid plans and pay-as-you-go API credits from $10
 tags:
   - multimodal
 maturity: production
 stack:
   - python
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
+free_tier_limits: New accounts get starter credits; ongoing use is paid per plan or API credit
 self_hostable: false
 open_source: false
 source_url: null
@@ -23,7 +23,7 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -38,10 +38,7 @@ avoid_when:
   - Photorealism or fine-grained pose control matters more than text rendering for your use case
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source product; not independently verified beyond public description.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: ideogram.ai and its pricing page resolve; free starter credits, paid plans and API credits from $10 confirmed on the vendor page. Closed-source hosted product, not independently benchmarked. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Specialized in text-in-image; pair with Flux for diverse image needs
 status: active
@@ -111,4 +108,4 @@ A diffusion-based image generation model accessed via a hosted API/app; text-ren
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer_

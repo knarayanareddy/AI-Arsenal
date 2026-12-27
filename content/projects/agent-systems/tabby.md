@@ -15,7 +15,7 @@ tags:
   - agents
 maturity: production
 cost_model: self-hostable
-github_stars: 33940
+github_stars: 33914
 github_stars_last_30d: 50
 trending_score: 19
 last_commit: '2026-06-30'
@@ -29,7 +29,6 @@ domain:
 relation_to_stack:
   - deploy-as-is
 health_signals:
-  - actively-maintained
   - org-backed
   - production-proven
 ecosystem_role:
@@ -50,16 +49,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (33.6k), Rust, and recent activity (last push 2026-06-30) verified via the GitHub API on 2026-07-08. License structure (open core with enterprise components) per repository. Deployment/feature claims from official docs; suggestion quality not independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: repo verified via GitHub; stars 33,914, last push 2026-06-30, repository archived by the owner on 2026-12-09. License structure per repository; docs links checked. Source-based check; suggestion quality not benchmarked."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/TabbyML/tabby
-    date: '2026-07-08'
-    description: 33.6k stars, Rust, org-backed active development
+    date: '2026-12-27'
+    description: 33,914 stars on GitHub as of 2026-12-27; repository archived 2026-12-09
 featured: false
 status: archived
 ---
@@ -105,7 +104,7 @@ The OpenAPI surface on that port is the same interface a cloud IDE or an interna
 
 ## Limitations
 
-The GitHub license field reports NOASSERTION, so redistribution and embedding terms need to be read from the repository's own license text before any commercial use; for an on-premises product inside a company that is a legal step, not a formality. Answer quality is bounded by whatever model fits the hardware you have, so self-hosted is a real capability ceiling. The repository's last commit is mid-2026, and the changelog's most ambitious features, the agent preview and Pochi-driven PRs, are newer than the completion core, so maturity is uneven across the product. And indexing your own codebase means handling sensitive material at rest with nothing to offload to.
+The GitHub license field reports NOASSERTION, so redistribution and embedding terms need to be read from the repository's own license text before any commercial use; for an on-premises product inside a company that is a legal step, not a formality. Answer quality is bounded by whatever model fits the hardware you have, so self-hosted is a real capability ceiling. The GitHub repository was archived by its owner on 2026-12-09 after a final push in June 2026, so the codebase is read-only and receives no further upstream updates; treat it as a snapshot rather than a maintained dependency. The changelog's most ambitious features, the agent preview and Pochi-driven PRs, are newer than the completion core, so maturity is uneven across the product. And indexing your own codebase means handling sensitive material at rest with nothing to offload to.
 
 ## Relation to the Arsenal
 

@@ -7,7 +7,7 @@ job:
 description: 'LLM-driven web scraping: describe the data you want in natural language and it builds the extraction pipeline, adapting to page structure vs selectors'
 url: https://scrapegraphai.com
 cost_model: open-source
-pricing_detail: MIT open-source library (bring your own LLM key); a hosted API/SaaS with usage-based pricing also exists
+pricing_detail: "MIT open-source library (bring your own LLM key); hosted API has a free plan (500 one-time credits) and paid plans from $20/month"
 tags:
   - data
   - agents
@@ -16,7 +16,7 @@ maturity: beta
 stack:
   - python
 free_tier: true
-free_tier_limits: Library is free; you pay your own LLM inference costs. Hosted API has usage-based tiers
+free_tier_limits: "Library is free (you pay LLM inference); hosted API free plan gives 500 one-time credits, Starter $20/mo for 10,000 credits/month"
 self_hostable: true
 open_source: true
 source_url: https://github.com/ScrapeGraphAI/Scrapegraph-ai
@@ -29,7 +29,7 @@ integrates_with:
   - langchain
   - llamaindex
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -44,18 +44,15 @@ avoid_when:
   - You need strict, auditable extraction with zero hallucination tolerance; LLM extraction can fabricate fields
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Star count (28,179), MIT license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (33,231 stars, MIT, last push 2026-10-06); scrapegraphai.com pricing checked (free plan 500 one-time credits; Starter $20/mo; Growth $100/mo; Pro $500/mo). Feature claims from official docs; no hands-on run."
 verdict: recommended
 verdict_rationale: Strongest open-source take on LLM-based scraping; the tradeoff is per-page token cost and hallucination risk versus deterministic scrapers
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/ScrapeGraphAI/Scrapegraph-ai
-    date: '2026-07-08'
-    description: 28,179 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "33,231 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview
@@ -103,7 +100,7 @@ playwright install
 - Extraction can hallucinate or miss fields; needs validation
 - Still subject to site anti-bot measures and legal/ToS constraints
 
-- _Verified for ScrapeGraphAI: stars, license and last-commit come from the GitHub API as of 2026-07-08; the feature list and integration surface are read from the project's own documentation. The best_when/avoid_when judgement above is documentation-derived and has not been re-confirmed against hands-on production use in this environment, so treat the cost, limits and failure modes as claims to check against your workload._
+- _Verified for ScrapeGraphAI: stars, license and last-commit come from the GitHub API as of 2026-12-27; the feature list and integration surface are read from the project's own documentation. The best_when/avoid_when judgement above is documentation-derived and has not been re-confirmed against hands-on production use in this environment, so treat the cost, limits and failure modes as claims to check against your workload._
 
 ## Integration Patterns
 
@@ -121,7 +118,7 @@ playwright install
 
 ## Buzz & Reception
 
-- 28,179 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 33,231 stars on GitHub as of 2026-12-27 (verified via GitHub).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; verified on GitHub.*

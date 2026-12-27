@@ -12,7 +12,7 @@ primary_language: Python
 tags: [security, tool-use, orchestration]
 maturity: beta
 cost_model: open-source
-github_stars: 4078
+github_stars: 4120
 github_stars_last_30d: 618
 trending_score: 55
 last_commit: "2026-10-30"
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 3460, MIT, Python, last commit 2026-09-23, topics, homepage. From README: AgentState.evidence with preview-only context, verbatim anti-hallucination gate, stall guard, four MCP servers, 14 providers, JSONL traffic index, 50 skills via load_skill_reference, PyPI v0.4.0. Success rates unverified."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 4,120 stars, last commit 2026-10-30, MIT, Python; docs site live. README features (evidence gate, four MCP servers, skills, PyPI) unchanged. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

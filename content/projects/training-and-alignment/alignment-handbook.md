@@ -16,7 +16,7 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 5730
+github_stars: 5739
 github_stars_last_30d: 103
 trending_score: 23
 last_commit: '2026-09-23'
@@ -52,9 +52,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (5.6k), Apache-2.0, and last push (2026-05-26) verified via the GitHub API on 2026-07-08. Linked paper is the Zephyr report the recipes reproduce. Below the usual star bar but admitted for its reference-recipe role — its value is canonicity, not adoption volume.
+enrichment_notes: "Refreshed 2026-12-27: repo verified; 5,739 stars, Apache-2.0, last push 2026-09-23. Linked paper (arXiv:2310.16944) is the Zephyr report the recipes reproduce; source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

@@ -33,9 +33,10 @@ tags:
   - agents
   - tool-use
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record 2302.04761 matches title, authors and year; code and venue links resolve; Papers With Code link replaced with Hugging Face Papers. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -83,5 +84,5 @@ This paper builds on `brown-2020-gpt3` (foundational/) for its base language mod
 - [arXiv](https://arxiv.org/abs/2302.04761)
 - [Official Code](https://github.com/lucidrains/toolformer-pytorch) — unofficial third-party PyTorch reimplementation; no official code was released by the original authors
 - [Venue Proceedings](https://papers.nips.cc/paper_files/paper/2023)
-- [Papers With Code](https://paperswithcode.com/paper/toolformer-language-models-can-teach)
+- [Hugging Face Papers](https://huggingface.co/papers/2302.04761)
 - [Key Reproduction / Analysis](https://github.com/conceptofmind/toolformer) — a second independent community reimplementation, useful for cross-checking behavior given no official reference implementation exists

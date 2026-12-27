@@ -7,7 +7,7 @@ job:
 description: Hosted MCP server exposing Exa web search and page fetch as two default tools for any MCP client
 url: https://exa.ai
 cost_model: usage-based
-pricing_detail: Free API credits to start; usage-based pricing per search/content request above the free allowance
+pricing_detail: "Starter is free with $10 credits per month; pay-as-you-go search from $4 per 1,000 requests"
 tags:
   - data
   - tool-use
@@ -16,18 +16,18 @@ maturity: production
 stack:
   - python
 free_tier: true
-free_tier_limits: Free starter API credits; usage-based billing beyond them
+free_tier_limits: "Starter: free $10 credits per month; pay-as-you-go above the allowance"
 self_hostable: false
 open_source: false
-source_url: https://github.com/exa-labs
+source_url: "https://github.com/exa-labs/exa-mcp-server"
 docs_url: https://github.com/exa-labs/exa-mcp-server#readme
-github_url: https://github.com/exa-labs
+github_url: "https://github.com/exa-labs/exa-mcp-server"
 alternatives:
   - tavily
   - jina-reader
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -44,7 +44,7 @@ avoid_when:
   - You are hitting a rate or budget you cannot predict, because the API key is metered and the README publishes no tier or cost figures.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Python SDK (exa-labs/exa-py) verified at ~217 stars, MIT, last push 2026-07-08 via GitHub API. Neural-vs-keyword advantage is claimed by the vendor and depends on query type; free-credit amounts are directional (confirm on pricing page).
+enrichment_notes: "Refreshed 2026-12-27: exa.ai and pricing checked (free Starter with $10 credits/month, search from $4/1k requests); exa-mcp-server repo live (5,375 stars, last push 2026-12-19) and exa-py SDK live. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: A distinctive embeddings-native search API whose meaning-based matching and find-similar endpoint fill a gap keyword search APIs cannot, with clean SDKs and content retrieval built in
 status: active

@@ -12,8 +12,8 @@ audience:
   - practitioner
 access: public
 activity_level: very-active
-activity_evidence: "Weekly issue cadence confirmed: dated issues/tag pages found through 2026-05-15, plus issue-334 (2026-01-02) and multiple weekly tag pages spanning Jan-May 2026 (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "Weekly issue cadence confirmed: issues #381 (2026-11-27), #382 (2026-12-04), #383 (2026-12-11) and #384 (2026-12-18); latest issue #384 (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Subscribe via the site to get the weekly issue directly rather than relying on social re-shares, which often lag by days"
@@ -24,9 +24,9 @@ owner_org: "DeepLearning.AI"
 cost: "free"
 related_communities:
   - "deeplearningai-youtube"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Weekly cadence confirmed via multiple dated issue/tag pages spanning several months of 2026, a stronger evidence base than a single latest-issue check."
+enrichment_notes: "Refreshed 2026-12-27: issue pages checked; issues #381-#384 were published weekly from 2026-11-27 to 2026-12-18, confirming the weekly cadence. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -53,7 +53,7 @@ Don't rely on The Batch alone if you need frontier-research technical depth or t
 
 ## Activity & health
 
-Confirmed weekly cadence: dated issue and tag pages were found spanning January through May 2026 (e.g. issue-334 published 2026-01-02, and weekly tag pages through 2026-05-15), consistent with a sustained weekly publishing schedule (checked 2026-07-06).
+Weekly cadence confirmed: issues #381 (2026-11-27), #382 (2026-12-04), #383 (2026-12-11) and #384 (2026-12-18, the latest issue checked) were published on consecutive Fridays (checked 2026-12-27).
 
 ## Safety & moderation
 
@@ -66,7 +66,7 @@ Paired with [DeepLearning.AI (YouTube)](../creators/deeplearningai-youtube.md), 
 ## Resources
 
 - [The Batch](https://www.deeplearning.ai/the-batch/)
-- [Example dated issue confirming publishing cadence](https://www.deeplearning.ai/the-batch/issue-334/)
+- [Latest dated issue confirming publishing cadence](https://www.deeplearning.ai/the-batch/issue-384/)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

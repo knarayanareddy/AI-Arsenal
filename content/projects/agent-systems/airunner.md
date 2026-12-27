@@ -7,7 +7,7 @@ category: agents
 subcategory: autonomous
 description: PySide6 desktop application bundling a local chat companion and a layered image canvas over llama.cpp and whisper.cpp sidecar processes
 github_url: "https://github.com/Capsize-Games/airunner"
-license: GPL-3.0
+license: Apache-2.0
 primary_language: Python
 tags: [local, multimodal]
 maturity: beta
@@ -15,7 +15,7 @@ cost_model: open-source
 github_stars: 1322
 github_stars_last_30d: 6
 trending_score: 15
-last_commit: "2026-12-11"
+last_commit: "2026-12-23"
 docs_url: "https://github.com/Capsize-Games/airunner/wiki"
 demo_url: null
 phase: agent-system
@@ -31,16 +31,16 @@ best_for:
 avoid_if:
   - "You need speech-to-text outside English, because the README language matrix marks STT as unsupported for Japanese, Spanish, French, Chinese and Korean."
   - "You are building a server-side pipeline rather than a desktop app, because this is a GUI-and-daemon product with an offscreen test mode, not a library you import into your own service."
-  - "You intend to embed it in a closed-source product, because the project is GPL-3.0 and the obligations survive distribution."
+  - "You need a vendor-backed support path, because the project is maintained by a single engineer at Capsize LLC."
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: [llama-cpp, ollama, whisper, langchain]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (GPL-3.0), last commit, primary language, topics and open-issue count came from the GitHub API. Feature matrix, install channels, language support table and the four-package architecture are read from the official README and linked architecture docs; runtime behaviour was not exercised here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 1,323 stars, last push 2026-12-23. License corrected from GPL-3.0 to Apache-2.0 after checking the LICENSE file and GitHub API. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -91,7 +91,7 @@ Then start the app and point it at a local model directory; the built-in downloa
 
 ## Limitations
 
-Single-maintainer bus factor is the headline risk: one engineer at Capsize LLC ships and releases everything, which is unusual for a GPL project of this scope. Language coverage is uneven, with the README matrix marking STT as English-only and the GUI as English-only while TTS and LLM support Japanese and a partial set of European and Asian languages. VRAM requirements for SDXL with LoRAs are real and not documented per model, and the container path still needs weights mounted. This is also GPL-3.0, which matters if you intend to embed it in a closed-source product, and the offscreen functional tests need a real local runtime, so CI cost is non-trivial.
+Single-maintainer bus factor is the headline risk: one engineer at Capsize LLC ships and releases everything, which is unusual for an Apache-2.0 project of this scope. Language coverage is uneven, with the README matrix marking STT as English-only and the GUI as English-only while TTS and LLM support Japanese and a partial set of European and Asian languages. VRAM requirements for SDXL with LoRAs are real and not documented per model, and the container path still needs weights mounted. This is Apache-2.0, so closed-source embedding is permitted with attribution and notice obligations, and the offscreen functional tests need a real local runtime, so CI cost is non-trivial.
 
 ## Relation to the Arsenal
 

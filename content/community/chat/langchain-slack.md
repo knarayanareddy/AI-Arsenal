@@ -14,8 +14,8 @@ audience:
   - founder
 access: public
 activity_level: active
-activity_evidence: "LangChain's current community page (fetched 2026-07-06) promotes this Slack as its primary real-time channel; prior Discord was deleted 2024-11-01 and migrated here per multiple dated Reddit threads (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "LangChain's current community page (fetched 2026-12-27) promotes this Slack as its primary real-time channel alongside the LangChain Forum; prior Discord was deleted 2024-11-01 and migrated here per multiple dated Reddit threads (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Sign up via the official langchain.com/join-community page, not an old discord.gg link -- LangChain's real-time chat moved from Discord to Slack in November 2024 and old Discord invites are dead"
@@ -27,9 +27,9 @@ owner_org: "LangChain"
 cost: "free"
 related_communities:
   - "langchain-forum"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "The Discord-to-Slack migration is well-corroborated across multiple independently dated (2024-2025) Reddit threads and confirmed still current via a direct 2026 fetch of LangChain's own community page, which no longer mentions Discord at all. This correction (vs. the retired discord-communities.md entry, which incorrectly listed this as a 'Discord') is the main enrichment finding for this entry."
+enrichment_notes: "Refreshed 2026-12-27: langchain.com/join-community and /community checked live; Slack is still promoted as the real-time channel alongside forum.langchain.com. Discord-to-Slack migration (2024-11-01) is corroborated across multiple dated Reddit threads. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -56,7 +56,7 @@ Do not use old `discord.gg/...` invite links still circulating in blog posts, Gi
 
 ## Activity & health
 
-LangChain's own current community page (fetched directly, 2026-07-06) actively promotes this Slack as its primary real-time chat surface, distinct from the separate LangChain Forum (see [LangChain Forum](../forums/langchain-forum.md)). The prior Discord-to-Slack migration is corroborated by multiple independently dated Reddit threads spanning 2024-2025, and the current community page (as of this check) makes no mention of a Discord at all, consistent with the migration being permanent rather than temporary. No public message-volume or member-count metric is exposed for the Slack itself, so this is rated `active` rather than `very-active`.
+LangChain's own current community page (fetched directly, 2026-12-27) actively promotes this Slack as its primary real-time chat surface, distinct from the separate LangChain Forum (see [LangChain Forum](../forums/langchain-forum.md)). The prior Discord-to-Slack migration is corroborated by multiple independently dated Reddit threads spanning 2024-2025, and the current community page (as of this check) makes no mention of a Discord at all, consistent with the migration being permanent rather than temporary. No public message-volume or member-count metric is exposed for the Slack itself, so this is rated `active` rather than `very-active`.
 
 ## Safety & moderation
 
@@ -73,4 +73,4 @@ Paired with [LangChain Forum](../forums/langchain-forum.md) (LangChain's separat
 - [Reddit thread confirming the original Discord server was deleted 2024-11-01](https://www.reddit.com/r/LangChain/comments/1fstyus/any_langchain_discord_server/)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

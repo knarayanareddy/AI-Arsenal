@@ -29,7 +29,7 @@ integrates_with:
   - langchain
   - llamaindex
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -43,15 +43,15 @@ avoid_when:
   - GPL-3.0 constraints conflict with your distribution model (server-side use is typically fine)
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (26,252), license, and last push (2026-06-29) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (27,296 stars, GPL-3.0, last push 2026-12-14); typesense.org and docs live; Typesense Cloud pricing calculator live. Feature claims from official docs; no hands-on run."
 verdict: solid-choice
 verdict_rationale: Meilisearch's closest rival with stronger clustering; pick by benchmark on your own corpus
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/typesense/typesense
-    date: '2026-07-08'
-    description: 26,252 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "27,296 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview
@@ -113,7 +113,7 @@ docker run -p 8108:8108 -v ts-data:/data typesense/typesense:29.0 --data-dir /da
 
 ## Buzz & Reception
 
-- 26,252 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 27,296 stars on GitHub as of 2026-12-27 (verified via GitHub).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; verified on GitHub.*

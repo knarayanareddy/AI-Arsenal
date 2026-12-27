@@ -13,7 +13,7 @@ org_or_maintainer: null
 tags: [llm, reasoning, inference, efficiency]
 maturity: production
 cost_model: open-source
-github_stars: 105021
+github_stars: 105071
 github_stars_last_30d: 424
 trending_score: 49
 last_commit: "2025-08-28"
@@ -45,9 +45,9 @@ alternatives: [sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Architecture figures (671B total/37B active, MLA, DeepSeekMoE 256 experts, MTP, FP8 training) are from DeepSeek's own technical report, corroborated by NVIDIA Megatron-Bridge docs and DeepSeek's architecture deepwiki. The weight repository itself has not been pushed since 2025-08-28, which is normal for released weights, so actively-maintained was removed from health_signals on 2026-10-24.
+enrichment_notes: "Refreshed 2026-12-27: repo verified (105,071 stars, last push 2025-08-28, MIT); architecture figures remain from DeepSeek's technical report. Dormancy unchanged, so actively-maintained stays removed. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

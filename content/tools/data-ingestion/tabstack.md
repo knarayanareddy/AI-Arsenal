@@ -5,9 +5,9 @@ type: tool
 job:
   - web-scraping
 description: Empower AI systems to autonomously browse, search, and interact with the web via API
-url: https://console.tabstack.ai
+url: https://tabstack.ai/
 cost_model: freemium
-pricing_detail: Free tier (50K credits/mo) plus paid plans
+pricing_detail: "10,000 free credits on signup (no card); Starter $10/month (100,000 credits), Team $99/month, Pro $499/month"
 tags:
   - retrieval
   - agents
@@ -15,16 +15,16 @@ maturity: production
 stack:
   - typescript
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
-self_hostable: false
-open_source: false
-source_url: null
-docs_url: null
-github_url: null
+free_tier_limits: "10,000 free credits on a new account; paid plans include 100k-3M credits/month with $0.30 per 1,000 overage credits"
+self_hostable: true
+open_source: true
+source_url: "https://github.com/mozilla/pilo"
+docs_url: "https://docs.tabstack.ai"
+github_url: "https://github.com/mozilla/pilo"
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -35,13 +35,10 @@ best_when:
   - You're prototyping an agent that needs to interact with arbitrary websites without operating browser infrastructure
 avoid_when:
   - You need full control and auditability over what the agent does in the browser (regulated or high-stakes use cases)
-  - You need an open-source or self-hostable browsing layer
+  - You want the hosted API itself to be open source — the hosted service is proprietary; only the Pilo automation engine is open source
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source product sourced from a curated newsletter; not independently verified against production usage.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: tabstack.ai and pricing checked (10,000 free credits, Starter $10/mo, Team $99/mo, Pro $499/mo); docs.tabstack.ai live; Pilo self-hosted engine is open source (Apache-2.0, mozilla/pilo, last push 2026-11-30). Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Mozilla-backed web layer for agents; useful API for scraping and automation
 status: active
@@ -54,7 +51,7 @@ buzz_sources:
 
 ## Overview
 
-A managed API that gives AI agents autonomous web-browsing and search capability, so an agent can interact with arbitrary websites without the developer building browser automation themselves.
+A managed API that gives AI agents autonomous web-browsing and search capability, so an agent can interact with arbitrary websites without the developer building browser automation themselves. The automation engine behind it, Pilo, is open source (Apache-2.0) and can be self-hosted.
 
 ## Why It's in the Arsenal
 
@@ -64,6 +61,7 @@ The case for Tabstack rests on its documentation and observed adoption rather th
 
 - API-driven autonomous web browsing for agents
 - Search and interaction in one managed service
+- Pilo, the self-hosted automation engine behind it, is available under Apache-2.0
 
 ## Architecture / How It Works
 
@@ -74,8 +72,8 @@ The pipeline is fetch to parse to normalise, and each stage drops information; t
 ## Getting Started
 
 ```bash
-# Open the project page and follow the documented onboarding.
-# https://console.tabstack.ai
+# Create an API key and follow the quickstart in the docs:
+# https://docs.tabstack.ai
 ```
 
 ## Use Cases
@@ -105,7 +103,9 @@ The pipeline is fetch to parse to normalise, and each stage drops information; t
 
 ## Resources
 
-- [Tabstack](https://console.tabstack.ai)
+- [Tabstack](https://tabstack.ai/)
+- [Documentation](https://docs.tabstack.ai)
+- [Pilo self-hosted engine (mozilla/pilo)](https://github.com/mozilla/pilo)
 
 ## Buzz & Reception
 
@@ -113,4 +113,4 @@ The pipeline is fetch to parse to normalise, and each stage drops information; t
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer; site, pricing and docs verified live._

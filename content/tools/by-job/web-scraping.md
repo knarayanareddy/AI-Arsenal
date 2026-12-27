@@ -9,7 +9,7 @@ tags:
   - data
 related_entries: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-13"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -151,7 +151,7 @@ This table is exhaustive for tools tagged with job = web-scraping.
 
 | Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|
-| [Agent Browser Shield](../data-ingestion/agent-browser-shield.md) | data ingestion | freemium | Yes | No | No | python | watching |
+| [Agent Browser Shield](../data-ingestion/agent-browser-shield.md) | data ingestion | freemium | Yes | Yes | No | python | watching |
 | [Agent Reach](../data-ingestion/agent-reach.md) | data ingestion | open-source | Yes | Yes | Yes | python | watching |
 | [Airbyte](../data-ingestion/airbyte.md) | data ingestion | open-source | Yes | Yes | Yes | java, python | solid-choice |
 | [Apify](../data-ingestion/apify.md) | data ingestion | freemium | Yes | No | No | polyglot | solid-choice |
@@ -182,8 +182,8 @@ This table is exhaustive for tools tagged with job = web-scraping.
 | [Serper](../data-ingestion/serper.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Spider](../data-ingestion/spider.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Steel](../data-ingestion/steel.md) | data ingestion | usage-based | Yes | Yes | Yes | typescript, python | solid-choice |
-| [Tabstack](../data-ingestion/tabstack.md) | data ingestion | freemium | Yes | No | No | typescript | watching |
-| [Taste Lab](../data-ingestion/taste-lab.md) | data ingestion | freemium | Yes | No | No | python | watching |
+| [Tabstack](../data-ingestion/tabstack.md) | data ingestion | freemium | Yes | Yes | Yes | typescript | watching |
+| [Taste Lab](../data-ingestion/taste-lab.md) | data ingestion | open-source | Yes | Yes | Yes | python | watching |
 | [Tavily](../data-ingestion/tavily.md) | data ingestion | freemium | Yes | No | No | python | recommended |
 | [Trafilatura](../data-ingestion/trafilatura.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
 | [Valyu](../data-ingestion/valyu.md) | data ingestion | usage-based | Yes | No | No | python, typescript, go, rust | solid-choice |

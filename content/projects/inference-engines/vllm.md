@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, batching, caching]
 maturity: production
 cost_model: open-source
-github_stars: 98730
+github_stars: 99670
 github_stars_last_30d: 15960
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://docs.vllm.ai"
 demo_url: null
 paper_url: null
@@ -45,9 +45,9 @@ alternatives: [sglang, text-generation-inference]
 integrates_with: []
 corresponding_tool_entry: vllm-tool
 enrichment_status: reviewed
-enrichment_notes: vLLM's status as the default recommended engine is corroborated by both Hugging Face's own December 2025 TGI maintenance-mode announcement (explicitly redirecting users to vLLM) and independent 2026 benchmark comparisons treating it as the baseline other engines are measured against.
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 99,670 stars, Apache-2.0, last push 2026-12-27. Default-engine positioning corroborated by Hugging Face's TGI maintenance notice and independent 2026 benchmarks; source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

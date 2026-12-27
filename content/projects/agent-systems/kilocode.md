@@ -17,10 +17,10 @@ tags:
   - routing
 maturity: beta
 cost_model: freemium
-github_stars: 28293
+github_stars: 28413
 github_stars_last_30d: 1138
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-27'
 docs_url: https://github.com/Kilo-Org/kilocode#readme
 demo_url: null
 paper_url: null
@@ -53,9 +53,9 @@ integrates_with:
   - mcp-servers
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (27,155), forks (3,112), licence (MIT), primary language (TypeScript), and last commit (2026-09-03) verified via the GitHub API on 2026-09-03. Repository topics name vscode, jetbrains, and cli surfaces. Architecture and pricing claims derive from the README and repository description, not hands-on verification.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (28,413 stars, MIT, TypeScript, last push 2026-12-27). Extension surfaces and pricing claims derive from the README and repository description; not hands-on verified."
 added_date: '2026-09-03'
-last_reviewed: '2026-09-03'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -69,7 +69,7 @@ status: active
 
 ## Overview
 
-Kilo Code is an agentic coding platform distributed as an editor extension for VS Code and JetBrains IDEs, written in TypeScript under the MIT licence. Its distinguishing choice is to treat the model as a swappable dependency rather than a fixed vendor: the agent loop is model-agnostic, and the project ships an optional gateway that routes calls to upstream providers at their published rates. That combination — open extension source, no markup on token pricing — is aimed squarely at teams that want agent capability inside their existing editor without accepting either a proprietary client or a per-seat licence. It reached roughly 27,200 stars by 2026-09-03.
+Kilo Code is an agentic coding platform distributed as an editor extension for VS Code and JetBrains IDEs, written in TypeScript under the MIT licence. Its distinguishing choice is to treat the model as a swappable dependency rather than a fixed vendor: the agent loop is model-agnostic, and the project ships an optional gateway that routes calls to upstream providers at their published rates. That combination — open extension source, no markup on token pricing — is aimed squarely at teams that want agent capability inside their existing editor without accepting either a proprietary client or a per-seat licence. It had about 28,400 stars on 2026-12-27.
 
 ## Why it's in the Arsenal
 
@@ -122,4 +122,4 @@ Catalogued as an agent-system because the extension is a deployable runtime rath
 - [README](https://github.com/Kilo-Org/kilocode#readme)
 
 ---
-*GitHub API verification by @maintainer on 2026-09-03 — enrichment_status: draft. 27,155 stars, 3,112 forks, MIT, TypeScript, last commit 2026-09-03.*
+*GitHub API verification by @maintainer on 2026-12-27 — enrichment_status: reviewed. 28,413 stars, MIT, TypeScript, last commit 2026-12-27.*

@@ -7,15 +7,15 @@ category: evaluation
 subcategory: evaluation
 description: "A Docker Compose security operations center that normalizes telemetry, runs a rule library, and audits LLM triage step by step"
 github_url: "https://github.com/beenuar/AiSOC"
-license: MIT
+license: AGPL-3.0
 primary_language: Python
 tags: [security, self-hosted]
 maturity: beta
 cost_model: self-hostable
-github_stars: 9860
+github_stars: 9668
 github_stars_last_30d: 7487
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-26"
 docs_url: "https://beenuar.github.io/AiSOC/"
 demo_url: null
 phase: benchmark-and-eval
@@ -38,9 +38,9 @@ alternatives: [langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 2373, MIT, Python, last commit 2026-09-28, topics, homepage. From README: 6991-rule library with 2603 executable, v12.0.0, 8 GB / 20 GB floors, six generated secrets, ~2 GB model download, CISA KEV, MCP server. Connector list and rule execution not verified."
+enrichment_notes: "Refreshed 2026-12-27: repo verified (stars 9,668, last push 2026-12-26, AGPL-3.0, Python). README now reports a 7,409-rule library with 3,524 executable rules and v25.0.0; corrected license from MIT to AGPL-3.0. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -50,7 +50,7 @@ status: active
 
 ## Overview
 
-AiSOC is versioned software with CI, CodeQL, and OpenSSF Scorecard badges, and its own docs include a page titled what actually works, which sets expectations honestly. Telemetry arrives from your security tools, gets normalized, passes through a 6991-rule library of which 2603 rules are executable, and what fires is grouped into incidents. Each incident is investigated by an AI agent whose prompts and tool calls are recorded, and the agent proposes a response that a human approves before anything executes. Threat intelligence such as the CISA KEV catalog arrives minutes after boot with no API key, and new intelligence re-sweeps history already collected. An MCP server exposes the console to Claude, Cursor, and Continue, and a cost dashboard reports the tokens triage actually spent.
+AiSOC is versioned software with CI, CodeQL, and OpenSSF Scorecard badges, and its own docs include a page titled what actually works, which sets expectations honestly. Telemetry arrives from your security tools, gets normalized, passes through a 7,409-rule library of which 3,524 rules are executable, and what fires is grouped into incidents. Each incident is investigated by an AI agent whose prompts and tool calls are recorded, and the agent proposes a response that a human approves before anything executes. Threat intelligence such as the CISA KEV catalog arrives minutes after boot with no API key, and new intelligence re-sweeps history already collected. An MCP server exposes the console to Claude, Cursor, and Continue, and a cost dashboard reports the tokens triage actually spent.
 
 ## Why it's in the Arsenal
 
@@ -86,7 +86,7 @@ make up
 
 - Runs with no API key, using a local model, so triage survives the outages when you most need it.
 - Every prompt and tool call is recorded, which makes the ledger replayable and usable as audit evidence.
-- Ships a 6991-rule library with 2603 executable rules, giving a new team detection content to fork.
+- Ships a 7,409-rule library with 3,524 executable rules, giving a new team detection content to fork.
 - `make doctor` and the what-actually-works documentation page state limits instead of hiding them.
 
 ## Limitations
@@ -95,7 +95,7 @@ The floor is real: 8 GB of RAM and 20 GB of free disk inside the Docker VM, plus
 
 ## Relation to the Arsenal
 
-This benchmark-and-eval-phase entry grades nothing and defends nothing; it is the operations layer where agent decisions get made and audited. Its agent-investigation patterns come from content/projects/frameworks, the KEV and telemetry feeds resemble the retrieval connectors in content/projects/data-and-retrieval, and the local model it runs sits in the same serving category as content/projects/inference-engines.
+This benchmark-and-eval-phase entry grades nothing and defends nothing; it is the operations layer where agent decisions get made and audited. Its agent-investigation patterns come from content/projects/frameworks, the KEV and telemetry feeds resemble the retrieval connectors in content/projects/data-and-retrieval, and the local model it runs sits in the same serving category as content/projects/inference-engines. Note that AGPL-3.0 copyleft applies if you expose a modified version of the stack as a network service.
 
 ## Resources
 

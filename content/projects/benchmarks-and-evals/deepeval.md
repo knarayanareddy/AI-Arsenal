@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [evaluation, llm, observability, monitoring]
 maturity: production
 cost_model: open-source
-github_stars: 20211
+github_stars: 20509
 github_stars_last_30d: 4071
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://deepeval.com"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [ragas, promptfoo, giskard]
 integrates_with: []
 corresponding_tool_entry: confident-ai
 enrichment_status: reviewed
-enrichment_notes: "Re-verified against the GitHub API on 2026-10-25: 19,090 stars, 779 open issues, Apache-2.0, last push 2026-10-23. Body re-read against the README (metric families, pytest runner, `deepeval login` upload behaviour, integrations list); the earlier 2026-06-13 last_commit was the batch-import placeholder."
+enrichment_notes: "Refreshed 2026-12-27: GitHub API (stars 20,509, 1,339 open issues, Apache-2.0, last push 2026-12-27); docs resolve. README re-read; login upload default and pytest runner unchanged. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -117,7 +117,7 @@ def test_rag_answer():
 - The LLM-judge metrics cost tokens on every case and inherit the judge model's variance; a threshold tuned against one judge silently changes meaning when the judge is upgraded, so the judge version belongs in the test configuration and a re-baseline belongs in the upgrade checklist.
 - Thresholds are set per metric by the caller, and the defaults are unlikely to be right for your application — the honest work is calibrating each one against cases you have already labelled, which is often more effort than writing the tests.
 - `deepeval login` logs all test cases to Confident AI by default per the README. That is convenient and is a data-handling decision, so teams with regulated content need to run the library without logging rather than accept the default.
-- 779 open issues at review time, and the metric surface moves fast enough that names and signatures shift between minor versions; pin the version in the same lockfile as the application.
+- 1,339 open issues at review time, and the metric surface moves fast enough that names and signatures shift between minor versions; pin the version in the same lockfile as the application.
 - Python-only for the metric definitions. TypeScript bindings exist for tracing integrations, but the suite itself is a Python package, so a Node service has to be exercised over HTTP or from a Python test harness it does not otherwise use.
 
 ## Relation to the Arsenal

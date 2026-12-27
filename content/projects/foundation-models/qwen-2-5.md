@@ -13,7 +13,7 @@ org_or_maintainer: null
 tags: [llm, inference, reasoning, code-gen]
 maturity: production
 cost_model: open-source
-github_stars: 27811
+github_stars: 27838
 github_stars_last_30d: 513
 trending_score: 55
 last_commit: "2026-01-09"
@@ -30,7 +30,7 @@ api_compatible: null
 phase: foundation-model
 domain: [language, reasoning]
 relation_to_stack: [deploy-as-is, build-on-top, study-and-reference]
-health_signals: [org-backed, actively-maintained, production-proven]
+health_signals: [org-backed, production-proven]
 ecosystem_role:
   - Alibaba's widely-adopted open-weight model generation spanning general, coding, and reasoning-specialized variants
 best_for:
@@ -45,9 +45,9 @@ alternatives: [gemma, qwen]
 integrates_with: []
 corresponding_tool_entry: qwen-3
 enrichment_status: reviewed
-enrichment_notes: This entry's github_url (QwenLM/Qwen3) actually points to the Qwen3 repo, not Qwen2.5 -- a pre-existing data issue from the original population sprint, flagged here rather than silently corrected since fixing it requires a maintainer decision on re-scoping vs. URL correction.
+enrichment_notes: "Refreshed 2026-12-27: QwenLM/Qwen2.5 redirects to QwenLM/Qwen3 (27,838 stars, last push 2026-01-09), confirming the stored github_url is canonical after the repo merge; Qwen2.5 details unchanged. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -106,7 +106,7 @@ print(generate("用一句话解释检索增强生成（RAG）。", max_new_token
 
 ## Relation to the Arsenal
 
-This project entry documents the Qwen2.5 model family's weights, architecture, and generational position (see the enrichment_notes flag about this entry's github_url data-quality issue). For a hosted/managed access path to a current Qwen model, see [Qwen 3](../../tools/model-layer/qwen-3.md) in the tools vertical — that entry does not repeat this one's best_for/avoid_if verbatim, since the frames differ: this entry is about the Qwen model family's architecture, the tool entry is about accessing a hosted Qwen model.
+This project entry documents the Qwen2.5 model family's weights, architecture, and generational position; its github_url points to the merged QwenLM/Qwen3 repository, to which Qwen2.5 redirects. For a hosted/managed access path to a current Qwen model, see [Qwen 3](../../tools/model-layer/qwen-3.md) in the tools vertical — that entry does not repeat this one's best_for/avoid_if verbatim, since the frames differ: this entry is about the Qwen model family's architecture, the tool entry is about accessing a hosted Qwen model.
 
 ## Resources
 

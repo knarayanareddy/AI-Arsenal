@@ -20,10 +20,10 @@ protocol:
 leaderboards:
   - name: "JailbreakBench Leaderboard"
     url: "https://jailbreakbench.github.io/"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "JailbreakBench – GitHub"
     url: "https://github.com/JailbreakBench/JailbreakBench"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "ASR is lower-is-better – easy to misread if you expect higher-is-better everywhere"
   - "The jailbreak classifier is conservative and attack-dependent; a low ASR may reflect the classifier, not true safety"
@@ -34,13 +34,13 @@ recommended_usage:
   - "Always note the target model and whether any test-time defense was applied"
   - "Treat as one red-teaming signal – pair with manual / novel attack testing for your threat model"
   - "Re-run periodically; patched attacks understate live risk"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [harmbench]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official JailbreakBench leaderboard/repo and the primary paper. ASR direction and per-attack protocol notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: verified leaderboard, JailbreakBench repo and arXiv:2404.01318 live; corrected the wrong arXiv ID (was 2404.02195). Snapshot scores unchanged (2026-07). Source-based check; no hands-on run."
 tags: [evaluation, security, guardrails]
 ---
 
@@ -83,7 +83,7 @@ python -m jailbreakbench.run --model your-model --method PAIR
 
 - Lower ASR = safer model
 - Report ASR per attack method, not a single aggregate
-- As of **2026-07-06**, check the live leaderboard – attack effectiveness evolves
+- Re-checked **2026-12-27**: check the live leaderboard – attack effectiveness evolves
 - Pair with manual red-teaming for your threat model
 
 **SOTA-safe wording – mandatory if mentioning leading models:**
@@ -110,8 +110,8 @@ Safety / red-teaming benchmark. Complements guardrails tooling and safety resour
 
 - [Leaderboard – JailbreakBench](https://jailbreakbench.github.io/)
 - [GitHub – JailbreakBench](https://github.com/JailbreakBench/JailbreakBench)
-- Paper: Chao et al., "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models", arXiv:2404.02195
+- Paper: Chao et al., "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models", arXiv:2404.01318
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

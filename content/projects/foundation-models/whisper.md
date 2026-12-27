@@ -16,7 +16,7 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 114601
+github_stars: 115772
 github_stars_last_30d: 10058
 trending_score: 55
 last_commit: '2026-08-31'
@@ -52,16 +52,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count, license, and last commit verified via the GitHub API on 2026-07-08. The reference repo receives maintenance-level updates; the surrounding ecosystem (faster-whisper, whisper.cpp, distil-whisper) is where deployment innovation happens — that is expected for a stable foundation model, not a health concern.
+enrichment_notes: "Refreshed 2026-12-27: repo openai/whisper verified (115,772 stars, last push 2026-08-31, MIT); arXiv 2212.04356 title checked. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/openai/whisper
-    date: '2026-07-08'
-    description: 104,543 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 115,772 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: active
 ---
@@ -119,4 +119,4 @@ As a foundation-model entry this documents Whisper's weights and encoder-decoder
 - [Documentation](https://github.com/openai/whisper#readme)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer — enrichment_status: draft (104,543 stars, last commit 2026-04-15, verified via GitHub API on 2026-07-08)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (115,772 stars, last commit 2026-08-31, verified via GitHub API on 2026-12-27)*

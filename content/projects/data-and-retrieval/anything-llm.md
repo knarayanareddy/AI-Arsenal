@@ -15,10 +15,10 @@ tags:
   - agents
 maturity: production
 cost_model: open-source
-github_stars: 69150
+github_stars: 69665
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: '2026-12-11'
+last_commit: "2026-12-24"
 docs_url: https://anythingllm.com/
 demo_url: null
 paper_url: null
@@ -54,16 +54,16 @@ integrates_with:
   - qdrant
 corresponding_tool_entry: anything-llm-tool
 enrichment_status: reviewed
-enrichment_notes: Stars (62.9k), MIT license, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. Component-swap claims verified against official docs; retrieval quality not independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 69,665 stars, last commit 2026-12-24, MIT; docs site live. All-in-one workspace and multi-user claims unchanged. Retrieval quality not benchmarked. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/Mintplex-Labs/anything-llm
-    date: '2026-07-08'
-    description: 62.9k stars, MIT, active development
+    date: '2026-12-27'
+    description: 69,665 stars, MIT, active development
 featured: false
 status: active
 ---
@@ -108,7 +108,7 @@ Open the local URL, create a workspace, connect a model provider or a local runt
 - Genuinely all-in-one: documents, chat, agents, accounts and vector store in one application rather than a stack you assemble.
 - Local by default with desktop builds for all three major platforms, so there is no server to provision for a single user.
 - Multi-user support treated as a headline capability, which is the usual failure point for self-hosted assistants.
-- Very large and active project with roughly sixty-five thousand stars, an open-source Android client and a hosted instance as an alternative path.
+- Very large and active project with roughly seventy thousand stars, an open-source Android client and a hosted instance as an alternative path.
 
 ## Limitations
 

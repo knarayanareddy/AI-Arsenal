@@ -16,7 +16,7 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 26107
+github_stars: 26112
 github_stars_last_30d: 72
 trending_score: 21
 last_commit: '2025-07-31'
@@ -49,9 +49,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (26,035), Apache-2.0 code licence, last push 2025-07-31 verified via the GitHub API on 2026-10-24; release-hub cadence, with family activity arriving as Hugging Face weight releases (Kontext and later) rather than commits. Weight-licence split from the official model cards.
+enrichment_notes: "Refreshed 2026-12-27: repo verified (26,112 stars, last push 2025-07-31, Apache-2.0 code); release-hub cadence continues with weights on Hugging Face; weight-licence split unchanged. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

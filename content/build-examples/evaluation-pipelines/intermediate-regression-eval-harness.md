@@ -14,7 +14,7 @@ repo_url: null
 demo_url: null
 added_date: "2026-09-03"
 added_by: "maintainer"
-last_reviewed: "2026-09-03"
+last_reviewed: "2026-12-27"
 status: "active"
 phase: "evaluation-pipelines"
 build_status: "tested"
@@ -34,7 +34,7 @@ related_tips:
   - "pair-every-eval-score-with-a-baseline"
   - "set-pass-fail-thresholds-before-running-evals"
 enrichment_status: "reviewed"
-enrichment_notes: "The harness in the Implementation section was written and executed in the Arsenal sandbox on 2026-09-03 (Python 3.11.2, pytest 9.1.1): the full 10-test suite passes, including the end-to-end run of the golden set through a stub model and the baseline-diff regression check. build_status is tested for that deterministic path. The LLM-as-judge scorer in Extensions was NOT executed -- no model API key was available in the authoring environment -- so treat that section as unreviewed code, and validate any judge against human labels before trusting its scores."
+enrichment_notes: "Refreshed 2026-12-27: links checked live; no re-run. Harness executed in the Arsenal sandbox on 2026-09-03 (Python 3.11.2, pytest 9.1.1): 10-test suite passes, including stub-model golden set and baseline-diff regression check. LLM-as-judge extension was NOT executed -- validate any judge against human labels. Source-based check; no hands-on run."
 ---
 
 ## What You're Building
@@ -382,4 +382,4 @@ Log the rationale alongside the score — see [Log Judge Rationales, Not Only Sc
 - Tip: [Version Your Eval Datasets](../../tips-and-tricks/evaluation/version-your-eval-datasets.md)
 
 ---
-*Last reviewed: 2026-09-03 by @maintainer — deterministic path executed in the Arsenal sandbox (Python 3.11.2, pytest 9.1.1, 10/10 tests passing); LLM-judge extension not executed.*
+*Last reviewed: 2026-12-27 by @maintainer — source check only; deterministic path last executed 2026-09-03 in the Arsenal sandbox (Python 3.11.2, pytest 9.1.1, 10/10 tests passing); LLM-judge extension not executed.*

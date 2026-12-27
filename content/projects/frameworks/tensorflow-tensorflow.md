@@ -13,10 +13,10 @@ org_or_maintainer: "tensorflow"
 tags: [training, battle-tested]
 maturity: production
 cost_model: open-source
-github_stars: 201296
+github_stars: 200314
 github_stars_last_30d: 713
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://tensorflow.org"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [nvidia-tensorrt, onnxruntime, accelerate, peft]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 200583 stars, Apache-2.0 license, C++ primary language, last commit 2026-09-28, 8 GitHub topics, homepage tensorflow.org. Claims about tf.function, AutoGraph, XLA, TFLite FlatBuffer export, and SavedModel signatures come from official TensorFlow documentation, not hands-on runs."
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 license, docs, and activity verified via GitHub; 200,314 stars, last push 2026-12-26. tf.function, TFLite and SavedModel claims remain from official docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/tensorflow/tensorflow", "date": "2026-09-28", "description": "200,583 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/tensorflow/tensorflow", "date": "2026-12-27", "description": "200,314 stars and last push 2026-12-26 on GitHub as of 2026-12-27"}]
 featured: false
 status: active
 ---
@@ -114,4 +114,4 @@ The framework-phase reference point in content/projects/frameworks/, sitting bes
 - [TFLite and TensorFlow Lite deployment docs](https://www.tensorflow.org/lite)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (200,583 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (200,314 stars, last commit 2026-12-26, license Apache-2.0, verified on GitHub)*

@@ -5,27 +5,27 @@ type: tool
 job:
   - monitoring
   - tracing
-description: Live HUD for monitoring and interacting with AI agent sessions on macOS
-url: https://github.com/search?q=conan.app
+description: "Native macOS live HUD that wraps Claude Code sessions, surfacing prompts, tool calls, skills and token usage"
+url: https://conan.sh
 cost_model: paid
-pricing_detail: Paid macOS application
+pricing_detail: Free tier; Premium $29 one-time (lifetime licence for 1.x)
 tags:
   - monitoring
   - tracing
 maturity: beta
 stack:
-  - python
-free_tier: false
-free_tier_limits: null
+  - typescript
+free_tier: true
+free_tier_limits: Free download includes the terminal, Context and Usage panels and a basic Timeline; Premium ($29 one-time) unlocks deeper views
 self_hostable: false
 open_source: false
-source_url: null
-docs_url: null
-github_url: null
+source_url: https://github.com/thewhatmatters/conan
+docs_url: https://conan.sh/
+github_url: https://github.com/thewhatmatters/conan
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -39,10 +39,7 @@ avoid_when:
   - You need production-grade tracing and alerting rather than a local interactive HUD
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source macOS-only product sourced from a curated newsletter; not independently verified against production usage.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: Conan verified at conan.sh (native macOS 13+ Apple silicon HUD for Claude Code; free tier plus $29 one-time Premium); repo thewhatmatters/conan, v1.4.0 released 2026-07-11. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: macOS-only; verify coverage for your agent framework
 status: active
@@ -55,7 +52,7 @@ buzz_sources:
 
 ## Overview
 
-A macOS-only live HUD for monitoring and interacting with AI agent sessions in real time, aimed at local, single-developer agent debugging rather than team-shared production observability.
+A native macOS app that wraps Claude Code in a live HUD: a real terminal runs Claude Code while a dock surfaces prompts, hooks, tool calls, skills, MCP servers, context-window usage and token spend as they happen. It is aimed at local, single-developer agent debugging rather than team-shared production observability.
 
 ## Why It's in the Arsenal
 
@@ -63,12 +60,14 @@ The entry exists because Conan is a live HUD for monitoring and interacting with
 
 ## Key Features
 
-- Real-time local HUD for agent sessions
-- Interactive observation during development, not just post-hoc logs
+- Live timeline of prompts, tool calls, skills and subagent spawns
+- Context-window breakdown and token/cost usage from /context and /usage
+- Free tier; Premium is $29 one-time (lifetime 1.x licence)
+- Signals and MCP inventory with last-fired timestamps
 
 ## Architecture / How It Works
 
-Runs as a local macOS application that attaches to an agent's running session, rendering its state and activity live as the agent executes.
+Runs as a local macOS application (Apple silicon, macOS 13+) that reads the session data Claude Code writes to disk and renders it in a HUD beside its terminal; it observes rather than replaces Claude Code.
 
 The flow is request to span to aggregate: spans are written asynchronously, so a dashboard can lag the request that produced it, and any sampling or batching setting changes what the aggregate score represents. Internally the work is request to normalisation to result: the input is transformed into the shape the backend expects and returned in a form your code can parse on the monitoring, tracing path; under a paid cost model; with `conan`, `name`, `type`. That intermediate representation is the thing to log when the output is wrong, because a silent transformation is the usual reason a result cannot be reproduced.
 
@@ -76,7 +75,7 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ```bash
 # Open the project page and follow the documented onboarding.
-# https://github.com/search?q=conan.app
+# https://conan.sh/
 ```
 
 ## Use Cases
@@ -89,25 +88,26 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 - The implementation detail worth reading before adopting Conan is specific — runs as a local macOS application that attaches to an agent's running session, rendering its state and activity live as the agent executes — and that is where a capability claim either survives contact with your data or does not.
 - No direct sibling is catalogued for Conan in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.
-- Depending on Conan means depending on a service rather than a package, which makes substitution easy and outage handling someone else's.
+- A single $29 one-time purchase (or the free tier) with no subscription makes cost easy to reason about.
 - Marked beta, so Conan's interface may still move; pin the version you build against rather than tracking latest.
 
 ## Limitations / When NOT to Use
 
-- Depending on Conan means depending on someone else's availability and pricing, and the exit cost rises with how deeply it is wired into your call sites.
-- Conan's billing makes your workload an input: retries, verbose prompts and agent loops multiply spend quietly, so the metering point decides which optimisations are worth building.
-- Conan is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.
+- macOS 13+ on Apple silicon only; Windows and Linux have a waitlist, not a release.
+- It wraps Claude Code specifically, so sessions in other coding agents are not covered.
+- The Premium licence is $29 one-time for 1.x; check upgrade terms before relying on it across major versions.
 
 ## Integration Patterns
 
-- *Wiring*: adopt Conan as a Python dependency or sidecar service against the `monitoring, tracing` job.  For evaluation or tracing, emit spans and scores from your own service so a bad generation is traceable back to the prompt, the model and the parameters that produced it, rather than only visible as an aggregate score.
+- *Wiring*: install the macOS app alongside Claude Code; it observes the Claude Code session data and needs no changes to your code.
 - *Alternatives*: no direct sibling is catalogued in this phase yet, which makes this entry the reference point for the job. Treat that as a gap to check rather than as evidence of uniqueness: the honest comparison is against whatever your team already runs for this job.
-- *Deployment and cost*: This is a paid line item, so the unit economics belong in the same review as latency: check whether a self-hosted or open-source substitute covers the same job.
+- *Deployment and cost*: The free tier covers basic monitoring; Premium is a one-time $29 purchase.
 - *Before production*: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.
 
 ## Resources
 
-- [Conan](https://github.com/search?q=conan.app)
+- [Conan](https://conan.sh/)
+- [GitHub — thewhatmatters/conan](https://github.com/thewhatmatters/conan)
 
 ## Buzz & Reception
 
@@ -115,4 +115,4 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer_

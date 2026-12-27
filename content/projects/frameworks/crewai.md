@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, planning, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 61786
+github_stars: 62286
 github_stars_last_30d: 8325
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://docs.crewai.com/"
 demo_url: null
 paper_url: null
@@ -39,9 +39,9 @@ alternatives: [langgraph, metagpt, autogpt]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: CrewAI is frequently cited in LLMOps production case-study collections (e.g. ZenML's compiled case studies) as a framework used in real multi-agent production deployments, distinguishing it from purely experimental agent frameworks.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (62,286 stars, last push 2026-12-27, MIT, Python); docs resolve. Production case-study claim unchanged. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

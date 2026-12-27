@@ -55,7 +55,7 @@ decision_tree: |
       Capacity -->|"Yes"| ProdRAG["Use the Production RAG Stack"]
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Production RAG Stack"
@@ -86,7 +86,7 @@ common_mistakes:
   - "Skipping the eval layer specifically because 'the retrieval looks good in manual testing,' then discovering a regression only after a chunking or prompt change ships to production — see [Measure Retrieval Recall Before Blaming Answer Quality](../../tips-and-tricks/rag-and-retrieval/measure-retrieval-recall-before-answer-quality.md)."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -166,4 +166,4 @@ Directly follows from [Lean MVP Stack](./lean-mvp.md) as the natural graduation 
 - [Phoenix](../../projects/benchmarks-and-evals/phoenix.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

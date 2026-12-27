@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 35
 trending_score: 18
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: speechrecognition
@@ -41,8 +41,8 @@ tags:
   - inference
 maturity: production
 cost_model: open-source
-github_stars: 9007
-last_commit: '2026-12-01'
+github_stars: 9015
+last_commit: '2026-12-25'
 docs_url: https://github.com/Uberi/speech_recognition
 phase: inference-engine
 domain:
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - You need the deepest control over a specific engine's advanced features and streaming internals
   - You need a production streaming ASR service rather than a convenience wrapper
-enrichment_notes: Repository, BSD-3-Clause license, and 2026-06-16 activity verified via the GitHub API on 2026-07-12. A wrapper; underlying engines/APIs have their own accuracy, cost, and keys.
+enrichment_notes: "Refreshed 2026-12-27: repo verified; 9,015 stars, BSD-3-Clause, last push 2026-12-25. A wrapper; underlying engines/APIs have their own accuracy, cost and keys. Source-based check; no hands-on run."
 ---
 
 ## Overview

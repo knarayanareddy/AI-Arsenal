@@ -5,10 +5,10 @@ type: tool
 job:
   - orchestration
   - deployment
-description: Build, deploy, and manage custom AI applications that improve over time
+description: Managed platform for building, deploying and continuously improving custom AI apps, focused on regulated industries and VPC deployment
 url: https://empromptu.ai
 cost_model: freemium
-pricing_detail: Free tier with paid upgrades
+pricing_detail: "Free Explore tier; Build $75/month; Launch $400/month; Forward Deployed Engineer service; see vendor pricing page"
 tags:
   - orchestration
   - cloud
@@ -16,7 +16,7 @@ maturity: beta
 stack:
   - python
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
+free_tier_limits: "Free Explore plan for trying prompts, creating a toy app and evaluating the platform"
 self_hostable: false
 open_source: false
 source_url: null
@@ -25,26 +25,23 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
 audience:
   - prototype
 best_when:
-  - You want to spin up a custom AI application quickly without assembling infrastructure yourself
-  - You are validating a product idea and value speed over long-term portability
+  - "You are in a regulated industry such as healthcare or financial services and want a managed platform whose stated focus is HIPAA-compliant AI apps deployed in your VPC"
+  - "You want a vendor-managed build, deploy and improvement loop for custom AI applications without assembling the infrastructure yourself"
 avoid_when:
-  - You need full control over the orchestration layer or want to avoid vendor lock-in
-  - You require an open-source or self-hostable deployment model
+  - "You need open-source or self-hostable software that you operate yourself; Empromptu is a hosted platform"
+  - "You are validating a small prototype where a framework such as LangChain or Dify is cheaper to try first"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source product sourced from a curated newsletter; description is vendor-supplied, not independently verified.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: empromptu.ai now markets HIPAA-compliant AI applications deployed in the customer's VPC for regulated industries. Pricing page lists a free Explore tier plus paid Build $75/mo, Launch $400/mo and a forward-deployed service. Source-based check; no hands-on run."
 verdict: watching
-verdict_rationale: Custom-app platform; compare with LangChain and Dify
+verdict_rationale: "Managed AI-app platform focused on regulated-industry deployments; evaluate against Dify and LangChain for fit"
 status: active
 buzz_sources:
   - source: newsletter
@@ -55,57 +52,57 @@ buzz_sources:
 
 ## Overview
 
-A platform for building, deploying, and iterating on custom AI applications without assembling the underlying infrastructure (model calls, deployment, feedback loops) by hand.
+Empromptu AI is a managed platform for building, deploying and improving custom AI applications, now aimed at regulated industries such as healthcare and financial services. The site advertises HIPAA-compliant AI applications deployed in the customer's VPC and frames its differentiator as a feedback loop that keeps app accuracy measured after deployment. Plans run from a free Explore tier through self-serve Build and Launch plans to a Forward Deployed Engineer service.
 
 ## Why It's in the Arsenal
 
-The case for Empromptu AI rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would commit you to.
+The decision it addresses is how a regulated team ships a custom AI application without building the deployment and improvement cycle itself. Regulated buyers usually need deployment inside their own cloud boundary, an auditable accuracy story, and a way to keep improving the app after launch. Empromptu positions itself at exactly that intersection. The trade is vendor dependence: the platform is closed and hosted, so portability and pricing are the vendor's to set, and the accuracy claims are the vendor's own.
 
 ## Key Features
 
-- Managed application build/deploy workflow
-- Built-in iteration loop for improving the app over time
+- Managed build and deploy workflow for custom AI applications
+- Positioning, compliance and VPC deployment aimed at healthcare, financial services and other regulated industries
+- Post-deployment feedback loop for continuing improvement of an app's accuracy
+- Tiered self-serve plans plus a forward-deployed engineer option for hands-on help
 
 ## Architecture / How It Works
 
-Provides a hosted environment where an application's logic, model calls, and deployment are managed together rather than as separate services you wire up yourself.
+Empromptu is a hosted platform: application logic, model calls, deployment and the feedback loop are managed together rather than wired up as separate services. The customer's app is deployed in their VPC, while the builder and management experience is the vendor's hosted product. Internals are not published, so the concrete deployment topology, model providers and data flows should be confirmed with the vendor during evaluation.
 
 ## Getting Started
 
-```bash
-# Open the project page and follow the documented onboarding.
-# https://empromptu.ai
-```
+Open https://empromptu.ai, start on the free Explore plan, and upgrade to Build or Launch if the workflow fits. The vendor's site is the source for current plan limits and the forward-deployed service terms.
 
 ## Use Cases
 
-1. **Integrating Empromptu AI**: the orchestration, deployment call is a dependency with its own failure modes, not a library call — settle timeout, retry and what happens when it is unavailable before the first request goes through.
-2. **Knowing when it has failed you**: the failure mode to test for is degraded rather than absent, since Empromptu AI is most likely to be slow or rate-limited in production rather than simply gone.
-3. **Deciding at all**: nothing is catalogued against Empromptu AI here, so the honest first step is confirming the orchestration, deployment job needs a dedicated tool rather than the simpler approach you already have.
+1. A healthcare or financial-services team piloting an internal AI workflow that must run inside its VPC.
+2. A product team that wants a managed build-and-improve loop instead of assembling deployment and evaluation tooling itself.
+3. An organization that wants vendor engineers embedded to get a first regulated application live.
 
 ## Strengths
 
-- Beyond the marketing, Empromptu AI's own notes are the useful part: provides a hosted environment where an application's logic, model calls, and deployment are managed together rather than as separate services you wire up yourself.
-- No direct sibling is catalogued for Empromptu AI in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.
-- Empromptu AI is a service call, so its failure surface is timeouts, quotas and key expiry rather than anything you can patch.
-- Marked beta, so Empromptu AI's interface may still move; pin the version you build against rather than tracking latest.
+- Regulated-industry deployment and compliance are the stated focus, not an afterthought to a generic app builder.
+- A free Explore tier lowers the cost of evaluating the workflow before a paid commitment.
+- The feedback loop treats post-deployment accuracy as an ongoing process rather than a launch check.
+- A forward-deployed option exists for teams that want hands-on vendor help.
 
 ## Limitations / When NOT to Use
 
-- Depending on Empromptu AI means depending on someone else's availability and pricing, and the exit cost rises with how deeply it is wired into your call sites.
-- Documentation for Empromptu AI describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
-- Empromptu AI is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.
+- Closed source and hosted only: there is no open-source or self-hosted distribution.
+- Accuracy and compliance claims are vendor-stated; validate them against your own security and clinical or financial requirements.
+- Documentation describes capability rather than behaviour at your load, so latency, concurrency and failure handling must be measured in a pilot.
+- It is marked beta, so interfaces and plan terms may change.
 
 ## Integration Patterns
 
-- *Wiring*: adopt Empromptu AI as a Python dependency or sidecar service against the `orchestration, deployment` job.  For an agent or workflow integration, keep the call behind a thin adapter so a provider or model swap is a configuration change rather than a refactor of every call site.
-- *Alternatives*: no direct sibling is catalogued in this phase yet, which makes this entry the reference point for the job. Treat that as a gap to check rather than as evidence of uniqueness: the honest comparison is against whatever your team already runs for this job.
-- *Deployment and cost*: Confirm which tier you are on before committing: free-tier limits change, and a self-hosted option usually exists if the hosted quota becomes the constraint.
-- *Before production*: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.
+- *Wiring*: keep the vendor's app behind your own interface boundary so a later move is contained.
+- *Evaluation*: define the accuracy and compliance tests before the pilot, and ask the vendor how the feedback loop measures them.
+- *Deployment*: confirm VPC topology, data residency and subprocessors during security review.
+- *Alternatives*: compare with Dify or LangChain plus your own cloud deployment when VPC hosting and a managed feedback loop are not both required.
 
 ## Resources
 
-- [Empromptu AI](https://empromptu.ai)
+- [Website and pricing](https://empromptu.ai)
 
 ## Buzz & Reception
 
@@ -113,4 +110,4 @@ Provides a hosted environment where an application's logic, model calls, and dep
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer._
