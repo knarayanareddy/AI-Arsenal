@@ -30,7 +30,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked arXiv:2608.02645 on postcondition verification for tool calls (https://arxiv.org/abs/2608.02645) and Research Square failure-recovery review; independent state read-back catches silent failures. Community-reported limitation confirmed; no benchmark here."
+enrichment_notes: "Reviewed 2026-12-26. Checked arXiv:2608.02645 (https://arxiv.org/abs/2608.02645) on postcondition verification, verify-before-retry logic, and idempotency keys for non-atomic tool failures in a simulated environment. Community-reported limitation confirmed; no production benchmark here."
 ---
 
 ## What & Why

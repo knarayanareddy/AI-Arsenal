@@ -160,7 +160,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Instructor](../dx-and-tooling/instructor.md) | dx and tooling | structured-output | open-source | Yes | Yes | Yes | python, typescript | best-in-class |
 | [Jan](../dx-and-tooling/jan.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript, rust | solid-choice |
 | [KiroCrew](../dx-and-tooling/kirocrew.md) | dx and tooling | orchestration, prototyping | open-source | Yes | Yes | Yes | python | watching |
-| [Koog](../orchestration/koog.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | kotlin | recommended |
+| [Koog](../orchestration/koog.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | kotlin | use-with-caution |
 | [KServe](../serving-and-deployment/kserve.md) | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | go, python | solid-choice |
 | [KubeAI](../serving-and-deployment/kubeai.md) | serving and deployment | deployment, production-serving | open-source | Yes | Yes | Yes | go | solid-choice |
 | [Laminar](../evaluation-and-observability/laminar.md) | evaluation and observability | tracing, monitoring, evaluation | open-source | Yes | Yes | Yes | typescript, python | solid-choice |

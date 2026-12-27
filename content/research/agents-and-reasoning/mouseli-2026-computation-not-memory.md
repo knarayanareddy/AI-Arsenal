@@ -31,7 +31,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2610.25760 (title, authors, v2 comment and abstract checked via arXiv API). Independent: ArXivSignals summary (https://arxivsignals.io/papers/2610.25760) confirms paper record; abstract-level review, no reproduction attempted."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2610.25760 (title, authors, v2 comment and abstract checked via arXiv API). Independent: OpenAlex W7223018586 (https://openalex.org/W7223018586) records 2 citations; paper record matched. Abstract-level review; no reproduction attempted."
 ---
 
 ## Overview
@@ -69,7 +69,7 @@ The testbed is a small synthetic file-system task with two Qwen model checkpoint
 
 ## Reproductions & Follow-up Work
 
-No independent reproduction or third-party evaluation was identified as of 2026-12-26. This is a recent preprint and no follow-up work was identified from the arXiv record. The paper should be read alongside the adaptive-reasoning entries in this catalog, which focus on when to generate reasoning for cost reasons, while this work focuses on why current reasoning changes action under state updates.
+No independent reproduction or third-party evaluation was identified as of 2026-12-26. This is a recent preprint; OpenAlex lists 2 citing works as of 2026-12-26, but no independent reproduction was verified. The paper should be read alongside the adaptive-reasoning entries in this catalog, which focus on when to generate reasoning for cost reasons, while this work focuses on why current reasoning changes action under state updates.
 
 ## Relation to the Arsenal
 
@@ -79,4 +79,4 @@ This entry belongs in `agents-and-reasoning` with the current-vs-retained reason
 
 - [Paper (PDF)](https://arxiv.org/pdf/2610.25760)
 - [arXiv](https://arxiv.org/abs/2610.25760) — record, v2 comment, and abstract checked 2026-12-26
-- [Hugging Face Papers discussion](https://huggingface.co/papers/2610.25760)
+- [OpenAlex record](https://openalex.org/W7223018586)

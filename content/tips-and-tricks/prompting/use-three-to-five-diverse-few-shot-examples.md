@@ -30,7 +30,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: Claude prompting best practices and GPT-3 paper (https://arxiv.org/abs/2005.14165): 3-5 relevant, diverse, structured examples improve few-shot performance; wrap them in example tags. No local benchmark."
+enrichment_notes: "Checked 2026-12-26: Claude prompting best practices (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recommends 3-5 relevant, diverse examples wrapped in example tags; GPT-3 (https://arxiv.org/abs/2005.14165) establishes few-shot in-context learning. No local benchmark."
 ---
 
 ## What & Why

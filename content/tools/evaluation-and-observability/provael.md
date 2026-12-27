@@ -52,7 +52,7 @@ avoid_when:
   - You require a permanent free hosted service with dashboards; the free part is a local CLI, while reports and assurance are paid.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: provael.com, provael.com/pricing/docs and github.com/provael/provael; Apache-2.0 CLI, attack families, ASR with benign control, SARIF/OSCAL/CycloneDX, GitHub Action gate, reports $1,950. Independent OECD.AI catalogue: https://oecd.ai/en/catalogue/tools/provael — tool record. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: provael.com, provael.com/pricing/docs and github.com/provael/provael; Apache-2.0 CLI, attack families, ASR with benign control, SARIF/OSCAL/CycloneDX, GitHub Action gate, reports $1,950. Third-party OECD.AI catalogue record: https://oecd.ai/en/catalogue/tools/provael No hands-on test.'
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -110,7 +110,8 @@ Provael is a newer, specialized product; its published model measurement in Dece
 - [Provael pricing](https://www.provael.com/pricing)
 - [Provael documentation](https://www.provael.com/docs)
 - [GitHub repository](https://github.com/provael/provael)
+- [OECD.AI catalogue record](https://oecd.ai/en/catalogue/tools/provael)
 
 ## Buzz & Reception
 
-Provael publishes its pricing, open-source CLI and evidence-format details directly. This review uses official pages only; no red-team run was performed. Treat its own benchmark numbers as time-sensitive and rerun on the version you ship.
+Provael publishes its pricing, open-source CLI and evidence-format details directly; the OECD.AI catalogue holds a third-party record of the tool ([OECD.AI](https://oecd.ai/en/catalogue/tools/provael)). This review uses official pages and the catalogue record; no red-team run was performed. Treat its own benchmark numbers as time-sensitive and rerun on the version you ship.

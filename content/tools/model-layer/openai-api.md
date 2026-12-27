@@ -57,7 +57,7 @@ avoid_when:
   - "Your workload needs predictable low per-token cost; model tiers and tool fees vary widely, and data-residency or priority options add surcharges."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: platform.openai.com docs/pricing and quickstart, openai.com/api. Independent: APIbenchmarks OpenAI API profile (https://apibenchmarks.com/llm/openai-api) ranks it highest LLM API at 91.9/100 for docs, reliability and ecosystem. No API call."
+enrichment_notes: "Reviewed 2026-12-26. Official: platform.openai.com docs/pricing and quickstart, openai.com/api. Independent: Artificial Analysis provider measurements (https://artificialanalysis.ai/providers/openai) profile 97 OpenAI models on intelligence, price, latency and error rate. No API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -130,7 +130,7 @@ The platform is hosted and closed; prompts, files, and tool outputs leave your e
 
 ## Buzz & Reception
 
-No independent third-party evaluation was verified in this pass. The official pricing and quickstart pages supplied every price and API detail above, and the pricing page lists tool fees, caching rates, and the fine-tuning change dated 2026-12-15. No API call was made for this entry.
+Independent measurements: [Artificial Analysis](https://artificialanalysis.ai/providers/openai) profiles 97 OpenAI models on intelligence, price, latency and error rate. Pricing and API details above come from the official pricing and quickstart pages, including tool fees, caching rates, and the fine-tuning change dated 2026-12-15. No API call was made for this entry.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

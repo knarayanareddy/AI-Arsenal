@@ -52,7 +52,7 @@ avoid_when:
   - Your team only uses one cloud and has no need for a separate orchestration layer or YAML configuration model.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: dstack.ai/docs; GitHub MPL-2.0. Independent: MakerStack dstack review (https://makerstack.co/reviews/dstack-review) scores 7.3/10: approachable declarative GPU orchestration, smaller ecosystem and weaker cost arbitrage than SkyPilot. Supports fleets, dev envs, tasks, services across clouds/K8s. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official dstack.ai/docs checked; GitHub MPL-2.0. Independent: MakerStack review (https://makerstack.co/reviews/dstack-review discloses featured-placement and affiliate funding) scores 7.3/10: approachable declarative GPU orchestration, smaller ecosystem and weaker cost arbitrage than SkyPilot. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -127,4 +127,4 @@ Configure the cloud or Kubernetes backends in `~/.dstack/server/config.yml`, add
 
 ## Buzz & Reception
 
-dstack publishes documentation, case studies and GitHub activity; MakerStack's independent review scores it 7.3/10. No hands-on test was run here.
+dstack publishes documentation, case studies and GitHub activity; MakerStack's review (which discloses featured-placement and affiliate funding) scores it 7.3/10. No hands-on test was run here.

@@ -44,7 +44,7 @@ verdict: recommended
 verdict_rationale: Useful option for production-serving, prompt-management workflows when it matches your stack and cost constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: litellm.ai docs and BerriAI/litellm README. Independent: saas.pet review after 8 days of production use, 2026-07-30 (https://saas.pet/reviews/litellm-review), confirms OpenAI-compatible gateway over 100+ providers, spend tracking and self-hosted operation."
+enrichment_notes: "Reviewed 2026-12-26. Official: litellm.ai docs and BerriAI/litellm README. Independent: TechCrunch linked Mercor's breach to the March 2026 LiteLLM supply-chain compromise (https://techcrunch.com/2026/03/31/mercor-says-it-was-hit-by-cyberattack-tied-to-compromise-of-open-source-litellm-project/); SafeDep analysed the 1.107.0 backdoor."
 ---
 
 ## Overview
@@ -91,6 +91,7 @@ Requests are made against LiteLLM's unified API; it translates them into the tar
 
 - Depending on LiteLLM means depending on someone else's availability and pricing, and the exit cost rises with how deeply it is wired into your call sites.
 - Documentation for LiteLLM describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
+- The PyPI distribution had two supply-chain compromises in 2026: the March incident linked to a Mercor breach (TechCrunch) and the October 1.107.0 backdoor (SafeDep). Pin versions and verify package provenance.
 
 ## Integration Patterns
 
@@ -105,7 +106,7 @@ Requests are made against LiteLLM's unified API; it translates them into the tar
 
 ## Buzz & Reception
 
-saas.pet tested LiteLLM for 8 days in front of four production workloads (2026-07-30), rating it 4.5/5 for its unified API over 100+ providers and cost tracking ([saas.pet](https://saas.pet/reviews/litellm-review)).
+LiteLLM's PyPI package was compromised twice in 2026. [TechCrunch](https://techcrunch.com/2026/03/31/mercor-says-it-was-hit-by-cyberattack-tied-to-compromise-of-open-source-litellm-project/) reported in March that Mercor was among thousands of companies affected by a supply-chain attack tied to LiteLLM; [SafeDep](https://safedep.io/litellm-pypi-compromise-credential-stealer-backdoor/) analysed the October 1.107.0 release, which installed a credential stealer and backdoor. No independent hands-on review was found.
 
 ---
 *Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

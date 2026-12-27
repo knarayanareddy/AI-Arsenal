@@ -170,6 +170,8 @@ This decision sits downstream of [choose-chunking-strategy](./choose-chunking-st
 - [Elasticsearch](../../tools/data-ingestion/elasticsearch.md)
 - [Cohere](../../tools/model-layer/cohere.md)
 - [Retrieval-Augmented Generation (Lewis et al., 2020)](../../research/foundational/lewis-2020-rag.md)
+- [BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models](https://arxiv.org/abs/2104.08663)
+- [Elasticsearch reciprocal rank fusion](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

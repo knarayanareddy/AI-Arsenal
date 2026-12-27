@@ -132,7 +132,7 @@ This table is exhaustive for tools tagged with job = security-and-guardrails.
 |---|---|---|---|---|---|---|---|
 | [Agent Browser Shield](../data-ingestion/agent-browser-shield.md) | data ingestion | freemium | Yes | No | No | python | watching |
 | [Agentic Security](../evaluation-and-observability/agentic-security.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
-| [AGNT.Hub](../orchestration/agnt-hub.md) | orchestration | paid | No | No | No | python | watching |
+| [AGNT.Hub](../orchestration/agnt-hub.md) | orchestration | freemium | Yes | No | No | python | watching |
 | [AI Infra Guard](../evaluation-and-observability/ai-infra-guard.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | use-with-caution |
 | [Arcade](../orchestration/arcade-ai.md) | orchestration | freemium | Yes | Yes | No | python, typescript | solid-choice |
 | [Astra Autonomous Pentest](../evaluation-and-observability/astra-autonomous-pentest.md) | evaluation and observability | paid | No | No | No | python | watching |

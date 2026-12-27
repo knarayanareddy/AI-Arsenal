@@ -32,7 +32,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: Anthropic XML tags docs and independent delimiter tests (https://schneidenba.ch/testing-llm-prompt-injection-defenses): consistent tags separate prompt sections; escaping markup is standard hygiene, not a security boundary. No injection test run."
+enrichment_notes: "Checked 2026-12-26: Anthropic XML tags docs and an independent 480-test study (https://schneidenba.ch/testing-llm-prompt-injection-defenses) show consistent tags separate prompt sections, but XML vs Markdown made little difference to injection success. Escaping markup is hygiene, not a security boundary. No injection test run."
 ---
 
 ## What & Why

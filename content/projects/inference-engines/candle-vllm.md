@@ -52,7 +52,7 @@ avoid_if: ["You need a benchmark-proven throughput leader for large multi-tenant
 enrichment_status: reviewed
 last_reviewed: '2026-12-26'
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official repo and PromptQuorum review (https://www.promptquorum.com/power-local-llm/candle-vllm-review). Confirms MIT Rust server on Candle with OpenAI-compatible API, CUDA/Metal backends and 749 stars; community project with narrower model coverage than vLLM. Review is based on public docs; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (MIT; Rust Candle server; OpenAI-compatible API; CUDA/Metal; about 750 stars; narrower model coverage than vLLM). Independent: Medium blueprint (https://medium.com/@Musbell008/a-technical-blueprint-for-local-first-ai-with-rust-and-tauri-b9211352bc0e) uses candle-vllm as its Rust/Metal inference sidecar. No hands-on test."
 ---
 
 ## Overview
@@ -61,7 +61,7 @@ A single Rust binary that serves language models behind an OpenAI-compatible API
 
 ## Why it's in the Arsenal
 
-The decision here is whether you want a serving engine you can audit and patch in Rust, on hardware the incumbent does not serve well. vLLM is the reference implementation in the README, and the divergence is deliberate: Metal support makes Apple Silicon a first-class target, and the Rust codebase means the KV-cache experiments live in the same language as the engine. The cost is maturity. With 728 stars and a single visible maintainer, the throughput numbers that matter most for production, deep concurrency behaviour and long-running stability, are exactly the ones the README has not yet characterised.
+The decision here is whether you want a serving engine you can audit and patch in Rust, on hardware the incumbent does not serve well. vLLM is the reference implementation in the README, and the divergence is deliberate: Metal support makes Apple Silicon a first-class target, and the Rust codebase means the KV-cache experiments live in the same language as the engine. The cost is maturity. With about 750 stars and a single visible maintainer, the throughput numbers that matter most for production, deep concurrency behaviour and long-running stability, are exactly the ones the README has not yet characterised.
 
 ## Architecture
 
@@ -100,7 +100,7 @@ candle-vllm --m Qwen/Qwen3.6-27B-FP8 --ui-server
 
 ## Limitations
 
-The performance table is single-request decode at 4k input and 1k output on one Hopper 80GB, which is the easiest possible measurement and says nothing about aggregate throughput under concurrency. Several frontier rows are literally marked TBD, including DeepSeek V2/V3/R1 BF16, GLM-5.2, Llama4, Gemma4 and the MiniMax M2.5 line, and the 671B DeepSeek AWQ row is a ~20 tks figure with tensor parallel 8 and offloading, which is an extreme configuration. Multi-GPU requires a power-of-two device count, TurboQuant silently falls back on MLA architectures, and turning it on disables the FlashInfer backend. Both speculative-decoding paths only cover the Qwen3.5/3.6/3.8 families. It is also one maintainer's project at 728 stars, so upstream candle or model-format changes land on you directly.
+The performance table is single-request decode at 4k input and 1k output on one Hopper 80GB, which is the easiest possible measurement and says nothing about aggregate throughput under concurrency. Several frontier rows are literally marked TBD, including DeepSeek V2/V3/R1 BF16, GLM-5.2, Llama4, Gemma4 and the MiniMax M2.5 line, and the 671B DeepSeek AWQ row is a ~20 tks figure with tensor parallel 8 and offloading, which is an extreme configuration. Multi-GPU requires a power-of-two device count, TurboQuant silently falls back on MLA architectures, and turning it on disables the FlashInfer backend. Both speculative-decoding paths only cover the Qwen3.5/3.6/3.8 families. It is also one maintainer's project at about 750 stars, so upstream candle or model-format changes land on you directly.
 
 ## Relation to the Arsenal
 

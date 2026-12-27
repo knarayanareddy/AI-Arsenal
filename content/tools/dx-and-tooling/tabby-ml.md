@@ -33,7 +33,7 @@ avoid_when:
   - "Solo developers without a GPU; hosted free tiers will serve you better"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against github.com/TabbyML/tabby and tabby.tabbyml.com/docs. GitHub API: 33,917 stars, archived=true, last push 2026-06-30, license NOASSERTION; status set archived. Independent: CodeTycoon review (https://codetycoon.dev/blog/tabby-review) confirms archive and v0.32.0 release. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26: github.com/TabbyML/tabby and tabby.tabbyml.com/docs checked. GitHub shows archived=true, last push 2026-06-30, license NOASSERTION; latest release v0.32.0. Independent TechCrunch coverage (https://techcrunch.com/2023/10/10/tabbyml-github-copilot-alternative-raises-3-2-million/) reports its open-source launch and $3.2M seed. No hands-on test."
 verdict: solid-choice
 verdict_rationale: "The most complete self-hosted Copilot alternative as a single product; quality bounded by the open models you run"
 status: archived

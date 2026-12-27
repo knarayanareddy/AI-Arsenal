@@ -29,7 +29,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked The Coin Flip Judge? (ACL 2026) on 2026-12-26: identical pair re-runs had 11-14% mean flip rate; recommends K>=10 trials and reporting flip rate. Independent ACL 2025 Judging the Judges (https://aclanthology.org/2025.ijcnlp-long.18/) covers judge variance. No run."
+enrichment_notes: "Checked The Coin Flip Judge? (GroundLM 2026) on 2026-12-26: identical pair re-runs had 11-14% mean flip rate; recommends K>=10 trials and reporting flip rate. Independent IJCNLP-AACL 2025 Judging the Judges (https://aclanthology.org/2025.ijcnlp-long.18/) covers judge position bias and variance. No run."
 ---
 
 ## What & Why

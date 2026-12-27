@@ -54,7 +54,7 @@ avoid_when:
   - "You want to self-host the same models under an open licence; that is a separate deployment path from this hosted API."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: mistral.ai/pricing, docs.mistral.ai pricing and chat quickstart. Independent: The Continuity Layer inference API comparison (https://thecontinuitylayer.com/inference-apis/mistral-api) rates data handling, rate limits and retention. No API call."
+enrichment_notes: "Reviewed 2026-12-26. Official: mistral.ai/pricing, docs.mistral.ai pricing and chat quickstart. Independent: Socket Journal comparison (https://socketjournal.com/mistral-api-vs-openai-api) checked pricing, rate-limit tier transparency, training opt-out and 30-day retention. No API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -129,7 +129,7 @@ The docs state that creating an API key requires an account on a plan with API a
 
 ## Buzz & Reception
 
-No independent third-party benchmark was verified in this pass. The official pricing and quickstart pages supplied the rates, model names, billing requirement, and example above. No API call was made for this entry.
+No independent third-party benchmark was verified in this pass; an independent comparison at Socket Journal covers pricing, rate-limit tier transparency, training opt-out and retention. The official pricing and quickstart pages supplied the rates, model names, billing requirement, and example above. No API call was made for this entry.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

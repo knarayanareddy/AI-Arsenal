@@ -29,7 +29,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: LangGraph persistence docs (https://docs.langchain.com/oss/python/langgraph/persistence). Independent: Autonomous Agents checkpoint study (https://autonomous-agents.org/research/checkpoints-and-resumable-runs) confirms full working state is needed across crashes. Community-reported limitation confirmed; no named production system measured."
+enrichment_notes: "Reviewed 2026-12-26. Official: LangGraph persistence docs (https://docs.langchain.com/oss/python/langgraph/persistence). Independent: Crab (https://arxiv.org/abs/2604.28138) finds chat-only recovery misses sandbox filesystem and process state, so full working state is needed. Community-reported limitation confirmed; no named production system measured."
 ---
 
 ## What & Why

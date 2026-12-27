@@ -34,9 +34,9 @@ avoid_when:
   - Deploying production server workloads on NVIDIA CUDA hardware, requiring enterprise-scale multi-GPU dynamic batching, or needing immediate support for non-Apple hardware platforms.
 alternatives: [llama-cpp]
 github_url: https://github.com/trymirai/uzu
-docs_url: null
+docs_url: https://docs.trymirai.com
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official trymirai/uzu repo and docs.trymirai.com (MIT, 3,702 stars, pushed 2026-12-26): Rust engine on Metal, with experimental Vulkan and CPU. Independent lilting.ch M1 Max benchmark (https://lilting.ch/en/articles/m1-max-llm-engine-benchmark) measured ~55 tok/s generation. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official trymirai/uzu repo and docs.trymirai.com (MIT, 3,702 stars, pushed 2026-12-26): Rust engine on Metal, with experimental Vulkan and CPU. Independent lilting.ch M1 Max benchmark (https://lilting.ch/en/articles/m1-max-llm-engine-benchmark) measured 55.19 tok/s for short Q&A with Mirai Medium. No hands-on test."
 reviewed_by: ai-assisted
 ---
 
@@ -72,7 +72,7 @@ Architecturally, Uzu bypasses traditional heavy runtime wrappers like PyTorch or
 
 ## Getting Started
 
-uzu is developed at https://github.com/trymirai/uzu. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is rust, cpp; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Serving & Deployment tooling.
+uzu is developed at https://github.com/trymirai/uzu with documentation at https://docs.trymirai.com The recorded implementation stack is rust, cpp; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Serving & Deployment tooling.
 
 
 ## Use Cases
@@ -109,9 +109,10 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Resources
 
-- [uzu](https://github.com/trymirai/uzu)
+- [uzu on GitHub](https://github.com/trymirai/uzu)
+- [uzu documentation](https://docs.trymirai.com)
 
 
 ## Buzz & Reception
 
-uzu has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-20 and last reviewed 2026-11-20; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Independent benchmark: [lilting.ch](https://lilting.ch/en/articles/m1-max-llm-engine-benchmark) tested uzu 0.6.13 with the Mirai Medium checkpoint on an M1 Max and measured 55.19 tok/s for short Q&A. No hands-on test was run for this entry.

@@ -6,7 +6,7 @@ job:
   - prototyping
   - orchestration
 description: TypeScript framework for building, testing and shipping MCP servers, clients and agent connectors
-url: https://mcp-use.com
+url: https://manufact.com/mcp-use
 cost_model: open-source
 pricing_detail: MIT-licensed open-source framework; free to install and self-host. Model and hosting costs are separate.
 tags:
@@ -50,7 +50,7 @@ avoid_when:
   - You need a fully managed hosted MCP gateway, since this is a developer library and local runtime rather than a governance service.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against mcp-use.com, docs.mcp-use.com and github.com/mcp-use/mcp-use. MIT; 11,108 stars; pushed 2026-12-23; TypeScript/Python framework for MCP servers, clients and connectors. Independent: FrontMCP framework comparison (2026-11-02; https://frontmcp.dev/blog/best-typescript-mcp-frameworks). No hands-on build test."
+enrichment_notes: "Reviewed 2026-12-26 against mcp-use.com, docs.mcp-use.com and github.com/mcp-use/mcp-use. MIT; 11,111 stars; pushed 2026-12-23; TypeScript/Python framework for MCP servers, clients and connectors; project now part of Manufact. Independent: Victor Motricala hands-on test of v2.12.3 (2026-11-10; https://www.victormotricala.it/ai/mcp-use). No hands-on test here."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -94,7 +94,7 @@ Install the package from npm in a TypeScript project, define a server and regist
 
 ## Limitations / When NOT to Use
 
-The framework is TypeScript-first and assumes a Node.js runtime; Python and Go teams will prefer native SDKs. MCP itself is evolving, so transport details and client capabilities can change, and a framework version upgrade may require adapter changes. It is a library, not a gateway: authentication, rate limiting, tenant isolation and production observability still need separate components. If you only need to consume a single hosted MCP server, direct client setup may be simpler than adding another dependency.
+The framework is TypeScript-first and documentation centers on TypeScript; a Python SDK exists, but Python and Go teams may still prefer native SDKs. MCP itself is evolving, so transport details and client capabilities can change, and a framework version upgrade may require adapter changes. It is a library, not a gateway: authentication, rate limiting, tenant isolation and production observability still need separate components. If you only need to consume a single hosted MCP server, direct client setup may be simpler than adding another dependency.
 
 ## Integration Patterns
 
@@ -107,8 +107,8 @@ The framework is TypeScript-first and assumes a Node.js runtime; Python and Go t
 
 - [mcp-use documentation](https://docs.mcp-use.com)
 - [GitHub repository](https://github.com/mcp-use/mcp-use)
-- [Project site](https://mcp-use.com)
+- [Project site (Manufact)](https://manufact.com/mcp-use)
 
 ## Buzz & Reception
 
-mcp-use is MIT licensed and documented as a TypeScript framework for MCP servers, clients and connectors. No independent benchmark or adoption survey was performed for this entry; verify compatibility with your target MCP clients.
+mcp-use is MIT licensed and documented as a TypeScript/Python framework for MCP servers, clients and connectors. Victor Motricala tested v2.12.3 in November 2026 and called the generated server from three clients. No independent benchmark or adoption survey was performed; verify compatibility with your target MCP clients.

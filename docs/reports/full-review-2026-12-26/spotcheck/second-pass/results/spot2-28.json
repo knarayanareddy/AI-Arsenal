@@ -1,0 +1,48 @@
+{
+  "slice": "28",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/return-structured-errors-from-tools-so-the-agent-can-recover.md",
+      "reason": "Removed unsupported claim that sources confirm error categories and retryability; scoped note to Anthropic's actionable-error guidance and the MCP Tools spec's isError/message handling for execution errors."
+    },
+    {
+      "file": "content/tips-and-tricks/cost-and-performance/record-cached-and-uncached-input-tokens-separately.md",
+      "reason": "Replaced Anthropic vendor docs mislabeled as independent with the OpenTelemetry GenAI token metrics, which define separate cache-read and cache-write input-token counters beside total input tokens."
+    },
+    {
+      "file": "content/tips-and-tricks/cost-and-performance/track-cost-per-feature.md",
+      "reason": "Removed the OpenAI cost-optimization page, which does not cover per-feature tagging; cited the FinOps Foundation AI FinOps overview and Langfuse cost-tracking docs instead."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/read-a-sample-of-production-traces-every-week.md",
+      "reason": "Replaced the Langfuse trace-structure page, which does not cover trace review, with Hamel's evals FAQ on reviewing traces and adding confirmed failures to the eval set; kept the verified LangSmith rules sampling examples."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/separate-model-errors-from-app-errors.md",
+      "reason": "Removed the Langfuse best-practices citation that does not discuss error classes; tightened the note to OTel GenAI error.type, exception attributes, and separate inference and tool spans."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/set-pass-fail-thresholds-before-running-evals.md",
+      "reason": "Tightened the note to match the sources: Anthropic recommends a pre-specified hypothesis and power analysis before running evals; Hamel recommends binary pass/fail checks."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/run-pairwise-judge-prompts-in-both-orders.md",
+      "reason": "Corrected the ACL 2025 Judging the Judges paper description from survey to study."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/reserve-output-tokens-before-adding-context.md",
+      "reason": "Corrected the Anthropic context-window rule: input and output share the window, and Claude 4.5+ stops with model_context_window_exceeded when input plus max_tokens exceeds the limit."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/match-the-distance-metric-to-your-embedding-model.md",
+      "reason": "Relabeled the Weaviate article as a vendor technical guide instead of an independent source; added Ali Ahmed's independent NumPy test showing normalized rankings agree and unnormalized ones diverge."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/start-with-zero-chunk-overlap.md",
+      "reason": "Added the Pinecone chunking-guide URL and narrowed its claim to starting with fixed-size chunking and testing variants; the arXiv evaluation supports the overlap finding."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 tips entries against official docs, papers, and third-party guides. All cited URLs resolve; GitHub returned temporary rate limits to curl, so OTel docs were verified via read_url. Main issues: vendor pages labeled independent (Anthropic docs, Weaviate), cited pages that did not support the note's claim (OpenAI cost-optimization, Langfuse best-practices), overstatement of findings (tool error categories/retryability, context-window behavior), and missing URLs for named sources (Pinecone). Fixed 10 files; remaining 15 verified accurate. Slice checker, schema, structure, and taxonomy pass."
+}

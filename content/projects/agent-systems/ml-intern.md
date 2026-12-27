@@ -29,7 +29,7 @@ name: "ml-intern"
 artifact_type: tool
 category: agents
 subcategory: autonomous
-description: "Retired Hugging Face agent that researched, wrote and shipped ML code, now archived with its CLI and hosted app shut down"
+description: "Retired Hugging Face agent that researched, wrote and shipped ML code, now archived and moved to the HuggingChat repo"
 github_url: "https://github.com/huggingface/ml-intern"
 license: Apache-2.0
 primary_language: Python
@@ -52,17 +52,17 @@ ecosystem_role:
   - "Autonomous ML-engineer agent connecting research, training, inference, and Hub publishing"
   - "smolagents reference for end-to-end ML workflow automation"
 best_for: ["You are studying how an autonomous ML-engineering agent was structured and want its historical documentation as a reference for agent loop, tool use and model routing.", "You already have a deployment built against the ml-intern CLI and you need to know precisely what was retired and what to migrate to instead.", "You want to understand the Hugging Face Inference Providers and Hub integration pattern the agent used, since the retained docs still describe the token and routing setup."]
-avoid_if: ["You need a working agent, because the README states the hosted web application and the ml-intern CLI have both been retired.", "You need support, bug fixes, or security updates, because the repository is archived and explicitly promises none of those.", "You are evaluating it as a maintained dependency, because the maintainers redirect all users to HuggingChat instead."]
-enrichment_notes: "Reviewed 2026-12-26. Official: repo, README and Hugging Face blog (10,754 stars; Apache-2.0; repo archived). Independent: andrew.ooo review (https://andrew.ooo/posts/ml-intern-huggingface-autonomous-ml-engineer) confirms the post-training workflow and archived status. No hands-on run."
+avoid_if: ["You need a working agent, because the README banner says the repo is archived and has moved to the HuggingChat repo.", "You need support, bug fixes, or security updates, because the repository is archived and explicitly promises none of those.", "You are evaluating it as a maintained dependency, because the maintainers redirect all users to HuggingChat instead."]
+enrichment_notes: "Reviewed 2026-12-26. Official: repo and README (about 10.7k stars; Apache-2.0; archived, with a banner pointing to the HuggingChat repo). Independent: andrew.ooo review (https://andrew.ooo/posts/ml-intern-huggingface-autonomous-ml-engineer) confirms the post-training workflow and archived status. No hands-on run."
 ---
 
 ## Overview
 
-ML Intern was an autonomous agent that researched, wrote and shipped machine-learning code using the Hugging Face ecosystem, with access to documentation, papers, datasets and cloud compute. The retained documentation shows a Python CLI installed from a git clone with uv, requiring HF_TOKEN for Inference Providers and Hub actions plus GITHUB_TOKEN for repository work, with all API model calls routed through Hugging Face Inference Providers. It supported an interactive chat mode and a headless single-prompt auto-approve mode, with flags for sandbox tools from an HF Space, a maximum-iteration cap, streaming control, and per-run model selection, and it also documented a local-model path. The repository is now archived: the README is an IMPORTANT banner stating the project is no longer maintained, the web app and CLI are retired, and users should move to HuggingChat.
+ML Intern was an autonomous agent that researched, wrote and shipped machine-learning code using the Hugging Face ecosystem, with access to documentation, papers, datasets and cloud compute. The retained documentation shows a Python CLI installed from a git clone with uv, requiring HF_TOKEN for Inference Providers and Hub actions plus GITHUB_TOKEN for repository work, with all API model calls routed through Hugging Face Inference Providers. It supported an interactive chat mode and a headless single-prompt auto-approve mode, with flags for sandbox tools from an HF Space, a maximum-iteration cap, streaming control, and per-run model selection, and it also documented a local-model path. The repository is now archived: the README is an IMPORTANT banner stating that the repo is archived and has moved to the HuggingChat repo, with prior usage details retained in the repository history.
 
 ## Why it's in the Arsenal
 
-The useful thing here is historical rather than operational. ML Intern is a documented example of an agent scoped to one ecosystem, with deep access to that ecosystem's docs, papers, datasets and compute, and the README describes it as having written and shipped ML code rather than merely suggested it. That makes it a readable reference for a design that most agents avoid: narrow domain scope, provider routing through a single hub, and a headless mode built for automation. Anyone choosing an agent today should read it for shape and then use something maintained.
+The useful thing here is historical rather than operational. ML Intern is a documented example of an agent scoped to one ecosystem, with deep access to that ecosystem's docs, papers, datasets and compute, and its documentation described it as having written and shipped ML code rather than merely suggested it. That makes it a readable reference for a design that most agents avoid: narrow domain scope, provider routing through a single hub, and a headless mode built for automation. Anyone choosing an agent today should read it for shape and then use something maintained.
 
 ## Architecture
 
@@ -84,12 +84,12 @@ uv tool install -e .
 ml-intern
 ```
 
-The README explicitly directs current users to HuggingChat at huggingface.co/chat. Treat this command as documentation archaeology, not as an installation you should expect to depend on.
+The README explicitly directs current users to HuggingChat at hf.co/chat/?mode=ml-intern. Treat this command as documentation archaeology, not as an installation you should expect to depend on.
 
 ## Key Use Cases
 
 1. Design reference: read the retained docs to see a narrow-ecosystem autonomous agent with Inference Providers routing, an iteration cap and a headless mode in one readable CLI.
-2. Migration input: for anyone with an existing ml-intern setup, use the retirement notice and the HuggingChat pointer to plan a move rather than debugging a dead CLI.
+2. Migration input: for anyone with an existing ml-intern setup, use the archive notice and the HuggingChat pointer to plan a move rather than debugging a dead CLI.
 3. Scope lesson: use it as a concrete example of what a single-ecosystem agent gives up against a general coding agent before scoping your own the same way.
 
 ## Strengths
@@ -101,7 +101,7 @@ The README explicitly directs current users to HuggingChat at huggingface.co/cha
 
 ## Limitations
 
-The repository is archived and the README states the hosted web application and the CLI are both retired, with no support, no bug fixes and no security updates promised. Anyone adopting it today is depending on code nobody maintains, and the local-model path and sandbox-tools behaviour described in the retained docs are frozen in whatever state they were left. The documented successor, HuggingChat, is a chat product, so the migration loses the autonomous code-shipping behaviour entirely. The archived docs are preserved for reference and the README is explicit that they are unsupported, which makes every example a starting point for reading rather than for running. Archived just as it was gaining attention, so the research it demonstrates is intact while the harness is read-only; treat commits after the archive date as forks, not upstream.
+The repository is archived and the README banner says it has moved to the HuggingChat repo, with no support, no bug fixes and no security updates promised. Anyone adopting it today is depending on code nobody maintains, and the local-model path and sandbox-tools behaviour described in the retained docs are frozen in whatever state they were left. The documented successor, HuggingChat, is a chat product, so the migration loses the autonomous code-shipping behaviour entirely. The archived docs are preserved for reference and the repository is archived, which makes every example a starting point for reading rather than for running. Archived just as it was gaining attention, so the research it demonstrates is intact while the harness is read-only; treat commits after the archive date as forks, not upstream.
 
 ## Relation to the Arsenal
 
@@ -110,5 +110,5 @@ This belongs in content/projects/agent-systems as a documented dead end and a de
 ## Resources
 
 - [GitHub — huggingface/ml-intern (archived)](https://github.com/huggingface/ml-intern)
-- [Retirement notice and historical docs in the README](https://github.com/huggingface/ml-intern#readme)
+- [Archive notice and HuggingChat pointer in the README](https://github.com/huggingface/ml-intern#readme)
 - [Successor — HuggingChat](https://huggingface.co/chat/)

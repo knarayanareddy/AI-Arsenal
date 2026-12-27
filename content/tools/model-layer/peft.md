@@ -120,5 +120,5 @@ Follow the official documentation at https://github.com/huggingface/peft for the
 - Included because this tool appears in current AI engineering tool comparisons for fine-tuning.
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*
 

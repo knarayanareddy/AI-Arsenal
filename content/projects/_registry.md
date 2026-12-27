@@ -377,7 +377,7 @@
 | `mistral-vibe` | [Mistral Vibe](./agent-systems/mistral-vibe.md) | Mistral's open-source terminal coding agent with subagent delegation, a trust-folder model and MCP support |
 | `mistral5-nemochonk` | [Mistral 5 NemoChonk Preview](./foundation-models/mistral5-nemochonk.md) | Mistral's preview vLLM fork and weights for Mistral 5 Nano (95B-A7B) and Flash (422B-A24B) with 1M-token context |
 | `ml-explore-mlx` | [mlx](./frameworks/ml-explore-mlx.md) | MIT-licensed array framework with a NumPy-like API and lazy evaluation built on Apple silicon's unified memory |
-| `ml-intern` | [ml-intern](./agent-systems/ml-intern.md) | Retired Hugging Face agent that researched, wrote and shipped ML code, now archived with its CLI and hosted app shut down |
+| `ml-intern` | [ml-intern](./agent-systems/ml-intern.md) | Retired Hugging Face agent that researched, wrote and shipped ML code, now archived and moved to the HuggingChat repo |
 | `mlc-llm` | [MLC LLM](./inference-engines/mlc-llm.md) | ML-compilation deployment engine: one model definition compiled to Metal, Vulkan, CUDA, ROCm, WebGPU, OpenCL and WASM for phones, browsers and desktops |
 | `mle-bench` | [MLE-bench](./benchmarks-and-evals/mle-bench.md) | Benchmark for machine-learning engineering agents built from 75 Kaggle competitions, with automated grading and medal-based scoring |
 | `mllm` | [mllm](./inference-engines/mllm.md) | C++ multimodal LLM runtime for mobile and edge devices with vision and inference benchmarks |

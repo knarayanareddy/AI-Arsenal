@@ -49,7 +49,7 @@ avoid_when:
   - "You need to control every session's spend tightly on the free plan, since cloud usage and premium models are limited on Free and metered on paid tiers."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against devin.ai/pricing and docs.devin.ai. Free $0 light quota; Pro $20/mo; Max $200/mo; Teams $80/mo up to 100; Enterprise custom; Desktop, Cloud, Bots, DeepWiki, API. Independent: Tested Intelligence review (2026-10-07; https://testedintelligence.com/devin-review-2026). No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against devin.ai/pricing and docs.devin.ai. Free $0 light quota; Pro $20/mo; Max $200/mo; Teams $80/mo up to 100; Enterprise custom; Desktop, Cloud, Bots, DeepWiki, API. Independent: SitePoint analysis (https://www.sitepoint.com/devin-ai-engineers-production-realities/) assessed production use and limits. No hands-on test."
 corresponding_project_entry: null
 ---
 
@@ -110,4 +110,4 @@ Devin is closed source and hosted; the free plan has a light quota and limited m
 
 ## Buzz & Reception
 
-Devin's pricing page lists first-class support for major model providers and customer-facing plan features. These are vendor sources; no independent third-party review was fetched for this draft on 2026-12-26.
+Devin's pricing page lists first-class support for major model providers and customer-facing plan features. These plan facts are vendor sources; SitePoint's independent analysis covers how teams use Devin in production.

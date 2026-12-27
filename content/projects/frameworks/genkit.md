@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - You need only a thin provider SDK and do not want framework lifecycle, plugin, or flow conventions.
   - You require one mature cross-language production contract without testing package and plugin compatibility.
-enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs (Apache-2.0, Google). Independent: Astek field report (https://pulse.astek.net/blog/field-report-on-genkit) confirms typed JS/Go flows, Developer UI and fast-moving APIs/plugins. Python beta and Dart preview; no model run tested."
+enrichment_notes: "Reviewed 2026-12-26. Official: repo/docs (Apache-2.0, Google). Independent: Astek field report (https://pulse.astek.net/blog/field-report-on-genkit) confirms typed JS/Go flows, Developer UI and fast-moving APIs/plugins. Python is still preview; Dart reached 1.0 GA in October 2026. No model run here."
 ---
 
 ## Overview

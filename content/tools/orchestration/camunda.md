@@ -51,7 +51,7 @@ avoid_when:
   - "You need a free production licence or an open-source codebase rather than a commercial enterprise platform"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: camunda.com, pricing and docs.camunda.io (Self-Managed Development free, production Enterprise licence; SaaS sales-led with 30-day trial). Independent: Should I Use It review (https://shouldiuse.io/r/camunda) rates fit for large governed deployments and notes limited public pricing. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: camunda.com, pricing and docs.camunda.io (Self-Managed Development free, production Enterprise licence; SaaS sales-led with 30-day trial). Independent TechTarget review (2026-06-02; https://www.techtarget.com/news/6-best-open-source-workflow-engines-for-2026/857102/) covers agentic orchestration, Zeebe and Camunda Copilot. No hands-on run."
 buzz_sources: []
 ---
 
@@ -113,7 +113,7 @@ Expose an agent as a service task behind a worker or connector, validate its str
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing and product facts come from Camunda's website and documentation read on that date; the platform was not installed or benchmarked.
+TechTarget's workflow-engine review (2026-06-02) covers Camunda's agentic orchestration, Zeebe and Camunda Copilot ([TechTarget](https://www.techtarget.com/news/6-best-open-source-workflow-engines-for-2026/857102/)). Pricing and product facts come from Camunda's website and documentation read on 2026-12-26; the platform was not installed or benchmarked.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

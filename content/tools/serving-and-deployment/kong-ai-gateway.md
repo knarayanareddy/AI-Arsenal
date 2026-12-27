@@ -51,7 +51,7 @@ avoid_when:
   - Your only requirement is simple provider fallback and you will not use API lifecycle, MCP registry or consumer-group features.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: developer.konghq.com/ai-gateway and Kong pricing. Independent: LLMOps Guide gateway comparison (https://llmopsguide.com/articles/open-source-ai-gateways) reports Kong suits existing Kong estates; MCP/A2A and semantic caching need Enterprise. Data planes run on-prem or dedicated cloud. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official: developer.konghq.com/ai-gateway and Kong pricing. Independent: Corpoagents analysis (https://corpoagents.com/en/articles/kong-ai-gateway-mcp) finds Kong AI Gateway suits existing Kong estates and that semantic caching and the MCP proxy are Enterprise-only; data planes run on-prem or dedicated cloud. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -125,4 +125,4 @@ The script creates a control plane and starts a local Docker data plane. Add a m
 
 ## Buzz & Reception
 
-Kong's product page cites enterprise adoption and startup credits; LLMOps Guide's independent gateway comparison covers Kong AI Gateway. No hands-on test was run here.
+Kong's product page cites enterprise adoption and startup credits; Corpoagents' independent analysis compares the Enterprise-only AI plugins with the open-source gateway ([Corpoagents](https://corpoagents.com/en/articles/kong-ai-gateway-mcp)). No hands-on test was run here.

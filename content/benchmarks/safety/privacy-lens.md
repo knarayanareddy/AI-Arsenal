@@ -43,7 +43,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [trustllm, agentdojo]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against PrivacyLens GitHub README, project page, HF dataset and NeurIPS 2024 paper. Confirmed 493 seeds, probing and action modes, leakage rate and helpfulness. Independent OpenAlex citation record (349 citations): https://openalex.org/W4415796582. No run."
+enrichment_notes: "Reviewed 2026-12-26 against PrivacyLens GitHub README, project page, HF dataset and NeurIPS 2024 paper. Confirmed 493 seeds, probing and action modes, leakage rate and helpfulness. Independent OpenAlex citation record (351 citations): https://openalex.org/W4415796582 No run."
 tags: [evaluation, security, agents, llm]
 ---
 

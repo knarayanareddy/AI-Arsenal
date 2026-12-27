@@ -30,7 +30,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Contextual Retrieval (https://www.anthropic.com/news/contextual-retrieval) prepends document context to chunks before embedding. Independent: Dense X Retrieval (https://arxiv.org/abs/2312.06648) shows document-title and heading context improve retrieval over isolated passages; keep prefixes short."
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic Contextual Retrieval (https://www.anthropic.com/news/contextual-retrieval) prepends document context to chunks before embedding. Independent: placebo-controlled ablation (https://arxiv.org/abs/2610.10170) finds structure-aligned chunks with real heading paths beat contextualized fixed windows and placebo, though gains are small."
 ---
 
 ## What & Why

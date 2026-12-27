@@ -31,7 +31,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: Microsoft Learn tool availability (https://learn.microsoft.com/en-us/agent-framework/agents/tools/controlling-tool-availability) covers ordering constraints inside a run. Independent: MCP Trail tool sequence docs (https://docs.mcptrail.com/docs/concepts/tool-sequence) enforce prerequisites per session. No run."
+enrichment_notes: "Reviewed 2026-12-26: Microsoft Learn tool availability (https://learn.microsoft.com/en-us/agent-framework/agents/tools/controlling-tool-availability) covers ordering constraints inside a run. Independent Agent-C (https://arxiv.org/abs/2512.23738) enforces temporal ordering such as authenticate-before-access at runtime. No run."
 ---
 
 ## What & Why

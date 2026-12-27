@@ -1,0 +1,84 @@
+{
+  "slice": "13",
+  "checked": 23,
+  "fixed": [
+    {
+      "file": "content/tools/data-ingestion/browserless.md",
+      "reason": "Replaced DBotMaker research-desk scorecard with independent Tech Stackups hosted-browser benchmark; verified BrowserQL, REST/MCP, self-hosting and session caps from official pages."
+    },
+    {
+      "file": "content/tools/data-ingestion/parallel.md",
+      "reason": "Replaced competitor pipe0 review and its unsupported list-building comparison with TechCrunch reporting on Parallel's agent APIs, developer count and valuation."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/ai-engineering-from-scratch.md",
+      "reason": "Tightened note to verified repo facts (542 lessons, 20 phases, MIT) and dated the scored.tools finding of planned-but-empty lessons to its May 2026 publication."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/devin.md",
+      "reason": "Replaced research-based Tested Intelligence page with SitePoint's independent production analysis; verified all current pricing tiers on devin.ai/pricing and updated the stale body footnote."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/mimo-code.md",
+      "reason": "Corrected the body footnote that said no independent review was fetched; it now cites the Asep Alazhari hands-on review already used in the note."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/windsurf.md",
+      "reason": "Replaced ComputerTech researched review with SitePoint's comparison plus the official Cognition blog confirming the 2026-06-02 Devin Desktop rename and $20/mo Pro price."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/guardrails-ai.md",
+      "reason": "Replaced ReviewRamble directory page with The Next Web's report on Harvey acquiring Guardrails AI; verified Hub cutoff and PyPI migration in HUB_UPDATE."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/nemo-guardrails.md",
+      "reason": "Replaced ReviewRamble page and unverified issue/version claims with MarkTechPost's independent developer guide and official repo facts about rails, Colang and Apache-2.0."
+    },
+    {
+      "file": "content/tools/model-layer/accelerate.md",
+      "reason": "Replaced The Agent Post (entirely AI-written site) with Pranay Jha's independent technical guide describing Accelerate as a thin torch.distributed layer for DDP, FSDP and DeepSpeed."
+    },
+    {
+      "file": "content/tools/model-layer/pytorch-lightning.md",
+      "reason": "Replaced The Agent Post (entirely AI-written site) with DataCamp's independent hands-on tutorial covering LightningModule, Trainer and multi-GPU support."
+    },
+    {
+      "file": "content/tools/orchestration/agents-anywhere.md",
+      "reason": "Replaced MakerCrown auto-directory listing and stale alpha claim with Juejin's hands-on test on a Mac mini; verified repo license and v3.0.1 in README."
+    },
+    {
+      "file": "content/tools/orchestration/commonly.md",
+      "reason": "Replaced tomrochette.com fully-AI-generated page with FollowAgents' independent source review; verified features, limitations and Apache-2.0 license."
+    },
+    {
+      "file": "content/tools/orchestration/langchain-tool.md",
+      "reason": "Replaced Drydock directory guide with 4Geeks' independent comparison and clean-environment check confirming create_agent runs on LangGraph and both are MIT licensed."
+    },
+    {
+      "file": "content/tools/orchestration/omnigent-tool.md",
+      "reason": "Replaced 9bests review with Help Net Security's independent report on the open-source meta-harness above Claude Code, Codex and Cursor."
+    },
+    {
+      "file": "content/tools/orchestration/relevance-ai.md",
+      "reason": "Replaced Pondero review with Cybernews's independent review; verified current pricing and Free-plan retirement in Relevance AI docs and corrected the body's contrary note."
+    },
+    {
+      "file": "content/tools/orchestration/retool-agents.md",
+      "reason": "Replaced AI-assisted Agent Finder review with Online Tooling's independent client deployment case study; verified $50 free usage and 20 free hours/month in Retool docs."
+    },
+    {
+      "file": "content/tools/orchestration/zep.md",
+      "reason": "Tightened Agent Systems citation to what it did: tested Graphiti after failing to create a hosted account, and reported the $125 plan and slow ingestion."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/dstack.md",
+      "reason": "Added MakerStack's disclosed featured-placement/affiliate funding in both note and body; verified docs and MPL-2.0 license."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/openvino-model-server.md",
+      "reason": "Tightened Hyscaler citation to its measured result: OpenVINO 2026.4.1 on an AMD Ryzen server served an OpenAI-style chat request 26 seconds after launch."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 23 entries against official sources and independent pages. Weak-source patterns: entirely AI-written sites (The Agent Post), fully-AI-generated review pages (tomrochette), AI/auto directories and scorecards (ReviewRamble, MakerCrown, DBotMaker, Agent Finder, Pondero, 9bests), competitor reviews (pipe0), research-based review pages (Tested Intelligence, ComputerTech), and stale body footnotes claiming no independent review existed. Kept verified independent sources with tightened wording (Artificial Analysis, Contrary Research, ClusterMAX/SemiAnalysis, Percio Castelo hands-on, Hyscaler hands-on, Agent Systems hands-on Graphiti test, MakerStack with funding disclosure). All cited URLs checked; some Cloudflare-protected pages were read through the browser reader. Notes checker reports 23 files, 0 failing; all notes are 380 characters or shorter."
+}

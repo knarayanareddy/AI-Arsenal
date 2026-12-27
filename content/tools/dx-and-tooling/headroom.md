@@ -41,7 +41,7 @@ avoid_when:
   - You need provably lossless transformation of every byte, because compression is a lossy judgement call and only some patterns are explicitly protected.
   - You are handling regulated data under a strict third-party processing constraint, since the compression model is a separate dependency you must review even though the run itself is local.
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked official docs/repo and independent LanceTek test (https://lancetek.com/journal/headroom-token-compression-tested). Confirms local compression for tool output/logs with strong log savings, smaller JSON/code gains, retrieval cost when lines are dropped, and lossy-by-design caveats."
+enrichment_notes: "Reviewed 2026-12-26. Official docs/repo and independent LanceTek test (https://lancetek.com/journal/headroom-token-compression-tested): local compression cut a 1,500-line log by 97%, shrank JSON 53%, did not shrink source code, and adds retrieval cost when dropped lines are needed; telemetry is on by default."
 ---
 
 ## Overview
@@ -101,7 +101,7 @@ It occupies the same territory as general LLM gateways such as LiteLLM, Portkey 
 
 ## Limitations / When NOT to Use
 
-Compression is a lossy judgement, and the survival of one cited FATAL line is a demonstration rather than a guarantee across payload types: an unusual structure or a signal the heuristics miss can be dropped. Adding a proxy or wrapper to the request path introduces a component you now own operationally, including its cache directory and its local credentials. The kompress model on Hugging Face is a separate supply chain to review even if inference never leaves the machine. Token reduction is not cost reduction, since output tokens, cached prefixes and provider pricing vary independently, and the README is careful to separate the two. The project is young, created in January 2026, and its headline numbers come from its own documentation rather than independent evaluation.
+Compression is a lossy judgement, and the survival of one cited FATAL line is a demonstration rather than a guarantee across payload types: an unusual structure or a signal the heuristics miss can be dropped. Adding a proxy or wrapper to the request path introduces a component you now own operationally, including its cache directory and its local credentials. The kompress model on Hugging Face is a separate supply chain to review even if inference never leaves the machine. Token reduction is not cost reduction, since output tokens, cached prefixes and provider pricing vary independently, and the README is careful to separate the two. The project is young, created in January 2026; an independent LanceTek test found strong log savings but no source-code shrinkage and extra cost when dropped lines were needed.
 
 ## Integration Patterns
 
@@ -112,8 +112,11 @@ This is a dx-and-tooling entry that attacks input-token cost at the context laye
 - [Repository and quickstart](https://github.com/headroomlabs-ai/headroom)
 - [Documentation](https://docs.headroomlabs.ai/docs)
 - [PyPI package headroom-ai](https://pypi.org/project/headroom-ai/)
+- [Independent LanceTek test](https://lancetek.com/journal/headroom-token-compression-tested)
 
 ## Buzz & Reception
 
 Shrinks the largest, most redundant slice of an agent's input tokens at a single chokepoint, locally and reversibly.
+
+LanceTek's independent test of v0.41.0 found a 1,500-line log shrank 97% and JSON 53%, source code did not shrink, and recovering dropped lines cost extra ([LanceTek](https://lancetek.com/journal/headroom-token-compression-tested)).
 

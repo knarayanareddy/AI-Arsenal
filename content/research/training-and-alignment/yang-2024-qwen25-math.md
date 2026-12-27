@@ -20,7 +20,7 @@ practical_applicability: low
 reproduction_status: code-available
 result_status: foundational
 has_code: true
-citation_count_approx: 1529
+citation_count_approx: 1530
 
 tldr: "Documented a self-improvement pipeline (using the model to generate and filter its own better math training data) producing strong math-specific models -- narrow applicability, and Qwen's own successors have since surpassed these results"
 key_contribution: "Showed an iterative self-improvement loop -- using earlier model checkpoints to generate synthetic training data, reward models, and verification signal for later checkpoints -- can train a small, math-specialized model family that outperforms much larger general-purpose models on math benchmarks"
@@ -35,7 +35,7 @@ tags:
 added_date: "2026-06-13"
 last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2409.12122 and code at github.com/QwenLM/Qwen2.5-Math. Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2409.12122, 1,529 citations) and Qwen3 Technical Report (https://arxiv.org/html/2505.09388v1)."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2409.12122 and code at github.com/QwenLM/Qwen2.5-Math. Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2409.12122 1,530 citations)."
 enrichment_status: reviewed
 ---
 
@@ -72,7 +72,7 @@ This catalog's own `qwen-2-5` project entry has an already-documented, unresolve
 
 ## Reproductions & Follow-up Work
 
-Qwen2.5-Math's code and models were officially released by the QwenLM team (`github.com/QwenLM/Qwen2.5-Math`), and the broader Qwen model lineage's continued development (Qwen3 and its own math-capable variants, per the Qwen3 Technical Report's published benchmark comparisons) constitutes the most direct and authoritative "follow-up," since it is the same organization iterating on and surpassing this paper's own results. No independent third-party reproduction specifically validating this paper's self-improvement training pipeline (as opposed to simply using the released model weights) was identified in the 2026-12-26 review; OpenAlex records 1,529 citations and the Qwen3 Technical Report is the main follow-up benchmark signal.
+Qwen2.5-Math's code and models were officially released by the QwenLM team (`github.com/QwenLM/Qwen2.5-Math`), and the broader Qwen model lineage's continued development (Qwen3 and its own math-capable variants, per the Qwen3 Technical Report's published benchmark comparisons) constitutes the most direct and authoritative "follow-up," since it is the same organization iterating on and surpassing this paper's own results. No independent third-party reproduction specifically validating this paper's self-improvement training pipeline (as opposed to simply using the released model weights) was identified in the 2026-12-26 review; OpenAlex records 1,530 citations and the Qwen3 Technical Report is the main follow-up benchmark signal.
 
 ## Relation to the Arsenal
 
@@ -84,4 +84,4 @@ This paper's `corresponding_project_entry`, `qwen-2-5` (in `content/projects/fou
 - [arXiv](https://arxiv.org/abs/2409.12122)
 - [Official Code](https://github.com/QwenLM/Qwen2.5-Math)
 - [Papers With Code](https://paperswithcode.com/paper/qwen2-5-math-technical-report-toward)
-- [Key Reproduction / Analysis](https://arxiv.org/html/2505.09388v1) — the Qwen3 Technical Report's own published benchmark comparison table, confirming Qwen3-32B surpasses Qwen2.5-32B on the same class of math/STEM benchmarks this paper reports
+- [Follow-up (Qwen3 Technical Report)](https://arxiv.org/html/2505.09388v1) — the same Qwen team's later benchmark comparison table, not an independent reproduction; it reports that Qwen3-32B surpasses Qwen2.5-32B on the same class of math/STEM benchmarks

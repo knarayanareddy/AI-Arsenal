@@ -33,7 +33,7 @@ avoid_when:
   - Cost-per-image at scale is a primary constraint (compare against open-source diffusion models first)
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: ideogram.ai pricing and API docs. Independent: APIbenchmarks Ideogram profile (https://apibenchmarks.com/imagegen/ideogram) scores the API 61.2/100 with strong typography and thin SDK ecosystem. Overlaps the standalone ideogram entry; both remain separate. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: ideogram.ai pricing and API docs. Independent: Artificial Analysis text-to-image arena (https://artificialanalysis.ai/image/leaderboard/text-to-image) lists Ideogram 4.0 Quality at 1024 Elo, rank 45; TechRadar's review praises text rendering. Overlaps the standalone ideogram entry; both remain separate. No hands-on run."
 verdict: watching
 verdict_rationale: Already covered as ideogram; duplicate reference for cross-platform discoverability
 status: active
@@ -97,4 +97,4 @@ Ideogram AI integrates as an image-generation provider behind an API call rather
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-26 by ai-assisted editorial pipeline_

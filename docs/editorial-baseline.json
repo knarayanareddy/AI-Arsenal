@@ -5,7 +5,7 @@
     "generate": "pnpm run editorial:baseline",
     "prune": "pnpm run editorial:baseline:prune",
     "warning": "Do not edit by hand. CI fails on findings not listed here and on stale (resolved) entries.",
-    "count": 449
+    "count": 440
   },
   "entries": [
     {
@@ -1683,12 +1683,6 @@
       "finding": "contains rejected boilerplate: /comes down to one question: who runs the process when it breaks/i"
     },
     {
-      "fingerprint": "content/tools/model-layer/axolotl.md::rejected-boilerplate::d033d2efa2021bd7",
-      "file": "content/tools/model-layer/axolotl.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
-    },
-    {
       "fingerprint": "content/tools/model-layer/cerebras-inference.md::rejected-boilerplate::9f8312146d44933b",
       "file": "content/tools/model-layer/cerebras-inference.md",
       "rule": "rejected-boilerplate",
@@ -1749,12 +1743,6 @@
       "finding": "contains rejected boilerplate: /the choice between them is a deployment and cost decision before it is a capability one/i"
     },
     {
-      "fingerprint": "content/tools/model-layer/llamafactory.md::rejected-boilerplate::9c9ed3d6b956861d",
-      "file": "content/tools/model-layer/llamafactory.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
-    },
-    {
       "fingerprint": "content/tools/model-layer/llamafactory.md::rejected-boilerplate::d8a80a541e73aff0",
       "file": "content/tools/model-layer/llamafactory.md",
       "rule": "rejected-boilerplate",
@@ -1801,12 +1789,6 @@
       "file": "content/tools/model-layer/mlflow.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
-      "fingerprint": "content/tools/model-layer/mlflow.md::rejected-boilerplate::edcd6bf9a08c7941",
-      "file": "content/tools/model-layer/mlflow.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
     },
     {
       "fingerprint": "content/tools/model-layer/mlx-lm.md::rejected-boilerplate::13b7520e244b02a7",
@@ -1929,12 +1911,6 @@
       "finding": "contains rejected boilerplate: /comes down to one question: who runs the process when it breaks/i"
     },
     {
-      "fingerprint": "content/tools/model-layer/unsloth.md::rejected-boilerplate::cb55774d8a1385b0",
-      "file": "content/tools/model-layer/unsloth.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
-    },
-    {
       "fingerprint": "content/tools/model-layer/voyage-ai.md::rejected-boilerplate::9e0b525296dbeb02",
       "file": "content/tools/model-layer/voyage-ai.md",
       "rule": "rejected-boilerplate",
@@ -1945,12 +1921,6 @@
       "file": "content/tools/model-layer/voyage-ai.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /the choice between them is a deployment and cost decision before it is a capability one/i"
-    },
-    {
-      "fingerprint": "content/tools/model-layer/weights-biases.md::rejected-boilerplate::07380c7c10343c59",
-      "file": "content/tools/model-layer/weights-biases.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /included because this tool appears in current ai engineering tool comparisons/i"
     },
     {
       "fingerprint": "content/tools/model-layer/weights-biases.md::rejected-boilerplate::982ea162270a900c",
@@ -1969,12 +1939,6 @@
       "file": "content/tools/orchestration/agenticseek-tool.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
-    },
-    {
-      "fingerprint": "content/tools/orchestration/agnt-hub.md::rejected-boilerplate::0b5cc3ed86ce86ea",
-      "file": "content/tools/orchestration/agnt-hub.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
     },
     {
       "fingerprint": "content/tools/orchestration/ante.md::rejected-boilerplate::207a31449e311cbe",
@@ -2577,18 +2541,6 @@
       "finding": "contains rejected boilerplate: /which is the specific claim the rest of the entry has to support/i"
     },
     {
-      "fingerprint": "content/tools/serving-and-deployment/rtp-llm.md::rejected-boilerplate::51770cf3bad38edd",
-      "file": "content/tools/serving-and-deployment/rtp-llm.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
-    },
-    {
-      "fingerprint": "content/tools/serving-and-deployment/rtp-llm.md::rejected-boilerplate::dc43d62f3cdeee66",
-      "file": "content/tools/serving-and-deployment/rtp-llm.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
-    },
-    {
       "fingerprint": "content/tools/serving-and-deployment/runpod.md::rejected-boilerplate::ce7d3015e1a2035b",
       "file": "content/tools/serving-and-deployment/runpod.md",
       "rule": "rejected-boilerplate",
@@ -2665,12 +2617,6 @@
       "file": "content/tools/serving-and-deployment/uzu.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
-    },
-    {
-      "fingerprint": "content/tools/serving-and-deployment/uzu.md::rejected-boilerplate::9e6cb9a0663952a9",
-      "file": "content/tools/serving-and-deployment/uzu.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
     },
     {
       "fingerprint": "content/tools/serving-and-deployment/vercel.md::rejected-boilerplate::c5642666f940ae60",

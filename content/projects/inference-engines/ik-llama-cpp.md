@@ -112,4 +112,4 @@ ik_llama.cpp is the performance-oriented fork beside [llama.cpp](./llama-cpp.md)
 - [Upstream llama.cpp](https://github.com/ggml-org/llama.cpp)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

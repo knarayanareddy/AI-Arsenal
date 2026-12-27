@@ -42,7 +42,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [swe-bench-pro, swe-polybench, swe-bench, swe-lancer]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: labs.scale.com/leaderboard/swe-atlas, scaleapi/SWE-Atlas, Hugging Face QnA card, arXiv:2605.08366 (284 tasks; v1.1 changes). Independent: Inductive ML grader audit (https://inductive.ml/cupel/swe-atlas) reports six reward-hacking paths fixed in v1.1. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: labs.scale.com/leaderboard/swe-atlas, scaleapi/SWE-Atlas, Hugging Face QnA card, arXiv:2605.08366 (284 tasks; v1.1 changes). Independent: Inductive ML grader audit (https://inductive.ml/cupel/swe-atlas) reports six reward-hacking paths in v1.0; Scale credits the feedback with hardening v1.1. No hands-on run."
 tags: [evaluation, code-gen, agents, benchmark]
 ---
 

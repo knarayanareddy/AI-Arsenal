@@ -53,7 +53,7 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26. Official: README, commits feed and freefall.run (43,539 stars; MIT; last commit 2026-12-25). Independent: Hidden Logic Lab Linux test (https://www.hiddenlogiclab.com/reviews/freefall) found background mode issues; other reviews report slow or missed clicks. No hands-on desktop test.'
+enrichment_notes: 'Reviewed 2026-12-26. Official: README, commits feed and freefall.run (43,539 stars; MIT; last commit 2026-12-25). Independent: Hidden Logic Lab Linux test (https://www.hiddenlogiclab.com/reviews/freefall) found background-mode gaps, an unconfirmed send, and early Private frames showing another window. No hands-on desktop test.'
 added_date: '2026-12-25'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

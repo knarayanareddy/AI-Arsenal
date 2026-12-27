@@ -6,12 +6,12 @@ job: [orchestration]
 description: "Data quality library where Expectations are unit tests for datasets, runnable in a pipeline or in CI"
 url: "https://greatexpectations.io"
 cost_model: open-source
-pricing_detail: GX Core is open source (Apache-2.0); GX Cloud is a paid hosted platform
+pricing_detail: GX Core is open source (Apache-2.0); GX Cloud public availability ended on 1 June 2026 after FICO acquired it
 tags: [data, evaluation, local, benchmark]
 maturity: production
 stack: [python]
 free_tier: true
-free_tier_limits: GX Core fully open source; GX Cloud has separate pricing
+free_tier_limits: GX Core is fully open source; no paid tier is required
 source_url: "https://github.com/fivetran/great_expectations"
 docs_url: "https://docs.greatexpectations.io/docs/core/introduction/gx_overview"
 github_url: "https://github.com/fivetran/great_expectations"
@@ -26,18 +26,18 @@ reviewed_by: ai-assisted
 phase: data-ingestion
 audience: [production]
 best_when: ["You are a data engineer whose pipelines fail downstream because a schema changed, and you want the failure to happen at ingest with a message naming the expectation that broke.", "You need data quality rules to be reviewable like code, because an Expectation Suite is a checked-in artefact that a reviewer can read and diff rather than a dashboard nobody trusts.", "You want validation to run in the same place as your tests, since GX Core installs into a virtual environment and the context object is created in-process alongside the rest of your suite."]
-avoid_when: ["You need real-time row-by-row enforcement inside a write path, because GX Core is a validation framework that runs against batches rather than a constraint engine on a live table.", "You are on Python 3.14 or later and need a supported interpreter, because the documented range is 3.10 through 3.13 with 3.14 available only behind an experimental environment flag.", "You want a data-profiling tool, because the topics list profiling alongside quality and the two are different jobs, and an expectation suite is not a substitute for knowing the distribution of a column."]
+avoid_when: ["You need real-time row-by-row enforcement inside a write path, because GX Core is a validation framework that runs against batches rather than a constraint engine on a live table.", "You are on Python 3.15 or later and need a supported interpreter, because the documented range is 3.10 through 3.14 and newer versions need an experimental environment flag.", "You want a data-profiling tool, because the topics list profiling alongside quality and the two are different jobs, and an expectation suite is not a substitute for knowing the distribution of a column."]
 version_tracked: null
 verdict: recommended
 verdict_rationale: The most widely adopted open data-validation framework, and the piece most AI pipelines are missing — silent upstream data drift is a top cause of model and RAG quality regressions
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked GX Core docs/repo and independent revisit.tech analysis (https://revisit.tech/blog/data-quality-in-2026-revisit-great-expectations-soda-core-and-elementary-before-you-trust-another-dashboard-number). Confirms Expectations validation on pandas/SQL/Spark, Data Docs, Apache-2.0, Fivetran stewardship and GX Cloud closure in June 2026."
+enrichment_notes: "Reviewed 2026-12-26. Checked GX Core docs/repo and independent revisit.tech analysis (https://revisit.tech/blog/data-quality-in-2026-revisit-great-expectations-soda-core-and-elementary-before-you-trust-another-dashboard-number). Confirms Expectations validation on pandas/SQL/Spark, Data Docs, Apache-2.0, Python 3.10-3.14, Fivetran stewardship and GX Cloud closure in June 2026."
 ---
 
 ## Overview
 
-GX Core is a data quality library whose central abstraction is an Expectation: an expressive, extensible unit test for data. Teams write Expectation Suites describing what a dataset should look like, run them against a data context, and get pass or fail results per expectation along with automatically generated documentation of each run. The framing is explicitly collaborative - the suite is a common language a data engineer, an analyst and a stakeholder can all read - and the documentation output is meant to preserve institutional knowledge about what a table is supposed to contain. GX Core supports Python 3.10 through 3.13 officially, with experimental 3.14 support gated behind an environment variable, and the README points to a compatibility reference for the list of supported data sources and integrations.
+GX Core is a data quality library whose central abstraction is an Expectation: an expressive, extensible unit test for data. Teams write Expectation Suites describing what a dataset should look like, run them against a data context, and get pass or fail results per expectation along with automatically generated documentation of each run. The framing is explicitly collaborative - the suite is a common language a data engineer, an analyst and a stakeholder can all read - and the documentation output is meant to preserve institutional knowledge about what a table is supposed to contain. GX Core supports Python 3.10 through 3.14 officially, with experimental support for 3.15 and later gated behind the GX_PYTHON_EXPERIMENTAL environment variable, and the README points to a compatibility reference for the list of supported data sources and integrations.
 
 ## Why It's in the Arsenal
 
@@ -68,7 +68,7 @@ import great_expectations as gx
 context = gx.get_context()
 ```
 
-GX recommends an empty base directory inside the virtual environment. For anything beyond Python 3.13, set the experimental environment variable at install time.
+GX recommends an empty base directory inside the virtual environment. For Python 3.15 or later, set the experimental environment variable at install time.
 
 ## Use Cases
 
@@ -82,7 +82,7 @@ GX competes with the newer data-contract and pipeline-test tools such as Great E
 
 ## Limitations / When NOT to Use
 
-This is the current Core, not the earlier Cloud-era product, and the README's framing - a super-simple package for data teams - signals a deliberately narrower scope than the name suggests. It is batch validation, so it cannot stop a bad row entering a live table; that is a database constraint problem. The supported Python range is explicitly 3.10 to 3.13, with 3.14 behind an experimental flag, which narrows where you can run it in a modern environment. Value depends entirely on suite quality, and a suite nobody maintains becomes decoration - there is no mechanism that forces expectations to be revisited when the upstream source legitimately changes.
+This is the current Core, not the earlier Cloud-era product, and the README's framing - a super-simple package for data teams - signals a deliberately narrower scope than the name suggests. It is batch validation, so it cannot stop a bad row entering a live table; that is a database constraint problem. The supported Python range is explicitly 3.10 to 3.14, with 3.15 and later behind an experimental flag, which narrows where you can run it in a modern environment. Value depends entirely on suite quality, and a suite nobody maintains becomes decoration - there is no mechanism that forces expectations to be revisited when the upstream source legitimately changes.
 
 ## Integration Patterns
 

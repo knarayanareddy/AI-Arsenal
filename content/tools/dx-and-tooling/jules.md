@@ -49,17 +49,17 @@ avoid_when:
   - "You need local terminal access or offline operation, since tasks run in a Google Cloud VM rather than on your machine."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against jules.google/docs. Free 15 tasks/day, 3 concurrent; Pro 100/day, 15; Ultra 300/day, 60; GitHub Cloud VM workflow. Independent: CodeTycoon review (https://codetycoon.dev/blog/jules-review) reports Google wind-down; status set deprecated. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against jules.google/docs. Free 15 tasks/day, 3 concurrent; Pro 100/day, 15; Ultra 300/day, 60; GitHub Cloud VM workflow. Official changelog: read-only after 2026-11-11, wind-down 2026-12-31; status deprecated. Independent: The Verge (https://www.theverge.com/tech/1022729/google-is-sunsetting-its-ai-coding-agent-jules). No hands-on test."
 corresponding_project_entry: null
 ---
 
 ## Overview
 
-Jules is an asynchronous coding agent from Google Labs. A user selects a GitHub repository and branch, writes a prompt, or applies the `jules` label to an issue. Jules clones the repository into a cloud VM, proposes a plan, makes edits, shows a diff for approval, and can publish a branch and pull request.
+Jules is an asynchronous coding agent from Google Labs. A user selects a GitHub repository and branch, writes a prompt, or applies the `jules` label to an issue. Jules clones the repository into a cloud VM, proposes a plan, makes edits, shows a diff for approval, and can publish a branch and pull request. Google announced on 2026-10-29 that Jules will wind down on 2026-12-31; after 2026-11-11 it is read-only for new tasks.
 
 ## Why It's in the Arsenal
 
-Jules is a clean reference for the issue-to-PR agent pattern: the task enters from GitHub, runs in an isolated cloud environment, and returns a reviewable diff. Its free tier is unusually concrete, 15 tasks per day and three concurrent tasks, which makes it easy to trial on small maintenance work. Paid Jules tiers increase daily task and concurrency limits and unlock newer Gemini models, but the product remains GitHub-only and cloud-hosted.
+Jules is a clean reference for the issue-to-PR agent pattern: the task enters from GitHub, runs in an isolated cloud environment, and returns a reviewable diff. Its free tier was unusually concrete, 15 tasks per day and three concurrent tasks. Paid Jules tiers increased daily task and concurrency limits and unlocked newer Gemini models, but the product stayed GitHub-only and cloud-hosted. Google has announced the shutdown, so treat it as a pattern reference rather than a new deployment.
 
 ## Key Features
 
@@ -94,7 +94,7 @@ Sign in to Jules with a Google account, connect a GitHub repository, choose a br
 
 ## Limitations / When NOT to Use
 
-Jules only works with GitHub repositories and runs in Google Cloud, so GitLab, Bitbucket, self-hosted Git, and offline workflows are out of scope. The free tier is limited to 15 tasks per day, 3 concurrent tasks, and Gemini 2.5 Pro; newer Gemini 3 Pro access and higher concurrency require Pro or Ultra. The page does not publish dollar prices, so plan cost depends on the Google subscription tier selected. Long or ambiguous tasks still need clear issue descriptions, and the agent cannot replace local debugging for environment-specific failures. No independent benchmark of Jules task success was fetched.
+Tier limits are easy to hit: 15 tasks per day and 3 concurrent tasks on free, with newer Gemini 3 Pro access and higher concurrency only on Pro or Ultra. The page does not publish dollar prices, so plan cost depends on the Google subscription tier selected. Long or ambiguous tasks still need clear issue descriptions, and the agent cannot replace local debugging for environment-specific failures. Jules has been read-only for new tasks since 2026-11-11 and winds down on 2026-12-31; Google points users to Antigravity.
 
 ## Integration Patterns
 
@@ -111,4 +111,4 @@ Jules only works with GitHub repositories and runs in Google Cloud, so GitLab, B
 
 ## Buzz & Reception
 
-Jules is presented by Google Labs as an autonomous coding agent with plan and concurrency limits listed by tier. No independent third-party evaluation was fetched for this draft on 2026-12-26.
+Google's changelog and The Verge (2026-10-29) report the Jules turndown and the move of its background-agent work into Google Antigravity. No hands-on task benchmark was run for this entry.

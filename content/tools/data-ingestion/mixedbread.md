@@ -54,7 +54,7 @@ avoid_when:
   - "You want to embed the provider's latest embedding model into your own vector store; Wholembed V3 depends on Mixedbread's Silo engine."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against mixedbread.com/docs and pricing; independent APIRank review (https://apirank.vip/tutorials/mixedbread-ai-search-api-review-2026) confirms the managed retrieval stack, content-token pricing and Modern ColBERT positioning. Vendor benchmark claims left as vendor-reported; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against mixedbread.com/docs and pricing; independent Toast 1 analysis (https://ai.satyajit.si/articles/toast-1) verifies the token-savings arithmetic and flags vendor cost claims. Vendor benchmarks left vendor-reported; no hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

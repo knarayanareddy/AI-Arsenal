@@ -1,0 +1,25 @@
+# spot2-32 (tips-and-tricks, 24 files)
+content/tips-and-tricks/agents-and-orchestration/block-ssrf-by-validating-outbound-urls.md
+content/tips-and-tricks/agents-and-orchestration/checkpoint-agent-state-after-each-tool-call.md
+content/tips-and-tricks/agents-and-orchestration/use-typed-handoff-payloads-and-filter-transcripts-between-agents.md
+content/tips-and-tricks/cost-and-performance/backtest-a-cheaper-model-on-sampled-traces.md
+content/tips-and-tricks/cost-and-performance/cache-embeddings-by-content-hash.md
+content/tips-and-tricks/debugging-and-observability/classify-failures-before-fixing-prompts.md
+content/tips-and-tricks/debugging-and-observability/exclude-synthetic-traffic-from-user-metrics.md
+content/tips-and-tricks/debugging-and-observability/log-latency-by-pipeline-stage.md
+content/tips-and-tricks/evaluation/block-network-access-during-coding-agent-evaluations.md
+content/tips-and-tricks/evaluation/evaluate-retrieval-and-generation-separately.md
+content/tips-and-tricks/evaluation/keep-grading-tests-out-of-the-agent-sandbox.md
+content/tips-and-tricks/fine-tuning/establish-a-prompting-baseline-before-fine-tuning.md
+content/tips-and-tricks/fine-tuning/hold-out-an-eval-set-before-any-training.md
+content/tips-and-tricks/fine-tuning/match-training-and-inference-prompt-formats.md
+content/tips-and-tricks/inference-and-serving/enable-prefix-caching-for-shared-system-prompts.md
+content/tips-and-tricks/inference-and-serving/match-tool-call-parser-to-model.md
+content/tips-and-tricks/inference-and-serving/pin-snapshots-and-serve-offline.md
+content/tips-and-tricks/prompting/ask-for-quotes-before-answers-in-rag-prompts.md
+content/tips-and-tricks/prompting/do-not-request-step-by-step-reasoning-from-reasoning-models.md
+content/tips-and-tricks/prompting/order-few-shot-examples-by-similarity.md
+content/tips-and-tricks/prompting/wrap-prompt-data-in-xml-tags-after-escaping-markup.md
+content/tips-and-tricks/rag-and-retrieval/add-reranking-after-recall-is-acceptable.md
+content/tips-and-tricks/rag-and-retrieval/deduplicate-near-duplicate-chunks-before-indexing.md
+content/tips-and-tricks/rag-and-retrieval/use-query-rewriting-for-vague-questions.md

@@ -30,7 +30,7 @@ added_by: maintainer
 source_url: https://developers.openai.com/api/docs/guides/latency-optimization
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI latency guide (https://developers.openai.com/api/docs/guides/latency-optimization) confirms output length drives generation latency. Independent: Context Wire (https://ctxwire.com/articles/reduce-llm-output-latency) confirms max_output_tokens bounds worst-case cost and truncation; validate caps per workload."
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI latency guide (https://developers.openai.com/api/docs/guides/latency-optimization) confirms output length drives generation latency. Independent: Yang et al., WiOpt 2024 (https://arxiv.org/abs/2407.05347) finds latency scales with output tokens and capping a few long requests cuts queueing delay. Validate caps per workload."
 ---
 
 ## What & Why
@@ -63,4 +63,4 @@ Community-reported: bounding output length to control latency and cost is standa
 
 Reviewed against:
 - OpenAI latency guide: https://developers.openai.com/api/docs/guides/latency-optimization
-- Independent analysis: https://ctxwire.com/articles/reduce-llm-output-latency
+- Independent: Yang et al., WiOpt 2024: https://arxiv.org/abs/2407.05347

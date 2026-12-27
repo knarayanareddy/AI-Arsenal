@@ -48,7 +48,7 @@ avoid_when:
   - "You cannot run Docker or provide an embedding model, because the compose stack and vector search depend on both."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against github.com/lfnovo/open-notebook and open-notebook.ai. MIT; 43,297 stars; pushed 2026-12-26; FastAPI/Next.js/SurrealDB; 20+ providers. Independent: Elephas review (2026-12-07; https://elephas.app/blog/opennotebooklm-review) tested v1.16.0 on an 8 GB Mac. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against github.com/lfnovo/open-notebook and open-notebook.ai. MIT; 43,263 stars; pushed 2026-12-26; FastAPI/Next.js/SurrealDB; 20+ providers. Independent: competing vendor Elephas tested v1.16.0 on an 8 GB Mac (https://elephas.app/blog/opennotebooklm-review). No hands-on test here."
 corresponding_project_entry: null
 ---
 
@@ -116,4 +116,4 @@ The default compose file publishes the UI and API on all network interfaces with
 
 ## Buzz & Reception
 
-The Open Notebook repository had 43,263 stars and a push on 2026-12-26 (ungh.cc snapshot). Its README compares features with Google NotebookLM, which is a vendor comparison; no independent third-party review was fetched for this draft on 2026-12-26.
+The Open Notebook repository had 43,263 stars and a push on 2026-12-26 (ungh.cc snapshot). [Elephas](https://elephas.app/blog/opennotebooklm-review), which sells a competing app, tested Open Notebook v1.16.0 on an 8 GB MacBook Air and reported that it answered 5 of 5 contract questions right after one LM Studio setting change; its README compares features with Google NotebookLM.

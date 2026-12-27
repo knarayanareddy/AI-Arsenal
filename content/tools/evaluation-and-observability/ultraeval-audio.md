@@ -52,7 +52,7 @@ status: active
 
 ## Overview
 
-UltraEval-Audio is OpenBMB's evaluation framework for audio foundation models. Its README covers ASR, TTS, audio codecs, speech, sound, medicine, and music across 34 benchmarks and provides replication recipes for named models, making it a specialized alternative to general LLM evaluation suites.
+UltraEval-Audio is OpenBMB's evaluation framework for audio foundation models. Its README covers ASR, TTS, audio codecs, speech, sound, medicine, and music across 36 benchmarks and provides replication recipes for named models, making it a specialized alternative to general LLM evaluation suites.
 
 ## Why It's in the Arsenal
 
@@ -76,7 +76,7 @@ cd UltraEval-Audio
 pip install -r requirements.txt
 ```
 
-Use the documented one-command replication for a supported ASR or TTS model, pin the benchmark and checkpoint versions, and begin with a small subset before launching the full 34-benchmark matrix.
+Use the documented one-command replication for a supported ASR or TTS model, pin the benchmark and checkpoint versions, and begin with a small subset before launching the full 36-benchmark matrix.
 
 ## Use Cases
 

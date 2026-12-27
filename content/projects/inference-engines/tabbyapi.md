@@ -47,7 +47,7 @@ status: active
 enrichment_status: reviewed
 last_reviewed: '2026-12-26'
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official repo/README (AGPL-3.0; 1,577 stars; pushed 2026-12-25) and Private Local AI hands-on guide (https://blog.localai.hex7.com/exllamav3-and-tabbyapi-the-pair-that-ships-today-and-what-it-asks-of-your-hardware). Confirms ExLlamaV3 backend, OpenAI-compatible API and hobby/non-production disclaimer; NVIDIA-focused with MoE CPU offload. No GPU run."
+enrichment_notes: "Reviewed 2026-12-26. Official repo/README (AGPL-3.0; 1,577 stars; pushed 2026-12-25) and Private Local AI source review (https://blog.localai.hex7.com/exllamav3-and-tabbyapi-the-pair-that-ships-today-and-what-it-asks-of-your-hardware). Confirms ExLlamaV3 backend, OpenAI-compatible API and hobby/non-production disclaimer; consumer-GPU focus with MoE CPU offload. No GPU run."
 ---
 
 ## Overview
@@ -111,4 +111,4 @@ TabbyAPI is the server front end for ExLlamaV3 and the local-format option besid
 - [ExLlamaV3 backend](https://github.com/turboderp-org/exllamav3)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

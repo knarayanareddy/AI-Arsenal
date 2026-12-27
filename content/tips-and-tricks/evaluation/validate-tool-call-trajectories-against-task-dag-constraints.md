@@ -32,7 +32,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked AgentJudgeBench (EMNLP 2026) on 2026-12-26: 3,808 instances, six DAG topologies; judge alignment falls with difficulty and over-anchors on ground truth. Independent ToolSandbox (https://arxiv.org/abs/2408.04682) evaluates trajectories against milestone DAGs. No run."
+enrichment_notes: "Checked AgentJudgeBench (EMNLP 2026, https://aclanthology.org/2026.emnlp-main.659/) on 2026-12-26: 3,808 instances, six DAG topologies; judge alignment falls with difficulty and over-anchors on ground truth. Independent ToolSandbox (https://arxiv.org/abs/2408.04682) scores intermediate and final milestones over a trajectory. No run."
 ---
 
 ## What & Why

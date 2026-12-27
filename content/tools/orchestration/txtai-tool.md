@@ -38,7 +38,7 @@ alternatives: [langchain-tool, pinecone]
 github_url: https://github.com/neuml/txtai
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official github.com/neuml/txtai checked: Apache-2.0 Python embeddings database with sparse/dense vectors, SQLite, graph networks, RAG pipelines, workflows and agents. Independent: PromptQuorum (2026-09-02) https://www.promptquorum.com/power-local-llm/txtai-embedded-vector-database-review confirms embedded Faiss/SQLite design and local-first use."
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/neuml/txtai checked: Apache-2.0 Python embeddings database with sparse/dense vectors, SQLite, graph networks, RAG pipelines, workflows and agents. Independent: AI Shift hands-on (https://www.ai-shift.co.jp/techblog/6652) confirms pip-only embedded use with local SQLite files and RAG. No benchmark."
 corresponding_project_entry: txtai
 ---
 
@@ -74,7 +74,7 @@ txtai is an open-source framework designed to unify vector search, relational me
 
 ## Getting Started
 
-txtai is developed at https://github.com/neuml/txtai. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+txtai is developed at https://github.com/neuml/txtai No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -116,4 +116,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-txtai has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-13 and last reviewed 2026-11-13; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+AI Shift's Jan 2026 hands-on shows txtai's pip-only embedded setup, SQLite-backed local files, SQL and keyword search and RAG; the repository had 13.9k GitHub stars (ungh.cc, 2026-12-27). No hands-on test was run for this entry.

@@ -64,7 +64,7 @@ Higress is an open-source, cloud-native API gateway with an AI Gateway mode for 
 
 ## Why It's in the Arsenal
 
-Most AI gateways either focus on hosted API routing or on Kubernetes ingress. Higress connects those jobs: it can convert and route requests for more than 100 LLM providers, host MCP servers, and apply Gateway API inference extensions to self-hosted model pools. For teams already using Envoy or Kubernetes, that reduces the number of data planes to operate.
+Most AI gateways either focus on hosted API routing or on Kubernetes ingress. Higress connects those jobs: it can convert and route requests for more than 100 LLM models, host MCP servers, and apply Gateway API inference extensions to self-hosted model pools. For teams already using Envoy or Kubernetes, that reduces the number of data planes to operate.
 
 ## Key Features
 

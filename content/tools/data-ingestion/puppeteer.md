@@ -4,7 +4,7 @@ name: Puppeteer
 type: tool
 job:
   - web-scraping
-description: Node.js browser automation library for Chrome and Chromium workflows
+description: Node.js browser automation library for Chrome, Chromium and Firefox workflows
 url: https://github.com/puppeteer/puppeteer
 cost_model: open-source
 pricing_detail: Open source or free to start
@@ -35,37 +35,37 @@ phase: data-ingestion
 audience:
   - production
 best_when:
-  - Your stack is Node.js and you specifically need Chrome/Chromium automation without multi-browser support
+  - Your stack is Node.js and you need Chrome/Chromium automation via CDP, with Firefox available through WebDriver BiDi
   - You have existing Puppeteer scripts or team expertise and don't need Playwright's cross-browser API
 avoid_when:
-  - You need first-class cross-browser (Firefox/WebKit) support or a non-Node primary language (Playwright is the better default)
+  - You need WebKit support or the full CDP feature set across browsers, or a non-Node primary language (Playwright is the better default)
   - You just need to extract page text into Markdown for RAG (a dedicated scraper/reader tool is simpler)
 version_tracked: null
 verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked official GitHub/docs and Wikipedia overview (https://en.wikipedia.org/wiki/Puppeteer_%28software%29). Confirms Node.js Chrome/Chromium automation, CDP control, and absence of first-class Firefox/WebKit support compared with Playwright."
+enrichment_notes: "Reviewed 2026-12-26. Checked official Puppeteer WebDriver BiDi docs (https://pptr.dev/webdriver-bidi) and Wikipedia overview (https://en.wikipedia.org/wiki/Puppeteer_%28software%29). Confirms Node.js automation of Chrome/Chromium via CDP and Firefox via WebDriver BiDi, with no WebKit support compared with Playwright."
 ---
 
 > **TL;DR:** Puppeteer, for the web-scraping job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.
 
 ## Overview
 
-A Node.js library for controlling Chrome/Chromium specifically, commonly used for scraping and automation tasks in JavaScript-first stacks before Playwright's cross-browser API became dominant.
+A Node.js library and API for driving Chrome/Chromium via CDP and Firefox via WebDriver BiDi, commonly used for scraping and automation workflows in JavaScript-first stacks.
 
 ## Why It's in the Arsenal
 
-The entry exists because Puppeteer is a node.js browser automation library for Chrome and Chromium workflows. Read it beside `crawl4ai-tool`, `firecrawl-tool`, `jina-reader`: the choice between them is a deployment and cost decision before it is a capability one.
+The entry exists because Puppeteer is a Node.js browser automation library for Chrome, Chromium and Firefox workflows. Read it beside `crawl4ai-tool`, `firecrawl-tool`, `jina-reader`: the choice between them is a deployment and cost decision before it is a capability one.
 
 ## Key Features
 
-- Chrome/Chromium-specific automation API
+- Chrome/Chromium automation via CDP and Firefox automation via WebDriver BiDi (some CDP-only features are unsupported)
 - Mature ecosystem of Node.js scraping recipes
 
 ## Architecture / How It Works
 
-Communicates with a Chrome/Chromium instance via the DevTools Protocol, letting scripts navigate pages, execute JavaScript in-page, and extract rendered content.
+Communicates with Chrome/Chromium through the DevTools Protocol (CDP) and with Firefox through WebDriver BiDi, letting scripts navigate pages, execute JavaScript in-page, and extract rendered content for a scraping workflow.
 
 ## Getting Started
 
@@ -85,8 +85,8 @@ Follow the official documentation at https://github.com/puppeteer/puppeteer for 
 
 ## Strengths
 
-- Beyond the marketing, Puppeteer's own notes are the useful part: communicates with a Chrome/Chromium instance via the DevTools Protocol, letting scripts navigate pages, execute JavaScript in-page, and extract rendered content.
-- Against `crawl4ai-tool`, `firecrawl-tool`, `jina-reader`, `playwright`, the difference is scope: Puppeteer drives Chrome only, Crawl4AI and Firecrawl add extraction on top, and Jina Reader is a hosted endpoint that needs no browser.
+- Beyond the marketing, Puppeteer's own notes are the useful part: it drives Chrome/Chromium through the DevTools Protocol and Firefox through WebDriver BiDi, letting scripts navigate pages, execute JavaScript in-page, and extract rendered content.
+- Against `crawl4ai-tool`, `firecrawl-tool`, `jina-reader`, `playwright`, the difference is scope: Puppeteer covers Chrome/Chromium via CDP and Firefox via WebDriver BiDi but not WebKit, Crawl4AI and Firecrawl add extraction on top, and Jina Reader is a hosted endpoint that needs no browser.
 - Puppeteer is reached over an API rather than vendored, so replacing it is a client swap; the offset is that its availability and pricing are the vendor's to change.
 - What this entry cannot give you is measured behaviour: measure Puppeteer's latency and its error rate under a degraded upstream before it carries production traffic.
 

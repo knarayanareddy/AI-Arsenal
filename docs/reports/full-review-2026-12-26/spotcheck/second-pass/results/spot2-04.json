@@ -1,0 +1,92 @@
+{
+  "slice": "04",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/projects/agent-systems/ml-intern.md",
+      "reason": "Updated note and README-attributed body lines to match the current archived README banner (moved to HuggingChat repo); replaced stale star count with about 10.7k; kept andrew.ooo independent review."
+    },
+    {
+      "file": "content/projects/agent-systems/open-autoglm.md",
+      "reason": "Replaced AI CAKE content-farm overview with Eslzzyl's cnblogs hands-on of Open-AutoGLM (ADB, Android 7+, local vLLM/SGLang serving of AutoGLM-Phone-9B)."
+    },
+    {
+      "file": "content/projects/agent-systems/quantdinger.md",
+      "reason": "Clarified that Moon The Train's independent code review covers v5.4.1, so its live-risk findings are dated relative to the current README security model."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/harbor.md",
+      "reason": "Replaced AI-generated tomrochette page with Robin Moffatt's independent hands-on Harbor post (multi-agent/multi-model tasks; prompt/skill limits)."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/olmo-eval.md",
+      "reason": "Replaced auto-generated AIToolMaps profile with Data Today's independent analysis (OLMES successor, task registry/composable suites, statistical comparison)."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/memoryos.md",
+      "reason": "Replaced unlinked 'independent summaries' with Commonplace's independent implementation review of the three-tier design, weak lineage, and capacity-based eviction."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/pathway-llm-app.md",
+      "reason": "Replaced Hosted Software directory profile with a Qiita evaluation memo confirming the no-code YAML server, indexer/server split and live updates; kept MIT/8-DB facts on the official repo."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/reme.md",
+      "reason": "Replaced Archestack directory profile with Agent Memory Atlas's independent analysis (Markdown/frontmatter/wikilinks, BM25 plus optional vector search, local-first service)."
+    },
+    {
+      "file": "content/projects/foundation-models/fastframes.md",
+      "reason": "Corrected license wording in note: 9to5Mac confirms sizes/latency, while the repo uses Apple Sample Code License with CC BY-NC-SA 4.0 for LingBot, not a generic research licence."
+    },
+    {
+      "file": "content/projects/foundation-models/glm-ocr.md",
+      "reason": "Clarified Datalab OmniParseBench v1.0 score (81.5) and its 1.3B weight label versus README's 0.9B; kept 94.62 OmniDocBench V1.5 as self-reported."
+    },
+    {
+      "file": "content/projects/foundation-models/kimi-k3.md",
+      "reason": "Corrected Vals AI Vals Index score from 52.95% to the live 51.15% (#33 of 41); context and release claims still match."
+    },
+    {
+      "file": "content/projects/foundation-models/qwen-agentworld.md",
+      "reason": "Replaced ReviewRamble review-farm profile with Soroush Sarabi's independent technical analysis of the seven-domain world model and AgentWorldBench; official README covers 35B-A3B, 56.39 and Apache-2.0."
+    },
+    {
+      "file": "content/projects/foundation-models/rf-detr.md",
+      "reason": "Corrected Vision Analysis comparison wording from 'matched compute' to 'matched parameter counts' and added RTX 5070 Ti context; core Apache-2.0 / Plus PML 1.0 confirmed."
+    },
+    {
+      "file": "content/projects/foundation-models/sana.md",
+      "reason": "Replaced Beetlix Swarm review-farm page with Science Underway's independent analysis of the 16B SANA-Video 2.5 release and its author-reported speed claims."
+    },
+    {
+      "file": "content/projects/frameworks/fastmcp.md",
+      "reason": "Replaced Stackscape landscape directory with AgentStack's hands-on comparison of eight MCP frameworks (FastMCP ranked best for Python; Prefect maintenance, FastMCP 4 on official SDK v2, auth/proxy/composition)."
+    },
+    {
+      "file": "content/projects/frameworks/rerun.md",
+      "reason": "Replaced ReviewRamble review-farm page with SiliconANGLE's independent coverage of the open-source multimodal data stack and visual debugging; MCAP/LeRobot ingestion kept on official repo."
+    },
+    {
+      "file": "content/projects/frameworks/tanstack-ai.md",
+      "reason": "Replaced Hokai review page with LogRocket's hands-on comparison against AI SDK 7 (23 provider adapters, subagents/approvals/compaction/saved chats, more code and larger bundle)."
+    },
+    {
+      "file": "content/projects/inference-engines/candle-vllm.md",
+      "reason": "Replaced docs-only PromptQuorum review with Musa Bello's independent Medium blueprint using candle-vllm as a Rust/Metal sidecar; corrected stale 728-star body claims to about 750 and stopped attributing star count to the review."
+    },
+    {
+      "file": "content/projects/inference-engines/vllm-mlx.md",
+      "reason": "Tightened benchmark note to match the report: 16GB M5, local patch, ~35 tok/s single-stream and ~86 tok/s aggregate at 8 streams."
+    },
+    {
+      "file": "content/projects/training-and-alignment/agent-lightning.md",
+      "reason": "Tightened note to what Jacar reports: proxy-based harness training, the project's 41.8% to 56.4% SWE-bench result (not independently reproduced), and setup cost."
+    },
+    {
+      "file": "content/projects/training-and-alignment/skillopt.md",
+      "reason": "Replaced The Decoder page (which did not support the validation-gate/frozen-model wording) with VentureBeat's detailed report confirming the frozen-model loop and validation gate, and noting the need for a scorable verifier and representative examples."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "All 25 entries checked against official repos/docs/papers and independent sources. Every cited URL returned HTTP 200 (VentureBeat and Medium verified through the browser reader after bot blocks). Weak-source patterns: AI-generated review pages (tomrochette, Beetlix, ReviewRamble), auto-generated directories (AIToolMaps, Hosted Software, Archestack, Stackscape), a content-farm overview (AI CAKE), and a docs-only review (PromptQuorum). Also corrected a stale Vals AI score, a stale README retirement claim, and stale star counts. No follow-up entries remain."
+}

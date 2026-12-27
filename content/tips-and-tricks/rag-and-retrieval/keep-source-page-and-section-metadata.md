@@ -28,7 +28,7 @@ added_date: "2026-06-13"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Tensorlake citation-aware RAG guide (https://www.tensorlake.ai/blog/rag-citations) and Meibel structure guide require per-chunk page and section metadata. Independent: Dense X Retrieval (https://arxiv.org/abs/2312.06648) confirms heading and title context improve retrieval and attribution; parse structure during ingestion."
+enrichment_notes: "Reviewed 2026-12-26. Tensorlake citation-aware RAG guide (https://www.tensorlake.ai/blog/rag-citations) requires per-chunk page/section metadata; independent RAG4Reports study (https://aclanthology.org/2026.rag4reports-1.4.pdf) enriches chunks with page number and section path for citations. No production test."
 ---
 
 ## What & Why

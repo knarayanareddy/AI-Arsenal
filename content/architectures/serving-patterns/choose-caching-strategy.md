@@ -179,6 +179,9 @@ Caching strategy is downstream of [Choosing a Deployment Target](./choose-deploy
 - [SGLang](../../projects/inference-engines/sglang.md)
 - [LiteLLM](../../tools/serving-and-deployment/litellm.md)
 - [Helicone](../../projects/benchmarks-and-evals/helicone.md)
+- [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
+- [vLLM automatic prefix caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html)
+- [Anthropic prompt caching docs](https://docs.claude.com/en/docs/build-with-claude/prompt-caching)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

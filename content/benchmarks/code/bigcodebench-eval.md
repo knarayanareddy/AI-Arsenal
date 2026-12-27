@@ -39,7 +39,7 @@ benchmark_suite_project: bigcodebench
 harness_tools: []
 related_benchmarks: [humaneval, mbpp, crux-eval, livecodebench]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: bigcode-bench.github.io, bigcode-project/bigcodebench, Hugging Face datasets, arXiv:2406.15877 (1,140 tasks; 148 hard). Independent: Evals Review (https://evalsreview.com/eval/bigcodebench) confirms scope and library-call focus. Repository archived July 2026; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: bigcode-bench.github.io, bigcode-project/bigcodebench, Hugging Face datasets, arXiv:2406.15877 (1,140 tasks; 148 hard). Independent: Inspect Evals (UKGovernmentBEIS, https://ukgovernmentbeis.github.io/inspect_evals/evals/coding/bigcodebench) reports gpt-4o-mini at 55.4% vs 57.4% official. Repository archived July 2026; no hands-on run."
 tags: [evaluation, code-gen, benchmark]
 ---
 

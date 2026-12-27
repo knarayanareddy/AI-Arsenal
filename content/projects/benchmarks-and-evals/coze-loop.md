@@ -52,7 +52,7 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: 'reviewed'
-enrichment_notes: "Reviewed 2026-12-26. Official: coze-dev/coze-loop README and docs; Apache-2.0 Go platform for prompt playground, evals and tracing confirmed (5.8k stars, push 2026-11-10). Independent: toolgpa review (https://toolgpa.com/tools/coze-loop) confirms self-hosted scope and model-key requirement. No deployment run."
+enrichment_notes: "Reviewed 2026-12-26. Official: coze-dev/coze-loop README/docs; Apache-2.0 Go platform for prompt playground, evals and tracing (5.8k stars, push 2026-11-10). Independent: Juejin local deployment write-up (https://juejin.cn/post/7533538912205307943) covers prompt, eval and trace modules plus Docker setup pitfalls. No deployment run here."
 added_date: '2026-12-25'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

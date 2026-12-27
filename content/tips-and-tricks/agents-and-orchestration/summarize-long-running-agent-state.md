@@ -28,7 +28,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked Anthropic context-engineering guide (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): compaction and summarization preserve recent detail and side-effect records. Confirms threshold-triggered summaries with raw action records; community-reported, no benchmark."
+enrichment_notes: "Reviewed 2026-12-26. Anthropic context-engineering guide (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) describes compaction that summarizes history near the context limit and keeps recent files and key decisions; keeping raw side-effect records is this tip's added safeguard. Community-reported; no benchmark."
 ---
 
 ## What & Why

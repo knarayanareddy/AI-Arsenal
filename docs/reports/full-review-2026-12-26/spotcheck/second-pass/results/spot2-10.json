@@ -1,0 +1,92 @@
+{
+  "slice": "10",
+  "checked": 23,
+  "fixed": [
+    {
+      "file": "content/tools/data-ingestion/meltano.md",
+      "reason": "Recorded MakerStack's disclosed placement/affiliate funding in the note and body, and replaced the false 'no independent benchmark' Buzz line with what the review covers."
+    },
+    {
+      "file": "content/tools/data-ingestion/scrapingbee.md",
+      "reason": "Replaced the false 'no independent third-party benchmark' Buzz line with ScrapingTest's May 2026 benchmark results (85.1% mean success, 8/20 sites at 100%, $2.66 per 1,000, 19.2s average, G2 0%)."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/code2prompt.md",
+      "reason": "Replaced the Japanese ad-supported AI Skill Hack design article with CodeTycoon's hands-on comparison on one repository; recorded that Code2Prompt has no secret scan and sent a planted credential; fixed stale draft Buzz wording."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/jules.md",
+      "reason": "Replaced the CodeTycoon competitor post with Google's official changelog and The Verge for the Jules wind-down; added the read-only date (2026-11-11) and shutdown date (2026-12-31) to the article body; removed stale draft wording."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/kimi-code.md",
+      "reason": "Replaced the affiliate Neural Minute research review with Artificial Analysis's Dec 2026 Kimi K3.2 Flash benchmark (confirms 1M context and image/video input); fixed stale draft Buzz wording."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/rtk.md",
+      "reason": "Added JetBrains' July 2026 paired SkillsBench result (+7.6% cost at low effort, 0% at high effort, quality unchanged) to Limitations and replaced the vendor-style Buzz line with that measured result."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/evalscope.md",
+      "reason": "Replaced the explicitly AI-authored fictional-persona Morning Commit profile with ZacksTang's hands-on benchmark using EvalScope for accuracy, perf stress tests and vLLM/SGLang comparison; refreshed Buzz with the independent source and current star count."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/langsmith.md",
+      "reason": "Recorded that the EvalShift comparison is written by a competitor (disclosed) in the note and Buzz; replaced the generic 'reception should be updated' placeholder and fixed the stale June footer date."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/trulens.md",
+      "reason": "Replaced the generic reception placeholder and stale June footer date with AI Evals' Nov 2026 summary (Snowflake stewardship, OTLP replaces the store rather than fanning out)."
+    },
+    {
+      "file": "content/tools/model-layer/fastembed.md",
+      "reason": "Replaced stale July Buzz/footer text with Crio.Do's Nov 2026 independent CPU benchmark (much smaller install, slower on ARM CPU) and current star count."
+    },
+    {
+      "file": "content/tools/model-layer/onednn.md",
+      "reason": "Replaced the stale 'no third-party buzz sources' boilerplate with Hassan Dahroug's June 2026 AVX2 INT8 benchmark, which used oneDNN as its reference and reported strict INT32 edge-case failures."
+    },
+    {
+      "file": "content/tools/model-layer/xgrammar.md",
+      "reason": "Replaced the AI-authored Dreaming Press comparison with SqueezeBits' vLLM/SGLang guided-decoding benchmark and Enver Cetin's JSON-schema compatibility test; updated Buzz to cite both."
+    },
+    {
+      "file": "content/tools/orchestration/awesome-prompts.md",
+      "reason": "Replaced the 2025 Hexmos promotional roundup (only one sentence on the repo) with DevTrends' May 2026 review; dropped the unsupported single-maintainer claim and refreshed Buzz."
+    },
+    {
+      "file": "content/tools/orchestration/genkit-tool.md",
+      "reason": "Noted that the Astek field report is AI-assisted and editor-reviewed; replaced the stale 'no third-party buzz sources' boilerplate with what the field report covers."
+    },
+    {
+      "file": "content/tools/orchestration/praisonai-tool.md",
+      "reason": "Replaced the stale 'no third-party buzz sources' boilerplate with Zenn's Dec 2026 hands-on findings (model-size-dependent routing, next_tasks wiring, approval-gate preset)."
+    },
+    {
+      "file": "content/tools/orchestration/txtai-tool.md",
+      "reason": "Replaced the PromptQuorum vendor-content article with AI Shift's Jan 2026 hands-on (pip-only embedded setup, local SQLite files, SQL/keyword search, RAG); refreshed Buzz."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/bifrost.md",
+      "reason": "Added Odyssey Cloud's Dec 2026 independent benchmark findings (10,648 req/s max throughput; out of memory in streaming at 2,000 req/s on one 4-vCPU instance) to Limitations and Buzz, replacing the claim that no independent benchmark exists."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/inferless.md",
+      "reason": "Removed NetizensChoice's unverifiable 'tested' cold-start claim; used the official pricing-page FAQ for the 10-20s first-call figure and Seedtable's exit record for the Baseten acquihire; updated Buzz."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/mesh-llm.md",
+      "reason": "Replaced the affiliate AIFoss article with Wavect's Nov 2026 review covering iroh QUIC, mixed-hardware layer splitting and experimental status; updated Buzz."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/ramalama.md",
+      "reason": "Replaced the Red Hat-affiliated InfoWorld contributor piece with a dev.to hands-on on Apple Silicon; added the confirmed macOS CPU-only container limitation and updated Buzz."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/tyk-ai-gateway.md",
+      "reason": "Removed unsupported $2,000/month pricing claims (Tyk pricing is now quote-only), corrected licences (MPL-2.0 Tyk Gateway, AGPL-3.0 AI Studio Community Edition), marked budgets/guardrails/audit/registry as Enterprise-only per Agent Gateway Compare, and updated the note and Buzz."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 23 entries against official sources and independent third-party sources. All cited URLs resolved (HTTP 200 or accessible via the page reader). Weak patterns fixed: explicitly AI-authored fictional-persona profiles (Morning Commit), AI-authored content-farm articles (Dreaming Press), affiliate/competitor/SEO articles (Neural Minute, AI Skill Hack, AIFoss, PromptQuorum, NetizensChoice, Hexmos), vendor-affiliated contributor pieces (InfoWorld/RamaLama), stale or unsupported claims (Tyk's $2,000 pricing, Code2Prompt secret scanning, Inferless cold-start 'test', rtk Buzz claim), stale draft/no-buzz boilerplate, and old 'last reviewed' footer dates. Verified clean and left unchanged: fuzzyai.md and mem0.md. Notes checker passes 23/23; schema, structure and taxonomy validators pass; editorial --all shows no new finding for this slice (one unrelated new finding in portkey.md comes from another slice)."
+}

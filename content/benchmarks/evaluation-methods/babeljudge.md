@@ -53,7 +53,7 @@ related_benchmarks:
   - mt-bench-101
   - llm-as-a-judge
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Shreyaskc/BabelJudge README and code, arXiv:2606.22329 (four languages; perturbation-based audit). Independent: LLM Digest coverage (https://www.llm-digest.com/story/c579e90dd1110817) confirms position and verbosity bias findings. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: Shreyaskc/BabelJudge README and code, arXiv:2606.22329 (four languages; perturbation-based audit). Independent: Eval Teardown analysis (https://evalteardown.com/posts/llm-judge-reliability-in-agentic-eval-pipelines) covers the degradation method, bias-penalized score and nine trajectory perturbations. No hands-on run."
 tags:
   - evaluation
   - llm

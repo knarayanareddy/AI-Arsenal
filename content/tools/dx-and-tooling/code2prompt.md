@@ -51,7 +51,7 @@ avoid_when:
   - "Your repository is too large for context even after filtering, since the tool estimates tokens but does not compress or summarise source code."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against github.com/mufeedvh/code2prompt and code2prompt.dev. MIT; 7,802 stars; pushed 2026-12-25; Rust CLI, Python SDK, MCP server, Handlebars templates, token estimates, git context. Independent: AI Skill Hack design review (https://aiskillhack.com/code2prompt-cli-codebase-to-llm-prompt). No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against its GitHub repo and code2prompt.dev. MIT; 7,802 stars; pushed 2026-12-25; Rust CLI, Python SDK, MCP server, Handlebars templates, token estimates and git context. Independent: CodeTycoon hands-on comparison (https://codetycoon.dev/blog/repomix-vs-gitingest-vs-code2prompt) tested it on one repo; no secret scan. No hands-on test here."
 corresponding_project_entry: null
 ---
 
@@ -102,7 +102,7 @@ Use `-c` to copy the output to the clipboard. For scripted agent use, install th
 
 ## Limitations / When NOT to Use
 
-The tool packages the files you choose; it does not rank relevance, summarise code, or decide which files a question needs. The token estimate is approximate and excludes the JSON output envelope, so tight context limits need a safety margin. Large monorepos still require careful globs, and binary or unsupported formats need preprocessing. It is not a prompt manager or evaluation platform; once a prompt is generated, versioning, testing, and deployment remain external concerns. The CLI and MCP server run locally and have no hosted dashboard.
+The tool packages the files you choose; it does not rank relevance, summarise code, or decide which files a question needs. The token estimate is approximate and excludes the JSON output envelope, so tight context limits need a safety margin. Large monorepos still require careful globs, and binary or unsupported formats need preprocessing. It does not scan for secrets or compress code; CodeTycoon's comparison found it sent a planted fake credential, while Repomix removed one. It is not a prompt manager or evaluation platform; once a prompt is generated, versioning, testing, and deployment remain external concerns. The CLI and MCP server run locally and have no hosted dashboard.
 
 ## Integration Patterns
 
@@ -119,4 +119,4 @@ The tool packages the files you choose; it does not rank relevance, summarise co
 
 ## Buzz & Reception
 
-The Code2Prompt repository had 7,802 stars and a push on 2026-12-25 (ungh.cc snapshot). The docs and README are the sources used; no independent third-party review was fetched for this draft on 2026-12-26.
+The Code2Prompt repository had 7,802 stars and a push on 2026-12-25 (ungh.cc snapshot). CodeTycoon ran it against Repomix and Gitingest on one repository on 2026-12-12; it confirmed templates, git diffs, token map and TUI, and found it included a planted fake credential that Repomix removed.

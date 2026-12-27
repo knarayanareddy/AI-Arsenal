@@ -65,7 +65,7 @@ best_for:
 avoid_if:
   - You need a general-purpose multimodal chat model or a turnkey embedding API.
   - You cannot provision GPU training/evaluation environments or audit benchmark and checkpoint terms.
-enrichment_notes: "Reviewed 2026-12-26. Official: TIGER-AI-Lab/VLM2Vec repo and paper lineage. Independent: scime atlas summary (https://atlas.scime.ai/paper/82235/vlm2vec-training-vision-language-models-for-massive-multimodal-embedding-tasks) confirms the MMEB setup and reported gains; model and benchmark transfer remain workload-specific."
+enrichment_notes: "Reviewed 2026-12-26. Official: TIGER-AI-Lab/VLM2Vec repo and paper lineage. Independent: OpenAlex record (https://openalex.org/W4403324120 361 citations) documents the ICLR 2025 paper and MMEB benchmark; benchmark transfer remains workload-specific."
 ---
 
 ## Overview

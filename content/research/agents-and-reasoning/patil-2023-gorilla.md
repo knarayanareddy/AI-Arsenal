@@ -19,7 +19,7 @@ practical_applicability: high
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 2461
+citation_count_approx: 2465
 
 tldr: "Fine-tuned an LLM to select and correctly invoke the right API from thousands of options, using retrieval of live documentation to stay current and reduce hallucinated calls — an early rigorous tool/function-calling result"
 key_contribution: "Showed retrieval-aware fine-tuning on API documentation lets a model generate accurate API calls at scale and adapt to changing APIs, plus introduced APIBench and an AST-based metric for measuring call correctness and hallucination"
@@ -35,7 +35,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2305.15334 and code https://github.com/ShishirPatil/gorilla checked. Independent: OpenAlex W4415795271 (https://openalex.org/W4415795271) records 2,461 citations; API-calling and retrieval-aware training claims confirmed. No maintainer run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2305.15334 and code https://github.com/ShishirPatil/gorilla checked. Independent: OpenAlex W4415795271 (https://openalex.org/W4415795271) records 2,465 citations; API-calling and retrieval-aware training claims confirmed. No maintainer run."
 ---
 
 ## Overview

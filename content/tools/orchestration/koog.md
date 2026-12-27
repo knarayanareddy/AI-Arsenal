@@ -20,9 +20,9 @@ open_source: true
 added_date: '2026-11-07'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
-verdict: recommended
-verdict_rationale: Koog provides a robust type-safe runtime for agentic AI on the JVM and Kotlin Multiplatform.
-status: active
+verdict: use-with-caution
+verdict_rationale: JetBrains froze Koog and named Spring AI Agent as successor; v1 remains stable for existing users, but new projects should choose the successor or another framework.
+status: deprecated
 phase: orchestration
 audience:
   - prototype
@@ -36,8 +36,10 @@ github_url: https://github.com/JetBrains/koog
 docs_url: null
 enrichment_status: reviewed
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official: JetBrains/koog repo/docs. Independent: Laura Esteves write-up (https://lauraesteves.com/programming/koog-comes-to-java) confirms Kotlin-first JVM agent framework with Java API, @Tool methods, OpenTelemetry and Spring Boot integration; incubator-stage API."
+enrichment_notes: "Reviewed 2026-12-26. Official JetBrains/koog (Apache-2.0; Kotlin/Java agent framework) and its 2026-12-03 announcement (https://blog.jetbrains.com/kotlin/2026/12/what-spring-ai-agent-means-for-koog-users): Koog is frozen; Spring AI Agent is its successor. Independent: Laura Esteves (https://lauraesteves.com/programming/koog-comes-to-java) reviews the Java API."
 ---
+
+> **Maintenance freeze (2026-12-03):** JetBrains announced that Koog will receive no new features. Spring AI Agent is its successor; Koog v1 remains Apache-2.0 and supported without breaking changes for at least a year.
 
 ## Overview
 
@@ -71,7 +73,7 @@ At its core, Koog treats agentic executions as structured, suspendable coroutine
 
 ## Getting Started
 
-Koog is developed at https://github.com/JetBrains/koog. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is kotlin; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+Koog is developed at https://github.com/JetBrains/koog No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is kotlin; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -91,7 +93,7 @@ Koog provides a robust type-safe runtime for agentic AI on the JVM and Kotlin Mu
 
 ## Limitations / When NOT to Use
 
-Ecosystem Maturity vs. Python: While rapidly evolving, the wider tool, memory-store, and vector-database ecosystem in Kotlin/Java is smaller compared to Python's established ecosystem (LangChain, LlamaIndex, DSPy). Custom integrations may require wrapping Java APIs.
+Ecosystem Maturity vs. Python: The wider tool, memory-store, and vector-database ecosystem in Kotlin/Java is smaller compared to Python's established ecosystem (LangChain, LlamaIndex, DSPy). Custom integrations may require wrapping Java APIs.
 
 Multiplatform Runtime Boundaries: Running complex agent code on constrained client runtimes (e.g., iOS via Kotlin/Native or Wasm) requires careful memory management and payload size considerations compared to server-side JVM execution.
 
@@ -113,4 +115,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-Koog has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-07 and last reviewed 2026-11-07; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Koog has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-07 and last reviewed 2026-12-26; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.

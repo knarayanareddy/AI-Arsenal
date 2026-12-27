@@ -53,7 +53,7 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: 'reviewed'
-enrichment_notes: "Reviewed 2026-12-26. Official: OrchestratorInc/agent-orchestrator README and docs.orchestrator.inc; local worktree fleet and CI/review routing confirmed (repo redirects from Untrivial-ai). Independent: RankAgents review (https://rankagents.app/blog/agent-orchestrator-review) confirms worktree isolation and setup limits. No hands-on run; GitHub metadata checked 2026-12-25."
+enrichment_notes: "Reviewed 2026-12-26. Official: OrchestratorInc/agent-orchestrator README and docs; local worktree fleet and CI/review routing confirmed (repo redirects from Untrivial-ai). Independent: Andriy Andrunevchyn hands-on test of 11 orchestrators (https://www.soft-innovation.ch/blog/16) notes better UI, pre-1.0 status and a workspace/project session limit. No hands-on run here."
 added_date: '2026-12-25'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

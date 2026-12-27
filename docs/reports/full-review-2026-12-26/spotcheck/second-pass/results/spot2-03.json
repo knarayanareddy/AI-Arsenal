@@ -1,0 +1,60 @@
+{
+  "slice": "03",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/projects/agent-systems/claw-orchestrator.md",
+      "reason": "Replaced auto-generated dosa.dev directory verdict with Conduid's independent static scan (4 of 5 checks pass; one shell-exec call in src/kernel/exec.ts:93) and refreshed push date."
+    },
+    {
+      "file": "content/projects/agent-systems/faros.md",
+      "reason": "Replaced auto-generated heatdrop repository page with the finds.dev source review, which read the README, directory tree and source; refreshed star count."
+    },
+    {
+      "file": "content/projects/agent-systems/hermes-agent.md",
+      "reason": "Replaced VantaSoft review (the vendor sells Hermes setup and hosting) with Sulat's hands-on Hermes 1.1 test and recorded its SSH off-switch findings."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/deeplake.md",
+      "reason": "Replaced Hokai directory profile with PeerSpot user reviews (4.3/5 from 2 reviews) and refreshed star count."
+    },
+    {
+      "file": "content/projects/foundation-models/ace-step-1-5.md",
+      "reason": "Replaced dead Neomanex page with OMNI Labs' hands-on RTX 5060 Ti test (90-second vocal song in 9.2 s under MIT weights; raw output peaked at 0 dBFS)."
+    },
+    {
+      "file": "content/projects/frameworks/amphion.md",
+      "reason": "Replaced low-quality Bright Coding article (which listed the wrong licence) with Geeky Gadgets' hands-on Amphion review covering tasks, demos and quality variance."
+    },
+    {
+      "file": "content/projects/frameworks/keras.md",
+      "reason": "Replaced secondary dthiyagu.com summary with the primary Neurohive October 2026 run that tested Keras 3.15.1 on TensorFlow, JAX and PyTorch (96.4/96.9/96.9%)."
+    },
+    {
+      "file": "content/projects/frameworks/openai-python-sdk.md",
+      "reason": "Replaced AI-written Devtoolwatch profile with Florian Narr's code review and the Hacker News thread on the v3.0 HTTPX2 migration; refreshed star and push metadata."
+    },
+    {
+      "file": "content/projects/foundation-models/mlx-audio.md",
+      "reason": "Replaced docs-only PromptQuorum review (which also did not support the performance claim) with GeekByte's hands-on mlx-audio 0.6.7 test and its model/version caveats."
+    },
+    {
+      "file": "content/projects/foundation-models/deepseek-ocr.md",
+      "reason": "Replaced competing-vendor Pulse test blog with Daily Dose of Data Science's 150-page benchmark (77.5 overall, 87.2 on tables) and the independent arXiv:2601.03714 study."
+    },
+    {
+      "file": "content/projects/foundation-models/trellis-2.md",
+      "reason": "Removed Treza Labs (commercial TRELLIS.2 provider) and added Digital Garden's independent 16 GB test reporting one export failure and zero-length normals in six of 23 GLBs."
+    },
+    {
+      "file": "content/projects/frameworks/a2a-protocol.md",
+      "reason": "Removed the unsupported BenchClaw v1.0 claim (no URL or source) and refreshed star count."
+    },
+    {
+      "file": "content/projects/foundation-models/olmicro.md",
+      "reason": "Replaced MLQ.ai AI-newsroom article with Unite.AI's editor-reviewed report confirming the five model sizes, 1,707 checkpoints and 56.5 OlmoBaseEval result."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 entries in this slice. Every cited URL resolved directly or through the page reader (three sites block curl with 403/402/419). Kept substantive sources: InfoWorld for Symphony and A2A, Crio.Do hands-on benchmark for Chonkie, Geekflare hands-on test for Hindsight, 80aj code/paper analysis for SAG, Curious Refuge tested review for LTX-2, CodeWithMarish tested v2 guide for the MCP TypeScript SDK, arXiv:2507.08505 for mllm, DataMeister analysis for TRELLIS.2, ReviewRamble docs-based review for SIE, HoneyHive explainer for BigCodeBench, Dirty Static profile for Zword and AI Demos test report for Supermemory. GitHub metadata matched or drifted only marginally. Weak-source patterns: AI-generated tool/repo directories (dosa.dev, heatdrop, Hokai, Devtoolwatch, Bright Coding), vendor-owned reviews (VantaSoft, Pulse), a docs-only PromptQuorum page, a dead Neomanex page, a secondary blog for Keras, a commercial TRELLIS.2 provider, and an unsourced note claim."
+}

@@ -28,7 +28,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against 'Scaling Laws for Forgetting during Finetuning with Pretraining Data Injection' (https://proceedings.mlr.press/v267/bethune25a.html) and ACL 2024 work on general-capability mixing (https://aclanthology.org/2024.emnlp-main.429/). Both confirm mixing general data mitigates forgetting; status community-reported (no hands-on test)."
+enrichment_notes: "Reviewed 2026-12-26. Béthune et al. 2025 (https://proceedings.mlr.press/v267/bethune25a.html): injecting 1% pretraining data into the fine-tuning mixture prevents forgetting; Kotha and Liang 2026 (https://arxiv.org/abs/2603.04964): generic replay mitigates forgetting and improves target tasks. Status community-reported; no hands-on test."
 ---
 
 ## What & Why

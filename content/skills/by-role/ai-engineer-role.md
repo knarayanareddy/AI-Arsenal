@@ -14,7 +14,7 @@ added_date: '2026-07-06'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
-enrichment_notes: "Reviewed 2026-12-26. Official: RAG paper arXiv:2005.11401 (https://arxiv.org/abs/2005.11401). Independent: RAG survey arXiv:2312.10997 (https://arxiv.org/abs/2312.10997) and Hamel Husain evals guide (https://hamel.dev/blog/posts/evals/). Role routing to RAG, agents, evals and observability checked; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Primary: RAG paper arXiv:2005.11401 (https://arxiv.org/abs/2005.11401). Independent: RAG survey arXiv:2312.10997 (https://arxiv.org/abs/2312.10997) and Hamel Husain evals guide (https://hamel.dev/blog/posts/evals/). Role routing to RAG, agents, evals and observability checked; no hands-on test."
 enrichment_status: reviewed
 ---
 

@@ -68,11 +68,11 @@ If you are choosing between building a vector index and giving an agent direct s
 
 ## Limitations & Critiques
 
-An arXiv preprint without peer review or independent reproduction at `last_reviewed: 2026-07-08`. DCI's costs are real and the approach inherits them: per-query latency scales with corpus scanning rather than index lookup, and shell-command action spaces raise sandboxing requirements when the corpus lives near anything sensitive. Results are on text corpora; how far the trained behaviors transfer across corpus formats and domains is untested here.
+An arXiv preprint without peer review or independent reproduction as of 2026-12-26. DCI's costs are real and the approach inherits them: per-query latency scales with corpus scanning rather than index lookup, and shell-command action spaces raise sandboxing requirements when the corpus lives near anything sensitive. Results are on text corpora; how far the trained behaviors transfer across corpus formats and domains is untested here.
 
 ## Reproductions & Follow-up Work
 
-Official code is released (alirezasalemi7/grepseek; a small academic repo, 47 stars as of 2026-07-08 — code-available, not community-validated). No independent reproductions identified as of `last_reviewed: 2026-07-08`; the paper drew significant attention on Hugging Face Papers (116 upvotes), so follow-up work is likely — revisit at next review.
+Official code is released (alirezasalemi7/grepseek; a small academic repo, 69 stars as of 2026-12-26 — code-available, not community-validated). No independent reproductions identified as of 2026-12-26; the paper drew attention on Hugging Face Papers (114 upvotes), so follow-up work is likely — revisit at next review.
 
 ## Relation to the Arsenal
 

@@ -173,6 +173,10 @@ Guardrails composition interacts with [Choosing an Agent Framework](../model-sel
 - [Guardrails AI](../../tools/evaluation-and-observability/guardrails-ai.md)
 - [NeMo Guardrails](../../tools/evaluation-and-observability/nemo-guardrails.md)
 - [Rebuff](../../tools/evaluation-and-observability/rebuff.md)
+- [OWASP GenAI Security Project — LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [NVIDIA NeMo Guardrails documentation](https://docs.nvidia.com/nemo/guardrails/latest/index.html)
+- [Guardrails AI repository](https://github.com/guardrails-ai/guardrails)
+- [Rebuff repository](https://github.com/protectai/rebuff)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

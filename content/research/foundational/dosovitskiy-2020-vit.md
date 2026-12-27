@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 74882
 
 tldr: "Splits an image into fixed patches, embeds them like tokens, and feeds them to a plain Transformer encoder -- shows that with enough pretraining data a convolution-free model matches or beats CNNs on image classification"
 key_contribution: "Demonstrated that a standard Transformer applied directly to sequences of image patches (the Vision Transformer, ViT), with minimal image-specific inductive bias, matches or exceeds state-of-the-art CNNs when pretrained on large datasets, establishing the Transformer as a general architecture across modalities"
@@ -36,7 +36,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2010.11929 and official Google code; independent OpenAlex record confirms 74846 citing works (https://openalex.org/W3094502228). Patch-based ViT claims match the paper."
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2010.11929 and official Google code; independent OpenAlex record confirms 74882 citing works (https://openalex.org/W3094502228). Patch-based ViT claims match the paper."
 ---
 
 ## Overview

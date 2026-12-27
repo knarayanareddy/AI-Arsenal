@@ -40,7 +40,7 @@ alternatives: [terminal-bench, inspect-evals, agentcompass]
 integrates_with: [terminal-bench, swe-bench-pro-os]
 corresponding_tool_entry: null
 enrichment_status: 'reviewed'
-enrichment_notes: "Reviewed 2026-12-26. Official: laude-institute/harbor README and harborframework.com/docs; Apache-2.0 container harness, Terminal-Bench 2.0 role and agent/sandbox adapters confirmed (8.4k stars, push 2026-12-25). Independent: tomrochette review (https://www.tomrochette.com/agents/evaluation-review/harbor) confirms neutral runner and limits. No benchmark run."
+enrichment_notes: "Reviewed 2026-12-26. Official: repo README and harborframework.com/docs; Apache-2.0, Terminal-Bench 2.0 role and agent/sandbox adapters confirmed (8.4k stars, push 2026-12-25). Independent: Robin Moffatt hands-on (https://rmoff.net/2026/04/09/kicking-the-tyres-on-harbor-for-agent-evals) confirms multi-agent/multi-model tasks and notes prompt/skill limits. No benchmark run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

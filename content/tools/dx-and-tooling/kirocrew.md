@@ -103,4 +103,4 @@ Snapshot the workspace between runs and treat the snapshot as an artefact you ca
 
 ## Buzz & Reception
 
-No independent usage report is recorded for this entry; it is an alpha project whose visibility comes from repository activity rather than from published deployments. The question worth answering is whether persistence genuinely reduces cost on your repository or merely accumulates state.
+Independent review: [Rank Agents](https://rankagents.app/blog/kiro-crew-review) reads the code and covers KiroCrew's self-hosted agent layer, memory, schedules, parallel workers and telemetry. The question worth answering is whether persistence genuinely reduces cost on your repository or merely accumulates state.

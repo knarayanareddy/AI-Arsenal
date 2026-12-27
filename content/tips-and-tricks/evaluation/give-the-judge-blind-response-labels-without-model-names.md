@@ -31,7 +31,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked Zheng et al. MT-Bench judge paper (arXiv:2306.05685) on 2026-12-26: self-enhancement, model-name, position and verbosity biases. Independent ACL 2025 survey Judging the Judges (https://aclanthology.org/2025.ijcnlp-long.18/) confirms judge bias. No judge run."
+enrichment_notes: "Checked Zheng et al. MT-Bench judge paper (arXiv:2306.05685) on 2026-12-26: self-enhancement, model-name, position and verbosity biases. Independent IJCNLP-AACL 2025 study Judging the Judges (https://aclanthology.org/2025.ijcnlp-long.18/) finds position bias varies across 15 LLM judges and tasks. No judge run."
 ---
 
 ## What & Why

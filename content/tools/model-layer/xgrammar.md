@@ -52,7 +52,7 @@ avoid_when:
   - "Your target inference engine or hardware is unsupported; check the engine integration and installation docs before committing."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: xgrammar.mlc.ai docs (v0.2.9), GitHub repo/LICENSE, ungh.cc stats (2,066 stars, push 2026-12-17). Independent: Dreaming Press comparison (https://www.dreaming.press/posts/outlines-vs-xgrammar-vs-llguidance.html) and SqueezeBits benchmark cover XGrammar masking and throughput. No build or decode test."
+enrichment_notes: "Reviewed 2026-12-26. Official: xgrammar.mlc.ai docs (v0.2.9), GitHub repo/LICENSE, stats (2,066 stars, push 2026-12-17). Independent: SqueezeBits benchmark (https://blog.squeezebits.com/guided-decoding-performance-vllm-sglang) and Enver Cetin's JSON-schema test (https://envercetin.de/writing/vllm-json-schema-xgrammar-llguidance). No build or decode test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -117,7 +117,7 @@ XGrammar is a low-level library, not a complete structured-output product: you n
 
 ## Buzz & Reception
 
-The GitHub repository showed 2,066 stars, Apache-2.0 licensing, and a last push on 2026-12-17 via ungh.cc on 2026-12-26, and the docs show version 0.2.9. No independent benchmark or decode test was verified for this entry.
+The GitHub repository showed 2,066 stars, Apache-2.0 licensing, and a last push on 2026-12-17 via ungh.cc on 2026-12-26, and the docs show version 0.2.9. SqueezeBits benchmarked XGrammar against LLGuidance on vLLM and SGLang, and Enver Cetin tested JSON Schema compatibility; no build or decode test was run for this entry.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

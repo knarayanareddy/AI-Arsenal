@@ -72,7 +72,7 @@ The kaushikb11/awesome-llm-agents repository acts as a specialized technical reg
 
 ## Getting Started
 
-awesome-llm-agents is developed at https://github.com/kaushikb11/awesome-llm-agents. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+awesome-llm-agents is developed at https://github.com/kaushikb11/awesome-llm-agents No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -110,8 +110,9 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 ## Resources
 
 - [awesome-llm-agents](https://github.com/kaushikb11/awesome-llm-agents)
+- [Noureddine Ramdi overview](https://ramdi.fr/github-stars/mapping-the-llm-agent-landscape-with-the-awesome-llm-agents-curated-catalog)
 
 
 ## Buzz & Reception
 
-awesome-llm-agents has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-22 and last reviewed 2026-11-22; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Noureddine Ramdi's 2026 overview describes the repository as a categorized index of open-source LLM agent frameworks rather than a runnable framework, and confirms the weekly metrics and CC0 licence ([Noureddine Ramdi](https://ramdi.fr/github-stars/mapping-the-llm-agent-landscape-with-the-awesome-llm-agents-curated-catalog)).

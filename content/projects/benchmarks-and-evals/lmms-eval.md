@@ -67,7 +67,7 @@ best_for:
 avoid_if:
   - You need a single production-quality signal that is independent of prompt, task, contamination, and metric choices.
   - You cannot reproduce model weights, dataset access, preprocessing, or evaluator configuration.
-enrichment_notes: "Reviewed 2026-12-26. Official: EvolvingLMMs-Lab/lmms-eval README; MIT multimodal harness, 100+ tasks, 30+ model families, confidence intervals and paired tests confirmed. Independent: AIToolMaps overview (https://aitoolmaps.com/open-source/evolvinglmms-lab-lmms-eval) confirms features and scope. No benchmark run."
+enrichment_notes: "Reviewed 2026-12-26. Official: EvolvingLMMs-Lab/lmms-eval README; MIT pipeline code with Apache-2.0 tasks/models, 100+ tasks, 30+ model families, confidence intervals and paired tests. Independent: LREC 2026 Basque MLLM study (https://aclanthology.org/2026.lrec-1.721/) ran evaluations with lmms-eval and extended it. No benchmark run."
 ---
 
 ## Overview

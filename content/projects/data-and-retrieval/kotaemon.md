@@ -40,7 +40,7 @@ alternatives: [onyx, anything-llm, ragflow]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against Cinnamon/kotaemon README, docs and metadata (25,978 stars; push 2026-07-14). Independent: brethof.ai hands-on review https://brethof.ai/reviews/kotaemon and bestin-it benchmark; no hands-on run by Arsenal."
+enrichment_notes: "Reviewed 2026-12-26 against Cinnamon/kotaemon README, docs and metadata (25,978 stars; push 2026-07-14). Independent: brethof.ai hands-on Docker review of 0.12.0 (https://brethof.ai/reviews/kotaemon) reports slow upkeep, a broken PDF preview and Google-bound relevance scoring; no hands-on run by Arsenal."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

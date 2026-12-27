@@ -18,7 +18,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 8676
+citation_count_approx: 8684
 
 tldr: "The FAISS paper — GPU-accelerated similarity search with product quantization that made billion-vector nearest-neighbor search practical, underpinning large-scale retrieval and vector-store backends"
 key_contribution: "GPU-optimized k-selection and inverted-file + product-quantization (IVF-PQ) indexes that compress vectors and search them at scale, trading a controllable amount of recall for order-of-magnitude memory and speed gains"
@@ -34,7 +34,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:1702.08734 (paper); title and abstract match. Independent: OpenAlex W2593864460 (https://openalex.org/W2593864460) records 8,676 citations and matching title. Foundational status and reproduction retained."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:1702.08734 (paper); title and abstract match. Independent: OpenAlex W2593864460 (https://openalex.org/W2593864460) records 8,684 citations and matching title. Foundational status and reproduction retained."
 ---
 
 ## Overview

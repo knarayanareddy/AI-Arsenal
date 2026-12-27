@@ -40,7 +40,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26 against official repo/site, arXiv 2611.23226 and independent 9to5Mac report (https://9to5mac.com/2026/12/08/apples-experimental-ai-model-lets-users-interact-with-video-as-it-is-generated), confirming FastFrames-S 1.3B and L 14B at interactive latency under a research licence. No hands-on run.'
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/site, arXiv 2611.23226 and independent 9to5Mac (https://9to5mac.com/2026/12/08/apples-experimental-ai-model-lets-users-interact-with-video-as-it-is-generated); FastFrames-S 1.3B and L 14B at interactive latency confirmed. Code uses Apple Sample Code License (CC BY-NC-SA 4.0 for LingBot). No hands-on run.'
 added_date: "2026-12-26"
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

@@ -26,7 +26,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic context-engineering post (tool-result clearing). Independent: Pydantic tool-output-limits docs https://pydantic.dev/docs/ai/harness/tool-output-limits confirm Truncate/Spill/Summarize modes and handles for full payloads. Sizing pattern; no hands-on agent test."
+enrichment_notes: "Reviewed 2026-12-26. Anthropic context-engineering post names tool-result clearing. Independent: 'Where the Tokens Go' (https://aclanthology.org/2026.realm-1.24.pdf) found a 600-char cap collapsed success; keep a retrievable full artifact. Pydantic AI Harness docs (https://pydantic.dev/docs/ai/harness/tool-output-limits) implement Truncate/Spill/Summarize. No hands-on test."
 ---
 
 ## What & Why

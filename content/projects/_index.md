@@ -6,13 +6,13 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [agent systems](./agent-systems/) | 125 entries | 2026-12-26 |
-| [benchmarks and evals](./benchmarks-and-evals/) | 50 entries | 2026-12-26 |
-| [data and retrieval](./data-and-retrieval/) | 115 entries | 2026-12-26 |
-| [foundation models](./foundation-models/) | 110 entries | 2026-12-26 |
-| [frameworks](./frameworks/) | 156 entries | 2026-12-26 |
-| [inference engines](./inference-engines/) | 82 entries | 2026-12-26 |
-| [training and alignment](./training-and-alignment/) | 33 entries | 2026-12-26 |
+| [agent systems](./agent-systems/) | 125 entries | 2026-12-27 |
+| [benchmarks and evals](./benchmarks-and-evals/) | 50 entries | 2026-12-27 |
+| [data and retrieval](./data-and-retrieval/) | 115 entries | 2026-12-27 |
+| [foundation models](./foundation-models/) | 110 entries | 2026-12-27 |
+| [frameworks](./frameworks/) | 156 entries | 2026-12-27 |
+| [inference engines](./inference-engines/) | 82 entries | 2026-12-27 |
+| [training and alignment](./training-and-alignment/) | 33 entries | 2026-12-27 |
 
 ## Recently Added
 
@@ -415,7 +415,7 @@
 - [Mistral Vibe](./agent-systems/mistral-vibe.md) — Mistral's open-source terminal coding agent with subagent delegation, a trust-folder model and MCP support
 - [Mistral 5 NemoChonk Preview](./foundation-models/mistral5-nemochonk.md) — Mistral's preview vLLM fork and weights for Mistral 5 Nano (95B-A7B) and Flash (422B-A24B) with 1M-token context
 - [mlx](./frameworks/ml-explore-mlx.md) — MIT-licensed array framework with a NumPy-like API and lazy evaluation built on Apple silicon's unified memory
-- [ml-intern](./agent-systems/ml-intern.md) — Retired Hugging Face agent that researched, wrote and shipped ML code, now archived with its CLI and hosted app shut down
+- [ml-intern](./agent-systems/ml-intern.md) — Retired Hugging Face agent that researched, wrote and shipped ML code, now archived and moved to the HuggingChat repo
 - [MLC LLM](./inference-engines/mlc-llm.md) — ML-compilation deployment engine: one model definition compiled to Metal, Vulkan, CUDA, ROCm, WebGPU, OpenCL and WASM for phones, browsers and desktops
 - [MLE-bench](./benchmarks-and-evals/mle-bench.md) — Benchmark for machine-learning engineering agents built from 75 Kaggle competitions, with automated grading and medal-based scoring
 - [mllm](./inference-engines/mllm.md) — C++ multimodal LLM runtime for mobile and edge devices with vision and inference benchmarks

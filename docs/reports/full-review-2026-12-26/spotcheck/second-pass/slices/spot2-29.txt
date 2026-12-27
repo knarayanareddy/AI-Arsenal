@@ -1,0 +1,26 @@
+# spot2-29 (tips-and-tricks, 25 files)
+content/tips-and-tricks/agents-and-orchestration/budget-context-before-adding-tools.md
+content/tips-and-tricks/agents-and-orchestration/summarize-long-running-agent-state.md
+content/tips-and-tricks/agents-and-orchestration/verify-tool-side-effects-instead-of-trusting-the-response.md
+content/tips-and-tricks/cost-and-performance/batch-embedding-requests-during-ingestion.md
+content/tips-and-tricks/cost-and-performance/wrap-model-streams-with-client-disconnect-abort.md
+content/tips-and-tricks/debugging-and-observability/correlate-llm-traces-with-request-ids.md
+content/tips-and-tricks/debugging-and-observability/log-cache-lookup-score-and-outcome.md
+content/tips-and-tricks/debugging-and-observability/trace-tool-inputs-and-outputs.md
+content/tips-and-tricks/debugging-and-observability/version-the-judge-prompt-and-rubric-in-scores.md
+content/tips-and-tricks/evaluation/check-eval-splits-for-duplicates-and-overlap-before-reporting-scores.md
+content/tips-and-tricks/evaluation/evaluate-the-end-to-end-task-not-only-components.md
+content/tips-and-tricks/evaluation/validate-eval-tasks-with-empty-and-reference-patches.md
+content/tips-and-tricks/fine-tuning/deduplicate-training-data-before-fine-tuning.md
+content/tips-and-tricks/fine-tuning/evaluate-checkpoints-on-task-metrics-not-loss.md
+content/tips-and-tricks/inference-and-serving/benchmark-with-production-shaped-inputs.md
+content/tips-and-tricks/inference-and-serving/constrain-json-with-guided-decoding.md
+content/tips-and-tricks/inference-and-serving/enable-sse-keep-alive-for-idle-streams.md
+content/tips-and-tricks/inference-and-serving/track-queue-depth-and-ttft-metrics.md
+content/tips-and-tricks/inference-and-serving/warm-up-model-servers-before-routing-traffic.md
+content/tips-and-tricks/prompting/ask-the-model-to-critique-and-rewrite-your-prompt.md
+content/tips-and-tricks/prompting/use-three-to-five-diverse-few-shot-examples.md
+content/tips-and-tricks/prompting/write-prompt-templates-that-do-not-crash-on-json-braces.md
+content/tips-and-tricks/rag-and-retrieval/apply-embedding-model-query-and-passage-prefixes.md
+content/tips-and-tricks/rag-and-retrieval/use-late-chunking-with-long-context-embedding-models.md
+content/tips-and-tricks/rag-and-retrieval/use-sentence-windows-for-dense-manuals.md

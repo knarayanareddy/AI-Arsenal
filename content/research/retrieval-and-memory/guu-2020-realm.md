@@ -37,7 +37,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2002.08909 (ICML 2020); title and abstract match. Independent: OpenAlex W3007672467 (https://openalex.org/W3007672467) records 1,776 citations and matching title. Superseded and code-available statuses retained; no maintainer run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2002.08909 (ICML 2020); title and abstract match. Independent: OpenAlex W3007672467 (https://openalex.org/W3007672467) records 1,777 citations and matching title. Superseded and code-available statuses retained; no maintainer run."
 ---
 
 ## Overview

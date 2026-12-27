@@ -32,7 +32,7 @@ added_date: "2026-07-09"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked OWASP LLM01 (https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and arXiv:2506.08837 on prompt-injection defenses; confirm untrusted model code needs isolation, no ambient secrets, and egress deny. Community-reported limitation confirmed; no named incident."
+enrichment_notes: "Reviewed 2026-12-26. Checked OWASP LLM01 (https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and arXiv:2506.08837 (https://arxiv.org/abs/2506.08837) on prompt-injection defenses; support sandboxing untrusted tool/code execution with least privilege and restricted network access. Community-reported limitation confirmed; no named incident."
 ---
 
 ## What & Why

@@ -1,0 +1,68 @@
+{
+  "slice": "25",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/research/agents-and-reasoning/ugare-2026-agentic-code-reasoning.md",
+      "reason": "Replaced the Hugging Face Papers mirror with the verified OpenAlex record W7133327998 (11 citations) in the note and Resources."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/wang-2022-self-consistency.md",
+      "reason": "Refreshed the OpenAlex citation count from 11,212 to 11,222 in the note and citation_count_approx; clarified that no official code repository exists."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/wang-2026-oi-mas-routing.md",
+      "reason": "Replaced the Hugging Face Papers mirror with the verified OpenAlex record W7119829995 (13 citations) in the note and Resources."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/wang-2026-specification-satisficing.md",
+      "reason": "Replaced the ArXivSignals summary with the verified OpenAlex record W7226037334 (3 citations); replaced the dead huggingface.co/papers/2611.16289 link with OpenAlex."
+    },
+    {
+      "file": "content/research/architectures/radford-2021-clip.md",
+      "reason": "Replaced the Hugging Face Papers mirror with the verified OpenAlex record W3135367836 (69,803 citations), refreshed citation_count_approx, and updated the stale 2026-07-08 review footer."
+    },
+    {
+      "file": "content/research/architectures/rombach-2022-ldm.md",
+      "reason": "Replaced the Hugging Face Papers mirror with the verified OpenAlex record W4312933868 (40,880 citations) and refreshed citation_count_approx."
+    },
+    {
+      "file": "content/research/foundational/hoffmann-2022-chinchilla.md",
+      "reason": "Refreshed the OpenAlex count from 8,327 to 8,333 in the note and citation_count_approx, and updated the stale 2026-07-08 review footer."
+    },
+    {
+      "file": "content/research/foundational/kaplan-2020-scaling-laws.md",
+      "reason": "Refreshed the OpenAlex count from 14,502 to 14,511 in the note and citation_count_approx, and updated the stale 2026-07-08 review footer."
+    },
+    {
+      "file": "content/research/foundational/liu-2019-roberta.md",
+      "reason": "Refreshed the OpenAlex count from 44,728 to 44,740 in the note and citation_count_approx (was 0)."
+    },
+    {
+      "file": "content/research/must-read-papers.md",
+      "reason": "Replaced the Hugging Face Papers reference with OpenAlex W2626778328 for the canonical Transformer entry; verified all listed local entries exist and match the paper years shown."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/salemi-2026-grepseek.md",
+      "reason": "Updated stale 2026-07-08 body dates and time-sensitive figures to 2026-12-26 values: 69 GitHub stars and 114 Hugging Face Papers upvotes."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/sulpovar-2026-contextnest.md",
+      "reason": "Replaced the dead github.com/ContextNest/contextnest.git URL and unverified pip/contextnest commands with the official PromptOwl/ContextNest repository and verified npm/ctx commands; added code_url, set has_code true and reproduction_status code-available, added the official repo to Resources, and refreshed OpenAlex citations to 9."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/xiang-2026-graphrag-bench.md",
+      "reason": "Refreshed the OpenAlex citation count from 184 to 185."
+    },
+    {
+      "file": "content/research/training-and-alignment/wei-2021-flan.md",
+      "reason": "Removed the Hugging Face Papers mirror from the independent-evidence note; the OpenAlex record (6,338 citations) matches."
+    },
+    {
+      "file": "content/research/training-and-alignment/yang-2024-qwen25-math.md",
+      "reason": "Removed the same-vendor Qwen3 Technical Report from the independent-evidence note, refreshed the OpenAlex count from 1,529 to 1,530 in the note and citation_count_approx, and relabeled the vendor follow-up resource as not an independent reproduction."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 research entries against arXiv metadata/abstracts, live source URLs, official code links, and current OpenAlex records. All arXiv IDs, titles, authors, years, and key results in the entries match the arXiv API records. Fixed 15 files: replaced Hugging Face Papers mirrors and an ArXivSignals summary with OpenAlex records, removed a dead HF link and a dead ContextNest repo/install snippet, refreshed stale OpenAlex citation counts and 2026-07-08 footers, and corrected stale grepseek figures. All original cited URLs returned 200 except the dead ContextNest repo and HF link (both fixed) and the CVPR open-access page (403 to bots); all new URLs are live. Slice checker: 0 failing; schema, structure, and taxonomy validators pass; no follow-up entries."
+}

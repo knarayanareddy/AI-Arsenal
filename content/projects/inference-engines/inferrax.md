@@ -62,7 +62,7 @@ status: active
 enrichment_status: reviewed
 last_reviewed: '2026-12-26'
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official repo/BENCHMARKS and CuriousLM review (https://curiouslm.com/blog/inferrax-mistral-5-95b-mac-23gb-memory-rust-metal-engine). Confirms MIT Rust/Metal engine, 95B MoE in ~23 GiB on M5 Max and early M1/M2 reports of slower or stalled runs. No Apple Silicon run."
+enrichment_notes: "Reviewed 2026-12-26. Official repo/BENCHMARKS and CuriousLM report (https://curiouslm.com/blog/inferrax-mistral-5-95b-mac-23gb-memory-rust-metal-engine), which relays the author's 95B MoE ~23 GiB M5 Max result and early M1/M2 reports of slow or stalled runs; it did not run Inferrax. No Apple Silicon run."
 ---
 
 ## Overview

@@ -56,7 +56,7 @@ avoid_when:
   - You only need prompt versioning and a playground, because a lighter prompt tool avoids the event-volume pricing model.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: honeyhive.ai/pricing, docs.honeyhive.ai and homepage; free 10k events/mo, 5 users, 30-day retention; Enterprise self-hosted/hybrid; OTel and Python/TypeScript SDKs. Independent AI Industry Reviews: https://ai-industry-reviews.com/reviews/honeyhive — scores 8.3/10. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: honeyhive.ai/pricing, docs and homepage; free 10,000 events/mo, 5 users, 30-day retention; Enterprise self-hosted/hybrid. Independent: StartupsAcquired deal brief (https://www.startupsacquired.com/deals/elastic-acquires-honeyhive) confirms the 2026-11-19 agreement to join Elastic, undisclosed terms and continued support. No hands-on test.'
 corresponding_project_entry: null
 ---
 
@@ -123,4 +123,4 @@ The core platform is proprietary, so self-hosting requires an Enterprise agreeme
 
 ## Buzz & Reception
 
-The public case material on HoneyHive's pricing page names Commonwealth Bank as a production user serving millions of retail consumers. That is vendor-published evidence, not an independent benchmark; no third-party review was fetched for this draft on 2026-12-26.
+HoneyHive announced on 2026-11-19 that it has agreed to join Elastic; the deal had not closed at the announcement, and price and closing date were not disclosed. [StartupsAcquired's deal brief](https://www.startupsacquired.com/deals/elastic-acquires-honeyhive) reports that existing customers will keep being supported while the products are combined. HoneyHive's pricing page names Commonwealth Bank as a production user, which is vendor-published evidence.

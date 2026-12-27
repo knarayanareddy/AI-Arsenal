@@ -47,7 +47,7 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official AWS Bedrock docs checked: managed multi-provider model service with IAM/VPC controls, Agents, Guardrails and usage-based pricing. Independent: TrueFoundry (2026-12-14) https://www.truefoundry.com/blog/our-honest-review-of-amazon-bedrock-2026-edition reports strengths plus throttling, quota and cost limits. Competitor author; pricing may be dated."
+enrichment_notes: "Reviewed 2026-12-26. Official AWS Bedrock docs checked: managed multi-provider model service with IAM/VPC controls, Agents, Guardrails and usage-based pricing. Independent: Mechanical Rock load test of a Bedrock app (2026-12-02; https://www.mechanicalrock.io/blog/load-testing-an-ai-app-on-amazon-bedrock) documents throttling and quota lessons under load. No hands-on run."
 ---
 
 > **TL;DR:** AWS Bedrock, for the deployment job. Read Strengths and Limitations together: this entry states what it claims to do, and what adopting it would commit you to operating.

@@ -51,7 +51,7 @@ avoid_when:
   - Your workload is text-only LLM API routing or prompt governance, where a general model gateway is a better fit than a media inference platform.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: fal.ai/pricing and docs.fal.ai. Independent: HostFleet Fal review (https://www.hostfleet.net/fal-for-ai-inference-apis-and-jobs) confirms serverless queue/scaling controls but premium warm-GPU economics for custom deployments. 1,000+ media models; H100 from $2.49/hr. No hands-on generation test."
+enrichment_notes: "Reviewed 2026-12-26. Official: fal.ai/pricing and docs.fal.ai. Independent: Contrary Research Fal report (2026-09-22; https://research.contrary.com/report/fal-ai) covers model APIs, serverless queue and compute. 1,000+ media models; H100 list $4.50/hr (from $2.49/hr). No hands-on generation test."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -131,4 +131,4 @@ The same model can be called with `curl` against `https://queue.fal.run/fal-ai/n
 
 ## Buzz & Reception
 
-fal's pricing page states that more than 2.5 million developers and companies use the platform; HostFleet's independent review confirms serverless controls but premium warm-GPU costs. No hands-on test was run here.
+fal's pricing page states that more than 2.5 million developers and companies use the platform; Contrary Research's report covers its model APIs, serverless queue and compute business. No hands-on test was run here.

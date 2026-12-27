@@ -27,7 +27,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: Ragas Faithfulness docs require retrieved contexts alongside answers; Langfuse best-practices guide says to trace retrieval spans and inputs. Logging chunk IDs or content per answer confirmed; no benchmark run. https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/faithfulness https://langfuse.com/docs/observability/best-practices"
+enrichment_notes: "Reviewed 2026-12-26. Ragas Faithfulness requires retrieved_contexts beside each response (https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/faithfulness); Langfuse best practices recommend recording retrieval metadata like source and chunk count (https://langfuse.com/docs/observability/best-practices). Supports logging context per answer; no benchmark."
 ---
 
 ## What & Why

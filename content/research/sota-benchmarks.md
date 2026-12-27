@@ -14,7 +14,7 @@ last_reviewed: '2026-12-26'
 added_by: maintainer
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: benchmark links checked against Stanford HELM (https://crfm.stanford.edu/helm/), LiveBench (https://livebench.ai/) and Artificial Analysis (https://artificialanalysis.ai/); confirmed the page links live leaderboards and states their limits."
+enrichment_notes: "Reviewed 2026-12-26: replaced defunct Papers with Code links with the MMLU paper (https://arxiv.org/abs/2009.03300) and official MATH repo (https://github.com/hendrycks/math). Confirmed the page's benchmark links are live, checked limits wording, and cross-checked with Artificial Analysis (https://artificialanalysis.ai/)."
 ---
 
 ## Overview
@@ -29,12 +29,12 @@ SOTA numbers age quickly. Linking to live benchmark sources is more trustworthy 
 
 | Benchmark | What It Tests | Link to Leaderboard / Reference |
 |---|---|---|
-| MMLU | Broad academic knowledge | [Papers with Code MMLU](https://paperswithcode.com/sota/multi-task-language-understanding-on-mmlu) |
+| MMLU | Broad academic knowledge | [MMLU paper](https://arxiv.org/abs/2009.03300) |
 | HumanEval | Python code generation | [OpenAI HumanEval](https://github.com/openai/human-eval) |
 | SWE-Bench | Real GitHub issue resolution | [SWE-bench](https://www.swebench.com/) |
 | GAIA | General AI assistant tasks | [GAIA benchmark](https://huggingface.co/gaia-benchmark) |
 | LiveBench | Contamination-resistant live model evals | [LiveBench](https://livebench.ai/) |
-| MATH | Competition-style math reasoning | [Papers with Code MATH](https://paperswithcode.com/dataset/math) |
+| MATH | Competition-style math reasoning | [MATH dataset](https://github.com/hendrycks/math) |
 | GPQA | Graduate-level science Q&A | [GPQA paper](https://arxiv.org/abs/2311.12022) |
 | BigBenchHard | Hard BIG-bench tasks | [BIG-bench Hard](https://github.com/suzgunmirac/BIG-Bench-Hard) |
 | MT-Bench | Chatbot multi-turn judging | [FastChat / MT-Bench](https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge) |

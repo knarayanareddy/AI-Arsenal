@@ -113,4 +113,4 @@ gBench is the open-model serving-and-capability harness alongside [Inspect Evals
 - [gBench Golden Set](https://github.com/google-deepmind/gbench/blob/main/docs/golden-set.md)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

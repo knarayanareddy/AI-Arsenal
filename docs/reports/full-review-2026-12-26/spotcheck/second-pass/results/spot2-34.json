@@ -1,0 +1,60 @@
+{
+  "slice": "34",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/sandbox-code-execution-tools.md",
+      "reason": "Replaced unlinked OWASP AI Agent Security guidance with the OWASP AI Agent Security Cheat Sheet URL and tightened the note to the controls it and LLM01 actually state (least-privilege sandboxes, quotas/timeouts, egress policy)."
+    },
+    {
+      "file": "content/tips-and-tricks/cost-and-performance/set-token-budgets-per-feature.md",
+      "reason": "Removed the overstated OpenAI cost-optimization guide claim (it does not cover per-feature attribution or budgets); cited FinOps Foundation for feature/use-case allocation with tags and Langfuse for per-tag spend and threshold alerts."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/track-refusal-rates-as-a-regression-signal.md",
+      "reason": "Removed the unverified Langfuse claim; tied the note to what OR-Bench (ICML 2025 over-refusal benchmark) actually documents about refusals on benign prompts."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/slice-eval-metrics-by-input-segment.md",
+      "reason": "Replaced Google's Rules of ML (does not cover metric slicing) with Slice Finder (ICDE 2019, https://ieeexplore.ieee.org/abstract/document/8731353), which directly supports slicing to expose poor-performing subsets."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/validate-llm-judges-against-human-labels.md",
+      "reason": "Corrected the 'Judging the Judges' description: it studies position bias across 15 judges, not human-label agreement; MT-Bench/Chatbot Arena remains the human-agreement source."
+    },
+    {
+      "file": "content/tips-and-tricks/fine-tuning/enable-packing-with-flash-attention.md",
+      "reason": "Replaced vendor Unsloth docs labeled independent with the independent arXiv:2407.09105 paper on packing with Flash Attention and per-example masking."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/benchmark-with-real-context-lengths.md",
+      "reason": "Removed the vendor blog mislabeled independent, added the missing Databricks guide URL, and tightened both the note and Verification line to the sources' actual claims (characterize input/output lengths; Google Cloud KV-cache tests to 100k tokens)."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/start-with-a-smaller-quantized-model.md",
+      "reason": "Removed the Grootendorst overstatement (it covers quantization tradeoffs, not pipeline validation); cited Chikewa's tested GGUF guide and its recommendation to start with a small model, with quality still checked at target size."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/version-system-prompts-like-code.md",
+      "reason": "Replaced vendor Output.ai blog labeled independent with the independent SPEAR paper (arXiv:2508.05012) on versioned prompt artifacts, and tightened the LangSmith docs description to commits, diffs, tags, environments and rollback."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/add-hybrid-search-for-exact-terms.md",
+      "reason": "Tightened the BEIR claim: BEIR reports BM25 as a robust baseline and dense/sparse models often underperforming alone; Qdrant docs support dense+BM25 fusion and BM25 strength on identifier-heavy queries."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/rag-chunk-overlap-tuning.md",
+      "reason": "Removed the false claim that the Pinecone chunking guide covers overlap as a separate control; added the Pinecone URL for chunk-size testing and tightened the arXiv:2601.14123 findings (overlap no measurable benefit, higher indexing cost; sentence chunking most cost-effective)."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/store-parser-version-with-every-chunk.md",
+      "reason": "Replaced the Providia course-farm page labeled independent with BZ's independent RAG Engineering post on parser/chunker revision manifests and pipeline hashing."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/use-metadata-filters-before-similarity-search.md",
+      "reason": "Tightened the note to what the sources support: Qdrant's vector-search filtering guide says post-filtering can return fewer results than asked and recommends filtering during search; ACORN studies efficient vector plus structured-predicate search."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 tips entries against live sources. Fixed 13 notes/sources. Main weak patterns: vendor or course-farm pages labeled independent (Output.ai, Providia, Unsloth), claims attributed to pages that do not contain them (OpenAI cost guide, Google Rules of ML, Pinecone overlap coverage, BEIR hybrid claim), unlinked named sources (Databricks, OWASP agent guidance), and overstated source summaries (Grootendorst, Judging the Judges, OR-Bench/Langfuse, ACORN). All cited URLs resolve (HTTP 200); slice checker passes 24/24; schema, structure and taxonomy validators pass at 2,153 entries."
+}

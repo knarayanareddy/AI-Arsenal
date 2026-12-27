@@ -1,0 +1,40 @@
+{
+  "slice": "36",
+  "checked": 22,
+  "fixed": [
+    {
+      "file": "content/benchmarks/agents/core-bench.md",
+      "reason": "Tightened the CausaMind note: BI-2026-044 records grading errors and a dead-URL task, and says the fix is a maintainer-acknowledged successor (CORE-Bench v1.1), not independent confirmation that v1.1 fixed them."
+    },
+    {
+      "file": "content/benchmarks/code/autocodebench.md",
+      "reason": "Replaced CodeMySpec (vendor blog with product promotion) with Sublime Coding's independent analysis of AutoCodeBench-Lite and low-resource filter limits."
+    },
+    {
+      "file": "content/benchmarks/code/bigcodebench-eval.md",
+      "reason": "Replaced Evals Review (aggregator page with no independent review) with UKGovernmentBEIS Inspect Evals' independent implementation, which reports 1,140 tasks and a 55.4% gpt-4o-mini score vs 57.4% official."
+    },
+    {
+      "file": "content/benchmarks/code/swe-atlas.md",
+      "reason": "Corrected the Inductive ML note: the audit reports six reward-hacking paths in the v1.0 graders and says it did not re-audit v1.1; Scale credits the feedback with hardening the v1.1 environments."
+    },
+    {
+      "file": "content/benchmarks/code/swe-polybench.md",
+      "reason": "Replaced Retrivium's short SEO-style article (with GPU-hosting promotion) with Parsimony's independent SWE-PolyBench Verified audit; added the confirmed PR 40 sandbox internet-access finding to known issues."
+    },
+    {
+      "file": "content/benchmarks/evaluation-methods/eq-bench.md",
+      "reason": "Replaced BenchLM (explicitly a mirror of eqbench.com with no independent review) with the independent BenchLeader profile; updated the Resources link."
+    },
+    {
+      "file": "content/benchmarks/safety/privacy-lens.md",
+      "reason": "Updated the live OpenAlex citation count from 349 to 351."
+    },
+    {
+      "file": "content/benchmarks/safety/st-webagentbench.md",
+      "reason": "Updated the live OpenAlex citation count from 247 to 248."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 22 benchmark entries against official repos, papers, dataset cards and third-party sources. All 125 original URLs returned HTTP 200; all replacement URLs returned HTTP 200. Slice notes checker: 0 failing. validate-schema, validate-structure and validate-taxonomy pass at 2,153 entries. Weak-source patterns: vendor blogs and SEO articles labeled independent, mirror/aggregator pages labeled independent profiles, and notes overstating what audits verified. Benchmark Almanac profiles and OpenAlex records remain live and substantive; OpenAlex counts for PrivacyLens and ST-WebAgentBench had drifted and were refreshed. No entry needs a second pass."
+}

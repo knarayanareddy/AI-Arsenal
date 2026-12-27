@@ -39,7 +39,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [bigcodebench-eval, mceval, humaneval, livecodebench]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: autocodebench.github.io, Tencent-Hunyuan/AutoCodeBenchmark, Hugging Face dataset, arXiv:2508.09101 (3,920 problems, 20 languages; Lite 1,586). Independent: CodeMySpec explainer (https://codemyspec.com/blog/autocodebench-explained) confirms variants and scope. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: autocodebench.github.io, Tencent-Hunyuan/AutoCodeBenchmark, Hugging Face dataset, arXiv:2508.09101 (3,920 problems, 20 languages; Lite 1,586). Independent: Sublime Coding analysis (https://sublimecoding.com/blog/elixir-ai-codes-best) covers the Lite subset and filter limits. No hands-on run."
 tags: [evaluation, code-gen, benchmark]
 ---
 

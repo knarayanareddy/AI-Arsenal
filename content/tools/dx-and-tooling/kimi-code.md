@@ -49,7 +49,7 @@ avoid_when:
   - "You must keep all inference on your own hardware, since the Kimi Code service sends model calls to Moonshot's endpoints."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against kimi.com/code docs, membership docs and github.com/MoonshotAI/kimi-code. MIT repo; 8,495 stars; pushed 2026-12-26; Plus plan needed; K3.2 Flash 1M context. Independent: Neural Minute review (https://www.neuralminute.com/reviews/kimi-code) confirms $19 Plus, 1M context lock and Pro $39. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against kimi.com/code docs, membership docs and github.com/MoonshotAI/kimi-code. MIT repo; 8,495 stars; pushed 2026-12-26; Plus plan needed; K3.2 Flash has a 1M context and image/video input. Independent: Artificial Analysis (https://artificialanalysis.ai/articles/kimi-k3-2-flash) reports the 1M window and benchmark. No hands-on test."
 corresponding_project_entry: null
 ---
 
@@ -119,4 +119,4 @@ The membership is a subscription, not a free tier; the Go tier has no coding quo
 
 ## Buzz & Reception
 
-The Kimi Code CLI repository had 8,495 stars and a push on 2026-12-26 (ungh.cc snapshot). Docs present it as part of Kimi's paid membership; no independent third-party review was fetched for this draft on 2026-12-26.
+The Kimi Code CLI repository had 8,495 stars and a push on 2026-12-26 (ungh.cc snapshot). Docs present it as part of Kimi's paid membership. Artificial Analysis (2026-12-21) reported K3.2 Flash with a 1M-token window and image/video input; no hands-on test was run for this entry.

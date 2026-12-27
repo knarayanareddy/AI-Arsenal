@@ -34,7 +34,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2603.05399 (abstract, sections 3-7, discussion) and the RAND code repository (HTTP 200) on 2026-12-26. No hands-on run or independent reproduction checked. Independent: OpenAlex record https://openalex.org/W7134036278 lists 24 citations; title matched."
+enrichment_notes: "Reviewed 2026-12-26: verified against arXiv:2603.05399 (abstract, sections 3-7, discussion; Agents in the Wild workshop at ICLR 2026 acceptance comment) and the RAND code repository (HTTP 200). No hands-on run or independent reproduction checked. Independent: OpenAlex record https://openalex.org/W7134036278 lists 24 citations; title matched."
 ---
 
 ## Overview
@@ -68,11 +68,11 @@ If you build an LLM-judge pipeline for safety, persuasion, misuse or agentic eva
 
 ## Limitations & Critiques
 
-The paper calls its results preliminary and covers four judges on four benchmarks, so the reliability profile is a sample rather than a guarantee for untested model families, languages or domains. A perturbation harness can show that a judge is brittle, but it cannot supply human ground truth for open-ended outputs, and the checks inherit any weaknesses in the underlying benchmark labels or rubric. The conclusion does not crown a best judge; it argues for reliability-aware judge selection and reporting. The tested perturbations are also generated synthetically, so deployment distribution shifts that are not represented in the test families may still be missed. The harness reports per-task reliability rather than a single rank, so a team must still decide which perturbation failures should block a release in its own use case. No independent replication was identified as of 2026-12-26, and the arXiv record had no peer-reviewed venue.
+The paper calls its results preliminary and covers four judges on four benchmarks, so the reliability profile is a sample rather than a guarantee for untested model families, languages or domains. A perturbation harness can show that a judge is brittle, but it cannot supply human ground truth for open-ended outputs, and the checks inherit any weaknesses in the underlying benchmark labels or rubric. The conclusion does not crown a best judge; it argues for reliability-aware judge selection and reporting. The tested perturbations are also generated synthetically, so deployment distribution shifts that are not represented in the test families may still be missed. The harness reports per-task reliability rather than a single rank, so a team must still decide which perturbation failures should block a release in its own use case. No independent replication was identified as of 2026-12-26; the arXiv comment lists acceptance only at the Agents in the Wild workshop at ICLR 2026.
 
 ## Reproductions & Follow-up Work
 
-The official code is at [RANDCorporation/judge-reliability-harness](https://github.com/RANDCorporation/judge-reliability-harness) and returned HTTP 200 on 2026-12-26. No independent reproduction or follow-up publication was identified on that date. The paper is an arXiv preprint submitted 2026-03-05, so later peer review or a revised version may change the reported results.
+The official code is at [RANDCorporation/judge-reliability-harness](https://github.com/RANDCorporation/judge-reliability-harness) and returned HTTP 200 on 2026-12-26. No independent reproduction or follow-up publication was identified on that date. The paper was submitted to arXiv on 2026-03-05; the arXiv comment states acceptance at the Agents in the Wild workshop at ICLR 2026.
 
 ## Relation to the Arsenal
 

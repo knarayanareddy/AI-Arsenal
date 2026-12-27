@@ -50,7 +50,7 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against Continuum-AI-Corp/OrcaReplay README and metadata (1,249 stars; push 2026-10-01). Independent: AgentFilter review (https://agentfilter.com/agents/orcareplay); confirms local-proxy replay, fork/compare and CLI; no agent run."
+enrichment_notes: "Reviewed 2026-12-26 against Continuum-AI-Corp/OrcaReplay README and metadata (1,249 stars; push 2026-10-01). Independent: Jesam Kim technical analysis (https://jesamkim.github.io/ai-tech-blog/posts/2026-09-06-orcareplay-agent-record-replay); confirms local-proxy replay, fork/compare and CLI limits; no agent run."
 added_date: '2026-12-25'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

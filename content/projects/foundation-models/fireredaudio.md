@@ -40,7 +40,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card, arXiv 2608.24168 and independent AI All review (https://www.ai-all.info/en/ai-models/fireredaudio-firered), confirming 9B backbone, Audio Encoder and RedAE paths, and ASR/TTS/understanding tasks. Results are author-reported; no hands-on run.'
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card and arXiv 2608.24168. Independent: TAG-Bench (https://arxiv.org/abs/2609.01542) evaluated FireRedAudio among 21 systems on temporal audio grounding and ranked it highest overall (31.2 mIoU), while noting 91.0% one-to-many under-reporting. Its own benchmark scores remain author-reported; no hands-on run.'
 added_date: "2026-12-26"
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

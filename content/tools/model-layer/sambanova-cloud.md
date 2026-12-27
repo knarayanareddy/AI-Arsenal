@@ -50,7 +50,7 @@ avoid_when:
   - Your workload exceeds free or Developer rate limits, since higher capacity requires a sales contact rather than self-serve scaling.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: docs.sambanova.ai rate-limit/model pages and cloud.sambanova.ai pricing (Preview status, 20 RPM/20 RPD free tier, Developer 20M tokens/day). Independent: AI Multiple gateway benchmark (https://aimultiple.com/ai-gateway) measured SambaNova latency. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.sambanova.ai rate-limit/model pages and cloud.sambanova.ai pricing (all models Preview; free tier 20 RPM/20 RPD/200k TPD per model; paid Developer tier 20M TPD). Independent: AI Multiple gateway benchmark (https://aimultiple.com/ai-gateway) measured SambaNova latency across 300 tests."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -111,4 +111,4 @@ The documentation states that all SambaCloud models are Preview, intended for ev
 
 ## Buzz & Reception
 
-SambaNova publishes model preview notices, rate limits and per-token prices in its documentation. This review relies on those pages only; no independent speed benchmark was run. Treat preview status as a production blocker unless the vendor provides a separate commitment.
+[AI Multiple's 300-test gateway benchmark](https://aimultiple.com/ai-gateway) measured SambaNova first-token and total latency alongside OpenRouter, TogetherAI, Groq and AI/ML API. SambaNova's docs mark all SambaCloud models as Preview, so treat preview status as a production blocker unless the vendor provides a separate commitment. No hands-on run was performed here.

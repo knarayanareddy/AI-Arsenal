@@ -38,7 +38,7 @@ alternatives: [redis-memory]
 github_url: https://github.com/theopenco/llmgateway
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: theopenco/llmgateway README. Independent: DeployCue review, 2026-09-28 (https://deploycue.com/providers/llm-gateway/review), confirms one OpenAI-compatible endpoint across providers, bring-your-own-key and self-hosting; rating 8/10."
+enrichment_notes: "Reviewed 2026-12-26. Official: theopenco/llmgateway README. Independent: tomrochette.com LLM Gateway analysis (updated 2026-12-18; https://tomrochette.com/agents/model-access/llm-gateway) confirms one OpenAI-compatible endpoint across providers, free BYOK, a 5% credit fee and self-hosting. No hands-on run."
 ---
 
 ## Overview
@@ -73,7 +73,7 @@ LLM Gateway by theopenco is a open-source reverse proxy and management layer des
 
 ## Getting Started
 
-LLM Gateway is developed at https://github.com/theopenco/llmgateway. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Serving & Deployment tooling.
+LLM Gateway is developed at https://github.com/theopenco/llmgateway No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Serving & Deployment tooling.
 
 
 ## Use Cases
@@ -115,7 +115,7 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-DeployCue's independent review (2026-09-28) scores LLM Gateway 8/10, citing one OpenAI-compatible endpoint across providers, bring-your-own-key routing and self-hosting ([DeployCue](https://deploycue.com/providers/llm-gateway/review)).
+Independent analysis: [tomrochette.com](https://tomrochette.com/agents/model-access/llm-gateway) (updated 2026-12-18). OpenAI-format endpoint, BYOK, fee and self-hosting facts were checked against the repository README and pricing pages; no account was opened and no gateway was deployed.
 
 ---
 *Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

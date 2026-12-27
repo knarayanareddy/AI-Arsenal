@@ -64,7 +64,7 @@ best_for:
 avoid_if:
   - You need a stable hosted TTS API with guaranteed voice quality, latency, or commercial rights.
   - You cannot provision GPU memory or evaluate speaker, language, safety, and consent behavior.
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenMOSS/MOSS-TTS README. Independent: andrew.ooo review (https://andrew.ooo/posts/moss-tts-openmoss-family-voice-cloning-review) covers Apache-2.0 family; AIFoss notes cloning fidelity trails XTTS v2 and setup is rough. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenMOSS/MOSS-TTS README. Independent: andrew.ooo review (https://andrew.ooo/posts/moss-tts-openmoss-family-voice-cloning-review) covers Apache-2.0 family; AIFoss review (https://aifoss.dev/blog/moss-tts-8b-review-2026) notes cloning fidelity trails XTTS v2 and setup is rough. No hands-on run."
 ---
 
 ## Overview

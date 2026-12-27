@@ -34,7 +34,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2602.03955 (title, authors, NeurIPS 2026 acceptance comment and abstract checked via arXiv API). Independent: Hugging Face Papers (https://huggingface.co/papers/2602.03955) confirms paper record; abstract-level review, no reproduction attempted."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2602.03955 (title, authors, NeurIPS 2026 acceptance comment and abstract checked via arXiv API). Independent: OpenAlex W7127918043 (https://openalex.org/W7127918043) records 19 citations; paper record matched. Abstract-level review; no reproduction attempted."
 ---
 
 ## Overview
@@ -71,7 +71,7 @@ The abstract gives no benchmark names, model sizes, or absolute scores, so the c
 
 ## Reproductions & Follow-up Work
 
-No independent reproduction was identified as of 2026-12-26. The authors state NeurIPS 2026 acceptance in the arXiv comment and provide the AgentArk repository, which returned HTTP 200 on 2026-12-26. No third-party follow-up was identified from the record.
+No independent reproduction was identified as of 2026-12-26. The authors state NeurIPS 2026 acceptance in the arXiv comment and provide the AgentArk repository, which returned HTTP 200 on 2026-12-26. OpenAlex lists 19 citing works as of 2026-12-26, including follow-up work on multi-agent distillation.
 
 ## Relation to the Arsenal
 
@@ -82,4 +82,4 @@ This entry sits in `agents-and-reasoning` with multi-agent and reasoning work su
 - [Paper (PDF)](https://arxiv.org/pdf/2602.03955)
 - [arXiv](https://arxiv.org/abs/2602.03955) — record, acceptance comment, and abstract checked 2026-12-26
 - [Official Code](https://github.com/AIFrontierLab/AgentArk) — linked by the authors; returned HTTP 200 on 2026-12-26
-- [Hugging Face Papers discussion](https://huggingface.co/papers/2602.03955)
+- [OpenAlex record](https://openalex.org/W7127918043)

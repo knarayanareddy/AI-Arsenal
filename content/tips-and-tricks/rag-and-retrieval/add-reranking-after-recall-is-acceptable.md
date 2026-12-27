@@ -28,7 +28,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Cohere Rerank overview (https://docs.cohere.com/docs/rerank-overview) confirms reranking reorders a first-stage candidate list. Independent: Nogueira and Cho, Passage Re-ranking with BERT (https://arxiv.org/abs/1901.04085), confirms reranking can only reorder candidates already retrieved, not recover missing answers."
+enrichment_notes: "Reviewed 2026-12-26. Official: Cohere Rerank overview (https://docs.cohere.com/docs/rerank-overview) confirms reranking reorders a candidate list. Independent: Nogueira and Cho (https://arxiv.org/abs/1901.04085) show a BERT reranker improves ordering of retrieved passages; reranking cannot recover candidates not retrieved. No benchmark run."
 ---
 
 ## What & Why

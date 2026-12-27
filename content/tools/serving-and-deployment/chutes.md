@@ -50,7 +50,7 @@ avoid_when:
   - Your procurement requires proven independent audits of network providers before any sensitive data is processed.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: chutes.ai/docs and pricing; base URL llm.chutes.ai/v1. Independent: GenGrades Chutes review (https://gengrades.com/chutes) confirms Bittensor SN64 decentralized inference, TEE models, and free tier ending 2026-03-15. Prepaid credits, no free tier shown. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official: chutes.ai/docs and pricing; base URL llm.chutes.ai/v1. Independent: GenGrades Chutes review (https://gengrades.com/chutes) confirms Bittensor SN64 decentralized inference, TEE models, and the free tier ended 2026-03-15. Prepaid credits, no free tier shown. No hands-on test."
 corresponding_project_entry: null
 buzz_sources: []
 ---

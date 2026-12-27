@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You need lightweight CPU inference or guaranteed topology-ready meshes"
   - "Your input images lack a clear subject or your pipeline cannot post-process assets"
-enrichment_notes: "Reviewed 2026-12-26. Official: Microsoft TRELLIS.2 repo and docs (4B model, GPU workflow, PBR output). Independent: DataMeister (https://datameister.ai/blog/trellis-2-controlled-3d-generation) and Treza Labs (https://www.trezalabs.com/blog/sam-3d-objects-vs-trellis-2-photo-to-3d-models) confirm rich single-object detail; research evidence, not production guarantee."
+enrichment_notes: "Reviewed 2026-12-26. Official: Microsoft TRELLIS.2 repo/docs (4B, PBR). Independent: DataMeister (https://datameister.ai/blog/trellis-2-controlled-3d-generation) confirms rich single-object detail; Digital Garden's 16 GB test (https://digitalgarden.si/blog/trellis-2-16gb-vram-rtx-5070-ti) saw one export failure and zero-length normals in six of 23 GLBs."
 ---
 
 ## Overview

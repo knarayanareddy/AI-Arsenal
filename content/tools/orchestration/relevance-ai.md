@@ -49,7 +49,7 @@ avoid_when:
   - "The work is general backend orchestration or latency-sensitive transaction processing where a code framework and self-hosting fit better"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: relevanceai.com pricing/docs; Pro $19/mo annual or $29/mo monthly, Team $234/$349, Free retired. Independent: Pondero review (https://pondero.ai/agents/reviews/relevance-ai-review) scored 4.3/5 and found Level 4 autonomy claims ahead of shipped fixes. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official relevanceai.com docs/pricing checked: Pro $19/mo annual or $29/mo monthly, Team $234/$349, Free retired. Independent: Cybernews review (https://cybernews.com/ai-tools/relevance-ai-review/) assessed the builder and noted a steep learning curve, credit costs and a sharp Pro-to-Team price jump. No hands-on run."
 buzz_sources: []
 ---
 
@@ -111,7 +111,7 @@ Use native CRM, email and calendar connectors for core steps, then call custom t
 
 ## Buzz & Reception
 
-Independent review: [Pondero](https://pondero.ai/agents/reviews/relevance-ai-review). Pricing and feature facts come from Relevance AI's pages read on that date; the vendor's own pricing page and documentation disagree about whether a free plan exists, and this entry follows the current documentation's statement that it is retired.
+Independent review: [Cybernews](https://cybernews.com/ai-tools/relevance-ai-review/). Pricing and feature facts come from Relevance AI's documentation and pricing page read on that date; the documentation states that the Free plan is retired for new and existing accounts.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

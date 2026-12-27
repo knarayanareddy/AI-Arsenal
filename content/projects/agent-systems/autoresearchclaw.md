@@ -40,7 +40,7 @@ alternatives: [gpt-researcher, stanford-oval-storm]
 integrates_with: [opencode]
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: README, arXiv 2605.20025 and ungh.cc (15,124 stars; MIT; push 2026-08-19). Independent: tomrochette.com review (https://www.tomrochette.com/agents/automated-research/autoresearchclaw) notes dormant development and self-reported 54.7% benchmark. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: README, arXiv 2605.20025 and ungh.cc (15,124 stars; MIT; push 2026-08-19). Independent: Ry Walker research brief (https://rywalker.com/research/autoresearchclaw) notes the 54.7% ARC-Bench win is self-graded and independent replication is absent. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

@@ -31,7 +31,7 @@ Useful for the framing that matters when you are teaching ML to an engineering o
 
 ## Notable Work
 
-DeepLearning.AI and the Coursera machine-learning specialisation; Machine Learning Strategy, on error analysis and the ML project checklist; the AI Agentic Design announcement; “Generative AI for Everyone” as the executive-level entry point.
+DeepLearning.AI and the Coursera machine-learning specialisation; Structuring Machine Learning Projects (Machine Learning Strategy), on error analysis and the ML project checklist; the AI Agentic Design announcement; “Generative AI for Everyone” as the executive-level entry point.
 
 ## Channels
 
@@ -41,7 +41,7 @@ DeepLearning.AI and the Coursera machine-learning specialisation; Machine Learni
 
 ## Resources
 
-- [Machine Learning Strategy](https://www.deeplearning.ai/courses/machine-learning-strategy/)
+- [Structuring Machine Learning Projects (ML Strategy)](https://www.deeplearning.ai/courses/machine-learning-projects)
 - [DeepLearning.AI short courses](https://www.deeplearning.ai/short-courses/)
 - [Generative AI for Everyone](https://www.deeplearning.ai/short-courses/generative-ai-for-everyone/)
 

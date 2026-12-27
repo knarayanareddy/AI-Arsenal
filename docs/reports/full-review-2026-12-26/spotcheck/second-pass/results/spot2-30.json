@@ -1,0 +1,72 @@
+{
+  "slice": "30",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/compact-tool-outputs-before-adding-to-context.md",
+      "reason": "Added independent LangChain context-engineering post confirming trimming or summarizing token-heavy tool calls; tightened note to what the Anthropic and LangChain guides support."
+    },
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/enforce-tool-prerequisites-in-the-runtime-not-the-prompt.md",
+      "reason": "Replaced MCP Trail product docs mislabeled as independent with Agent-C (arXiv:2512.23738), which enforces ordering constraints such as authenticate-before-access at runtime; kept Microsoft Learn ordering guidance."
+    },
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/give-the-agent-a-scratchpad-for-intermediate-results.md",
+      "reason": "Added independent LangChain context-engineering post covering scratchpads and state written outside the context window; tightened the Anthropic guide reference."
+    },
+    {
+      "file": "content/tips-and-tricks/fine-tuning/inspect-your-training-data-by-hand.md",
+      "reason": "Tightened LIMA wording to manual curation of 1,000 examples; confirmed the dhii.ai guide recommends reading a random sample before training."
+    },
+    {
+      "file": "content/tips-and-tricks/fine-tuning/mix-in-general-data-to-prevent-forgetting.md",
+      "reason": "Replaced mis-cited ACL 2024 ALoRA paper with Kotha and Liang 2026 (generic replay mitigates forgetting and improves target tasks); kept Béthune et al. 2025 finding on 1% pretraining-data injection."
+    },
+    {
+      "file": "content/tips-and-tricks/fine-tuning/set-fresh-lr-schedule-when-resuming.md",
+      "reason": "Verified TRL docs state resume_from_checkpoint restores optimizer and scheduler states and that loading a PeftModel starts a new trainer; refined Fireworks wording on DCP resume vs weights-only adapter warm start."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/measure-progress-against-a-baseline-and-ceiling.md",
+      "reason": "Corrected unsupported claim that OpenAI SWE-bench Verified uses baseline/reference checks; note now states it documents human validation of held-out coding tasks, and records the 39/2,912 exploit count from OWE-Bench."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/report-confidence-intervals-on-eval-scores.md",
+      "reason": "Tightened note to what Adding Error Bars to Evals and Anthropic's statistical approach say: eval scores are estimates and confidence intervals and sample size should be reported."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/run-independent-judge-trials-and-report-the-flip-rate.md",
+      "reason": "Corrected venue labels to GroundLM 2026 and IJCNLP-AACL 2025 (Judging the Judges studies position bias); verified the 11-14% flip rate and K>=10 recommendation."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/prefer-continuous-batching-for-online-serving.md",
+      "reason": "Replaced inaccurate PagedAttention attribution with Orca OSDI 2022 (iteration-level/continuous batching); verified Anyscale's up-to-23x throughput comparison against static batching."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/require-an-explicit-abstention-branch-with-evidence.md",
+      "reason": "Replaced Self-RAG citation with AbstentionBench (NeurIPS 2025, arXiv:2506.09038), which directly shows models fail to abstain on unanswerable questions; kept Anthropic guidance on allowing 'I don't know' and quoting evidence."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/keep-source-page-and-section-metadata.md",
+      "reason": "Replaced mis-cited Dense X Retrieval attribution and unlinked Meibel claim with the ACL 2026 RAG4Reports study (page number and section path metadata for citations); kept the Tensorlake guide."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/filter-chunks-by-validity-date-at-query-time.md",
+      "reason": "Tightened attribution: Reading Between the Timelines adds temporal logic to retrieval, while the Tacnode glossary describes valid_from/valid_to filtering before similarity ranking."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/log-retrieved-context.md",
+      "reason": "Tightened to sources: Ragas Faithfulness requires retrieved_contexts beside responses; Langfuse best practices recommend recording retrieval metadata such as source and chunk count."
+    },
+    {
+      "file": "content/tips-and-tricks/debugging-and-observability/prefer-id-references-over-copying.md",
+      "reason": "Tightened overstated claim; OpenTelemetry defines structured records with body and attributes, and Langfuse recommends keeping dynamic values and request IDs in metadata, not names."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/pin-model-versions-in-prompt-regression-tests.md",
+      "reason": "Tightened Cloudsail claim to what the guide says (pin dated versions, move deliberately after regression runs); OpenAI deprecations lists dated snapshots and retirement dates."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 tips entries against primary docs/papers and third-party sources. All cited URLs resolve (vLLM per-request metrics and Mercor returned 429/403 to curl but loaded through the page reader). Fixed 16 notes: mislabeled vendor docs, misattributed papers, overstated claims, and missing independent corroboration. No hands-on benchmark or run; statuses remain reviewed/community-reported. Nine entries needed no change. Patterns: vendor docs labeled independent, citations overstating what papers tested, and Anthropic-only guidance lacking third-party corroboration."
+}

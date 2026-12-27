@@ -94,7 +94,7 @@ Deploy the open-source gateway using the documented Docker or binary path, add p
 
 ## Limitations / When NOT to Use
 
-You run and scale the gateway yourself, including upgrades, metrics and high-availability setup. Vendor benchmark figures such as the measured overhead at 5,000 requests per second come from the project itself and should be reproduced on your hardware. Semantic caching can return stale or semantically close answers, so it needs threshold tuning and an opt-out path for sensitive requests. Advanced enterprise governance and support are not part of the free core, and the gateway still depends on the reliability of each upstream provider.
+You run and scale the gateway yourself, including upgrades, metrics and high-availability setup. Odyssey Cloud's benchmark found Bifrost ran out of memory in streaming at 2,000 requests per second on one 4-vCPU instance; reproduce the result on your hardware. Semantic caching can return stale or semantically close answers, so it needs threshold tuning and an opt-out path for sensitive requests. Advanced enterprise governance and support are not part of the free core, and the gateway still depends on the reliability of each upstream provider.
 
 ## Integration Patterns
 
@@ -111,4 +111,4 @@ You run and scale the gateway yourself, including upgrades, metrics and high-ava
 
 ## Buzz & Reception
 
-Bifrost publishes its own latency benchmarks and release notes in the documentation. The open-source core is Apache-2.0 on GitHub, with enterprise licensing offered separately. This review did not run an independent benchmark, so treat performance and cost-reduction claims as claims to test.
+Odyssey Cloud's Dec 2026 benchmark measured Bifrost at 10,648 requests per second maximum throughput but out of memory during streaming at 2,000 requests per second on one 4-vCPU instance. Bifrost also publishes its own benchmarks; the open-source core is Apache-2.0 on GitHub. No hands-on test was run for this entry.

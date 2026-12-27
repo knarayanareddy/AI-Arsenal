@@ -1,0 +1,52 @@
+{
+  "slice": "09",
+  "checked": 23,
+  "fixed": [
+    {
+      "file": "content/tools/data-ingestion/argilla.md",
+      "reason": "Replaced pay-for-placement iTechGuides directory listing (which did not confirm the maintenance claim) with the independent MenuAgentic comparison that confirms Apache-2.0, record-shaped review and fixes-only maintenance."
+    },
+    {
+      "file": "content/tools/data-ingestion/nomic-atlas.md",
+      "reason": "Replaced a review-farm article with Alexander Visheratin's independent Hugging Face walkthrough showing Atlas maps used for multimodal exploration and duplicate filtering."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/langsmith-hub.md",
+      "reason": "Replaced Arize's vendor comparison (Arize sells a competing product) with SitePoint's independent hands-on comparison confirming prompt versioning, label rollback and the LangChain dependency."
+    },
+    {
+      "file": "content/tools/model-layer/gemini-api.md",
+      "reason": "Replaced the AI-graded APIbenchmarks scorecard with independent Artificial Analysis Gemini Helium measurements (Intelligence Index 55, 1M context, $1.50/$7.50 per 1M tokens) and updated the Buzz line."
+    },
+    {
+      "file": "content/tools/model-layer/oumi-tool.md",
+      "reason": "Replaced the auto-generated Archestack comparison with SiliconANGLE's independent report on the Apache-2.0 launch and unified train/evaluate/deploy scope; kept the official README's beta status."
+    },
+    {
+      "file": "content/tools/orchestration/adk-java.md",
+      "reason": "Corrected the Geekflare claim (page tested Google ADK and covers Python, TypeScript, Java and Go; it does not say 2.12) and removed the uncited InfoWorld mention."
+    },
+    {
+      "file": "content/tools/orchestration/beam-ai.md",
+      "reason": "Replaced the AI Agent Index directory scorecard with connect-professional.de independent trade coverage of Beam AI's platform and enterprise customers; updated the Buzz line."
+    },
+    {
+      "file": "content/tools/orchestration/harness-sdk.md",
+      "reason": "Replaced the auto-generated Info Agent IA GitHub-metrics score with The Register's independent report on the Strands harness SDK (noting its token-efficiency claims are vendor-tested); updated the Buzz line."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/chutes.md",
+      "reason": "Tightened the verified free-tier wording from 'ending 2026-03-15' to 'ended 2026-03-15' per the GenGrades review."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/kong-ai-gateway.md",
+      "reason": "Replaced the general LLMOps Guide comparison with Corpoagents' dedicated independent analysis; corrected the Enterprise-only claim to semantic caching and the MCP proxy (not MCP/A2A broadly) and updated the Buzz line."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/vercel.md",
+      "reason": "Replaced a low-profile HostFleet review with The New Stack's independent reporting on Vercel's 2026 Hobby deployment-retention and preview-deployment limits."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 23 tool entries against official repos/docs and independent third-party sources. All cited URLs resolved (SitePoint and The New Stack returned 403 to curl but loaded through the reader; API roots on llm.chutes.ai and api.valyu.ai returned expected 400/403). Weak-source patterns fixed: pay-for-placement and auto-generated directories/scorecards (iTechGuides, Archestack, The AI Agent Index, Info Agent IA, APIbenchmarks), vendor comparisons labelled independent (Arize), and review-farm articles (AI News & Updates, HostFleet). Remaining independent sources verified as substantive: Better Stack, Martin Pitt, andrew.ooo, Kodo Digital, Bartosz Mikulski, JMLR, API Serpent, AI Industry Reviews, AIMultiple, InfoQ, SmartHR Tech Blog, SiliconANGLE, hellodk.io, GenGrades."
+}

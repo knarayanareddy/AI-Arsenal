@@ -36,7 +36,7 @@ avoid_when:
   - "Your shortlist must be reproducible in an audit, where a curated list with no inclusion criteria cannot support the claim"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against the ikaijua/Awesome-AITools repo; independent AI Indigo profile (https://aiindigo.com/tool/awesome-aitools) checked 6,459 stars, CC-BY-4.0 licence and weekly releases, and notes contributor-curated listings. Individual listings not audited; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official repo https://github.com/ikaijua/Awesome-AITools checked (CC-BY-4.0, ~6.5k stars, 1,457 forks, recent pushes): bilingual community-curated AI tools list with PR contributions. No independent third-party review found; entry rests on repo metadata. Individual listings not audited; no hands-on test."
 buzz_sources: []
 ---
 

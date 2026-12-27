@@ -15,8 +15,8 @@ tags:
   - agents
   - monitoring
   - multimodal
-free_tier: false
-free_tier_limits: null
+free_tier: true
+free_tier_limits: Pay-as-you-go includes one free seat and 300 free credits to start (about 60 minutes); usage is billed after that.
 maturity: beta
 stack:
   - python
@@ -45,10 +45,10 @@ best_when:
   - You may need VPC, on-premises, SSO, SCIM, or custom data residency for production recordings.
 avoid_when:
   - You only need text- or code-agent evaluation, because Cekura is built around voice calls and replies.
-  - You want a self-serve free allowance, because the pay-as-you-go plan bills every testing minute and monitored call from the start.
+  - You want a broad free allowance for large test suites, because after the 300 starting credits the pay-as-you-go plan bills every testing minute and monitored call.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: cekura.ai/pricing, homepage and docs.cekura.ai; PAYG $0.25/voice test min, $0.05/monitored call, 1 free seat; Startup $500/mo; Enterprise VPC/on-prem; Python SDK. Independent Cozzo review: https://cozzo.io/tools/cekura — pricing checked 2026-12-17. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: cekura.ai/pricing, homepage and docs.cekura.ai; PAYG $0.25/voice test min, $0.05/monitored call, 1 free seat and 300 starting credits (~60 min), Startup $500/mo, Enterprise VPC/on-prem; Python SDK. Independent Cozzo pricing review: https://cozzo.io/tools/cekura (checked 2026-12-17). No hands-on test.'
 corresponding_project_entry: null
 ---
 
@@ -98,7 +98,7 @@ Connect the test environment to your voice agent, start with a small regression 
 
 ## Limitations / When NOT to Use
 
-There is no free allowance on the pay-as-you-go plan; every testing minute and monitored call is billed, so a large voice suite needs budgeting. Pay-as-you-go keeps only 30 days of logs, one project, and 10 concurrent calls, which is tight for a heavy QA team. Red teaming, vendor bake-offs, workflow regression suites, and load testing are marked as Startup or Enterprise features. The platform is hosted on self-serve plans and requires Enterprise for VPC or on-prem, and the pricing page does not expose the quality thresholds used by its automated scoring.
+The free start is limited: one free seat and 300 credits (about 60 minutes); after that, every testing minute and monitored call is billed, so a large voice suite needs budgeting. Pay-as-you-go keeps only 30 days of logs, one project, and 10 concurrent calls, which is tight for a heavy QA team. Red teaming, vendor bake-offs, workflow regression suites, and load testing are marked as Startup or Enterprise features. The platform is hosted on self-serve plans and requires Enterprise for VPC or on-prem, and the pricing page does not expose the quality thresholds used by its automated scoring.
 
 ## Integration Patterns
 
@@ -115,4 +115,4 @@ There is no free allowance on the pay-as-you-go plan; every testing minute and m
 
 ## Buzz & Reception
 
-Cekura publishes its pricing, concurrency limits, and plan features directly on its site; no independent third-party review was fetched for this draft on 2026-12-26. The platform is newer than established evaluation suites.
+Cekura publishes its pricing, concurrency limits, and plan features directly on its site; the Cozzo pricing review checked the plans on 2026-12-17. No hands-on test was run, and the platform is newer than established evaluation suites.

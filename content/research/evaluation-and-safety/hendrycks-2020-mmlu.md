@@ -22,7 +22,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 6000
+citation_count_approx: 6993
 
 tldr: "Introduced MMLU: 57-subject multiple-choice knowledge exam that became the field's default capability number for half a decade — now saturated and largely superseded (MMLU-Pro, GPQA), but still the single most-cited benchmark score in model cards"
 key_contribution: "Built a 15,908-question, 57-subject benchmark spanning STEM, humanities, law, and medicine to measure pretraining-acquired knowledge in zero/few-shot settings — establishing both the benchmark that anchored model comparison through the GPT-4 era and the now-standard practice of reporting broad multitask accuracy"
@@ -38,7 +38,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: arXiv:2009.03300 abstract checked via arXiv API; Hendrycks test repo is live. Independent OpenAlex record https://openalex.org/W3083410900 reports 6,988 citations. Confirmed MMLU scope and widespread reuse in evaluation harnesses; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2009.03300 abstract checked via arXiv API (57 tasks) and Hendrycks test repo is live. Independent: OpenAlex W3083410900 (https://openalex.org/W3083410900) records 6,993 citations. No hands-on run."
 ---
 
 ## Overview
@@ -87,4 +87,4 @@ The capability yardstick referenced across this catalog's foundation-model entri
 - [Code](https://github.com/hendrycks/test)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

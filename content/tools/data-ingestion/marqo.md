@@ -29,7 +29,7 @@ best_when: ["You are building product search for a retail catalogue and want to 
 avoid_when: ["You are choosing something to build on today, because the README states plainly that the open-source project is deprecated and no longer receives updates.", "You need a maintained product-search engine with a security response process, because an unmaintained dependency in a customer-facing search path is a liability.", "You want a general-purpose vector or RAG store, because this is a vertical commerce search product rather than an embedding index."]
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against the marqo.ai site and marqo-ai/marqo repo (README now a deprecation notice); independent Hlido public-surface scorecard (https://hlido.eu/reviews/marqo) recorded 3 of 5 checks passing and pricing not public. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against marqo.ai and the marqo-ai/marqo repo (README deprecation notice; repo archived 2026-11-26). Independent Sander Gansen research (2026-11-04) documents the shift to a managed ecommerce discovery suite and warns reported gains are provider-authored: https://sandergansen.com/research/f30-marqo No hands-on test."
 verdict: solid-choice
 verdict_rationale: "Removes the embed-then-index operational split by bundling inference with the vector store; the tradeoff is less flexibility than a standalone index + your own models"
 status: active
@@ -89,6 +89,7 @@ This is a data-ingestion tool whose subject is commerce retrieval. Read it as th
 - [GitHub - marqo-ai/marqo](https://github.com/marqo-ai/marqo)
 - [Deprecation notice in the README](https://github.com/marqo-ai/marqo#readme)
 - [Commercial product](https://www.marqo.ai/)
+- [Independent Sander Gansen analysis](https://sandergansen.com/research/f30-marqo)
 
 ## Buzz & Reception
 

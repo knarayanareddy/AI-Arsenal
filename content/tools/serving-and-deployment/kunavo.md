@@ -47,7 +47,7 @@ avoid_when:
   - Your billing job needs one application key to read every other key's usage.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: kunavo.com and docs. Independent: HList Kunavo review (https://hlist.cc/tools/kunavo) confirms OpenAI-compatible gateway and prepaid balance from $10, and notes vendor claims of lower prices/failover are not independently tested. Operator submission; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against https://kunavo.com and https://kunavo.com/docs OpenAI-compatible and Anthropic Messages endpoints, prepaid USD balance from $10, per-key monthly limits. No independent third-party review found; vendor pricing and failover claims are untested. No hands-on test."
 buzz_sources: []
 ---
 
@@ -154,4 +154,4 @@ rejected the Responses path. That exercise checks client routing only.
 Independent measurements of live reliability and billing accuracy remain open.
 
 ---
-*Catalog entry prepared 2026-12-16 by @cooldk with AI assistance. Reviewed 2026-12-26 against official docs and HList's independent review; human review remains a separate step.*
+*Catalog entry prepared 2026-12-16 by @cooldk with AI assistance. Reviewed 2026-12-26 against official docs; no independent third-party review found; human review remains a separate step.*

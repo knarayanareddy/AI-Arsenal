@@ -73,7 +73,7 @@ PraisonAI is a Python-based open-source agent framework engineered to simplify t
 
 ## Getting Started
 
-PraisonAI is developed at https://github.com/MervinPraison/PraisonAI. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+PraisonAI is developed at https://github.com/MervinPraison/PraisonAI No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -115,4 +115,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-PraisonAI has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-07 and last reviewed 2026-11-07; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Zenn hands-on test (2026-12-16) ran PraisonAI offline with local Qwen models: 1.5B models had unstable routing, while 3B routing succeeded; parallel tasks need explicit next_tasks links, and approval gates need setup before they take effect. No hands-on test was run for this entry.

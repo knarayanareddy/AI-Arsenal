@@ -1,0 +1,26 @@
+# spot2-39 (small-verticals, 25 files)
+content/architectures/data-strategy/choose-embedding-model.md
+content/community/datasets/common-crawl.md
+content/community/datasets/fineweb.md
+content/community/events/neurips.md
+content/community/forums/hugging-face-forums.md
+content/community/forums/r-machinelearning.md
+content/community/newsletters/tldr-ai.md
+content/community/people/andrej-karpathy.md
+content/community/people/andrew-ng.md
+content/community/people/simon-willison.md
+content/community/people/thomas-wolf.md
+content/observability/evaluation-quality/monitor-guardrail-trip-rate-in-production.md
+content/observability/evaluation-quality/monitor-retrieval-quality-in-production.md
+content/observability/incident-response/runbook-for-agent-and-rag-incidents.md
+content/observability/incident-response/runbook-for-model-provider-outage-and-failover.md
+content/observability/instrumentation/capture-user-feedback-events.md
+content/observability/monitoring-alerting/alert-on-quality-and-cost-regressions.md
+content/skills/core-concepts/inference-optimization.md
+content/skills/core-concepts/quantization.md
+content/skills/core-concepts/tokenization.md
+content/skills/core-concepts/transformers.md
+content/skills/learning-paths/ai-engineer.md
+content/skills/learning-paths/llm-researcher.md
+content/skills/learning-paths/ml-engineer.md
+content/skills/prompt-engineering/fundamentals.md

@@ -1,0 +1,80 @@
+{
+  "slice": "19",
+  "checked": 23,
+  "fixed": [
+    {
+      "file": "content/tools/dx-and-tooling/dbhub.md",
+      "reason": "Replaced ReviewRamble docs-based review with UpGuard Labs research that found 31 exposed DBHub instances, 25 with execute_sql active; kept the read-only guardrail caveat and fixed the stale Buzz review date."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/vellum.md",
+      "reason": "Replaced AI Industry Reviews with official shutdown notices and the independent Shutdown Watch tracker; corrected dates (development SaaS closed 2026-10-31, assistant subscriptions cancelled 2026-11-02, cloud assistants off from 2026-11-07, data deleted 2026-12-13) and added a shutdown notice to the body."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/mcp-use.md",
+      "reason": "Replaced the competitor FrontMCP comparison with Victor Motricala's independent hands-on test of v2.12.3; updated star count to 11,111, noted Manufact ownership and updated URL, corrected the Python runtime limitation, and added the test to Buzz."
+    },
+    {
+      "file": "content/tools/model-layer/ideogram-ai.md",
+      "reason": "Replaced the APIbenchmarks scorecard with the Artificial Analysis text-to-image arena (Ideogram 4.0 Quality at 1024 Elo, rank 45) and TechRadar's typography review; fixed the stale body review footer."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/malm.md",
+      "reason": "Removed the Digital Intelligence auto-directory profile; note now cites official repo/docs and states no independent third-party review was found for the 22-star early-stage project."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/northflank.md",
+      "reason": "Replaced the RankAgents review with BleepingComputer's report on the October 2026 breach (customer secrets decrypted, AI API keys abused); updated the Buzz paragraph."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/csghub.md",
+      "reason": "Replaced the Ynteractive directory listing with the Inside China AI profile and official AI Gateway docs (OpenAI-compatible community edition); cited repo/docs for Apache-2.0 and multi-service deployment and updated Buzz."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/fal-ai.md",
+      "reason": "Replaced HostFleet with Contrary Research's independent report; clarified H100 pricing as $4.50/hr list (from $2.49/hr) and updated Buzz."
+    },
+    {
+      "file": "content/tools/orchestration/zenml.md",
+      "reason": "Replaced the outdated Cloud pricing description with ZenML Pro and cited official pricing for the paid Model Control Plane, multi-workspace setup, RBAC and SSO; kept EuropeanStack for portability and fixed the stale Buzz review date."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/kunavo.md",
+      "reason": "Removed the HList directory listing; note now cites official docs and states no independent third-party review was found, with pricing and failover claims marked untested; updated the body footer."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/runanywhere-sdks.md",
+      "reason": "Replaced PromptQuorum's docs-based review with Software Mansion's independent React Native benchmark (JSON output 97-99% schema-valid, Piper TTS result, vision-model result); updated Buzz."
+    },
+    {
+      "file": "content/tools/orchestration/koog.md",
+      "reason": "Corrected lifecycle after JetBrains' 2026-12-03 announcement: status deprecated, verdict use-with-caution, Spring AI Agent named as successor, removed stale incubator wording and incorrect 'rapidly evolving' claim, added maintenance-freeze notice and official announcement link, and fixed the stale Buzz review date."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/giskard.md",
+      "reason": "Fixed stale body review footer (2026-06-30 to 2026-12-26)."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/wandb-weave.md",
+      "reason": "Fixed stale body review footer (2026-06-30 to 2026-12-26)."
+    },
+    {
+      "file": "content/tools/model-layer/peft.md",
+      "reason": "Fixed stale body review footer (2026-06-30 to 2026-12-26)."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/nvidia-nim.md",
+      "reason": "Fixed stale body review footer (2026-07-08 to 2026-12-26) and removed the inaccurate 'both verified via the GitHub API' wording."
+    },
+    {
+      "file": "content/tools/orchestration/agenticseek-tool.md",
+      "reason": "Fixed stale Buzz review date (2026-11-15 to 2026-12-26)."
+    },
+    {
+      "file": "content/tools/orchestration/nod.md",
+      "reason": "Fixed stale Buzz review date (2026-11-21 to 2026-12-26)."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 23 entries against live official docs/repos and third-party sources; 18 files fixed, 0 follow-up. Main weak patterns: auto-generated/directory profiles (Digital Intelligence, Ynteractive, HList), AI-graded scorecards (APIbenchmarks), docs-based or competitor reviews (ReviewRamble, AI Industry Reviews, FrontMCP, HostFleet, RankAgents, PromptQuorum), and stale body review dates. Koog's official freeze announcement required a lifecycle correction (deprecated, use-with-caution). Malm and Kunavo have no independent third-party coverage; their notes now say so and cite official sources only (same handling as PromptBranch in spot2-11). Notes checker 0 failing; schema, taxonomy and structure validators pass."
+}

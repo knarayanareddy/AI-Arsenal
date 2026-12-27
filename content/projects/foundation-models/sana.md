@@ -52,7 +52,7 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: GitHub NVlabs/Sana (10,089 stars, Apache-2.0, push 2026-12-24) and README (SANA-Video 2.5, Sol-RL). Independent: Beetlix Swarm review (https://swarm.beetlix.com/reviews/sana-review-2026) rates 3.8/5 and confirms open weights and linear diffusion design. No model run."
+enrichment_notes: "Reviewed 2026-12-26. Official: NVlabs/Sana repo (10,089 stars, Apache-2.0, push 2026-12-24) and README. Independent: Science Underway (https://scienceunderway.com/articles/nvidia-sana-video-2-5-makes-video-with-sound-faster-than-ltx-2-5) confirms the 16B SANA-Video 2.5 audio-video release and notes speed claims are author-reported without a human preference study. No model run."
 added_date: '2026-12-25'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

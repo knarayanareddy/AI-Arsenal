@@ -153,6 +153,8 @@ This decision pairs with [Choosing Vector Storage](./choose-vector-db.md) — th
 - [LiteLLM](../../tools/serving-and-deployment/litellm.md)
 - [Choosing Vector Storage](./choose-vector-db.md)
 - [RAG vs Fine-Tuning](../system-design/rag-vs-fine-tuning.md)
+- [MTEB: Massive Text Embedding Benchmark (arXiv)](https://arxiv.org/abs/2210.07316)
+- [Hugging Face Text Embeddings Inference](https://huggingface.co/docs/text-embeddings-inference/index)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

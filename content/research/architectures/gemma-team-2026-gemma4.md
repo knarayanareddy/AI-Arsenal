@@ -16,7 +16,7 @@ practical_applicability: high
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 1651
 
 tldr: "Open-weight, natively multimodal model family (2.3B-31B, dense + MoE) with a thinking mode and an encoder-free 12B that ingests raw audio and image patches -- the strongest open-weight option at small/mid scale as of mid-2026"
 key_contribution: "A new generation of open-weight natively multimodal models spanning 2.3B-31B parameters with dense and Mixture-of-Experts variants, integrated thinking mode, improved long-context and inference efficiency, and a unified encoder-free architecture for the 12B model that consumes raw audio and image patches directly"
@@ -33,12 +33,12 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2607.02770, official code github.com/google-deepmind/gemma, and Hugging Face Papers https://huggingface.co/papers/2607.02770 (title, year, code link match). Reproduction status remains code-available; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2607.02770, official code github.com/google-deepmind/gemma, and independent hands-on tests by Dry Ground AI (https://dryground.ai/research/gemma-4-benchmarks) and Andrea Zonca (https://www.zonca.dev/posts/2026-12-15-gemma4-12b-bfcl-tool-calling). OpenAlex https://openalex.org/W7167604932 lists 1,651 citations. No hands-on run."
 ---
 
 ## Overview
 
-Gemma 4 is Google DeepMind's fourth generation of open-weight models, released July 2026. The suite spans 2.3B to 31B parameters across dense and Mixture-of-Experts architectures, is natively multimodal (vision and audio encoders at all sizes), integrates a thinking mode that generates reasoning traces before responding, and — the architecturally novel piece — ships a unified, encoder-free 12B variant that ingests raw audio and image patches without separate modality encoders. The report claims large gains on STEM, multimodal, and long-context benchmarks, rivaling larger frontier open models on human-rated tasks.
+Gemma 4 is Google DeepMind's fourth generation of open-weight models, released July 2026. The suite spans 2.3B to 31B parameters across dense and Mixture-of-Experts architectures, is natively multimodal (vision at all sizes; audio on E2B, E4B and 12B), integrates a thinking mode that generates reasoning traces before responding, and — the architecturally novel piece — ships a unified, encoder-free 12B variant that ingests raw audio and image patches without separate modality encoders. The report claims large gains on STEM, multimodal, and long-context benchmarks, rivaling larger frontier open models on human-rated tasks.
 
 ## Why it's in the Arsenal
 
@@ -47,7 +47,7 @@ Gemma 4 is Google DeepMind's fourth generation of open-weight models, released J
 
 ## Core Contribution
 
-Three engineering threads. **Efficient multimodal at small scale**: native vision and audio across all sizes, with dense and MoE variants letting deployers trade active-parameter cost against quality. **Unified encoder-free architecture** (12B): raw audio and image patches enter the transformer directly, replacing the conventional encoder-plus-projector pipeline — a simplification with real serving implications. **Integrated thinking mode**: reasoning traces before responding, bringing the reasoning-model paradigm to open weights at these sizes, alongside design choices targeting inference speed, memory, and long-context ability.
+Three engineering threads. **Efficient multimodal at small scale**: native vision across all sizes and audio on the E2B, E4B and 12B models, with dense and MoE variants letting deployers trade active-parameter cost against quality. **Unified encoder-free architecture** (12B): raw audio and image patches enter the transformer directly, replacing the conventional encoder-plus-projector pipeline — a simplification with real serving implications. **Integrated thinking mode**: reasoning traces before responding, bringing the reasoning-model paradigm to open weights at these sizes, alongside design choices targeting inference speed, memory, and long-context ability.
 
 ## Key Results
 
@@ -64,11 +64,11 @@ If you self-host at ≤31B, Gemma 4 belongs on your evaluation shortlist immedia
 
 ## Limitations & Critiques
 
-All headline numbers are first-party and, at `last_reviewed: 2026-07-08` (six days post-release), not yet independently replicated on neutral harnesses. The encoder-free approach is only offered at 12B — its scaling behavior above that is unshown. Gemma license terms differ from Apache-2.0-style licenses and deserve legal review for commercial deployment. Data transparency is limited, as is typical for frontier-lab reports.
+All headline numbers are first-party; independent tests of specific workloads exist (see Resources), but the full report's benchmark claims are not independently replicated on neutral harnesses. The encoder-free approach is only offered at 12B — its scaling behavior above that is unshown. Gemma 4 is released under Apache 2.0, per the official model card and technical report. Data transparency is limited, as is typical for frontier-lab reports.
 
 ## Reproductions & Follow-up Work
 
-Weights and reference code are public (google-deepmind/gemma, actively pushed as of 2026-07-07), so community evaluation is underway but not yet published at `last_reviewed: 2026-07-08`. Expect third-party benchmark runs and quantized/fine-tuned derivatives quickly, as with prior Gemma generations; revisit at next review.
+Weights and reference code are public (google-deepmind/gemma). Independent hands-on evaluations are available, including Dry Ground AI's 32-test production suite and Andrea Zonca's BFCL V4 tool-calling run on Gemma 4 12B (2026-12-15).
 
 ## Relation to the Arsenal
 
@@ -79,3 +79,5 @@ The current-generation counterpart to the model-selection guidance in [model sel
 - [Technical Report (PDF)](https://arxiv.org/pdf/2607.02770)
 - [arXiv](https://arxiv.org/abs/2607.02770)
 - [Reference Code & Weights (GitHub)](https://github.com/google-deepmind/gemma)
+- [Independent production-agent tests (Dry Ground AI)](https://dryground.ai/research/gemma-4-benchmarks)
+- [Independent BFCL V4 tool-calling run (Andrea Zonca)](https://www.zonca.dev/posts/2026-12-15-gemma4-12b-bfcl-tool-calling)

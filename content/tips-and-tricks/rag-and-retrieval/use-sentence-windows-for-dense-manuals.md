@@ -28,7 +28,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked LlamaIndex sentence-window parser docs and Dense X Retrieval (https://arxiv.org/abs/2312.06648), which compares retrieval granularity. Confirms sentence matching with neighboring-context expansion; community-reported status retained."
+enrichment_notes: "Reviewed 2026-12-26. LlamaIndex SentenceWindowNodeParser docs (https://developers.llamaindex.ai/python/framework-api-reference/node_parsers/sentence_window) split by sentence with a metadata window of neighbor sentences; Dense X Retrieval (https://arxiv.org/abs/2312.06648) compares passage, sentence, and proposition granularity. Community-reported; no benchmark."
 ---
 
 ## What & Why

@@ -52,7 +52,7 @@ avoid_when:
   - You cannot run Docker locally or supply keys for Anthropic, OpenAI, DeepSeek, or OpenCode Go, since a first task needs one of them.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: github.com/malmhq/malm and docs.malmhq.com; Apache-2.0, alpha, eval.json tasks, records commands and tool calls, local Docker or E2B sandbox. Independent Digital Intelligence profile: https://digitalintelligence.review/company/malmhq — product and operator record. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26. Official https://github.com/malmhq/malm and https://docs.malmhq.com/ checked: Apache-2.0, alpha, eval.json tasks, records commands and tool calls, local Docker or E2B sandbox. No independent third-party review found; early-stage project with 22 stars. No hands-on test.'
 corresponding_project_entry: null
 ---
 

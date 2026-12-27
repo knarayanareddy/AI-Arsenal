@@ -58,7 +58,7 @@ avoid_if:
 enrichment_status: reviewed
 last_reviewed: '2026-12-26'
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official repo/wiki (AGPL-3.0; last commit 2026-03-02) and The Register 2024 guide (https://www.theregister.com/2024/06/29/image_gen_guide). Confirms Gradio UI, inpainting/outpainting, extension ecosystem and CPU/GPU support; community-maintained with slower recent releases. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official repo/wiki (AGPL-3.0; last commit 2026-03-02) and The Register 2024 hands-on guide (https://www.theregister.com/2024/06/29/image_gen_guide), which covers install on NVIDIA/AMD/Apple hardware, txt2img, img2img and inpainting. No hands-on run."
 ---
 
 ## Overview

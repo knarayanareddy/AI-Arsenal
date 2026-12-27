@@ -40,7 +40,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [math-500, gpqa-diamond, arc-agi-2, supergpqa]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: Epoch AI FrontierMath hub, v2 notes, public problems, arXiv:2411.04872 and OWID independent coverage (https://ourworldindata.org/grapher/ai-frontiermath-over-time). v2 counts 338=295+43 confirmed; about page still cites v1. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26: Epoch AI FrontierMath hub, v2 notes, public problems, arXiv:2411.04872; v2 338=295+43 confirmed, about page cites v1. Independent: TechCrunch report (https://techcrunch.com/2025/01/19/ai-benchmarking-organization-criticized-for-waiting-to-disclose-funding-from-openai/) covers the OpenAI funding and access disclosure. No hands-on run."
 tags: [evaluation, reasoning, llm, benchmark]
 ---
 
@@ -113,3 +113,4 @@ FrontierMath is the hardest mathematics benchmark in the catalog. It complements
 - [Paper](https://arxiv.org/abs/2411.04872)
 - [Epoch AI transparency note on OpenAI and FrontierMath](https://epoch.ai/blog/openai-and-frontiermath)
 - [Our World in Data: FrontierMath indicator](https://ourworldindata.org/grapher/ai-frontiermath-over-time)
+- [TechCrunch: Epoch AI criticized for delayed disclosure of OpenAI funding](https://techcrunch.com/2025/01/19/ai-benchmarking-organization-criticized-for-waiting-to-disclose-funding-from-openai/)

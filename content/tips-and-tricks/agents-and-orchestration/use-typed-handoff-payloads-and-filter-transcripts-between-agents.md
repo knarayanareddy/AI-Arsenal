@@ -31,7 +31,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI Agents SDK handoffs docs (HandoffInputData, input_filter, remove_all_tools; default forwards full history). Independent: Biegao tutorial https://biegao.ai/en/openai-agents-sdk-handoffs-triage-tutorial confirms filtering and that nested history is not redaction. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI Agents SDK handoffs docs (HandoffInputData, input_filter, remove_all_tools; default forwards full history; nested history does not redact). Independent: Agent Loop Notes (https://agentloopnotes.com/posts/openai-agents-handoffs-vs-agents-as-tools) tested remove_all_tools and confirms it is not a privacy filter. No hands-on test."
 ---
 
 ## What & Why

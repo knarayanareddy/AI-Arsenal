@@ -1,0 +1,76 @@
+{
+  "slice": "18",
+  "checked": 23,
+  "fixed": [
+    {
+      "file": "content/tools/evaluation-and-observability/honeyhive.md",
+      "reason": "Replaced AI Industry Reviews with the StartupsAcquired deal brief confirming the 2026-11-19 agreement to join Elastic and continued customer support; verified free-tier limits on the official pricing page and replaced the stale no-review Buzz line."
+    },
+    {
+      "file": "content/tools/data-ingestion/pinecone.md",
+      "reason": "Tightened the Dear Tech note to the five-month free-tier test's actual findings (2 GB and 1M read-unit limits, tagging, cost caveats); replaced the placeholder Buzz line and stale footer date."
+    },
+    {
+      "file": "content/tools/data-ingestion/elasticsearch.md",
+      "reason": "Narrowed the Wikipedia claim to full-text search, Java/distributed operation and the triple licence; credited official docs for vector search. Replaced the 404 run-elasticsearch-locally.asciidoc resource link with the live official Run Elasticsearch locally guide."
+    },
+    {
+      "file": "content/tools/model-layer/sambanova-cloud.md",
+      "reason": "Corrected rate-limit details (free tier 20 RPM/20 RPD/200k TPD per model; paid Developer tier 20M TPD) and replaced the contradictory no-benchmark Buzz line with the AI Multiple 300-test latency benchmark."
+    },
+    {
+      "file": "content/tools/orchestration/langgraph-tool.md",
+      "reason": "Replaced the generic no-buzz placeholder with the Tools Worth Trying hands-on test results (LangGraph 1.2.23, local Ollama models, prebuilt-agent deprecation)."
+    },
+    {
+      "file": "content/tools/orchestration/open-swe.md",
+      "reason": "Aligned the Buzz section with the cited HVTracker trust scan and its OSSF Scorecard 5.7/10 finding."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/anyscale.md",
+      "reason": "Replaced the AI-drafted affiliate review with TechCrunch reporting on the Nscale acquisition agreement; recorded that Anyscale walked away from the deal on 2026-12-09 and formed a strategic partnership, citing Anyscale's announcement."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/github-copilot.md",
+      "reason": "Replaced the stale 'Reception should be updated' placeholder with Litmus's 2026-11-09 review findings (85/100, inline completions, IDE coverage, model menu, usage-based billing); updated the stale footer."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/augment-code.md",
+      "reason": "Removed the GearScored claim that it confirms Cosmos, which is not on that page; note now covers the Context Engine, Auggie CLI, IDE agent and credit pricing it does support."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/open-notebook.md",
+      "reason": "Corrected star count from 43,297 to 43,263 (ungh.cc and repository data); disclosed that Elephas is a competing vendor; replaced the stale no-independent-review Buzz line."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/zerostack.md",
+      "reason": "Clarified that Hlido's 3 of 5 failures were public-surface checks, added the verified GPL-3.0 licence, and replaced the generic no-buzz placeholder with Hlido's hands-on findings."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/nvidia-gpu-exporter.md",
+      "reason": "Corrected the false claim that MIG metrics are unsupported (README exposes per-MIG-instance and per-vGPU metrics on the native NVML backend); replaced the generic Buzz line with the Big Iron guide and maintainer support note."
+    },
+    {
+      "file": "content/tools/model-layer/axolotl.md",
+      "reason": "Replaced the generic Buzz line and stale footer with the Nodus Compute comparison findings; relabelled Nodus Compute."
+    },
+    {
+      "file": "content/tools/model-layer/llamafactory.md",
+      "reason": "Replaced the AI CAKE content-farm comparison with Fixstars' independent hands-on Llama 4 Scout LoRA SFT using llamafactory-cli and DeepSpeed ZeRO-3 on 8x H100; updated Buzz and stale footer."
+    },
+    {
+      "file": "content/tools/orchestration/coze.md",
+      "reason": "Replaced AI Tools Recap with the AI Agents UK independent review; corrected the false closed/hosted-only claims and frontmatter because ByteDance open-sourced Coze Studio and Coze Loop under Apache-2.0; updated pricing, limitations, resources and Buzz."
+    },
+    {
+      "file": "content/tools/orchestration/agnt-hub.md",
+      "reason": "Replaced the GitHub search placeholder URL and speculative enterprise-governance claims with the actual product documented at platform.agnthub.ai (private cloud agents, skills, isolated Fly Machines, BYO Anthropic key, approval queue); corrected pricing to Free/Pro $19/Power $79 using Toolradar's price check, and rewrote body sections to match."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/litellm.md",
+      "reason": "Replaced saas.pet with TechCrunch and SafeDep coverage of the 2026 LiteLLM PyPI supply-chain compromises; added a limitation about pinning versions and verifying package provenance."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 23 entries against live official and third-party sources. Every promoted source URL resolved except two API base URLs that return 404/405 to GET and are not documentation links. Weak-source patterns: AI-generated review sites (AI Industry Reviews, AI CAKE, saas.pet, Review Galore), AI tool directories (Complete AI Training, Toolradar as a full review substitute), placeholder GitHub search URLs, stale generic Buzz lines that said no independent review existed while the note cited one, and factual gaps (Coze Studio open source, AGNT.Hub product mismatch and pricing, HoneyHive Elastic agreement, Anyscale deal collapse, LiteLLM PyPI compromises). Unchanged entries with verified sources: lindy, restate, ruby-llm, gmi-cloud, ovhcloud-ai-endpoints, saladcloud."
+}

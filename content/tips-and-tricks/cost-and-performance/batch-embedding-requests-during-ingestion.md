@@ -28,7 +28,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked OpenAI embeddings API reference (https://developers.openai.com/api/reference/resources/embeddings/methods/create): batch 1-2,048 inputs, up to 300,000 tokens per request. Confirms per-provider batch limits and per-item retry; community-reported, speedups not benchmarked."
+enrichment_notes: "Reviewed 2026-12-26. Checked OpenAI embeddings API reference (https://developers.openai.com/api/reference/resources/embeddings/methods/create): send 1-2,048 inputs per request, max 300,000 tokens total. Supports provider batch limits; community-reported, and per-item retry and speedups are not benchmarked here."
 ---
 
 ## What & Why

@@ -27,7 +27,7 @@ added_by: maintainer
 source_url: https://platform.claude.com/docs/en/build-with-claude/context-windows
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic context windows docs (https://platform.claude.com/docs/en/build-with-claude/context-windows) confirm input plus max output must fit the window. Independent: token-budget guide (https://interviewsmate.com/learning/ai-engineering/model-routing-and-caching/token-budgets) confirms subtracting output reservation before allocating input."
+enrichment_notes: "Reviewed 2026-12-26. Official: Anthropic context windows docs (https://platform.claude.com/docs/en/build-with-claude/context-windows) confirm input and output share the window; when input plus max_tokens exceeds it, Claude 4.5+ stops with model_context_window_exceeded. Independent: token-budget guide confirms reserving output before input. No tokenizer check."
 ---
 
 ## What & Why

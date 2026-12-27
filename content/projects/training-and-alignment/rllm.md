@@ -63,7 +63,7 @@ best_for:
 avoid_if:
   - "You lack GPU, sandbox, or external-provider budget for rollout-heavy training"
   - "You need supervised fine-tuning only without environment trajectories"
-enrichment_notes: "Reviewed 2026-12-26. Official: docs.rllm-project.com and GitHub README. Independent: Archestack profile (https://archestack.com/best-of-ai/projects/rllm) confirms one agent file across verl/Tinker/Fireworks backends and distributed-training overhead; no training run performed."
+enrichment_notes: "Reviewed 2026-12-26. Official: docs.rllm-project.com and README (verl, Tinker and Fireworks backends). Independent: UC Berkeley rLLM-FinQA report (https://www2.eecs.berkeley.edu/Pubs/TechRpts/2026/EECS-2026-222.pdf) trained with rLLM on 8 H100s using verl and later Tinker; confirms distributed-training overhead. No training run performed."
 ---
 
 ## Overview

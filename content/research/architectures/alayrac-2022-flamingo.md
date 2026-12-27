@@ -22,7 +22,7 @@ practical_applicability: medium
 reproduction_status: reproduced
 result_status: foundational
 has_code: true
-citation_count_approx: 4000
+citation_count_approx: 9753
 
 tldr: "Bridged a frozen vision encoder and a frozen LLM with trainable cross-attention (Perceiver Resampler + gated cross-attention), enabling few-shot vision-language tasks from interleaved image-text prompts — the template most modern VLMs follow."
 key_contribution: "Showed how to graft visual perception onto a pretrained LLM without retraining either: a Perceiver Resampler compresses variable image features into a fixed set of tokens, and gated cross-attention layers inserted into the frozen LLM let it attend to images, giving strong few-shot multimodal learning from interleaved prompts."
@@ -40,7 +40,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2204.14198, official code github.com/mlfoundations/open_flamingo, and Hugging Face Papers https://huggingface.co/papers/2204.14198 (title, year, code link match). Reproduction status remains reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2204.14198, official code github.com/mlfoundations/open_flamingo, and OpenAlex record https://openalex.org/W4225323055 (9,753 citations; title and year match). Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview

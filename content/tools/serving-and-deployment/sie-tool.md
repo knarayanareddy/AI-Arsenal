@@ -37,7 +37,7 @@ alternatives: [stanford-futuredata-colbert]
 github_url: https://github.com/superlinked/sie
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official superlinked/sie repo/docs (Apache-2.0, 3,608 stars, pushed 2026-12-26): 100+ models behind one OpenAI-compatible cluster. Independent ReviewRamble review (https://www.reviewramble.com/github-repos/superlinked-sie) confirms retrieval/OCR fit and notes Kubernetes and telemetry caveats. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26: official superlinked/sie repo (Apache-2.0, pushed 2026-12-26; 100+ models, OpenAI-compatible cluster). Independent SnackOnAI deep dive (2026-07-25) https://www.snackonai.com/p/sie-superlinked-s-inference-engine-solves-the-wrong-problem-that-every-other-serving-stack-was-built confirms multi-model cluster, Kubernetes/KEDA deployment and SGLang generation."
 reviewed_by: ai-assisted
 corresponding_project_entry: sie
 ---
@@ -74,7 +74,7 @@ Superlinked Inference Engine (SIE) is an open-source inference server engineered
 
 ## Getting Started
 
-Superlinked Inference Engine (SIE) is developed at https://github.com/superlinked/sie. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Serving & Deployment tooling.
+Superlinked Inference Engine (SIE) is developed at https://github.com/superlinked/sie No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Serving & Deployment tooling.
 
 
 ## Use Cases
@@ -94,7 +94,7 @@ Provides a unified, highly optimized serving layer specifically designed for mod
 
 ## Limitations / When NOT to Use
 
-Specialized Scope: SIE is explicitly designed for representation and retrieval models; it does not support full autoregressive generation (e.g., Llama-3, Mistral) for which dedicated engines like vLLM or SGLang remain necessary.
+Specialized Scope: SIE focuses on embeddings, rerankers, OCR and extraction, with small open-weight generation through SGLang; large frontier LLM serving still belongs to dedicated engines such as vLLM or SGLang directly.
 
 Ecosystem Integration Depth: As an engine closely aligned with the Superlinked ecosystem, advanced custom pipeline orchestration features depend on adhering to Superlinked data schemas and deployment idioms.
 
@@ -116,4 +116,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-Superlinked Inference Engine (SIE) has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-16 and last reviewed 2026-11-16; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Independent technical deep dive: [SnackOnAI](https://www.snackonai.com/p/sie-superlinked-s-inference-engine-solves-the-wrong-problem-that-every-other-serving-stack-was-built) covers SIE's architecture, Kubernetes/KEDA deployment and SGLang generation path.

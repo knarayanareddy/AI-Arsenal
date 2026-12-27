@@ -47,7 +47,7 @@ related_benchmarks:
   - longjudgebench
   - mcjudgebench
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: ServiceNow-AI/AgentJudgeBench dataset card, SyGra task docs, ACL Anthology EMNLP 2026 paper, arXiv:2608.26623 (3,808 instances; 6 judges). Independent: Agentiqa analysis (https://agentiqa.com/en/blog/llm-as-a-judge-for-ai-agents) confirms the 77–82% hard/no-reference band. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: ServiceNow-AI/AgentJudgeBench dataset card, SyGra task docs, ACL Anthology EMNLP 2026 paper, arXiv:2608.26623 (3,808 instances; 6 judges). Independent: OpenAlex citation record (9 citations) https://openalex.org/W7204561462 No hands-on run."
 tags:
   - evaluation
   - agents

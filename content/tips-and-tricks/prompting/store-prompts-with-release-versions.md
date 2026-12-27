@@ -28,7 +28,7 @@ added_by: maintainer
 source_url: https://langfuse.com/docs/prompt-management/features/prompt-version-control
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Primary: Langfuse prompt version control (https://langfuse.com/docs/prompt-management/features/prompt-version-control) documents immutable versions and environment labels. Independent: LangSmith prompt management (https://docs.langchain.com/langsmith/manage-prompts) documents commit history and tags for release pinning."
+enrichment_notes: "Reviewed 2026-12-26. Primary: Langfuse prompt version control (https://langfuse.com/docs/prompt-management/features/prompt-version-control) documents immutable versions and environment labels. Corroboration: LangSmith prompt management (https://docs.langchain.com/langsmith/manage-prompts) documents commit history and tags for release pinning."
 ---
 
 ## What & Why
@@ -61,4 +61,4 @@ Community-reported: attaching explicit version identifiers to production prompts
 
 Reviewed against:
 - Primary: https://langfuse.com/docs/prompt-management/features/prompt-version-control
-- Independent: https://docs.langchain.com/langsmith/manage-prompts
+- Corroboration: https://docs.langchain.com/langsmith/manage-prompts

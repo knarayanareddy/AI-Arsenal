@@ -6,12 +6,12 @@ job: [model-registry, orchestration]
 description: "Open-source MLOps suite bundling experiment tracking, dataset versioning, remote execution, pipelines, orchestration, Triton-backed serving and fractional GPUs"
 url: "https://clear.ml/"
 cost_model: freemium
-pricing_detail: Apache-2.0 open-source server (self-host free); hosted tiers with a free plan and paid team/enterprise plans
+pricing_detail: Apache-2.0 SDK and agent with an SSPL server (self-host free); hosted tiers include a free Community plan and Pro at $15/user/month plus usage
 tags: [observability, training, kubernetes, battle-tested]
 maturity: production
 stack: [python]
 free_tier: true
-free_tier_limits: Self-hosted server fully free; hosted free tier with usage limits
+free_tier_limits: Self-hosted server is free under SSPL; hosted Community plan is free for small teams with usage limits
 self_hostable: true
 open_source: true
 source_url: "https://github.com/clearml/clearml"
@@ -32,12 +32,12 @@ verdict: solid-choice
 verdict_rationale: The strongest self-hostable all-in-one MLOps suite; chooses breadth and residency control over the polish and mindshare of managed rivals
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: clearml/clearml and clear.ml/docs (tracking, datasets, pipelines, agent, serving). Independent: AI Industry Reviews (https://ai-industry-reviews.com/reviews/clearml) confirms the self-hosted open-core option, hosted pricing, and orchestration breadth. Two-line instrumentation verified in docs."
+enrichment_notes: "Reviewed 2026-12-26. Official: clearml/clearml and clear.ml/docs; Pro is $15/user/month. Independent: Panoply review (https://panoply.io/tools/clearml) confirms the self-hosted open-core option and orchestration breadth. Server is SSPL; SDK and agent are Apache-2.0. Two-line instrumentation verified in docs; no hands-on test."
 ---
 
 ## Overview
 
-ClearML is an Apache-2.0 ML and DL development and production suite organised as five modules plus extras. The Experiment Manager claims automagical tracking from two added lines: `Task.init(project_name=..., task_name=...)` followed by a Logger, and the SDK hooks stdout and the framework callback to capture environments, metrics and artifacts. MLOps/LLMOps orchestration and pipelines live in the separate clearml-agent repository and run tasks on Kubernetes, cloud or bare metal. Data management provides versioned, differentiable datasets on S3, GCS, Azure or NAS. Model serving is the clearml-serving project, which claims new endpoints in under five minutes with NVIDIA Triton-backed GPU serving and out-of-the-box model monitoring. Reports produce shareable Markdown documents, an orchestration dashboard shows the whole compute cluster, and a fractional-GPU project adds container-based, driver-level VRAM limitation. Configuration runs through `clearml-init`, which writes credentials, and `clearml-agent init` for worker hosts; the package is on PyPI, Conda and Artifact Hub, and Optuna integration is advertised.
+ClearML is an open-core ML and DL development and production suite (Apache-2.0 SDK and agent; SSPL server) organised as five modules plus extras. The Experiment Manager claims automagical tracking from two added lines: `Task.init(project_name=..., task_name=...)` followed by a Logger, and the SDK hooks stdout and the framework callback to capture environments, metrics and artifacts. MLOps/LLMOps orchestration and pipelines live in the separate clearml-agent repository and run tasks on Kubernetes, cloud or bare metal. Data management provides versioned, differentiable datasets on S3, GCS, Azure or NAS. Model serving is the clearml-serving project, which claims new endpoints in under five minutes with NVIDIA Triton-backed GPU serving and out-of-the-box model monitoring. Reports produce shareable Markdown documents, an orchestration dashboard shows the whole compute cluster, and a fractional-GPU project adds container-based, driver-level VRAM limitation. Configuration runs through `clearml-init`, which writes credentials, and `clearml-agent init` for worker hosts; the package is on PyPI, Conda and Artifact Hub, and Optuna integration is advertised.
 
 ## Why It's in the Arsenal
 
@@ -48,7 +48,7 @@ The recurring failure in applied ML is not the model, it is the loss of provenan
 - Adoption cost is genuinely two lines, so existing scripts keep their structure and framework rather than being ported.
 - The agent executes on real remote hardware with per-task environment resolution, which turns a validated config into a reproducible one.
 - One product covers tracking, data version control, pipelines, orchestration visibility, serving and fractional GPU limits.
-- Apache-2.0 throughout, with a self-hosting path, PyPI, Conda and Artifact Hub distribution, and a stated backward-compatibility promise for existing logs and pipelines.
+- Apache-2.0 SDK and agent with an SSPL server, a self-hosting path, PyPI, Conda and Artifact Hub distribution, and a stated backward-compatibility promise for existing logs and pipelines.
 
 ## Architecture / How It Works
 
@@ -78,7 +78,7 @@ ClearML competes with MLflow, Weights & Biases and DVC in content/tools/model-la
 
 ## Limitations / When NOT to Use
 
-The cost model is mixed, which is the first thing to settle: the code is Apache-2.0 but the default experience is a hosted ClearML service, and even the fallback demo server publishes launched experiments publicly, so anything sensitive needs a self-hosted ClearML Server. Self-hosting that server is a real operational commitment with database, storage and upgrade paths that you own, and the feature list only partly overlaps the open-source modules, since serving, orchestration and the dashboard each live in their own repository. Five modules plus reports, dashboard and fractional GPU is a wide surface with its own opinions about how you structure projects and pipelines, and adopting part of it means resisting the rest. Two-line instrumentation also means the captured environment is whatever ClearML can introspect, so provenance gaps (unpinned data, unseeded dataloaders) remain your responsibility.
+The cost model is mixed, which is the first thing to settle: the SDK and agent are Apache-2.0 but the server is SSPL, and the default experience is a hosted ClearML service, and even the fallback demo server publishes launched experiments publicly, so anything sensitive needs a self-hosted ClearML Server. Self-hosting that server is a real operational commitment with database, storage and upgrade paths that you own, and the feature list only partly overlaps the open-source modules, since serving, orchestration and the dashboard each live in their own repository. Five modules plus reports, dashboard and fractional GPU is a wide surface with its own opinions about how you structure projects and pipelines, and adopting part of it means resisting the rest. Two-line instrumentation also means the captured environment is whatever ClearML can introspect, so provenance gaps (unpinned data, unseeded dataloaders) remain your responsibility.
 
 ## Integration Patterns
 

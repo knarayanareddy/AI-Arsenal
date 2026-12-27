@@ -1,0 +1,25 @@
+# spot2-08 (projects, 24 files)
+content/projects/agent-systems/mempalace.md
+content/projects/agent-systems/nono.md
+content/projects/agent-systems/orchestrator-ao.md
+content/projects/benchmarks-and-evals/coze-loop.md
+content/projects/benchmarks-and-evals/lmms-eval.md
+content/projects/benchmarks-and-evals/orcareplay.md
+content/projects/data-and-retrieval/langmem.md
+content/projects/data-and-retrieval/nemo-data-designer.md
+content/projects/data-and-retrieval/rag-anything.md
+content/projects/foundation-models/dinov3.md
+content/projects/foundation-models/glm-4.md
+content/projects/foundation-models/hy4.md
+content/projects/foundation-models/qwen3-vl.md
+content/projects/foundation-models/sam2.md
+content/projects/foundation-models/stability-generative-models.md
+content/projects/frameworks/context7.md
+content/projects/frameworks/embabel-agent.md
+content/projects/frameworks/genkit.md
+content/projects/frameworks/sculta.md
+content/projects/inference-engines/aibrix.md
+content/projects/inference-engines/executorch.md
+content/projects/inference-engines/surogate.md
+content/projects/inference-engines/web-llm.md
+content/projects/training-and-alignment/openenv.md

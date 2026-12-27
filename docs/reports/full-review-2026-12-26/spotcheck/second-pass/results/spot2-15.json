@@ -1,0 +1,80 @@
+{
+  "slice": "15",
+  "checked": 23,
+  "fixed": [
+    {
+      "file": "content/tools/data-ingestion/mixedbread.md",
+      "reason": "Replaced affiliate APIRank tutorial with independent Satyajit Ghana analysis of Mixedbread's Toast 1 token-savings claims; removed the unverified stack and pricing claim from the note."
+    },
+    {
+      "file": "content/tools/data-ingestion/screenpipe.md",
+      "reason": "Replaced competitor Knowledgework review with independent Forge PC comparison covering capture, MCP/REST access, privacy and resource estimates."
+    },
+    {
+      "file": "content/tools/data-ingestion/spider.md",
+      "reason": "Updated the Buzz section to cite the scrapingbench 40-task test (37/40 at 0.88 cents) instead of claiming no independent benchmark exists."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/coderabbit.md",
+      "reason": "Replaced stale 'no independent evaluation' and 'draft' body text with DecideNavigator's 10-PR, 40-bug test results (38/40 caught, 68/71 points)."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/junie.md",
+      "reason": "Updated the Buzz section to cite GearScored's independent review and removed stale draft wording while keeping verified plan and feature facts."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/kirocrew.md",
+      "reason": "Updated the Buzz section to cite the Rank Agents code review instead of claiming no independent usage report exists."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/serena.md",
+      "reason": "Tightened the note and Buzz section to cite Michael Li's paired 550-task test finding no pass-rate gain and 21% higher cost/time; removed stale draft wording."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/latitude.md",
+      "reason": "Replaced the European Purpose directory profile with independent The Agent Times coverage of the V2 launch; updated the note and Buzz section."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/ultraeval-audio.md",
+      "reason": "Corrected the benchmark count from 34 to 36 in the body to match the ACL 2026 paper and Benchmark Almanac profile; kept the independent Benchmark Almanac source."
+    },
+    {
+      "file": "content/tools/model-layer/featherless-ai.md",
+      "reason": "Replaced competitor Vynaris blog with independent ModelRanker review of plans and privacy limits; updated the note and Buzz section."
+    },
+    {
+      "file": "content/tools/model-layer/openai-api.md",
+      "reason": "Replaced AI-graded APIbenchmarks scorecard with Artificial Analysis provider measurements covering 97 OpenAI models; updated the note and Buzz section."
+    },
+    {
+      "file": "content/tools/orchestration/activepieces.md",
+      "reason": "Updated the Buzz section to cite AI Workflow Atlas's 11 hands-on labs instead of claiming no independent review exists."
+    },
+    {
+      "file": "content/tools/orchestration/azure-ai-foundry-agent-service.md",
+      "reason": "Updated the Buzz section to cite Armature's 681-session choice-share analysis instead of claiming no independent review exists."
+    },
+    {
+      "file": "content/tools/orchestration/gumloop.md",
+      "reason": "Replaced affiliate TechPilot review with Marketer Milk's two-year review; the note now matches supported pricing, credit, seat and trial facts."
+    },
+    {
+      "file": "content/tools/orchestration/memori.md",
+      "reason": "Replaced weak MakerStack review with Raja Jeevan's independent 35-platform evaluation; clarified that no independent memory-quality benchmark exists and updated the Buzz link."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/cerebrium.md",
+      "reason": "Replaced the AppGradeo grading page with the official announcement and independent The Ouut report; corrected the lifecycle after the Akamai acquisition and wind-down (status deprecated, verdict use-with-caution, new-signup warning, note and body updated)."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/infinity-embedding-server.md",
+      "reason": "Replaced AI-generated Dreaming Press post with independent Linux Dork review covering embeddings, reranking and classification; updated the note and Buzz section."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/uzu.md",
+      "reason": "Tightened the benchmark claim to 55.19 tok/s for short Q&A with Mirai Medium from lilting.ch; added the docs.trymirai.com link and replaced stale no-buzz text."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 23 entries against official sources and third-party pages on 2026-12-27. Every source URL resolved; the slice notes checker passed with 0 failing; schema, structure and taxonomy validation passed; editorial validation found no findings in this slice (the one new full-catalog finding is in portkey.md from another slice). Weak-source patterns found: competitor blogs mislabeled independent (Knowledgework, Vynaris), affiliate tutorial/review sites (APIRank, TechPilot, AppGradeo), AI-graded or directory profiles (APIbenchmarks, European Purpose), AI-authored content (Dreaming Press), and stale body text claiming no independent source existed even after notes cited one. Also corrected UltraEval-Audio's benchmark count (34 to 36) and Cerebrium's lifecycle after confirming the 2026-11-30 Akamai acquisition and wind-down. Remaining third-party sources (DecideNavigator, GearScored, Rank Agents, AI Workflow Atlas, Armature) are editorially independent of the vendors and carry methodology or measured data."
+}

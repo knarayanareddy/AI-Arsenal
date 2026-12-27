@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - "You need a turnkey layout-analysis pipeline with table/formula post-processing out of the box"
   - "You lack a CUDA GPU and flash-attention build environment"
-enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card, arXiv 2510.18234 and independent Pulse test (https://www.runpulse.com/blog/putting-deepseek-ocr-to-the-test), confirming strong table OCR but inconsistent boxes and handwritten forms. No hands-on run.'
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card, arXiv 2510.18234 and Daily Dose of Data Science 150-page test (https://blog.dailydoseofds.com/p/which-ocr-solution-works-best-for): DeepSeek-OCR scored 77.5 overall and led tables at 87.2; arXiv 2601.03714 measured large accuracy drops under semantic corruption. No run by Arsenal.'
 ---
 
 ## Overview

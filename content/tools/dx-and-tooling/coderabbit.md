@@ -110,4 +110,4 @@ Private repositories require a paid plan after the 14-day trial, and the Carrot 
 
 ## Buzz & Reception
 
-CodeRabbit publishes its plans, file limits, and legacy seat prices directly on its pricing page. No independent third-party evaluation of review accuracy was fetched for this draft on 2026-12-26.
+CodeRabbit publishes its plans, file limits, and legacy seat prices directly on its pricing page. Independent test: [DecideNavigator](https://decidenavigator.com/guides/best-ai-code-review-tools) ran CodeRabbit, Greptile and Qodo on 10 pull requests with 40 planted bugs; CodeRabbit caught 38 and scored 68 of 71 possible points.

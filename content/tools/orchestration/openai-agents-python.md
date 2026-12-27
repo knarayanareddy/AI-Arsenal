@@ -72,7 +72,7 @@ At its core, the library exposes two primary primitives: Agent definitions and H
 
 ## Getting Started
 
-openai-agents-python is developed at https://github.com/openai/openai-agents-python. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+openai-agents-python is developed at https://github.com/openai/openai-agents-python No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -114,4 +114,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-openai-agents-python has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-05 and last reviewed 2026-11-05; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Geekflare's review (2026-10-19) covers the small API, default OpenAI tracing and the need for an external engine such as Temporal or DBOS for crash recovery.

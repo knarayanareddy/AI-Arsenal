@@ -24,7 +24,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 13395
+citation_count_approx: 13423
 
 tldr: "Applied OS virtual-memory paging to the KV cache: non-contiguous fixed-size blocks eliminate the 60-80% memory waste of contiguous allocation, enabling 2-4x serving throughput — this is the vLLM paper, and paged KV caches are now universal"
 key_contribution: "Diagnosed that contiguous KV-cache allocation wastes 60-80% of memory to fragmentation and over-reservation, and introduced PagedAttention — block-based virtual KV memory with a block table per sequence, enabling near-zero waste, prefix sharing via copy-on-write, and 2-4x throughput; shipped as vLLM"
@@ -45,7 +45,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2309.06180 (paper and ACM DOI); title and abstract match. Independent: OpenAlex W4387321091 (https://openalex.org/W4387321091) records 13,395 citations and matching title. Reproduction and current status retained; no maintainer run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2309.06180 (paper and ACM DOI); title and abstract match. Independent: OpenAlex W4387321091 (https://openalex.org/W4387321091) records 13,423 citations and matching title. Reproduction and current status retained; no maintainer run."
 ---
 
 ## Overview

@@ -74,7 +74,7 @@ LangGraph is a stateful, low-level orchestration framework designed to construct
 
 ## Getting Started
 
-LangGraph is developed at https://github.com/langchain-ai/langgraph. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+LangGraph is developed at https://github.com/langchain-ai/langgraph No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -116,4 +116,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-LangGraph has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-02 and last reviewed 2026-11-02; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+[Tools Worth Trying](https://toolsworthtrying.com/tools/langgraph) tested LangGraph 1.2.23 on 2026-11-19 with local Ollama models. The hands-on run covered stateful graph agents, checkpoints, human approval and tool calls, and found the prebuilt `create_react_agent` deprecated in favour of `langchain.agents.create_agent`.

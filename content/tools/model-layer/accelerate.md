@@ -32,7 +32,7 @@ verdict: recommended
 verdict_rationale: The de facto distribution layer under the Hugging Face training stack; the right abstraction when you own the training loop
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: huggingface/accelerate repo and docs (Accelerator, prepare, mixed precision). Independent: The Agent Post review (https://theagentpost.co/posts/huggingface-accelerate-review) confirms the thin PyTorch-loop wrapper across CPU/GPU/TPU. Kept limitation: DeepSpeed/FSDP/Megatron integrations remain experimental."
+enrichment_notes: "Reviewed 2026-12-26. Official: huggingface/accelerate repo and docs (Accelerator, prepare, mixed precision). Independent: Pranay Jha guide (https://drpranayjha.com/huggingface-accelerate-multi-gpu-training) confirms Accelerate is a thin layer over torch.distributed that runs one script on one or many GPUs with DDP, FSDP or DeepSpeed."
 ---
 
 ## Overview

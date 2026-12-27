@@ -49,7 +49,7 @@ avoid_when:
   - You need production SLAs and stable dedicated capacity from day one, since the service is labeled Beta and dedicated GPUs require a custom contract.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: featherless.ai/pricing and docs; serverless beta, prepaid credits from $5, failed requests not billed, Chat $25/mo limits, dedicated GPUs custom. Independent Vynaris review: https://vynaris.com/blog/featherless-ai-review — plan limits and API eligibility. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: featherless.ai/pricing and docs; serverless beta, prepaid credits from $5, failed requests not billed, Chat $25/mo limits, dedicated GPUs custom. Independent ModelRanker review (https://modelranker.org/blog/featherless-ai-review) checks plans and privacy limits. No hands-on test.'
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -110,4 +110,4 @@ The service is explicitly in Beta, and popular models can be saturated, forcing 
 
 ## Buzz & Reception
 
-Featherless publishes beta status, prepaid and subscription terms and dedicated GPU options on its pricing page. This review used official pages only; no capacity or latency test was run.
+Featherless publishes beta status, prepaid and subscription terms and dedicated GPU options on its pricing page. Independent review: [ModelRanker](https://modelranker.org/blog/featherless-ai-review) checks plans and privacy limits. No capacity or latency test was run.

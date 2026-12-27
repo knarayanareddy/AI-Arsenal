@@ -1,0 +1,211 @@
+{
+  "generated_at": "2026-12-27T11:05:06.812Z",
+  "total_sampled": 979,
+  "groups": [
+    {
+      "slice": "01",
+      "label": "projects",
+      "count": 25
+    },
+    {
+      "slice": "02",
+      "label": "projects",
+      "count": 25
+    },
+    {
+      "slice": "03",
+      "label": "projects",
+      "count": 25
+    },
+    {
+      "slice": "04",
+      "label": "projects",
+      "count": 25
+    },
+    {
+      "slice": "05",
+      "label": "projects",
+      "count": 24
+    },
+    {
+      "slice": "06",
+      "label": "projects",
+      "count": 24
+    },
+    {
+      "slice": "07",
+      "label": "projects",
+      "count": 24
+    },
+    {
+      "slice": "08",
+      "label": "projects",
+      "count": 24
+    },
+    {
+      "slice": "09",
+      "label": "tools",
+      "count": 23
+    },
+    {
+      "slice": "10",
+      "label": "tools",
+      "count": 23
+    },
+    {
+      "slice": "11",
+      "label": "tools",
+      "count": 23
+    },
+    {
+      "slice": "12",
+      "label": "tools",
+      "count": 23
+    },
+    {
+      "slice": "13",
+      "label": "tools",
+      "count": 23
+    },
+    {
+      "slice": "14",
+      "label": "tools",
+      "count": 23
+    },
+    {
+      "slice": "15",
+      "label": "tools",
+      "count": 23
+    },
+    {
+      "slice": "16",
+      "label": "tools",
+      "count": 23
+    },
+    {
+      "slice": "17",
+      "label": "tools",
+      "count": 23
+    },
+    {
+      "slice": "18",
+      "label": "tools",
+      "count": 23
+    },
+    {
+      "slice": "19",
+      "label": "tools",
+      "count": 23
+    },
+    {
+      "slice": "20",
+      "label": "research",
+      "count": 25
+    },
+    {
+      "slice": "21",
+      "label": "research",
+      "count": 25
+    },
+    {
+      "slice": "22",
+      "label": "research",
+      "count": 25
+    },
+    {
+      "slice": "23",
+      "label": "research",
+      "count": 25
+    },
+    {
+      "slice": "24",
+      "label": "research",
+      "count": 25
+    },
+    {
+      "slice": "25",
+      "label": "research",
+      "count": 25
+    },
+    {
+      "slice": "26",
+      "label": "research",
+      "count": 24
+    },
+    {
+      "slice": "27",
+      "label": "tips-and-tricks",
+      "count": 25
+    },
+    {
+      "slice": "28",
+      "label": "tips-and-tricks",
+      "count": 25
+    },
+    {
+      "slice": "29",
+      "label": "tips-and-tricks",
+      "count": 25
+    },
+    {
+      "slice": "30",
+      "label": "tips-and-tricks",
+      "count": 25
+    },
+    {
+      "slice": "31",
+      "label": "tips-and-tricks",
+      "count": 25
+    },
+    {
+      "slice": "32",
+      "label": "tips-and-tricks",
+      "count": 24
+    },
+    {
+      "slice": "33",
+      "label": "tips-and-tricks",
+      "count": 24
+    },
+    {
+      "slice": "34",
+      "label": "tips-and-tricks",
+      "count": 24
+    },
+    {
+      "slice": "35",
+      "label": "benchmarks",
+      "count": 22
+    },
+    {
+      "slice": "36",
+      "label": "benchmarks",
+      "count": 22
+    },
+    {
+      "slice": "37",
+      "label": "benchmarks",
+      "count": 21
+    },
+    {
+      "slice": "38",
+      "label": "benchmarks",
+      "count": 21
+    },
+    {
+      "slice": "39",
+      "label": "small-verticals",
+      "count": 25
+    },
+    {
+      "slice": "40",
+      "label": "small-verticals",
+      "count": 24
+    },
+    {
+      "slice": "41",
+      "label": "small-verticals",
+      "count": 24
+    }
+  ]
+}

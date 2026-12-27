@@ -36,7 +36,7 @@ avoid_when:
   - "You are still exploring the problem space and want the shortest path from idea to working prototype"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: github.com/google/adk-java README and docs. Independent: Geekflare open-source agent framework comparison (https://geekflare.com/open-source/ai-agent-frameworks) tested Google ADK 2.12 and covers Java/Go support; InfoWorld hands-on covers the Python ADK. JVM load not measured."
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/google/adk-java README and docs. Independent: Geekflare open-source agent framework comparison (https://geekflare.com/open-source/ai-agent-frameworks) tested Google ADK and covers its Python, TypeScript, Java and Go support. JVM load not measured."
 buzz_sources: []
 ---
 

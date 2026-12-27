@@ -45,7 +45,7 @@ avoid_when:
   - You need a low-overhead production monitor rather than an offline evaluator that records and visualizes test runs
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: evalscope.readthedocs.io and github.com/modelscope/evalscope; one CLI for LLM/VLM/agent benchmarks and perf tests. Independent Morning Commit profile: https://themorningcommit.com/research/2026-12-12/2026-12-12-evalscope-tool-profile — workflow and limits. No hands-on run.'
+enrichment_notes: 'Reviewed 2026-12-26: evalscope.readthedocs.io and github.com/modelscope/evalscope; one CLI for LLM/VLM/agent benchmarks and perf tests. Independent: ZacksTang hands-on benchmark (https://www.cnblogs.com/zackstang/p/19066436) ran accuracy, perf and vLLM/SGLang comparisons with EvalScope. No hands-on run here.'
 verdict: recommended
 verdict_rationale: A broad, extensible evaluation runner with both model-quality and serving-performance paths
 status: active
@@ -96,7 +96,7 @@ Run EvalScope from a pinned environment in CI or a scheduled benchmark worker, s
 
 ## Buzz & Reception
 
-3,105 GitHub stars verified during the 2026-07-19 discovery sweep; ModelScope community project with active benchmark and dashboard development.
+The repository had 3,864 GitHub stars on 2026-12-27 (ungh.cc); ModelScope community project with active benchmark and dashboard development. ZacksTang's Aug 2025 hands-on benchmark used EvalScope for accuracy, stress testing and vLLM/SGLang comparisons.
 
 ## Resources
 

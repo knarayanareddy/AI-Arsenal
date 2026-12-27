@@ -38,7 +38,7 @@ github_url: https://github.com/oumi-ai/oumi
 docs_url: null
 enrichment_status: reviewed
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official: oumi-ai/oumi repo (YAML recipes, SFT/DPO/GRPO, evaluation, inference, vLLM). Independent: Archestack comparison (https://archestack.com/best-of-ai/compare/oumi-vs-trl) confirms lifecycle scope and Apache-2.0. Still beta; abstraction and upstream dependency limits confirmed."
+enrichment_notes: "Reviewed 2026-12-26. Official oumi-ai/oumi repo (YAML recipes, SFT/DPO/GRPO, evaluation, inference, vLLM; README notes beta). Independent SiliconANGLE report (https://siliconangle.com/2025/01/29/startup-backed-top-universities-aims-deliver-fully-open-ai-development-platform) covered the Apache-2.0 launch and its unified train, evaluate and deploy scope."
 corresponding_project_entry: oumi
 ---
 
@@ -74,7 +74,7 @@ Oumi is an end-to-end, open-source framework designed to streamline the lifecycl
 
 ## Getting Started
 
-Oumi is developed at https://github.com/oumi-ai/oumi. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Model Layer tooling.
+Oumi is developed at https://github.com/oumi-ai/oumi No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Model Layer tooling.
 
 
 ## Use Cases

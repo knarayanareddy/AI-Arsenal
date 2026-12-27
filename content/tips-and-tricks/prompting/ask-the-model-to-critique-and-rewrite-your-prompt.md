@@ -29,7 +29,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: Anthropic Metaprompt cookbook and Self-Refine paper (https://arxiv.org/abs/2303.17651): critique-and-rewrite improves outputs iteratively; cookbook output is a starting point, not guaranteed optimal. No benchmark run."
+enrichment_notes: "Checked 2026-12-26. Anthropic Metaprompt cookbook (https://platform.claude.com/cookbook/misc-metaprompt) generates a prompt template as a starting point for iteration; Self-Refine (https://arxiv.org/abs/2303.17651) finds iterative self-feedback and refinement improves outputs across tasks. No benchmark run."
 ---
 
 ## What & Why

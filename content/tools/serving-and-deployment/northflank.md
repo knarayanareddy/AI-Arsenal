@@ -49,7 +49,7 @@ avoid_when:
   - You need a dedicated LLM serving platform with GPU cold-start tuning and per-request inference APIs; Northflank is general compute and containers.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: northflank.com/pricing and docs. Independent: RankAgents Northflank review (https://rankagents.app/blog/northflank-review) confirms microVM sandboxes and own-cloud option, and notes the October 2026 secret-exposure breach and sparse AI data terms. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official northflank.com/pricing and docs confirm microVM sandboxes and own-cloud option. Independent: BleepingComputer (2026-10-31, https://www.bleepingcomputer.com/news/security/northflank-security-breach-leads-to-abuse-of-customers-ai-api-keys) reports the October 2026 breach where customer secrets were decrypted and AI API keys abused. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -118,4 +118,4 @@ Create an account and add a payment method for the Sandbox. Create a project, li
 
 ## Buzz & Reception
 
-Northflank publishes a free Sandbox and customer case studies; RankAgents' independent review confirms microVM sandboxes and notes the October 2026 secret-exposure breach. No hands-on test was run here.
+Northflank publishes a free Sandbox and customer case studies; BleepingComputer reported the October 2026 breach in which customer secrets were decrypted and AI API keys were abused. No hands-on test was run here.

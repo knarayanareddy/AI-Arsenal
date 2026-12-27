@@ -47,7 +47,7 @@ status: active
 enrichment_status: reviewed
 last_reviewed: '2026-12-26'
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (BSD-3-Clause; 5,264 stars; pushed 2026-12-26) and Meet Prajapati Android benchmark (https://meetprajapati.com/blogs/executorch-android-offline-llama-chat-benchmarks). Confirms torch.export/.pte flow, delegates, selective build and ETDump; on-device test shows ~20 tok/s but weaker structured output. No local device run."
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (BSD-3-Clause; 5,264 stars; pushed 2026-12-26) and Meet Prajapati Android benchmark (https://meetprajapati.com/blogs/executorch-android-offline-llama-chat-benchmarks). Confirms torch.export/.pte flow, delegates, selective build and ETDump; Pixel 8a test shows ~20-23 tok/s but factual errors. No local device run."
 ---
 
 ## Overview
@@ -111,4 +111,4 @@ ExecuTorch is the PyTorch-native edge runtime beside [LiteRT](./litert.md), [ONN
 - [Getting started](https://docs.pytorch.org/executorch/main/getting-started.html)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

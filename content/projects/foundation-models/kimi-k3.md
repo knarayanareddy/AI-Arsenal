@@ -42,7 +42,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: MoonshotAI/Kimi-K3 README and kimi.com blog. Independent: Vals AI (https://www.vals.ai/models/kimi_kimi-k3) scores K3 52.95% on its Vals Index and confirms 1M context and July 2026 release. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: MoonshotAI/Kimi-K3 README and kimi.com blog. Independent: Vals AI (https://www.vals.ai/models/kimi_kimi-k3) scores K3 51.15% on its Vals Index (#33 of 41) and confirms 1M context and a July 2026 release. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

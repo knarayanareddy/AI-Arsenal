@@ -170,6 +170,8 @@ Which tool executes this is [choose-eval-framework](./choose-eval-framework.md);
 - [Braintrust](../../projects/benchmarks-and-evals/braintrust.md)
 - [Phoenix](../../projects/benchmarks-and-evals/phoenix.md)
 - [OpenAI Evals](../../tools/evaluation-and-observability/openai-evals.md)
+- [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
+- [G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment](https://arxiv.org/abs/2303.16634)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

@@ -2,8 +2,8 @@
 id: guo-2025-log-linear-attention
 title: 'Log-Linear Attention'
 phase: architectures
-venue: arxiv-preprint
-year: 2025
+venue: iclr
+year: 2026
 authors:
   - Guo, H.
   - Yang, S.
@@ -15,7 +15,7 @@ arxiv_id: '2506.04761'
 arxiv_url: https://arxiv.org/abs/2506.04761
 pdf_url: https://arxiv.org/pdf/2506.04761
 code_url: null
-venue_url: null
+venue_url: "https://proceedings.iclr.cc/paper_files/paper/2026/hash/939a9a2604f13729a4ec36ad25d10c60-Abstract-Conference.html"
 practical_applicability: medium
 reproduction_status: no-code
 result_status: current
@@ -35,7 +35,7 @@ added_date: '2026-12-26'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: checked arXiv:2506.04761 metadata and abstract via arXiv API; abs page HTTP 200. Abstract and metadata checked; no full paper or hands-on test. No code repository linked in the arXiv metadata. Independent: OpenAlex record https://openalex.org/W4416076333 lists 63 citations; title matched."
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv:2506.04761 metadata/abstract via arXiv API and the ICLR 2026 proceedings record; no code repository linked in arXiv metadata. Independent: OpenAlex https://openalex.org/W4416076333 lists 63 citations. Abstract-level check; no full paper or hands-on test."
 ---
 
 ## Overview
@@ -83,3 +83,4 @@ This entry sits in architectures beside `gu-2023-mamba` and `feng-2026-recurloop
 
 - [Paper (PDF)](https://arxiv.org/pdf/2506.04761)
 - [arXiv](https://arxiv.org/abs/2506.04761) — abstract and metadata checked 2026-12-26.
+- [ICLR 2026 proceedings](https://proceedings.iclr.cc/paper_files/paper/2026/hash/939a9a2604f13729a4ec36ad25d10c60-Abstract-Conference.html)

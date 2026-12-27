@@ -39,7 +39,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [theagentcompany, gaia2, appworld]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: siegelz/core-bench, HAL site, Hugging Face dataset, arXiv:2409.11363 (270 tasks from 90 papers; three difficulty levels). Independent: CausaMind audit BI-2026-044 (https://causamind.com/benchmark-issues/BI-2026-044) confirms grading errors fixed in v1.1. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: siegelz/core-bench, HAL site, Hugging Face dataset, arXiv:2409.11363 (270 tasks from 90 papers; three difficulty levels). Independent: CausaMind BI-2026-044 (https://causamind.com/benchmark-issues/BI-2026-044) records grading errors and a dead-URL task; the team acknowledged them and moved to CORE-Bench v1.1. No hands-on run."
 tags: [evaluation, agents, research, benchmark]
 ---
 

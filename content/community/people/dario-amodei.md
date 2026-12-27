@@ -16,7 +16,7 @@ added_by: maintainer
 last_reviewed: '2026-12-26'
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: official Anthropic company and research pages plus Wikipedia biography (https://en.wikipedia.org/wiki/Dario_Amodei) confirmed cofounder/CEO role and writing on safety, compute and responsible scaling."
+enrichment_notes: "Reviewed 2026-12-26: Wikipedia biography (https://en.wikipedia.org/wiki/Dario_Amodei) confirms cofounder/CEO role; official Anthropic company, research and Responsible Scaling Policy pages confirm safety, compute and scaling work."
 ---
 
 ## Overview
@@ -40,4 +40,5 @@ Anthropic's constitutional-AI research direction; the Responsible Scaling Policy
 
 - [Anthropic research](https://www.anthropic.com/research)
 - [Responsible Scaling Policy](https://www.anthropic.com/responsible-scaling-policy)
+- [Wikipedia biography](https://en.wikipedia.org/wiki/Dario_Amodei)
 

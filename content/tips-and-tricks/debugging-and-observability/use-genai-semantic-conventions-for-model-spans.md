@@ -26,7 +26,7 @@ added_date: "2026-12-26"
 added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenTelemetry GenAI semantic-conventions-genai repo (client inference spans, token metrics, Development status). Independent: Grafana Cloud docs https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/get-started/opentelemetry confirm gen_ai.* attribute instrumentation. No export test."
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenTelemetry GenAI semantic-conventions-genai repo (client inference spans, token metrics, Development status). Third-party guide: Grafana Cloud (https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/get-started/opentelemetry) documents gen_ai.* attribute instrumentation. No export test."
 ---
 
 ## What & Why

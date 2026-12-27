@@ -30,7 +30,7 @@ added_by: repo-maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
 source_url: "https://huggingface.co/docs/trl/sft_trainer"
-enrichment_notes: "Checked TRL SFT Trainer tool-calling format and Chat Templates docs on 2026-12-26: tool_calls plus tool role messages, tools schema column, assistant-only loss markers. Independent vLLM Tool Calling docs (https://docs.vllm.ai/en/latest/features/tool_calling.html) require matching chat template and parser at inference. No training run."
+enrichment_notes: "Checked TRL SFT Trainer tool-calling format and Chat Templates docs on 2026-12-26: tool_calls plus tool role messages, tools schema column, assistant-only loss markers. Corroboration: vLLM Tool Calling docs (https://docs.vllm.ai/en/latest/features/tool_calling.html) require matching chat template and parser at inference. No training run."
 ---
 
 ## What & Why

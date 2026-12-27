@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - You require a fully self-hosted documentation corpus with controlled ingestion and no hosted dependency.
   - You need guaranteed coverage or freshness for private libraries without maintaining and evaluating your own corpus.
-enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (MIT, push 2026-07-11) and hosted service. Independent: Few Servers test (https://www.fewservers.com/posts/context7-mcp-explained-tested) ran MCP 4.1.1 without key: 2 tools, 1.6-2.4 s calls, 2 of 3 answers correct. No workload test here."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub (MIT, push 2026-12-25) and hosted service. Independent: Few Servers test (https://www.fewservers.com/posts/context7-mcp-explained-tested) ran MCP 4.1.1 without key: 2 tools, 1.6-2.4 s calls, 2 of 3 answers correct. No workload test here."
 ---
 
 ## Overview

@@ -16,7 +16,7 @@ added_by: maintainer
 last_reviewed: '2026-12-26'
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: official Hugging Face profile and company about page plus Wikipedia entry (https://en.wikipedia.org/wiki/Hugging_Face) confirmed cofounder/CEO role, Datasets and Transformers work, and open-data advocacy context."
+enrichment_notes: "Reviewed 2026-12-26: official Hugging Face profile and company about page plus Wikipedia entry (https://en.wikipedia.org/wiki/Hugging_Face) confirm co-founder role and Datasets/Transformers work; Semafor interview (https://www.semafor.com/article/12/04/2026/hugging-faces-ceo-on-jensen-huang-china-and-the-future-of-open-source-ai) confirms current co-founder/CEO role and open-source advocacy."
 ---
 
 ## Overview
@@ -41,4 +41,6 @@ Hugging Face as a company and platform; the Datasets and Transformers libraries;
 - [Datasets library](https://github.com/huggingface/datasets)
 - [Transformers library](https://github.com/huggingface/transformers)
 - [Hugging Face — about](https://huggingface.co/about)
+- [Wikipedia — Hugging Face](https://en.wikipedia.org/wiki/Hugging_Face)
+- [Semafor interview with Clément Delangue](https://www.semafor.com/article/12/04/2026/hugging-faces-ceo-on-jensen-huang-china-and-the-future-of-open-source-ai)
 

@@ -40,7 +40,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: QwenLM/Qwen-AgentWorld README and qwen.ai blog. Independent: ReviewRamble profile (https://www.reviewramble.com/models/qwen-agentworld-35b-a3b) confirms 35B-A3B, AgentWorldBench 56.39 and Apache-2.0; 397B weights not released. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: QwenLM/Qwen-AgentWorld README (35B-A3B, AgentWorldBench 56.39, Apache-2.0) and qwen.ai blog. Independent: Soroush Sarabi analysis (https://soroushsarabi.com/blog/posts/2026-06-26-when-the-agent-learns-to-imagine-the-environment) covers the seven-domain world model and AgentWorldBench design. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

@@ -20,7 +20,7 @@
 | `agentops` | [AgentOps](./evaluation-and-observability/agentops.md) | Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK |
 | `agents-anywhere` | [Agents-Anywhere](./orchestration/agents-anywhere.md) | Cross-device workbench for driving and monitoring agents on remote machines over ACP |
 | `agno` | [Agno](./orchestration/agno.md) | Python SDK plus AgentOS runtime for building, serving and operating self-hosted agent platforms |
-| `agnt-hub` | [AGNT.Hub](./orchestration/agnt-hub.md) | Build and manage secure, private AI agents with custom skills and policies |
+| `agnt-hub` | [AGNT.Hub](./orchestration/agnt-hub.md) | Hosted platform for private cloud AI agents with installable skills, isolated VMs and approval queues |
 | `ai-engineering-from-scratch` | [AI Engineering From Scratch](./dx-and-tooling/ai-engineering-from-scratch.md) | Dependency-light implementations of transformers, agent loops, RAG and MCP servers written to be read and run |
 | `ai-gateway` | [Envoy AI Gateway](./serving-and-deployment/ai-gateway.md) | Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally |
 | `ai-infra-guard` | [AI Infra Guard](./evaluation-and-observability/ai-infra-guard.md) | Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product |
@@ -341,7 +341,7 @@
 | `prompty` | [Prompty](./dx-and-tooling/prompty.md) | Microsoft prompt asset format and SDKs for managing, debugging, and evaluating LLM prompts |
 | `proofagent` | [ProofAgent](./evaluation-and-observability/proofagent.md) | Agent guardrails and multi-turn adversarial evaluation platform with an open-source testing harness |
 | `provael` | [Provael](./evaluation-and-observability/provael.md) | Open-source red-team CLI with paid independent assessments for AI policy and embodied-agent safety |
-| `puppeteer` | [Puppeteer](./data-ingestion/puppeteer.md) | Node.js browser automation library for Chrome and Chromium workflows |
+| `puppeteer` | [Puppeteer](./data-ingestion/puppeteer.md) | Node.js browser automation library for Chrome, Chromium and Firefox workflows |
 | `pydantic-ai-tool` | [Pydantic AI](./orchestration/pydantic-ai-tool.md) | Typed Python AI SDK with an agent loop, dependency injection, model swapping by string id, and a harness for long-running work |
 | `pyrit` | [PyRIT](./evaluation-and-observability/pyrit.md) | Microsoft's Python Risk Identification Toolkit for red-teaming generative AI systems, born from its AI Red Team |
 | `pytorch-lightning` | [PyTorch Lightning](./model-layer/pytorch-lightning.md) | The organize-don't-abstract PyTorch training framework — LightningModule structures your code while the Trainer owns distribution and checkpointing |

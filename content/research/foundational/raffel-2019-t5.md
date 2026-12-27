@@ -86,4 +86,4 @@ Sits between `devlin-2018-bert` (foundational/) and `brown-2020-gpt3` (foundatio
 - [JMLR version](https://jmlr.org/papers/v21/20-074.html)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline; metadata checked via arXiv and OpenAlex.*

@@ -1,0 +1,48 @@
+{
+  "slice": "26",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/research/agents-and-reasoning/wu-2023-autogen.md",
+      "reason": "Replaced Hugging Face Papers mirror used as evidence with the independent OpenAlex record W4385965642 (title and year match; 5,477 citations); arXiv metadata and official microsoft/autogen code verified."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/wu-2026-proactive-memory-agent.md",
+      "reason": "Replaced Hugging Face Papers mirror with the independent OpenAlex record W7167887005 (title and authors match; 30 citations); confirmed no code repository is linked in the arXiv metadata."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/zeng-2026-cosearch.md",
+      "reason": "Replaced Hugging Face Papers as the independent source with OpenAlex W7155036057 (matching title and authors; 6 citations; Semantic Scholar also confirms the record) and updated the Resources link."
+    },
+    {
+      "file": "content/research/architectures/su-2021-rope.md",
+      "reason": "Replaced Hugging Face Papers with the independent OpenAlex record W4388979610 (matching title; Neurocomputing 2023; 9,061 citations), and fixed the stale 2026-07-08 footer."
+    },
+    {
+      "file": "content/research/training-and-alignment/yuan-2024-self-rewarding.md",
+      "reason": "Replaced the OpenAlex API URL and Hugging Face Papers with the OpenAlex work page W4391047180 (matching title; 1,400 citations; ICML 2024); confirmed no official code release exists."
+    },
+    {
+      "file": "content/research/sota-benchmarks.md",
+      "reason": "Replaced two retired Papers with Code links: the MMLU link redirected to Hugging Face trending and the MATH link redirected to an unrelated HF dataset. Now cites the MMLU paper (arXiv:2009.03300) and official MATH repository; updated the note to match."
+    },
+    {
+      "file": "content/research/emerging-techniques.md",
+      "reason": "Tightened the note to what the InfoQ 2026 trends report actually covers (reasoning models, RAG/GraphRAG, agents), verified all four internal watchlist links exist, and fixed the stale 2026-06-14 footer."
+    },
+    {
+      "file": "content/research/foundational/raffel-2019-t5.md",
+      "reason": "Fixed the stale 2026-07-08 footer and removed the outdated GitHub API wording; note sources (arXiv, JMLR, OpenAlex W2981852735) verified."
+    },
+    {
+      "file": "content/research/foundational/radford-2019-gpt2.md",
+      "reason": "Corrected the overstated Semantic Scholar citation claim from 32k+ to the live record's 30,299 citations after opening the page; title, year and authors match."
+    },
+    {
+      "file": "content/research/surveys/du-2026-agent-memory-survey.md",
+      "reason": "Replaced the Hugging Face Papers discussion link in Resources with the OpenAlex record W7134857392 cited in the note."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 research entries against arXiv API metadata, OpenAlex records, Semantic Scholar, Crossref and live URL checks. Weak-source patterns: Hugging Face Papers mirror pages treated as independent evidence (4 notes plus 1 resource link), two dead Papers with Code URLs redirecting to unrelated Hugging Face pages, one overstated citation count, and three stale footer dates. All replacement URLs returned HTTP 200; slice checker reports 0 failing and schema/structure validation pass."
+}

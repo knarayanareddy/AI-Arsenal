@@ -27,7 +27,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Pinecone chunking guide recommends simple baselines and deliberate overlap tuning. Independent: chunking evaluation (https://arxiv.org/abs/2601.14123) finds overlap gave no measurable retrieval gain while raising indexing cost; zero overlap is a valid baseline to test on a labeled set."
+enrichment_notes: "Reviewed 2026-12-26. Pinecone chunking guide (https://www.pinecone.io/learn/chunking-strategies) recommends starting with fixed-size chunking, then testing variants. Independent: chunking evaluation (https://arxiv.org/abs/2601.14123) finds overlap gives no measurable benefit and raises indexing cost; zero overlap is a valid baseline to test on a labeled set."
 ---
 
 ## What & Why

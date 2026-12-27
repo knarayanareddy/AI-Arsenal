@@ -55,7 +55,7 @@ avoid_when:
   - "A simple file-based dataset loader is enough; FiftyOne adds a dataset app and query layer you may not need."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against docs.voxel51.com and voxel51/fiftyone; independent scored.tools review (https://scored.tools/blog/fiftyone-review-2026) confirms the open-source CV dataset toolkit, plugin ecosystem and paid Enterprise tier. No hands-on dataset run."
+enrichment_notes: "Reviewed 2026-12-26 against docs.voxel51.com and voxel51/fiftyone; independent ReviewRamble review (2026-12-13; https://www.reviewramble.com/github-repos/fiftyone) confirms the Apache-2.0 CV dataset toolkit, plugin system and paid Team/Enterprise platform. No hands-on dataset run."
 corresponding_project_entry: null
 buzz_sources: []
 ---

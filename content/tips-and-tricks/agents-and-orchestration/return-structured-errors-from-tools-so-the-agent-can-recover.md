@@ -30,7 +30,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked Anthropic tool-design guide (https://www.anthropic.com/engineering/writing-tools-for-agents) and MCP tools specification; actionable error messages with categories and retryability steer recovery better than opaque codes. Confirms structured error fields; community-reported, no benchmark."
+enrichment_notes: "Reviewed 2026-12-26. Anthropic tool-design guide (https://www.anthropic.com/engineering/writing-tools-for-agents) recommends actionable error responses instead of opaque codes or tracebacks; MCP Tools spec (https://modelcontextprotocol.io/specification/2025-06-18/server/tools) defines isError flags and message content for execution errors. Community-reported; no benchmark."
 ---
 
 ## What & Why

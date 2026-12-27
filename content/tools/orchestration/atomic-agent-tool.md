@@ -37,7 +37,7 @@ github_url: https://github.com/AtomicBot-ai/atomic-agent
 docs_url: null
 enrichment_status: reviewed
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README. Independent: TheMenonLab review (https://themenonlab.blog/blog/atomic-agent-local-first-ai-agent-gaia-benchmark) confirms local-first llama.cpp agent and published GAIA L1 69.8% run with same model vs Hermes; developer preview with moving APIs."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README. Independent: TheMenonLab review (https://themenonlab.blog/blog/atomic-agent-local-first-ai-agent-gaia-benchmark) covers the local-first llama.cpp agent and the project's published GAIA L1 69.8% run with the same model vs Hermes; developer preview with moving APIs."
 corresponding_project_entry: atomic-agent
 ---
 
@@ -113,4 +113,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-Atomic Agent has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-13 and last reviewed 2026-11-13; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+TheMenonLab covered Atomic Agent on 2026-09-10, noting the local-first llama.cpp loop and the project's published GAIA Level 1 result (37/53, 69.8%, same Qwen3.6 model as Hermes), and warning that it is a developer preview. The benchmark has not been independently reproduced; no hands-on test by the catalog.

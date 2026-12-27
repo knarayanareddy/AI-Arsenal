@@ -121,4 +121,4 @@ OpenEvals is the application-output evaluator beside [AgentEvals](./agentevals.m
 - [AgentEvals repository](https://github.com/langchain-ai/agentevals)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed; source documents fetched 2026-12-26.*

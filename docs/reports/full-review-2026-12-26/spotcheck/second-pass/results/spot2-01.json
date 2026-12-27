@@ -1,0 +1,52 @@
+{
+  "slice": "01",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/projects/agent-systems/freefall.md",
+      "reason": "Tightened the note to what the Hidden Logic Lab test supports (background-mode gaps, an unconfirmed send, early Private frames showing another window) and removed the unsupported 'other reviews report slow or missed clicks' clause."
+    },
+    {
+      "file": "content/projects/agent-systems/refact.md",
+      "reason": "Replaced the finance/affiliate InvestoMakers review with TheAI Academy's independent review, which confirms the Refact Cloud shutdown, archived repo, fork move and local-first limits."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/agentcompass.md",
+      "reason": "Removed stale 'draft' wording from the body footer; the entry is reviewed."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/vlmevalkit.md",
+      "reason": "Relabeled the ACM MM 2024 paper as the tool paper (same team) and added an independent NeurIPS 2026 workshop audit paper (arXiv:2610.13548) that builds an audit layer on VLMEvalKit; removed stale 'draft' footer wording."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/cleanlab.md",
+      "reason": "Corrected the note's license claim: the repository LICENSE and frontmatter are Apache-2.0 since 2.8.0 (older releases AGPL-3.0). Replaced the weak DiscoverAI review with Hivebook's independent review and 1,500-row noise test."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/ultrarag.md",
+      "reason": "Replaced the AI-graded M8ven directory listing with independent Fuller-Smith analysis of UltraRAG's MCP component assembly and low-code tradeoffs, and adjusted the note to match that source."
+    },
+    {
+      "file": "content/projects/foundation-models/moss-tts.md",
+      "reason": "Added the verified URL for the AIFoss review that supports the existing claim about XTTS v2 cloning fidelity and rough setup."
+    },
+    {
+      "file": "content/projects/frameworks/ag-ui.md",
+      "reason": "Removed an unlinked second source and an unsupported '1.0' claim; the note now cites InfoWorld for the event-driven architecture, 16 event types and Dojo demos."
+    },
+    {
+      "file": "content/projects/frameworks/mindspore.md",
+      "reason": "Replaced a review that falsely claimed the GitHub mirror was stuck in 2024 (GitHub shows pushes on 2026-12-26) with Circuit Vibe's independent report on a 285B model trained on 8,192 Ascend 910C accelerators with MindSpore."
+    },
+    {
+      "file": "content/projects/inference-engines/litert.md",
+      "reason": "Removed stale 'draft' wording from the body footer; the entry is reviewed."
+    },
+    {
+      "file": "content/projects/inference-engines/ogx.md",
+      "reason": "Removed stale 'draft' wording from the body footer; the entry is reviewed."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 entries against official repos/docs and independent sources. Every cited independent URL returned HTTP 200 except the ACM DOI (403 to curl; valid ACM MM 2024 record confirmed). Weak patterns: AI-graded/directory listings (M8ven) and affiliate/SEO reviews (InvestoMakers), an incorrect license in a note, unlinked secondary sources, unsupported added claims, and stale 'draft' footers on four reviewed entries. Notes checker reports 0 failing."
+}

@@ -36,7 +36,7 @@ avoid_when:
   - "You want a thin client over a hosted model and nothing else to operate"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: github.com/eosphoros-ai/DB-GPT repo/docs. Independent: ReviewRamble review (https://www.reviewramble.com/github-repos/db-gpt) scores 3.6/5 and warns default settings are unsafe for production databases; Scopic evaluation compares Text2SQL frameworks. No deployment or benchmark reproduced."
+enrichment_notes: "Reviewed 2026-12-26. Official: github.com/eosphoros-ai/DB-GPT repo/docs. Independent: ReviewRamble review (https://www.reviewramble.com/github-repos/db-gpt) scores 3.6/5 and warns default settings are unsafe for production databases. No deployment or benchmark reproduced."
 buzz_sources: []
 ---
 

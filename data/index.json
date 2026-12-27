@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T21:21:05.791Z",
+    "generated_at": "2026-12-27T14:14:52.718Z",
     "total_projects": 671,
     "total_tools": 459,
     "total_papers": 294,
@@ -1386,7 +1386,7 @@
       "id": "agnt-hub",
       "type": "tool",
       "name": "AGNT.Hub",
-      "description": "Build and manage secure, private AI agents with custom skills and policies",
+      "description": "Hosted platform for private cloud AI agents with installable skills, isolated VMs and approval queues",
       "tags": [
         "orchestration",
         "security"
@@ -1396,7 +1396,7 @@
       "last_updated": "2026-12-26",
       "category": null,
       "maturity": "beta",
-      "cost_model": "paid",
+      "cost_model": "freemium",
       "status": "active",
       "featured": false
     },
@@ -5161,7 +5161,7 @@
       "category": null,
       "maturity": "production",
       "cost_model": "usage-based",
-      "status": "active",
+      "status": "deprecated",
       "featured": false
     },
     {
@@ -17213,7 +17213,7 @@
       "category": null,
       "maturity": "beta",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "deprecated",
       "featured": false
     },
     {
@@ -20813,7 +20813,7 @@
       "last_updated": "2026-12-26",
       "category": null,
       "maturity": "production",
-      "cost_model": "paid",
+      "cost_model": "freemium",
       "status": "active",
       "featured": false
     },
@@ -22946,7 +22946,7 @@
       "id": "ml-intern",
       "type": "project",
       "name": "ml-intern",
-      "description": "Retired Hugging Face agent that researched, wrote and shipped ML code, now archived with its CLI and hosted app shut down",
+      "description": "Retired Hugging Face agent that researched, wrote and shipped ML code, now archived and moved to the HuggingChat repo",
       "tags": [
         "huggingface",
         "agents"
@@ -28705,7 +28705,7 @@
       "id": "puppeteer",
       "type": "tool",
       "name": "Puppeteer",
-      "description": "Node.js browser automation library for Chrome and Chromium workflows",
+      "description": "Node.js browser automation library for Chrome, Chromium and Firefox workflows",
       "tags": [
         "data",
         "cloud"

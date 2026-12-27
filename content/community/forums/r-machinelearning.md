@@ -30,7 +30,7 @@ related_communities:
   - "r-localllama"
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: reddit.com/r/MachineLearning. Independent: KissMyPost stats (https://kissmypost.com/subreddit/MachineLearning) list 3.1M subscribers and about 52 posts a month from 43 authors. Existing very-active rating from the 2026-07-08 RSS remains recorded; safety caveat applies."
+enrichment_notes: "Reviewed 2026-12-26. Official: reddit.com/r/MachineLearning. Independent: KissMyPost stats (https://kissmypost.com/subreddit/MachineLearning) list 3.1M subscribers and 592 posts in November 2026 from 401 authors. Existing very-active rating from the 2026-07-08 RSS remains recorded; safety caveat applies."
 ---
 
 ## Overview
@@ -57,7 +57,7 @@ Don't treat upvotes as peer review: hype cycles and karma dynamics shape visibil
 
 ## Activity & health
 
-The subreddit's public RSS feed showed multiple new posts on the check date itself (entries timestamped 2026-07-08 at 17:06, 16:06, and 13:51 UTC), indicating multiple posts per day with active comment threads (checked 2026-07-08). This supports `activity_level: very-active`.
+The subreddit's public RSS feed showed multiple new posts on the check date itself (entries timestamped 2026-07-08 at 17:06, 16:06, and 13:51 UTC), indicating multiple posts per day with active comment threads (checked 2026-07-08). KissMyPost's public stats page reports 3.1M subscribers and 592 posts in November 2026 from 401 authors (checked 2026-12-26). This supports `activity_level: very-active`.
 
 ## Safety & moderation
 

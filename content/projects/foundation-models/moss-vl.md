@@ -52,7 +52,7 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenMOSS/MOSS-VL README and arXiv:2608.15045. Independent: AI Weekly (https://aiweekly.co/alerts/moss-vl-realtime-11b-open-vlm-watches-video-while-it-speaks) confirms 11.3B, 66 vs 37.5 proactive alerting and streaming leads; no thinking mode. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenMOSS/MOSS-VL README and arXiv:2608.15045 (ships without a thinking mode). Independent: TYA technical analysis (https://www.tyaix.com/moss-vl-technical-report) covers 11.3B, 66 vs 37.5 proactive alerting, streaming results and limits. No hands-on run."
 added_date: '2026-12-25'
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

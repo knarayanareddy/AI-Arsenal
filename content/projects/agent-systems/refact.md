@@ -52,7 +52,7 @@ ecosystem_role:
   - "A self-hostable coding agent that plans, executes, and iterates on engineering tasks across developer tools."
 best_for: ["You are still running an installed Refact build and need the BSD-3-Clause terms and the original repository as the historical reference for its behaviour.", "You want to understand the local-first coding-agent design, including self-hosted model support and RAG over the repository, before evaluating the successor.", "You are migrating off Refact and need to know which features disappeared when Refact Cloud was retired and development moved to another repository."]
 avoid_if: ["You are starting a new project, because the README states this repository is a legacy archive and directs all new issues and pull requests elsewhere.", "You need the hosted assistant, because Refact Cloud has been retired.", "You need security fixes or compatibility with current model providers, since an archive stops at whatever release predates the migration."]
-enrichment_notes: "Reviewed 2026-12-26. Official: smallcloudai/refact README and docs.refact.ai; BSD-3-Clause, archived repo and Refact Cloud shutdown confirmed; development moved to JegernOUTT/refact. Independent: InvestoMakers review (https://investomakers.com/refact-ai-review) confirms governance transition and local-first limits. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official: smallcloudai/refact README and docs.refact.ai; BSD-3-Clause, archived repo and Refact Cloud shutdown confirmed; development moved to JegernOUTT/refact. Independent: TheAI Academy review (https://www.theai.tw/en/tools/refact) confirms governance transition and local-first limits. No hands-on test."
 ---
 
 ## Overview

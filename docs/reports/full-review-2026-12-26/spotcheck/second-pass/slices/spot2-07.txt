@@ -1,0 +1,25 @@
+# spot2-07 (projects, 24 files)
+content/projects/agent-systems/astron-agent.md
+content/projects/agent-systems/deeptutor.md
+content/projects/agent-systems/freehand.md
+content/projects/agent-systems/ruflo.md
+content/projects/agent-systems/ui-tars-desktop.md
+content/projects/benchmarks-and-evals/agentevals.md
+content/projects/data-and-retrieval/airweave.md
+content/projects/data-and-retrieval/daft.md
+content/projects/data-and-retrieval/fastgpt.md
+content/projects/data-and-retrieval/simplemem.md
+content/projects/data-and-retrieval/vane.md
+content/projects/foundation-models/chattts.md
+content/projects/foundation-models/minimax-h3.md
+content/projects/foundation-models/moss-vl.md
+content/projects/foundation-models/open-sora.md
+content/projects/foundation-models/wepocketmodel.md
+content/projects/frameworks/agent-client-protocol.md
+content/projects/frameworks/assistant-ui.md
+content/projects/frameworks/mcp-go-sdk.md
+content/projects/frameworks/monai.md
+content/projects/frameworks/praisonai.md
+content/projects/inference-engines/ik-llama-cpp.md
+content/projects/inference-engines/llm-d.md
+content/projects/inference-engines/piper-tts.md

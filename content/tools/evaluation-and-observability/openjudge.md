@@ -46,7 +46,7 @@ avoid_when:
   - Your evaluation is a simple unit test where a full grader registry, benchmark dataset, and judge-model workflow adds more machinery than value
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: agentscope-ai.github.io/OpenJudge and repo; Apache-2.0 grader library with 50+ graders and rubric generation. Independent AIToolMaps profile: https://aitoolmaps.com/open-source/agentscope-ai-openjudge — docs, license and grader workflow. No hands-on run.'
+enrichment_notes: 'Reviewed 2026-12-26: agentscope-ai.github.io/OpenJudge and repo; Apache-2.0 grader library with 50+ graders and rubric generation. Independent finds.dev review (https://finds.dev/repo/agentscope-ai/OpenJudge) covers the grader taxonomy, judge-training path, v0.2 rename and limitations. No hands-on run.'
 verdict: solid-choice
 verdict_rationale: A broad grader and benchmark framework with explicit validation and a judge-model training path
 status: active

@@ -19,7 +19,7 @@ practical_applicability: high
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 3000
+citation_count_approx: 10634
 
 tldr: "DeepSeek-V3: a 671B-parameter MoE (37B active) trained for a reported ~$5.6M of GPU time that matched frontier closed models — proof that systems co-design (MLA, FP8 training, aux-loss-free MoE routing, MTP) collapses the frontier cost curve"
 key_contribution: "Demonstrated frontier-class capability at an order-of-magnitude lower reported training cost via co-designed innovations: Multi-head Latent Attention (KV-cache compression), auxiliary-loss-free MoE load balancing, multi-token prediction, and validated large-scale FP8 mixed-precision training — with open weights and an unusually detailed systems writeup"
@@ -37,7 +37,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2412.19437, official code github.com/deepseek-ai/DeepSeek-V3, and Hugging Face Papers https://huggingface.co/papers/2412.19437 (title, year, code link match). Reproduction status remains code-available; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2412.19437, official code github.com/deepseek-ai/DeepSeek-V3, and OpenAlex record https://openalex.org/W4405903187 (10,634 citations; title and year match). Reproduction status remains code-available; no hands-on run."
 ---
 
 ## Overview
@@ -86,4 +86,4 @@ The architectural substrate of `deepseek-ai-2025-r1` (training-and-alignment/) a
 - [Code + weights (deepseek-ai/DeepSeek-V3)](https://github.com/deepseek-ai/DeepSeek-V3)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline.*

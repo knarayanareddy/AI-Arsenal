@@ -111,5 +111,5 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 Reception should be updated with verified sources during regular content reviews.
 
 ---
-*Last reviewed: 2026-06-30 by @maintainer*
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*
 

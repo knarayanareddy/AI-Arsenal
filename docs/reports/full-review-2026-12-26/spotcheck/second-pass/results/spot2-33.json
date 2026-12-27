@@ -1,0 +1,64 @@
+{
+  "slice": "33",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/detect-repeated-tool-calls.md",
+      "reason": "Replaced the unsupported Pydantic loop-detection claim with a verified Pydantic DetectLoops reference and added independent research (DeLoop arXiv:2610.19376 defines loops by repeated canonicalized tool-call plus observation; IAL-Scan arXiv:2607.01641 found unbounded loops in 47 projects)."
+    },
+    {
+      "file": "content/tips-and-tricks/agents-and-orchestration/pair-every-side-effecting-tool-with-a-compensating-action.md",
+      "reason": "Added the original Sagas paper (Garcia-Molina and Salem, DOI 10.1145/38713.38742) as independent evidence for compensating transactions; moved the AWS link to source_url to keep the note within length limits."
+    },
+    {
+      "file": "content/tips-and-tricks/cost-and-performance/cap-tool-result-size-before-appending-to-context.md",
+      "reason": "Stopped labeling the Pydantic AI Harness docs as independent; added the independent ACL 2026 REALM measurement (Where the Tokens Go) showing a 600-character cap collapsed success and kept the retrievable-artifact requirement."
+    },
+    {
+      "file": "content/tips-and-tricks/cost-and-performance/drop-unused-conversation-history.md",
+      "reason": "Tightened the note to what the sources support: OpenAI's compaction guide summarizes context and allows dropping pre-compaction items, while MemGPT pages old turns; removed the overstated claim that both sources note context loss."
+    },
+    {
+      "file": "content/tips-and-tricks/cost-and-performance/order-prompt-sections-static-first-for-cache-reuse.md",
+      "reason": "Stopped labeling Anthropic vendor docs as independent; replaced them with Dong Dai's independent black-box measurements of OpenAI, Anthropic and DeepSeek prompt caches confirming stable-prefix-first ordering and cache breakpoints."
+    },
+    {
+      "file": "content/tips-and-tricks/evaluation/sample-production-traffic-into-eval-sets.md",
+      "reason": "Added Hamel Husain's independent trace-sampling guide, which advises mixing random and feedback-selected production traces; kept LangSmith docs for dataset versions, splits and negative feedback."
+    },
+    {
+      "file": "content/tips-and-tricks/fine-tuning/set-effective-batch-with-gradient-accumulation.md",
+      "reason": "Corrected the label on Hugging Face Transformers docs from independent to corroborating, since TRL and Transformers are both Hugging Face documentation; the effective-batch formula matches both pages."
+    },
+    {
+      "file": "content/tips-and-tricks/fine-tuning/start-with-a-low-learning-rate-and-few-epochs.md",
+      "reason": "Replaced the PEFT conceptual guide that did not cover learning rates with the QLoRA paper's reported LoRA learning rates (2e-4 for 7B-13B, 1e-4 for 33B-65B) and kept Raschka's experiments on multi-epoch degradation."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/rate-limit-and-cap-spend-per-user.md",
+      "reason": "Added official URLs for the OpenAI rate-limit and spend-limit guides so every cited source is linkable and verifiable."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/scope-and-rotate-api-keys-with-least-privilege.md",
+      "reason": "Added the official Google Cloud API key best-practices URL as source_url and tightened the OWASP Secrets Management claim to general secrets controls that apply to LLM keys rather than claiming OWASP names LLM provider keys."
+    },
+    {
+      "file": "content/tips-and-tricks/inference-and-serving/set-explicit-stop-sequences-to-prevent-overrun.md",
+      "reason": "Added the official OpenAI Help Center URL for stop-sequence behavior and relabeled the recatools guide as third-party tests rather than independent evidence."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/rank-context-by-expected-usefulness.md",
+      "reason": "Removed stale body wording that still called the reviewed entry an enrichment_status: draft pending stronger evidence; the entry remains theoretical with its reviewed sources."
+    },
+    {
+      "file": "content/tips-and-tricks/prompting/state-negative-constraints-as-testable-rules.md",
+      "reason": "Replaced Google vendor prompting docs labeled independent with the independent Guardrails Beat Guidance study (arXiv:2604.11088), which found negative constraints were the individually beneficial rules in coding-agent runs; kept IFEval as primary."
+    },
+    {
+      "file": "content/tips-and-tricks/rag-and-retrieval/keep-instructions-outside-retrieved-context.md",
+      "reason": "Updated OWASP to LLM01:2026, removed the claim that Greshake et al. tested structural separation defenses, and added independent Spotlighting results (arXiv:2403.14720) showing data framing cut non-adaptive attack success from over 50% to under 2%."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 entries in slice spot2-33 against official docs, live URLs and independent studies. Every cited URL resolves (the ACM DOI returns 403 to curl but is a valid record). Slice checker: checked 24 files; 0 failing. Schema, taxonomy and structure validators pass at 2,153 entries. Patterns: vendor docs labeled independent (Pydantic, Anthropic, Google, Hugging Face), missing official URLs, overbroad attributions, a stale draft line in a reviewed tip, and a source that did not cover the claimed learning-rate guidance."
+}

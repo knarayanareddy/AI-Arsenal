@@ -103,4 +103,4 @@ Wire it to your issue tracker through a queue so each task is bounded and attrib
 
 ## Buzz & Reception
 
-Reception for this entry rests on repository activity and the visibility of the LangChain/LangGraph lineage rather than an independent resolve-rate benchmark; no such measurement is reproduced here. The number to establish yourself is cost and time per merged change on your own backlog.
+[HVTracker's independent trust scan](https://hvtracker.net/agents/open-swe) rates supply-chain and safety signals with an OSSF Scorecard of 5.7/10; no issue-resolution benchmark is reproduced here. Establish cost and time per merged change on your own backlog.

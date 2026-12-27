@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: not-reproduced
 result_status: current
 has_code: false
-citation_count_approx: 0
+citation_count_approx: 5
 tldr: "Shows that later coding-agent turns can break earlier requirements and evaluates a verification gate that retests prior behavior before accepting a change."
 key_contribution: "Turns HumanEval+ and MBPP+ tasks into eight-turn requirement-evolution chains, measuring regression preservation across 26,016 model-turn instances instead of only final-turn correctness."
 superseded_by: null

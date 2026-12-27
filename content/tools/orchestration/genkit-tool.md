@@ -40,7 +40,7 @@ github_url: https://github.com/genkit-ai/genkit
 docs_url: null
 enrichment_status: reviewed
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/docs. Independent: Astek field report (https://pulse.astek.net/blog/field-report-on-genkit) confirms TypeScript/Zod typing, Genkit UI traces, flows, RAG and tool plugins; notes fast-moving APIs and beta agents API."
+enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/docs. Independent: Astek field report (AI-assisted, editor-reviewed; https://pulse.astek.net/blog/field-report-on-genkit) confirms TypeScript/Zod typing, Genkit UI traces, flows, RAG and tool plugins; notes fast-moving APIs and beta agents API."
 corresponding_project_entry: genkit
 ---
 
@@ -78,7 +78,7 @@ Firebase Genkit is an open-source, multi-language orchestration framework design
 
 ## Getting Started
 
-Firebase Genkit is developed at https://github.com/genkit-ai/genkit. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript, go, python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+Firebase Genkit is developed at https://github.com/genkit-ai/genkit No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript, go, python; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -122,4 +122,4 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Buzz & Reception
 
-Firebase Genkit has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-10-30 and last reviewed 2026-10-30; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Astek's Nov 2026 field report found TypeScript/Zod typing and the Genkit Developer UI the most useful parts, with RAG, flows and tool plugins in one stack; it notes fast-moving APIs and a beta agents API. No hands-on test was run for this entry.

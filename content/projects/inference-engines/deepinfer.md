@@ -111,4 +111,4 @@ DeepInfer is a reference engine beside [vLLM](./vllm.md), [SGLang](./sglang.md),
 - [Inference deployment Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed; source documents fetched 2026-12-26.*

@@ -29,7 +29,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI embeddings guide and Qdrant metric docs recommend cosine for their text models. Independent: Weaviate distance-metric analysis (https://weaviate.io/blog/distance-metrics-in-vector-search) confirms matching the model's training metric; cosine and dot product agree only for unit-normalized vectors, so mismatches silently degrade ranking."
+enrichment_notes: "Reviewed 2026-12-26. Weaviate technical guide (https://weaviate.io/blog/distance-metrics-in-vector-search) says match the metric to the embedding model and that cosine and dot product agree only on normalized vectors. Independent: Ali Ahmed NumPy test (https://aliahmed.si/blog/cosine-vs-dot-product-vs-euclidean) finds normalized rankings identical, unnormalized ones diverge."
 ---
 
 ## What & Why

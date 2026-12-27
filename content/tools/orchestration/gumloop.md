@@ -50,7 +50,7 @@ avoid_when:
   - "Agent workloads are high-volume and token-heavy, where variable credit spend is harder to cap than a fixed cluster budget"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: gumloop.com pricing/docs; Pro $37/mo with 20,000 credits, Enterprise custom. Independent: TechPilot review (https://techpilot.ai/tools/gumloop) scored 8.2/10 and noted expiring credits and trial limits. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: gumloop.com pricing/docs; Pro $37/mo with 20,000 credits, Enterprise custom. Independent Marketer Milk review after two years (https://www.marketermilk.com/blog/gumloop-review) confirms the Pro price, credit model, unlimited seats and 14-day trial. No hands-on run."
 buzz_sources: []
 ---
 
@@ -112,7 +112,7 @@ Connect SaaS systems through native connectors, then call custom HTTP services f
 
 ## Buzz & Reception
 
-Independent review: [TechPilot](https://techpilot.ai/tools/gumloop). Pricing and product facts come from Gumloop's pages read on that date; the credit model is documented by the vendor and was not tested against a live workload here.
+Independent review: [Marketer Milk](https://www.marketermilk.com/blog/gumloop-review), written after two years of use. Pricing and product facts come from Gumloop's pages read on that date; the credit model is documented by the vendor and was not tested against a live workload here.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

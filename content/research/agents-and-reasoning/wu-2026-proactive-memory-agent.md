@@ -33,7 +33,7 @@ added_date: '2026-09-28'
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2607.08716 title/abstract and Hugging Face Papers record https://huggingface.co/papers/2607.08716 (title, authors, year match). No official code repository recorded; reproduction status remains not-reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2607.08716 title/abstract and independent OpenAlex record https://openalex.org/W7167887005 (title and authors match; 30 citations). No official code repository recorded; reproduction status remains not-reproduced; no hands-on run."
 ---
 
 ## Overview

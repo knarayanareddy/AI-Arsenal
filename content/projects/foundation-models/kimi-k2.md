@@ -39,7 +39,7 @@ alternatives: [deepseek-v3-r1, qwen-2-5]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: MoonshotAI/Kimi-K2 README and platform.kimi.ai. Independent: ASAP Drew review (https://www.asapdrew.com/p/kimi-k2-review) and BenchLM (https://benchlm.ai/models/kimi-k2) confirm benchmark scores while noting confident hallucinations. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: MoonshotAI/Kimi-K2 README and platform.kimi.ai. Independent: ASAP Drew review of K2 Thinking (https://www.asapdrew.com/p/kimi-k2-review) reports strong scores but confident hallucinations; BenchLM (https://benchlm.ai/models/kimi-k2) lists Kimi K2 benchmark scores. No hands-on run."
 added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer

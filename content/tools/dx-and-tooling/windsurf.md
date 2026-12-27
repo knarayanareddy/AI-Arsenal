@@ -33,7 +33,7 @@ avoid_when:
   - "Your org is sensitive to vendor risk: the company changed hands in 2025 and product direction has shifted"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against windsurf.com and docs.windsurf.com. Independent: ComputerTech review updated 2026-12-18 (https://computertech.co/windsurf-review) reports Windsurf renamed Devin Desktop on 2026-06-02 and now $20/mo Pro. Closed-source editor; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against windsurf.com and docs.windsurf.com; the official blog confirms Windsurf became Devin Desktop on 2026-06-02. Independent: SitePoint comparison (https://www.sitepoint.com/best-ai-coding-tools-2026/) confirms the rename and Pro price at $20/mo. Closed-source editor; no hands-on test."
 verdict: solid-choice
 verdict_rationale: "Capable Cursor competitor with a strong agent UX; vendor turbulence keeps it a step behind on momentum"
 status: active

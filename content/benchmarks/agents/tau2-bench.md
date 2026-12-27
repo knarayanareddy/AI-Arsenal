@@ -40,7 +40,7 @@ benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [tau-bench, bfcl, appworld, gaia2]
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: sierra-research/tau2-bench repo and taubench.com. Independent: tomrochette evaluation review (https://money.tomrochette.com/agents/evaluation-review/tau2-bench) and validity audit arXiv:2607.02577 report evaluator and prompt-sensitivity issues. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: sierra-research/tau2-bench repo and taubench.com. Independent: validity audit arXiv:2607.02577 reports brittle state matching and evaluator-human disagreements on tau2-bench Retail (112 tasks, 11 disagreements); Benchmark Almanac profile (https://www.benchmarkalmanac.com/benchmarks/tau2-bench). No hands-on run."
 tags: [evaluation, agents, tool-use, benchmark]
 ---
 
@@ -111,5 +111,5 @@ tau2-bench represents the policy-and-state side of agent evaluation. It connects
 - [tau2-bench repository](https://github.com/sierra-research/tau2-bench)
 - [tau2-bench leaderboard](https://taubench.com/)
 - [tau2-bench changelog](https://github.com/sierra-research/tau2-bench/blob/main/CHANGELOG.md)
-- [Independent evaluation review of tau2-bench](https://money.tomrochette.com/agents/evaluation-review/tau2-bench)
+- [Benchmark Almanac profile](https://www.benchmarkalmanac.com/benchmarks/tau2-bench)
 - [Validity audit of tool-calling evaluation — arXiv:2607.02577](https://arxiv.org/abs/2607.02577)

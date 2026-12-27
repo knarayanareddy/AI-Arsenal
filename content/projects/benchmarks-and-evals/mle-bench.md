@@ -40,7 +40,7 @@ alternatives: [swe-bench-swe-bench, harbor, terminal-bench]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against openai/mle-bench README, license, arXiv:2410.07095 and GitHub metadata (1,829 stars; push 2026-12-22). Independent: DeepLearning.AI The Batch coverage https://www.deeplearning.ai/the-batch/openais-mle-bench-tests-ai-coding-agents; no benchmark run."
+enrichment_notes: "Reviewed 2026-12-26 against openai/mle-bench README, license, arXiv:2410.07095 and GitHub metadata (1,829 stars; push 2026-12-22). Independent: DeepLearning.AI The Batch coverage https://www.deeplearning.ai/the-batch/openais-mle-bench-tests-ai-coding-agents no benchmark run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
@@ -111,4 +111,4 @@ MLE-bench is the Kaggle-centred benchmark beside [SWE-bench](./swe-bench-swe-ben
 - [Low-complexity split](https://github.com/openai/mle-bench/blob/main/experiments/splits/low.txt)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

@@ -1,0 +1,52 @@
+{
+  "slice": "12",
+  "checked": 23,
+  "fixed": [
+    {
+      "file": "content/tools/data-ingestion/fiftyone.md",
+      "reason": "Replaced the ad-heavy scored.tools review with ReviewRamble's independent review (2026-12-13), which confirms Apache-2.0 core, plugin system and paid Team/Enterprise tiers."
+    },
+    {
+      "file": "content/tools/data-ingestion/puppeteer.md",
+      "reason": "Corrected the outdated claim that Puppeteer has no Firefox support: official pptr.dev docs show Chrome/Chromium via CDP and Firefox via WebDriver BiDi (no WebKit), and updated note, description, best/avoid, overview, features, architecture and strengths."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/awesome-ai-apps.md",
+      "reason": "Replaced the auto-generated Early Signal profile (written from the README) with an independent Nathan Putnam write-up; updated the stale 144 count to the README's 155 and the push date, and fixed placeholder reception text."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/gradio.md",
+      "reason": "Removed the template/affiliate saas.pet review; kept the independent Trail of Bits Gradio 5 audit and official repo/site, and replaced placeholder reception text with the audit result."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/humanloop.md",
+      "reason": "Replaced AI Search Tools with TechCrunch's 2025-08-13 report and Humanloop's official changelog; updated reception text with the verified sunset and acqui-hire facts."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/openjudge.md",
+      "reason": "Replaced the AI-assisted AIToolMaps directory profile with the independent finds.dev review covering the grader taxonomy, judge-training path, v0.2 rename and limitations."
+    },
+    {
+      "file": "content/tools/model-layer/together-ai.md",
+      "reason": "Removed the unsupported AI Multiple mention, kept Artificial Analysis's measured speed/latency/price data, and replaced placeholder reception text."
+    },
+    {
+      "file": "content/tools/orchestration/db-gpt.md",
+      "reason": "Removed the unlinked 'Scopic evaluation' claim; supported the note with ReviewRamble's independent safety findings and score."
+    },
+    {
+      "file": "content/tools/orchestration/openai-agents-api.md",
+      "reason": "Replaced the Hermes Agent fan/upsell site with the independent Harness the Agents analysis (2026-09-10) covering beta scope, billing meters and spend limits; updated reception text."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/aws-bedrock.md",
+      "reason": "Replaced the competitor TrueFoundry blog with Mechanical Rock's independent load test (2026-12-02) documenting throttling and quota lessons under load."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/llmgateway.md",
+      "reason": "Replaced lead-generation DeployCue (compiled from vendor pages) with tomrochette.com's independent analysis, dropped the unsupported 8/10 rating, and updated reception text."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "All 23 entries checked against official repos/docs and independent third-party sources. Every promoted source URL is live; finds.dev returns 403 to curl but was read through the browser reader. Weak-source patterns fixed: auto-generated/README-derived directory profiles, AI-assisted or template reviews, affiliate/lead-gen comparison pages, a competitor marketing blog, vendor/fan upsell content, an unlinked claim, stale counts, and outdated Puppeteer Firefox/WebKit wording. Note checker 0 failing; schema, taxonomy, structure, and full-catalog editorial validation pass with baseline unchanged."
+}

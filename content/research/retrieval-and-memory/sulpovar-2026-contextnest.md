@@ -12,12 +12,12 @@ authors:
 arxiv_id: "2607.02116"
 arxiv_url: "https://arxiv.org/abs/2607.02116"
 pdf_url: "https://arxiv.org/pdf/2607.02116"
-code_url: null
+code_url: "https://github.com/PromptOwl/ContextNest"
 venue_url: null
 practical_applicability: medium
-reproduction_status: not-reproduced
+reproduction_status: code-available
 result_status: current
-has_code: false
+has_code: true
 tldr: "A governance spec that adds versioned identities, hash chains and point-in-time reconstruction beneath retrieval."
 key_contribution: "Hash-chained version histories make tampering detectable and a specific version addressable, which no metadata-filter approach gives you."
 tags:
@@ -30,7 +30,7 @@ added_date: '2026-09-28'
 last_reviewed: '2026-12-26'
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: arXiv:2607.02116 v2 abstract and metadata checked; title and authors match. Independent OpenAlex record https://openalex.org/W7167280029 reports 8 citations. Confirmed context-governance specification scope; no independent replication recorded."
+enrichment_notes: "Reviewed 2026-12-26: arXiv:2607.02116 v2 abstract and metadata checked; title and authors match. Official code at github.com/PromptOwl/ContextNest (linked from arXiv HTML). Independent: OpenAlex record https://openalex.org/W7167280029 reports 9 citations. Confirmed context-governance scope; no independent replication recorded."
 ---
 
 ## Overview
@@ -60,17 +60,17 @@ The specification has six interlocking mechanisms. Typed Markdown documents with
 
 ## Practical Applicability
 
-The release includes a core engine, a CLI and an MCP server, so start by running the CLI against a small vault and inspecting the audit trace before wiring it into an agent.
+The release includes a core engine, a CLI (`ctx`) and an MCP server, so start by running the CLI against a small vault before wiring it into an agent.
 
 ```bash
-git clone https://github.com/ContextNest/contextnest.git
-cd contextnest && pip install -e .
+npm install -g @promptowl/contextnest-cli
+ctx init --starter developer
 ```
 
 ```bash
-# address a specific document version deterministically
-contextnest resolve 'contextnest://policy/acceptable-use@v7'
-contextnest audit --agent run-2291 --json
+# execute a selector query and inspect a document's version history
+ctx resolve "type:skill + #engineering"
+ctx history nodes/api-design
 ```
 
 Migration is the real work: documents have to be converted into typed Markdown with metadata before any of the governance guarantees apply, and the paper's own framing is that retrieval quality is unchanged while governance is what improves.
@@ -92,3 +92,4 @@ This is a retrieval-and-memory research entry that sits below the retriever, whi
 
 - [arXiv abstract page](https://arxiv.org/abs/2607.02116)
 - [PDF](https://arxiv.org/pdf/2607.02116)
+- [Reference implementation (PromptOwl/ContextNest)](https://github.com/PromptOwl/ContextNest)

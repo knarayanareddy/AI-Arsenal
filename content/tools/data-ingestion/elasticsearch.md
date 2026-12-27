@@ -32,7 +32,7 @@ verdict: solid-choice
 verdict_rationale: The pragmatic hybrid-retrieval choice wherever an ES cluster already exists; rarely the greenfield pick for pure vector workloads
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked Elastic official docs/repo and Wikipedia overview (https://en.wikipedia.org/wiki/Elasticsearch). Confirms unified full-text, vector and aggregation search, JVM distributed operations, and licence caveats noted in the entry."
+enrichment_notes: "Reviewed 2026-12-26. Checked Elastic official docs/repo and Wikipedia overview (https://en.wikipedia.org/wiki/Elasticsearch). Wikipedia confirms full-text search, Java/distributed operation and the Elastic/SSPL/AGPL triple licence; official README covers vector search and the local-setup warning."
 ---
 
 ## Overview
@@ -88,7 +88,7 @@ This is the general-purpose search and vector-database entry in content/tools/da
 
 - [GitHub — elastic/elasticsearch](https://github.com/elastic/elasticsearch)
 - [Product page — elastic.co/products/elasticsearch](https://www.elastic.co/products/elasticsearch)
-- [Local development setup script](https://github.com/elastic/elasticsearch/blob/main/run-elasticsearch-locally.asciidoc)
+- [Local development setup script](https://www.elastic.co/guide/en/elasticsearch/reference/current/run-elasticsearch-locally.html)
 
 ## Buzz & Reception
 

@@ -41,7 +41,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2305.13245 title/abstract, ACL Anthology (https://aclanthology.org/2023.emnlp-main.298/), and Hugging Face Papers record https://huggingface.co/papers/2305.13245 (title, venue match). Reproduction status remains reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2305.13245 title/abstract, ACL Anthology (https://aclanthology.org/2023.emnlp-main.298/), and OpenAlex record https://openalex.org/W4389518760 (2,897 citations; title matched). Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview

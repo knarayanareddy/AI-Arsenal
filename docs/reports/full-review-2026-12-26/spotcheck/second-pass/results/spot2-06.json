@@ -1,0 +1,44 @@
+{
+  "slice": "06",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/projects/data-and-retrieval/raglite.md",
+      "reason": "Replaced the AI-assisted AIToolMaps profile with finds.dev's independent code review (https://finds.dev/repo/superlinear-ai/raglite), which confirms DuckDB/PostgreSQL hybrid search, late chunking and LiteLLM support and notes tradeoffs; the page blocks curl with 403 but was read through the page reader."
+    },
+    {
+      "file": "content/projects/training-and-alignment/rllm.md",
+      "reason": "Replaced the README-derived Archestack profile with the independent UC Berkeley rLLM-FinQA technical report (https://www2.eecs.berkeley.edu/Pubs/TechRpts/2026/EECS-2026-222.pdf), which trained with rLLM on 8 H100s using the verl backend (FSDP1, about $460) and later Tinker; tightened the note to match."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/memmachine.md",
+      "reason": "Corrected the note: AI Memory Benchmark labels MemMachine's scores as self-reported or competitor-reported, not all self-reported."
+    },
+    {
+      "file": "content/projects/foundation-models/kimi-k2.md",
+      "reason": "Clarified that the ASAP Drew review covers the K2 Thinking variant and reports confident hallucinations despite strong scores, while BenchLM lists Kimi K2 benchmark scores."
+    },
+    {
+      "file": "content/projects/frameworks/stable-diffusion-webui.md",
+      "reason": "Tightened the note to what The Register 2024 hands-on guide actually supports: install on NVIDIA/AMD/Apple hardware, txt2img, img2img and inpainting; removed unsupported Gradio/outpainting/extension claims from the independent-source sentence."
+    },
+    {
+      "file": "content/projects/inference-engines/tabbyapi.md",
+      "reason": "Corrected the source description from hands-on guide to source review and NVIDIA-focused to consumer-GPU focus; removed the stale draft wording from the body footer."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/gbench.md",
+      "reason": "Removed stale draft wording from the body footer."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/mle-bench.md",
+      "reason": "Removed stale draft wording from the body footer."
+    },
+    {
+      "file": "content/projects/inference-engines/xllm.md",
+      "reason": "Removed stale draft wording from the body footer."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 entries against official repos/docs, GitHub metadata and the cited independent sources. Every note source URL resolved; finds.dev returns 403 to curl but was read through the page reader, and some GitHub raw links hit 429 rate limits. Verified official metadata and independent claims for all entries, including usefulai (Mistral Vibe), wavect (Octop), lancetek (Paperclip), springprompt (gBench), deeplearning.ai (MLE-bench), helpnetsecurity (Pipelock), aimemorybenchmark (MemMachine), gsantana (PageIndex), the-decoder (Fara), artificialanalysis (GLM-5, Qwen4), heise (SAM3), mictoo (TinyASR), hokai (CopilotKit), Hugging Face blog (Equinox), infoworld (ADK), literallytheone (Ignite), theregister (A1111), gshell (Basalt), localai.hex7 (TabbyAPI) and ylanglabs (xLLM). Weak-source patterns fixed: AI-assisted profile directories (AIToolMaps, Archestack), overbroad summary sentences, and four stale draft footers."
+}

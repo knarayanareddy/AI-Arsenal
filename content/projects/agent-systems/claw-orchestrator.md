@@ -54,7 +54,7 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26. Official: README, npm package and commits feed (679 stars; MIT; last commit 2026-12-24). Independent: dosa.dev review (https://ai.dosa.dev/tools/claw-orchestrator) calls it an ambitious open control plane for heterogeneous coding agents, not a managed SaaS. No run performed.'
+enrichment_notes: 'Reviewed 2026-12-26. Official: README, npm package and commits feed (679 stars; MIT; push 2026-12-26). Independent: Conduid static scan checked the repo and confirmed 4 of 5 checks pass, with one shell-exec call in src/kernel/exec.ts:93 (https://conduid.com/servers/claw-orchestrator). No run performed.'
 added_date: '2026-12-25'
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

@@ -1,0 +1,52 @@
+{
+  "slice": "23",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/research/agents-and-reasoning/patil-2023-gorilla.md",
+      "reason": "Refreshed the OpenAlex citation count from 2,461 to 2,465 in both the note and citation_count_approx."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/ping-2026-rem-moa.md",
+      "reason": "Replaced the ArXivSignals summary with OpenAlex W7165741721 (6 citations); replaced the dead Hugging Face Papers 404 link in Resources with the live OpenAlex record."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/potapov-2026-agi-maze.md",
+      "reason": "Removed the Emergent Mind summary as independent evidence; tied the maze and baseline claims to the arXiv abstract and OpenAlex W7167050412 (3 citations)."
+    },
+    {
+      "file": "content/research/architectures/li-2023-blip2.md",
+      "reason": "Replaced the Hugging Face Papers record with OpenAlex W4318718936 (13,942 citations); updated citation_count_approx from 6000 to 13942 and aligned the note count."
+    },
+    {
+      "file": "content/research/architectures/liu-2023-llava.md",
+      "reason": "Replaced the Hugging Face Papers record with OpenAlex W7133193597 (14,567 citations); updated citation_count_approx from 7000 to 14567 and fixed the stale 2026-07-08 footer."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/hendrycks-2020-mmlu.md",
+      "reason": "Updated the OpenAlex count from 6,988 to 6,993 and citation_count_approx from 6000 to 6993; tightened the unsupported 'widespread reuse in evaluation harnesses' line to the abstract-supported 57-task scope; fixed the stale 2026-07-08 footer."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/huang-2026-regression-accumulation.md",
+      "reason": "Set citation_count_approx from 0 to 5 to match the verified OpenAlex record in the note."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/xiang-2026-memsyco-bench.md",
+      "reason": "Set citation_count_approx from 0 to 30 to match the 30 citing works in the verified OpenAlex record."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/xu-2026-evoarena.md",
+      "reason": "Set citation_count_approx from 0 to 24 to match the 24 citing works in the verified OpenAlex record."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/liu-2023-lost-in-the-middle.md",
+      "reason": "Refreshed the OpenAlex citation count from 8,826 to 8,848 in the note and citation_count_approx."
+    },
+    {
+      "file": "content/research/training-and-alignment/liang-2026-mipi.md",
+      "reason": "Replaced the OpenAlex API URL and Hugging Face Papers discussion with the live OpenAlex work record W7166710770 (4 citations); corrected the body's 157-upvote claim to the live 38 upvotes and removed the unverified 'top paper of its week' claim."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 research entries against live arXiv metadata/abstracts, OpenAlex records and source URLs. All cited URLs returned HTTP 200 except the pre-existing dead Hugging Face Papers 404 link in ping-2026-rem-moa, which was replaced with OpenAlex. Weak patterns: AI-summary or metadata-only sources (ArXivSignals, Emergent Mind, Hugging Face Papers) used as independent evidence and stale citation counts. Checker reports 0 failing."
+}

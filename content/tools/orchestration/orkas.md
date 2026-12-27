@@ -35,7 +35,7 @@ avoid_when:
   - You require independent production evidence for multi-agent coordination — this entry comes from a vendor submission and the coordination claims have not been reproduced outside the project
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: orkas.ai and Orkas-AI/Orkas repo (MIT, 7,432 stars). Independent: RankAgents review (https://rankagents.app/blog/orkas-review) checked Commander-led specialist teams, cloud-sync boundaries and credit costs. No hands-on run of the app; output quality was not benchmarked."
+enrichment_notes: "Reviewed 2026-12-26. Official: orkas.ai and Orkas-AI/Orkas repo (MIT, 5,491 stars, pushed 2026-12-26). Independent: RankAgents review (https://rankagents.app/blog/orkas-review) checked Commander-led specialist teams, cloud-sync boundaries and credit costs. No hands-on run of the app; output quality was not benchmarked."
 verdict: solid-choice
 verdict_rationale: A real, actively shipped open-source desktop product that packages multi-agent project work — but young, desktop-only, and backed only by vendor-supplied claims so far
 status: active
@@ -84,7 +84,7 @@ The Commander converts that into to-dos and starts assigning them; built-in agen
 - The project object — goal, rules, memory, files — is the coordination primitive, and it is what lets several agents produce one coherent deliverable instead of parallel chats.
 - External coding agents are first-class participants, so the app complements a Claude Code or Codex workflow rather than competing with it.
 - Provider choice is genuinely open, from built-in credits to a local OpenAI-compatible endpoint, which keeps the app usable offline or under a data-residency constraint.
-- The licence is MIT and the code is on GitHub: 7,432 stars and a last push on 2026-12-12, with 17 language READMEs indicating an international user base rather than a demo repository.
+- The licence is MIT and the code is on GitHub: 5,491 stars and a last push on 2026-12-26, with 17 language READMEs indicating an international user base rather than a demo repository.
 
 ## Limitations / When NOT to Use
 
@@ -92,7 +92,7 @@ The Commander converts that into to-dos and starts assigning them; built-in agen
 - **Marketplace agents are a trust boundary.** Community agents from the 30-plus marketplace run with tools and project access, and the documentation does not describe a permission model that sandboxes what they can reach — treat installing one like installing software.
 - **Human collaboration is shallow.** The packaged app lets teammates share a task thread, but there is no documented server, role model or permission system behind it, so a team coordinating on one project still shares a machine or relies on the sync feature's guarantees.
 - **Project state has no documented interchange format.** Goal, rules, memory and files live in the app's local store; moving that context to another tool means exporting by hand, which sets the real cost of switching later.
-- **Rapid development cuts both ways.** The repository pushed code as recently as 2026-12-12; on a young desktop product that cadence means upgrade churn is likely, so pin a release before wiring the app into anything automated.
+- **Rapid development cuts both ways.** The repository pushed code as recently as 2026-12-26; on a young desktop product that cadence means upgrade churn is likely, so pin a release before wiring the app into anything automated.
 
 ## Integration Patterns
 
@@ -110,4 +110,4 @@ The Commander converts that into to-dos and starts assigning them; built-in agen
 
 ## Buzz & Reception
 
-The repository has grown to 7,432 stars with releases shipped and a last push on 2026-12-12, and the README is published in 17 languages, which is more translation effort than a placeholder project carries. The submission in issue #143 came from someone proposing the tool on behalf of Orkas with AI assistance, so the reception signal here is the project's own growth rather than independent reviews: no third-party production write-ups were found during this entry's review pass, which is why the entry is marked draft and the coordination claims are stated as the project's own.
+The repository has grown to 5,491 stars with releases shipped and a last push on 2026-12-26, and the README is published in 17 languages, which is more translation effort than a placeholder project carries. An independent RankAgents review (documentation and source based, no hands-on test) covers the Commander-led teams, cloud-sync boundaries and credit costs. The submission in issue #143 came from someone proposing the tool on behalf of Orkas with AI assistance, so the reception signal remains mostly the project's own growth.

@@ -63,7 +63,7 @@ avoid_if:
 enrichment_status: reviewed
 last_reviewed: '2026-12-26'
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (MIT; TypeScript; pushed 2026-12-12) and Hokai hands-on review (https://hokai.io/hub/tools/tanstack-ai). Confirms 1.0 API, resumable streams, provider adapters and larger bundle than Vercel AI SDK; young ecosystem. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (MIT; TypeScript; pushed 2026-12-12). Independent: LogRocket hands-on comparison (https://blog.logrocket.com/react-tanstack-ai-research-assistant) built the same app in both TanStack AI and AI SDK 7; confirms 23 provider adapters, built-in subagents/approvals/compaction/saved chats, but more code and a larger bundle. No hands-on test."
 ---
 
 ## Overview

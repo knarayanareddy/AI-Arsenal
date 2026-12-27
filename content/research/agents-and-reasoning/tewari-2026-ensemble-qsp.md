@@ -25,7 +25,7 @@ added_date: '2026-09-28'
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2607.07666 checked. Independent: OpenAlex W7167850087 (https://openalex.org/W7167850087) records 0 citations; Emergent Mind summary https://www.emergentmind.com/papers/2607.07666 and HF paper page https://huggingface.co/papers/2607.07666 confirm three-layer memory and PKPD results. No code; no maintainer run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2607.07666 checked. Independent: OpenAlex https://openalex.org/W7167850087 indexes the paper (0 citations; title matched); no code or third-party review located. Abstract-level review; no maintainer run."
 ---
 
 ## Overview

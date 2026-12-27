@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T22:13:13.945Z",
+  "generated_at": "2026-12-27T14:16:56.875Z",
   "threshold_days": 180,
   "total_entries": 2153,
   "queue": 30,
@@ -41,7 +41,7 @@
       "path": "content/tools/by-job/data-labeling.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -51,7 +51,7 @@
       "path": "content/tools/by-job/deployment.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -61,7 +61,7 @@
       "path": "content/tools/by-job/evaluation.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -71,7 +71,7 @@
       "path": "content/tools/by-job/fine-tuning.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -81,7 +81,7 @@
       "path": "content/tools/by-job/memory-management.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -91,7 +91,7 @@
       "path": "content/tools/by-job/model-registry.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -101,7 +101,7 @@
       "path": "content/tools/by-job/orchestration.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -111,7 +111,7 @@
       "path": "content/tools/by-job/production-serving.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -121,7 +121,7 @@
       "path": "content/tools/by-job/prompt-management.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -131,7 +131,7 @@
       "path": "content/tools/by-job/prototyping.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -141,7 +141,7 @@
       "path": "content/tools/by-job/security-and-guardrails.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -151,7 +151,7 @@
       "path": "content/tools/by-job/structured-output.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -161,7 +161,7 @@
       "path": "content/tools/by-job/vector-search.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -171,7 +171,7 @@
       "path": "content/tools/by-job/web-scraping.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-06-13",
-      "age_days": 196,
+      "age_days": 197,
       "stale": true
     },
     {
@@ -181,7 +181,7 @@
       "path": "content/tools/by-cost/cost-freemium.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -191,7 +191,7 @@
       "path": "content/tools/by-cost/cost-open-source.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -201,7 +201,7 @@
       "path": "content/tools/by-cost/cost-paid.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -211,7 +211,7 @@
       "path": "content/tools/by-cost/cost-self-hostable.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -221,7 +221,7 @@
       "path": "content/tools/by-cost/cost-usage-based.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -231,7 +231,7 @@
       "path": "content/tools/by-stack/stack-cpp.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -241,7 +241,7 @@
       "path": "content/tools/by-stack/stack-go.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -251,7 +251,7 @@
       "path": "content/tools/by-stack/stack-java.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -261,7 +261,7 @@
       "path": "content/tools/by-stack/stack-julia.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -271,7 +271,7 @@
       "path": "content/tools/by-stack/stack-polyglot.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -281,7 +281,7 @@
       "path": "content/tools/by-stack/stack-python.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -291,7 +291,7 @@
       "path": "content/tools/by-stack/stack-ruby.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -301,7 +301,7 @@
       "path": "content/tools/by-stack/stack-rust.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     },
     {
@@ -311,7 +311,7 @@
       "path": "content/tools/by-stack/stack-typescript.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-07-07",
-      "age_days": 172,
+      "age_days": 173,
       "stale": false
     }
   ]

@@ -37,7 +37,7 @@ github_url: https://github.com/langchain-ai/langchain
 docs_url: null
 enrichment_status: reviewed
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official: langchain-ai/langchain repo/docs. Independent: Drydock comparison (https://drydock.si/guides/langchain-vs-langgraph) confirms LangChain create_agent loop runs on LangGraph, MIT license, and is higher-level than StateGraph. Broad integration layer."
+enrichment_notes: "Reviewed 2026-12-26. Official: langchain-ai/langchain repo/docs; MIT license. Independent: 4Geeks comparison (https://4geeks.com/en/blog/ai-engineer/langchain-vs-langgraph) confirms LangChain's create_agent runs on LangGraph's lower-level runtime and both are MIT licensed. Broad integration layer."
 corresponding_project_entry: langchain
 ---
 
@@ -73,7 +73,7 @@ LangChain is an open-source orchestration framework designed to streamline the l
 
 ## Getting Started
 
-LangChain is developed at https://github.com/langchain-ai/langchain. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python, typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+LangChain is developed at https://github.com/langchain-ai/langchain No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python, typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases

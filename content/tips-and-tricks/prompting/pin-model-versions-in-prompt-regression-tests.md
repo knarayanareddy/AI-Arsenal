@@ -28,7 +28,7 @@ added_by: maintainer
 source_url: https://platform.openai.com/docs/deprecations
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI deprecations (https://platform.openai.com/docs/deprecations) lists dated snapshots and retirement dates. Independent: Cloudsail LLM regression guide (https://cloudsail.com/blog/llm-regression-testing) confirms pinning dated versions isolates prompt changes from provider alias drift; track snapshot retirement."
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI deprecations (https://platform.openai.com/docs/deprecations) lists dated snapshots and retirement dates. Independent: Cloudsail LLM regression guide (https://cloudsail.com/blog/llm-regression-testing) recommends pinning dated versions and moving deliberately after regression runs. Track snapshot retirement."
 ---
 
 ## What & Why

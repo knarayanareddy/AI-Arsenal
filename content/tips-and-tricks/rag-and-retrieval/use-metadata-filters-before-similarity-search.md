@@ -28,7 +28,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked Qdrant filtering docs (https://qdrant.tech/documentation/concepts/filtering/) and independent ACORN paper (SIGMOD 2024, https://arxiv.org/abs/2403.04871). Confirms pre-filtering preserves top-k budget; community-reported status retained."
+enrichment_notes: "Reviewed 2026-12-26. Qdrant's vector-search filtering guide (https://qdrant.tech/documentation/search-design/vector-search-filtering/) says post-filtering can return fewer results than asked and recommends filtering during search. ACORN (SIGMOD 2024, https://arxiv.org/abs/2403.04871) studies efficient search over vectors plus structured predicates. Community-reported."
 ---
 
 ## What & Why

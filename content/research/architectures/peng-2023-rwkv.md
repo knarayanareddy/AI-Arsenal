@@ -20,7 +20,7 @@ practical_applicability: medium
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 921
 
 tldr: "A linear-attention RNN that trains in parallel like a Transformer but runs inference like an RNN -- O(1) memory per token and no growing KV cache, trading some expressivity for constant-cost, unbounded-context generation"
 key_contribution: "An architecture combining a Transformer-style parallelizable training formulation with an RNN-style recurrent inference formulation, giving linear time and constant memory in sequence length (no KV cache), demonstrating that attention-free recurrent models can scale to billions of parameters competitively"
@@ -36,7 +36,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2305.13048, official code github.com/BlinkDL/RWKV-LM, and Hugging Face Papers https://huggingface.co/papers/2305.13048 (title, year, code link match). Reproduction status remains reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2305.13048, official code github.com/BlinkDL/RWKV-LM, and OpenAlex record https://openalex.org/W4377865076 (921 citations; title, year and code links match). Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview

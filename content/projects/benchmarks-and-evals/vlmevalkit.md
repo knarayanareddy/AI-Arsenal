@@ -40,7 +40,7 @@ alternatives: [lmms-eval, evalscope]
 integrates_with: [lmdeploy, vllm]
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against open-compass/VLMEvalKit README, Quickstart, license and metadata (4,528 stars; push 2026-12-25). Independent: ACM Multimedia 2024 paper https://dl.acm.org/doi/10.1145/3664647.3685520; no benchmark run."
+enrichment_notes: "Reviewed 2026-12-26 against open-compass/VLMEvalKit README, Quickstart, license and metadata (4,528 stars; push 2026-12-25). Tool paper: ACM MM 2024 https://dl.acm.org/doi/10.1145/3664647.3685520 Independent: NeurIPS 2026 workshop audit paper https://arxiv.org/abs/2610.13548 builds an audit layer on VLMEvalKit. No benchmark run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
@@ -113,4 +113,4 @@ VLMEvalKit is the multimodal evaluation harness beside [lmms-eval](./lmms-eval.m
 - [VLMEvalKit technical report](https://arxiv.org/abs/2407.11691)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer; source documents fetched 2026-12-26.*

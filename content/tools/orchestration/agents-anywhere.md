@@ -36,7 +36,7 @@ avoid_when:
   - "You need vendored compliance reporting and an availability commitment from a maintained product team"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: github.com/anywhere-labs/Agents-Anywhere README. Independent: MakerCrown listing (https://makercrown.com/tool/agents-anywhere) records repo status and cross-device session details; project is alpha and no security review or production deployment was performed."
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/anywhere-labs/Agents-Anywhere README checked (Apache-2.0, v3.0.1): cross-device workbench for Claude Code, Codex and DSH sessions. Independent: Juejin hands-on review (https://juejin.cn/post/7699398620680814643) tested Claude Code on a Mac mini and confirmed phone/desktop session access. No security audit performed."
 buzz_sources: []
 ---
 

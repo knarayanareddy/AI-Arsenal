@@ -36,7 +36,7 @@ tags:
 added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2606.29526 (title and abstract). Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2606.29526, 4 citations) and Hugging Face Papers discussion (https://huggingface.co/papers/2606.29526). No code release; preprint claims only."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2606.29526 (title and abstract). Independent: OpenAlex W7166710770 (https://openalex.org/W7166710770 4 citations). No code release; preprint claims only."
 enrichment_status: reviewed
 ---
 
@@ -74,7 +74,7 @@ An arXiv preprint without peer review, and no official code release identified a
 
 ## Reproductions & Follow-up Work
 
-No official code and no independent reproductions identified as of `last_reviewed: 2026-12-26`. The paper drew unusually strong attention for a training-methods preprint (157 upvotes on Hugging Face Papers, the top paper of its week) — expect follow-up work and framework implementations; revisit at next review.
+No official code and no independent reproductions identified as of `last_reviewed: 2026-12-26`. The paper drew attention on Hugging Face Papers (38 upvotes), so expect follow-up work and framework implementations; revisit at next review.
 
 ## Relation to the Arsenal
 

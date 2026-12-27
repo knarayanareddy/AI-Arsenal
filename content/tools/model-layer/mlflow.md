@@ -46,7 +46,7 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: mlflow/mlflow repo (tracking, registry, self-hosting). Independent: ZenML comparison (https://www.zenml.io/blog/clearml-vs-mlflow) confirms MLflow's lightweight tracking/registry role versus ClearML orchestration. Limitation confirmed: stateful server needs a database, artifact store and reverse proxy."
+enrichment_notes: "Reviewed 2026-12-26: mlflow/mlflow repo (tracking, registry, self-hosting). Independent Panoply review (2026-09-30) https://panoply.io/tools/mlflow confirms tracking/registry/serving role and that self-hosting needs Postgres, S3, a reverse proxy and ops time."
 ---
 
 > **TL;DR:** MLflow covers the model-registry leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.
@@ -57,7 +57,7 @@ An open-source platform for tracking ML experiments and managing a model registr
 
 ## Why It's in the Arsenal
 
-MLflow is catalogued here on the strength of its own documentation and public record rather than an independent measurement, so treat the claims below as what the project states about itself until you have run it.
+MLflow is catalogued here on its documented tracking and registry role and an independent Panoply review; treat performance claims as what the project states until you have run it.
 
 ## Key Features
 
@@ -113,7 +113,7 @@ Follow the official documentation at https://github.com/mlflow/mlflow for the au
 
 ## Buzz & Reception
 
-- Included because this tool appears in current AI engineering tool comparisons for model-registry.
+- Included because it is a widely used open-source tracking and model-registry platform; Panoply's independent review recommends it for teams wanting a free, lock-in-free backbone.
 
 ---
 *Last reviewed: 2026-06-30 by @maintainer*

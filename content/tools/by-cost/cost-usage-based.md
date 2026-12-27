@@ -79,9 +79,9 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Amazon Bedrock AgentCore Gateway](../serving-and-deployment/bedrock-agentcore-gateway.md) | serving and deployment | deployment, production-serving, security-and-guardrails | usage-based | No | No | No | polyglot | solid-choice |
 | [Brave Search API](../data-ingestion/brave-search-api.md) | data ingestion | web-scraping | usage-based | Yes | No | No | polyglot | recommended |
 | [Bright Data](../data-ingestion/bright-data.md) | data ingestion | web-scraping | usage-based | Yes | No | No | polyglot | solid-choice |
-| [Cekura](../evaluation-and-observability/cekura.md) | evaluation and observability | evaluation, monitoring | usage-based | No | Yes | No | python | solid-choice |
+| [Cekura](../evaluation-and-observability/cekura.md) | evaluation and observability | evaluation, monitoring | usage-based | Yes | Yes | No | python | solid-choice |
 | [Cerebras Inference](../model-layer/cerebras-inference.md) | model layer | production-serving | usage-based | Yes | No | No | python, polyglot | watching |
-| [Cerebrium](../serving-and-deployment/cerebrium.md) | serving and deployment | production-serving, deployment | usage-based | Yes | No | No | python | solid-choice |
+| [Cerebrium](../serving-and-deployment/cerebrium.md) | serving and deployment | production-serving, deployment | usage-based | Yes | No | No | python | use-with-caution |
 | [Chutes](../serving-and-deployment/chutes.md) | serving and deployment | production-serving, deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Claude Code](../dx-and-tooling/claude-code.md) | dx and tooling | prototyping | usage-based | No | No | No | typescript | best-in-class |
 | [Cloudflare Workers AI](../serving-and-deployment/cloudflare-workers-ai.md) | serving and deployment | production-serving | usage-based | Yes | No | No | typescript | solid-choice |

@@ -32,7 +32,7 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official GitHub/docs confirm Argilla labels text, NLP/LLM and multimodal data with programmatic workflows. Independent iTech Guides review (https://www.itechguides.com/products/argilla) confirms open-source strengths and notes fixes-only maintenance with no new features planned."
+enrichment_notes: "Reviewed 2026-12-26. Official GitHub/docs confirm Argilla labels text, NLP/LLM and multimodal data with programmatic workflows. Independent MenuAgentic comparison (https://menuagentic.com/blogs/argilla-vs-label-studio-vs-langfuse-vs-opik) confirms Apache-2.0, record-shaped review and fixes-only maintenance with no new features."
 ---
 
 ## Overview

@@ -51,7 +51,7 @@ avoid_when:
   - You want predictable month-to-month costs at small volume; per-trace billing and enterprise contracts need volume estimates first.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: fiddler.ai/pricing, homepage and docs.fiddler.ai; free guardrails, Developer $0.002/trace, Enterprise SaaS/VPC/on-prem; guardrails cover hallucination, toxicity, PII/PHI, prompt injection under 80 ms. Independent AI Industry Reviews: https://ai-industry-reviews.com/reviews/fiddler — scores 8.8/10. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: fiddler.ai/pricing and docs.fiddler.ai; free guardrails, Developer $0.002/trace, Enterprise SaaS/VPC/on-prem; guardrails cover hallucination, toxicity, PII/PHI and prompt injection. Independent PeerSpot user reviews (4.1/5) cite real-time guardrails against injection and PII leakage: https://www.peerspot.com/products/fiddler-ai-reviews No hands-on test.'
 corresponding_project_entry: null
 ---
 
@@ -115,7 +115,9 @@ The platform and Centor models are closed source, so the detection logic cannot 
 - [Fiddler AI pricing](https://www.fiddler.ai/pricing)
 - [Fiddler documentation](https://docs.fiddler.ai/)
 - [Fiddler guardrails overview](https://www.fiddler.ai/guardrails)
+- [PeerSpot user reviews](https://www.peerspot.com/products/fiddler-ai-reviews)
+- [TechCrunch report on the CrowdStrike agreement](https://techcrunch.com/2026/11/03/crowdstrike-to-shell-out-nearly-500m-for-2-ai-security-startups-as-the-market-for-securing-agents-takes-off)
 
 ## Buzz & Reception
 
-Fiddler's pricing page lists Integral Ad Science, Thumbtack, LendingPoint, and American Family Insurance among customers. Those references are vendor-published; no independent third-party evaluation was fetched for this entry on 2026-12-26.
+Fiddler's pricing page lists Integral Ad Science, Thumbtack, LendingPoint, and American Family Insurance among customers; those references are vendor-published. PeerSpot lists seven user reviews averaging 4.1/5, with reviewers citing real-time guardrails against jailbreaks, prompt injection and PII leakage ([PeerSpot](https://www.peerspot.com/products/fiddler-ai-reviews)). TechCrunch reported on 2026-11-03 that CrowdStrike will buy Fiddler AI for about $400 million, subject to the deal closing ([TechCrunch](https://techcrunch.com/2026/11/03/crowdstrike-to-shell-out-nearly-500m-for-2-ai-security-startups-as-the-market-for-securing-agents-takes-off)).

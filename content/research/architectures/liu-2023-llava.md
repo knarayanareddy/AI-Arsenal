@@ -19,7 +19,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 7000
+citation_count_approx: 14567
 
 tldr: "Connected a frozen CLIP vision encoder to a LLaMA-family LLM with just a linear projection, trained on GPT-4-generated visual instruction data — establishing the minimal recipe (encoder + projector + LLM) behind most open vision-language models"
 key_contribution: "Two firsts that became defaults: machine-generating multimodal instruction-following data by prompting text-only GPT-4 with image captions/boxes, and showing a trivially simple projector suffices to graft vision onto a pretrained LLM — GPT-4V-style assistant behavior from academic-scale compute"
@@ -37,7 +37,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26: arXiv:2304.08485, official code github.com/haotian-liu/LLaVA, and Hugging Face Papers https://huggingface.co/papers/2304.08485 (title, year, code link match). Reproduction status remains reproduced; no hands-on run."
+enrichment_notes: "Checked 2026-12-26: arXiv:2304.08485 and official code github.com/haotian-liu/LLaVA match title and year; OpenAlex W7133193597 (https://openalex.org/W7133193597) records 14,567 citations. Reproduction status remains reproduced; no hands-on run."
 ---
 
 ## Overview
@@ -88,4 +88,4 @@ Builds on `radford-2021-clip` (architectures/) for its vision tower and `touvron
 - [Code & models](https://github.com/haotian-liu/LLaVA)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

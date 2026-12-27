@@ -40,7 +40,7 @@ alternatives: [openevals, agentcompass, inspect-evals]
 integrates_with: [openevals, langgraph]
 corresponding_tool_entry: null
 enrichment_status: 'reviewed'
-enrichment_notes: "Reviewed 2026-12-26. Official: langchain-ai/agentevals README; trajectory match modes, LLM-as-judge, graph trajectories and Python/TypeScript packages confirmed (MIT, 777 stars). Independent: AIToolMaps overview (https://aitoolmaps.com/open-source/langchain-ai-agentevals) confirms scope and limits vs openevals. No evaluator run."
+enrichment_notes: "Reviewed 2026-12-26. Official: langchain-ai/agentevals README; trajectory match modes, LLM-as-judge, graph trajectories and Python/TypeScript packages confirmed (MIT, 777 stars). Independent: Ozer Cem Kelahmet hands-on (https://www.ozercemkelahmet.com/articles/agent-evaluation-trajectories-judges-benchmarks) runs agentevals matching modes and an LLM judge. No run here."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
@@ -117,4 +117,4 @@ AgentEvals is the trajectory-grading library paired with [OpenEvals](./openevals
 - [OpenEvals](https://github.com/langchain-ai/openevals)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed*

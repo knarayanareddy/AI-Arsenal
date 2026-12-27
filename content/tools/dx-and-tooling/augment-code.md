@@ -48,7 +48,7 @@ avoid_when:
   - "You want to pay only direct provider API rates, since LLM usage incurs an additional 40% service fee on Standard and Business."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against augmentcode.com/pricing and docs; independent GearScored review (https://gearscored.com/augment-code) confirms the Context Engine, Cosmos/Auggie CLI and usage-based credit pricing. Pricing checked on official pages; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26 against augmentcode.com/pricing and docs; independent GearScored review (https://gearscored.com/augment-code) covers the Context Engine, Auggie CLI, IDE agent and credit-based pricing. Pricing checked on official pages; no hands-on test."
 corresponding_project_entry: null
 ---
 

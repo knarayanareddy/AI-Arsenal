@@ -50,7 +50,7 @@ verdict: recommended
 verdict_rationale: Useful option when it matches your stack, cost, and operational constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Hugging Face Inference Endpoints docs. Independent: scored.tools review, 2026-10-28 (https://scored.tools/blog/hugging-face-inference-endpoints-review-2026), confirms one-click dedicated endpoints, supported engines (vLLM/SGLang/TGI) and per-GPU-hour pricing premium."
+enrichment_notes: "Reviewed 2026-12-26: official HF Inference Endpoints docs. Independent Inference Tribune comparison (2026-11-18) https://inferencetribune.com/story/alternatives-to-hugging-face-inference-endpoints-in-2026-baseten-together-ai-rep confirms vLLM/TGI/SGLang/llama.cpp engines, H100 at $10/hour on GCP and cold-start caveats."
 ---
 
 > **TL;DR:** Hugging Face Inference Endpoints covers the deployment, production-serving leg. The capability is documented; the behaviour at your load is not, so measure latency and degraded-mode handling yourself before adopting it.
@@ -118,7 +118,7 @@ Follow the official documentation at https://huggingface.co/docs/inference-endpo
 
 ## Buzz & Reception
 
-scored.tools' Inference Endpoints review (2026-10-28) says deploying Hub models is easy and well documented, with vLLM, SGLang, llama.cpp, TGI or TEI support, but charges a premium GPU-hour markup ([scored.tools](https://scored.tools/blog/hugging-face-inference-endpoints-review-2026)).
+Inference Tribune's comparison (2026-11-18) notes dedicated GPU endpoints with vLLM, TGI, SGLang or llama.cpp, H100 pricing at $10/hour on GCP and cold-start limits with scale-to-zero ([Inference Tribune](https://inferencetribune.com/story/alternatives-to-hugging-face-inference-endpoints-in-2026-baseten-together-ai-rep)).
 
 ---
 *Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

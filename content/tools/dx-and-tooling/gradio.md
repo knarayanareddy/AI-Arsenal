@@ -46,7 +46,7 @@ verdict: recommended
 verdict_rationale: Useful option for prototyping workflows when it matches your stack and cost constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked official repo/site and Trail of Bits security audit (https://blog.trailofbits.com/2024/10/10/auditing-gradio-5-hugging-faces-ml-gui-framework/) plus independent SaaS.pet review (https://saas.pet/reviews/gradio-review). Confirms Python UI/API generation, Spaces hosting, and security fixes in Gradio 5."
+enrichment_notes: "Reviewed 2026-12-26. Checked official repo/site and Trail of Bits security audit of Gradio 5 (https://blog.trailofbits.com/2024/10/10/auditing-gradio-5-hugging-faces-ml-gui-framework/). Confirms Python UI/API generation, Spaces hosting, and that reported security issues were fixed before Gradio 5's release."
 ---
 
 ## Overview
@@ -106,7 +106,7 @@ A Python function is wrapped with declared input/output component types; Gradio 
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Trail of Bits audited Gradio 5 in 2024 and confirmed that the reported issues were addressed before release ([report](https://blog.trailofbits.com/2024/10/10/auditing-gradio-5-hugging-faces-ml-gui-framework/)).
 
 ---
 *Last reviewed: 2026-06-30 by @maintainer*

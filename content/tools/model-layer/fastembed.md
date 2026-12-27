@@ -132,7 +132,7 @@ pip install fastembed-gpu
 
 ## Buzz & Reception
 
-3.1k GitHub stars verified via the repository API on 2026-07-19; Apache-2.0 and maintained by Qdrant. Its strongest signal is practical adoption in lightweight retrieval services, not a claim that ONNX inference is universally faster or more accurate.
+Crio.Do's Nov 2026 CPU benchmark found the default FastEmbed install much smaller than Sentence-Transformers (63 MB vs 3.14 GB) but slower on ARM CPU. The repository had 3.4k GitHub stars (2026-12-27 snapshot); Apache-2.0, maintained by Qdrant. No hands-on test was run for this entry.
 
 ---
-*Last reviewed: 2026-07-19 by @maintainer*
+*Last reviewed: 2026-12-26 by @maintainer*

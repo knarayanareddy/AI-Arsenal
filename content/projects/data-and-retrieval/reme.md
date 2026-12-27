@@ -40,7 +40,7 @@ alternatives: [openviking, mem-os, hindsight]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26 against official README/site and independent Archestack review (https://archestack.com/best-of-ai/projects/reme), confirming Markdown memory files, BM25/hybrid search and local service design. Repo metadata: 3,960 stars, Apache-2.0, push 2026-12-26.'
+enrichment_notes: 'Reviewed 2026-12-26 against official README/site (Apache-2.0; 3,960 stars; push 2026-12-26). Independent: Agent Memory Atlas analysis (https://neoneye.github.io/agent-memory-atlas/systems/reme) confirms Markdown files with frontmatter and wikilinks, BM25 with optional vector search, and local-first service design. No hands-on run.'
 added_date: "2026-12-26"
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

@@ -116,4 +116,4 @@ Junie is closed source and proprietary; there is no self-hosted edition of the a
 
 ## Buzz & Reception
 
-JetBrains publishes the SWE-Rebench ranking and SOC 2 compliance on Junie's site. These are vendor claims; no independent third-party review was fetched for this draft on 2026-12-26.
+JetBrains publishes the SWE-Rebench ranking and SOC 2 compliance on Junie's site; these are vendor claims. Independent review: [GearScored](https://gearscored.com/jetbrains-junie), which cites JetBrains sources for plans and features.

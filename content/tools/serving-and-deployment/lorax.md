@@ -16,7 +16,7 @@ self_hostable: true
 open_source: true
 source_url: "https://loraexchange.ai/"
 docs_url: "https://loraexchange.ai/"
-github_url: "https://loraexchange.ai/"
+github_url: null
 alternatives: [bentoml, hf-inference-endpoints]
 integrates_with: [huggingface]
 added_date: "2026-07-08"
@@ -36,7 +36,7 @@ verdict: use-with-caution
 verdict_rationale: "A clear reference for multi-adapter serving, archived in favour of newer engines: read it to understand the technique rather than to deploy it"
 status: archived
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: loraexchange.ai documentation. Independent: PromptQuorum LoRAX review, 2026-09-19 (https://www.promptquorum.com/power-local-llm/lorax-review), confirms Apache-2.0 multi-LoRA server and source-repo removal around December 2026. Archived status confirmed."
+enrichment_notes: "Reviewed 2026-12-26. Official: loraexchange.ai docs (Apache-2.0 multi-LoRA server). Independent guide by Slav Dubrov (updated Dec 2026) reports the GitHub repo is no longer public and the last release is v0.12.1 (Nov 2024): https://slavadubrov.com/blog/2025/10/22/lorax-serving-guide-lora-adapters-kubernetes Repo 404 checked 2026-12-27."
 ---
 
 > **TL;DR:** the reference design for multi-LoRA serving, not a deployment target. The repository was archived in October 2026 and has since been removed (404): read its documentation to understand adapter multiplexing, then run vLLM or SGLang multi-LoRA, which absorbed the technique and are still maintained.
@@ -99,12 +99,13 @@ docker run --gpus all -p 8080:80 ghcr.io/predibase/lorax:main \
 ## Resources
 
 - [Documentation](https://loraexchange.ai/)
+- [Updated LoRAX serving guide](https://slavadubrov.com/blog/2025/10/22/lorax-serving-guide-lora-adapters-kubernetes)
 
 The source repository was archived in October 2026 and has since been removed (404 as of December 2026); the documentation host above is the canonical surviving reference.
 
 ## Buzz & Reception
 
-PromptQuorum's LoRAX review (2026-09-19) describes the Apache-2.0 multi-LoRA server and notes that the GitHub repository was unreachable by December 2026 ([PromptQuorum](https://www.promptquorum.com/power-local-llm/lorax-review)).
+Slav Dubrov's updated LoRAX serving guide (December 2026) describes the Apache-2.0 multi-LoRA design and reports that the repository is no longer public, with last release v0.12.1 from November 2024 ([guide](https://slavadubrov.com/blog/2025/10/22/lorax-serving-guide-lora-adapters-kubernetes)).
 
 ---
 *Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

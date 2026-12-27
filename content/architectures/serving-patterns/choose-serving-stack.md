@@ -162,6 +162,9 @@ Upstream of this decision is [Choosing an LLM](../model-selection/choose-llm.md)
 - [Ollama](../../projects/inference-engines/ollama.md)
 - [llama.cpp](../../projects/inference-engines/llama-cpp.md)
 - [LiteLLM](../../tools/serving-and-deployment/litellm.md)
+- [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
+- [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
+- [Text Generation Inference documentation](https://huggingface.co/docs/text-generation-inference/index)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

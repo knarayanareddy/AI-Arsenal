@@ -52,7 +52,7 @@ avoid_when:
   - Your team only emits a few thousand spans a month and needs a simple trace viewer, where free tools and lighter dashboards are enough.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against arize.com/platform, arize.com/pricing and arize.com/docs/ax. Free and AX Pro $50/mo; tracing, evals, Prompt Learning, Signal and Swarm observability. Independent: AI Observability Tools review checked 2026-12-25 (https://aiobservabilitytools.com/arize-ax-review.html). No hands-on evaluation."
+enrichment_notes: "Reviewed 2026-12-26: arize.com/platform, pricing and docs; Free and AX Pro $50/mo; tracing, evals, Prompt Learning, Signal, Swarm observability. Independent TechTarget coverage (2026-08-13) https://www.techtarget.com/news/Dynatrace-acquires-Arize-for-AI-agent-development/846446/ confirms AX's evaluation/experimentation role in Dynatrace's $915M acquisition."
 corresponding_project_entry: phoenix
 buzz_sources: []
 ---
@@ -113,4 +113,4 @@ Arize AX is a proprietary platform with plan limits on spans and Signal issues, 
 
 ## Buzz & Reception
 
-Arize documents AX as a managed agent engineering platform with Signal and agentic evaluation, and separately maintains the open-source Phoenix project. This review used official pages only; no independent benchmark or production trial was performed.
+Arize documents AX as a managed agent engineering platform with Signal and agentic evaluation, and separately maintains the open-source Phoenix project. TechTarget reported Dynatrace's $915M acquisition of Arize in August 2026. No independent benchmark or production trial was performed.

@@ -1,0 +1,26 @@
+# spot2-27 (tips-and-tricks, 25 files)
+content/tips-and-tricks/agents-and-orchestration/allowlist-tools-per-agent-role.md
+content/tips-and-tricks/agents-and-orchestration/cache-idempotent-tool-results-within-a-run.md
+content/tips-and-tricks/agents-and-orchestration/define-fallbacks-for-tool-failures.md
+content/tips-and-tricks/agents-and-orchestration/give-every-agent-memory-entry-a-source-trust-level-and-expiry.md
+content/tips-and-tricks/agents-and-orchestration/write-tool-descriptions-for-the-model-not-the-codebase.md
+content/tips-and-tricks/cost-and-performance/cache-document-parsing-output-by-file-hash.md
+content/tips-and-tricks/cost-and-performance/cap-max-output-tokens-per-request.md
+content/tips-and-tricks/debugging-and-observability/do-not-launch-without-trace-sampling.md
+content/tips-and-tricks/debugging-and-observability/log-context-compaction-events-and-dropped-ids.md
+content/tips-and-tricks/debugging-and-observability/log-token-counts-and-cost-per-request.md
+content/tips-and-tricks/evaluation/constrain-answer-length-when-comparing-outputs-with-an-llm-judge.md
+content/tips-and-tricks/evaluation/give-the-judge-blind-response-labels-without-model-names.md
+content/tips-and-tricks/evaluation/pair-every-eval-score-with-a-baseline.md
+content/tips-and-tricks/fine-tuning/filter-dpo-pairs-for-length-bias.md
+content/tips-and-tricks/fine-tuning/mask-prompt-tokens-in-the-training-loss.md
+content/tips-and-tricks/fine-tuning/prefer-data-quality-over-quantity.md
+content/tips-and-tricks/inference-and-serving/match-context-length-to-ram.md
+content/tips-and-tricks/inference-and-serving/pin-dependencies-for-inference-images.md
+content/tips-and-tricks/inference-and-serving/prefer-gguf-for-llama-cpp-workflows.md
+content/tips-and-tricks/prompting/avoid-assistant-prefill-on-newer-claude-models.md
+content/tips-and-tricks/prompting/name-the-audience-in-the-prompt.md
+content/tips-and-tricks/prompting/put-stable-prompt-prefix-first-for-cache-hits.md
+content/tips-and-tricks/rag-and-retrieval/cache-embeddings-keyed-by-content-hash.md
+content/tips-and-tricks/rag-and-retrieval/drop-low-similarity-chunks-with-a-score-threshold.md
+content/tips-and-tricks/rag-and-retrieval/instruct-the-model-to-answer-only-from-retrieved-context.md

@@ -27,7 +27,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Langfuse prompt versioning and link-to-traces docs (https://langfuse.com/docs/prompt-management/features/link-to-traces and https://langfuse.com/docs/prompt-management/features/prompt-version-control) confirm traces should record prompt version for per-version metrics. Downgraded to community-reported: no named production system confirms it."
+enrichment_notes: "Reviewed 2026-12-26. Langfuse link-to-traces docs (https://langfuse.com/docs/prompt-management/features/link-to-traces) confirm per-version metrics; Datadog Prompt Tracking (https://docs.datadoghq.com/llm_observability/instrument/prompt_tracking/) documents filtering traces by prompt name, ID, or version. No named production system confirms it."
 ---
 
 ## What & Why

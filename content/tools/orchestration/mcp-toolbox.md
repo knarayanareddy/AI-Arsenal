@@ -37,7 +37,7 @@ alternatives: [redis-memory]
 github_url: https://github.com/googleapis/mcp-toolbox
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official github.com/googleapis/mcp-toolbox checked: Go MCP server with prebuilt database tools and parameterized SQL in tools.yaml. Independent: heise online (Oct 2026) https://www.heise.de/en/news/Control-Databases-with-Java-AI-and-MCP-Google-s-MCP-Toolbox-11484696.html confirms MCP Toolbox and Java SDK 1.0; prebuilt execute_sql needs a read-only role."
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/googleapis/mcp-toolbox: Go MCP server with prebuilt database tools and parameterized SQL in tools.yaml. Independent heise online (2026-10-12) covers MCP Toolbox and Java SDK 1.0: https://www.heise.de/en/news/Control-Databases-with-Java-AI-and-MCP-Google-s-MCP-Toolbox-11484696.html Run execute_sql with a read-only role."
 ---
 
 ## Overview
@@ -72,7 +72,7 @@ googleapis/mcp-toolbox is a Go-based implementation of the Model Context Protoco
 
 ## Getting Started
 
-mcp-toolbox is developed at https://github.com/googleapis/mcp-toolbox. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is go; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+mcp-toolbox is developed at https://github.com/googleapis/mcp-toolbox No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is go; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases
@@ -110,8 +110,9 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 ## Resources
 
 - [mcp-toolbox](https://github.com/googleapis/mcp-toolbox)
+- [heise online report](https://www.heise.de/en/news/Control-Databases-with-Java-AI-and-MCP-Google-s-MCP-Toolbox-11484696.html)
 
 
 ## Buzz & Reception
 
-mcp-toolbox has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-13 and last reviewed 2026-11-13; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+Heise online's 2026-10-12 report covers MCP Toolbox and its Java SDK 1.0, noting that developers define allowed parameterized SQL queries in tools.yaml ([heise online](https://www.heise.de/en/news/Control-Databases-with-Java-AI-and-MCP-Google-s-MCP-Toolbox-11484696.html)). The official repository documents the Go server, prebuilt database tools and connection pooling.

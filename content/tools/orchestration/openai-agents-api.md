@@ -53,7 +53,7 @@ avoid_when:
   - "The agent must run entirely on your own orchestration infrastructure or outside OpenAI's managed harness"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI Agents API docs, launch post and pricing; public beta 2026-09-10, model/tool/container billing. Independent: Hermes Agent review (https://hermes-agent.ai/blog/openai-agents-api-review) checked pricing, limits and beta constraints. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenAI Agents API docs, launch post and pricing; public beta 2026-09-10, model/tool/container billing. Independent: Harness the Agents analysis (2026-09-10; https://harnesstheagents.com/en/insights/openai-agents-api) covers beta scope, billing meters and spend limits. No hands-on run."
 buzz_sources: []
 ---
 
@@ -117,7 +117,7 @@ Use the API for long-running sessions where the application handles events and f
 
 ## Buzz & Reception
 
-Independent review: [Hermes Agent](https://hermes-agent.ai/blog/openai-agents-api-review). Features, beta status and billing facts come from OpenAI's documentation and launch post read on that date; no session was created and no tool or sandbox billing was measured.
+Independent analysis: [Harness the Agents](https://harnesstheagents.com/en/insights/openai-agents-api) (2026-09-10). Features, beta status and billing facts come from OpenAI's documentation and launch post read on that date; no session was created and no tool or sandbox billing was measured.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

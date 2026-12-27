@@ -1,0 +1,26 @@
+# spot2-04 (projects, 25 files)
+content/projects/agent-systems/ml-intern.md
+content/projects/agent-systems/open-autoglm.md
+content/projects/agent-systems/quantdinger.md
+content/projects/benchmarks-and-evals/harbor.md
+content/projects/benchmarks-and-evals/olmo-eval.md
+content/projects/benchmarks-and-evals/swe-bench-pro-os.md
+content/projects/data-and-retrieval/memoryos.md
+content/projects/data-and-retrieval/pathway-llm-app.md
+content/projects/data-and-retrieval/reme.md
+content/projects/foundation-models/fastframes.md
+content/projects/foundation-models/glm-ocr.md
+content/projects/foundation-models/kimi-k3.md
+content/projects/foundation-models/qwen-agentworld.md
+content/projects/foundation-models/rf-detr.md
+content/projects/foundation-models/sana.md
+content/projects/foundation-models/translategemma.md
+content/projects/frameworks/claude-agent-sdk.md
+content/projects/frameworks/dapr-agents.md
+content/projects/frameworks/fastmcp.md
+content/projects/frameworks/rerun.md
+content/projects/frameworks/tanstack-ai.md
+content/projects/inference-engines/candle-vllm.md
+content/projects/inference-engines/vllm-mlx.md
+content/projects/training-and-alignment/agent-lightning.md
+content/projects/training-and-alignment/skillopt.md

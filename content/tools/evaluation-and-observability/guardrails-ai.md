@@ -46,7 +46,7 @@ verdict: recommended
 verdict_rationale: Useful option for security-and-guardrails, structured-output workflows when it matches your stack and cost constraints
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official guardrails-ai repo and HUB_UPDATE checked: Hub registry and hosted remote inference closed 2026-08-25; validators move to PyPI. Independent ReviewRamble (https://www.reviewramble.com/github-repos/guardrails-ai) confirms Apache-2.0 OSS remains but hosted pieces are gone and maintenance is uncertain."
+enrichment_notes: "Reviewed 2026-12-26. Official guardrails-ai repo and HUB_UPDATE checked: Hub distribution and hosted remote inference ended 2026-08-25; validators move to PyPI; Apache-2.0 OSS remains. Independent: The Next Web (https://thenextweb.com/news/harvey-550m-round-15-6bn-guardrails-acquisition) confirms Harvey acquired Guardrails AI in September 2026."
 ---
 
 ## Overview

@@ -101,4 +101,4 @@ Run a deterministic smoke suite on every change, a calibrated judge suite on rel
 
 ## Buzz & Reception
 
-- Added after official-source review on 2026-07-11; adoption and effectiveness claims remain draft until domain-specific test evidence is available.
+- Added after official-source review on 2026-07-11; AI Evals reviews the v3 testing and red-team coverage ([AI Evals](https://www.aievals.co/tools/giskard)).

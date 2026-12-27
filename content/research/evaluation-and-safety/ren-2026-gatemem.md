@@ -24,7 +24,7 @@ practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 46
 tldr: "Tests whether shared agent memory can provide useful long-horizon assistance without crossing principal boundaries or retaining explicitly deleted information."
 key_contribution: "Combines utility, contextual authorization, and active-forgetting tests in multi-party episodes spanning medical, office, education, and household settings."
 superseded_by: null

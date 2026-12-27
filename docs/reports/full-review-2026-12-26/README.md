@@ -28,7 +28,7 @@ Reviews were source-based, not hands-on tests. Limitation fields stay truthful: 
 
 ## Independent spot-check
 
-A second pass used 11 fresh agents on a stratified sample of 252 promoted entries (about 20%) covering every vertical. They reopened official and third-party sources and fixed 98 weak or misleading entries; 0 needed follow-up. Main issues: auto-generated directory profiles and scorecards, Hugging Face Papers mirrors treated as independent evidence, vendor pages labeled as independent, stale citation counts, and URLs with trailing punctuation. Changed-link checking found 16 punctuation-glued URLs after the pass; all were cleaned and returned HTTP 200. One further resolved baseline entry was pruned (449 remain). Details: [SPOTCHECK.md](./SPOTCHECK.md).
+Two independent QA passes now cover all 1,231 promoted entries. The first pass used 11 fresh agents on a stratified sample of 252 promoted entries (about 20%) covering every vertical and fixed 98 weak or misleading entries; the second pass used 41 fresh agents to check the remaining 979 promoted entries in 41 disjoint slices and fixed 540 files. No entry needed follow-up in either pass. Main issues: auto-generated directory profiles and scorecards, AI-generated or affiliate reviews, Hugging Face Papers and other paper mirrors treated as independent evidence, vendor pages labeled as independent, stale citation counts, wrong paper IDs or authorship credits, dead or moved URLs, stale draft footers, and URLs with trailing punctuation. Changed-link checking after the second pass found 0 broken URLs across 1,804 URLs in 540 files; 16 punctuation-glued URLs from the first pass were cleaned earlier. Two resolved editorial findings were fixed and nine resolved baseline entries were pruned (440 remain). Details: [SPOTCHECK.md](./SPOTCHECK.md).
 
 ## Website fix
 
@@ -46,7 +46,7 @@ Changes:
 - `pnpm run ci` (after regeneration): all 8 validation gates, duplicate check, count check, tool facet guides, by-job tables, migration gates, Node tests, web tests, and `generate:all` pass at 2,153 entries.
 - `node scripts/validate-editorial-quality.js --all` passes with the pruned baseline (450 suppressed findings, no new findings).
 - `node scripts/check-generated-fresh.js` passes.
-- Changed-link check: 0 broken URLs (2,043 checked, 718 skipped by host cap, soft warnings only).
+- Changed-link checks after both passes: 0 broken URLs (first pass: 2,043 checked, 718 skipped by host cap; second pass: 1,804 URLs in 540 files, 1,027 contacted, 775 skipped by host cap; soft warnings only).
 - Web build and tests pass: 10 test files / 64 tests, and 2,153 entry pages are generated in `web/dist`.
 
 ## Known limits

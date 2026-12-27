@@ -100,7 +100,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Continue](../dx-and-tooling/continue-dev.md) | dx and tooling | prototyping | freemium | Yes | Yes | Yes | typescript | recommended |
 | [CopilotKit](../dx-and-tooling/copilotkit-tool.md) | dx and tooling | orchestration | open-source | Yes | Yes | Yes | typescript | best-in-class |
 | [Corsair](../dx-and-tooling/corsair.md) | dx and tooling | orchestration, security-and-guardrails | open-source | Yes | Yes | Yes | typescript | recommended |
-| [Coze](../orchestration/coze.md) | orchestration | orchestration, prototyping | freemium | Yes | No | No | typescript | solid-choice |
+| [Coze](../orchestration/coze.md) | orchestration | orchestration, prototyping | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [CSGHub](../serving-and-deployment/csghub.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | typescript, go, python | recommended |
 | [Cursor](../dx-and-tooling/cursor.md) | dx and tooling | prototyping | freemium | Yes | No | No | typescript | recommended |
 | [dbhub](../dx-and-tooling/dbhub.md) | dx and tooling | production-serving | open-source | Yes | Yes | Yes | typescript | recommended |
@@ -164,7 +164,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Pinecone](../data-ingestion/pinecone.md) | data ingestion | vector-search | freemium | Yes | No | No | python, typescript | recommended |
 | [Playwright](../data-ingestion/playwright.md) | data ingestion | web-scraping | open-source | Yes | Yes | Yes | typescript, python | recommended |
 | [POML](../dx-and-tooling/poml.md) | dx and tooling | prompt-management, structured-output | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
-| [Portkey](../serving-and-deployment/portkey.md) | serving and deployment | prompt-management, monitoring | freemium | Yes | No | No | python, typescript | recommended |
+| [Portkey](../serving-and-deployment/portkey.md) | serving and deployment | prompt-management, monitoring | freemium | Yes | Yes | Yes | python, typescript | recommended |
 | [PromptBranch](../dx-and-tooling/promptbranch.md) | dx and tooling | prompt-management, evaluation | open-source | Yes | Yes | Yes | typescript | watching |
 | [promptfoo](../evaluation-and-observability/promptfoo.md) | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | typescript | recommended |
 | [PromptKit](../dx-and-tooling/promptkit.md) | dx and tooling | prompt-management | open-source | Yes | Yes | Yes | typescript | watching |

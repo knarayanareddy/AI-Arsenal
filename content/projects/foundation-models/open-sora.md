@@ -45,7 +45,7 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: hpcaitech/Open-Sora README and arXiv:2412.20404. Independent: Hugging Face Papers community page (https://huggingface.co/papers/2412.20404) indexes the report; capability claims come from the paper/README. Last commit 2026-04-09 is stale; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: hpcaitech/Open-Sora README and arXiv:2412.20404. Independent: TechTalks analysis (https://bdtechtalks.com/2025/03/24/open-sora-2) covers Open-Sora 2.0's $200k training run and reported parity with HunyuanVideo and Runway Gen-3. Last commit 2026-04-09 is stale; no hands-on run."
 added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer

@@ -52,7 +52,7 @@ avoid_when:
   - "Your workload needs long-lived browser sessions on the free plan, which caps sessions at 2 minutes and 2 concurrent browsers."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against browserless.io/pricing, docs.browserless.io and GitHub licence; independent DBotMaker review (https://dbotmaker.io/review/browserless) confirms BrowserQL, REST APIs, MCP and self-hosting, with session caps noted. No hands-on browser run."
+enrichment_notes: "Reviewed 2026-12-26. Official browserless.io/pricing, docs.browserless.io and GitHub checked: BrowserQL, REST APIs, MCP server and self-hosting; session caps are 2 min on Free and 15 min on Prototyping. Independent: Tech Stackups benchmark (https://techstackups.com/comparisons/hosted-browser-benchmarks) measured competitive hosted-session connect latency. No hands-on run."
 corresponding_project_entry: null
 buzz_sources: []
 ---

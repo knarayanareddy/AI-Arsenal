@@ -32,7 +32,7 @@ added_date: "2026-07-09"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26. Official: OpenAI rate-limit and spend-limit guides recommend project limits and hard spend caps. Independent: OWASP API Security Top 10 API4 (https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/) confirms rate limits, quotas and spend caps protect public APIs from abuse and cost blowouts."
+enrichment_notes: "Checked 2026-12-26. OpenAI rate-limit (https://developers.openai.com/api/docs/guides/rate-limits) and spend-limit (https://developers.openai.com/api/docs/guides/spend-limits) guides advise project limits and hard caps. Independent: OWASP API4 (https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/) confirms rate limits, quotas and spend caps."
 ---
 
 ## What & Why

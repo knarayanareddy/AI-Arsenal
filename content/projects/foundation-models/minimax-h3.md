@@ -41,7 +41,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: MiniMax-AI/MiniMax-H3 README. Independent: Benchmark Almanac (https://www.benchmarkalmanac.com/models/minimax-h3) lists 53 independently run benchmarks; Kingy notes public weights are larger than a 33B package and licence is not globally permissive. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: MiniMax-AI/MiniMax-H3 README and licence. Independent: DeepLearning.AI The Batch (https://www.deeplearning.ai/the-batch/minimaxs-state-of-the-art-video-model-is-only-minimally-open) reports the licence excludes the US, UK, EU and South Korea and that key components stay proprietary. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

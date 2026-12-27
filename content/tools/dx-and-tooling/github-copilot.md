@@ -99,7 +99,7 @@ code --install-extension GitHub.copilot
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+[Litmus's review](https://litmustools.com/review/github-copilot), last reviewed 2026-11-09, rates GitHub Copilot 85/100 (Excellent) and covers inline completions, IDE coverage, the model menu and usage-based billing. Litmus discloses affiliate commissions and says they do not affect scores. Closed-source; no hands-on test.
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by ai-assisted editorial pipeline*

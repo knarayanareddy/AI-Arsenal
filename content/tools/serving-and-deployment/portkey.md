@@ -8,7 +8,7 @@ job:
 description: An AI gateway for routing, observability, guardrails, and prompt management
 url: https://portkey.ai
 cost_model: freemium
-pricing_detail: Free and paid SaaS tiers
+pricing_detail: "MIT-licensed open-source gateway (self-host free); hosted plans from $49/month"
 tags:
   - observability
   - guardrails
@@ -18,12 +18,12 @@ stack:
   - python
   - typescript
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
-self_hostable: false
-open_source: false
-source_url: null
-docs_url: null
-github_url: null
+free_tier_limits: "MIT gateway is free to self-host; hosted paid features start at $49/month"
+self_hostable: true
+open_source: true
+source_url: "https://github.com/Portkey-AI/gateway"
+docs_url: "https://portkey.ai/docs"
+github_url: "https://github.com/Portkey-AI/gateway"
 alternatives: []
 integrates_with: []
 added_date: '2026-06-13'
@@ -84,12 +84,12 @@ Application traffic is routed through Portkey's gateway, which applies configure
 
 - Beyond the marketing, Portkey's own notes are the useful part: application traffic is routed through Portkey's gateway, which applies configured policies (caching, guardrails, routing rules) before forwarding requests to the underlying model provider and logging the result.
 - No direct sibling is catalogued for Portkey in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.
-- Depending on Portkey means depending on a service rather than a package, which makes substitution easy and outage handling someone else's.
+- The MIT gateway can be self-hosted, so prompt data and routing rules can stay in your own infrastructure; the hosted service is optional for paid features such as stored logs and spend analytics.
 - What this entry cannot give you is measured behaviour: measure Portkey's latency and its error rate under a degraded upstream before it carries production traffic.
 
 ## Limitations / When NOT to Use
 
-- There is no self-hosted path to Portkey, so quota and rate-limit changes are the vendor's to make and yours to absorb.
+- The core gateway is self-hostable under MIT, but stored logs, spend analytics, semantic caching, RBAC and SSO are paid features; the last open-source release was January 2026 and Portkey is now part of Palo Alto Networks.
 - Documentation for Portkey describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
 
 ## Integration Patterns
@@ -102,6 +102,8 @@ Application traffic is routed through Portkey's gateway, which applies configure
 ## Resources
 
 - [Official Site](https://portkey.ai)
+- [Open-source gateway](https://github.com/Portkey-AI/gateway)
+- [Documentation](https://portkey.ai/docs)
 
 ## Buzz & Reception
 

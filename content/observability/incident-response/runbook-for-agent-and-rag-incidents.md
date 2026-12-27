@@ -54,7 +54,7 @@ added_date: "2026-07-06"
 added_by: "maintainer"
 status: "active"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Community-reported status confirmed: Levy Street AI incident response runbook (https://levystreet.com/engineering/ai-incident-response) and Google SRE practice support graded kill switches, evidence preservation and named owners; no named production AI incident confirmed by an Arsenal maintainer. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Community-reported status confirmed: Levy Street's AI incident response runbook (https://levystreet.com/engineering/ai-incident-response) documents graded kill switches, evidence preservation and named owners; Google SRE's postmortem culture (https://sre.google/sre-book/postmortem-culture/) supports the blameless review step. No named production AI incident confirmed by an Arsenal maintainer. No hands-on test."
 ---
 
 ## Overview
@@ -154,6 +154,8 @@ This is the response layer for incidents surfaced by [Alert on Quality and Cost 
 
 - [Keep a Kill Switch for Agent Actions](../../tips-and-tricks/agents-and-orchestration/keep-a-kill-switch-for-agent-actions.md)
 - [Require Human Approval for Irreversible Actions](../../tips-and-tricks/agents-and-orchestration/require-human-approval-for-irreversible-actions.md)
+- [AI incident response runbook (Levy Street, 2026-10-19)](https://levystreet.com/engineering/ai-incident-response)
+- [Postmortem Culture: Learning from Failure (Google SRE Book)](https://sre.google/sre-book/postmortem-culture/)
 
 ---
 *Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline*

@@ -172,7 +172,7 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [Code2Prompt](../dx-and-tooling/code2prompt.md) | dx and tooling | open-source | Yes | Yes | Yes | rust, python | solid-choice |
 | [Codex Plugin for Claude Code](../dx-and-tooling/codex-plugin-cc.md) | dx and tooling | freemium | Yes | No | Yes | typescript | recommended |
 | [Continue](../dx-and-tooling/continue-dev.md) | dx and tooling | freemium | Yes | Yes | Yes | typescript | recommended |
-| [Coze](../orchestration/coze.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
+| [Coze](../orchestration/coze.md) | orchestration | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [Crush](../dx-and-tooling/crush.md) | dx and tooling | freemium | Yes | Yes | No | go | solid-choice |
 | [Cursor](../dx-and-tooling/cursor.md) | dx and tooling | freemium | Yes | No | No | typescript | recommended |
 | [DeepSeek API](../model-layer/deepseek-api.md) | model layer | usage-based | No | No | No | python, polyglot | solid-choice |
@@ -201,7 +201,7 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [Lindy](../orchestration/lindy.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [LM Studio](../dx-and-tooling/lm-studio.md) | dx and tooling | freemium | Yes | Yes | No | typescript, cpp | recommended |
 | [Make](../orchestration/make.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
-| [Manus](../orchestration/manus.md) | orchestration | paid | No | No | No | python | watching |
+| [Manus](../orchestration/manus.md) | orchestration | freemium | Yes | No | No | python | watching |
 | [marimo](../dx-and-tooling/marimo.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
 | [MCP Console](../data-ingestion/mcp-console.md) | data ingestion | open-source | Yes | Yes | Yes | rust | watching |
 | [mcp-use](../dx-and-tooling/mcp-use.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | solid-choice |

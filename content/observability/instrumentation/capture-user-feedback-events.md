@@ -64,7 +64,7 @@ added_date: "2026-07-07"
 added_by: "maintainer"
 status: "active"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked pattern against Langfuse scores docs (https://langfuse.com/docs/scores/overview), Phoenix evaluation docs (https://docs.arize.com/phoenix/evaluation), and OpenTelemetry GenAI spans (https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/). Sources confirm trace-joined feedback and annotation records plus join keys; entry's explicit/implicit feedback design matches. verification_status remains production-verified for documented features; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against Langfuse scores docs (https://langfuse.com/docs/scores/overview), Phoenix evaluation docs (https://docs.arize.com/phoenix/evaluation), and OpenTelemetry GenAI spans (https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/). Sources confirm trace-joined feedback and annotation records plus join keys; the implicit-signal set is this entry's proposed pattern. verification_status remains production-verified for documented features; no hands-on test."
 ---
 
 ## Overview

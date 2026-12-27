@@ -40,7 +40,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26 against official repo/site, arXiv 2508.10104 and independent ReviewRamble review (https://www.reviewramble.com/models/dinov3), confirming 21M-7B backbones, frozen-feature results and DINOv3 commercial licence restrictions. No hands-on run.'
+enrichment_notes: 'Reviewed 2026-12-26. Official: repo/site and arXiv 2508.10104 (21M-7B backbones, frozen-feature results, licence terms). Independent: Rubix Labs hands-on classification comparison (https://www.hirubix.com/blogs/best-image-classification-model-2026) confirms frozen DINOv3 features and the DINOv3 License limits. No hands-on run.'
 added_date: "2026-12-26"
 last_reviewed: '2026-12-26'
 added_by: repo-maintainer

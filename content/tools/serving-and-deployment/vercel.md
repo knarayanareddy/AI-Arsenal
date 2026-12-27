@@ -47,7 +47,7 @@ buzz_sources:
     date: '2026-06-14'
     description: Featured in Techpresso as a deployment tool
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official Vercel pricing/docs checked: Hobby free non-commercial, Pro $20/seat; functions up to 800s on Pro. Independent HostFleet review (https://www.hostfleet.net/vercel-for-ai-generated-frontends) confirms strong preview UX and Hobby commercial limits; Techpresso buzz recorded. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official Vercel pricing/docs checked: Hobby free non-commercial, Pro $20/seat; functions up to 800s on Pro. Independent The New Stack report (https://thenewstack.io/vercel-hobby-deployment-retention) covers Vercel's 2026 Hobby deployment-retention rules and preview deployment limits. No hands-on test."
 ---
 
 ## Overview

@@ -1,0 +1,52 @@
+{
+  "slice": "39",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/architectures/data-strategy/choose-embedding-model.md",
+      "reason": "Added verified external references to Resources (MTEB paper arXiv:2210.07316 and Hugging Face Text Embeddings Inference docs); architectures have no enrichment_notes field."
+    },
+    {
+      "file": "content/community/forums/hugging-face-forums.md",
+      "reason": "Replaced the ToolPotion directory/content-farm blog with an independent arXiv study (2401.13177) calling the forums the main community discussion platform and Discourse's 2025-10-30 community feature; added both to Resources and dropped the unreliable '700k+ models' claim."
+    },
+    {
+      "file": "content/community/forums/r-machinelearning.md",
+      "reason": "Corrected the KissMyPost stats from 'about 52 posts a month from 43 authors' to the live figures: 3.1M subscribers and 592 posts in November 2026 from 401 authors; added the current stats to Activity & health."
+    },
+    {
+      "file": "content/community/people/thomas-wolf.md",
+      "reason": "Removed false authorship claims (he did not co-author Attention Is All You Need or RoFormer). Replaced them with verified work (Transformers and Datasets libraries, BigScience/BLOOM, FineWeb, DistilBERT, LeRobot) and updated Resources and notes to match."
+    },
+    {
+      "file": "content/community/people/andrew-ng.md",
+      "reason": "Replaced the dead Machine Learning Strategy course URL (HTTP 500) with the live DeepLearning.AI Structuring Machine Learning Projects course URL and aligned the course title."
+    },
+    {
+      "file": "content/community/datasets/fineweb.md",
+      "reason": "Refreshed live Hugging Face metadata (likes 4,020 to 4,043) and OpenAlex citation count (2,311 to 2,320) in the note, activity evidence and body."
+    },
+    {
+      "file": "content/observability/evaluation-quality/monitor-guardrail-trip-rate-in-production.md",
+      "reason": "Tightened the note so the zero-firing and spike alert rules are stated as this entry's proposed pattern, not confirmed by the cited library docs; kept the verified pass/fail outcome and error-handling support."
+    },
+    {
+      "file": "content/observability/evaluation-quality/monitor-retrieval-quality-in-production.md",
+      "reason": "Tightened the note to separate what Phoenix and Langfuse document (sampled online judge evaluation on traces) from the entry's own reference-free signals and drift thresholds."
+    },
+    {
+      "file": "content/observability/instrumentation/capture-user-feedback-events.md",
+      "reason": "Tightened the note so the implicit-signal set is stated as this entry's proposed pattern while keeping the cited confirmation for trace-joined feedback/annotation records."
+    },
+    {
+      "file": "content/observability/incident-response/runbook-for-agent-and-rag-incidents.md",
+      "reason": "Corrected the Google SRE attribution: Levy Street's runbook supports graded kill switches, evidence preservation and named owners; Google SRE's postmortem culture supports the review step. Added both external references to Resources."
+    },
+    {
+      "file": "content/observability/monitoring-alerting/alert-on-quality-and-cost-regressions.md",
+      "reason": "Replaced the weak Interviewsmate lesson with Google SRE Workbook's Alerting on SLOs; tightened the note and added the OneUptime and SRE Workbook references to Resources."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 entries (common-crawl blog dates, NeurIPS 2026, TLDR AI review, FineWeb API/OpenAlex, people profiles and papers, 8 skills guides, 6 observability entries). All cited and replacement URLs resolve (TIME and Reddit block curl with 406/403 but are valid public pages). Weak patterns: a content-farm community directory, wrong stats read from a live stats page, a dead course URL, and false paper-authorship claims in a people profile. Notes checker: 0 failing; schema, taxonomy, structure and internal-link validators pass."
+}

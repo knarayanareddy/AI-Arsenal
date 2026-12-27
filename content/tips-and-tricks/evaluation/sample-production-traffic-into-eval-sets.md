@@ -29,7 +29,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. LangSmith docs on adding production traces to datasets (https://docs.langchain.com/langsmith/manage-datasets-in-application) and evaluation concepts (https://docs.langchain.com/langsmith/evaluation-concepts) confirm sampling traces, filtering negative feedback, and versioned eval sets. Community-reported; no production benchmark."
+enrichment_notes: "Reviewed 2026-12-26. LangSmith docs (https://docs.langchain.com/langsmith/evaluation-concepts real traces, negative feedback, dataset versions/splits) and independent Hamel Husain guide (https://hamel.dev/blog/posts/evals-faq/how-can-i-efficiently-sample-production-traces-for-review.html) support random and feedback-selected trace sampling. No production benchmark."
 ---
 
 ## What & Why

@@ -1,0 +1,25 @@
+# spot2-05 (projects, 24 files)
+content/projects/agent-systems/autoresearchclaw.md
+content/projects/agent-systems/eigent.md
+content/projects/agent-systems/future-agi-omega.md
+content/projects/agent-systems/sillytavern.md
+content/projects/agent-systems/vibe-trading.md
+content/projects/benchmarks-and-evals/agentic-radar.md
+content/projects/data-and-retrieval/autorag.md
+content/projects/data-and-retrieval/datachain.md
+content/projects/data-and-retrieval/flashrag.md
+content/projects/data-and-retrieval/supabase.md
+content/projects/data-and-retrieval/vortex.md
+content/projects/foundation-models/clip.md
+content/projects/foundation-models/mistral5-nemochonk.md
+content/projects/foundation-models/neutts.md
+content/projects/foundation-models/openembed.md
+content/projects/foundation-models/zonos3-small.md
+content/projects/frameworks/agentscope.md
+content/projects/frameworks/burn.md
+content/projects/frameworks/google-genai-sdk.md
+content/projects/frameworks/mcp-python-sdk.md
+content/projects/frameworks/openai-agents-sdk.md
+content/projects/inference-engines/inferrax.md
+content/projects/inference-engines/lmdeploy.md
+content/projects/inference-engines/shimmy.md

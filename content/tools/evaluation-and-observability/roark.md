@@ -50,7 +50,7 @@ avoid_when:
   - You need an on-premises deployment with unlimited seats on a low budget, since self-serve plans cap projects and seats and enterprise starts at $4,000 per month.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26: roark.ai/pricing and docs.roark.ai; $50 work-email credit; $0.15/min simulation plus provider costs and $0.04/metric/min; Team $500/mo; Enterprise from $4,000/mo; SOC 2 II and HIPAA BAA. Independent Stork voice testing comparison: https://www.stork.ai/blog/voice-agent-testing-tools-compared — entry limits. No hands-on test.'
+enrichment_notes: 'Reviewed 2026-12-26: roark.ai/pricing and docs.roark.ai; $50 work-email credit; $0.15/min simulation plus $0.04/metric/min; Team $500/mo; Enterprise from $4,000/mo; SOC 2 II and HIPAA BAA. Independent RuntimeWire report (2026-09-30) covers its simulation-to-regression QA: https://runtimewire.com/article/startup-spotlight-roark-voice-agent-testing No hands-on test.'
 corresponding_project_entry: null
 ---
 
@@ -116,7 +116,8 @@ Cost has several moving parts: simulation minutes, metric-minutes, provider pass
 - [Roark pricing](https://roark.ai/pricing)
 - [Roark documentation](https://docs.roark.ai/documentation/getting-started/introduction)
 - [Roark homepage](https://roark.ai/)
+- [RuntimeWire Startup Spotlight](https://runtimewire.com/article/startup-spotlight-roark-voice-agent-testing)
 
 ## Buzz & Reception
 
-Roark's public materials stress audio-native scoring, real telephony simulations, and SOC 2 Type II and HIPAA BAA availability on every plan. No independent third-party review was fetched for this draft on 2026-12-26.
+Roark's public materials stress audio-native scoring, real telephony simulations, and SOC 2 Type II and HIPAA BAA availability on every plan. RuntimeWire's Startup Spotlight (2026-09-30) profiles the company and its simulation-to-regression testing workflow for voice agents ([RuntimeWire](https://runtimewire.com/article/startup-spotlight-roark-voice-agent-testing)); no independent benchmark was run here.

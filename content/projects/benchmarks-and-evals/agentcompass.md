@@ -116,4 +116,4 @@ AgentCompass is the composable harness beside [Harbor](./harbor.md) and [Inspect
 - [AgentCompass technical report](https://arxiv.org/abs/2607.13705)
 
 ---
-*Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.*
+*Last reviewed: 2026-12-26 by @repo-maintainer; source documents fetched 2026-12-26.*

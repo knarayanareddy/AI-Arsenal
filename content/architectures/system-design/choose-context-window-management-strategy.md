@@ -157,6 +157,9 @@ Context-window management is the mechanical layer beneath [Choosing a Memory Sol
 - [LangChain](../../projects/frameworks/langchain.md)
 - [LlamaIndex](../../projects/frameworks/llamaindex.md)
 - [Haystack](../../projects/frameworks/haystack.md)
+- [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
+- [LLMLingua: Compressing Prompts for Accelerated Inference](https://arxiv.org/abs/2310.05736)
+- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 
 ---
 *Last reviewed: 2026-12-26 by @maintainer*

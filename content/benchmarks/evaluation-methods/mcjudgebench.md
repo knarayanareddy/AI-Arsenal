@@ -47,7 +47,7 @@ related_benchmarks:
   - judgebench
   - agentjudgebench
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: jaelly/MCJudgeBench dataset, ACL GEM 2026 paper and arXiv:2605.03858; original and expanded counts confirmed. Independent: Emergent Mind summary (https://www.emergentmind.com/papers/2605.03858) confirms 141 instructions/653 constraints and limitations. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26: jaelly/MCJudgeBench dataset, ACL GEM 2026 paper and arXiv:2605.03858; original and expanded counts confirmed. Independent: OpenAlex citation record (2 citations): https://openalex.org/W7166810756 No hands-on run."
 tags:
   - evaluation
   - llm

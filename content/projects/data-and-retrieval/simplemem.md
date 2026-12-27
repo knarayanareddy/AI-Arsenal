@@ -65,7 +65,7 @@ best_for:
 avoid_if:
   - You need authorization, deletion, and tenant isolation as a finished production subsystem.
   - You cannot separate paper-faithful reproduction from the repository’s convenience APIs and integrations.
-enrichment_notes: 'Reviewed 2026-12-26 against official repo and arXiv 2601.02553; independent Benchmark Almanac (https://www.benchmarkalmanac.com/harnesses/simplemem) compares SimpleMem across 6 benchmarks and reports mixed same-model lifts. Results and production fit remain workload-specific.'
+enrichment_notes: 'Reviewed 2026-12-26 against official repo and arXiv 2601.02553; third-party Benchmark Almanac (https://www.benchmarkalmanac.com/harnesses/simplemem) aggregates 6 benchmarks and 25 paired same-model comparisons: SimpleMem is ahead in 4 and behind in 21, with -8.2 pp average lift. Results and production fit remain workload-specific.'
 ---
 
 ## Overview

@@ -34,7 +34,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2606.24437 (title, authors and abstract checked via arXiv API). Independent: ArXivSignals summary (https://arxivsignals.io/papers/2606.24437) confirms paper record; abstract-level review, no reproduction attempted."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2606.24437 (title, authors and abstract checked via arXiv API). Independent: OpenAlex W7165741721 (https://openalex.org/W7165741721) records 6 citations; paper record matched. Abstract-level review, no reproduction attempted."
 ---
 
 ## Overview
@@ -81,4 +81,4 @@ This entry belongs in `agents-and-reasoning` with the mixture-of-agents and coll
 
 - [Paper (PDF)](https://arxiv.org/pdf/2606.24437)
 - [arXiv](https://arxiv.org/abs/2606.24437) — record and abstract checked 2026-12-26
-- [Hugging Face Papers discussion](https://huggingface.co/papers/2606.24437)
+- [OpenAlex record](https://openalex.org/W7165741721)

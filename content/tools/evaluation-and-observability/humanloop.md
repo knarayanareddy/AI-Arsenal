@@ -44,7 +44,7 @@ verdict: solid-choice
 verdict_rationale: Useful option for prompt-management, evaluation workflows when it matches your stack and cost constraints
 status: archived
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official humanloop.com now announces the team joined Anthropic and the platform sunset; independent AI Search Tools (https://ai-search-tools.com/humanloop) confirms shutdown on 2025-09-08 and that Anthropic did not acquire assets/IP. Entry marked archived; features remain historical reference."
+enrichment_notes: "Reviewed 2026-12-26. Official humanloop.com and docs changelog state the team joined Anthropic and the platform sunset on 2025-09-08; TechCrunch (2025-08-13; https://techcrunch.com/2025/08/13/anthropic-nabs-humanloop-team-as-competition-for-enterprise-ai-talent-heats-up) reports the acqui-hire and that Anthropic did not acquire assets/IP. Entry marked archived."
 ---
 
 ## Overview
@@ -103,7 +103,7 @@ Prompts are versioned in Humanloop's platform; evaluation runs and user feedback
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Independent coverage: [TechCrunch](https://techcrunch.com/2025/08/13/anthropic-nabs-humanloop-team-as-competition-for-enterprise-ai-talent-heats-up) (2025-08-13) reported the acqui-hire and that Anthropic did not acquire Humanloop's assets or IP. The [Humanloop changelog](https://humanloop.com/docs/changelog) confirmed the platform sunset on 2025-09-08.
 
 ---
 *Last reviewed: 2026-06-30 by @maintainer*

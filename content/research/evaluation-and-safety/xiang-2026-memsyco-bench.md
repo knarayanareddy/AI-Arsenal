@@ -22,7 +22,7 @@ practical_applicability: medium
 reproduction_status: code-available
 result_status: current
 has_code: true
-citation_count_approx: 0
+citation_count_approx: 30
 tldr: "Tests whether retrieved memories improve personalization without making an agent treat user-supplied memory as authoritative evidence."
 key_contribution: "Defines five memory-use tests covering factual rejection, scope, evidence conflicts, updates, and valid personalization, then releases a benchmark and resources for agent evaluation."
 superseded_by: null

@@ -36,7 +36,7 @@ verdict: recommended
 verdict_rationale: The default way to serve open embedding and reranker models in production — fast, single-binary, and boring in the good sense
 status: active
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official Hugging Face TEI docs and repo (Apache-2.0, 5,184 stars, pushed 2026-12-08). Independent Effloow review (https://effloow.com/articles/tei-batching-reranker-serving-production-2026) confirms token-based batching; single-GPU embedding+reranking needs workload-specific testing. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official Hugging Face TEI docs and repo (Apache-2.0, 5,184 stars, pushed 2026-12-08). Independent lo0.es production write-up (https://blog.lo0.es/en/posts/serving-embeddings-rerankers-tei-production/) confirms token-based dynamic batching and reranker cost scaling with top-k candidates; single-GPU co-serving needs load-specific sizing. No hands-on test."
 ---
 
 > **TL;DR:** Hugging Face's Rust inference server for embedding and reranker models — dynamic batching, flash attention, single container. The default for self-hosted embedding serving.
@@ -98,7 +98,7 @@ docker run --gpus all -p 8080:80 ghcr.io/huggingface/text-embeddings-inference:l
 
 ## Buzz & Reception
 
-- Included because TEI is the standard self-hosted embedding-serving layer in current RAG deployment writeups and backs Hugging Face's own managed embedding endpoints.
+- Included because TEI is the standard self-hosted embedding-serving layer in current RAG deployment writeups and backs Hugging Face's own managed embedding endpoints. A production write-up by lo0.es covers token-based batching and reranker cost scaling ([lo0.es](https://blog.lo0.es/en/posts/serving-embeddings-rerankers-tei-production/)).
 
 ---
 *Last reviewed: 2026-07-08 by @maintainer*

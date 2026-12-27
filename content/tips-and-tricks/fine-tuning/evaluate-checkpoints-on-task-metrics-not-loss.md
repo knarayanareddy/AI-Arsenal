@@ -27,7 +27,7 @@ added_date: "2026-07-07"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against Microsoft Foundry fine-tuning guidance (https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/fine-tuning) and OpenAI supervised fine-tuning guide (https://developers.openai.com/api/docs/guides/supervised-fine-tuning). Both compare checkpoints on held-out task evals, not training loss alone; status community-reported (no hands-on test)."
+enrichment_notes: "Reviewed 2026-12-26. Microsoft Foundry SFT guide (https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/fine-tuning) says compare checkpoints on validation metrics and held-out task results. Independent arXiv:2609.36569 finds task-accuracy checkpoint selection beats validation-loss selection by 0.71-0.85 pp. Community-reported; no hands-on test."
 ---
 
 ## What & Why

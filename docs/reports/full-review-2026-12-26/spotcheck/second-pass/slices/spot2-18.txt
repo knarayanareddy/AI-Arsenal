@@ -1,0 +1,24 @@
+# spot2-18 (tools, 23 files)
+content/tools/data-ingestion/elasticsearch.md
+content/tools/data-ingestion/pinecone.md
+content/tools/dx-and-tooling/augment-code.md
+content/tools/dx-and-tooling/github-copilot.md
+content/tools/dx-and-tooling/open-notebook.md
+content/tools/dx-and-tooling/zerostack.md
+content/tools/evaluation-and-observability/honeyhive.md
+content/tools/evaluation-and-observability/nvidia-gpu-exporter.md
+content/tools/model-layer/axolotl.md
+content/tools/model-layer/llamafactory.md
+content/tools/model-layer/sambanova-cloud.md
+content/tools/orchestration/agnt-hub.md
+content/tools/orchestration/coze.md
+content/tools/orchestration/langgraph-tool.md
+content/tools/orchestration/lindy.md
+content/tools/orchestration/open-swe.md
+content/tools/orchestration/restate.md
+content/tools/orchestration/ruby-llm.md
+content/tools/serving-and-deployment/anyscale.md
+content/tools/serving-and-deployment/gmi-cloud.md
+content/tools/serving-and-deployment/litellm.md
+content/tools/serving-and-deployment/ovhcloud-ai-endpoints.md
+content/tools/serving-and-deployment/saladcloud.md

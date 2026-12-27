@@ -115,7 +115,7 @@ Package each hosted agent as a container with a health check and explicit sessio
 
 ## Buzz & Reception
 
-No independent third-party review was identified as of 2026-12-26. Pricing and capability facts come from Microsoft's product, pricing and documentation pages read on that date; no hosted agent was deployed and no cost data was measured.
+Independent analysis: [Armature](https://armature.tech/library/do-coding-agents-recommend-azure-ai-foundry-agent-service) measured 1% choice share across 681 judged agent-framework sessions. Pricing and capability facts come from Microsoft's product, pricing and documentation pages read on that date; no hosted agent was deployed and no cost data was measured.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

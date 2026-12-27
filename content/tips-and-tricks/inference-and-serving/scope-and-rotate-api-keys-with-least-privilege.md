@@ -32,7 +32,8 @@ added_date: "2026-07-09"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26. Official: Google Cloud API key best practices cover restrictions and rotation. Independent: OWASP Secrets Management Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) confirms least-privilege scoping, per-workload keys, rotation and audit for LLM provider keys."
+enrichment_notes: "Checked 2026-12-26. Google Cloud API key best practices cover restrictions and rotation. Independent: OWASP Secrets Management Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) confirms least-privilege scoping, per-workload keys, rotation and audit. General controls apply to LLM keys. No benchmark."
+source_url: "https://docs.cloud.google.com/docs/authentication/api-keys-best-practices"
 ---
 
 ## What & Why
@@ -62,4 +63,4 @@ Create separate keys per service and environment; apply the tightest provider-si
 
 ## Verification
 
-Reviewed 2026-12-26: Google Cloud API key best practices and the OWASP Secrets Management Cheat Sheet confirm least-privilege scoping, per-workload keys, rotation and audit apply to LLM provider keys.
+Reviewed 2026-12-26: Google Cloud API key best practices and the OWASP Secrets Management Cheat Sheet confirm least-privilege scoping, per-workload keys, rotation and audit; these general controls apply to LLM provider keys.

@@ -35,7 +35,7 @@ alternatives: [onnxruntime, openvino, ultralytics]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card, Radford et al. 2021 and independent Arcady Oboukhov technical review (https://oboukhov.com/articles/technical-review-clip-visual-embeddings), confirming zero-shot image-text transfer and its data, label and prompt dependencies. Repo is a stable 2021 release; no hands-on run.'
+enrichment_notes: 'Reviewed 2026-12-26 against official repo/model card and Radford et al. 2021; independent ARO study (Yuksekgonul et al., https://arxiv.org/abs/2210.01936) finds CLIP fails at attribute binding, relations and word order. Repo is a stable 2021 release; no hands-on run.'
 added_date: "2026-07-08"
 last_reviewed: '2026-12-26'
 added_by: maintainer

@@ -35,7 +35,7 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against cleanlab/cleanlab repo and metadata (11,779 stars; push 2026-01-13). Independent: DiscoverAI review https://discoverai.tools/articles/cleanlab-review-2026 and peer-reviewed confident-learning work; AGPL-3.0; release cadence has slowed; no hands-on benchmark."
+enrichment_notes: "Reviewed 2026-12-26 against cleanlab/cleanlab repo and metadata (11,779 stars; push 2026-01-13). Independent: Hivebook review with a 1,500-row noise test https://hivebook.wiki/wiki/cleanlab-data-centric-ai-find-fix-label-errors Apache-2.0 since 2.8.0 (older releases AGPL-3.0); release cadence has slowed; no hands-on benchmark."
 added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer

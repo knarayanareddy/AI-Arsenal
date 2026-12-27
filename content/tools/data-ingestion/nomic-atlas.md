@@ -29,7 +29,7 @@ best_when: ["You need to know whether a corpus has clusterable structure before 
 avoid_when: ["You cannot send your data to a hosted service, because the client is a thin wrapper around a remote platform and the embeddings live there.", "You need a production retrieval path, because Atlas is an exploration and labelling surface rather than the index your application queries.", "You are maintaining a dependency with a quiet licence, because the GitHub API reports the licence as unknown for this repository."]
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against atlas.nomic.ai and nomic-ai/nomic; independent AI News & Updates review (https://ainewsandupdates.com/nomic-ai-review-2026-features-pricing-verdict) confirms the interactive embedding-map product and public demos. Python client repo and open-weights models checked; no hands-on map run."
+enrichment_notes: "Reviewed 2026-12-26 against atlas.nomic.ai and nomic-ai/nomic; independent Hugging Face community walkthrough by Alexander Visheratin (https://huggingface.co/blog/visheratin/nomic-data-cleaning) uses Atlas maps to explore, deduplicate and filter a multimodal dataset. Python client repo and open-weights models checked; no hands-on map run."
 verdict: solid-choice
 verdict_rationale: Distinctive dataset-understanding tool — interactive embedding maps expose structure, duplicates, and outliers, a curation gap annotation and vector-store tools don't fill
 status: active

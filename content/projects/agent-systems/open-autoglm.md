@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - "You need unattended control over banking or sensitive mobile workflows"
   - "You cannot provision ADB-enabled devices and manual takeover"
-enrichment_notes: "Reviewed 2026-12-26. Official: zai-org/Open-AutoGLM README and autoglm.z.ai blog; ADB+VLM phone agent, research/learning limits and privacy warnings confirmed. Independent: AI CAKE overview (https://aiwebcool.com/en/posts/open-autoglm-resource) confirms architecture and stars. No hands-on phone test."
+enrichment_notes: "Reviewed 2026-12-26. Official: zai-org/Open-AutoGLM README and autoglm.z.ai blog; ADB+VLM phone agent, research/learning limits and privacy warnings confirmed. Independent: Eslzzyl cnblogs hands-on (https://www.cnblogs.com/eslzzyl/p/19341707) confirms ADB requirements, Android 7+ and local vLLM/SGLang serving of AutoGLM-Phone-9B. No hands-on phone test."
 ---
 
 ## Overview

@@ -1,0 +1,26 @@
+# spot2-21 (research, 25 files)
+content/research/agents-and-reasoning/hu-2026-agentfugue.md
+content/research/agents-and-reasoning/jung-2026-alar-latent-agentic-reasoning.md
+content/research/agents-and-reasoning/karamchandani-2026-forged-reasoning-memory.md
+content/research/agents-and-reasoning/kojima-2022-zero-shot-cot.md
+content/research/architectures/alayrac-2022-flamingo.md
+content/research/architectures/comanici-2025-gemini-2-5.md
+content/research/architectures/deepseek-ai-2024-deepseek-v3.md
+content/research/evaluation-and-safety/chen-2026-redagentbench.md
+content/research/evaluation-and-safety/chen-2026-scout.md
+content/research/evaluation-and-safety/chen-2026-uniclawbench.md
+content/research/evaluation-and-safety/qin-2026-benchleaking.md
+content/research/evaluation-and-safety/ren-2026-gatemem.md
+content/research/evaluation-and-safety/schwinn-2026-coin-flip-safety.md
+content/research/inference-and-efficiency/chen-2025-qat-scaling-law.md
+content/research/inference-and-efficiency/dao-2022-flashattention.md
+content/research/inference-and-efficiency/esser-2025-silq.md
+content/research/inference-and-efficiency/feng-2025-evicpress.md
+content/research/retrieval-and-memory/han-2026-rag-vs-graphrag.md
+content/research/retrieval-and-memory/izacard-2020-fid.md
+content/research/retrieval-and-memory/izacard-2021-contriever.md
+content/research/retrieval-and-memory/ji-2026-mragent.md
+content/research/surveys/wei-2026-agentic-reasoning-survey.md
+content/research/training-and-alignment/ethayarajh-2024-kto.md
+content/research/training-and-alignment/gunasekar-2023-phi-1.md
+content/research/training-and-alignment/hong-2024-orpo.md

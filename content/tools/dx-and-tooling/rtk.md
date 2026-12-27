@@ -89,7 +89,7 @@ Its closest functional neighbour is Headroom, which compresses the same class of
 
 ## Limitations / When NOT to Use
 
-Compression is lossy by construction: aggregated counts, truncated lines and collapsed passing tests cannot be recovered from the condensed view, so any investigation needing the full raw output has to bypass the shim. Coverage is bounded to a curated list of more than a hundred commands, and an unsupported command passes through unchanged, so the benefit is uneven across a real workload. Rewriting the shell stream also changes what gets logged, printed and captured by screen-recording or audit tooling, which in a regulated or debugging context is a behavioural change rather than a transparent optimisation. The savings claim is explicitly about bash output as a fraction of input tokens, not about the bill, since prompts, history, output tokens and provider pricing all contribute independently, and a project with unusually small command output will see little. The project is young, created in January 2026, with an open-issue count in the thousands, so behaviour and command coverage will keep changing.
+Compression is lossy by construction: aggregated counts, truncated lines and collapsed passing tests cannot be recovered from the condensed view, so any investigation needing the full raw output has to bypass the shim. Coverage is bounded to a curated list of more than a hundred commands, and an unsupported command passes through unchanged, so the benefit is uneven across a real workload. Rewriting the shell stream also changes what gets logged, printed and captured by screen-recording or audit tooling, which in a regulated or debugging context is a behavioural change rather than a transparent optimisation. The savings claim is explicitly about bash output as a fraction of input tokens, not about the bill, since prompts, history, output tokens and provider pricing all contribute independently, and a project with unusually small command output will see little. JetBrains' July 2026 paired benchmark measured +7.6% cost at low reasoning effort and 0% at high effort on SkillsBench, with task quality unchanged. The project is young, created in January 2026, with an open-issue count in the thousands, so behaviour and command coverage will keep changing.
 
 ## Integration Patterns
 
@@ -103,5 +103,5 @@ This is a dx-and-tooling entry and the nearest thing in the catalogue to a zero-
 
 ## Buzz & Reception
 
-Attacks agent token cost at the busiest interface, the shell, with a dependency-free binary and sub-10ms overhead.
+JetBrains' paired benchmark (July 2026) measured +7.6% cost at low reasoning effort and 0% at high effort, with unchanged task quality; the vendor's 60-90% savings claim did not hold in that test.
 

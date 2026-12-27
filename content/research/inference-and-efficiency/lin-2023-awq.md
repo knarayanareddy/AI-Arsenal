@@ -25,7 +25,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: true
-citation_count_approx: 1595
+citation_count_approx: 1600
 
 tldr: "Showed ~1% of weight channels are 'salient' — identified by activation magnitudes, not weight values — and protecting them via per-channel scaling enables accurate 4-bit weight quantization without backpropagation; AWQ is now a standard deployment format"
 key_contribution: "Activation-aware saliency: scaling up the ~1% of weight channels with large activation magnitudes before 4-bit quantization preserves accuracy without any gradient-based reconstruction, generalizing better than GPTQ's Hessian-based approach (especially for instruction-tuned and multimodal models) and shipping with efficient kernels (TinyChat)"
@@ -44,7 +44,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2306.00978 (paper and MLSys 2024 proceedings); title and abstract match. Independent: OpenAlex W4379260375 (https://openalex.org/W4379260375) records 1,595 citations and matching title. Reproduction and current status retained; no maintainer run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2306.00978 (paper and MLSys 2024 proceedings); title and abstract match. Independent: OpenAlex W4379260375 (https://openalex.org/W4379260375) records 1,600 citations and matching title. Reproduction and current status retained; no maintainer run."
 ---
 
 ## Overview

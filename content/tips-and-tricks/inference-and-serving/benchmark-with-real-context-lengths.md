@@ -28,7 +28,7 @@ added_date: "2026-06-14"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Checked 2026-12-26. Official: Databricks performance engineering guide uses realistic input/output distributions. Independent: Google Cloud tiered KV-cache tests at 1k-100k contexts (https://cloud.google.com/blog/topics/developers-practitioners/boosting-llm-performance-with-tiered-kv-cache-on-google-kubernetes-engine) show latency and memory grow with context."
+enrichment_notes: "Checked 2026-12-26. Databricks (https://www.databricks.com/blog/llm-inference-performance-engineering-best-practices) says to measure input/output lengths. Google Cloud KV-cache tests to 100k tokens (https://cloud.google.com/blog/topics/developers-practitioners/boosting-llm-performance-with-tiered-kv-cache-on-google-kubernetes-engine) show latency/memory grow with context."
 ---
 
 ## What & Why
@@ -57,4 +57,4 @@ Measure the actual context-length distribution from production traces (or a real
 
 ## Verification
 
-Reviewed 2026-12-26: Databricks guidance uses realistic input/output distributions, and Google Cloud tiered KV-cache tests at 1k-100k contexts show latency and memory grow with context length.
+Reviewed 2026-12-26: Databricks guidance says to characterize expected input and output lengths, and Google Cloud KV-cache tests at 1k-100k contexts show latency and memory grow with context length.

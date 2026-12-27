@@ -62,7 +62,7 @@ added_date: "2026-07-08"
 added_by: "maintainer"
 status: "active"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked pattern against NeMo Guardrails docs (https://docs.nvidia.com/nemo/guardrails/), Guardrails AI source (https://github.com/guardrails-ai/guardrails), and OpenTelemetry GenAI spans (https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/). Sources confirm block/flag/pass outcomes and alerting on both zero-firing and spikes; entry's fail-open distinction matches. verification_status remains production-verified for documented features; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against NeMo Guardrails docs (https://docs.nvidia.com/nemo/guardrails/), Guardrails AI source (https://github.com/guardrails-ai/guardrails), and OpenTelemetry GenAI spans (https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/). Sources confirm guardrail pass/fail outcomes with configurable block actions; the zero-firing and spike alert rules are this entry's proposed pattern. verification_status remains production-verified for documented features; no hands-on test."
 ---
 
 ## Overview

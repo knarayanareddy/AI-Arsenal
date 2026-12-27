@@ -33,7 +33,7 @@ avoid_when:
   - "Strict on-prem/self-hosted requirements; Together is a hosted cloud"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: together.ai and docs.together.ai intro/pricing. Independent: Artificial Analysis Together AI provider page (https://artificialanalysis.ai/providers/togetherai) lists measured model speed, latency and price; AI Multiple gateway benchmark also covers TogetherAI. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: together.ai and docs.together.ai intro/pricing. Independent: Artificial Analysis Together AI provider page (https://artificialanalysis.ai/providers/togetherai) lists measured model speed, latency and price. No hands-on run."
 verdict: recommended
 verdict_rationale: "Top-tier open-model cloud with research pedigree (FlashAttention lineage); a default choice for hosted open-model serving"
 status: active
@@ -99,7 +99,7 @@ pip install together
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+Artificial Analysis benchmarks Together AI endpoints and reports measured speed, latency and price per model ([Together AI provider page](https://artificialanalysis.ai/providers/togetherai), read 2026-12-26).
 
 ---
 *Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*

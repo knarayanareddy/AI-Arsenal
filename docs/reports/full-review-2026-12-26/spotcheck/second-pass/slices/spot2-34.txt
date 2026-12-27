@@ -1,0 +1,25 @@
+# spot2-34 (tips-and-tricks, 24 files)
+content/tips-and-tricks/agents-and-orchestration/sandbox-code-execution-tools.md
+content/tips-and-tricks/agents-and-orchestration/separate-planner-and-executor-permissions.md
+content/tips-and-tricks/agents-and-orchestration/use-short-lived-audience-bound-credentials-for-each-tool-server.md
+content/tips-and-tricks/cost-and-performance/set-token-budgets-per-feature.md
+content/tips-and-tricks/cost-and-performance/use-provider-batch-apis-for-offline-workloads.md
+content/tips-and-tricks/debugging-and-observability/alarm-on-empty-and-unparseable-responses.md
+content/tips-and-tricks/debugging-and-observability/set-temperature-to-zero-when-reproducing-bugs.md
+content/tips-and-tricks/debugging-and-observability/track-refusal-rates-as-a-regression-signal.md
+content/tips-and-tricks/evaluation/add-unanswerable-cases-to-eval-sets.md
+content/tips-and-tricks/evaluation/slice-eval-metrics-by-input-segment.md
+content/tips-and-tricks/evaluation/validate-llm-judges-against-human-labels.md
+content/tips-and-tricks/fine-tuning/enable-packing-with-flash-attention.md
+content/tips-and-tricks/fine-tuning/version-datasets-and-adapters-together.md
+content/tips-and-tricks/inference-and-serving/benchmark-with-real-context-lengths.md
+content/tips-and-tricks/inference-and-serving/enable-batch-invariant-kernels.md
+content/tips-and-tricks/inference-and-serving/start-with-a-smaller-quantized-model.md
+content/tips-and-tricks/inference-and-serving/tune-chunked-prefill-budget.md
+content/tips-and-tricks/prompting/ask-for-missing-inputs-before-solving.md
+content/tips-and-tricks/prompting/use-delimiters-around-retrieved-context.md
+content/tips-and-tricks/prompting/version-system-prompts-like-code.md
+content/tips-and-tricks/rag-and-retrieval/add-hybrid-search-for-exact-terms.md
+content/tips-and-tricks/rag-and-retrieval/rag-chunk-overlap-tuning.md
+content/tips-and-tricks/rag-and-retrieval/store-parser-version-with-every-chunk.md
+content/tips-and-tricks/rag-and-retrieval/use-metadata-filters-before-similarity-search.md

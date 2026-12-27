@@ -1,0 +1,52 @@
+{
+  "slice": "07",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/projects/benchmarks-and-evals/agentevals.md",
+      "reason": "Replaced the AI-assisted AIToolMaps directory profile with Ozer Cem Kelahmet's independent hands-on article that runs agentevals match modes and an LLM judge; fixed the stale 'draft' body footer."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/daft.md",
+      "reason": "Replaced the Anyscale benchmark (Ray Data vendor, competitor comparison) with Slava Dubrov's independent benchmark, which measured Daft at 0.34s vs Pandas 0.55s on 500 Food-101 images and notes the small sample and no GPU work."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/fastgpt.md",
+      "reason": "Replaced the dead quickstart URL gpt.li/bash.sh with the current official install script from the FastGPT README (doc.fastgpt.cn/deploy/install.sh); the Apache-2.0-plus-conditions licence and Serchai review were verified."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/simplemem.md",
+      "reason": "Tightened the Benchmark Almanac claim to what the page shows: 6 benchmarks and 25 paired same-model comparisons, with SimpleMem ahead in 4 and behind in 21 (-8.2 pp average lift), instead of the misleading 'mixed same-model lifts'."
+    },
+    {
+      "file": "content/projects/foundation-models/chattts.md",
+      "reason": "Replaced the AI-drafted automated Hlido scorecard (which did not support the dialogue or licence claims) with the 36Kr / 机器之心 report; kept licence details tied to the official repo/model card (weights CC BY-NC 4.0, code AGPL-3.0)."
+    },
+    {
+      "file": "content/projects/foundation-models/minimax-h3.md",
+      "reason": "Replaced the Benchmark Almanac aggregator and unsourced Kingy claim with DeepLearning.AI The Batch, which reports the excluded territories (US, UK, EU, South Korea) and that key components stay proprietary."
+    },
+    {
+      "file": "content/projects/foundation-models/moss-vl.md",
+      "reason": "Replaced the AI Weekly abstract repost with TYA's independent technical analysis covering 11.3B, 66 vs 37.5 proactive alerting, streaming results and limits; moved the 'no thinking mode' claim to the paper that states it."
+    },
+    {
+      "file": "content/projects/foundation-models/open-sora.md",
+      "reason": "Replaced the Hugging Face Papers mirror with TechTalks' independent analysis of Open-Sora 2.0's $200k training run and reported parity with HunyuanVideo and Runway Gen-3."
+    },
+    {
+      "file": "content/projects/frameworks/assistant-ui.md",
+      "reason": "Kept the verified Hokai hands-on review (0.15.45, pre-1.0, 297.5 KB first-load JS) and corrected the body's wrong 'React only' limitation because the official @assistant-ui/vue package exists (0.0.9)."
+    },
+    {
+      "file": "content/projects/inference-engines/ik-llama-cpp.md",
+      "reason": "Verified the official repo and the noonghunna/club-3090 RTX 3090 benchmark (~18-20% faster decode); fixed the stale 'draft' body footer."
+    },
+    {
+      "file": "content/projects/inference-engines/piper-tts.md",
+      "reason": "Updated the note and body limitation to reflect that rhasspy/piper is archived and README points development to the active OHF-Voice/piper1-gpl fork; added the successor link to Resources. Home Assistant integration and repo metadata verified."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 entries against live GitHub metadata (ungh.cc), official READMEs/docs and independent sources. Every note URL resolved (bdtechtalks returned 429 to curl but loaded via the reader). Main weak-source patterns: AI-assisted directories (AIToolMaps), AI-drafted automated scorecards (Hlido), paper mirrors/reposts (Hugging Face Papers, AI Weekly), a vendor/competitor benchmark labelled independent (Anyscale for Daft), and an aggregator presented as independent evaluation (Benchmark Almanac). Verified strong sources kept: Kingy AI (Astron), blog.go5.si (DeepTutor), Orange Tomato (Freehand), andrew.ooo (Ruflo), GIGAZINE (UI-TARS), Tech Stackups (Airweave), Serchai (FastGPT), Fireplexity (Vane), Neurohive (WePocketModel), AgentJournal (ACP), Hokai (assistant-ui), Hooton (MCP Go SDK), HVALabs (MONAI), AI Frontier Post (PraisonAI), noonghunna (ik_llama.cpp), tanny1412 and llm-d.ai (llm-d), Home Assistant docs (Piper). Open-Sora body still contains generic boilerplate in Key Use Cases/Strengths, but its source is now valid and the body was left unchanged to avoid a broad rewrite."
+}

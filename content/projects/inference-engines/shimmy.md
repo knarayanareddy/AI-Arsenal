@@ -63,7 +63,7 @@ avoid_if:
 enrichment_status: reviewed
 last_reviewed: '2026-12-26'
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official repo (Apache-2.0; 6,053 stars; pushed 2026-11-12) and CCM WSL2/Intel GPU test (https://cncsmonster.github.io/en/posts/shimmy-ollama-rust-alternative-wsl2-intel-en). Confirms Rust single-binary server, OpenAI compatibility, v1 limitations and newer v2 Airframe engine; solo-maintainer risk remains. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official repo (Apache-2.0; pushed 2026-11-12) confirms Shimmy source, Airframe v2 runtime and independent maintenance. Independent: CCM WSL2/Intel GPU test (https://cncsmonster.github.io/en/posts/shimmy-ollama-rust-alternative-wsl2-intel-en) found v1.9.0 failed on Qwen3.5 and lacked SafeTensors inference. Solo-maintainer risk remains; no hands-on test."
 ---
 
 ## Overview

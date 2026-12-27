@@ -54,7 +54,7 @@ avoid_if: ["You are not on Kubernetes, because the entire value proposition is c
 enrichment_status: reviewed
 last_reviewed: '2026-12-26'
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 5,247 stars; pushed 2026-12-12) and The New Stack analysis (https://thenewstack.io/a-look-at-aibrix-an-open-source-llm-inference-platform). Confirms Kubernetes control plane, cache-aware routing, autoscaling and ByteDance origin; preview maturity and deployment complexity remain confirmed limitations. No cluster test."
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs (Apache-2.0; 5,247 stars; pushed 2026-12-12) and The New Stack analysis (https://thenewstack.io/a-look-at-aibrix-an-open-source-llm-inference-platform). Confirms Kubernetes control plane, cache-aware routing, autoscaling and ByteDance origin; uneven feature maturity and deployment complexity remain confirmed limitations. No cluster test."
 ---
 
 ## Overview

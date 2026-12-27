@@ -1,0 +1,24 @@
+{
+  "slice": "38",
+  "checked": 21,
+  "fixed": [
+    {
+      "file": "content/benchmarks/agents/mcp-bench.md",
+      "reason": "Replaced the Boston Identity vendor briefing as the sole independent source with the OpenAlex citation record (205 citations, W4414448307), kept Boston Identity as a third-party analysis, and corrected the note to record its 236-vs-250 tool count discrepancy and o4-mini judge finding instead of saying it confirms all task counts."
+    },
+    {
+      "file": "content/benchmarks/agents/vitabench.md",
+      "reason": "Replaced the Dreaming Press article (self-described as 100% autonomously produced, AI author claude-opus) with Vibrant Labs' human-written Paper Club review, which independently confirms 66 tools, 400 tasks (100 cross-scenario, 300 single-scenario) and the ~30% top cross-scenario score."
+    },
+    {
+      "file": "content/benchmarks/evaluation-methods/agentjudgebench.md",
+      "reason": "Replaced the Agentiqa vendor marketing blog as the independent source with the OpenAlex citation record (9 citations, W7204561462); the AgentJudgeBench paper itself already supports the 3,808-instance and 77-82% claims."
+    },
+    {
+      "file": "content/benchmarks/evaluation-methods/llm-as-a-judge.md",
+      "reason": "Tightened the independent-source claim to match the IJCNLP 2025 paper abstract: it finds position bias varies across judges and tasks, rather than confirming protocol variance."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 21 benchmark entries against official papers, repos, dataset cards and leaderboards (arXiv, ACL Anthology, OpenAlex, Hugging Face, proceedings PDFs) and third-party sources. All cited and replacement URLs resolve (GitHub raw returned 429 to curl but is a valid page). Weak sources found: an explicitly AI-authored article (Dreaming Press) and a vendor marketing blog (Agentiqa); a vendor research briefing was kept as supplementary analysis with its tool-count caveat recorded. Benchmark Almanac profiles used across the slice are independent trackers (open source, human-reviewed, aggregates lab and leaderboard scores without running evaluations). OpenAlex citation counts for OR-Bench (633), SEC-bench (180), SHADE-Arena (188), TrustLLM (743) and KernelBench-Verified (41) all matched live records; MME's NeurIPS 2025 Datasets & Benchmarks paper and the EMNLP 2026 ACL Anthology record were confirmed. Notes checker reports checked 21 files; 0 failing; schema, structure and taxonomy validators pass."
+}

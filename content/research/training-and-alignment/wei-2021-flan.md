@@ -37,7 +37,7 @@ tags:
 added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2109.01652 and code at github.com/google-research/flan. Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2109.01652, 6,338 citations) and Hugging Face Papers (https://huggingface.co/papers/2109.01652)."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2109.01652 and code at github.com/google-research/flan. Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2109.01652 6,338 citations)."
 enrichment_status: reviewed
 ---
 

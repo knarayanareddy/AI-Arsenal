@@ -50,7 +50,7 @@ avoid_when:
   - "The agent must run long autonomous loops with complex code, custom tools, typed state and versioned tests in a repository"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: make.com pricing, AI Agents and Help Center; Free 1,000 credits/mo, Core $12, Pro $21, Teams $38 annual; AI Agents beta. Independent: The Latent Daily review (https://thelatentdaily.com/reviews/make-review) rated 4/5 and noted beta features and credit uncertainty. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26: official pricing/AI Agents docs (Free 1,000 credits, Core $12, Pro $21, Teams $38 annual; AI Agents beta). Independent Software Lifecycle review (2026-10) https://www.software-lifecycle.com/sites/make confirms credit billing, AI Agents beta and token-metered AI costs."
 buzz_sources: []
 ---
 
@@ -112,7 +112,7 @@ Keep deterministic preparation and writes in modules, and place the agent betwee
 
 ## Buzz & Reception
 
-Independent review: [The Latent Daily](https://thelatentdaily.com/reviews/make-review). Pricing, beta status and plan limits come from Make's pricing page read on that date; agent behaviour and credit use were not tested on a live account.
+Independent review: [Software Lifecycle](https://www.software-lifecycle.com/sites/make). Pricing, beta status and plan limits come from Make's pricing page read on that date; agent behaviour and credit use were not tested on a live account.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

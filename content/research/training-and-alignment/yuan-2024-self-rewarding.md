@@ -35,7 +35,7 @@ tags:
 added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2401.10020 checked. Independent: OpenAlex citation record (https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2401.10020, 1,400 citations) and Hugging Face Papers (https://huggingface.co/papers/2401.10020). No official code release."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2401.10020 checked. Independent: OpenAlex record https://openalex.org/W4391047180 (matching title; 1,400 citations; ICML 2024). No official code release."
 enrichment_status: reviewed
 ---
 

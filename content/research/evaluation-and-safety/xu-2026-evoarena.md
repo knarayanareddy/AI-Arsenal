@@ -27,7 +27,7 @@ venue_url: https://arxiv.org/abs/2606.13681
 practical_applicability: high
 reproduction_status: not-reproduced
 result_status: current
-citation_count_approx: 0
+citation_count_approx: 24
 has_code: false
 tldr: "Benchmarks agents as terminal, software, and social environments change over progressive updates, and evaluates patch-based memory for preserving those changes."
 key_contribution: "Introduces EvoArena and EvoMem, representing memory evolution as structured update histories rather than treating a memory store as static context."

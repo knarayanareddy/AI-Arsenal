@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: partially-reproduced
 result_status: foundational
 has_code: false
-citation_count_approx: 4000
+citation_count_approx: 8333
 
 tldr: "The Chinchilla paper: showed contemporary LLMs were dramatically undertrained — compute-optimal training scales parameters and data equally (~20 tokens per parameter), and a 70B model trained on 1.4T tokens beat a 280B model — resetting how the field allocates training compute"
 key_contribution: "Corrected Kaplan et al.'s scaling laws with better-controlled experiments (varying LR schedules with token budgets), finding N and D should scale in equal proportion — 'Chinchilla-optimal' ~20 tokens/parameter — and validated it by training Chinchilla-70B to outperform the 4x-larger Gopher-280B at equal compute"
@@ -36,7 +36,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2203.15556; independent OpenAlex record confirms 8327 citing works (https://openalex.org/W7133225605). Compute-optimal scaling claims match the paper."
+enrichment_notes: "Reviewed 2026-12-26: checked arXiv 2203.15556; independent OpenAlex record confirms 8333 citing works (https://openalex.org/W7133225605). Compute-optimal scaling claims match the paper."
 ---
 
 ## Overview
@@ -84,4 +84,4 @@ Directly recalibrates the scaling program initiated by `brown-2020-gpt3` (founda
 - [arXiv](https://arxiv.org/abs/2203.15556)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-26 by the AI-assisted editorial pipeline.*

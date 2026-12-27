@@ -100,7 +100,7 @@ pip install voyageai
 
 ## Buzz & Reception
 
-Reception should be updated with verified sources during regular content reviews.
+AI Multiple's 25-model benchmark (https://aimultiple.com/embedding-models) ranked Voyage 4 Large highest on overall retrieval nDCG@10 (0.851), with no significant difference from several rivals; Voyage 4 and Voyage 4 Lite also placed in the top six. MTEB and RTEB leaderboards compare Voyage models with rivals; no API call was made for this entry.
 
 ---
 *Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*

@@ -57,7 +57,7 @@ avoid_when:
   - "Your workload requires self-hosted or open-weight models inside your own network."
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: ai.google.dev Gemini API docs, pricing and quickstart (free-tier availability, Interactions API, SDK install). Independent: APIbenchmarks Google Gemini API profile (https://apibenchmarks.com/llm/google-gemini-api) rates docs, reliability and free-tier access. No API call."
+enrichment_notes: "Reviewed 2026-12-26. Official: ai.google.dev Gemini API docs, pricing and quickstart (free-tier availability, Interactions API, SDK install). Independent: Artificial Analysis Gemini Helium measurements (https://artificialanalysis.ai/models/gemini-helium) report Intelligence Index 55, 1M context and $1.50/$7.50 per 1M tokens. No API call."
 corresponding_project_entry: null
 buzz_sources: []
 ---
@@ -136,7 +136,7 @@ Pricing is model-specific and changes over time; some promotional rates expire, 
 
 ## Buzz & Reception
 
-No independent third-party benchmark was verified in this pass. The official pricing and quickstart pages supplied the model prices, free-tier details, and code example above. No API call was made for this entry.
+Artificial Analysis independently measures Gemini Helium at Intelligence Index 55, 1M context and $1.50/$7.50 per 1M tokens ([Artificial Analysis](https://artificialanalysis.ai/models/gemini-helium)). The official pricing and quickstart pages supplied the free-tier details and code example above. No API call was made for this entry.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

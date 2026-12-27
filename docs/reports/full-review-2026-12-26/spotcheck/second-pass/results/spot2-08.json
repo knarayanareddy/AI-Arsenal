@@ -1,0 +1,68 @@
+{
+  "slice": "08",
+  "checked": 24,
+  "fixed": [
+    {
+      "file": "content/projects/agent-systems/mempalace.md",
+      "reason": "Replaced ReviewRamble scorecard with the independent arXiv 2604.21284 codebase analysis and benchmark replication, which directly supports the 96.6% ChromaDB limitation."
+    },
+    {
+      "file": "content/projects/agent-systems/nono.md",
+      "reason": "Corrected Kudelski Security's score from 4+/5 to the reported 4/5."
+    },
+    {
+      "file": "content/projects/agent-systems/orchestrator-ao.md",
+      "reason": "Replaced RankAgents AI-assisted review with Andriy Andrunevchyn's independent hands-on test of 11 orchestrators (soft-innovation.ch), which supports the UI, pre-1.0 and session-limit claims."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/coze-loop.md",
+      "reason": "Replaced ToolGPA's vendor-README-based scorecard with an independent local deployment write-up (Juejin) covering prompt, eval and trace modules plus Docker setup pitfalls."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/lmms-eval.md",
+      "reason": "Replaced AIToolMaps AI summary with a peer-reviewed LREC 2026 study that ran and extended lmms-eval; corrected the licence description to MIT pipeline code with Apache-2.0 tasks/models."
+    },
+    {
+      "file": "content/projects/benchmarks-and-evals/orcareplay.md",
+      "reason": "Replaced AgentFilter directory listing with Jesam Kim's independent technical analysis covering proxy replay, fork/compare and CLI limits."
+    },
+    {
+      "file": "content/projects/data-and-retrieval/langmem.md",
+      "reason": "Tightened the note to match the Agent Systems review's hands-on findings (Python-only, latest 0.0.30, measured search/update timings) instead of calling its claims README-sourced."
+    },
+    {
+      "file": "content/projects/foundation-models/dinov3.md",
+      "reason": "Replaced ReviewRamble scorecard with Rubix Labs' independent hands-on classification comparison, which supports frozen DINOv3 features and the DINOv3 License limits."
+    },
+    {
+      "file": "content/projects/foundation-models/hy4.md",
+      "reason": "Linked the Signal65 PINNACLE report for the 280/280 agent-jobs claim, shortened the note to keep both independent sources, and clarified that the missing evidence is production deployment reports, not benchmarks."
+    },
+    {
+      "file": "content/projects/foundation-models/sam2.md",
+      "reason": "Updated the GitHub star count in the note from 19.4k to the recorded 20.3k."
+    },
+    {
+      "file": "content/projects/frameworks/context7.md",
+      "reason": "Corrected the GitHub push date from 2026-07-11 to the live 2026-12-25 commit date; the Few Servers hands-on test was verified as supporting the note."
+    },
+    {
+      "file": "content/projects/frameworks/genkit.md",
+      "reason": "Corrected language status: official docs show Python still in preview and Dart reached 1.0 GA in October 2026, not 'Python beta and Dart preview'."
+    },
+    {
+      "file": "content/projects/inference-engines/aibrix.md",
+      "reason": "Matched note wording to the entry and docs: uneven feature maturity, not 'preview maturity'; The New Stack analysis verified for ByteDance origin, routing and autoscaling."
+    },
+    {
+      "file": "content/projects/inference-engines/executorch.md",
+      "reason": "Corrected the benchmark summary to what the Pixel 8a test reports (~20-23 tok/s and factual errors, not 'weaker structured output'), and replaced the stale draft footer with reviewed status."
+    },
+    {
+      "file": "content/projects/inference-engines/web-llm.md",
+      "reason": "Replaced the stale draft footer with reviewed status; the Effloow analysis verified as supporting browser GPU constraints."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 24 entries against official repos/docs and the cited third-party pages. 15 files fixed. Weak patterns: vendor-README scorecards and AI summaries (ToolGPA, AIToolMaps), review/directory sites with no hands-on testing (ReviewRamble, RankAgents, AgentFilter), stale metadata/status claims (Context7 push date, SAM 2 stars, Genkit language status, nono score), and stale draft footers (ExecuTorch, WebLLM). Replacement sources verified live and relevant: arXiv 2604.21284, Kudelski Security, soft-innovation.ch, Juejin, LREC 2026 Basque MLLM study, Jesam Kim, Rubix Labs, Signal65 PINNACLE, Few Servers, The New Stack, Effloow."
+}

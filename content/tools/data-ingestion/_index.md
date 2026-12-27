@@ -87,7 +87,7 @@ _No star-tracked entries yet._
 - [Pinecone](./pinecone.md) — A managed vector database for production semantic search applications
 - [Playwright](./playwright.md) — Microsoft's browser automation framework — one API over Chromium, Firefox and WebKit, with auto-waiting, trace replay and storage-state reuse
 - [Prodigy](./prodigy.md) — Scriptable annotation tool for NLP, data labeling, and model-in-the-loop workflows
-- [Puppeteer](./puppeteer.md) — Node.js browser automation library for Chrome and Chromium workflows
+- [Puppeteer](./puppeteer.md) — Node.js browser automation library for Chrome, Chromium and Firefox workflows
 - [RAGatouille](./ragatouille.md) — Library that makes ColBERT late-interaction retrieval usable in any RAG pipeline in a few lines
 - [Reducto](./reducto.md) — Document ingestion API that parses complex PDFs (tables, figures, multi-column) into clean, structured, chunk-ready output for RAG pipelines
 - [Scale AI](./scale-ai.md) — Managed annotation and RLHF workforce plus a data engine covering generation, red teaming and model evaluation, sold as enterprise projects

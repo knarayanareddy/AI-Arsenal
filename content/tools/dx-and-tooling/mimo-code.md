@@ -117,4 +117,4 @@ The project was created in June 2026 and is a fork with fast-moving features; sc
 
 ## Buzz & Reception
 
-The MiMo Code repository showed 13,799 stars and a push on 2026-12-26 (ungh.cc snapshot). The README is the only technical source used; no independent third-party review was fetched for this draft on 2026-12-26.
+The MiMo Code repository showed 13,800 stars and a push on 2026-12-26 (ungh.cc snapshot). Asep Alazhari's independent hands-on review (https://asepalazhari.com/blog/xiaomi-mimo-code-review) tested MiMo Code as an OpenCode fork.

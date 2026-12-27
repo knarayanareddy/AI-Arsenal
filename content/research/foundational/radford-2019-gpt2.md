@@ -35,7 +35,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: checked GPT-2 paper PDF and openai/gpt-2 code; independent Semantic Scholar record (https://www.semanticscholar.org/paper/9405cc0d6169988371b2755e573cc28650d14dfe) confirms bibliographic match and 32k+ citing works. Zero-shot and WebText claims match."
+enrichment_notes: "Reviewed 2026-12-26: checked GPT-2 paper PDF and openai/gpt-2 code; independent Semantic Scholar record (https://www.semanticscholar.org/paper/9405cc0d6169988371b2755e573cc28650d14dfe) confirms bibliographic match and 30,299 citations. Zero-shot and WebText claims match."
 ---
 
 ## Overview

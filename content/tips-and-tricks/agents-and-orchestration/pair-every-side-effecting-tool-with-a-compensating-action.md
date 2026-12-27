@@ -31,7 +31,7 @@ added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26: AWS saga patterns (https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html) pair steps with compensating transactions. Independent: Microsoft Compensating Transaction pattern (https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) confirms undo on failure. No run."
+enrichment_notes: "Reviewed 2026-12-26: AWS saga patterns pair steps with compensating transactions. Independent: Sagas paper (https://doi.org/10.1145/38713.38742) defines compensating transactions; Microsoft pattern (https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) confirms undo on failure. No run."
 ---
 
 ## What & Why

@@ -33,7 +33,7 @@ verdict_rationale: Useful option when it matches your stack, cost, and operation
 status: active
 corresponding_project_entry: pydantic-ai
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official github.com/pydantic/pydantic-ai and docs checked: MIT typed Python agent framework with validated structured output, dependency injection and provider abstraction. Independent: Geekflare (2026-10-19) https://geekflare.com/open-source/pydantic-ai v2.83.0 confirms typed outputs, broad providers, OpenTelemetry and durable runs via external engines."
+enrichment_notes: "Reviewed 2026-12-26. Official github.com/pydantic/pydantic-ai: MIT typed Python agent framework with validated structured output, dependency injection and provider abstraction. Independent Geekflare review (https://geekflare.com/open-source/pydantic-ai updated 2026-10-19) confirms typed outputs, broad providers, OpenTelemetry and durable runs via external engines."
 ---
 
 ## Overview

@@ -40,7 +40,7 @@ alternatives: [vibe-trading]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: 'reviewed'
-enrichment_notes: "Reviewed 2026-12-26. Official: OpenByteInc/QuantDinger README, docs and ai.quantdinger.com; v5 stack, Strategy API and MCP tools confirmed (Apache-2.0, 14.6k stars). Independent: Moon The Train review (https://moonthetrain.com/lab/quantdinger-review) confirms backtest design and live-risk gaps. No trading test; metadata via GitHub API."
+enrichment_notes: "Reviewed 2026-12-26. Official: OpenByteInc/QuantDinger README, docs and ai.quantdinger.com; v5 stack, Strategy API and MCP tools confirmed (Apache-2.0, 14.6k stars). Independent: Moon The Train review (https://moonthetrain.com/lab/quantdinger-review) of v5.4.1 confirms backtest design and then-live-risk gaps. No trading test; metadata via GitHub API."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

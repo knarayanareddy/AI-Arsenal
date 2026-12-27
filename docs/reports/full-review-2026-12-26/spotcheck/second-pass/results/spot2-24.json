@@ -1,0 +1,72 @@
+{
+  "slice": "24",
+  "checked": 25,
+  "fixed": [
+    {
+      "file": "content/research/agents-and-reasoning/rios-garcia-2026-ai-scientists-reasoning.md",
+      "reason": "Replaced the Hugging Face Papers mirror used as independent evidence with the OpenAlex record W7155183294 (68 citations, title matched); updated the Resources link."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/tewari-2026-ensemble-qsp.md",
+      "reason": "Removed the Emergent Mind AI summary and Hugging Face mirror from the independent evidence; the note now cites only the OpenAlex record (0 citations) and states that no code or third-party review was located."
+    },
+    {
+      "file": "content/research/agents-and-reasoning/tieu-2026-reactnet-workflow-graphs.md",
+      "reason": "Replaced the Hugging Face Papers mirror used as independent evidence with the OpenAlex record W7212063797 (3 citations, title matched); updated the Resources link."
+    },
+    {
+      "file": "content/research/architectures/next-gpt.md",
+      "reason": "Removed the Hugging Face Papers mirror from the review note and updated the Semantic Scholar citation count from 1,016 to 1,015; updated citation_count_approx to 1,015."
+    },
+    {
+      "file": "content/research/architectures/peng-2023-rwkv.md",
+      "reason": "Replaced the Hugging Face Papers mirror with the OpenAlex record W4377865076 (921 citations; title, year and code links match); corrected citation_count_approx from 0 to 921."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/jimenez-2023-swe-bench.md",
+      "reason": "Updated the OpenAlex citation count from 3,795 to 3,801 and citation_count_approx from 1,500 to 3,801."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/leung-2026-citation-verifier.md",
+      "reason": "Corrected citation_count_approx from 0 to 3 to match the OpenAlex record cited in the note."
+    },
+    {
+      "file": "content/research/evaluation-and-safety/zou-2025-ai-agent-red-teaming.md",
+      "reason": "Updated the OpenAlex citation count from 62 to 63."
+    },
+    {
+      "file": "content/research/foundational/chowdhery-2022-palm.md",
+      "reason": "Updated the OpenAlex citation count from 9,590 to 9,592 and citation_count_approx from 6,000 to 9,592."
+    },
+    {
+      "file": "content/research/foundational/dosovitskiy-2020-vit.md",
+      "reason": "Updated the OpenAlex citation count from 74,846 to 74,882 and corrected citation_count_approx from 0 to 74,882."
+    },
+    {
+      "file": "content/research/inference-and-efficiency/xiao-2022-smoothquant.md",
+      "reason": "Updated the OpenAlex citation count from 2,643 to 2,649 and citation_count_approx from 2,643 to 2,649."
+    },
+    {
+      "file": "content/research/inference-and-efficiency/xiao-2023-streamingllm.md",
+      "reason": "Updated the OpenAlex citation count from 3,623 to 3,631 and citation_count_approx from 3,623 to 3,631."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/malkov-2016-hnsw.md",
+      "reason": "Updated the OpenAlex citation count from 4,456 to 4,463 and citation_count_approx from 4,456 to 4,463."
+    },
+    {
+      "file": "content/research/retrieval-and-memory/packer-2023-memgpt.md",
+      "reason": "Updated the OpenAlex citation count from 4,031 to 4,041 and citation_count_approx from 4,031 to 4,041."
+    },
+    {
+      "file": "content/research/training-and-alignment/meng-2024-simpo.md",
+      "reason": "Replaced the API-form OpenAlex link and the Hugging Face Papers mirror with the canonical OpenAlex record W4415795501 (1,500 citations); updated citation_count_approx from 1,498 to 1,500."
+    },
+    {
+      "file": "content/research/training-and-alignment/schulman-2017-ppo.md",
+      "reason": "Replaced the API-form OpenAlex link and the Hugging Face Papers mirror with the canonical OpenAlex record W2736601468 (44,937 citations); updated citation_count_approx from 44,894 to 44,937."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "Checked all 25 entries against arXiv API metadata, official code/docs, OpenAlex/Semantic Scholar records, and live HTTP status. All 25 titles match arXiv. Fixed 16 entries. Main weaknesses: Hugging Face Papers mirrors and Emergent Mind AI summaries presented as independent evidence (7 entries), and stale OpenAlex/Semantic Scholar citation counts or missing citation_count_approx values (16 entries). All 25 URLs resolve; the SafetyFlow GitHub link remains 404 as already recorded. One non-source observation left unchanged under the no-broad-rewrite rule: RWKV, SmoothQuant, ViT and PPO bodies contain generic template sentences listing bare metadata terms (for example `title`, `smoothquant`), which a prose audit may want to address separately."
+}

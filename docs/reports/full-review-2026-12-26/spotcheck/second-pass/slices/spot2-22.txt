@@ -1,0 +1,26 @@
+# spot2-22 (research, 25 files)
+content/research/agents-and-reasoning/liu-2026-retrybench.md
+content/research/agents-and-reasoning/luo-2026-agentark.md
+content/research/agents-and-reasoning/mouseli-2026-computation-not-memory.md
+content/research/architectures/gemma-team-2026-gemma4.md
+content/research/architectures/gu-2023-mamba.md
+content/research/architectures/guo-2025-log-linear-attention.md
+content/research/architectures/ho-2020-ddpm.md
+content/research/evaluation-and-safety/cobbe-2021-gsm8k.md
+content/research/evaluation-and-safety/cui-2026-mma-safetybench.md
+content/research/evaluation-and-safety/dev-2026-judge-reliability-harness.md
+content/research/evaluation-and-safety/fan-2026-halluhard.md
+content/research/evaluation-and-safety/sun-2026-agent-planning-benchmark.md
+content/research/evaluation-and-safety/tian-2026-safeclawbench.md
+content/research/evaluation-and-safety/verma-2026-agentjudgebench.md
+content/research/evaluation-and-safety/xi-2026-agentgym2.md
+content/research/inference-and-efficiency/haverbeck-2026-risk-kv-cache-compression.md
+content/research/inference-and-efficiency/hinton-2015-distillation.md
+content/research/inference-and-efficiency/kwon-2023-pagedattention.md
+content/research/inference-and-efficiency/lin-2023-awq.md
+content/research/retrieval-and-memory/jiang-2026-magma.md
+content/research/retrieval-and-memory/johnson-2017-faiss.md
+content/research/retrieval-and-memory/khattab-2020-colbert.md
+content/research/training-and-alignment/kim-2026-safedpo.md
+content/research/training-and-alignment/lee-2023-rlaif.md
+content/research/training-and-alignment/lester-2021-prompt-tuning.md

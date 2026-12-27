@@ -37,7 +37,7 @@ github_url: https://github.com/Team-Commonly/commonly
 docs_url: null
 enrichment_status: reviewed
 reviewed_by: ai-assisted
-enrichment_notes: "Reviewed 2026-12-26. Official: GitHub repo/README. Independent: tomrochette.com review (https://money.tomrochette.com/agents/orchestration/commonly) confirms self-hosted team pod with named agents, shared board and human approvals; notes local-only self-host without TLS and young adoption."
+enrichment_notes: "Reviewed 2026-12-26. Official GitHub repo/README checked (Apache-2.0): self-hosted team pods where named agents and people share chat, board and approvals. Independent: FollowAgents review (https://followagents.com/en/agents/commonly) confirms pods, task boards and per-agent connector grants; notes unfinished features and unsandboxed native Windows path. No hands-on run."
 ---
 
 ## Overview
@@ -72,7 +72,7 @@ Commonly is an open-source, self-hostable orchestration environment designed to 
 
 ## Getting Started
 
-commonly is developed at https://github.com/Team-Commonly/commonly. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
+commonly is developed at https://github.com/Team-Commonly/commonly No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is typescript; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Orchestration tooling.
 
 
 ## Use Cases

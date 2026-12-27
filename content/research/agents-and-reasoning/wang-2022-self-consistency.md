@@ -20,7 +20,7 @@ practical_applicability: high
 reproduction_status: reproduced
 result_status: current
 has_code: false
-citation_count_approx: 11212
+citation_count_approx: 11222
 
 tldr: "Sample multiple reasoning chains at nonzero temperature and majority-vote the final answers: correct answers are reached by many diverse paths while errors scatter, yielding large accuracy gains at linear compute cost — the founding result of inference-time scaling"
 key_contribution: "Replaced greedy CoT decoding with sample-and-marginalize: draw k diverse chains, take the most frequent answer, exploiting the asymmetry that valid reasoning paths converge while flawed ones diverge — +17.9% absolute on GSM8K over greedy CoT and the conceptual basis of test-time compute scaling"
@@ -37,7 +37,7 @@ added_date: "2026-07-08"
 last_reviewed: "2026-12-26"
 added_by: maintainer
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2203.11171 checked. Independent: OpenAlex W4221161695 (https://openalex.org/W4221161695) records 11,212 citations; sample-and-marginalize method and GSM8K gain confirmed. No public code repo; no maintainer run."
+enrichment_notes: "Reviewed 2026-12-26. Official: arXiv:2203.11171 checked. Independent: OpenAlex W4221161695 (https://openalex.org/W4221161695) records 11,222 citations; sample-and-marginalize method and GSM8K gain confirmed. No official code repo; no maintainer run."
 ---
 
 ## Overview

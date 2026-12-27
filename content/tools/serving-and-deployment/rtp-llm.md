@@ -5,9 +5,9 @@ type: tool
 job:
   - production-serving
 description: Alibaba's high-performance LLM inference engine supporting PagedAttention, multi-GPU tensor parallelism, and specialized low-latency serving for large language…
-url: https://github.com/alibaba/rtp-llm
+url: https://arxiv.org/abs/2605.29639
 cost_model: open-source
-pricing_detail: Free under Apache-2.0 open-source license
+pricing_detail: Open-source inference engine released by Alibaba; the paper describes it as open-source software.
 tags:
   - inference
 maturity: production
@@ -31,10 +31,10 @@ best_when:
 avoid_when:
   - Lightweight CPU-only deployments are required, or when using non-Transformer architectures that lack custom CUDA operator support within the RTP-LLM backend.
 alternatives: [vllm-tool]
-github_url: https://github.com/alibaba/rtp-llm
+github_url: null
 docs_url: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official alibaba/rtp-llm repo (Apache-2.0) and arXiv:2605.29639: P/D disaggregation, multi-tier KV cache, 100M+ users. Independent MiracleFarms reading (https://miraclefarms.github.io/notes/2026/06/08/rtp-llm-alibaba-inference-engine-reading) notes throughput near SGLang/vLLM and gains from cache-hit/TTFT scheduling. No hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Official arXiv:2605.29639: P/D disaggregation, multi-tier KV cache, 100M+ users; alibaba/rtp-llm repo returned 404 on 2026-12-27. Independent MiracleFarms reading (https://miraclefarms.github.io/notes/2026/06/08/rtp-llm-alibaba-inference-engine-reading) notes throughput near SGLang/vLLM and gains from cache-hit/TTFT scheduling. No hands-on test."
 reviewed_by: ai-assisted
 ---
 
@@ -68,7 +68,7 @@ RTP-LLM (Real-Time Processing LLM) is Alibaba's open-source, high-throughput, lo
 
 ## Getting Started
 
-rtp-llm is developed at https://github.com/alibaba/rtp-llm. No separate documentation site is recorded for this entry yet — the repository README is the entry point. The recorded implementation stack is python, cpp; follow the upstream project's own installation instructions for your platform, then adopt it alongside the rest of your Serving & Deployment tooling.
+rtp-llm is documented in the paper at https://arxiv.org/abs/2605.29639 The previously linked GitHub repository (alibaba/rtp-llm) returned 404 on 2026-12-27. The recorded implementation stack is python, cpp; follow the paper and any upstream project instructions for your platform, then adopt it alongside the rest of your Serving & Deployment tooling.
 
 
 ## Use Cases
@@ -105,9 +105,10 @@ Pair it with the alternatives and dependencies recorded on this entry when compo
 
 ## Resources
 
-- [rtp-llm](https://github.com/alibaba/rtp-llm)
+- [RTP-LLM paper](https://arxiv.org/abs/2605.29639)
+- [MiracleFarms analysis](https://miraclefarms.github.io/notes/2026/06/08/rtp-llm-alibaba-inference-engine-reading)
 
 
 ## Buzz & Reception
 
-rtp-llm has no third-party buzz sources recorded yet — treat any adoption figure as unsourced until a link and a date are attached to this entry. The entry was added 2026-11-27 and last reviewed 2026-11-27; catalog-wide GitHub metrics are refreshed by the scheduled metrics workflow, and this entry picks them up on the next refresh.
+MiracleFarms published an independent technical reading of the paper on 2026-06-08 ([MiracleFarms](https://miraclefarms.github.io/notes/2026/06/08/rtp-llm-alibaba-inference-engine-reading)). Other adoption claims remain unsourced until a link and date are attached. The entry was added 2026-11-27 and reviewed 2026-12-26.

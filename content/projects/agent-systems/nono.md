@@ -53,7 +53,7 @@ ecosystem_role:
   - A process and syscall sandbox candidate for constraining agent-created commands, files, network connections, and descendants.
 best_for: ["You run Claude Code, Codex, Pi, Copilot, Hermes or OpenCode on a workstation and want the agent's shell confined without paying a container image build.", "You need per-command policies plus scoped credential handling for an agent that will run against a real repository with real secrets.", "You want to publish a hardened agent profile to your team through the nono registry instead of maintaining a bespoke sandbox image."]
 avoid_if: ["You need a pre-1.0 stable API surface, because the README notes the project is stabilising APIs ahead of 1.0 and changes may still occur.", "Your automation already runs agents inside hardened containers and you would rather not maintain two isolation layers.", "You are still referencing packs under the always-further namespace, because the official registry namespace has moved to nolabs-ai and the old one will be retired."]
-enrichment_notes: 'Reviewed 2026-12-26. Official: repo, docs and nono.sh (5,319 stars; Apache-2.0; Rust). Independent: Kudelski Security hands-on comparison (https://kudelskisecurity.com/research/sandboxing-coding-agents) scores nono 4+/5 and notes OS-level isolation trades some security for speed. No threat-model test.'
+enrichment_notes: 'Reviewed 2026-12-26. Official: repo, docs and nono.sh (5,319 stars; Apache-2.0; Rust). Independent: Kudelski Security hands-on comparison (https://kudelskisecurity.com/research/sandboxing-coding-agents) scores nono 4/5 and notes OS-level isolation trades some security for speed. No threat-model test.'
 ---
 
 ## Overview

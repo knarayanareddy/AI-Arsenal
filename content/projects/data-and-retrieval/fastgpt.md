@@ -53,7 +53,7 @@ ecosystem_role:
   - "A self-hostable RAG platform that combines document ingestion, chunking, vector retrieval, and a visual flow builder for QA and agent pipelines."
 best_for: ["You are building a Chinese-language or bilingual knowledge-base assistant and want a platform whose defaults match that corpus and UI ecosystem.", "You want RAG with configurable chunking and retrieval assembled through a visual flow rather than a Python script.", "You need one self-hostable deployment covering document processing, model routing and application flow instead of stitching three services together."]
 avoid_if: ["You need the graph to be reviewable in version control, because the Flow canvas is the authoring surface and the JSON is the artefact.", "You cannot accept a Node and MongoDB stack, which is the typical deployment shape behind the Docker Compose path.", "You are building on a Python-only stack, because this is a TypeScript platform with its own API rather than a library you import."]
-enrichment_notes: "Reviewed 2026-12-26 against labring/FastGPT docs and metadata (30,191 stars; push 2026-12-12). Independent: Serchai review https://serchai.com/en/reviews/fastgpt; notes modified open-source license and Chinese-market docs; retrieval claims remain project-reported; no hands-on run."
+enrichment_notes: "Reviewed 2026-12-26 against labring/FastGPT docs and metadata (30,191 stars; push 2026-12-12). Independent: Serchai review https://serchai.com/en/reviews/fastgpt notes modified open-source license and Chinese-market docs; retrieval claims remain project-reported; no hands-on run."
 ---
 
 ## Overview
@@ -77,7 +77,7 @@ It competes with Dify, Langflow and FastGPT's own OpenAPI ecosystem in the visua
 The documented quickstart pulls a configuration file with an interactive prompt and then brings the stack up with Compose:
 
 ```bash
-bash <(curl -sL https://gpt.li/bash.sh)
+bash <(curl -fsSL https://doc.fastgpt.cn/deploy/install.sh)
 docker compose up -d
 ```
 

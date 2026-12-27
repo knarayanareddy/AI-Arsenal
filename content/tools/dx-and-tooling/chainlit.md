@@ -32,7 +32,7 @@ verdict: use-with-caution
 verdict_rationale: "Worth using for a prototype because the decorator model is still the fastest path to a chat front end, but the repository is archived: no security fixes will land in the bundled React UI"
 status: archived
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked official repo/docs and independent Dreaming Press comparison (https://www.dreaming.press/posts/streamlit-vs-gradio-vs-chainlit.html). Confirms chat-first Python UI with native steps/streaming, community maintenance since May 2025, and archived repo status noted in entry."
+enrichment_notes: "Reviewed 2026-12-26. Official repo/docs confirm chat-first Python UI with native steps/streaming, community maintenance since May 2025, and repo archived 2026-10-15. Independent LinuxSecurity report (2026-11-03) covers the retirement and unpatched MCP flaw: https://linuxsecurity.com/news/security-vulnerabilities/chainlit-current-status-mcp-security No hands-on test."
 ---
 
 ## Overview
@@ -90,6 +90,7 @@ This is the chat front-end tool in content/tools/dx-and-tooling, and it sits abo
 - [GitHub — Chainlit/chainlit](https://github.com/Chainlit/chainlit)
 - [Documentation — docs.chainlit.io](https://docs.chainlit.io)
 - [Cookbook of worked integrations](https://github.com/Chainlit/cookbook)
+- [LinuxSecurity report on the retirement](https://linuxsecurity.com/news/security-vulnerabilities/chainlit-current-status-mcp-security)
 
 ## Buzz & Reception
 

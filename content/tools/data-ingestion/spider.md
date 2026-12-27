@@ -118,7 +118,7 @@ Spider is a hosted service with limited public details about enterprise guarante
 
 ## Buzz & Reception
 
-No independent third-party benchmark was verified in this pass. The official pricing page lists the pay-as-you-go and Unlimited rates, and the docs show the scrape endpoint and output formats. No live API request was made for this entry.
+Independent benchmark: [scrapingbench](https://www.scrapingbench.com/blog/best-web-scraping-apis) measured Spider at 37 of 40 scrape tasks at 0.88 cents per finished task. The official pricing page lists the pay-as-you-go and Unlimited rates, and the docs show the scrape endpoint and output formats. No live API request was made for this entry.
 
 ---
 *Last reviewed: 2026-12-26 by @repo-maintainer*

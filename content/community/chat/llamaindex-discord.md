@@ -13,8 +13,8 @@ audience:
   - practitioner
 access: public
 activity_level: active
-activity_evidence: "Discord invite API reports 21,403 members with 1,259 concurrently online; invite is linked from LlamaIndex developer docs and independent Wikipedia profile confirms the project and community (checked 2026-12-26)"
-last_checked: "2026-12-26"
+activity_evidence: "Discord invite API reports about 21.4k members with about 1.2k concurrently online; invite is linked from LlamaIndex developer docs and independent Wikipedia profile confirms the project and community (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Join via the invite linked from LlamaIndex's own developer docs (discord.com/invite/eN6D2HQ4aX) rather than a third-party aggregator, since community-posted invite links for other frameworks in this space have been found to expire"
@@ -27,7 +27,7 @@ related_communities: []
 related_tools: []
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: Discord invite API (21,403 members, 1,259 online) and LlamaIndex developer docs invite link. Independent: Wikipedia LlamaIndex profile (https://en.wikipedia.org/wiki/LlamaIndex) confirms the framework and its community; direct presence counts support the active rating."
+enrichment_notes: "Reviewed 2026-12-26. Official: Discord invite API (about 21.4k members, about 1.2k online) and LlamaIndex developer docs invite link. Independent: Wikipedia LlamaIndex profile (https://en.wikipedia.org/wiki/LlamaIndex) confirms the framework and its community; direct presence counts support the active rating."
 ---
 
 ## Overview
@@ -54,7 +54,7 @@ Don't expect chat volume comparable to larger, more general AI-engineering Disco
 
 ## Activity & health
 
-The Discord invite API reports 21,403 members with 1,259 concurrently online (checked 2026-12-26), and the invite is linked from LlamaIndex developer docs. Wikipedia independently confirms the LlamaIndex framework and its community. The direct presence count supports `activity_level: active` (kept below very-active because message cadence was not measured).
+The Discord invite API reports about 21.4k members with about 1.2k concurrently online (checked 2026-12-27), and the invite is linked from LlamaIndex developer docs. Wikipedia independently confirms the LlamaIndex framework and its community. The direct presence count supports `activity_level: active` (kept below very-active because message cadence was not measured).
 
 ## Safety & moderation
 

@@ -38,7 +38,7 @@ alternatives: [mcp-python-sdk, mcp-typescript-sdk, mcp-go-sdk]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (29,123 stars, pushed 2026-12-26, Apache-2.0, Python). Independent: Stackscape review (https://stackscape.org/en/p/fastmcp) confirms official SDK lineage, broad use and single-vendor/spec-churn caveats. No install or server run tested."
+enrichment_notes: "Reviewed 2026-12-26. Official: README/docs (29,123 stars, pushed 2026-12-26, Apache-2.0, Python). Independent: AgentStack hands-on comparison (https://agentopsguide.com/mcp-server-frameworks) tested eight MCP frameworks and ranked FastMCP best for Python; confirms Prefect maintenance, FastMCP 4 on the official SDK v2, and auth/proxy/composition features. No hands-on test."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

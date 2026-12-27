@@ -40,7 +40,7 @@ downstream_consumers: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: neuphonic/neutts README. Independent: Jiazhuang AI (https://jiazhuangai.com/articles/neutts-mini-1-open-source-on-device-tts-20261222-en) covers Mini 1's 80MB, nine languages and notes speed figures are vendor-reported; Gradium benchmark lists NeuTTS Air/Nano. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: README, license and Hugging Face card. Independent: Sonic Field benchmark (https://sonicfield.org/benchmarks/models/neutts-mini-1) measured 1.77% English WER, 33x real-time and 186 ms median latency; Tokenstrom fact-check notes the No. 1 rank is the nine-language average. No hands-on run."
 added_date: "2026-12-26"
 last_reviewed: "2026-12-26"
 added_by: repo-maintainer

@@ -33,7 +33,7 @@ avoid_when:
   - You want to avoid the Ray programming model entirely, or need a fully self-hosted stack (Ray itself is open source; the Anyscale platform is not)
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Official: anyscale.com and docs; managed closed platform built by Ray creators, Ray Apache-2.0. Independent: Review Galore review (https://reviewgalore.com/reviews/anyscale-platform) scored 6.5/10 and noted usage-based GPU costs and unpublished free limits. No hands-on run."
+enrichment_notes: "Reviewed 2026-12-26. Official: anyscale.com and docs; managed closed platform from Ray's creators (Ray Apache-2.0). Independent: TechCrunch reported Nscale's agreement to buy Anyscale (https://techcrunch.com/2026/07/30/nscale-buys-anyscale-as-it-seeks-to-own-more-of-the-ai-compute-stack); the deal later ended and became a partnership. No hands-on run."
 verdict: solid-choice
 verdict_rationale: The natural managed home for teams standardized on Ray for distributed AI, but overkill for single-model serving where lighter platforms win
 status: active
@@ -104,4 +104,4 @@ pip install anyscale
 
 ## Buzz & Reception
 
-Anyscale is well known as the company behind Ray, which is one of the most widely used open-source distributed-AI frameworks; the platform's relevance tracks the large Ray ecosystem rather than a standalone repo.
+Anyscale is the company founded by the creators of Ray, the open-source distributed-computing framework. Nscale agreed in July 2026 to buy Anyscale for $1.65 billion; on 2026-12-09 Anyscale said it had walked away from the deal to stay independent, and the companies instead formed a strategic partnership ([Anyscale](https://www.anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform)). No hands-on test was run here.

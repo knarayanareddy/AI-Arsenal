@@ -28,7 +28,7 @@ added_date: "2026-07-08"
 added_by: maintainer
 last_reviewed: "2026-12-26"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26 against Sebastian Raschka's practical LoRA fine-tuning guide (https://magazine.sebastianraschka.com/p/practical-tips-for-finetuning-llms) and Hugging Face PEFT LoRA docs (https://huggingface.co/docs/peft/conceptual_guides/lora). Sources support conservative learning rates and few epochs; status community-reported (no hands-on test)."
+enrichment_notes: "Reviewed 2026-12-26. QLoRA paper (https://arxiv.org/abs/2305.14314) reports LoRA learning rates of 2e-4 for 7B-13B and 1e-4 for 33B-65B; Sebastian Raschka's LoRA experiments (https://magazine.sebastianraschka.com/p/practical-tips-for-finetuning-llms) found multi-epoch training deteriorated results. Community-reported; no hands-on test."
 ---
 
 ## What & Why
@@ -57,4 +57,4 @@ Begin at a small learning rate typical for LoRA SFT (commonly ~1e-4 to 2e-4 for 
 
 ## Verification
 
-Community-reported: conservative-LR, low-epoch starting points are standard SFT guidance across PEFT and fine-tuning documentation. Exact optimal values are model- and dataset-specific and are not benchmarked here.
+Community-reported: conservative-LR, low-epoch starting points align with QLoRA settings and Raschka's LoRA experiments. Exact optimal values are model- and dataset-specific and are not benchmarked here.

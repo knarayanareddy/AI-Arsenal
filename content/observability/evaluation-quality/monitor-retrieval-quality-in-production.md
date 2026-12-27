@@ -57,7 +57,7 @@ added_date: "2026-07-07"
 added_by: "maintainer"
 status: "active"
 enrichment_status: reviewed
-enrichment_notes: "Reviewed 2026-12-26. Checked pattern against Phoenix evaluation docs (https://docs.arize.com/phoenix/evaluation) and Langfuse evaluation docs (https://langfuse.com/docs/evaluation/overview). Both document sampled online LLM-as-judge evaluation joined to traces; entry's reference-free signals, sampling and drift checks match. verification_status remains production-verified for documented production workflows; no hands-on test."
+enrichment_notes: "Reviewed 2026-12-26. Checked pattern against Phoenix evaluation docs (https://docs.arize.com/phoenix/evaluation) and Langfuse evaluation docs (https://langfuse.com/docs/evaluation/overview). Both document sampled online LLM-as-judge evaluation joined to traces; the reference-free signals and drift thresholds are this entry's proposed monitoring design. verification_status remains production-verified for documented production workflows; no hands-on test."
 ---
 
 ## Overview

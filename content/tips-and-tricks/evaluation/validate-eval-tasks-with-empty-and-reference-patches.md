@@ -36,7 +36,7 @@ enrichment_notes: "Checked Scale Labs SWE-Bench Pro V2 post (2026-09-22) on 2026
 
 ## What & Why
 
-Benchmark scores are only meaningful if every task is solvable and actually tests a defect. SWE-Bench Pro V2 applies a two-sided gate: every task's reference patch must pass, and an empty patch must fail. The refresh dropped 89 tasks found invalid from the original 731, corrected 69 tasks whose instructions contradicted their tests, and had a second engineer solve corrected instructions blind from the prompt alone. An empty-patch pass or reference-patch failure makes a task invalid, not hard.
+Benchmark scores are only meaningful if every task is solvable and actually tests a defect. SWE-Bench Pro V2 applies a two-sided gate: every task's reference patch must pass, and an empty patch must fail. The refresh dropped 89 tasks found invalid from the original 731, improved 211 tasks for dependency support, and had a second engineer solve every corrected instruction blind from the prompt alone. An empty-patch pass or reference-patch failure makes a task invalid, not hard.
 
 ## Before / After
 

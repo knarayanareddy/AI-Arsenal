@@ -1,0 +1,72 @@
+{
+  "slice": "17",
+  "checked": 23,
+  "fixed": [
+    {
+      "file": "content/tools/dx-and-tooling/awesome-aitools.md",
+      "reason": "Replaced auto-generated AI Indigo directory profile with official GitHub repo metadata (stars, forks, CC-BY-4.0) and stated that no independent third-party review exists; individual listings remain unaudited."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/graphite.md",
+      "reason": "Replaced auto-generated DBotMaker scorecard with TechHQ's 2026-12-07 guide covering stacked PRs, AI reviewer and merge queue; updated note and Buzz line."
+    },
+    {
+      "file": "content/tools/dx-and-tooling/poml.md",
+      "reason": "Removed stale 'no independent third-party review was fetched' body line; the Better Stack deep dive is already cited in the note."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/arize-ax.md",
+      "reason": "Replaced AI Observability Tools directory page with TechTarget's 2026-08-13 coverage of Arize AX and Dynatrace's $915M acquisition; updated the body reception line."
+    },
+    {
+      "file": "content/tools/evaluation-and-observability/promptfoo.md",
+      "reason": "Replaced placeholder Buzz line with AI Evals review findings (MIT licence, OpenAI acquisition, probe limits); the existing independent source was kept."
+    },
+    {
+      "file": "content/tools/model-layer/cerebras-inference.md",
+      "reason": "Replaced placeholder Buzz line with Artificial Analysis provider profile reference; the existing independent source was kept."
+    },
+    {
+      "file": "content/tools/model-layer/mlflow.md",
+      "reason": "Replaced competitor ZenML comparison with independent Panoply review (2026-09-30) confirming tracking/registry/serving role and self-hosting stack needs; updated body lines."
+    },
+    {
+      "file": "content/tools/model-layer/unsloth.md",
+      "reason": "Replaced vendor Nodus blog with independent MarkTechPost comparison (2026-07-22) confirming single-GPU speed/VRAM gains and multi-GPU limits; updated the body reception line."
+    },
+    {
+      "file": "content/tools/orchestration/any-llm.md",
+      "reason": "Replaced stale 'no third-party buzz' body line with heise online coverage; the existing independent source was kept."
+    },
+    {
+      "file": "content/tools/orchestration/arcade-ai.md",
+      "reason": "Replaced auto-generated DBotMaker scorecard with SiliconANGLE's 2026-06-15 funding coverage confirming the agent authorization platform and $60M Series A; updated the body reception line."
+    },
+    {
+      "file": "content/tools/orchestration/make.md",
+      "reason": "Replaced The Latent Daily docs-based review with independent Software Lifecycle review (2026-10) confirming credit billing, AI Agents beta and token-metered costs; updated the body reception line."
+    },
+    {
+      "file": "content/tools/orchestration/openai-agents-python.md",
+      "reason": "Replaced stale 'no third-party buzz' body line with Geekflare review findings (small API, default OpenAI tracing, Temporal/DBOS for crash recovery)."
+    },
+    {
+      "file": "content/tools/orchestration/serviette.md",
+      "reason": "Replaced auto-generated AIToolMaps directory page with dev.to hands-on write-up (2026-11-02) confirming streaming incremental sync and 8-store support; updated the body reception line."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/hf-inference-endpoints.md",
+      "reason": "Replaced scored.tools AI-graded scorecard with Inference Tribune comparison (2026-11-18) confirming vLLM/TGI/SGLang/llama.cpp engines, H100 $10/hour on GCP and cold-start caveats; updated body Buzz."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/porter.md",
+      "reason": "Replaced competitor bex.co blog with Menlo Times funding report (2026-01-28) confirming the $20M Series A led by FirstMark; pricing claim now tied to the official pricing page; updated the body reception line."
+    },
+    {
+      "file": "content/tools/serving-and-deployment/sie-tool.md",
+      "reason": "Replaced ReviewRamble review-farm page with SnackOnAI technical deep dive (2026-07-25) confirming multi-model cluster, Kubernetes/KEDA deployment and SGLang generation; corrected the body limitation and reception line."
+    }
+  ],
+  "needs_followup": [],
+  "notes": "All 23 entries checked against official repos/docs and independent sources. Fixed 16 files; no follow-ups. Patterns: auto-generated directories/scorecards (AI Indigo, DBotMaker, AIToolMaps, scored.tools), review-farm pages (ReviewRamble, AI Observability Tools), competitor or vendor blogs (ZenML, Nodus, bex.co), placeholder/inconsistent body reception lines, and one factual limitation error (SIE does serve small open-weight generators via SGLang). Awesome-AITools has no genuine independent review; its note now rests on official repo metadata. Notes checker: 0 failing; schema, structure, taxonomy and internal-links validators pass. New URLs resolve; TechHQ returned 502 intermittently then 200, while Panoply and MarkTechPost return 403 to curl but load via the reader/web search."
+}
