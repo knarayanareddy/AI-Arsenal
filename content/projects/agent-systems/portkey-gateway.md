@@ -116,4 +116,4 @@ This is the routing entry for content/projects/agent-systems and the component t
 
 - [GitHub — Portkey-AI/gateway](https://github.com/Portkey-AI/gateway)
 - [Documentation — portkey.wiki](https://portkey.ai/docs)
-- [AI Gateway product page](https://portkey.ai/features/ai-gateway)
+- [AI Gateway docs](https://portkey.ai/docs/product/ai-gateway)
