@@ -16,7 +16,7 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 94275
+github_stars: 95033
 github_stars_last_30d: 9265
 trending_score: 55
 last_commit: '2026-12-03'
@@ -53,9 +53,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Re-verified 2026-10-26 from the README and GitHub API: 91,703 stars, 257 open issues, pushed 2026-09-16, latest release v3.7.0 (2026-06-11). Entry updated from PP-OCRv5-era claims to PP-OCRv6 tiers, PaddleOCR-VL-1.6 (0.9B, 96.3% OmniDocBench v1.6), 111-language coverage, Office-to-Markdown conversion and HPD-Parsing.'
+enrichment_notes: "Refreshed 2026-12-27: PaddlePaddle/PaddleOCR verified on GitHub (95,033 stars, last push 2026-12-03, Apache-2.0); stars, last_commit, body star figure and footer updated. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-10-26'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -114,7 +114,7 @@ paddleocr paddleocr_vl -i report.pdf
 
 - A genuine size ladder in one toolkit: 1.5M to 34.5M parameters for recognition plus an optional 0.9B VLM, so the same code path scales from on-device to batch server.
 - The reported numbers are specific and hardware-anchored (5.2× CPU speedup, 0.13s on an A100, 96.3% on OmniDocBench v1.6), which is more checkable than a generic state-of-the-art claim.
-- Documentation in eight languages and a very large deployed base — 91k stars and the RAG frameworks that already ship integrations mean the failure modes are documented by other people.
+- Documentation in eight languages and a very large deployed base — 95k stars and the RAG frameworks that already ship integrations mean the failure modes are documented by other people.
 - Coordinates everywhere: PP-StructureV3 exposes table cell and text coordinates, which downstream extraction needs and Markdown-only converters discard.
 - Deployment breadth that most competitors do not attempt: C++, mobile via Paddle Lite, browser via PaddleOCR.js, and HF Transformers as an alternative backend.
 - The pipeline and VLM lines coexist, so you can run the cheap path for most pages and escalate only the hard ones.
@@ -141,4 +141,4 @@ It also appears in this catalog as an integration point rather than an endpoint:
 - [PaddleOCR-VL-1.6 weights](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6)
 
 ---
-*Last reviewed: 2026-10-26 by @maintainer; github_stars 91,703 as of 2026-10-26; last commit 2026-09-16; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; github_stars 95,033 as of 2026-12-27; last commit 2026-12-03; both verified via the GitHub API.*

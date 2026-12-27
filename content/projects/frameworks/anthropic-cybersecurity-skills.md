@@ -12,7 +12,7 @@ primary_language: Python
 tags: [agents, security]
 maturity: alpha
 cost_model: open-source
-github_stars: 37472
+github_stars: 38198
 github_stars_last_30d: 3963
 trending_score: 55
 last_commit: "2026-12-10"
@@ -38,9 +38,9 @@ alternatives: [hermes-agent, claude-code, cursor, gemini-cli]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 33509, Apache-2.0, Python, last commit 2026-08-31, topics, homepage. From README: 818 skills, 34 domains, 6 frameworks, 26+ platforms, agentskills.io standard, authorized-use notice. Individual skill bodies and mapping accuracy were not spot-checked."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo and README verified; 38,198 stars, last push 2026-12-10, Apache-2.0. README confirms 818 skills, 34 domains, 6 frameworks, 26+ platforms. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

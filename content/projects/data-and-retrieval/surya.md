@@ -16,10 +16,10 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 21675
+github_stars: 21702
 github_stars_last_30d: 618
 trending_score: 55
-last_commit: '2026-12-11'
+last_commit: '2026-12-23'
 docs_url: https://github.com/datalab-to/surya#readme
 demo_url: null
 paper_url: null
@@ -51,16 +51,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Re-verified 2026-10-26: 21,535 stars, 201 open issues, pushed 2026-10-23, latest release v0.22.1 (2026-07-20). Rewritten for Surya v2 — the project is no longer five separately trained task models but a single 650M VLM served by vLLM or llama.cpp, and the licence is now Apache-2.0 code with OpenRAIL-M weights rather than GPL-3.0.'
+enrichment_notes: 'Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 21,702 stars, last push 2026-12-23, Apache-2.0, active. Kept v2 architecture (650M VLM, vLLM/llama.cpp) and OpenRAIL-M weight terms. Source-based check; no hands-on run.'
 added_date: '2026-07-08'
-last_reviewed: '2026-10-26'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/datalab-to/surya
-    date: '2026-10-26'
-    description: 21,535 stars on GitHub as of 2026-10-26 (GitHub API)
+    date: '2026-12-27'
+    description: 21,702 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)
 featured: false
 status: active
 ---
@@ -121,7 +121,7 @@ surya_table data/
 - **It is a component, not a converter.** No document-level assembly, no Markdown layout preservation, no header/footer stripping beyond what the model labels — that work is Marker's, and doing it yourself is where projects lose a month.
 - **Schema churn between major versions.** The v1→v2 migration renamed predictors and reshaped every output schema; anything written against the old API needs rewriting, and nothing in the release signal communicates that to a downstream consumer.
 - **The commercial pull is explicit.** The hosted platform bundles Surya with a stronger model (Chandra) and 5,000 free pages a month, so the open path is deliberately the less accurate one.
-- **201 open issues** and a fast release cadence: pin the version, and re-run a fixed sample of your own pages after each upgrade, because a decode change can shift block boundaries and silently reshape your index.
+- **An open-issue backlog** and a fast release cadence: pin the version, and re-run a fixed sample of your own pages after each upgrade, because a decode change can shift block boundaries and silently reshape your index.
 
 ## Relation to the Arsenal
 
@@ -136,4 +136,4 @@ The closest entries are `paddleocr` (the permissive-weights, edge-friendly alter
 - [Datalab pricing and licensing](https://www.datalab.to/pricing)
 
 ---
-*Last reviewed: 2026-10-26 by @maintainer; github_stars 21,535 as of 2026-10-26; last commit 2026-10-23; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; github_stars 21,702 as of 2026-12-27; last commit 2026-12-23; both verified via ungh.cc/GitHub.*

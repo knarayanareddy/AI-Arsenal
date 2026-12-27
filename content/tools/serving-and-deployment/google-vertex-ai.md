@@ -1,26 +1,26 @@
 ---
 id: google-vertex-ai
-name: Google Vertex AI
+name: Google Vertex AI (Gemini Enterprise Agent Platform)
 type: tool
 job: [deployment]
-description: Google Cloud's managed AI platform — Gemini and Model Garden endpoints, custom training, Model Registry, pipelines, Vector Search and batch prediction
-url: "https://cloud.google.com/vertex-ai"
+description: "Google Cloud's managed AI platform, now Gemini Enterprise Agent Platform: Gemini and Model Garden endpoints, training, pipelines and batch prediction"
+url: "https://cloud.google.com/gemini/platform"
 cost_model: usage-based
 pricing_detail: Per-hour accelerator and endpoint uptime, per-request prediction charges, plus training, pipeline and storage costs on the same GCP bill
 tags: [cloud, llm, evaluation]
 maturity: production
 stack: [polyglot]
 free_tier: true
-free_tier_limits: GCP trial credits cover experiments; there is no permanent free tier for GPU endpoints, which bill while deployed whether or not they serve traffic
+free_tier_limits: "New customers get up to $300 in Google Cloud credits; there is no permanent free tier for GPU endpoints, which bill while deployed whether or not they serve traffic"
 self_hostable: false
 open_source: false
 source_url: null
-docs_url: "https://cloud.google.com/vertex-ai/docs"
+docs_url: "https://docs.cloud.google.com/gemini/platform"
 github_url: null
 alternatives: [aws-bedrock, azure-ai-studio, hf-inference-endpoints, modal, replicate]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -37,14 +37,14 @@ verdict: solid-choice
 verdict_rationale: The right platform when the rest of the estate is GCP and governance matters; expensive and slow to adopt when it is not
 status: active
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: SDK repo googleapis/python-aiplatform at 910 stars, push 2026-10-23. Surfaces taken from Google Cloud docs; the billing trap that matters is an endpoint charging while its minimum replica sits idle."
+enrichment_notes: "Refreshed 2026-12-27: re-verified that Vertex AI was renamed Gemini Enterprise Agent Platform on 2026-04-22 and is now documented as the Gemini platform; cloud.google.com/vertex-ai redirects. googleapis/python-aiplatform 913 stars, push 2026-12-23. Source-based check; no hands-on run."
 ---
 
-> **TL;DR:** Google's managed AI platform — excellent if your estate is already GCP and your requirements include governance; a large amount of platform to adopt if all you wanted was an endpoint.
+> **TL;DR:** Google's managed AI platform, Vertex AI, now Gemini Enterprise Agent Platform — excellent if your estate is already GCP and your requirements include governance; a large amount of platform to adopt if all you wanted was an endpoint.
 
 ## Overview
 
-Vertex AI is where Google Cloud puts managed model access and managed model operations in one place. On the access side there is Gemini through the Vertex API and Model Garden, which lists first-party and third-party models with deployable or API-served variants. On the operations side there is custom training on managed containers and accelerators, a Model Registry, Endpoints for online prediction, batch prediction, Pipelines for orchestration, Experiments for tracking, Vector Search for retrieval and Feature Store for serving features.
+Vertex AI — renamed Gemini Enterprise Agent Platform on 2026-04-22 and by December 2026 documented as the Gemini platform — is where Google Cloud puts managed model access and managed model operations in one place. The API endpoint remains aiplatform.googleapis.com and cloud.google.com/vertex-ai redirects to the new product page. On the access side there is Gemini through the Vertex API and Model Garden, which lists first-party and third-party models with deployable or API-served variants. On the operations side there is custom training on managed containers and accelerators, a Model Registry, Endpoints for online prediction, batch prediction, Pipelines for orchestration, Experiments for tracking, Vector Search for retrieval and Feature Store for serving features.
 
 The unifying property is that all of it runs under a GCP project: the same IAM identity, the same VPC and Private Service Connect paths, the same audit logs, the same billing line, the same quota system. That integration — not any single capability — is the product.
 
@@ -156,11 +156,11 @@ Two decisions to make before the first deploy: whether the workload is interacti
 
 ## Resources
 
-- [Vertex AI documentation](https://cloud.google.com/vertex-ai/docs)
-- [Python SDK](https://cloud.google.com/python/docs/reference/aiplatform/latest)
-- [Model Garden](https://cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models)
-- [Pricing](https://cloud.google.com/vertex-ai/pricing)
-- [Vector Search](https://cloud.google.com/vertex-ai/docs/vector-search/overview)
+- [Gemini platform documentation](https://docs.cloud.google.com/gemini/platform)
+- [Python SDK](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest)
+- [Model Garden](https://docs.cloud.google.com/gemini/platform/models/model-garden)
+- [Pricing](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing)
+- [Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview)
 
 ## Buzz & Reception
 
@@ -168,4 +168,4 @@ Two decisions to make before the first deploy: whether the workload is interacti
 - The complaints are consistent: quota friction, abstraction weight and bills from endpoints nobody remembered to scale down.
 
 ---
-*Last reviewed: 2026-10-25 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

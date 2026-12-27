@@ -13,7 +13,7 @@ org_or_maintainer: "deezer"
 tags: [voice, pytorch]
 maturity: beta
 cost_model: open-source
-github_stars: 28561
+github_stars: 28588
 github_stars_last_30d: 84
 trending_score: 22
 last_commit: "2026-10-28"
@@ -41,9 +41,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 28477 stars, MIT license, Python primary language, last commit 2026-06-18, 9 GitHub topics including audio-processing, pretrained-models, tensorflow. The 2/4/5-stem configurations, mask-normalized U-Net, and waveform loss are from the README and paper; no audio was separated in this session."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (28,588 stars, last push 2026-10-28, MIT, Python); 2/4/5-stem configs, normalized U-Net masks and waveform loss match README and paper. Source-based check; no audio separated."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/deezer/spleeter", "date": "2026-09-28", "description": "28,477 stars and last commit 2026-06-18 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -108,4 +108,4 @@ The audio-decomposition entry in the Arsenal's foundation-model phase, upstream 
 - [Source separation paper on arXiv](https://arxiv.org/abs/1902.08652)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (28,477 stars, last commit 2026-06-18, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (28,588 stars, last commit 2026-10-28, license MIT, verified via GitHub on 2026-12-27)*

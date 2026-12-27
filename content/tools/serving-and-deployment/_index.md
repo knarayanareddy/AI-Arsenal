@@ -45,7 +45,7 @@ _No star-tracked entries yet._
 ### Browse All
 
 - [agentgateway](./agentgateway.md) — Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway
-- [Envoy AI Gateway](./ai-gateway.md) — Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally
+- [Agent Router (formerly Envoy AI Gateway)](./ai-gateway.md) — Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally
 - [Anyscale](./anyscale.md) — Managed platform from the creators of Ray for running distributed AI workloads — training, batch inference, and serving — on autoscaling Ray clusters
 - [Apache APISIX AI Gateway](./apache-apisix-ai-gateway.md) — Apache-2.0 API gateway with AI plugins for multi-provider proxying, token limits, prompt controls and observability
 - [AWS Bedrock](./aws-bedrock.md) — AWS managed service for accessing foundation models and building generative AI apps
@@ -70,7 +70,7 @@ _No star-tracked entries yet._
 - [Fireworks AI](./fireworks-ai.md) — A managed platform for fast inference and fine-tuning of open models
 - [Fly.io](./fly-io.md) — Application hosting platform with global machines and GPU options for AI services
 - [GMI Cloud](./gmi-cloud.md) — Dedicated NVIDIA GPU cloud with an OpenAI-compatible inference API for chat, vision, image, video and audio models
-- [Google Vertex AI](./google-vertex-ai.md) — Google Cloud's managed AI platform — Gemini and Model Garden endpoints, custom training, Model Registry, pipelines, Vector Search and batch prediction
+- [Google Vertex AI (Gemini Enterprise Agent Platform)](./google-vertex-ai.md) — Google Cloud's managed AI platform, now Gemini Enterprise Agent Platform: Gemini and Model Garden endpoints, training, pipelines and batch prediction
 - [GPUStack](./gpustack.md) — Cluster manager that pools NVIDIA, AMD and Ascend GPUs and serves models through vLLM or SGLang
 - [Hugging Face Inference Endpoints](./hf-inference-endpoints.md) — Managed Hugging Face service for deploying models as production inference endpoints
 - [Higress AI Gateway](./higress-ai-gateway.md) — Open-source Envoy-based AI gateway for LLM APIs, MCP servers and Kubernetes inference workloads
@@ -125,7 +125,7 @@ _No star-tracked entries yet._
 - [SkyPilot](./skypilot.md) — Run AI workloads on any cloud or Kubernetes with automatic cheapest-GPU selection, spot handling, and one YAML interface
 - [Text Embeddings Inference (TEI)](./text-embeddings-inference.md) — Hugging Face's Rust-based high-throughput inference server for embedding and reranker models
 - [ToolHive](./toolhive.md) — Enterprise-oriented platform for running, isolating, and managing Model Context Protocol servers
-- [NVIDIA Triton Inference Server](./triton-inference-server.md) — NVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles
+- [NVIDIA Dynamo-Triton (formerly Triton Inference Server)](./triton-inference-server.md) — NVIDIA's Dynamo-Triton server (formerly Triton Inference Server) for TensorRT, PyTorch, ONNX and vLLM, with dynamic batching and ensembles
 - [trnrt](./trnrt.md) — High-performance, open-source LLM inference engine optimized for AWS Trainium (Trn1/Trn2) chips, featuring NKI megakernels and long-context processing
 - [TrueFoundry MCP Gateway](./truefoundry-mcp-gateway.md) — Managed or self-hosted enterprise MCP gateway with IdP federation, per-server RBAC and audit logging
 - [Tyk AI Gateway](./tyk-ai-gateway.md) — Tyk AI Studio gateway with provider routing, token budgets, guardrails, MCP support and API-management controls
@@ -134,4 +134,4 @@ _No star-tracked entries yet._
 - [Vercel AI Gateway](./vercel-ai-gateway.md) — Vercel-managed gateway that gives apps and coding agents one API for many models with routing and observability
 - [vLLM Ascend Plugin](./vllm-ascend.md) — Community-maintained hardware plugin integrating Huawei Ascend NPU architectures into the vLLM serving framework via CANN and Ascend PyTorch
 - [vLLM](./vllm-tool.md) — A high-throughput and memory-efficient inference and serving engine for LLMs featuring PagedAttention and continuous batching
-- [XiuRouter](./xiurouter.md) — Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records
+- [XiuAI](./xiurouter.md) — Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records

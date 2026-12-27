@@ -29,7 +29,7 @@ integrates_with:
   - pytorch
   - litellm
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -46,18 +46,15 @@ avoid_when:
   - You cannot absorb repeated evaluation calls, because prompt optimisation issues many model calls per candidate and the token bill scales with the size of the search rather than with your traffic.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Star count (4,175), MIT license, and last push (2026-05-29) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (4,244 stars, MIT, last push 2026-11-01); adalflow.sylph.ai docs and PyPI page resolve. Feature claims from official docs; no hands-on run."
 verdict: watching
 verdict_rationale: Compelling 'optimize prompts like weights' approach with a clean component model; alpha-stage and overlaps DSPy on auto-optimization
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/SylphAI-Inc/AdalFlow
-    date: '2026-07-08'
-    description: 4,175 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "4,244 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview

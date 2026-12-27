@@ -13,10 +13,10 @@ org_or_maintainer: "NVIDIA"
 tags: [inference, pytorch, quantization]
 maturity: production
 cost_model: open-source
-github_stars: 13514
+github_stars: 13554
 github_stars_last_30d: 145
 trending_score: 27
-last_commit: "2026-12-11"
+last_commit: "2026-12-22"
 docs_url: "https://developer.nvidia.com/tensorrt"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [onnxruntime, openvino, sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (13369), Apache-2.0, last commit 2026-09-22, C++, and the topic list were API-verified. Build stages, fusion passes, optimisation profiles, precision modes, and the engine-plan portability constraint come from the official developer documentation. The missing-server-functionality and version-coupling notes reflect documented behaviour."
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 13,554 stars, Apache-2.0, last push 2026-12-22. Build stages, fusion passes, optimisation profiles, precision modes and engine-plan portability from official docs; source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/TensorRT", "date": "2026-09-28", "description": "13,369 stars and last commit 2026-09-22 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/TensorRT", "date": "2026-09-28", "description": "13,554 stars and last commit 2026-12-22 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -123,4 +123,4 @@ This is the vendor-optimised inference entry in content/projects/inference-engin
 - [TensorRT-LLM GitHub repository](https://github.com/NVIDIA/TensorRT-LLM)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (13,369 stars, last commit 2026-09-22, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (13,554 stars, last commit 2026-12-22, license Apache-2.0, verified via GitHub API on 2026-12-27)*

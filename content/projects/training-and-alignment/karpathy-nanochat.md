@@ -13,7 +13,7 @@ org_or_maintainer: "karpathy"
 tags: [llm, pytorch, fine-tuning]
 maturity: alpha
 cost_model: open-source
-github_stars: 61281
+github_stars: 61586
 github_stars_last_30d: 2978
 trending_score: 55
 last_commit: "2026-09-07"
@@ -24,7 +24,7 @@ paper_id: null
 phase: training-and-alignment
 domain: [language, reasoning]
 relation_to_stack: [study-and-reference, fork-and-adapt]
-health_signals: [actively-maintained, community-driven]
+health_signals: [community-driven]
 ecosystem_role:
   - "The smallest honest chat-model recipe — pretrain, midtrain, and SFT a full pipeline on one GPU — used as the reference for what a modern small-model stack actually requires."
 best_for:
@@ -41,12 +41,12 @@ alternatives: [huggingface-transformers, hiyouga-llamafactory]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 58303 stars, MIT license, Python primary language, last commit 2026-09-07, empty topics list, no homepage field. Stage names and the speedrun script are read from the repository README and script list; the hundred-dollar cost and quality claims are the author's own and were not reproduced."
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 61,586 stars, last push 2026-09-07, MIT. Stage names and speedrun script read from the README; the hundred-dollar cost and quality claims are the author's own and were not reproduced. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/karpathy/nanochat", "date": "2026-09-28", "description": "58,303 stars and last commit 2026-09-07 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/karpathy/nanochat", "date": "2026-12-27", "description": "61,586 stars and last commit 2026-09-07 on GitHub as of 2026-12-27 (GitHub)"}]
 featured: false
 status: active
 ---
@@ -109,4 +109,4 @@ The study-and-reference anchor of content/projects/training-and-alignment/, pair
 - [nanoGPT, the pretraining-only predecessor](https://github.com/karpathy/nanoGPT)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (58,303 stars, last commit 2026-09-07, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (61,586 stars, last commit 2026-09-07, license MIT, verified via GitHub on 2026-12-27)*

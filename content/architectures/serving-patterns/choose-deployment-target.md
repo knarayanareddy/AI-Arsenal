@@ -97,7 +97,7 @@ decision_tree: |
       Throughput -->|"No, prototype-scale"| Managed["Hugging Face Inference Endpoints or Replicate"]
 
 confidence: "emerging-consensus"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Simple App Hosting (Railway, Fly.io, FastAPI on a basic host)"
@@ -144,7 +144,7 @@ common_mistakes:
   - "Ignoring cold-start latency in serverless deployments until it surfaces as a user-facing problem — cold starts are a real, measurable, and often addressable (via warm pools) cost that should be evaluated against your latency budget at design time, not discovered in production."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -203,4 +203,4 @@ This decision is directly downstream of [Choosing a Model](../model-selection/ch
 - [Google Vertex AI](../../tools/serving-and-deployment/google-vertex-ai.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

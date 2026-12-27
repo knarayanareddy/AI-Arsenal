@@ -13,7 +13,7 @@ org_or_maintainer: "nmslib"
 tags: [embeddings, rag]
 maturity: production
 cost_model: open-source
-github_stars: 5379
+github_stars: 5384
 github_stars_last_30d: 45
 trending_score: 19
 last_commit: "2026-09-15"
@@ -41,9 +41,9 @@ alternatives: [milvus, pgvector, qdrant, weaviate]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (5334), Apache-2.0 license, last commit 2026-09-15, and primary language C++ were read from the GitHub API; the topics array is empty upstream and there is no separate docs site. The HNSW algorithm, the M and efConstruction and efSearch parameters, similarity spaces, and deletion marking come from the official README; no index was built or benchmarked here."
+enrichment_notes: "Refreshed 2026-12-27: nmslib/hnswlib verified on GitHub (5,384 stars, last push 2026-09-15, Apache-2.0); stars, last_commit and footer updated. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/nmslib/hnswlib", "date": "2026-09-28", "description": "5,334 stars and last commit 2026-09-15 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -129,4 +129,4 @@ This is a data-and-retrieval phase entry in the vector-databases subcategory, an
 - [Qdrant documentation on HNSW tuning, as a comparison point](https://qdrant.tech/documentation/concepts/indexing/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (5,334 stars, last commit 2026-09-15, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (5,384 stars, last commit 2026-09-15, license Apache-2.0, verified via GitHub API on 2026-12-27)*

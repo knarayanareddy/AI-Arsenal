@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [orchestration, community-favorite, kubernetes]
 maturity: beta
 cost_model: open-source
-github_stars: 11912
+github_stars: 11962
 github_stars_last_30d: 582
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://cobusgreyling.github.io/loop-engineering/"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics and issue count came from the GitHub API. Pattern list, cadence and autonomy table, cost tiers, CLI commands and week-one report-only default are read from the official README and docs; no loop was executed."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (11,962 stars, MIT, last push 2026-12-26); pattern list, autonomy levels, cost tiers and CLI commands read from README/docs; no loop executed."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

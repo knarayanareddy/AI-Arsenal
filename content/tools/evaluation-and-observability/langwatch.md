@@ -8,7 +8,7 @@ job:
 description: Open-source LLM observability and evaluation platform — OpenTelemetry-based tracing plus online/offline evals and datasets, self-hostable or cloud
 url: https://langwatch.ai
 cost_model: open-source
-pricing_detail: Open source (Apache-2.0), self-hostable; managed cloud with free tier and paid plans
+pricing_detail: Open source (Apache-2.0), self-hostable; managed cloud has a free Developer plan and paid plans from €29/month
 tags:
   - observability
   - tracing
@@ -18,7 +18,7 @@ stack:
   - python
   - typescript
 free_tier: true
-free_tier_limits: Self-host for free; managed cloud has a free tier with paid plans above it
+free_tier_limits: Self-host for free; managed cloud Developer plan is free, paid plans from €29/month
 self_hostable: true
 open_source: true
 source_url: https://github.com/langwatch/langwatch
@@ -31,7 +31,7 @@ alternatives:
   - ragas
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -46,7 +46,7 @@ avoid_when:
   - You want a mature, deeply-integrated managed product and are willing to pay for it — a more established SaaS may have broader integrations today
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: langwatch/langwatch verified ~3.3k stars, Apache-2.0, last push 2026-07-08 via GitHub API. OpenTelemetry-based, self-hostable. Beta maturity — feature set and APIs still evolving; evaluate the eval metrics against your needs.
+enrichment_notes: "Refreshed 2026-12-27: langwatch/langwatch verified (5,108 stars, Apache-2.0, last push 2026-12-27) via ungh.cc and GitHub; langwatch.ai and docs resolve; cloud Developer plan is free, paid from €29/month. Source-based check; no hands-on run."
 verdict: solid-choice
 verdict_rationale: A credible open, self-hostable alternative that unifies OTel-based tracing with online/offline evals; less battle-tested than incumbent SaaS but avoids lock-in
 status: active
@@ -116,4 +116,4 @@ pip install langwatch
 
 ## Buzz & Reception
 
-LangWatch sits at ~3.3k GitHub stars with active daily development (GitHub API, 2026-07-08), reflecting demand for an open, OpenTelemetry-native alternative to closed LLM-observability platforms.
+LangWatch sits at ~5.1k GitHub stars with active daily development (last push 2026-12-27, GitHub API checked 2026-12-27), reflecting demand for an open, OpenTelemetry-native alternative to closed LLM-observability platforms.

@@ -24,7 +24,7 @@ featured: false
 github_stars_last_30d: 1763
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: semantic-router
@@ -43,8 +43,8 @@ tags:
   - observability
 maturity: beta
 cost_model: open-source
-github_stars: 6695
-last_commit: '2026-12-12'
+github_stars: 6944
+last_commit: '2026-12-26'
 docs_url: https://github.com/vllm-project/semantic-router
 phase: inference-engine
 domain:
@@ -63,7 +63,7 @@ best_for:
 avoid_if:
   - You serve a single model, where routing adds complexity without benefit
   - You cannot tolerate occasional misrouting of borderline queries
-enrichment_notes: Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. A vLLM-project component; routing accuracy depends on the classifier and configuration.
+enrichment_notes: "Refreshed 2026-12-27: repo verified under vllm-project; 6,944 stars, Apache-2.0, last push 2026-12-26. Routing accuracy depends on the classifier and configuration; source-based check; no hands-on run."
 ---
 
 ## Overview

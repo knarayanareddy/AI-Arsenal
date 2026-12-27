@@ -7,7 +7,7 @@ job:
 description: AI-native platform for generating dashboards, reports, and insights from natural-language queries
 url: https://basedash.com
 cost_model: paid
-pricing_detail: Paid plans
+pricing_detail: "Startup from $1,000/month plus AI usage (up to 25 users), 14-day free trial; Enterprise custom"
 tags:
   - structured-output
 maturity: production
@@ -15,15 +15,15 @@ stack:
   - typescript
 free_tier: false
 free_tier_limits: null
-self_hostable: false
+self_hostable: true
 open_source: false
 source_url: null
-docs_url: null
+docs_url: "https://docs.basedash.com"
 github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -34,13 +34,10 @@ best_when:
   - Non-technical stakeholders need to explore data without writing SQL
 avoid_when:
   - You need governed, auditable BI with strict data-access controls (evaluate against established BI tools)
-  - You need an open-source or self-hostable dashboarding tool
+  - You need an open-source dashboarding tool — Basedash is closed source and self-hosting is Enterprise-only
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source product sourced from a curated newsletter; not independently verified.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: basedash.com and pricing checked (Startup $1,000/month + AI usage, 14-day free trial; Enterprise custom, self-hosting available); docs.basedash.com live. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Commercial BI alternative; compare against open-source Metabase and Superset
 status: active
@@ -114,4 +111,4 @@ The integration happens in the developer's loop rather than at runtime, through 
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer; site, pricing and docs verified live._

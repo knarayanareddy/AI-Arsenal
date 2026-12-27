@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 2211
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: liteparse
@@ -41,8 +41,8 @@ tags:
   - rag
 maturity: beta
 cost_model: open-source
-github_stars: 13706
-last_commit: '2026-12-12'
+github_stars: 13798
+last_commit: '2026-12-26'
 docs_url: https://developers.llamaindex.ai/liteparse/
 phase: data-and-retrieval
 domain:
@@ -62,10 +62,7 @@ best_for:
 avoid_if:
   - You need the most accurate extraction on highly complex scanned layouts, where heavier vision models may do better
   - You need a mature, long-stable API, since the project is young and evolving
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-11 activity verified via the GitHub API on 2026-07-12. Young project; the hosted LlamaParse is the managed counterpart.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: run-llama/liteparse verified on GitHub (13,798 stars, last push 2026-12-26, Apache-2.0); stars and last_commit updated; docs URL resolves. Source-based check; no hands-on run."
 ---
 
 ## Overview

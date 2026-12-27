@@ -4,10 +4,10 @@ name: Composio
 type: tool
 job:
   - orchestration
-description: Hosted tool layer supplying agents with pre-authenticated OAuth sessions for more than a thousand apps
+description: Hosted tool layer supplying agents with pre-authenticated OAuth sessions for 2,500+ apps and toolkits
 url: https://composio.dev
 cost_model: freemium
-pricing_detail: Free tier; usage-based paid plans for higher tool-call volumes and enterprise auth
+pricing_detail: "Free for up to 3 members (5 connections, 25 skills); Standard $18/seat/month with 10,000 tool calls and $18 credits per seat; Enterprise custom"
 tags:
   - tool-use
   - security
@@ -16,7 +16,7 @@ stack:
   - python
   - typescript
 free_tier: true
-free_tier_limits: Free tier with monthly tool-call quota
+free_tier_limits: "Free: up to 3 members, 5 shared connections and 25 skills; Standard adds 10,000 tool calls and $18 credits per seat each month"
 self_hostable: false
 open_source: true
 source_url: https://github.com/ComposioHQ/composio
@@ -29,7 +29,7 @@ integrates_with:
   - crewai
   - openai-agents-sdk
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -46,15 +46,15 @@ avoid_when:
   - You need long-lived unattended credentials for a single tenant, because the whole design centres on per-user interactive session creation with a COMPOSIO_API_KEY behind it.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (29,134), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: ComposioHQ/composio 31,767 stars, MIT, last push 2026-12-26 via GitHub. Pricing page confirms Free up to 3 members; Standard $18/seat/month with 10,000 tool calls plus $18 credits per seat. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Strongest managed tool-catalog play for agents; the category (vs raw MCP servers) is still shaking out
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/ComposioHQ/composio
-    date: '2026-07-08'
-    description: 29,134 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 31,767 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -63,12 +63,12 @@ Composio is an integration service that hands an agent a working session against
 
 ## Why It's in the Arsenal
 
-The recurring engineering decision is who owns OAuth for your end users. Doing it yourself means storing refresh tokens, handling token rotation, writing per-provider consent screens and dealing with each app's scope quirks — a cost that scales with the number of integrations, not the number of users. Composio moves that to a service where the session id is the only piece of state your application keeps. The second decision is context budget: exposing 1,000 tools as function schemas would swamp most models, so the meta-tool pattern trades a little latency for a tiny prompt.
+The recurring engineering decision is who owns OAuth for your end users. Doing it yourself means storing refresh tokens, handling token rotation, writing per-provider consent screens and dealing with each app's scope quirks — a cost that scales with the number of integrations, not the number of users. Composio moves that to a service where the session id is the only piece of state your application keeps, and its 2,500+ toolkits cover far more apps than a hand-built connector set. The second decision is context budget: exposing 2,500+ toolkits as function schemas would swamp most models, so the meta-tool pattern trades a little latency for a tiny prompt.
 
 ## Key Features
 
 - Per-user session isolation is the primitive, so multi-tenant products do not have to invent a credential store.
-- Runtime tool discovery via meta tools keeps context small even with 1000+ integrations available.
+- Runtime tool discovery via meta tools keeps context small even with 2,500+ toolkits available.
 - Provider adapters for the major agent SDKs mean the framework is a swap rather than a rewrite.
 - MIT-licensed SDK with a CLI, so integration work can be scripted and tested outside the app.
 

@@ -17,7 +17,7 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 7825
+github_stars: 7821
 github_stars_last_30d: 0
 trending_score: 15
 last_commit: '2024-11-27'
@@ -58,9 +58,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: '01.AI shows no maintainer activity on 01-ai/Yi since 2024-11-27, so the family is frozen; newer work moved to other 01.AI projects. Re-checked 2026-10-24 against the GitHub API: 7,834 stars, last push 2024-11-27, no archived flag.'
+enrichment_notes: "Refreshed 2026-12-27: repo 01-ai/Yi verified (7,821 stars, last push 2024-11-27, Apache-2.0); family remains frozen upstream. Source-based check; no hands-on run."
 added_date: '2026-06-13'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

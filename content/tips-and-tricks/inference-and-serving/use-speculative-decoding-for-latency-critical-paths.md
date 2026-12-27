@@ -28,8 +28,9 @@ related_tips:
   - benchmark-with-real-context-lengths
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: Re-read; implements leviathan-2022-speculative-decoding (entry exists, reviewed 2026-07-01); 2-3x speedup framing remains hedged and workload-dependent; no external source URL. Source-based check; no hands-on run."
 ---
 
 ## What & Why

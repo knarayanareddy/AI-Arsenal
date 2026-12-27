@@ -33,9 +33,10 @@ tags:
   - reasoning
   - llm
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record 2303.17651 matches title, authors and year; Resources links checked; Papers With Code link replaced with Hugging Face Papers. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -82,5 +83,5 @@ This paper builds on `wei-2022-chain-of-thought` (this phase folder) in the gene
 - [Paper (PDF)](https://arxiv.org/pdf/2303.17651)
 - [arXiv](https://arxiv.org/abs/2303.17651)
 - [Venue Proceedings](https://papers.nips.cc/paper_files/paper/2023)
-- [Papers With Code](https://paperswithcode.com/paper/self-refine-iterative-refinement-with-self)
+- [Hugging Face Papers](https://huggingface.co/papers/2303.17651)
 - [Key Reproduction / Analysis](https://arxiv.org/pdf/2310.01798) — Huang et al.'s "Large Language Models Cannot Self-Correct Reasoning Yet," the direct, credible methodological challenge to this paper's claims, specifically identifying weak initial-response prompting as a confound in the original results

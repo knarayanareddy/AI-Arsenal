@@ -13,10 +13,10 @@ org_or_maintainer: "feast-dev"
 tags: [data]
 maturity: production
 cost_model: open-source
-github_stars: 7393
+github_stars: 7415
 github_stars_last_30d: 82
 trending_score: 22
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://docs.feast.dev"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [chroma, milvus, qdrant, redis-memory]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (7311), Apache-2.0 license, last commit 2026-09-28, primary language Python, and all ten GitHub topics including feature-store were read from the API. Feature views, on-demand transforms, TTL, materialization, and the supported store list come from the official docs; no store was provisioned and no materialization job was run."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 7,415 stars, last commit 2026-12-26, Apache-2.0; docs site live. Feature views, TTL and store claims match official docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/feast-dev/feast", "date": "2026-09-28", "description": "7,311 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/feast-dev/feast", "date": "2026-12-27", "description": "7,415 stars and last commit 2026-12-26 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -119,4 +119,4 @@ This entry sits in the data-and-retrieval phase alongside vector stores such as 
 - [Feast concept guide on feature stores](https://docs.feast.dev/getting-started/concepts/feature-view)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (7,311 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (7,415 stars, last commit 2026-12-26, license Apache-2.0, verified via GitHub API on 2026-12-27)*

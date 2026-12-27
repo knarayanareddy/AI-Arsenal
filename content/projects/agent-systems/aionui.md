@@ -12,7 +12,7 @@ primary_language: TypeScript
 tags: [agents, community-favorite]
 maturity: beta
 cost_model: open-source
-github_stars: 34825
+github_stars: 35042
 github_stars_last_30d: 1640
 trending_score: 55
 last_commit: "2026-11-05"
@@ -38,9 +38,9 @@ alternatives: [hermes-agent, openclaw, codewhale, cowagent]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (Apache-2.0), last commit, primary language, topics and open-issue count came from the GitHub API. Feature claims (Morph PPT, OfficeCLI, agent auto-detection, mobile bridges, cron) are read from the official README and repo layout; installation was not performed here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 35,042 stars, last push 2026-11-05, Apache-2.0, TypeScript. Feature claims (Morph PPT, OfficeCLI, agent auto-detection, mobile bridges, cron) unchanged in README. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -91,7 +91,7 @@ Launch the app, add an API key or let it detect your installed CLI agents, and t
 
 ## Limitations
 
-The project is young and moving: it was created in August 2025 and carries a very high open-issue count for a 33k-star repo, so expect breakage in agent detection and bridge behaviour between releases. It is a GUI application first, so headless or server-only deployments are awkward even though cron is supported. Desktop output quality is bounded by whatever models your API key buys; there is no bundled local inference path. Development requires maintaining two repositories in lockstep, which raises the cost of forking. The README also foregrounds a Kimi subscription partnership, so the recommended path carries a vendor flavour worth weighing against your own provider list.
+The project is young and moving: it was created in August 2025 and carries a very high open-issue count for a 35k-star repo, so expect breakage in agent detection and bridge behaviour between releases. It is a GUI application first, so headless or server-only deployments are awkward even though cron is supported. Desktop output quality is bounded by whatever models your API key buys; there is no bundled local inference path. Development requires maintaining two repositories in lockstep, which raises the cost of forking. The README also foregrounds a Kimi subscription partnership, so the recommended path carries a vendor flavour worth weighing against your own provider list.
 
 ## Relation to the Arsenal
 

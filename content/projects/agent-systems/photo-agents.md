@@ -12,7 +12,7 @@ primary_language: Python
 tags: [memory, tool-use, research, pytorch]
 maturity: beta
 cost_model: open-source
-github_stars: 626
+github_stars: 624
 github_stars_last_30d: 0
 trending_score: 14
 last_commit: "2026-07-03"
@@ -38,9 +38,9 @@ alternatives: [browser-harness, astrbot, autogen, cowagent]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (MIT), last commit, primary language, topics and issue count came from the GitHub API. Install commands, memory layers, client list, on-disk state table, credential flow and the beta status note are read from the official README; the package was not installed or run."
+enrichment_notes: "Refreshed 2026-12-27: repo, MIT licence and README claims checked via GitHub; stars 624, last push 2026-07-03. Source-based check; package not installed or run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -93,7 +93,7 @@ Provide the key via PHOTOAGENTS_API_KEY, ~/.photoagents/config.json, or the firs
 
 ## Limitations
 
-The remote-validated API key gate is the most consequential design choice and the least conventional: the runtime refuses to start without it, which rules out air-gapped and unattended deployment and means the licence check is a network dependency at every launch. Beta status with pre-1.0 API volatility means integration work will need revisiting. Self-authored skills and reflection are powerful and hard to constrain; the agent deciding what to remember and what to promote needs supervision. Memory growth on disk is unbounded in practice with session archiving, and the vector index adds a component to keep consistent. A single open issue on a 674-star repository suggests either excellent hygiene or a very small user base.
+The remote-validated API key gate is the most consequential design choice and the least conventional: the runtime refuses to start without it, which rules out air-gapped and unattended deployment and means the licence check is a network dependency at every launch. Beta status with pre-1.0 API volatility means integration work will need revisiting. Self-authored skills and reflection are powerful and hard to constrain; the agent deciding what to remember and what to promote needs supervision. Memory growth on disk is unbounded in practice with session archiving, and the vector index adds a component to keep consistent. A single open issue on a 624-star repository suggests either excellent hygiene or a very small user base.
 
 ## Relation to the Arsenal
 

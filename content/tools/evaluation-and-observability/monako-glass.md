@@ -5,10 +5,10 @@ type: tool
 job:
   - monitoring
   - evaluation
-description: Visualize and understand AI model outputs with dynamic Pulse Rings and overlays
+description: "AI-output visualization tool with dynamic Pulse Rings (unverified; monako.ai now sells Monako Glass Linux smart glasses)"
 url: https://monako.ai/
 cost_model: paid
-pricing_detail: Paid plans
+pricing_detail: Paid plans previously listed; the domain now sells Monako Glass hardware ($399 early-backer price; reservations closed as of 2026-12-27)
 tags:
   - monitoring
   - evaluation
@@ -25,7 +25,7 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -39,13 +39,10 @@ avoid_when:
   - You need an open-source or self-hostable observability tool
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source product sourced from a curated newsletter; not independently verified.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
-verdict: watching
-verdict_rationale: Visualization tooling; useful for debugging eval failures
-status: active
+enrichment_notes: "Refreshed 2026-12-27: monako.ai now sells Monako Glass Linux smart glasses (Qualcomm AR1, first batch targeted Q1 2027, reservations closed); no trace of the 'Pulse Rings' AI-output visualization product could be found. Treat as deprecated; original claims unverified. Source-based check; no hands-on run."
+verdict: deprecated
+verdict_rationale: The described Pulse Rings output-visualization tool could not be verified; monako.ai now sells Monako Glass smart glasses
+status: deprecated
 buzz_sources:
   - source: newsletter
     url: https://toolradar.com/featured/techpresso
@@ -55,11 +52,11 @@ buzz_sources:
 
 ## Overview
 
-A closed-source tool for visually inspecting and understanding model output patterns through dynamic overlays, aimed at qualitative debugging rather than automated metric scoring.
+This entry originally described a closed-source tool for visually inspecting model output patterns through dynamic "Pulse Rings" overlays, sourced from a newsletter listing. On 2026-12-27 monako.ai sells Monako Glass, a Linux-based smart-glasses computer that runs coding agents; no trace of the Pulse Rings visualization product was found. Treat the entry as deprecated and unverified.
 
 ## Why It's in the Arsenal
 
-The entry exists because Monako Glass is a visualize and understand AI model outputs with dynamic Pulse Rings and overlays. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than evidence of uniqueness. It is marked beta, so pin the interface rather than tracking it.
+The original listing positioned Monako Glass as a visualization layer for AI model outputs; that product could not be confirmed on the live site in December 2026. The entry is kept for provenance only and marked deprecated.
 
 ## Key Features
 
@@ -94,6 +91,8 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ## Limitations / When NOT to Use
 
+- The described visualization product could not be verified; the domain now belongs to Monako Glass smart glasses.
+- Do not adopt this entry without confirming the product still exists.
 - Depending on Monako Glass means depending on someone else's availability and pricing, and the exit cost rises with how deeply it is wired into your call sites.
 - Monako Glass's billing makes your workload an input: retries, verbose prompts and agent loops multiply spend quietly, so the metering point decides which optimisations are worth building.
 - Monako Glass is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.
@@ -115,4 +114,4 @@ The flow is request to span to aggregate: spans are written asynchronously, so a
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer_

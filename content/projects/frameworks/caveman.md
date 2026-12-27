@@ -7,15 +7,15 @@ category: llms
 subcategory: frameworks
 description: A prompt-shrinking skill and proxy that rewrites agent output into clipped caveman grammar to cut billed tokens
 github_url: "https://github.com/JuliusBrussee/caveman"
-license: NOASSERTION
+license: "Apache-2.0"
 primary_language: Go
 tags: [efficiency, structured-output, routing, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 126368
+github_stars: 128901
 github_stars_last_30d: 18203
 trending_score: 55
-last_commit: "2026-12-08"
+last_commit: "2026-12-23"
 docs_url: "https://docs.caveman.so/caveman/quickstart"
 demo_url: null
 phase: framework
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 108165, NOASSERTION license, Go, last commit 2026-09-28, topics, homepage. From README: npx install, 65% claim, 30+ agents, 10 wraps, MIT+BSL, 69-token example, Adobe and JetBrains citations. Those third-party benchmarks were not reproduced."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (128,901 stars, last push 2026-12-23); LICENSE file is Apache-2.0, so earlier MIT-plus-BSL wording was removed. Docs and README claims checked; third-party benchmarks not reproduced. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -50,7 +50,7 @@ status: active
 
 ## Overview
 
-Caveman ships two halves. The first is a skill, installable with npx skills add JuliusBrussee/caveman -g, that instructs the agent to drop articles, auxiliaries, and inflections. The second is a proxy middleware published on npm as @caveman-ai/middleware and on PyPI as caveman-middleware, which sits between your agent host and the model endpoint and rewrites output in transit so you do not have to change prompts. Ten agents are wrapped natively and the README claims compatibility with more than thirty. The license is described as MIT plus BSL. The interesting part is the evidence: an Adobe Research paper cites caveman-style output cutting cost by 1.4x to 2.4x and up to 3x, and JetBrains tested it on 86 real coding tasks reporting no measurable quality cost.
+Caveman ships two halves. The first is a skill, installable with npx skills add JuliusBrussee/caveman -g, that instructs the agent to drop articles, auxiliaries, and inflections. The second is a proxy middleware published on npm as @caveman-ai/middleware and on PyPI as caveman-middleware, which sits between your agent host and the model endpoint and rewrites output in transit so you do not have to change prompts. Ten agents are wrapped natively and the README claims compatibility with more than thirty. The repository is Apache-2.0 licensed. The interesting part is the evidence: an Adobe Research paper cites caveman-style output cutting cost by 1.4x to 2.4x and up to 3x, and JetBrains tested it on 86 real coding tasks reporting no measurable quality cost.
 
 ## Why it's in the Arsenal
 
@@ -93,7 +93,7 @@ Point your agent host at the middleware, then measure billed tokens before and a
 
 ## Limitations
 
-Terseness is lossy by construction. Nuance, hedging, and explicit caveats - precisely the things you want in a security review, a root-cause explanation, or a risk statement - are the first things a compressed register drops. The headline savings come from self-reported benchmarks and one cited paper; the README itself is careful to frame the number as a per-task ceiling rather than an average, which is a warning worth reading. The MIT plus BSL licensing is unusual for a middleware package and deserves a legal read before commercial deployment. It also does nothing about input token cost, which is often the larger half of an agent's bill.
+Terseness is lossy by construction. Nuance, hedging, and explicit caveats - precisely the things you want in a security review, a root-cause explanation, or a risk statement - are the first things a compressed register drops. The headline savings come from self-reported benchmarks and one cited paper; the README itself is careful to frame the number as a per-task ceiling rather than an average, which is a warning worth reading. The README mixes released features with pre-release notes (for example, the blocks feature is marked pre-release), so pin a version before depending on it. It also does nothing about input token cost, which is often the larger half of an agent's bill.
 
 ## Relation to the Arsenal
 

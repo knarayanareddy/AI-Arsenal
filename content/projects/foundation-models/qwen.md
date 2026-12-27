@@ -13,7 +13,7 @@ org_or_maintainer: "Alibaba Qwen team"
 tags: [llm, inference, reasoning, code-gen, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 4549
+github_stars: 4569
 github_stars_last_30d: 225
 trending_score: 33
 last_commit: "2026-08-17"
@@ -40,16 +40,16 @@ best_for:
 avoid_if:
   - Your jurisdiction or procurement rules exclude Chinese-origin models regardless of licence, which is a policy question no benchmark resolves
   - "You want a stable checkpoint to fine-tune once and forget: Alibaba ships a new generation roughly every two months and each one resets the tokenizer's special tokens, chat template and reasoning controls"
-  - You need a licence you can pin to a specific artefact long-term — the GitHub repos carry no licence file and the terms live on each model card, so confirm per checkpoint rather than per family
+  - You need a licence you can pin to a specific artefact long-term — the Qwen3.8 repository now carries an Apache-2.0 LICENSE file (verified 2026-12-27), but terms still live on each model card and have varied across generations, so confirm per checkpoint rather than per family
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: [qwen-2-5, qwen3-vl, qwen3-omni, deepseek-v3-r1, kimi-k2]
 integrates_with: [vllm, sglang, llama-cpp, transformers]
 corresponding_tool_entry: null
 enrichment_status: verified
-enrichment_notes: "Verified 2026-10-25: QwenLM/Qwen3.8 repo (4,324 stars, 68 open issues, last push 2026-08-17); HF API for Qwen/Qwen3.8-27B shows license apache-2.0, 7.76M downloads, architecture Qwen3_5ForConditionalGeneration; README release timeline and model cards supply sizes, context length and benchmark numbers. Replaces the earlier entry that tracked the retired Qwen1 generation."
+enrichment_notes: "Refreshed 2026-12-27: repo QwenLM/Qwen3.8 verified (4,569 stars, last push 2026-08-17) and LICENSE file is Apache-2.0; docs, demo, blog and model-card links checked. Earlier claim that the repo has no licence file corrected. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -144,7 +144,7 @@ The 27B dense model fits one 80GB accelerator at BF16 with limited context, or c
 - **Fast cadence breaks things.** Special tokens, chat template variables and reasoning controls changed between 3.5, 3.6 and 3.8; prompt code written against one generation will misbehave on the next, often by silently dropping thinking blocks.
 - **Benchmark table needs reading.** Several rows (QwenSWEBench, CoWorkBench, JobBench) are in-house benchmarks from the same organisation that ships the model; only the third-party rows should carry weight in a decision.
 - **MoE checkpoints are a cluster purchase.** 2.4T parameters with 95B active is not a two-GPU deployment; the interesting sizes for most teams are the 27B dense and the 35B-A3B, and the flagship's numbers do not transfer down.
-- **Licence is per-artefact.** The GitHub repositories have no licence file; terms live on each model card and have varied across Qwen generations, so a compliance review has to read the card for the exact checkpoint.
+- **Licence is per-artefact.** The Qwen3.8 repository now includes an Apache-2.0 LICENSE file (verified 2026-12-27), but terms live on each model card and have varied across Qwen generations, so a compliance review has to read the card for the exact checkpoint.
 - **Provenance is a real procurement constraint.** Several jurisdictions and regulated sectors exclude Chinese-origin weights outright; that is a policy decision made before any technical comparison starts.
 - **Vision quality is benchmark-shaped.** OSWorld and chart benchmarks improve faster than the long tail of scanned, rotated or low-resolution documents that production actually contains.
 

@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 226
 trending_score: 33
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: lightllm
@@ -40,8 +40,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 4386
-last_commit: '2026-12-12'
+github_stars: 4397
+last_commit: "2026-12-26"
 docs_url: https://github.com/ModelTC/LightLLM
 phase: inference-engine
 domain:
@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - You want the most mature, widely deployed server with the largest community, where vLLM leads
   - You need turnkey enterprise support rather than a community framework
-enrichment_notes: Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. Performance depends on model and hardware; compare against vLLM/SGLang for your workload.
+enrichment_notes: "Refreshed 2026-12-27: ModelTC/LightLLM verified via ungh.cc and GitHub (4,397 stars, last push 2026-12-26, Apache-2.0); repo resolves. Source-based check; no hands-on run."
 ---
 
 ## Overview

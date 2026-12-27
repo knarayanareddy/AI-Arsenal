@@ -13,10 +13,10 @@ org_or_maintainer: "Comfy-Org"
 tags: [vision, graphs, tool-use, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 151046
+github_stars: 153210
 github_stars_last_30d: 15732
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://docs.comfy.org"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [invoke-ai-invokeai, lllyasviel-fooocus]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 135314 stars, GPL-3.0 license, Python primary language, last commit 2026-09-28, 6 GitHub topics, homepage comfy.org. Claims about the API prompt format, memory flags, optional SageAttention and torch.compile paths, and node registration come from the official README and docs, not hands-on execution."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (153,210 stars, last push 2026-12-27, GPL-3.0, Python); docs and node registry resolve. Claims from README/docs, not hands-on. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/Comfy-Org/ComfyUI", "date": "2026-09-28", "description": "135,314 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -109,4 +109,4 @@ The generation-side counterpart to the model-definition layer in this frameworks
 - [Custom node registry](https://registry.comfy.org)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (135,314 stars, last commit 2026-09-28, license GPL-3.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (153,210 stars, last commit 2026-12-27, license GPL-3.0, verified via GitHub on 2026-12-27)*

@@ -12,7 +12,7 @@ primary_language: Python
 tags: [agents, orchestration, stateful]
 maturity: alpha
 cost_model: open-source
-github_stars: 11218
+github_stars: 11248
 github_stars_last_30d: 137
 trending_score: 26
 last_commit: "2026-12-11"
@@ -38,9 +38,9 @@ alternatives: [ecc]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (Apache-2.0), last commit, primary language, topics, open-issue count and creation date came from the GitHub API. Colony model, clone-based workers, ledger, park/resume, cost enforcement and provider list are read from the official README; the runtime was not installed."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (11,248 stars, Apache-2.0, last push 2026-12-11). Colony model, clone-based workers, ledger, park/resume, cost enforcement and provider list read from the official README; runtime not installed."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

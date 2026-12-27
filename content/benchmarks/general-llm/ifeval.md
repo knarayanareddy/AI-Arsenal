@@ -22,10 +22,10 @@ protocol:
 leaderboards:
   - name: "Open LLM Leaderboard – IFEval"
     url: "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "IFEval Community Leaderboard"
     url: "https://huggingface.co/spaces/Krisseck/IFEval-Leaderboard"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Only tests verifiable instructions (formatting, keyword counts, JSON structure) – does not measure whether the model follows open-ended stylistic / semantic instructions"
   - "Strict accuracy is harsh – a single missed constraint fails the entire prompt"
@@ -36,12 +36,13 @@ recommended_usage:
   - "Report both prompt-level and instruction-level strict accuracy"
   - "Pair with a human-preference or task-success benchmark – IFEval measures format adherence, not output quality"
   - "Run 0-shot with the default prompt template from the official harness for comparable numbers"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: ["mmlu-pro"]
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: checked HF google/IFEval dataset, Open LLM Leaderboard, IFEval community Space, and arXiv:2311.07911 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags: [evaluation, structured-output, llm]
 ---
 

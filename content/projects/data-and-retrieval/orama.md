@@ -24,7 +24,7 @@ featured: false
 github_stars_last_30d: 160
 trending_score: 28
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: orama
@@ -34,7 +34,7 @@ category: rag
 subcategory: vector-databases
 description: A tiny TypeScript search engine and RAG pipeline that runs full-text, vector, and hybrid search in the browser, on the server
 github_url: https://github.com/oramasearch/orama
-license: NOASSERTION
+license: Apache-2.0
 primary_language: TypeScript
 tags:
   - rag
@@ -43,7 +43,7 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 10635
+github_stars: 10639
 last_commit: '2026-10-18'
 docs_url: https://docs.orama.com/
 phase: data-and-retrieval
@@ -63,7 +63,7 @@ best_for:
 avoid_if:
   - You have very large corpora needing a scalable distributed backend, where a server-side engine fits better
   - You need managed persistence and sharding rather than an in-memory index built at runtime
-enrichment_notes: Repository and 2026-07-03 activity verified via the GitHub API on 2026-07-12; license metadata is NOASSERTION, so review terms. Best for bounded, client-side datasets.
+enrichment_notes: "Refreshed 2026-12-27: oramasearch/orama verified on GitHub (10,639 stars, last push 2026-10-18). LICENSE.md is Apache-2.0 (GitHub reports NOASSERTION), so license set to Apache-2.0. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -96,7 +96,7 @@ Tiny isomorphic bundle, full-text plus vector plus hybrid search, runs in browse
 
 ## Limitations
 
-It is in-memory and best for bounded datasets rather than massive corpora, lacks the distributed persistence and sharding of server engines, and the license metadata is non-standard (NOASSERTION) and should be reviewed for commercial use.
+It is in-memory and best for bounded datasets rather than massive corpora, lacks the distributed persistence and sharding of server engines, and GitHub reports the license as NOASSERTION while the repository LICENSE.md is Apache-2.0, so keep the license notices when you redistribute.
 
 ## Relation to the Arsenal
 

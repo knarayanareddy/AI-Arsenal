@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 0
 trending_score: 15
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: wav2letter
@@ -31,7 +31,7 @@ category: voice-audio
 subcategory: frameworks
 description: Facebook AI Research's C++ automatic-speech-recognition toolkit built on the Flashlight library, notable for fully convolutional acoustic models and fast
 github_url: https://github.com/flashlight/wav2letter
-license: NOASSERTION
+license: BSD-3-Clause
 primary_language: C++
 tags:
   - voice
@@ -39,7 +39,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 6438
+github_stars: 6441
 last_commit: '2026-08-28'
 docs_url: https://github.com/flashlight/wav2letter/wiki
 phase: framework
@@ -59,7 +59,7 @@ best_for:
 avoid_if:
   - You need an actively developed, easy-to-use framework; wav2letter has largely folded into Flashlight and is research-first
   - You want Python-first ergonomics, which PyTorch toolkits provide
-enrichment_notes: Repository and 2026-01-12 activity verified via the GitHub API on 2026-07-12; license metadata is NOASSERTION. Development has largely consolidated into Flashlight; included as a study reference.
+enrichment_notes: "Refreshed 2026-12-27: repo, wiki, and BSD-3-Clause LICENSE file verified on GitHub (GitHub metadata still reports NOASSERTION); 6,441 stars, last push 2026-08-28. Development has largely consolidated into Flashlight; study reference. Source-based check; no build run."
 ---
 
 ## Overview
@@ -92,7 +92,7 @@ C++-native performance, efficient beam-search decoder, influential convolutional
 
 ## Limitations
 
-Development has largely consolidated into Flashlight, so this repository is more of a reference than a maintained product; the C++ build is involved; there is no Python-first ergonomics; and the license metadata is non-standard and should be verified.
+Development has largely consolidated into Flashlight, so this repository is more of a reference than a maintained product; the C++ build is involved; there is no Python-first ergonomics; and GitHub's license metadata reports NOASSERTION even though the LICENSE file is BSD-3-Clause, so verify terms against the source.
 
 ## Relation to the Arsenal
 

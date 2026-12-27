@@ -13,10 +13,10 @@ org_or_maintainer: "zylon-ai"
 tags: [rag, self-hosted, tool-use]
 maturity: beta
 cost_model: open-source
-github_stars: 57680
+github_stars: 57703
 github_stars_last_30d: 132
 trending_score: 26
-last_commit: "2026-12-08"
+last_commit: "2026-12-23"
 docs_url: "https://www.zylon.ai/private-gpt"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [llama-cpp, vllm, fastapi]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 57548 stars, Apache-2.0 license, Python primary language, last commit 2026-09-22, 3 GitHub topics. Component list (RAG, skills, tools, MCP, text-to-SQL) and the OpenAI-compatible constraint come from the repository README; environment-variable names and module entry points were read from docs, not executed."
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 57,703 stars, last push 2026-12-23, Apache-2.0, active; zylon.ai project page returns 200. Component list (RAG, skills, tools, MCP, text-to-SQL) and OpenAI-compatible constraint re-read from README. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/zylon-ai/private-gpt", "date": "2026-09-28", "description": "57,548 stars and last commit 2026-09-22 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/zylon-ai/private-gpt", "date": "2026-12-27", "description": "57,703 stars and last commit 2026-12-23 on GitHub as of 2026-12-27 (ungh.cc/GitHub)"}]
 featured: false
 status: active
 ---
@@ -110,4 +110,4 @@ The application-layer entry for the data-and-retrieval phase: it consumes the do
 - [Repository configuration and API docs](https://github.com/zylon-ai/private-gpt#readme)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (57,548 stars, last commit 2026-09-22, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (57,703 stars, last commit 2026-12-23, license Apache-2.0, verified via GitHub on 2026-12-27)*

@@ -12,10 +12,10 @@ primary_language: Python
 tags: [tool-use, code-gen]
 maturity: beta
 cost_model: open-source
-github_stars: 19464
+github_stars: 19590
 github_stars_last_30d: 1282
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-26"
 docs_url: "https://github.com/browser-use/browser-harness/blob/main/install.md"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [browser-use, open-codex-computer-use, stagehand, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics and open-issue count came from the GitHub API. Setup prompt, install command, protected-source design, MCP server name and the Cloud scaling path are read from the official README and docs/MCP.md; the CDP connection was not tested here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 19,590 stars, last push 2026-12-26, MIT, Python. Setup prompt, protected-source design, MCP server name and Cloud scaling path unchanged in README/docs. Source-based check; CDP connection not tested."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -91,7 +91,7 @@ Ask whether local browser recordings should be enabled; the default is no and yo
 
 ## Limitations
 
-Attaching to your everyday browser is a genuine security tradeoff: the agent acts with your live sessions and your cookies, so a compromised helper has real reach. Chrome must be started with remote debugging enabled through a manual checkbox, which is a persistent friction point and a documented step people get wrong. Parallelism is explicitly out of scope and is pushed to the paid Browser Use Cloud, so this is a single-session tool by design. A personal profile is also a fragile automation target: site redesigns and anti-bot measures can break helpers generated against yesterday's DOM. There are roughly 400 open issues on an 18k-star repository, which suggests active but noisy development.
+Attaching to your everyday browser is a genuine security tradeoff: the agent acts with your live sessions and your cookies, so a compromised helper has real reach. Chrome must be started with remote debugging enabled through a manual checkbox, which is a persistent friction point and a documented step people get wrong. Parallelism is explicitly out of scope and is pushed to the paid Browser Use Cloud, so this is a single-session tool by design. A personal profile is also a fragile automation target: site redesigns and anti-bot measures can break helpers generated against yesterday's DOM. There are roughly 400 open issues on a 19k-star repository, which suggests active but noisy development.
 
 ## Relation to the Arsenal
 

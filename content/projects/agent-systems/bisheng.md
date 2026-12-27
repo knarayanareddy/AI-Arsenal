@@ -24,7 +24,7 @@ featured: false
 github_stars_last_30d: 574
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: bisheng
@@ -41,8 +41,8 @@ tags:
   - retrieval
 maturity: beta
 cost_model: open-source
-github_stars: 12588
-last_commit: '2026-12-12'
+github_stars: 12730
+last_commit: '2026-12-25'
 docs_url: http://www.bisheng.ai
 phase: agent-system
 domain:
@@ -63,10 +63,7 @@ avoid_if:
   - You want a small library you can embed in an existing Python service, because this is a full application platform with its own runtime, database and UI.
   - You have no capacity to operate a stateful server deployment, because self-hosting means owning the whole stack rather than importing a package.
   - You are outside the Chinese-language-first ecosystem and need English-first documentation, because the canonical README and linked design wiki are Chinese-language.
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. Enterprise focus; expect operational overhead to self-host.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 12,730 stars, last push 2026-12-25, Apache-2.0, Python. Enterprise focus; README workflow and AGL claims unchanged. Source-based check; no hands-on run."
 ---
 
 ## Overview

@@ -13,10 +13,10 @@ org_or_maintainer: "opencv"
 tags: [vision]
 maturity: production
 cost_model: open-source
-github_stars: 92006
+github_stars: 92190
 github_stars_last_30d: 1012
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://docs.opencv.org"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [openvino]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 90994 stars, Apache-2.0 license, C++ primary language, last commit 2026-09-28, 5 GitHub topics, homepage opencv.org. Backend and DNN-layer claims derive from official module documentation and release notes; no local build or benchmark was performed."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 92,190 stars, C++ primary language, and last push 2026-12-26 verified live. docs.opencv.org is the official docs host (403 to automated clients). Module claims rechecked. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/opencv/opencv", "date": "2026-09-28", "description": "90,994 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/opencv/opencv", "date": "2026-12-27", "description": "92,190 stars and last commit 2026-12-26 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -115,4 +115,4 @@ The vision I/O layer that most entries in content/projects/frameworks/ and conte
 - [Python tutorials and the DNN module guide](https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (90,994 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (92,190 stars, last commit 2026-12-26, license Apache-2.0, verified via GitHub on 2026-12-27)*

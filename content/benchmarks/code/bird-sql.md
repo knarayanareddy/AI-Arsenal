@@ -25,7 +25,7 @@ protocol:
 leaderboards:
   - name: BIRD leaderboard
     url: https://bird-bench.github.io/
-    last_checked: '2026-07-08'
+    last_checked: '2026-12-27'
 known_issues:
   - Execution accuracy is result-set based, so a semantically wrong query can pass if it coincidentally returns the same rows
   - Provided 'external knowledge' hints strongly affect scores; results with vs. without hints are not comparable
@@ -36,7 +36,7 @@ recommended_usage:
   - Report EX and VES together — correctness without efficiency is a partial result for production analytics
   - State whether external-knowledge hints were used; it is one of the biggest score levers
   - Validate top models on your own schema — BIRD rank does not guarantee performance on your database
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -44,10 +44,7 @@ related_benchmarks:
   - humaneval
   - swe-bench
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the BIRD paper (arXiv:2305.03111), bird-bench.github.io, and the DAMO-ConvAI repo; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: checked bird-bench.github.io, DAMO-ConvAI repo, and arXiv:2305.03111 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags:
   - evaluation
   - code-gen

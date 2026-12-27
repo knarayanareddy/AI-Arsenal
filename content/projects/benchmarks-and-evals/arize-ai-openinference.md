@@ -13,10 +13,10 @@ org_or_maintainer: "Arize-ai"
 tags: [observability, tracing, llm]
 maturity: production
 cost_model: open-source
-github_stars: 1361
+github_stars: 1383
 github_stars_last_30d: 123
 trending_score: 25
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://arize-ai.github.io/openinference/"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (1238), Apache-2.0 license, last commit 2026-09-28, primary language Python, and all 19 topics were read from the GitHub API. Semantic conventions for LLM, retrieval, embedding, and agent spans, the versioned attribute model, per-framework instrumentors, and HTTP-level context propagation come from the official docs; no trace was emitted and no collector was run here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 1,383, last push 2026-12-27, Apache-2.0, Python); docs site resolves. Semantic conventions and instrumentor claims re-read from the official docs; no trace was emitted and no collector was run. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/Arize-ai/openinference", "date": "2026-09-28", "description": "1,238 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -134,4 +134,4 @@ This is a benchmarks-and-evals phase entry in the observability subcategory, and
 - [OpenInference instrumentation packages, one per framework](https://github.com/Arize-ai/openinference)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (1,238 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (1,383 stars, last commit 2026-12-27, license Apache-2.0, verified via GitHub on 2026-12-27)*

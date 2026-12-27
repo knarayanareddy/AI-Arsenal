@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [rag, embeddings, retrieval, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 16994
+github_stars: 17021
 github_stars_last_30d: 671
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-24"
 docs_url: "https://weaviate.io/developers/weaviate/"
 demo_url: null
 paper_url: null
@@ -45,9 +45,9 @@ alternatives: [chroma, milvus, qdrant]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Weaviate has a well-established managed cloud offering (Weaviate Cloud) with named enterprise customers and is frequently cited alongside Qdrant and Milvus in vector-database production comparisons, giving credible production-adoption evidence.
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 17,021 stars, last push 2026-12-24, active; docs return 200. Repository mixes BSD-3-Clause and the Weaviate License (wl/ directory). Weaviate Cloud and Instabase case study still cited. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

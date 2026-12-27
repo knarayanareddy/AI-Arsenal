@@ -13,7 +13,7 @@ org_or_maintainer: "lm-sys"
 tags: [llm, inference, retrieval, training]
 maturity: production
 cost_model: open-source
-github_stars: 39553
+github_stars: 39551
 github_stars_last_30d: 3
 trending_score: 15
 last_commit: "2026-05-01"
@@ -41,12 +41,12 @@ alternatives: [sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 39550 stars, Apache-2.0 license, Python primary language, last commit 2026-05-01, empty topics, no homepage. Server, worker, and controller split, supported backends, and the Vicuna training recipe come from official docs; the arena protocol claim is cited to the published paper, not independently verified."
+enrichment_notes: "Refreshed 2026-12-27: lm-sys/FastChat verified via ungh.cc and GitHub (39,551 stars, last push 2026-05-01, Apache-2.0); lmsys.org resolves; repo dormant since May 2026. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/lm-sys/FastChat", "date": "2026-09-28", "description": "39,550 stars and last commit 2026-05-01 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/lm-sys/FastChat", "date": "2026-09-28", "description": "39,551 stars and last commit 2026-05-01 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -108,4 +108,4 @@ The bridge entry between training and evaluation in the Arsenal: it implements t
 - [Chatbot Arena paper on arXiv](https://arxiv.org/abs/2403.04132)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (39,550 stars, last commit 2026-05-01, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (39,551 stars, last commit 2026-05-01, license Apache-2.0, verified via GitHub on 2026-12-27)*

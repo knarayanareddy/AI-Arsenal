@@ -20,10 +20,10 @@ protocol:
 leaderboards:
   - name: "Artificial Analysis MMLU-Pro"
     url: "https://artificialanalysis.ai/evaluations/mmlu-pro"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "BenchLM MMLU-Pro"
-    url: "https://benchlm.ai/benchmarks/mmluPro"
-    last_checked: "2026-07-06"
+    url: "https://benchlm.ai/benchmarks/mmlu-pro"
+    last_checked: "2026-12-27"
 known_issues:
   - "Scores are saturating for frontier models (top cluster within ~1 point as of mid-2026); discrimination power is decreasing"
   - "Some questions leak into pretraining corpora; contamination cannot be fully ruled out"
@@ -34,12 +34,13 @@ recommended_usage:
   - "Compare models using the same few-shot/CoT protocol variant"
   - "Pair with a harder reasoning benchmark (e.g. GPQA) to differentiate frontier models"
   - "Re-check the live leaderboard before making decisions – rankings shift frequently"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: []
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: verified TIGER-Lab/MMLU-Pro dataset, TIGER-AI-Lab repo, arXiv:2406.01574 and both leaderboards live; fixed BenchLM URL to /benchmarks/mmlu-pro. Snapshot scores unchanged (2026-07). Source-based check; no hands-on run."
 tags: [evaluation, reasoning, llm]
 ---
 
@@ -111,5 +112,5 @@ General LLM capability benchmark. Use alongside architecture decision guides in 
 - [Dataset – Hugging Face](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro)
 - [GitHub – evaluation harness](https://github.com/TIGER-AI-Lab/MMLU-Pro)
 - [Artificial Analysis – MMLU-Pro leaderboard](https://artificialanalysis.ai/evaluations/mmlu-pro)
-- [BenchLM – MMLU-Pro leaderboard](https://benchlm.ai/benchmarks/mmluPro)
+- [BenchLM – MMLU-Pro leaderboard](https://benchlm.ai/benchmarks/mmlu-pro)
 - Paper: Wang et al., "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark", arXiv:2406.01574

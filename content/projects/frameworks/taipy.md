@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 205
 trending_score: 31
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: taipy
@@ -39,7 +39,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 19458
+github_stars: 19461
 last_commit: '2026-08-10'
 docs_url: https://docs.taipy.io/
 phase: framework
@@ -49,7 +49,6 @@ relation_to_stack:
   - build-on-top
   - deploy-as-is
 health_signals:
-  - actively-maintained
   - org-backed
 ecosystem_role:
   - A Python app framework combining GUI building with data/AI pipeline orchestration and scenario management.
@@ -59,10 +58,7 @@ best_for:
 avoid_if:
   - You need a full custom web frontend, where a JavaScript framework offers more control
   - A lightweight dashboard tool already covers your needs without pipeline orchestration
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-06-21 activity verified via the GitHub API on 2026-07-12. GUI plus orchestration breadth adds concepts to learn.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 license, docs, and activity verified via GitHub; 19,461 stars, last push 2026-08-10 (no push in ~4 months). GUI plus pipeline/scenario claims remain from official docs. Source-based check; no app run."
 ---
 
 ## Overview

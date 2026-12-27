@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, quantization, edge, local]
 maturity: production
 cost_model: open-source
-github_stars: 3914
+github_stars: 3917
 github_stars_last_30d: 164
 trending_score: 28
-last_commit: "2026-12-12"
+last_commit: "2026-12-24"
 docs_url: "https://github.com/microsoft/PhiCookBook#readme"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [phi-4]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Re-verified 2026-10-25: GitHub API 3902 stars, 18 open issues, last push 2026-10-21, MIT. Read against the README's table of contents, which lists the inference targets (HF, Foundry, Ollama, AITK, NIM, Foundry Local, iOS, Android, Jetson, AI PC, MLX, Rust, Kaito) and the four quantization routes. artifact_type corrected from model to library: this repository ships no weights."
+enrichment_notes: "Refreshed 2026-12-27: repo microsoft/PhiCookBook verified via GitHub API (3,917 stars, 10 open issues, last push 2026-12-24, MIT); README table of contents still lists the inference targets and four quantization routes. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -100,7 +100,7 @@ Open `md/01.Introduction/01/01.EnvironmentSetup.md` first, then pick a single ta
 
 - Coverage of awkward edges: iOS, Android, Jetson, AI PC, Rust and MLX in one place, each with a working example rather than a paragraph of prose.
 - Four quantization toolchains exercised against the same checkpoints, which turns "should we use ONNX or GGUF" into a measurable question.
-- Vendor-authored and current — pushed to within four days of this review, with 18 open issues, so the samples track the model releases rather than lagging them.
+- Vendor-authored and current — last pushed 2026-12-24 with 10 open issues, so the samples track the model releases rather than lagging them.
 - The hands-on labs are real projects, not snippets: they compile, run, and therefore verify the whole export-to-runtime chain.
 - MIT-licensed with a dev container and Codespaces support, so the evaluation cost is a clone rather than an environment build.
 

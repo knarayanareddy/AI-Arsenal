@@ -9,7 +9,7 @@ tags:
   - data
 related_entries: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-13"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -171,7 +171,7 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [Cline](../dx-and-tooling/cline.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | recommended |
 | [Code2Prompt](../dx-and-tooling/code2prompt.md) | dx and tooling | open-source | Yes | Yes | Yes | rust, python | solid-choice |
 | [Codex Plugin for Claude Code](../dx-and-tooling/codex-plugin-cc.md) | dx and tooling | freemium | Yes | No | Yes | typescript | recommended |
-| [Continue](../dx-and-tooling/continue-dev.md) | dx and tooling | freemium | Yes | Yes | Yes | typescript | recommended |
+| [Continue](../dx-and-tooling/continue-dev.md) | dx and tooling | freemium | Yes | Yes | Yes | typescript | deprecated |
 | [Coze](../orchestration/coze.md) | orchestration | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [Crush](../dx-and-tooling/crush.md) | dx and tooling | freemium | Yes | Yes | No | go | solid-choice |
 | [Cursor](../dx-and-tooling/cursor.md) | dx and tooling | freemium | Yes | No | No | typescript | recommended |
@@ -182,9 +182,10 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [FastAPI](../serving-and-deployment/fastapi.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [Flowise](../orchestration/flowise.md) | orchestration | open-source | Yes | Yes | Yes | typescript | use-with-caution |
 | [Gemini API](../model-layer/gemini-api.md) | model layer | usage-based | Yes | No | No | python, typescript, java, go | recommended |
-| [Gemini CLI](../dx-and-tooling/gemini-cli.md) | dx and tooling | freemium | Yes | No | Yes | typescript | recommended |
+| [Gemini CLI](../dx-and-tooling/gemini-cli.md) | dx and tooling | usage-based | No | No | Yes | typescript | use-with-caution |
 | [GitHub Copilot](../dx-and-tooling/github-copilot.md) | dx and tooling | freemium | Yes | No | No | typescript, python, polyglot | solid-choice |
 | [Gitingest](../data-ingestion/gitingest.md) | data ingestion | open-source | Yes | Yes | Yes | python | solid-choice |
+| [Google Pomelli](../dx-and-tooling/google-pomelli-2-0.md) | dx and tooling | freemium | Yes | No | No | python | watching |
 | [Goose](../dx-and-tooling/goose.md) | dx and tooling | open-source | Yes | Yes | Yes | rust | recommended |
 | [gptme](../dx-and-tooling/gptme.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
 | [Gradio](../dx-and-tooling/gradio.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
@@ -220,6 +221,7 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [Qoder](../dx-and-tooling/qoder.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
 | [Qwen Code](../dx-and-tooling/qwen-code.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [RamaLama](../serving-and-deployment/ramalama.md) | serving and deployment | open-source | Yes | Yes | Yes | python | solid-choice |
+| [Recursi](../dx-and-tooling/recursi.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | deprecated |
 | [Relevance AI](../orchestration/relevance-ai.md) | orchestration | paid | No | No | No | typescript | solid-choice |
 | [Repomix](../dx-and-tooling/repomix.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | recommended |
 | [rtk](../dx-and-tooling/rtk.md) | dx and tooling | open-source | Yes | Yes | Yes | rust | recommended |
@@ -232,7 +234,7 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [Warp](../dx-and-tooling/warp.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
 | [Windsurf](../dx-and-tooling/windsurf.md) | dx and tooling | freemium | Yes | No | No | typescript | solid-choice |
 | [xAI API](../model-layer/xai.md) | model layer | usage-based | No | No | No | python, typescript, polyglot | solid-choice |
-| [XiuRouter](../serving-and-deployment/xiurouter.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
+| [XiuAI](../serving-and-deployment/xiurouter.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
 | [Zed](../dx-and-tooling/zed.md) | dx and tooling | freemium | Yes | Yes | Yes | rust | solid-choice |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 

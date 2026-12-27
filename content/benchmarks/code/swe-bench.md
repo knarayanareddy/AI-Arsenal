@@ -20,10 +20,10 @@ protocol:
 leaderboards:
   - name: "SWE-bench Leaderboard"
     url: "https://www.swebench.com/"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "CodeSOTA – SWE-bench"
     url: "https://www.codesota.com/browse/computer-code/code-generation/swe-bench"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Scores depend heavily on the agent scaffold (mini-SWE-agent, Claude Code, Rovo Dev, etc.) – a model's number is not isolated from its harness; always report the scaffold"
   - "Original SWE-bench (2,294 issues) contains some ambiguous/broken tests; SWE-bench Verified (500) is stricter and typically 5-10 points lower – never mix the two"
@@ -34,13 +34,13 @@ recommended_usage:
   - "Always state the agent scaffold and number of samples/passes per issue"
   - "Treat it as an end-to-end engineering signal, not a pure model-capability score – the harness matters"
   - "Pair with function-level benchmarks (HumanEval, MBPP) to separate local edits from repo-scale reasoning"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [humaneval, mbpp]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official SWE-bench repo, swebench.com leaderboard, and the primary paper. Scaffold/protocol-variant and contamination notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: checked swebench.com, SWE-bench repo, CodeSOTA page, and arXiv:2310.06770 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags: [evaluation, code-gen, agents, benchmark]
 ---
 
@@ -119,4 +119,4 @@ Repo-scale coding benchmark. Complements agent frameworks in `content/projects/f
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

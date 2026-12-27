@@ -13,7 +13,7 @@ org_or_maintainer: "MLC AI"
 tags: [inference, edge, llm]
 maturity: production
 cost_model: open-source
-github_stars: 23442
+github_stars: 23689
 github_stars_last_30d: 170
 trending_score: 29
 last_commit: "2026-12-12"
@@ -41,13 +41,13 @@ alternatives: [llama-cpp, ollama, vllm, mllm]
 integrates_with: [apache-tvm]
 corresponding_tool_entry: null
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: 23,272 stars, 360 open issues, Apache-2.0, last push 2026-10-25. README documents MLCEngine with an OpenAI-compatible API over REST, Python, JavaScript, iOS and Android, with a support matrix covering Vulkan/ROCm/CUDA/Metal desktop GPUs, WebGPU+WASM in browsers, Metal on iOS/iPadOS and OpenCL on Adreno/Mali Android."
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 23,689 stars, Apache-2.0, last push 2026-12-12. README documents MLCEngine with an OpenAI-compatible API (REST, Python, JS, iOS, Android) and the desktop/mobile/browser backend matrix. Source-based check; no hands-on run."
 added_date: "2026-07-08"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
-  - {"source": "github-trending", "url": "https://github.com/mlc-ai/mlc-llm", "date": "2026-07-08", "description": "22,917 stars on GitHub as of 2026-07-08 (GitHub API); 23,272 by 2026-10-25"}
+  - {"source": "github-trending", "url": "https://github.com/mlc-ai/mlc-llm", "date": "2026-07-08", "description": "22,917 stars on GitHub as of 2026-07-08 (GitHub API); 23,689 by 2026-12-27"}
 featured: false
 status: active
 ---

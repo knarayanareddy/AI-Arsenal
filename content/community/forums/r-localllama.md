@@ -14,8 +14,8 @@ audience:
   - researcher
 access: public
 activity_level: very-active
-activity_evidence: "Multiple independently cross-checked 2026 sources report ~761,000-767,000 subscribers; direct fetch of r/LocalLLaMA/top (2026-06-28/2026-06-29) shows same-day discussion threads with dozens of comments (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "Reddit subreddit page shows 872K members and 30K online, with posts from 2 hours before the check and an active Bi-Weekly Megathread (28 comments); checked 2026-12-27"
+last_checked: "2026-12-27"
 safety_level: caution
 safety_notes:
   - "As a large, open subreddit, r/LocalLLaMA has the moderation profile typical of high-traffic Reddit communities: expect variable signal quality, occasional promotional/low-effort posts, and inconsistent enforcement compared to a curated Discord or forum. This is a caution, not an avoid -- the community's moderators actively run structured recurring threads (e.g. model-ranking megathreads) specifically to manage this."
@@ -30,9 +30,9 @@ region: "global (English-language)"
 cost: "free"
 related_communities: []
 related_tools: []
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Subscriber-count evidence is cross-checked across three independently dated 2026 sources (agentsindex.ai, aitooldiscovery.com, and a direct Reddit member-count fetch) that broadly agree on the 700K+ range despite differing exact snapshots, which is stronger triangulation than relying on a single source."
+enrichment_notes: "Refreshed 2026-12-27: subreddit page checked; member count rose to 872K (30K online) and posts were active hours before the check, replacing the ~761K mid-2026 figure. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -59,7 +59,7 @@ Don't treat a highly-upvoted claim as independently verified -- like any large o
 
 ## Activity & health
 
-Multiple independently dated 2026 sources put subscriber counts in the 761,000-767,000+ range (agentsindex.ai's May 2026 review cites ~686,000-767,000 depending on snapshot date; aitooldiscovery.com's June 2026 piece cites 266,500+ for a related but distinct claim about Llama-specific discussion; a direct fetch of Reddit's own subreddit metadata on 2026-06-28/06-29 shows 761,038-761,841 subscribers across different top-post snapshots). A direct fetch of `r/LocalLLaMA/top` shows active discussion threads dated 2026-06-28 and 2026-06-29 with dozens of comments each (checked 2026-07-06). This combination of a very large, consistently-corroborated subscriber base and same-week active threads supports `activity_level: very-active`.
+The subreddit page shows 872K members and 30K online, with posts from about 2 hours before this check and an active Bi-Weekly Megathread (28 comments) (checked 2026-12-27). This combination of a very large subscriber base and same-day activity supports `activity_level: very-active`.
 
 ## Safety & moderation
 
@@ -75,4 +75,4 @@ Complements this Arsenal's local-inference and open-model coverage (e.g. Ollama,
 - [Third-party 2026 review corroborating subscriber count and activity profile](https://agentsindex.ai/r-localllama)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

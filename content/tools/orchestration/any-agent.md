@@ -32,7 +32,7 @@ integrates_with:
   - smolagents
   - google-adk
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -49,15 +49,15 @@ avoid_when:
   - You are on Python 3.10, because the stated requirement is 3.11 or newer and the import surface assumes modern typing syntax.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (1,181), Apache-2.0 license, and last push (2026-07-01) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: mozilla-ai/any-agent 1,271 stars, Apache-2.0, last push 2026-12-01 via GitHub. README confirms soft deprecation and recommends mozilla-ai-tinyagent for new projects; site and docs resolve. Source-based check; no hands-on run."
 verdict: solid-choice
 verdict_rationale: Useful meta-layer for evaluating and switching agent frameworks; by nature it trails each framework's bleeding edge
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/mozilla-ai/any-agent
-    date: '2026-07-08'
-    description: 1,181 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 1,271 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview

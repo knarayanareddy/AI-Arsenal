@@ -26,7 +26,7 @@ alternatives:
   - claude-code
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -41,15 +41,15 @@ avoid_when:
   - You need air-gapped or fully local workflows — Codex calls OpenAI-hosted models and consumes your Codex usage limits
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (26.8k), Apache-2.0 license, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08; on GitHub weekly trending the same day. Command surface (/codex:review, adversarial-review, rescue, transfer, status, result, cancel) from the official README. Review-quality claims are OpenAI's own framing, not independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: verified openai/codex-plugin-cc live (36.2k stars, Apache-2.0); last push 2026-07-08, so no commits for about five months. Command surface and install steps match the README. Review-quality claims are OpenAI's framing; no hands-on run."
 verdict: recommended
 verdict_rationale: First-party (OpenAI) tooling that operationalizes cross-model review — a mechanism with real error-decorrelation value — with trivial install and no new infrastructure
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=weekly
-    date: '2026-07-08'
-    description: On GitHub weekly trending; 26.8k stars
+    date: '2026-12-27'
+    description: 36,187 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 > **TL;DR:** OpenAI's official plugin for running Codex inside Claude Code: `/codex:review` and `/codex:adversarial-review` for cross-model code review, plus background task delegation and session handoff commands. Free plugin (Apache-2.0); Codex usage needs a ChatGPT account or API key. Best as an independent second reviewer — a different model catches errors your primary agent's self-review can't.
@@ -91,10 +91,11 @@ The plugin installs via Claude Code's plugin marketplace and shells out to the C
 ## Strengths
 
 - Cross-model review is a mechanism, not a vibe: independent training lineage means decorrelated failure modes
-- First-party maintenance by OpenAI with marketplace distribution (26.8k stars as of 2026-07-08)
+- First-party maintenance by OpenAI with marketplace distribution (36,187 stars as of 2026-12-27; last upstream push 2026-07-08)
 
 ## Limitations / When NOT to Use
 
+- Last upstream commit was 2026-07-08, so the plugin has had no updates for over five months
 - Claude Code-only; useless in other harnesses
 - Adds a second vendor dependency and consumes Codex usage limits; reviews on large diffs are slow enough that background mode is effectively required
 
@@ -112,4 +113,4 @@ The plugin installs via Claude Code's plugin marketplace and shells out to the C
 
 ## Buzz & Reception
 
-On GitHub weekly trending with 26.8k stars as of 2026-07-08, roughly three months after its late-March 2026 release — widely noted as an unusual case of OpenAI shipping first-party tooling for a competitor's coding agent.
+36,187 stars on GitHub as of 2026-12-27 (verified via the GitHub API), roughly three months after its late-March 2026 release was widely noted as an unusual case of OpenAI shipping first-party tooling for a competitor's coding agent. The repository has not been pushed since 2026-07-08.

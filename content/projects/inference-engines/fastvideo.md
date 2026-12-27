@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 1064
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: fastvideo
@@ -42,8 +42,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 4886
-last_commit: '2026-12-09'
+github_stars: 4924
+last_commit: "2026-12-25"
 docs_url: https://hao-ai-lab.github.io/FastVideo
 phase: inference-engine
 domain:
@@ -62,10 +62,7 @@ best_for:
 avoid_if:
   - You want a ready single video model rather than an acceleration/post-training layer
   - Your target model is unsupported, since optimizations are architecture-specific
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. From UCSD's Hao AI Lab; young and evolving.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: hao-ai-lab/FastVideo verified via ungh.cc and GitHub (4,924 stars, last push 2026-12-25, Apache-2.0); docs site resolves. Source-based check; no hands-on run."
 ---
 
 ## Overview

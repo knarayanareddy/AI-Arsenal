@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 28
 trending_score: 17
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: gpt-neox
@@ -40,7 +40,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 7472
+github_stars: 7484
 last_commit: '2026-12-12'
 docs_url: https://github.com/EleutherAI/gpt-neox
 phase: training-and-alignment
@@ -60,10 +60,7 @@ best_for:
 avoid_if:
   - You only need to fine-tune an existing model, where lighter fine-tuning libraries are simpler
   - You lack multi-GPU/multi-node infrastructure, since the framework targets large-scale training
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-06-11 activity verified via the GitHub API on 2026-07-12. Aimed at large-scale pretraining, not casual use.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 7,484 stars, last push 2026-12-12, Apache-2.0. Aimed at large-scale pretraining, not casual fine-tuning. Source-based check; no hands-on run."
 ---
 
 ## Overview

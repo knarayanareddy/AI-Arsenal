@@ -70,7 +70,7 @@ decision_tree: |
       Problem -->|"Both knowledge and behavior are wrong"| Hybrid["Use RAG + fine-tuning together — see Approach Deep-Dives"]
 
 confidence: "evolving"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "RAG (Retrieval-Augmented Generation)"
@@ -100,7 +100,7 @@ common_mistakes:
   - "Building the hybrid (RAG + fine-tuning) as a first attempt instead of a second step: hybrid systems are harder to debug because a wrong answer could stem from either retrieval or the fine-tuned behavior — validate each approach independently against its own eval set before combining them."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -167,4 +167,4 @@ Model choice ([Which LLM Should I Use?](../model-selection/choose-llm.md)) inter
 - [Basic RAG Chatbot](../../build-examples/rag-systems/starter-basic-rag-chatbot.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

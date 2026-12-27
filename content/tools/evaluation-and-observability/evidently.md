@@ -29,7 +29,7 @@ alternatives:
   - ragas-rag-evaluation
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: evaluation-and-observability
@@ -43,15 +43,15 @@ avoid_when:
   - You want fully managed evals with no code; the library-first design assumes Python fluency
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (7,671), license, and last push (2026-05-02) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: evidentlyai/evidently verified (8,177 stars, Apache-2.0, last push 2026-09-29) via ungh.cc and GitHub; evidentlyai.com and docs resolve. Feature claims from official docs. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: The most complete open evaluation framework spanning tabular ML and LLM; report/test-suite abstractions age well in CI
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/evidentlyai/evidently
-    date: '2026-07-08'
-    description: 7,671 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 8,177 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -113,7 +113,7 @@ pip install evidently
 
 ## Buzz & Reception
 
-- 7,671 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 8,177 stars on GitHub as of 2026-12-27 (verified via the GitHub API).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer*

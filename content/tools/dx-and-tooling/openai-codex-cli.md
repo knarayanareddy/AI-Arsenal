@@ -21,7 +21,7 @@ free_tier_limits: null
 self_hostable: false
 open_source: true
 source_url: https://github.com/openai/codex
-docs_url: https://developers.openai.com/codex/cli
+docs_url: https://learn.chatgpt.com/docs/codex/cli
 github_url: https://github.com/openai/codex
 alternatives:
   - claude-code
@@ -29,7 +29,7 @@ alternatives:
   - aider
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -44,15 +44,15 @@ avoid_when:
   - You want a mature plugin/skill ecosystem — its extension surface is younger than Claude Code's
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (96,278), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: verified openai/codex live (140,150 stars, last push 2026-12-26, Apache-2.0); CLI docs now redirect to learn.chatgpt.com/docs/codex/cli. Feature claims are from official docs; no hands-on run."
 verdict: recommended
 verdict_rationale: First-party OpenAI coding agent with the strongest sandboxing story among the big-three CLIs
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/openai/codex
-    date: '2026-07-08'
-    description: 96,278 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 140,150 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -82,7 +82,7 @@ npm install -g @openai/codex
 codex
 ```
 
-Follow the official documentation at https://developers.openai.com/codex/cli for the authentication and configuration options, because the defaults in the quickstart are the ones most likely to need changing for real traffic.
+Follow the official documentation at https://learn.chatgpt.com/docs/codex/cli for the authentication and configuration options, because the defaults in the quickstart are the ones most likely to need changing for real traffic.
 
 ## Use Cases
 
@@ -113,12 +113,12 @@ Follow the official documentation at https://developers.openai.com/codex/cli for
 ## Resources
 
 - [Official Site](https://github.com/openai/codex)
-- [Documentation](https://developers.openai.com/codex/cli)
+- [Documentation](https://learn.chatgpt.com/docs/codex/cli)
 - [GitHub](https://github.com/openai/codex)
 
 ## Buzz & Reception
 
-- 96,278 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 140,150 stars on GitHub as of 2026-12-27 (verified via the GitHub API); last push 2026-12-26.
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

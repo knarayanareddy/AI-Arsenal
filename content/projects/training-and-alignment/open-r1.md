@@ -16,7 +16,7 @@ tags:
   - fine-tuning
 maturity: beta
 cost_model: open-source
-github_stars: 26496
+github_stars: 26498
 github_stars_last_30d: 97
 trending_score: 23
 last_commit: '2026-10-26'
@@ -53,16 +53,16 @@ integrates_with:
   - trl
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 26.4k stars, Apache-2.0, last push 2026-04-02 verified via the GitHub API on 2026-07-08. Cadence has slowed since the initial R1 reproduction sprint; it remains the canonical open reproduction recipe. Included for reference-recipe value.
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 26,498 stars, last push 2026-10-26, Apache-2.0. Cadence has slowed since the initial R1 reproduction sprint; remains a reference recipe. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending
-    date: '2026-07-08'
-    description: 26.4k stars; the reference open reproduction of DeepSeek-R1
+    date: '2026-12-27'
+    description: 26,498 stars; the reference open reproduction of DeepSeek-R1 (GitHub)
 featured: false
 status: active
 ---

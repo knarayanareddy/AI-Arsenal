@@ -17,10 +17,10 @@ tags:
   - local
 maturity: beta
 cost_model: open-source
-github_stars: 16342
+github_stars: 16371
 github_stars_last_30d: 2451
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-25'
 docs_url: https://zvec.org
 demo_url: null
 paper_url: null
@@ -48,16 +48,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (13.9k), Apache-2.0 license, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-07; on GitHub monthly trending. HNSW-based indexing and in-process architecture from the project's own documentation; performance claims not independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 16,371 stars, last push 2026-12-25, Apache-2.0, active; zvec.org returns 200. HNSW-based in-process architecture from project docs; performance claims not independently benchmarked here. Source-based check; no hands-on run."
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=monthly
-    date: '2026-07-07'
-    description: On GitHub monthly trending; 13.9k stars
+    date: '2026-12-27'
+    description: 16,371 stars and last push 2026-12-25 on GitHub as of 2026-12-27 (ungh.cc/GitHub)
 featured: false
 status: active
 ---
@@ -95,7 +95,7 @@ Upstream: your embedding pipeline (any embedding model; see the [embeddings conc
 ## Strengths
 
 - Zero-infrastructure deployment: in-process like SQLite, so there is no server to provision, secure, or monitor
-- Org-backed (Alibaba), Apache-2.0, and very actively developed (13.9k stars, pushed 2026-07-07)
+- Org-backed (Alibaba), Apache-2.0, and very actively developed (about 16.4k stars, pushed 2026-12-25)
 
 ## Limitations
 

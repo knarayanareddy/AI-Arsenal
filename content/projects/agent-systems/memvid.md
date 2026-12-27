@@ -25,7 +25,7 @@ featured: false
 github_stars_last_30d: 897
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: memvid
@@ -42,7 +42,7 @@ tags:
   - embeddings
 maturity: beta
 cost_model: open-source
-github_stars: 17461
+github_stars: 17564
 last_commit: '2026-07-14'
 docs_url: https://docs.memvid.com
 phase: agent-system
@@ -62,9 +62,9 @@ best_for:
   - You are an engineer evaluating a memory layer and want a reproducible benchmark harness, because the project publishes an open-source LoCoMo evaluation with an LLM-as-judge scorer.
 avoid_if:
   - You need concurrent writers across a service fleet, because the design is an append-only single file rather than a networked store that coordinates multiple clients.
-  - You cannot accept project-published accuracy numbers without independent reproduction, because the headline gains are vendor benchmarks and the store is only at 1,600 stars with recent activity.
+  - You cannot accept project-published accuracy numbers without independent reproduction, because the headline gains are vendor benchmarks and the project is young (about 17.5k stars, last push 2026-07-14).
   - Your memory is large enough that a single file becomes an operational problem, because there is no server tier described anywhere in the design.
-enrichment_notes: Repository, Apache-2.0 license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. Novel approach; benchmark against a conventional vector store for your workload.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (17,564 stars, Apache-2.0, Rust, last push 2026-07-14); corrected stale 1.6k-star references. Benchmark against a conventional vector store for your workload."
 ---
 
 ## Overview
@@ -117,7 +117,7 @@ The file is self-contained, so copying it is the backup strategy. A hosted sandb
 
 ## Limitations
 
-Every headline number here is a project benchmark against an industry average, and the eval set is 10 conversations of roughly 26,000 tokens each, which is a narrow base for a claim about long-horizon recall. The design is inherently single-file, so concurrent writers from several processes or replicas are not something the architecture addresses, and there is no server tier in the description to coordinate them. You are storing embeddings in the file, which means changing embedding models is a re-index of everything you have accumulated. At roughly 1,600 stars with the last commit in mid-2026, the project is young and lightly staffed, and adopting it as the durable memory of a production agent is a bet on a small team.
+Every headline number here is a project benchmark against an industry average, and the eval set is 10 conversations of roughly 26,000 tokens each, which is a narrow base for a claim about long-horizon recall. The design is inherently single-file, so concurrent writers from several processes or replicas are not something the architecture addresses, and there is no server tier in the description to coordinate them. You are storing embeddings in the file, which means changing embedding models is a re-index of everything you have accumulated. At roughly 17.5k stars with the last commit in mid-2026, the project is still young and lightly staffed, and adopting it as the durable memory of a production agent is a bet on a small team.
 
 ## Relation to the Arsenal
 

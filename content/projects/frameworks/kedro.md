@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 174
 trending_score: 29
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: kedro
@@ -39,8 +39,8 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 11085
-last_commit: '2026-12-09'
+github_stars: 11093
+last_commit: '2026-12-18'
 docs_url: https://docs.kedro.org/
 phase: framework
 domain:
@@ -59,10 +59,7 @@ best_for:
 avoid_if:
   - You need a runtime scheduler/executor, since Kedro structures code but relies on runners to deploy
   - Your project is a throwaway script that does not benefit from project structure
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-09 activity verified via the GitHub API on 2026-07-12. Structures pipelines; production scheduling uses plugins/runners.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 11,093 stars and last push 2026-12-18 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 ---
 
 ## Overview

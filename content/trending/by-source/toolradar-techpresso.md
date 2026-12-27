@@ -4,7 +4,7 @@ title: "Source Feed: ToolRadar / Techpresso"
 entry_type: "trend"
 kind: "source-feed"
 status: "reviewed"
-as_of: "2026-07-06"
+as_of: "2026-12-27"
 signals_used:
   - newsletter-feature
   - community-buzz
@@ -12,9 +12,9 @@ signals_used:
 sources:
   - source: "toolradar-techpresso"
     url: "https://toolradar.com/featured/techpresso"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
     notes: "Techpresso newsletter + ToolRadar ingestion feeds buzz_sources enrichment for project/tool entries."
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_date: "2026-07-06"
 added_by: "maintainer"
 enrichment_status: "reviewed"
@@ -28,7 +28,7 @@ ToolRadar (Techpresso) is a curated newsletter plus an ingestion project that su
 
 ## What this source is
 
-A human-curated newsletter (Techpresso) together with the ToolRadar project that ingests and ranks AI tools. It is consumed by `scripts/populate-from-toolradar.js` and `scripts/enrich-with-buzz-sources.js` to enrich project and tool entries.
+A human-curated newsletter (Techpresso) together with the ToolRadar project that ingests and ranks AI tools. It is consumed by `scripts/enrich-with-buzz-sources.js` to enrich project and tool entries.
 
 ## What signals we extract
 
@@ -48,4 +48,4 @@ Drives `buzz_sources` enrichment on project and tool entries and contributes to 
 
 ## Sources
 
-- [ToolRadar / Techpresso](https://toolradar.com/featured/techpresso) — last_checked 2026-07-06
+- [ToolRadar / Techpresso](https://toolradar.com/featured/techpresso) — last_checked 2026-12-27

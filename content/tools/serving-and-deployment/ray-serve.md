@@ -31,7 +31,7 @@ integrates_with:
   - vllm
   - fastapi
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -45,15 +45,15 @@ avoid_when:
   - Teams without Ray experience; cluster operations are a real cost you must want to pay
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (43,161), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: ray-project/ray 44,656 stars, Apache-2.0, last push 2026-12-27; docs.ray.io resolves. Metadata refresh only. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: The most flexible Python-native serving layer; the standard host for multi-stage and multi-model inference graphs
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/ray-project/ray
-    date: '2026-07-08'
-    description: 43,161 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 44,656 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -118,7 +118,7 @@ pip install 'ray[serve]'
 
 ## Buzz & Reception
 
-- 43,161 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 44,656 stars on GitHub as of 2026-12-27 (verified via the GitHub API).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

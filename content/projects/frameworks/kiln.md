@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 375
 trending_score: 45
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: kiln
@@ -40,8 +40,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 5336
-last_commit: '2026-12-11'
+github_stars: 5362
+last_commit: '2026-12-26'
 docs_url: https://docs.kiln.tech/
 phase: framework
 domain:
@@ -59,11 +59,8 @@ best_for:
   - Non-engineers and engineers need to collaborate on datasets and evaluations with version control
 avoid_if:
   - You want a single-purpose CLI rather than an integrated app-plus-library toolkit
-  - The non-standard license conflicts with how you intend to use or distribute it
-enrichment_notes: |-
-  Repository and 2026-07-12 activity verified via the GitHub API on 2026-07-12; license metadata is NOASSERTION, so review terms before commercial use.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+  - The split license (MIT libraries, EULA desktop app) conflicts with how you intend to use or distribute it
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, NOASSERTION license, 5,362 stars and last push 2026-12-26 verified live via ungh.cc/GitHub. Split license confirmed: MIT for core/server Python libraries, Kiln AI Desktop EULA for the desktop app. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -96,7 +93,7 @@ Integrated evals, synthetic data, and fine-tuning loop, GUI plus library, Git-fr
 
 ## Limitations
 
-Its license metadata is non-standard (NOASSERTION) and should be reviewed, the integrated toolkit is broader (and heavier) than a single-purpose CLI, and some steps depend on external model providers.
+Its license is split — the core and server Python libraries are MIT, while the desktop application is under the Kiln AI Desktop EULA — so review terms before commercial redistribution; the integrated toolkit is broader (and heavier) than a single-purpose CLI, and some steps depend on external model providers.
 
 ## Relation to the Arsenal
 

@@ -16,10 +16,10 @@ tags:
   - structured-output
 maturity: production
 cost_model: open-source
-github_stars: 9749
+github_stars: 9799
 github_stars_last_30d: 663
 trending_score: 55
-last_commit: '2026-12-11'
+last_commit: '2026-12-21'
 docs_url: https://docs.spring.io/spring-ai/reference/
 demo_url: null
 paper_url: null
@@ -49,16 +49,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (9,086), primary language, license, and last commit (2026-07-08) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 license, docs, and activity verified via GitHub; 9,799 stars, last push 2026-12-21. Spring Boot starter, ChatClient, advisor and MCP claims remain from official docs. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/spring-projects/spring-ai
-    date: '2026-07-08'
-    description: 9,086 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 9,799 stars on GitHub as of 2026-12-27
 featured: false
 status: active
 ---
@@ -119,4 +119,4 @@ Spring AI brings LLM integration (chat, embeddings, RAG, tool calling) to the Ja
 - [Documentation](https://docs.spring.io/spring-ai/reference/)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer — enrichment_status: draft (9,086 stars, last commit 2026-07-08, verified via GitHub API on 2026-07-08)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (9,799 stars, last commit 2026-12-21, verified on GitHub)*

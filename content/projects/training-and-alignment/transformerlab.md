@@ -21,15 +21,15 @@ featured: false
 github_stars_last_30d: 93
 trending_score: 22
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
-status: active
+status: archived
 id: transformerlab
 name: Transformer Lab
 artifact_type: platform
 category: tooling
 subcategory: fine-tuning
-description: An open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models across local hardware and GPU clusters
+description: "Archived 2026-12-13: open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models"
 github_url: https://github.com/transformerlab/transformerlab-app
 license: AGPL-3.0
 primary_language: Python
@@ -40,9 +40,9 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 5204
-last_commit: '2026-11-05'
-docs_url: https://lab.cloud/docs/
+github_stars: 5195
+last_commit: '2026-12-13'
+docs_url: "https://github.com/transformerlab/transformerlab-app#readme"
 phase: training-and-alignment
 domain:
   - language
@@ -51,7 +51,6 @@ relation_to_stack:
   - deploy-as-is
   - build-on-top
 health_signals:
-  - actively-maintained
   - org-backed
 ecosystem_role:
   - A GUI research workbench that unifies model download, fine-tuning, evaluation, and inference across local and remote hardware.
@@ -61,13 +60,12 @@ best_for:
 avoid_if:
   - You need headless, scriptable automation in CI, where a GUI workbench is the wrong shape
   - AGPL-3.0 licensing conflicts with how you intend to distribute derivatives
-enrichment_notes: |-
-  Repository, AGPL-3.0 license, and 2026-07-11 activity verified via the GitHub API on 2026-07-12. GUI workbench; plugin ecosystem is evolving.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 5,195 stars, last push 2026-12-13. Upstream repository archived by its owner on 2026-12-13 and marked no longer maintained; lab.cloud now describes Transformer Lab Primus. Source-based check; no hands-on run."
 ---
 
 ## Overview
+
+> **Archived:** the upstream repository was archived by its owner on 2026-12-13 and is marked no longer maintained. Use it as a historical reference only; the lab.cloud site now describes a different product (Transformer Lab Primus).
 
 Transformer Lab is an open-source desktop research environment for working with LLMs and diffusion models. Through a graphical app it lets researchers download models, run fine-tuning and reinforcement-style training, evaluate on benchmarks, generate data, and chat with models, and it can orchestrate these workloads on local hardware or scale them out to remote GPU clusters from the same interface.
 
@@ -105,5 +103,5 @@ It is an interactive workbench spanning the training-and-alignment and evaluatio
 
 ## Resources
 
-- [GitHub repository](https://github.com/transformerlab/transformerlab-app)
-- [Documentation](https://lab.cloud/docs/)
+- [Archived GitHub repository](https://github.com/transformerlab/transformerlab-app)
+- [Archived project README](https://github.com/transformerlab/transformerlab-app#readme)

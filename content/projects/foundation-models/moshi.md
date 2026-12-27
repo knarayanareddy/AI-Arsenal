@@ -17,7 +17,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 11666
+github_stars: 11757
 github_stars_last_30d: 1141
 trending_score: 55
 last_commit: '2026-09-09'
@@ -40,7 +40,6 @@ relation_to_stack:
 health_signals:
   - research-origin
   - org-backed
-  - actively-maintained
 ecosystem_role:
   - Open real-time speech-to-speech model that demonstrates the full-duplex conversational architecture, an alternative to chaining ASR + LLM + TTS with the latency and turn-taking rigidity that pipeline imposes
 best_for:
@@ -58,16 +57,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (10,525), Apache-2.0 license, and last commit (2026-05-16) verified via the GitHub API on 2026-07-08. Capability claims from the paper/README; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: repo kyutai-labs/moshi verified (11,757 stars, last push 2026-09-09, Apache-2.0); arXiv 2410.00037 title matched. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/kyutai-labs/moshi
-    date: '2026-07-08'
-    description: 10,525 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 11,757 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: active
 ---

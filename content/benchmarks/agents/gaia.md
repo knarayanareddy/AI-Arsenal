@@ -20,7 +20,7 @@ protocol:
 leaderboards:
   - name: "GAIA Leaderboard – Hugging Face"
     url: "https://huggingface.co/spaces/gaia-benchmark/leaderboard"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Small test set – 300 test questions across 3 levels – variance is non-trivial"
   - "Web-dependent tasks can break when target websites change – results are not perfectly reproducible over time"
@@ -31,12 +31,13 @@ recommended_usage:
   - "Report Level 1/2/3 breakdown separately – aggregate accuracy hides capability gaps"
   - "Run against the public validation split for development; reserve test split for final reporting via the official leaderboard"
   - "Pair with a domain-specific agent benchmark if your use case is narrow"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: []
+related_benchmarks: [browsecomp, mind2web, osworld, tau-bench, webarena]
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: checked HF dataset, GAIA Leaderboard Space, and arXiv:2311.12983 links (live); added related benchmarks missing from the entry. Source-based check; no hands-on run."
 tags: [evaluation, agents, benchmark, reasoning]
 ---
 
@@ -95,7 +96,11 @@ Dataset: https://huggingface.co/datasets/gaia-benchmark/GAIA
 
 ## Related Benchmarks
 
-None yet in the Arsenal for agents.
+- [BrowseComp](./browsecomp.md) – hard-to-find information retrieval via browsing
+- [Mind2Web](./mind2web.md) – real-website web-agent tasks
+- [OSWorld](./osworld.md) – desktop computer-use tasks
+- [TAU-bench](./tau-bench.md) – tool-agent-user interaction
+- [WebArena](./webarena.md) – sandboxed web-task completion
 
 ## Relation to the Arsenal
 

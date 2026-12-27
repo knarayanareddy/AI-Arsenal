@@ -8,7 +8,7 @@ tags:
   - llm
   - data
 added_date: "2026-07-07"
-last_reviewed: "2026-07-07"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -79,7 +79,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Arcade](../orchestration/arcade-ai.md) | orchestration | orchestration, security-and-guardrails | freemium | Yes | Yes | No | python, typescript | solid-choice |
 | [Atomic Agent](../orchestration/atomic-agent-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [BAML](../dx-and-tooling/baml.md) | dx and tooling | structured-output | open-source | Yes | Yes | Yes | python, typescript | recommended |
-| [Basedash](../dx-and-tooling/basedash.md) | dx and tooling | structured-output | paid | No | No | No | typescript | watching |
+| [Basedash](../dx-and-tooling/basedash.md) | dx and tooling | structured-output | paid | No | Yes | No | typescript | watching |
 | [Beam AI](../orchestration/beam-ai.md) | orchestration | orchestration, deployment | freemium | Yes | Yes | No | typescript | solid-choice |
 | [Beam](../serving-and-deployment/beam-cloud.md) | serving and deployment | production-serving, deployment, orchestration | usage-based | No | Yes | No | python, typescript | solid-choice |
 | [BeeAI Framework](../orchestration/beeai-framework.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | python, typescript | recommended |
@@ -87,7 +87,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Browserless](../data-ingestion/browserless.md) | data ingestion | web-scraping | freemium | Yes | Yes | No | typescript, python, polyglot | solid-choice |
 | [Chainlit](../dx-and-tooling/chainlit.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | python, typescript | use-with-caution |
 | [Chrome DevTools MCP](../dx-and-tooling/chrome-devtools-mcp.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | recommended |
-| [Claude Artifact Player](../dx-and-tooling/claude-artifact-player.md) | dx and tooling | structured-output | freemium | Yes | No | No | typescript | watching |
+| [Vesta Player (formerly Claude Artifact Player)](../dx-and-tooling/claude-artifact-player.md) | dx and tooling | structured-output | freemium | Yes | No | No | typescript | watching |
 | [Claude Code](../dx-and-tooling/claude-code.md) | dx and tooling | prototyping | usage-based | No | No | No | typescript | best-in-class |
 | [Cline](../dx-and-tooling/cline.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | recommended |
 | [Cloudflare AI Gateway](../serving-and-deployment/cloudflare-ai-gateway.md) | serving and deployment | production-serving, deployment, monitoring | freemium | Yes | No | No | typescript | recommended |
@@ -97,7 +97,8 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Codex Plugin for Claude Code](../dx-and-tooling/codex-plugin-cc.md) | dx and tooling | prototyping | freemium | Yes | No | Yes | typescript | recommended |
 | [commonly](../orchestration/commonly.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
 | [Composio](../orchestration/composio.md) | orchestration | orchestration | freemium | Yes | No | Yes | python, typescript | watching |
-| [Continue](../dx-and-tooling/continue-dev.md) | dx and tooling | prototyping | freemium | Yes | Yes | Yes | typescript | recommended |
+| [Conan](../evaluation-and-observability/conan.md) | evaluation and observability | monitoring, tracing | paid | Yes | No | No | typescript | watching |
+| [Continue](../dx-and-tooling/continue-dev.md) | dx and tooling | prototyping | freemium | Yes | Yes | Yes | typescript | deprecated |
 | [CopilotKit](../dx-and-tooling/copilotkit-tool.md) | dx and tooling | orchestration | open-source | Yes | Yes | Yes | typescript | best-in-class |
 | [Corsair](../dx-and-tooling/corsair.md) | dx and tooling | orchestration, security-and-guardrails | open-source | Yes | Yes | Yes | typescript | recommended |
 | [Coze](../orchestration/coze.md) | orchestration | orchestration, prototyping | freemium | Yes | Yes | Yes | typescript | solid-choice |
@@ -114,7 +115,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Fireworks AI](../serving-and-deployment/fireworks-ai.md) | serving and deployment | production-serving | usage-based | No | No | No | python, typescript | solid-choice |
 | [Flowise](../orchestration/flowise.md) | orchestration | orchestration, prototyping | open-source | Yes | Yes | Yes | typescript | use-with-caution |
 | [Gemini API](../model-layer/gemini-api.md) | model layer | production-serving, prototyping, structured-output | usage-based | Yes | No | No | python, typescript, java, go | recommended |
-| [Gemini CLI](../dx-and-tooling/gemini-cli.md) | dx and tooling | prototyping | freemium | Yes | No | Yes | typescript | recommended |
+| [Gemini CLI](../dx-and-tooling/gemini-cli.md) | dx and tooling | prototyping | usage-based | No | No | Yes | typescript | use-with-caution |
 | [Firebase Genkit](../orchestration/genkit-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript, go, python | recommended |
 | [GitHub Copilot](../dx-and-tooling/github-copilot.md) | dx and tooling | prototyping | freemium | Yes | No | No | typescript, python, polyglot | solid-choice |
 | [Gumloop](../orchestration/gumloop.md) | orchestration | orchestration, prototyping | freemium | Yes | No | No | typescript | solid-choice |
@@ -147,6 +148,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Mastra](../orchestration/mastra-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript | recommended |
 | [mcp-use](../dx-and-tooling/mcp-use.md) | dx and tooling | prototyping, orchestration | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [Mem0](../orchestration/mem0.md) | orchestration | memory-management | freemium | Yes | Yes | Yes | python, typescript | recommended |
+| [Memoriq](../orchestration/memoriq.md) | orchestration | memory-management | open-source | Yes | Yes | Yes | typescript | watching |
 | [MiMo Code](../dx-and-tooling/mimo-code.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [Mistral AI](../model-layer/mistral-ai.md) | model layer | production-serving, prototyping | usage-based | No | No | No | python, typescript, polyglot | solid-choice |
 | [Mixedbread](../data-ingestion/mixedbread.md) | data ingestion | vector-search, memory-management | usage-based | Yes | No | No | python, typescript | solid-choice |
@@ -168,12 +170,13 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [PromptBranch](../dx-and-tooling/promptbranch.md) | dx and tooling | prompt-management, evaluation | open-source | Yes | Yes | Yes | typescript | watching |
 | [promptfoo](../evaluation-and-observability/promptfoo.md) | evaluation and observability | evaluation | open-source | Yes | Yes | Yes | typescript | recommended |
 | [PromptKit](../dx-and-tooling/promptkit.md) | dx and tooling | prompt-management | open-source | Yes | Yes | Yes | typescript | watching |
-| [PromptLayer](../dx-and-tooling/promptlayer.md) | dx and tooling | prompt-management | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| [PromptLayer](../dx-and-tooling/promptlayer.md) | dx and tooling | prompt-management | freemium | No | No | No | python, typescript | deprecated |
 | [Prompty](../dx-and-tooling/prompty.md) | dx and tooling | prompt-management, evaluation, prototyping | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
 | [Puppeteer](../data-ingestion/puppeteer.md) | data ingestion | web-scraping | open-source | Yes | Yes | Yes | typescript | recommended |
-| [Qursor](../dx-and-tooling/qursor.md) | dx and tooling | orchestration, structured-output | freemium | Yes | No | No | typescript | watching |
+| [Qursor](../dx-and-tooling/qursor.md) | dx and tooling | structured-output | freemium | Yes | No | No | typescript | watching |
 | [Qwen Code](../dx-and-tooling/qwen-code.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [Rebuff](../evaluation-and-observability/rebuff.md) | evaluation and observability | security-and-guardrails | open-source | Yes | Yes | Yes | python, typescript | use-with-caution |
+| [Recursi](../dx-and-tooling/recursi.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | deprecated |
 | [Relevance AI](../orchestration/relevance-ai.md) | orchestration | orchestration, prototyping | paid | No | No | No | typescript | solid-choice |
 | [Replicate](../serving-and-deployment/replicate.md) | serving and deployment | deployment, production-serving | usage-based | No | No | No | python, typescript | solid-choice |
 | [Repomix](../dx-and-tooling/repomix.md) | dx and tooling | prototyping | open-source | Yes | Yes | Yes | typescript | recommended |
@@ -185,11 +188,12 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Sim](../orchestration/sim.md) | orchestration | orchestration, prototyping, deployment | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [Stack AI](../orchestration/stack-ai.md) | orchestration | orchestration, deployment | freemium | Yes | Yes | No | typescript | solid-choice |
 | [Steel](../data-ingestion/steel.md) | data ingestion | web-scraping | usage-based | Yes | Yes | Yes | typescript, python | solid-choice |
-| [Superlog](../evaluation-and-observability/superlog.md) | evaluation and observability | monitoring, tracing | freemium | Yes | No | No | typescript | watching |
-| [Tabstack](../data-ingestion/tabstack.md) | data ingestion | web-scraping | freemium | Yes | No | No | typescript | watching |
+| [Superlog](../evaluation-and-observability/superlog.md) | evaluation and observability | monitoring, tracing | open-source | Yes | Yes | Yes | typescript | watching |
+| [Tabstack](../data-ingestion/tabstack.md) | data ingestion | web-scraping | freemium | Yes | Yes | Yes | typescript | watching |
 | [TencentDB Agent Memory](../dx-and-tooling/tencentdb-agent-memory.md) | dx and tooling | memory-management | open-source | Yes | Yes | Yes | typescript | watching |
 | [Tray.ai](../orchestration/tray-ai.md) | orchestration | orchestration, deployment | freemium | Yes | No | No | typescript | solid-choice |
 | [Trigger.dev](../orchestration/trigger-dev.md) | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | typescript, python | solid-choice |
+| [Vaani](../dx-and-tooling/vaani.md) | dx and tooling | structured-output | open-source | Yes | Yes | Yes | typescript | watching |
 | [Valyu](../data-ingestion/valyu.md) | data ingestion | web-scraping | usage-based | Yes | No | No | python, typescript, go, rust | solid-choice |
 | [Vercel](../serving-and-deployment/vercel.md) | serving and deployment | deployment, production-serving | freemium | Yes | No | No | typescript | best-in-class |
 | [Vercel AI Gateway](../serving-and-deployment/vercel-ai-gateway.md) | serving and deployment | production-serving, deployment, orchestration | usage-based | Yes | No | No | typescript | solid-choice |

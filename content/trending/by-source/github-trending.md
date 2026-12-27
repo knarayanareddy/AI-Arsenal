@@ -4,7 +4,7 @@ title: "Source Feed: GitHub Trending"
 entry_type: "trend"
 kind: "source-feed"
 status: "reviewed"
-as_of: "2026-07-06"
+as_of: "2026-12-27"
 signals_used:
   - github-stars-velocity
   - github-stars-total
@@ -12,9 +12,9 @@ signals_used:
 sources:
   - source: "github"
     url: "https://github.com/trending"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
     notes: "Primary upstream page for the GitHub Trending signal."
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_date: "2026-07-06"
 added_by: "maintainer"
 enrichment_status: "reviewed"
@@ -48,4 +48,4 @@ Feeds `trending_score` on project entries (via `scripts/calculate-trending.js`) 
 
 ## Sources
 
-- [GitHub Trending](https://github.com/trending) — last_checked 2026-07-06
+- [GitHub Trending](https://github.com/trending) — last_checked 2026-12-27

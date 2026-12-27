@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 0
 trending_score: 15
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: deprecated
 id: lora-diffusion
@@ -41,7 +41,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 7556
+github_stars: 7553
 last_commit: '2024-03-22'
 docs_url: https://arxiv.org/abs/2106.09685
 phase: training-and-alignment
@@ -61,7 +61,7 @@ best_for:
 avoid_if:
   - You want a maintained production training pipeline, where Diffusers' built-in LoRA support is current
   - You need general-purpose LLM LoRA tooling rather than diffusion-focused code
-enrichment_notes: Repository, Apache-2.0 license, and 2024-03-22 activity verified via the GitHub API on 2026-07-12. Historically pivotal; superseded by integrated LoRA in mainstream libraries. Dormancy re-checked 2026-10-24, when the GitHub API reported 7557 stars and last push 2024-03-22; claims re-read against the repository and status set to deprecated, superseded by Diffusers' built-in LoRA support.
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 7,553 stars, last push 2024-03-22, Apache-2.0. Still dormant and superseded by Diffusers' built-in LoRA support (status deprecated). Source-based check; no hands-on run."
 ---
 
 > **Deprecated:** superseded, not withdrawn. Upstream last pushed 2024-03-22, and LoRA for diffusion models is now built into Diffusers (`pipe.load_lora_weights`), which is the entry to use for training or inference today. This file stays as the canonical reference for how the technique works. See `diffusers` in the same phase.

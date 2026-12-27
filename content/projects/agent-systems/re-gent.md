@@ -12,7 +12,7 @@ primary_language: Go
 tags: [observability, data]
 maturity: beta
 cost_model: open-source
-github_stars: 808
+github_stars: 809
 github_stars_last_30d: 13
 trending_score: 16
 last_commit: "2026-11-11"
@@ -38,9 +38,9 @@ alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (Apache-2.0), last commit, primary language (Go), topics and issue count came from the GitHub API. Directory layout (.regent/objects, refs, index.db, config.toml), Step struct fields, command set and host integrations are read from the official README; no repository was tracked during authoring."
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 licence and README claims checked via GitHub; stars 809, last push 2026-11-11. Source-based check; no repository was tracked."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -94,7 +94,7 @@ Useful extras: rgt sessions lists concurrent agent sessions and rgt log --sessio
 
 ## Limitations
 
-This is a young project with under 800 stars, 29 open issues and last activity around July 2026, so expect rough edges. It maintains a second object store alongside git: .regent/ duplicates history, can drift from the working tree, and needs its own lifecycle (what you do when you rebase, reset or switch branches is not addressed in the README). Integration is named only for Claude Code, Codex and OpenCode, so other agents are unsupported. Attribution tells you which prompt wrote a line, not whether the prompt was right; you still need tests or review to judge the change. Storage growth is unbounded because every step is retained.
+This is a young project with under 1,000 stars, modest issue activity and last push in November 2026, so expect rough edges. It maintains a second object store alongside git: .regent/ duplicates history, can drift from the working tree, and needs its own lifecycle (what you do when you rebase, reset or switch branches is not addressed in the README). Integration is named only for Claude Code, Codex and OpenCode, so other agents are unsupported. Attribution tells you which prompt wrote a line, not whether the prompt was right; you still need tests or review to judge the change. Storage growth is unbounded because every step is retained.
 
 ## Relation to the Arsenal
 

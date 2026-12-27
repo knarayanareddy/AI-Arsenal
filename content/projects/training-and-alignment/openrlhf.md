@@ -16,10 +16,10 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 10219
+github_stars: 10241
 github_stars_last_30d: 450
 trending_score: 51
-last_commit: '2026-11-27'
+last_commit: '2026-12-17'
 docs_url: https://openrlhf.readthedocs.io/en/latest/
 demo_url: null
 paper_url: null
@@ -54,16 +54,16 @@ integrates_with:
   - deepspeed
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (9,769), primary language, license, and last commit (2026-07-06) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 10,241 stars, last push 2026-12-17, Apache-2.0; docs resolve. Architecture and positioning claims are from official docs/README; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/OpenRLHF/OpenRLHF
-    date: '2026-07-08'
-    description: 9,769 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 10,241 stars and last commit 2026-12-17 on GitHub as of 2026-12-27 (GitHub)
 featured: false
 status: active
 ---
@@ -123,4 +123,4 @@ This is the training-and-alignment entry for OpenRLHF in this phase, and the hon
 - [Documentation](https://openrlhf.readthedocs.io/en/latest/)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; github_stars 9769 as of 2026-07-08; last commit 2026-07-06; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; github_stars 10241 as of 2026-12-27; last commit 2026-12-17; both verified via GitHub.*

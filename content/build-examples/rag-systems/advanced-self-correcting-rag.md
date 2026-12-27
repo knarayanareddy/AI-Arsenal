@@ -15,7 +15,7 @@ repo_url: null
 demo_url: null
 added_date: "2026-06-14"
 added_by: "maintainer"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 status: "active"
 phase: "rag-systems"
 build_status: "tested"
@@ -36,7 +36,7 @@ related_tips:
   - "prefer-reranking-before-rechunking"
   - "use-query-rewriting-for-vague-questions"
 enrichment_status: "reviewed"
-enrichment_notes: "The grade-then-retry-or-generate-or-fallback control flow was executed end-to-end against a fake corpus/grader across 3 scenarios (immediate hit, hit-after-rewrite, exhausted-retries). The exhausted-retries case surfaced a real finding in What Can Go Wrong: naive keyword-appending rewrite does not guarantee better retrieval. Real embedding retrieval and a real LLM grader were not exercised -- the fake corpus used substring matching."
+enrichment_notes: "The grade-then-retry-or-generate-or-fallback control flow was executed end-to-end against a fake corpus/grader across 3 scenarios (immediate hit, hit-after-rewrite, exhausted-retries). The exhausted-retries case surfaced a real finding in What Can Go Wrong: naive keyword-appending rewrite does not guarantee better retrieval. Real embedding retrieval and a real LLM grader were not exercised -- the fake corpus used substring matching. Refreshed 2026-12-27: links checked live; no re-run. Source-based check; no hands-on run."
 ---
 
 ## What You're Building
@@ -207,4 +207,4 @@ Replace the LLM-based grader with a cheaper, faster classifier (even a smaller m
 - Extends: [Production RAG API](../rag-systems/intermediate-production-rag-api.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

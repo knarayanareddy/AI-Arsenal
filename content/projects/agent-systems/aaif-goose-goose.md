@@ -13,11 +13,11 @@ org_or_maintainer: "aaif-goose"
 tags: [code-gen, pytorch, tool-use, local, agents]
 maturity: production
 cost_model: open-source
-github_stars: 57570
+github_stars: 58267
 github_stars_last_30d: 2838
 trending_score: 55
-last_commit: "2026-12-11"
-docs_url: "https://github.com/block/goose/"
+last_commit: "2026-12-25"
+docs_url: "https://github.com/aaif-goose/goose/"
 demo_url: null
 paper_url: null
 paper_id: null
@@ -41,9 +41,9 @@ alternatives: [opencode, aider, claude-code, cline]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 54732 stars, Apache-2.0 license, Rust primary language, last commit 2026-09-28, 4 GitHub topics (acp, ai, ai-agents, mcp), homepage goose-docs.ai. Install command, configuration flow, and MCP extension design come from the official docs; no agent session was run locally."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 58,267 stars, last push 2026-12-25, Apache-2.0, Rust. Old block/goose URLs redirect to aaif-goose/goose and were canonicalised. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/aaif-goose/goose", "date": "2026-09-28", "description": "54,732 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -103,8 +103,8 @@ The Rust-side counterpart to opencode in the same agent-systems folder, and the 
 ## Resources
 
 - [GitHub — aaif-goose/goose](https://github.com/aaif-goose/goose)
-- [goose documentation and extension guides](https://github.com/block/goose/)
+- [goose documentation and extension guides](https://github.com/aaif-goose/goose/)
 - [MCP server registry](https://github.com/modelcontextprotocol/servers)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (54,732 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (58,267 stars, last commit 2026-12-25, license Apache-2.0, verified via GitHub on 2026-12-27)*

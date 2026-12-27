@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 252
 trending_score: 35
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: sentencepiece
@@ -40,8 +40,8 @@ tags:
   - fine-tuning
 maturity: production
 cost_model: open-source
-github_stars: 12210
-last_commit: '2026-12-12'
+github_stars: 12240
+last_commit: '2026-12-26'
 docs_url: https://github.com/google/sentencepiece
 phase: data-and-retrieval
 domain:
@@ -60,10 +60,7 @@ best_for:
 avoid_if:
   - You just need to count tokens for an existing model, where its own tokenizer library is correct
   - You want a pretrained OpenAI-compatible encoder rather than a trainable tokenizer
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. A tokenizer trainer, not a token-count utility for a specific API.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified via ungh.cc and GitHub: 12,240 stars, last push 2026-12-26, Apache-2.0, active. A tokenizer trainer, not a token-count utility for a specific API. Source-based check; no hands-on run."
 ---
 
 ## Overview

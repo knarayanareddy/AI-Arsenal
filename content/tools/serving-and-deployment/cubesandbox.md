@@ -28,7 +28,7 @@ alternatives:
   - e2b
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -42,18 +42,18 @@ avoid_when:
   - You need a managed, zero-ops sandbox — this is infrastructure you deploy and operate yourself
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (8.8k) and last push (2026-07-08) verified via the GitHub API on 2026-07-08; on GitHub daily/weekly trending same day. GitHub reports license NOASSERTION despite the README's Apache-2.0 badge — verify before adopting. CNCF-landscape listed. Latency/isolation claims are the project's own.
+enrichment_notes: "Refreshed 2026-12-27: TencentCloud/CubeSandbox 13,745 stars, last push 2026-12-27 via GitHub; cubesandbox.com resolves. LICENSE says Apache-2.0 except listed third-party components (GitHub still reports NOASSERTION). Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Org-backed agent sandbox with a real differentiator (hardware-level isolation plus E2B API compatibility, self-hosted), but young and with license-metadata ambiguity to resolve first
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=daily
-    date: '2026-07-08'
-    description: On GitHub daily and weekly trending; 8.8k stars
+    date: '2026-12-27'
+    description: 13,745 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
-> **TL;DR:** Tencent Cloud's open-source sandbox service for AI agent code execution: hardware-level isolation, tens-of-milliseconds startup, high-density concurrency, and an E2B-compatible API — self-hosted. Best when agent-executed code is untrusted at scale and you can't ship it to a managed sandbox vendor. Verify the license file first (GitHub metadata says NOASSERTION despite the Apache-2.0 badge).
+> **TL;DR:** Tencent Cloud's open-source sandbox service for AI agent code execution: hardware-level isolation, tens-of-milliseconds startup, high-density concurrency, and an E2B-compatible API — self-hosted. Best when agent-executed code is untrusted at scale and you can't ship it to a managed sandbox vendor. License file says Apache-2.0 except listed third-party components; GitHub metadata still says NOASSERTION.
 
 ## Overview
 
@@ -90,12 +90,12 @@ pip install cubesandbox
 ## Strengths
 
 - Resolves the isolation-vs-latency trade-off that defines this category, rather than picking one side
-- Org-backed (Tencent Cloud), actively developed, CNCF-landscape-listed (8.8k stars as of 2026-07-08)
+- Org-backed (Tencent Cloud), actively developed, CNCF-landscape-listed (13,745 stars as of 2026-12-27)
 
 ## Limitations / When NOT to Use
 
-- License ambiguity: GitHub metadata reports NOASSERTION while the README shows an Apache-2.0 badge — resolve before production use
-- Young project (~3 months public); operating a sandbox fleet is real infrastructure work compared to a managed vendor
+- License metadata: GitHub reports NOASSERTION while the LICENSE file says Apache-2.0 except for listed third-party components — review those terms before production use
+- Young project (public since April 2026); operating a sandbox fleet is real infrastructure work compared to a managed vendor
 
 ## Integration Patterns
 
@@ -109,4 +109,4 @@ pip install cubesandbox
 
 ## Buzz & Reception
 
-On GitHub daily and weekly trending with 8.8k stars as of 2026-07-08, roughly three months after creation — part of the 2026 surge of interest in agent execution sandboxes as code-running agents move into production.
+13,745 stars on GitHub as of 2026-12-27, with the repository public since April 2026 — part of the 2026 surge of interest in agent execution sandboxes as code-running agents move into production.

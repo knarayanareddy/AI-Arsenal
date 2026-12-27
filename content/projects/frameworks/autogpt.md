@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, planning, tool-use, cloud]
 maturity: production
 cost_model: open-source
-github_stars: 188473
+github_stars: 188748
 github_stars_last_30d: 3542
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://docs.agpt.co/"
 demo_url: null
 paper_url: null
@@ -39,9 +39,9 @@ alternatives: [langgraph, crewai]
 integrates_with: []
 corresponding_tool_entry: autogpt-tool
 enrichment_status: reviewed
-enrichment_notes: GitHub releases confirm Significant-Gravitas/AutoGPT is actively shipping platform releases as of May 2026 (autogpt-platform-beta-v0.6.61), addressing UX, credential handling, and security concerns -- this is an actively maintained platform, not the abandoned early-2023 script many associate with the AutoGPT name.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (188,748 stars, last push 2026-12-27); active platform releases continue. License remains dual MIT + Polyform Shield (GitHub reports unclassified). Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

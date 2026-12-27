@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "engine": "flexsearch",
-  "generated_at": "2026-12-27T14:15:00.872Z",
+  "generated_at": "2026-12-27T17:27:39.271Z",
   "config": {
     "document": {
       "id": "id",
@@ -63,22 +63,22 @@
       "trend": 4
     },
     "tags": {
-      "agents": 685,
-      "routing": 53,
-      "orchestration": 163,
-      "structured-output": 98,
-      "llm": 662,
+      "agents": 684,
+      "routing": 52,
+      "orchestration": 162,
+      "structured-output": 97,
+      "llm": 664,
       "tool-use": 305,
       "efficiency": 207,
       "streaming": 61,
-      "code-gen": 148,
+      "code-gen": 151,
       "pytorch": 44,
       "local": 141,
       "voice": 82,
       "inference": 354,
       "transformers": 55,
       "vision": 115,
-      "multimodal": 254,
+      "multimodal": 255,
       "research": 108,
       "stateful": 46,
       "mcp": 85,
@@ -86,7 +86,7 @@
       "rag": 259,
       "graphs": 21,
       "planning": 41,
-      "self-hosted": 259,
+      "self-hosted": 261,
       "evaluation": 566,
       "benchmark": 262,
       "security": 190,
@@ -182,17 +182,17 @@
       "alpha": 38
     },
     "cost_model": {
-      "open-source": 849,
+      "open-source": 855,
       "self-hostable": 24,
-      "freemium": 144,
+      "freemium": 137,
       "usage-based": 93,
-      "paid": 20
+      "paid": 21
     },
     "status": {
-      "active": 1424,
-      "archived": 27,
-      "deprecated": 8,
-      "watching": 24,
+      "active": 1415,
+      "archived": 30,
+      "watching": 23,
+      "deprecated": 15,
       "reviewed": 4
     },
     "phase": {
@@ -347,9 +347,9 @@
     },
     "activity_level": {
       "active": 12,
-      "very-active": 16,
-      "intermittent": 3,
-      "quiet": 2
+      "very-active": 17,
+      "quiet": 2,
+      "intermittent": 2
     },
     "safety_level": {
       "generally-safe": 27,
@@ -824,7 +824,7 @@
       "type": "tool",
       "name": "Agent Skills (Addy Osmani)",
       "title": "Agent Skills (Addy Osmani)",
-      "description": "Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents",
+      "description": "Collection of 26 markdown SKILL.md skills and 10 lifecycle slash commands that install process gates into Claude Code, Cursor, Codex and 70+ agents",
       "tags": [
         "agents",
         "observability"
@@ -1056,7 +1056,7 @@
       "phase": "data-ingestion",
       "path": "content/tools/data-ingestion/agent-browser-shield.md",
       "url": "content/tools/data-ingestion/agent-browser-shield",
-      "body": "Overview A security tool that sits between an autonomous agent and the live web, sanitizing page content and masking PII before it reaches the model, defending against prompt injection via webpage attacks. Why It's in the Arsenal Agent Browser Shield is catalogued here on the strength of its own documentation and public record rather than an independent measurement, so treat the claims below as what the project states about itself until you have run it. Key Features Content sanitization for agent web browsing PII masking during agent runs Defense against indirect prompt injection from web con…"
+      "body": "Overview A browser extension from PixieBrix that applies 35+ rules to keep an AI agent safe while browsing, sanitizing page content and masking PII before it reaches the model and defending against prompt injection via webpage attacks. Why It's in the Arsenal Agent Browser Shield is catalogued here on the strength of its own documentation and public record rather than an independent measurement, so treat the claims below as what the project states about itself until you have run it. Key Features Content sanitization for agent web browsing PII masking during agent runs Defense against indirect…"
     },
     {
       "id": "agent-builder",
@@ -1574,7 +1574,7 @@
       "type": "tool",
       "name": "AgentOps",
       "title": "AgentOps",
-      "description": "Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK",
+      "description": "Python SDK and open-source dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK",
       "tags": [
         "observability",
         "tracing",
@@ -1827,8 +1827,8 @@
     {
       "id": "ai-gateway",
       "type": "tool",
-      "name": "Envoy AI Gateway",
-      "title": "Envoy AI Gateway",
+      "name": "Agent Router (formerly Envoy AI Gateway)",
+      "title": "Agent Router (formerly Envoy AI Gateway)",
       "description": "Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally",
       "tags": [
         "kubernetes",
@@ -2005,7 +2005,7 @@
       "type": "tool",
       "name": "Airbyte",
       "title": "Airbyte",
-      "description": "Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations",
+      "description": "Open-source ELT platform with a 700+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations",
       "tags": [
         "agents",
         "embeddings"
@@ -2016,7 +2016,7 @@
       "phase": "data-ingestion",
       "path": "content/tools/data-ingestion/airbyte.md",
       "url": "content/tools/data-ingestion/airbyte",
-      "body": "Overview Airbyte is an open source data movement platform whose stated premise is that only an open source solution can cover the long tail of data sources while letting engineers customise existing connectors. It publishes a catalogue of 600+ connectors spanning APIs, databases, data warehouses, data lakes and AI applications, and the vision is stated as moving data from any source to any destination. The README splits the product into two clear paths. For ELT into warehouses, lakes and databases, you use Airbyte Open Source from this repository or Airbyte Cloud. For giving AI agents, LLMs o…"
+      "body": "Overview Airbyte is an open source data movement platform whose stated premise is that only an open source solution can cover the long tail of data sources while letting engineers customise existing connectors. It publishes a catalogue of 700+ connectors spanning APIs, databases, data warehouses, data lakes and AI applications, and the vision is stated as moving data from any source to any destination. The README splits the product into two clear paths. For ELT into warehouses, lakes and databases, you use Airbyte Open Source from this repository or Airbyte Cloud. For giving AI agents, LLMs o…"
     },
     {
       "id": "airflow",
@@ -2133,7 +2133,7 @@
       "phase": "benchmark-and-eval",
       "path": "content/projects/benchmarks-and-evals/aisoc.md",
       "url": "content/projects/benchmarks-and-evals/aisoc",
-      "body": "Overview AiSOC is versioned software with CI, CodeQL, and OpenSSF Scorecard badges, and its own docs include a page titled what actually works, which sets expectations honestly. Telemetry arrives from your security tools, gets normalized, passes through a 6991 rule library of which 2603 rules are executable, and what fires is grouped into incidents. Each incident is investigated by an AI agent whose prompts and tool calls are recorded, and the agent proposes a response that a human approves before anything executes. Threat intelligence such as the CISA KEV catalog arrives minutes after boot w…"
+      "body": "Overview AiSOC is versioned software with CI, CodeQL, and OpenSSF Scorecard badges, and its own docs include a page titled what actually works, which sets expectations honestly. Telemetry arrives from your security tools, gets normalized, passes through a 7,409 rule library of which 3,524 rules are executable, and what fires is grouped into incidents. Each incident is investigated by an AI agent whose prompts and tool calls are recorded, and the agent proposes a response that a human approves before anything executes. Threat intelligence such as the CISA KEV catalog arrives minutes after boot…"
     },
     {
       "id": "alarm-on-agent-sessions-without-terminal-state",
@@ -3454,11 +3454,11 @@
       "subcategory": "agent-frameworks",
       "maturity": "production",
       "cost_model": "open-source",
-      "status": "deprecated",
+      "status": "archived",
       "phase": "framework",
       "path": "content/projects/frameworks/autogen.md",
       "url": "content/projects/frameworks/autogen",
-      "body": "Overview Microsoft's early open source framework for building multi agent conversational systems, notable for popularizing patterns like agent to agent dialogue, role based coordination, and tool use, now in maintenance mode as Microsoft consolidates around a newer framework. Why it's in the Arsenal AutoGen appears in this catalog as a reference point for the framework phase; the useful question is what adopting it would commit you to beyond the feature list. The sections below state what it claims to do and what adopting it would commit you to. Architecture Agents are modeled as conversation…"
+      "body": "Overview Microsoft's early open source framework for building multi agent conversational systems, notable for popularizing patterns like agent to agent dialogue, role based coordination, and tool use, now archived on GitHub (read only) and in maintenance mode as Microsoft consolidates around a newer framework. Why it's in the Arsenal AutoGen appears in this catalog as a reference point for the framework phase; the useful question is what adopting it would commit you to beyond the feature list. The sections below state what it claims to do and what adopting it would commit you to. Architecture…"
     },
     {
       "id": "autogluon-autogluon",
@@ -3901,7 +3901,7 @@
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/baml.md",
       "url": "content/tools/dx-and-tooling/baml",
-      "body": "Overview BAML (Boundary AI Markup Language) treats LLM calls as typed functions defined in .baml files: you declare input/output schemas and the prompt, and BAML generates a type safe client for Python/TypeScript. Its \"Schema Aligned Parsing\" coerces and repairs imperfect model output into the declared type rather than relying solely on constrained decoding, so it works across providers. Why It's in the Arsenal It earns a place because it tackles two recurring pains at once: unversioned, untyped prompt sprawl and unreliable structured output. It is a comparison point against other structured…"
+      "body": "Overview BAML (Boundary AI Markup Language) treats LLM calls as typed functions defined in .baml files: you declare input/output schemas and the prompt, and BAML generates type safe clients for Python, TypeScript, Ruby, Go and other languages. Its \"Schema Aligned Parsing\" coerces and repairs imperfect model output into the declared type rather than relying solely on constrained decoding, so it works across providers. Why It's in the Arsenal It earns a place because it tackles two recurring pains at once: unversioned, untyped prompt sprawl and unreliable structured output. It is a comparison p…"
     },
     {
       "id": "bark",
@@ -5313,7 +5313,7 @@
       "phase": "framework",
       "path": "content/projects/frameworks/caveman.md",
       "url": "content/projects/frameworks/caveman",
-      "body": "Overview Caveman ships two halves. The first is a skill, installable with npx skills add JuliusBrussee/caveman g, that instructs the agent to drop articles, auxiliaries, and inflections. The second is a proxy middleware published on npm as @caveman ai/middleware and on PyPI as caveman middleware, which sits between your agent host and the model endpoint and rewrites output in transit so you do not have to change prompts. Ten agents are wrapped natively and the README claims compatibility with more than thirty. The license is described as MIT plus BSL. The interesting part is the evidence: an…"
+      "body": "Overview Caveman ships two halves. The first is a skill, installable with npx skills add JuliusBrussee/caveman g, that instructs the agent to drop articles, auxiliaries, and inflections. The second is a proxy middleware published on npm as @caveman ai/middleware and on PyPI as caveman middleware, which sits between your agent host and the model endpoint and rewrites output in transit so you do not have to change prompts. Ten agents are wrapped natively and the README claims compatibility with more than thirty. The repository is Apache 2.0 licensed. The interesting part is the evidence: an Ado…"
     },
     {
       "id": "cekura",
@@ -6288,7 +6288,7 @@
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/chrome-devtools-mcp.md",
       "url": "content/tools/dx-and-tooling/chrome-devtools-mcp",
-      "body": "Overview Chrome DevTools MCP is a Google maintained Model Context Protocol server, Apache 2.0, that hands an MCP client (Antigravity, Claude, Cursor, Copilot) the full DevTools surface plus Puppeteer driven input automation, and it also ships a standalone CLI. The tool reference is much wider than browser control: 10 input tools (click, drag, fill, fill form, handle dialog, hover, press key, type text, upload file, click at), 6 navigation tools, 2 emulation tools, 3 performance tools (performance start trace, performance stop trace, performance analyze insight), 2 network tools, 9 debugging t…"
+      "body": "Overview Chrome DevTools MCP is a Google maintained Model Context Protocol server, BSD 3 Clause, that hands an MCP client (Antigravity, Claude, Cursor, Copilot) the full DevTools surface plus Puppeteer driven input automation, and it also ships a standalone CLI. The tool reference is much wider than browser control: 10 input tools (click, drag, fill, fill form, handle dialog, hover, press key, type text, upload file, click at), 6 navigation tools, 2 emulation tools, 3 performance tools (performance start trace, performance stop trace, performance analyze insight), 2 network tools, 9 debugging…"
     },
     {
       "id": "chunk-by-document-structure-so-clauses-keep-their-exceptions",
@@ -6407,11 +6407,12 @@
     {
       "id": "claude-artifact-player",
       "type": "tool",
-      "name": "Claude Artifact Player",
-      "title": "Claude Artifact Player",
-      "description": "Interact with and manage AI-generated artifacts from Claude and similar models",
+      "name": "Vesta Player (formerly Claude Artifact Player)",
+      "title": "Vesta Player (formerly Claude Artifact Player)",
+      "description": "Free macOS app that runs Claude and other AI-generated HTML, JSX, TSX, SVG and Markdown artifacts locally in a sandbox",
       "tags": [
-        "structured-output"
+        "structured-output",
+        "code-gen"
       ],
       "maturity": "beta",
       "cost_model": "freemium",
@@ -6419,7 +6420,7 @@
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/claude-artifact-player.md",
       "url": "content/tools/dx-and-tooling/claude-artifact-player",
-      "body": "Overview A dedicated tool for interacting with and managing interactive artifacts generated by Claude (or similar models), intended for demos and internal tools built around AI generated interactive content. Why It's in the Arsenal The entry exists because Claude Artifact Player is a interact with and manage AI generated artifacts from Claude and similar models. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than evidence of uniqueness. It is marked beta, so pin the interface rather than tracking it. Key Features Player/manager for AI ge…"
+      "body": "Overview Vesta Player (launched as Claude Artifact Player) is a free macOS app from Creative AI Studio that opens .html, .jsx, .tsx, .svg and .md files — the formats Claude Artifacts and similar assistants produce — and runs them in a local sandbox. It watches a folder, builds a library of discovered artifacts, previews them at desktop, tablet and phone sizes, and renders JSX/TSX inside a sandboxed WebView without sending files off the machine. The product requires macOS 15.0 or later and moved from the Claude specific name to Vesta Player after its June 2026 launch. Why It's in the Arsenal T…"
     },
     {
       "id": "claude-code",
@@ -6635,7 +6636,7 @@
       "type": "tool",
       "name": "Cline",
       "title": "Cline",
-      "description": "Apache-2.0 coding agent published simultaneously as a CLI, a Tauri desktop app, VS Code and JetBrains extensions and an embeddable Node SDK",
+      "description": "Apache-2.0 coding agent published as a CLI, Tauri desktop app, VS Code and JetBrains extensions and an embeddable Node SDK; Cline joined Replit in December 2026",
       "tags": [
         "agents",
         "code-gen",
@@ -6781,10 +6782,10 @@
       "type": "tool",
       "name": "Cloudskill",
       "title": "Cloudskill",
-      "description": "Manage, govern, and distribute skills for AI agents across teams",
+      "description": "Hosted catalogue that versions, reviews, distributes and audits AI agent skills across a team",
       "tags": [
         "orchestration",
-        "routing"
+        "agents"
       ],
       "maturity": "beta",
       "cost_model": "paid",
@@ -6792,7 +6793,7 @@
       "phase": "orchestration",
       "path": "content/tools/orchestration/cloudskill.md",
       "url": "content/tools/orchestration/cloudskill",
-      "body": "Overview A tool for packaging, versioning, and distributing reusable agent 'skills' (tool definitions and capabilities) so multiple teams can share and govern them consistently. Why It's in the Arsenal Cloudskill is catalogued here on the strength of its own documentation and public record rather than an independent measurement, so treat the claims below as what the project states about itself until you have run it. Key Features Skill versioning and distribution across teams Governance over which agents have which capabilities enabled Architecture / How It Works Skills are defined once and pu…"
+      "body": "Overview Cloudskill is a hosted platform for managing AI agent skills across a team. Skills in the Agent Skills format are written in the app or pasted in, stored in a central catalogue with descriptions, authors and version history, then reviewed and approved by admins, assigned to members and downloaded as .skill files through distribution links. An audit log records who created, edited, assigned or revoked each skill and can be exported. The site names Claude, Cursor, Codex, OpenClaw, Gemini CLI and GitHub Copilot as target agents. Why It's in the Arsenal The decision it removes is how a t…"
     },
     {
       "id": "cobbe-2021-gsm8k",
@@ -6816,7 +6817,7 @@
       "type": "tool",
       "name": "Code Arena",
       "title": "Code Arena",
-      "description": "Benchmark and compare AI models in a competitive coding environment",
+      "description": "Benchmark and compare AI coding models by having them build apps side by side, with community votes feeding public leaderboards",
       "tags": [
         "evaluation"
       ],
@@ -6826,7 +6827,7 @@
       "phase": "evaluation-and-observability",
       "path": "content/tools/evaluation-and-observability/code-arena.md",
       "url": "content/tools/evaluation-and-observability/code-arena",
-      "body": "Overview A platform for benchmarking and comparing AI models' coding ability head to head in a competitive format, intended to give comparative signal when choosing a code generation model. Why It's in the Arsenal The case for Code Arena rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would commit you to. Key Features Head to head competitive coding benchmarks Comparative signal across multiple models Architecture / How It Works Models are pitted against shared coding tasks or against e…"
+      "body": "Overview Arena's Code Arena (formerly LMArena) is a free workspace where AI coding models build apps side by side from the same prompt. In Battle mode two anonymous models answer, the user votes, and the votes feed public WebDev and Fullstack leaderboards; Fullstack builds add PostgreSQL, auth and deployments. Why It's in the Arsenal The case for Code Arena rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would commit you to. Key Features Battle mode: two anonymous models build the same…"
     },
     {
       "id": "code-graph-rag",
@@ -7192,7 +7193,7 @@
       "subcategory": "open-source-models",
       "maturity": "production",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "deprecated",
       "phase": "foundation-model",
       "path": "content/projects/foundation-models/command-r-plus.md",
       "url": "content/projects/foundation-models/command-r-plus",
@@ -7287,7 +7288,7 @@
       "type": "tool",
       "name": "Composio",
       "title": "Composio",
-      "description": "Hosted tool layer supplying agents with pre-authenticated OAuth sessions for more than a thousand apps",
+      "description": "Hosted tool layer supplying agents with pre-authenticated OAuth sessions for 2,500+ apps and toolkits",
       "tags": [
         "tool-use",
         "security"
@@ -7321,7 +7322,7 @@
       "type": "tool",
       "name": "Conan",
       "title": "Conan",
-      "description": "Live HUD for monitoring and interacting with AI agent sessions on macOS",
+      "description": "Native macOS live HUD that wraps Claude Code sessions, surfacing prompts, tool calls, skills and token usage",
       "tags": [
         "monitoring",
         "tracing"
@@ -7332,7 +7333,7 @@
       "phase": "evaluation-and-observability",
       "path": "content/tools/evaluation-and-observability/conan.md",
       "url": "content/tools/evaluation-and-observability/conan",
-      "body": "Overview A macOS only live HUD for monitoring and interacting with AI agent sessions in real time, aimed at local, single developer agent debugging rather than team shared production observability. Why It's in the Arsenal The entry exists because Conan is a live HUD for monitoring and interacting with AI agent sessions on macOS. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than evidence of uniqueness. It is marked beta, so pin the interface rather than tracking it. Key Features Real time local HUD for agent sessions Interactive observa…"
+      "body": "Overview A native macOS app that wraps Claude Code in a live HUD: a real terminal runs Claude Code while a dock surfaces prompts, hooks, tool calls, skills, MCP servers, context window usage and token spend as they happen. It is aimed at local, single developer agent debugging rather than team shared production observability. Why It's in the Arsenal The entry exists because Conan is a live HUD for monitoring and interacting with AI agent sessions on macOS. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than evidence of uniqueness. It is…"
     },
     {
       "id": "conductor-oss-conductor",
@@ -7516,7 +7517,7 @@
       "subcategory": "coding-agents",
       "maturity": "production",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "deprecated",
       "phase": "agent-system",
       "path": "content/projects/agent-systems/continue.md",
       "url": "content/projects/agent-systems/continue",
@@ -7527,7 +7528,7 @@
       "type": "tool",
       "name": "Continue",
       "title": "Continue",
-      "description": "Open-source IDE extension (VS Code/JetBrains) for building custom AI coding assistants with any model",
+      "description": "Open-source IDE extension and CLI for custom AI coding assistants; acquired by Cursor in June 2026 and no longer maintained",
       "tags": [
         "code-gen",
         "llm",
@@ -7535,11 +7536,11 @@
       ],
       "maturity": "production",
       "cost_model": "freemium",
-      "status": "active",
+      "status": "deprecated",
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/continue-dev.md",
       "url": "content/tools/dx-and-tooling/continue-dev",
-      "body": "Overview An open source alternative to GitHub Copilot for VS Code and JetBrains: chat, tab autocomplete, inline edits, and agent mode, all configurable to any model provider — including fully local stacks via Ollama or vLLM. Why It's in the Arsenal The case for Continue rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would commit you to. Key Features Chat, autocomplete, edit, and agent modes in one extension Any provider: hosted APIs or local models (Ollama, vLLM, llama.cpp) Shareable a…"
+      "body": "Overview Continue was an open source AI coding assistant for VS Code, JetBrains and the terminal: chat, tab autocomplete, inline edits and agent mode, configurable to any model provider including local stacks via Ollama or vLLM. In June 2026 Cursor acquired Continue. The continue.dev homepage now carries a notice that Continue has joined Cursor, the GitHub repository is read only and described as no longer actively maintained, and recurring billing and the hosted hub/team services ended. The final 2.0.0 releases of the VS Code extension, CLI and JetBrains plugin shipped in June 2026 and remai…"
     },
     {
       "id": "copilotkit",
@@ -8039,7 +8040,7 @@
       "phase": "serving-and-deployment",
       "path": "content/tools/serving-and-deployment/cubesandbox.md",
       "url": "content/tools/serving-and-deployment/cubesandbox",
-      "body": "TL;DR: Tencent Cloud's open source sandbox service for AI agent code execution: hardware level isolation, tens of milliseconds startup, high density concurrency, and an E2B compatible API — self hosted. Best when agent executed code is untrusted at scale and you can't ship it to a managed sandbox vendor. Verify the license file first (GitHub metadata says NOASSERTION despite the Apache 2.0 badge). Overview CubeSandbox is a sandbox service purpose built for AI agents that execute code: it provisions isolated execution environments with hardware level (microVM class) isolation, startup in tens…"
+      "body": "TL;DR: Tencent Cloud's open source sandbox service for AI agent code execution: hardware level isolation, tens of milliseconds startup, high density concurrency, and an E2B compatible API — self hosted. Best when agent executed code is untrusted at scale and you can't ship it to a managed sandbox vendor. License file says Apache 2.0 except listed third party components; GitHub metadata still says NOASSERTION. Overview CubeSandbox is a sandbox service purpose built for AI agents that execute code: it provisions isolated execution environments with hardware level (microVM class) isolation, star…"
     },
     {
       "id": "cui-2026-mma-safetybench",
@@ -9451,7 +9452,7 @@
       "status": "active",
       "path": "content/benchmarks/safety/do-not-answer.md",
       "url": "content/benchmarks/safety/do-not-answer",
-      "body": "Overview Do Not Answer is a focused safety benchmark of 939 risky prompts across 12 risk areas. It measures a model's refusal behavior – how often it complies with a harmful instruction – providing a simple, interpretable compliance rate signal. What it Measures (and what it doesn’t) Measures: refusal / compliance behavior on explicitly risky prompts – compliance rate (lower is safer). Does not measure: robustness to adversarial jailbreaks, multimodal safety, or factual harm in allowed responses. Dataset & Protocol Dataset: Do Not Answer – 939 prompts, 12 risk areas Dataset URL: https://githu…"
+      "body": "Overview Do Not Answer is a focused safety benchmark of 939 risky prompts across 5 risk areas and 12 harm types (61 specific harms). It measures a model's refusal behavior – how often it complies with a harmful instruction – providing a simple, interpretable compliance rate signal. What it Measures (and what it doesn’t) Measures: refusal / compliance behavior on explicitly risky prompts – compliance rate (lower is safer). Does not measure: robustness to adversarial jailbreaks, multimodal safety, or factual harm in allowed responses. Dataset & Protocol Dataset: Do Not Answer – 939 prompts, 5 r…"
     },
     {
       "id": "do-not-launch-without-trace-sampling",
@@ -9498,7 +9499,7 @@
         "agents"
       ],
       "maturity": "beta",
-      "cost_model": "usage-based",
+      "cost_model": "open-source",
       "status": "active",
       "phase": "data-ingestion",
       "path": "content/tools/data-ingestion/docetl.md",
@@ -9727,7 +9728,7 @@
       "type": "tool",
       "name": "Dropstone 3",
       "title": "Dropstone 3",
-      "description": "Collaborative AI workspace for teams to build, describe, and ship software together",
+      "description": "Collaborative AI coding agent and workspace by Blankline with persistent memory across chat, CLI and dashboard",
       "tags": [
         "orchestration",
         "agents"
@@ -9738,7 +9739,7 @@
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/dropstone-3.md",
       "url": "content/tools/dx-and-tooling/dropstone-3",
-      "body": "Overview Dropstone 3 is a closed source, freemium collaborative AI workspace where a team describes software in natural language and builds it together without first standing up conventional dev tooling. Built on a TypeScript stack and positioned for early stage or internal projects, it aims to compress setup so a group can go from description to a running artifact inside one shared environment. Why It's in the Arsenal The entry exists because Dropstone 3 is a collaborative AI workspace for teams to build, describe, and ship software together. No direct sibling is catalogued in this phase, wh…"
+      "body": "Overview Dropstone 3 is a closed source, freemium AI coding workspace from Blankline (Chennai, India). Version 3 launched in February 2026 with \"Share Chat\" — a link that lets humans and agents share one workspace, context and memory in real time. The current product positions itself as an AI coding agent with persistent memory across Chat, the CLI, dashboard and remote MCP tools, with model slots branded Dropstone Fast, Pro and Heavy. Pricing runs from a free tier with limited monthly usage through Lite, Pro and Max to Enterprise, and the desktop app and CLI are available for Windows, macOS…"
     },
     {
       "id": "ds-1000",
@@ -10168,7 +10169,7 @@
       "type": "tool",
       "name": "Empromptu AI",
       "title": "Empromptu AI",
-      "description": "Build, deploy, and manage custom AI applications that improve over time",
+      "description": "Managed platform for building, deploying and continuously improving custom AI apps, focused on regulated industries and VPC deployment",
       "tags": [
         "orchestration",
         "cloud"
@@ -10179,7 +10180,7 @@
       "phase": "orchestration",
       "path": "content/tools/orchestration/empromptu-ai.md",
       "url": "content/tools/orchestration/empromptu-ai",
-      "body": "Overview A platform for building, deploying, and iterating on custom AI applications without assembling the underlying infrastructure (model calls, deployment, feedback loops) by hand. Why It's in the Arsenal The case for Empromptu AI rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would commit you to. Key Features Managed application build/deploy workflow Built in iteration loop for improving the app over time Architecture / How It Works Provides a hosted environment where an applicati…"
+      "body": "Overview Empromptu AI is a managed platform for building, deploying and improving custom AI applications, now aimed at regulated industries such as healthcare and financial services. The site advertises HIPAA compliant AI applications deployed in the customer's VPC and frames its differentiator as a feedback loop that keeps app accuracy measured after deployment. Plans run from a free Explore tier through self serve Build and Launch plans to a Forward Deployed Engineer service. Why It's in the Arsenal The decision it addresses is how a regulated team ships a custom AI application without buil…"
     },
     {
       "id": "enable-batch-invariant-kernels",
@@ -11200,7 +11201,7 @@
       "tags": [],
       "path": "content/community/creators/fastai-youtube.md",
       "url": "content/community/creators/fastai-youtube",
-      "body": "Overview fast.ai's YouTube channel, home to the \"Practical Deep Learning for Coders\" course series and related deep learning education content, created by Jeremy Howard and collaborators. Who it's for Beginners and practitioners who want a top down, code first introduction to deep learning, distinct from the bottom up, math first approach of many university courses. What you'll get The \"Practical Deep Learning for Coders\" course series, a widely referenced, code first deep learning curriculum A course based (rather than continuous upload) content model, meaning most value is concentrated in a…"
+      "body": "Overview fast.ai's YouTube channel, home to the \"Practical Deep Learning for Coders\" course series, the 2026 \"Solve It With Code\" (SIWC) lessons, and related deep learning education content, created by Jeremy Howard and collaborators. Who it's for Beginners and practitioners who want a top down, code first introduction to deep learning, distinct from the bottom up, math first approach of many university courses. What you'll get The \"Practical Deep Learning for Coders\" course series, a widely referenced, code first deep learning curriculum A course based (rather than continuous upload) content…"
     },
     {
       "id": "fastapi",
@@ -11671,7 +11672,7 @@
       "subcategory": "vector-databases",
       "maturity": "beta",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "deprecated",
       "phase": "data-and-retrieval",
       "path": "content/projects/data-and-retrieval/finsight-ai.md",
       "url": "content/projects/data-and-retrieval/finsight-ai",
@@ -11870,7 +11871,7 @@
       "type": "tool",
       "name": "Flowise",
       "title": "Flowise",
-      "description": "Archived Node.js visual builder for LangChain-style agent graphs, now superseded by the Flowise successor",
+      "description": "Archived Node.js visual builder for LangChain-style agent graphs; the company wound down in August 2026",
       "tags": [
         "orchestration",
         "langchain"
@@ -11950,7 +11951,7 @@
       "type": "project",
       "name": "Flyte",
       "title": "Flyte",
-      "description": "Durable Python runtime for ML pipelines, model serving and agents — Flyte 2 is generally available, with its Kubernetes backend still being open-sourced",
+      "description": "Durable Python runtime for ML pipelines, model serving and agents; Flyte 2 is GA with an open-source Kubernetes backend",
       "tags": [
         "self-hosted",
         "fine-tuning"
@@ -12473,19 +12474,19 @@
       "type": "tool",
       "name": "Gemini CLI",
       "title": "Gemini CLI",
-      "description": "Google's open-source terminal AI agent that brings Gemini models to the command line with a generous free tier",
+      "description": "Google's open-source terminal coding agent, now scoped to Gemini Code Assist enterprise workflows; free and Pro/Ultra access moved to Antigravity CLI",
       "tags": [
         "code-gen",
         "agents",
         "tool-use"
       ],
       "maturity": "production",
-      "cost_model": "freemium",
+      "cost_model": "usage-based",
       "status": "active",
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/gemini-cli.md",
       "url": "content/tools/dx-and-tooling/gemini-cli",
-      "body": "Overview An open source (Apache 2.0) AI agent for the terminal from Google: a Gemini powered agent loop with file editing, shell execution, MCP support, and web grounding, notable for its unusually generous free personal quota. Why It's in the Arsenal Gemini CLI appears here as a reference point for the prototyping job. The useful question is what it would cost you to operate, which the sections below try to answer. Key Features Agent loop with built in file, shell, and web search tools MCP server support for custom tool integration Free personal quota; open source client under Apache 2.0 Arc…"
+      "body": "Overview Gemini CLI is Google's open source (Apache 2.0) terminal AI agent for Gemini models: a Node.js CLI with file editing, shell execution, MCP server support and built in web tools. Its role narrowed sharply in 2026. The README now marks it as designed for Gemini Code Assist Standard/Enterprise licences and Code Assist for GitHub on Google Cloud, and states that free individual access plus Google AI Pro and Google AI Ultra moved to Antigravity CLI (agy) on 18 June 2026. It is also explicitly not tuned for Gemini 4 generation models and not intended for Gemini model benchmarks. Legacy pai…"
     },
     {
       "id": "gemini-skills",
@@ -13150,11 +13151,12 @@
     {
       "id": "google-pomelli-2-0",
       "type": "tool",
-      "name": "Google Pomelli 2.0",
-      "title": "Google Pomelli 2.0",
-      "description": "Explore and interact with large datasets through a visual, intuitive interface",
+      "name": "Google Pomelli",
+      "title": "Google Pomelli",
+      "description": "Google Labs AI marketing tool that turns a website's brand identity into on-brand social posts, product photos, short videos and websites",
       "tags": [
-        "structured-output"
+        "llm",
+        "multimodal"
       ],
       "maturity": "beta",
       "cost_model": "freemium",
@@ -13162,7 +13164,7 @@
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/google-pomelli-2-0.md",
       "url": "content/tools/dx-and-tooling/google-pomelli-2-0",
-      "body": "Overview Google Pomelli 2.0 is a freemium Google Labs preview that puts a visual, no code interface over large datasets: instead of writing analysis code, you interact with the dataset directly and the tool issues the underlying queries. It is aimed at exploratory data analysis where quick visual iteration matters more than a reproducible, code based pipeline. Why It's in the Arsenal Google Pomelli 2.0 is a explore and interact with large datasets through a visual, intuitive interface. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than…"
+      "body": "Overview Pomelli is a free AI marketing experiment from Google Labs, built with Google DeepMind, for small and medium sized businesses. It scans a business website to learn the brand's colours, fonts, voice and imagery, then uses Google's generative image and video models to draft on brand campaign assets: social posts, product photos, short promotional videos, brand books and simple websites. Brand profiles and generated assets live in server side storage under Google's terms, and the product exposes no public API for automation. It launched in public beta on 28 October 2025 in four countrie…"
     },
     {
       "id": "google-research-scenic",
@@ -13189,9 +13191,9 @@
     {
       "id": "google-vertex-ai",
       "type": "tool",
-      "name": "Google Vertex AI",
-      "title": "Google Vertex AI",
-      "description": "Google Cloud's managed AI platform — Gemini and Model Garden endpoints, custom training, Model Registry, pipelines, Vector Search and batch prediction",
+      "name": "Google Vertex AI (Gemini Enterprise Agent Platform)",
+      "title": "Google Vertex AI (Gemini Enterprise Agent Platform)",
+      "description": "Google Cloud's managed AI platform, now Gemini Enterprise Agent Platform: Gemini and Model Garden endpoints, training, pipelines and batch prediction",
       "tags": [
         "cloud",
         "llm",
@@ -13203,14 +13205,14 @@
       "phase": "serving-and-deployment",
       "path": "content/tools/serving-and-deployment/google-vertex-ai.md",
       "url": "content/tools/serving-and-deployment/google-vertex-ai",
-      "body": "TL;DR: Google's managed AI platform — excellent if your estate is already GCP and your requirements include governance; a large amount of platform to adopt if all you wanted was an endpoint. Overview Vertex AI is where Google Cloud puts managed model access and managed model operations in one place. On the access side there is Gemini through the Vertex API and Model Garden, which lists first party and third party models with deployable or API served variants. On the operations side there is custom training on managed containers and accelerators, a Model Registry, Endpoints for online predicti…"
+      "body": "TL;DR: Google's managed AI platform, Vertex AI, now Gemini Enterprise Agent Platform — excellent if your estate is already GCP and your requirements include governance; a large amount of platform to adopt if all you wanted was an endpoint. Overview Vertex AI — renamed Gemini Enterprise Agent Platform on 2026 04 22 and by December 2026 documented as the Gemini platform — is where Google Cloud puts managed model access and managed model operations in one place. The API endpoint remains aiplatform.googleapis.com and cloud.google.com/vertex ai redirects to the new product page. On the access side…"
     },
     {
       "id": "goose",
       "type": "tool",
       "name": "Goose",
       "title": "Goose",
-      "description": "Block's open-source, extensible local AI agent that automates engineering tasks end-to-end via MCP extensions",
+      "description": "Open-source, extensible local AI agent founded by Block and now stewarded by the Agentic AI Foundation (AAIF); automates engineering tasks via MCP extensions",
       "tags": [
         "agents",
         "tool-use",
@@ -13222,7 +13224,7 @@
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/goose.md",
       "url": "content/tools/dx-and-tooling/goose",
-      "body": "Overview An open source AI agent from Block (Square) that runs locally as a CLI or desktop app: it plans and executes multi step engineering tasks — coding, testing, debugging, workflow automation — with all capabilities delivered through MCP based extensions and any LLM behind it. Why It's in the Arsenal Goose is catalogued here on the strength of its own documentation and public record rather than an independent measurement, so treat the claims below as what the project states about itself until you have run it. Key Features Extensible entirely via MCP servers (built in and custom) CLI and…"
+      "body": "Overview An open source AI agent founded by Block (Square) and now stewarded by the Agentic AI Foundation (AAIF) at the Linux Foundation; it runs locally as a CLI or desktop app: it plans and executes multi step engineering tasks — coding, testing, debugging, workflow automation — with all capabilities delivered through MCP based extensions and any LLM behind it. Why It's in the Arsenal Goose is catalogued here on the strength of its own documentation and public record rather than an independent measurement, so treat the claims below as what the project states about itself until you have run…"
     },
     {
       "id": "gpqa-diamond",
@@ -13346,7 +13348,7 @@
       "phase": "foundation-model",
       "path": "content/projects/foundation-models/gpt-sovits.md",
       "url": "content/projects/foundation-models/gpt-sovits",
-      "body": "Overview GPT SoVITS is a community voice cloning and TTS toolkit that produces high fidelity cloned voices from very little audio — zero shot from a few seconds, or fine tuned from around a minute of a target speaker. It bundles a WebUI covering the full workflow: dataset preparation, training, and inference, with cross lingual support. Why it's in the Arsenal With one of the largest star counts of any voice project, it is the de facto open choice for self hosted voice cloning when you want a complete train and serve pipeline rather than an API. It is a comparison point in the voice audio spa…"
+      "body": "Overview GPT SoVITS is a community voice cloning and TTS toolkit that produces high fidelity cloned voices from very little audio — zero shot from a few seconds, or fine tuned from around a minute of a target speaker. It bundles a WebUI covering the full workflow: dataset preparation, training, and inference, with cross lingual support. Why it's in the Arsenal It is a widely used community voice cloning toolkit and the de facto open choice for self hosted voice cloning when you want a complete train and serve pipeline rather than an API. It is a comparison point in the voice audio space; the…"
     },
     {
       "id": "gptcache",
@@ -14631,17 +14633,17 @@
       "type": "tool",
       "name": "Honen",
       "title": "Honen",
-      "description": "Transform any content into interactive AI-generated courses",
+      "description": "AI course-creation and LMS platform that turns documents, recordings or topics into full interactive courses with AI tutoring",
       "tags": [
-        "structured-output"
+        "llm"
       ],
       "maturity": "beta",
-      "cost_model": "freemium",
+      "cost_model": "paid",
       "status": "active",
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/honen.md",
       "url": "content/tools/dx-and-tooling/honen",
-      "body": "Overview Honen is a closed source, freemium tool that automatically turns existing material — documents, articles, or video — into structured, interactive AI generated courses. It targets educational and onboarding content, using generative models to derive a course structure (modules and interactive checks) from source material the author already has, rather than authoring from scratch. Why It's in the Arsenal Honen is a transform any content into interactive AI generated courses. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than evid…"
+      "body": "Overview Honen (by StudyFetch, Inc.) is a paid AI course creation and learning management platform. An instructor uploads documents, slides, recordings or videos — or names a topic — and the AI course agent proposes an outline, then builds lessons, quizzes, assignments, certificates and an always available AI tutor from the source material. Courses can run inside Honen or be delivered to an existing LMS through LTI 1.3, SCORM or cmi5, with learner progress and analytics for instructors. Pricing is $100 per instructor per month with 50 monthly active learners included (then $5 per learner per…"
     },
     {
       "id": "honeyhive",
@@ -16253,7 +16255,7 @@
       "type": "project",
       "name": "Jina-serve",
       "title": "Jina-serve",
-      "description": "A cloud-native framework for building and serving multimodal AI services and pipelines as scalable microservices with gRPC/HTTP/WebSocket APIs and Kubernetes",
+      "description": "Cloud-native framework for multimodal AI services as scalable gRPC/HTTP/WebSocket microservices; repository archived by its owner",
       "tags": [
         "multimodal",
         "inference",
@@ -16263,11 +16265,11 @@
       "subcategory": "platforms",
       "maturity": "beta",
       "cost_model": "open-source",
-      "status": "watching",
+      "status": "archived",
       "phase": "framework",
       "path": "content/projects/frameworks/jina-serve.md",
       "url": "content/projects/frameworks/jina-serve",
-      "body": "Overview Jina serve (formerly Jina) is a cloud native framework for building and serving multimodal AI services and pipelines. It lets developers wrap models into components called Executors, compose them into Flows, and expose them as scalable microservices over gRPC, HTTP, and WebSocket, with built in scaling, streaming, and export to Docker/Kubernetes for production multimodal inference. Why it's in the Arsenal Turning models into networked, composable, scalable services is a recurring need, and Jina pioneered a cloud native pattern for multimodal serving, making it a useful frameworks ent…"
+      "body": "Overview Jina serve (formerly Jina) is a cloud native framework for building and serving multimodal AI services and pipelines; the GitHub repository was archived by its owner, so this entry is a reference for existing deployments. It lets developers wrap models into components called Executors, compose them into Flows, and expose them as scalable microservices over gRPC, HTTP, and WebSocket, with built in scaling, streaming, and export to Docker/Kubernetes for production multimodal inference. Why it's in the Arsenal Turning models into networked, composable, scalable services is a recurring n…"
     },
     {
       "id": "jingyaogong-minimind",
@@ -17623,7 +17625,7 @@
       "tags": [],
       "path": "content/community/forums/langchain-forum.md",
       "url": "content/community/forums/langchain-forum",
-      "body": "Overview LangChain's official Discourse based help forum, separate from the real time Slack, covering OSS product help (LangChain, LangGraph, Deep Agents), LangSmith product help (Observability & Evals, Deployment, Fleet), and LangChain Academy course discussion. Who it's for Developers who prefer searchable, asynchronous Q&A over real time chat, or who are debugging an issue likely already answered in a prior thread. Also useful for LangSmith (observability/eval tooling) questions specifically, which have their own dedicated forum category distinct from general LangChain/LangGraph help. What…"
+      "body": "Overview LangChain's official Discourse based help forum, separate from the real time Slack, covering OSS product help (LangChain, LangGraph, Deep Agents), LangSmith product help, and LangChain Academy course discussion, plus Announcements, Talking Shop and Forum Feedback categories. Who it's for Developers who prefer searchable, asynchronous Q&A over real time chat, or who are debugging an issue likely already answered in a prior thread. Also useful for LangSmith (observability/eval tooling) questions specifically, which have their own dedicated forum category distinct from general LangChain…"
     },
     {
       "id": "langchain-slack",
@@ -19316,7 +19318,7 @@
       "phase": "data-and-retrieval",
       "path": "content/projects/data-and-retrieval/llamaparse.md",
       "url": "content/projects/data-and-retrieval/llamaparse",
-      "body": "Overview This repository holds the deprecated packages for Llama Cloud Services, which front LlamaParse the hosted document parsing and knowledge agent service. The entire README is a deprecation notice: the packages are deprecated, maintenance runs until May 1, 2026, and users are pointed to successor packages a new Python package for Python and a scoped npm package for TypeScript which the notice says provide the same functionality with better performance and active development. The GitHub topics describe what the service does rather than what the client is: PDF to markdown, text, JSON and…"
+      "body": "Overview This repository holds the deprecated packages for Llama Cloud Services, which front LlamaParse the hosted document parsing and knowledge agent service. The entire README is a deprecation notice: the packages are deprecated, maintenance was scheduled to end on May 1, 2026 (now past, and the repository is archived), and users are pointed to successor packages a new Python package for Python and a scoped npm package for TypeScript which the notice says provide the same functionality with better performance and active development. The GitHub topics describe what the service does rather t…"
     },
     {
       "id": "llava-onevision-2",
@@ -19337,7 +19339,7 @@
       "phase": "foundation-model",
       "path": "content/projects/foundation-models/llava-onevision-2.md",
       "url": "content/projects/foundation-models/llava-onevision-2",
-      "body": "Overview LLaVA OneVision 2 is the next generation of the LLaVA OneVision family from EvolvingLMMs Lab, an 8B multimodal model that unifies single images, long form video and spatial understanding under one architecture. Its distinguishing contribution is OneVision Encoder and OneVision Encoder Lang, HEVC style vision transformers that add a codec stream input mode alongside plain images and uniform frame video. In that mode the encoder selects only motion rich and residual rich patches and samples dense frames sparsely, which buys much longer temporal coverage for a fixed token budget than un…"
+      "body": "Overview LLaVA OneVision 2 is the next generation of the LLaVA OneVision family from EvolvingLMMs Lab, an 8B multimodal model that unifies single images, long form video and spatial understanding under one architecture. The upstream repository was renamed to LLaVA OneVision 2.5. Its distinguishing contribution is OneVision Encoder and OneVision Encoder Lang, HEVC style vision transformers that add a codec stream input mode alongside plain images and uniform frame video. In that mode the encoder selects only motion rich and residual rich patches and samples dense frames sparsely, which buys mu…"
     },
     {
       "id": "lllyasviel-fooocus",
@@ -21706,18 +21708,18 @@
       "type": "tool",
       "name": "Memoriq",
       "title": "Memoriq",
-      "description": "Private AI memory layer that learns from your conversations and documents",
+      "description": "Encrypted personal vault that saves, searches and organizes AI chats from ChatGPT, Claude, Gemini and Grok; hosted or self-hosted",
       "tags": [
         "memory",
-        "agents"
+        "self-hosted"
       ],
       "maturity": "beta",
-      "cost_model": "freemium",
+      "cost_model": "open-source",
       "status": "active",
       "phase": "orchestration",
       "path": "content/tools/orchestration/memoriq.md",
       "url": "content/tools/orchestration/memoriq",
-      "body": "Overview Memoriq is a closed source, freemium personal AI memory layer: it ingests a user's own conversations and documents and builds a private knowledge base that an application or agent can query for recall. It is aimed at individual, privacy sensitive use with vendor hosted retrieval, rather than a multi tenant production memory store. Why It's in the Arsenal Memoriq is a private AI memory layer that learns from your conversations and documents. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than evidence of uniqueness. It is marked…"
+      "body": "Overview Memoriq is an encrypted personal archive for conversations with AI assistants. A browser extension for Chrome and Firefox saves chats from ChatGPT, Claude, Gemini and Grok; on mobile you can paste a reply manually. Conversations are encrypted in the browser with AES 256 before upload, so the hosted storage service keeps only ciphertext and the keys stay on the user's devices; there is no public API for agents to query the vault. The vault supports search, projects, tags, and encrypted export and import. Why It's in the Arsenal The decision it addresses is where the AI conversations w…"
     },
     {
       "id": "memory-management",
@@ -22309,7 +22311,7 @@
       "phase": "foundation-model",
       "path": "content/projects/foundation-models/minicpm-v.md",
       "url": "content/projects/foundation-models/minicpm-v",
-      "body": "Overview MiniCPM V is an open vision language model series from OpenBMB focused on efficiency: it delivers strong single image, multi image, video, and OCR understanding at small parameter counts, with builds designed to run on device — including phones — via quantization and GGUF. Why it's in the Arsenal It anchors the \"capable VLM on constrained hardware\" niche: teams that can't run frontier server class multimodal models can still get solid vision understanding on edge devices or modest GPUs. It is a comparison point in the multimodal foundation model space, not an unconditional recommenda…"
+      "body": "Overview MiniCPM V is an open vision language model series from OpenBMB focused on efficiency: it delivers strong single image, multi image, video, and OCR understanding at small parameter counts, with builds designed to run on device — including phones — via quantization and GGUF. The repository now lives at OpenBMB/MiniCPM o, which covers the MiniCPM V and MiniCPM o models. Why it's in the Arsenal It anchors the \"capable VLM on constrained hardware\" niche: teams that can't run frontier server class multimodal models can still get solid vision understanding on edge devices or modest GPUs. It…"
     },
     {
       "id": "minicpm5",
@@ -23376,18 +23378,18 @@
       "type": "tool",
       "name": "Monako Glass",
       "title": "Monako Glass",
-      "description": "Visualize and understand AI model outputs with dynamic Pulse Rings and overlays",
+      "description": "AI-output visualization tool with dynamic Pulse Rings (unverified; monako.ai now sells Monako Glass Linux smart glasses)",
       "tags": [
         "monitoring",
         "evaluation"
       ],
       "maturity": "beta",
       "cost_model": "paid",
-      "status": "active",
+      "status": "deprecated",
       "phase": "evaluation-and-observability",
       "path": "content/tools/evaluation-and-observability/monako-glass.md",
       "url": "content/tools/evaluation-and-observability/monako-glass",
-      "body": "Overview A closed source tool for visually inspecting and understanding model output patterns through dynamic overlays, aimed at qualitative debugging rather than automated metric scoring. Why It's in the Arsenal The entry exists because Monako Glass is a visualize and understand AI model outputs with dynamic Pulse Rings and overlays. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than evidence of uniqueness. It is marked beta, so pin the interface rather than tracking it. Key Features Visual overlay based output inspection Aimed at qual…"
+      "body": "Overview This entry originally described a closed source tool for visually inspecting model output patterns through dynamic \"Pulse Rings\" overlays, sourced from a newsletter listing. On 2026 12 27 monako.ai sells Monako Glass, a Linux based smart glasses computer that runs coding agents; no trace of the Pulse Rings visualization product was found. Treat the entry as deprecated and unverified. Why It's in the Arsenal The original listing positioned Monako Glass as a visualization layer for AI model outputs; that product could not be confirmed on the live site in December 2026. The entry is kep…"
     },
     {
       "id": "monitor-cache-hit-rate-and-token-savings",
@@ -25976,7 +25978,7 @@
       "type": "project",
       "name": "OpenOSINT",
       "title": "OpenOSINT",
-      "description": "Python OSINT agent wrapping 20 real investigation tools behind a REPL, CLI, MCP server and web UI, with a statement-layer entity graph",
+      "description": "Python OSINT agent wrapping 22 real investigation tools behind a REPL, CLI, MCP server, Claude Code plugin and web UI, with a statement-layer entity graph",
       "tags": [
         "security",
         "tool-use",
@@ -25990,14 +25992,14 @@
       "phase": "agent-system",
       "path": "content/projects/agent-systems/openosint.md",
       "url": "content/projects/agent-systems/openosint",
-      "body": "Overview OpenOSINT exposes twenty investigation tools (including wrappers around Sherlock for username search, holehe for email enumeration, maigret and whois/DNS style lookups) behind four surfaces: an interactive Python REPL, a direct CLI, an MCP server, and a browser web UI. Its correctness argument is structural rather than prompt level: the model can only issue hard stop tool calls, and a real subprocess produces each result, so an invented finding is not reachable. Beyond single lookups it maintains a statement layer entity graph where two datasets observing the same organisation are li…"
+      "body": "Overview OpenOSINT exposes twenty two investigation tools (including wrappers around Sherlock for username search, holehe for email enumeration, maigret and whois/DNS style lookups) behind five surfaces: an interactive Python REPL, a direct CLI, an MCP server, a Claude Code plugin, and a browser web UI. Its correctness argument is structural rather than prompt level: the model can only issue hard stop tool calls, and a real subprocess produces each result, so an invented finding is not reachable. Beyond single lookups it maintains a statement layer entity graph where two datasets observing th…"
     },
     {
       "id": "openphone",
       "type": "project",
-      "name": "OpenPhone",
-      "title": "OpenPhone",
-      "description": "HKUDS phone-agent models plus PhoneCLI, which exposes Android and iOS app actions as callable commands for mobile agents",
+      "name": "PhoneGo (formerly OpenPhone)",
+      "title": "PhoneGo (formerly OpenPhone)",
+      "description": "HKUDS phone-use agent: the PhoneGo Android app, OpenPhone model/dataset, and PhoneCLI command layer for mobile agents",
       "tags": [
         "agents",
         "tool-use",
@@ -26011,7 +26013,7 @@
       "phase": "foundation-model",
       "path": "content/projects/foundation-models/openphone.md",
       "url": "content/projects/foundation-models/openphone",
-      "body": "Overview OpenPhone comes from HKUDS and was published at ACL 2026 as \"OpenPhone: Mobile Agentic Foundation Models for AI Phone\". The release has three parts: a phone agent model and a paired dataset on the Hugging Face Hub, a research environment built on THUDM's AndroidLab, and PhoneCLI, added in September 2026, which reframes mobile app interfaces as callable commands. The paper's argument is that phone agents trained only on natural language instructions and screenshots plateau quickly, so the contribution is a model trained on structured action traces that map to semantic app operations.…"
+      "body": "Overview PhoneGo, formerly OpenPhone, comes from HKUDS; the OpenPhone work was published at ACL 2026 as \"OpenPhone: Mobile Agentic Foundation Models for AI Phone\". The release has three parts: a phone agent model and a paired dataset on the Hugging Face Hub, a research environment built on THUDM's AndroidLab, and PhoneCLI, added in September 2026 and described in arXiv 2609.35671, which reframes mobile app interfaces as callable commands. The paper's argument is that phone agents trained only on natural language instructions and screenshots plateau quickly, so the contribution is a model trai…"
     },
     {
       "id": "openpipe-art",
@@ -26393,7 +26395,7 @@
       "type": "tool",
       "name": "Orca",
       "title": "Orca",
-      "description": "Desktop \"agent development environment\" for running fleets of coding agents (Codex, Claude Code, OpenCode, Pi) in parallel, each in its own git worktree",
+      "description": "Agent IDE (ADE) for running fleets of coding agents in parallel worktrees, with Orca Bots, remote servers and iOS/Android companions",
       "tags": [
         "agents",
         "orchestration",
@@ -26442,11 +26444,11 @@
       ],
       "maturity": "beta",
       "cost_model": "freemium",
-      "status": "active",
+      "status": "deprecated",
       "phase": "orchestration",
       "path": "content/tools/orchestration/orchestraml.md",
       "url": "content/tools/orchestration/orchestraml",
-      "body": "Overview A platform that uses AI agents to automate steps of a classic ML workflow — data preparation through deployment — rather than requiring engineers to script each pipeline stage by hand. Why It's in the Arsenal OrchestraML appears here as a reference point for the orchestration, fine tuning job. The useful question is what it would cost you to operate, which the sections below try to answer. Key Features Agent driven automation of ML pipeline stages Covers data prep through deployment in one workflow Architecture / How It Works An orchestrating layer of agents executes and chains toget…"
+      "body": "Overview A platform that used AI agents to automate steps of a classic ML workflow — data preparation through deployment — rather than requiring engineers to script each pipeline stage by hand. As of 2026 12 27 the orchestraml.com domain serves a parked landing page and no live product is reachable; treat this entry as historical. Why It's in the Arsenal OrchestraML appears here as a reference point for the orchestration, fine tuning job. The useful question is what it would cost you to operate, which the sections below try to answer. Key Features Agent driven automation of ML pipeline stages…"
     },
     {
       "id": "orchestration",
@@ -27896,7 +27898,7 @@
       "tags": [],
       "path": "content/community/creators/practical-ai-podcast.md",
       "url": "content/community/creators/practical-ai-podcast",
-      "body": "Overview Practical AI is a podcast from the Changelog network covering applied AI: MLOps, LLM deployment, edge AI, and real production systems, running since 2018. Who it's for Practitioners who want AI content focused on what's actually shipping in production, rather than research trends or high level strategy e.g. episodes on AI agent security, document processing pipelines, and real deployment case studies. What you'll get A long running (since 2018), consistently active show with a large back catalog (340+ episodes as of 2026) A recurring \"Fully Connected\" format where the two hosts break…"
+      "body": "Overview Practical AI is a podcast from the Changelog network covering applied AI: MLOps, LLM deployment, edge AI, and real production systems, running since 2018. Who it's for Practitioners who want AI content focused on what's actually shipping in production, rather than research trends or high level strategy e.g. episodes on AI agent security, document processing pipelines, and real deployment case studies. What you'll get A long running (since 2018), consistently active show with a large back catalog (387 items in the RSS feed as of 2026 12 27) A recurring \"Fully Connected\" format where t…"
     },
     {
       "id": "praisonai",
@@ -28332,7 +28334,7 @@
       "type": "tool",
       "name": "PromptLayer",
       "title": "PromptLayer",
-      "description": "Closed-source platform pairing production tracing with a prompt registry — versions, release labels and review, plus Tables for datasets and evals",
+      "description": "Prompt registry, evaluation and observability platform that shut down permanently on 2026-12-22; dashboard and API are offline",
       "tags": [
         "llm",
         "observability",
@@ -28340,11 +28342,11 @@
       ],
       "maturity": "production",
       "cost_model": "freemium",
-      "status": "active",
+      "status": "deprecated",
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/promptlayer.md",
       "url": "content/tools/dx-and-tooling/promptlayer",
-      "body": "TL;DR: A hosted prompt registry with a review workflow, attached to production tracing — the differentiator is the approval trail, not the logging. Overview PromptLayer sits where prompt engineering gets messy: a prompt changes weekly, several people have opinions about it, and nobody can say afterwards which wording produced the output a customer complained about. The product is organised as three surfaces. Observability captures requests, responses, metadata, cost, latency and feedback in a timeline, either through its own SDKs or by ingesting OpenTelemetry. Tables turns that traffic into d…"
+      "body": "TL;DR: PromptLayer is closed. The company announced on 22 December 2026 that it was shutting down permanently after an attacker stole customer API keys for third party AI providers on 18–19 December 2026. The dashboard and API are offline and will not return. If you ever stored provider keys there, revoke them with each provider now. Overview PromptLayer was a closed source platform for prompt management, LLM evaluation and observability: a prompt registry with versions and release labels, Tables for datasets and evals, tracing with cost and latency, and Python/TypeScript SDKs. On 22 December…"
     },
     {
       "id": "prompty",
@@ -28952,10 +28954,10 @@
       "type": "tool",
       "name": "Qursor",
       "title": "Qursor",
-      "description": "AI-powered UI context for faster front-end development with agents",
+      "description": "Chrome extension that turns annotated UI elements into structured, code-aware context for AI coding agents",
       "tags": [
-        "orchestration",
-        "agents"
+        "structured-output",
+        "code-gen"
       ],
       "maturity": "beta",
       "cost_model": "freemium",
@@ -28963,7 +28965,7 @@
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/qursor.md",
       "url": "content/tools/dx-and-tooling/qursor",
-      "body": "Overview A tool that gives AI coding agents richer UI context — beyond raw DOM/code — to speed up agent assisted front end development tasks. Qursor is reached over a documented surface on the orchestration, structured output path; under a freemium cost model; with qursor, name, type, which means the things to measure are end to end latency at your real request shape, the error rate when the upstream is degraded, and what your system does when the call times out — none of which the feature list tells you. Why It's in the Arsenal Qursor is catalogued here on the strength of its own documentati…"
+      "body": "Overview Qursor is a Chrome extension that gives AI coding agents precise UI context. Instead of describing a change or uploading a screenshot, you hover or click an element on any page — production, staging or localhost — see its fonts, colours, spacing and layout, optionally edit styles in place, add a note, and copy structured, code aware context: selectors, classes, surrounding markup and your annotations. It can also export components as HTML, CSS or JSX, pick colours, detect fonts and download page assets. Pricing is a free plan with 3 picks per day, or $29/year or $39 one time for unli…"
     },
     {
       "id": "qwen",
@@ -29931,17 +29933,18 @@
       "type": "tool",
       "name": "Recursi",
       "title": "Recursi",
-      "description": "Self-improving system for intuitive and efficient AI-assisted coding",
+      "description": "Recursively self-improving vibe-coding environment; AGPL-3.0 source on GitHub, with the hosted site offline as of 2026-12-27",
       "tags": [
-        "agents"
+        "agents",
+        "code-gen"
       ],
       "maturity": "beta",
-      "cost_model": "freemium",
-      "status": "active",
+      "cost_model": "open-source",
+      "status": "deprecated",
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/recursi.md",
       "url": "content/tools/dx-and-tooling/recursi",
-      "body": "Overview Recursi is a closed source, freemium AI coding assistant built around iterative self improvement: rather than treating each completion independently, it carries session level context and feedback so the model's suggestions adapt as a coding session progresses. It is positioned as an exploratory take on self improving assistant UX rather than a settled, production hardened tool. Why It's in the Arsenal Recursi is a self improving system for intuitive and efficient AI assisted coding. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather…"
+      "body": "TL;DR: Recursi is an inactive experiment. The hosted site recursi.dev no longer resolves (checked 2026 12 27), and the source repository — now under Lunocracy/recursi, AGPL 3.0, 9 stars — has not been pushed since 2026 07 04. The idea is a client side \"vibe coding\" environment that drives web chatbots without API fees; do not depend on it. Overview Recursi described itself as a recursively self improving vibe coding environment: a browser based workspace (\"Vibes\") for building web pages from small composable functions while working inside web chatbot interfaces such as Claude, Gemini via AI S…"
     },
     {
       "id": "redact-and-govern-trace-data",
@@ -31872,7 +31875,7 @@
       "phase": "agent-system",
       "path": "content/projects/agent-systems/screenshot-to-code.md",
       "url": "content/projects/agent-systems/screenshot-to-code",
-      "body": "Overview screenshot to code takes a UI image — screenshot, mockup, Figma export, even a screen recording — and prompts a multimodal LLM (Claude, GPT 4o class) to emit working frontend code in a chosen stack (HTML+Tailwind, React, Vue, Bootstrap, Ionic), with an update loop for iterating via natural language instructions. React/FastAPI app, self hostable, with a hosted version; at 73k+ stars it's among the most adopted AI codegen applications anywhere. Why it's in the Arsenal Design to code is one of the highest demand multimodal applications, and this is its canonical open implementation — bo…"
+      "body": "Overview screenshot to code takes a UI image — screenshot, mockup, Figma export, even a screen recording — and prompts a multimodal LLM (Claude, GPT 4o class) to emit working frontend code in a chosen stack (HTML+Tailwind, React, Vue, Bootstrap, Ionic), with an update loop for iterating via natural language instructions. React/FastAPI app, self hostable, with a hosted version; at 81.9k+ stars it's among the most adopted AI codegen applications anywhere. Why it's in the Arsenal Design to code is one of the highest demand multimodal applications, and this is its canonical open implementation —…"
     },
     {
       "id": "screenspot-pro",
@@ -31960,10 +31963,11 @@
       "type": "tool",
       "name": "SeaTicket",
       "title": "SeaTicket",
-      "description": "Unify and resolve customer-support issues with autonomous AI agents",
+      "description": "Open-source AI support center that syncs GitHub, Discord, Discourse and email into one workspace and drafts replies for your team to approve",
       "tags": [
         "orchestration",
-        "agents"
+        "agents",
+        "self-hosted"
       ],
       "maturity": "beta",
       "cost_model": "freemium",
@@ -31971,7 +31975,7 @@
       "phase": "orchestration",
       "path": "content/tools/orchestration/seaticket.md",
       "url": "content/tools/orchestration/seaticket",
-      "body": "Overview A platform that uses autonomous AI agents to triage, route, and resolve customer support tickets, intended to reduce manual support workload. The integration surface is an API rather than a vendored library on the orchestration path; under a freemium cost model; with seaticket, name, type. What you actually depend on is the request and response schema and the authentication scheme, so keep the call behind your own adapter: that boundary is what makes a provider change a config change rather than a refactor of every call site. Why It's in the Arsenal The entry exists because SeaTicket…"
+      "body": "Overview SeaTicket is an AI powered support center for open source projects, software and SaaS teams, and teams that self host. It syncs questions from GitHub issues, Discord posts, Discourse topics, email, websites, Notion, Confluence, Linear and Jira into one workspace. AI agents search related issues, past cases and the knowledge base to assemble context, suggest the next step and draft a reply; a team member approves, edits or discards it before it posts back to the original thread. The code is open source under Apache 2.0 on GitHub, and a hosted cloud version is also sold with unlimited…"
     },
     {
       "id": "sebastian-bubeck",
@@ -32884,7 +32888,7 @@
       "type": "tool",
       "name": "ShellMate",
       "title": "ShellMate",
-      "description": "AI-powered terminal assistant that suggests commands and explains outputs",
+      "description": "Desktop SSH and infrastructure workspace with optional AI-assisted diagnostics, host management and team access",
       "tags": [
         "agents"
       ],
@@ -32894,7 +32898,7 @@
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/shellmate.md",
       "url": "content/tools/dx-and-tooling/shellmate",
-      "body": "Overview ShellMate is a closed source, freemium AI assistant for the command line: it watches the interactive shell session and, on demand, suggests the next command or explains the output of one you just ran. It targets day to day CLI work and learning unfamiliar tools, and — being closed source and cloud backed — forwards session context to a hosted model provider rather than running locally. Why It's in the Arsenal ShellMate is catalogued as a aI powered terminal assistant that suggests commands and explains outputs, which is the specific claim the rest of the entry has to support. No dire…"
+      "body": "Overview ShellMate is a desktop workspace for SSH and infrastructure work, available for Windows, macOS and Linux. It combines saved hosts and credentials, team permissions, terminal sessions with splits, SFTP, service tools for Docker, systemd, Nginx, MySQL, Redis and logs, security auditing, and an optional AI assistant that runs permitted read only diagnostics and proposes changes that a human must approve. The product grew out of a 2024 Mac terminal assistant into the current v3.x \"infrastructure workspace for SSH and AWS\" at shellmate.net. Pricing is a free individual plan, Team at $19/m…"
     },
     {
       "id": "shen-2026-gated-sparse-attention",
@@ -33722,7 +33726,7 @@
       "type": "tool",
       "name": "Spotlight by Backplanes",
       "title": "Spotlight by Backplanes",
-      "description": "Understand, improve, and track AI agent sessions with observability tooling",
+      "description": "Session reports for Claude Code and Codex that show what the coding agent built, what to fix, and where tokens went",
       "tags": [
         "tracing",
         "monitoring"
@@ -33733,7 +33737,7 @@
       "phase": "evaluation-and-observability",
       "path": "content/tools/evaluation-and-observability/spotlight-by-backplanes.md",
       "url": "content/tools/evaluation-and-observability/spotlight-by-backplanes",
-      "body": "Overview A closed source observability tool for understanding and tracking AI agent sessions in production, focused on session level visibility rather than individual request logs. Why It's in the Arsenal The case for Spotlight by Backplanes rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would commit you to. Key Features Session level (not just request level) agent visibility Aimed at production debugging of multi step agent runs Architecture / How It Works Instrumented agent sessions…"
+      "body": "Overview A hosted reporting tool from Backplanes that reads Claude Code and Codex session transcripts and turns each session into a short report: what got built, which files and services were touched, flagged issues such as exposed credentials, and what to change next run. Session data is processed in Backplanes' backend, and there is no public API for exporting or querying the reports. Why It's in the Arsenal The case for Spotlight by Backplanes rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what dependin…"
     },
     {
       "id": "spring-ai",
@@ -34709,18 +34713,18 @@
       "type": "tool",
       "name": "Superlog",
       "title": "Superlog",
-      "description": "Real-time log aggregation platform designed for serverless debugging",
+      "description": "AI telemetry analysis that scans logs, finds production issues alerts miss, and posts findings with root cause to Slack",
       "tags": [
         "monitoring",
         "tracing"
       ],
       "maturity": "beta",
-      "cost_model": "freemium",
+      "cost_model": "open-source",
       "status": "active",
       "phase": "evaluation-and-observability",
       "path": "content/tools/evaluation-and-observability/superlog.md",
       "url": "content/tools/evaluation-and-observability/superlog",
-      "body": "Overview A real time log aggregation platform purpose built for serverless AI workloads, addressing the difficulty of correlating logs across short lived, distributed serverless invocations. Superlog is reached over a documented surface on the monitoring, tracing path; under a freemium cost model; with superlog, name, type, which means the things to measure are end to end latency at your real request shape, the error rate when the upstream is degraded, and what your system does when the call times out — none of which the feature list tells you. Why It's in the Arsenal The entry exists because…"
+      "body": "Overview An open core observability tool that ingests logs, traces and metrics over OpenTelemetry (or from Sentry, Datadog, CloudWatch and similar sources), scans them for production issues that alerts miss, and posts findings with impact, root cause and a suggested fix to Slack. The community edition is Apache 2.0 and self hosted; Superlog Cloud is the hosted option. Superlog is reached over a documented surface on the monitoring, tracing path; under a freemium cost model; with superlog, name, type, which means the things to measure are end to end latency at your real request shape, the erro…"
     },
     {
       "id": "supermemory",
@@ -35259,7 +35263,7 @@
       "phase": "data-ingestion",
       "path": "content/tools/data-ingestion/tabstack.md",
       "url": "content/tools/data-ingestion/tabstack",
-      "body": "Overview A managed API that gives AI agents autonomous web browsing and search capability, so an agent can interact with arbitrary websites without the developer building browser automation themselves. Why It's in the Arsenal The case for Tabstack rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would commit you to. Key Features API driven autonomous web browsing for agents Search and interaction in one managed service Architecture / How It Works An agent issues high level browsing/searc…"
+      "body": "Overview A managed API that gives AI agents autonomous web browsing and search capability, so an agent can interact with arbitrary websites without the developer building browser automation themselves. The automation engine behind it, Pilo, is open source (Apache 2.0) and can be self hosted. Why It's in the Arsenal The case for Tabstack rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would commit you to. Key Features API driven autonomous web browsing for agents Search and interaction i…"
     },
     {
       "id": "taipy",
@@ -35309,18 +35313,18 @@
       "type": "tool",
       "name": "Taste Lab",
       "title": "Taste Lab",
-      "description": "Extracts and analyzes the design DNA of any website for AI agent consumption",
+      "description": "Claude Code skill that reverse-engineers any website's design DNA and trade-offs for AI agent consumption",
       "tags": [
         "agents",
         "retrieval"
       ],
       "maturity": "beta",
-      "cost_model": "freemium",
+      "cost_model": "open-source",
       "status": "active",
       "phase": "data-ingestion",
       "path": "content/tools/data-ingestion/taste-lab.md",
       "url": "content/tools/data-ingestion/taste-lab",
-      "body": "Overview A niche tool that extracts a website's visual/design system — colors, typography, layout patterns — into structured data an AI agent can reuse, rather than working from raw screenshots. Why It's in the Arsenal The case for Taste Lab rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would commit you to. Key Features Extracts structured 'design DNA' from a live website Output intended for direct agent consumption Architecture / How It Works Analyzes a target site's rendered styles…"
+      "body": "Overview Taste Lab (the /taste skill) reverse engineers a website's visual design taste for AI agents. Running /taste <url in Claude Code or Gemini CLI drives Playwright MCP through a four step pipeline — Extract Measurements, Detect Patterns, Infer Taste, Observer — and writes a Design Map plus a Taste DNA file in Markdown and JSON, with concrete tokens and the trade offs behind them. Why It's in the Arsenal The case for Taste Lab rests on its documentation and observed adoption rather than a controlled comparison here; the sections below state what it claims and what depending on it would c…"
     },
     {
       "id": "tau-bench",
@@ -35420,7 +35424,7 @@
       "type": "tool",
       "name": "TencentDB Agent Memory",
       "title": "TencentDB Agent Memory",
-      "description": "Fully local long-term memory for AI agents combining symbolic short-term compression with a layered (persona/scene) long-term store",
+      "description": "Fully local agent memory hub combining symbolic short-term compression with a layered long-term store and shared skill, wiki and code-graph assets",
       "tags": [
         "agents",
         "memory"
@@ -36160,7 +36164,7 @@
       "status": "reviewed",
       "path": "content/trending/by-source/toolradar-techpresso.md",
       "url": "content/trending/by-source/toolradar-techpresso",
-      "body": "Overview ToolRadar (Techpresso) is a curated newsletter plus an ingestion project that surfaces and ranks new AI engineering tools. It backs the toolradar techpresso source used for newsletter feature and community buzz signals. What this source is A human curated newsletter (Techpresso) together with the ToolRadar project that ingests and ranks AI tools. It is consumed by scripts/populate from toolradar.js and scripts/enrich with buzz sources.js to enrich project and tool entries. What signals we extract newsletter feature — tools highlighted in the newsletter. community buzz — mentions acro…"
+      "body": "Overview ToolRadar (Techpresso) is a curated newsletter plus an ingestion project that surfaces and ranks new AI engineering tools. It backs the toolradar techpresso source used for newsletter feature and community buzz signals. What this source is A human curated newsletter (Techpresso) together with the ToolRadar project that ingests and ranks AI tools. It is consumed by scripts/enrich with buzz sources.js to enrich project and tool entries. What signals we extract newsletter feature — tools highlighted in the newsletter. community buzz — mentions across the broader AI engineering community…"
     },
     {
       "id": "toolsword",
@@ -36468,7 +36472,7 @@
       "type": "project",
       "name": "Transformer Lab",
       "title": "Transformer Lab",
-      "description": "An open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models across local hardware and GPU clusters",
+      "description": "Archived 2026-12-13: open desktop research environment to download, train, fine-tune, evaluate, and chat with LLMs and diffusion models",
       "tags": [
         "fine-tuning",
         "evaluation",
@@ -36479,11 +36483,11 @@
       "subcategory": "fine-tuning",
       "maturity": "beta",
       "cost_model": "open-source",
-      "status": "active",
+      "status": "archived",
       "phase": "training-and-alignment",
       "path": "content/projects/training-and-alignment/transformerlab.md",
       "url": "content/projects/training-and-alignment/transformerlab",
-      "body": "Overview Transformer Lab is an open source desktop research environment for working with LLMs and diffusion models. Through a graphical app it lets researchers download models, run fine tuning and reinforcement style training, evaluate on benchmarks, generate data, and chat with models, and it can orchestrate these workloads on local hardware or scale them out to remote GPU clusters from the same interface. Why it's in the Arsenal It consolidates the fragmented experiment loop, download, train, evaluate, infer, into one workbench with a plugin system, which is a distinct, accessible contribut…"
+      "body": "Overview Archived: the upstream repository was archived by its owner on 2026 12 13 and is marked no longer maintained. Use it as a historical reference only; the lab.cloud site now describes a different product (Transformer Lab Primus). Transformer Lab is an open source desktop research environment for working with LLMs and diffusion models. Through a graphical app it lets researchers download models, run fine tuning and reinforcement style training, evaluate on benchmarks, generate data, and chat with models, and it can orchestrate these workloads on local hardware or scale them out to remot…"
     },
     {
       "id": "transformers",
@@ -36626,9 +36630,9 @@
     {
       "id": "triton-inference-server",
       "type": "tool",
-      "name": "NVIDIA Triton Inference Server",
-      "title": "NVIDIA Triton Inference Server",
-      "description": "NVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles",
+      "name": "NVIDIA Dynamo-Triton (formerly Triton Inference Server)",
+      "title": "NVIDIA Dynamo-Triton (formerly Triton Inference Server)",
+      "description": "NVIDIA's Dynamo-Triton server (formerly Triton Inference Server) for TensorRT, PyTorch, ONNX and vLLM, with dynamic batching and ensembles",
       "tags": [
         "inference",
         "self-hosted",
@@ -36641,7 +36645,7 @@
       "phase": "serving-and-deployment",
       "path": "content/tools/serving-and-deployment/triton-inference-server.md",
       "url": "content/tools/serving-and-deployment/triton-inference-server",
-      "body": "Overview NVIDIA's open source inference server used across industry for production model serving: one server process hosts models from any backend (TensorRT, PyTorch, ONNX Runtime, Python, vLLM), providing HTTP/gRPC APIs, dynamic batching, model versioning, ensembles/pipelines, and detailed metrics. Why It's in the Arsenal The entry exists because NVIDIA Triton Inference Server is a nVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles. Read it beside bentoml, ray serve, kserve: the choice between them is a deployment…"
+      "body": "Overview NVIDIA's open source inference server, now branded NVIDIA Dynamo Triton (formerly Triton Inference Server) and part of the NVIDIA Dynamo platform: one server process hosts models from any backend (TensorRT, PyTorch, ONNX Runtime, Python, vLLM), providing HTTP/gRPC APIs, dynamic batching, model versioning, ensembles/pipelines, and detailed metrics. Why It's in the Arsenal The entry exists because Dynamo Triton (formerly NVIDIA Triton Inference Server) is NVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles. NV…"
     },
     {
       "id": "trl",
@@ -37762,17 +37766,17 @@
       "type": "tool",
       "name": "Vaani",
       "title": "Vaani",
-      "description": "Fast, private macOS dictation with AI formatting and editing",
+      "description": "Open-source macOS dictation app with a global hotkey, AI formatting and a choice of cloud or on-device transcription",
       "tags": [
         "structured-output"
       ],
       "maturity": "production",
-      "cost_model": "freemium",
+      "cost_model": "open-source",
       "status": "active",
       "phase": "dx-and-tooling",
       "path": "content/tools/dx-and-tooling/vaani.md",
       "url": "content/tools/dx-and-tooling/vaani",
-      "body": "Overview Vaani is a closed source, freemium macOS dictation app that captures speech and transcribes it on device, then runs an AI formatting pass to clean up and structure the text before it is inserted. Its selling point is being fast, private, and local first — keeping audio on the machine rather than sending it to a cloud transcription provider. Why It's in the Arsenal Vaani is tracked as a local first dictation option to compare against Wispr Flow and MacWhisper: it is a fit when macOS native, private, on device transcription matters, and a non starter if you need cross platform support…"
+      "body": "Overview Vaani is an MIT licensed, open source macOS dictation app: press a global hotkey, speak, and the text appears at the cursor in any app. It supports cloud speech to text providers (Groq, OpenAI, Deepgram, Anthropic, OpenRouter) through their provider API endpoints with your own keys, or fully local transcription via whisper.cpp, then applies an AI formatting pass using a language model. The official site, vaani.app, showed \"Coming Soon\" on 2026 12 27; the GitHub repository is the working product surface. Why It's in the Arsenal Vaani is tracked as an open source, local first dictation…"
     },
     {
       "id": "validate-eval-tasks-with-empty-and-reference-patches",
@@ -39920,8 +39924,8 @@
     {
       "id": "xiurouter",
       "type": "tool",
-      "name": "XiuRouter",
-      "title": "XiuRouter",
+      "name": "XiuAI",
+      "title": "XiuAI",
       "description": "Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records",
       "tags": [
         "llm",
@@ -39934,7 +39938,7 @@
       "phase": "serving-and-deployment",
       "path": "content/tools/serving-and-deployment/xiurouter.md",
       "url": "content/tools/serving-and-deployment/xiurouter",
-      "body": "Overview XiuRouter is a hosted model API service operated by XiuLab Inc. It exposes OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and Gemini GenerateContent routes for applications, agents, and developer tools. Why It's in the Arsenal XiuRouter belongs in the serving and deployment layer because it gives developers protocol specific routes to multiple model providers without requiring them to run a gateway. It is especially relevant when an application mixes OpenAI style clients with software that expects Anthropic or Gemini request formats. Key Features OpenAI Chat Completio…"
+      "body": "Overview XiuAI (formerly presented as XiuRouter) is a hosted model API service operated by XiuLab Inc. The product site now uses the XiuAI brand at xiu.ai; the console still lives at router.xiu.ai. It exposes OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and Gemini GenerateContent routes for applications, agents, and developer tools. Why It's in the Arsenal XiuAI belongs in the serving and deployment layer because it gives developers protocol specific routes to multiple model providers without requiring them to run a gateway. It is especially relevant when an application mixe…"
     },
     {
       "id": "xllm",

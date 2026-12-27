@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 51
 trending_score: 19
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: watching
 id: latex-ocr
@@ -39,7 +39,7 @@ tags:
   - inference
 maturity: beta
 cost_model: open-source
-github_stars: 16652
+github_stars: 16654
 last_commit: '2025-01-18'
 docs_url: https://lukas-blecher.github.io/LaTeX-OCR/
 phase: data-and-retrieval
@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - You need general document or prose OCR, where full-text engines and layout models fit better
   - You require guaranteed correctness on very complex multi-line derivations without human review
-enrichment_notes: Repository, MIT license, and 2025-01-18 activity verified via the GitHub API on 2026-07-12. Specialized to math; verify transcriptions for complex expressions. Dormancy re-checked 2026-10-24, when the GitHub API reported 16601 stars and last push 2025-01-18; claims in the entry re-read against the repository.
+enrichment_notes: "Refreshed 2026-12-27: lukas-blecher/LaTeX-OCR verified on GitHub (16,654 stars, last push 2025-01-18, MIT); repo is public but dormant since early 2025, so the watching status and maintenance caveat stand. Source-based check; no hands-on run."
 ---
 
 ## Overview

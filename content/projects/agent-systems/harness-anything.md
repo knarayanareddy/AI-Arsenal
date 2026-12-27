@@ -12,7 +12,7 @@ primary_language: Python
 tags: [edge, retrieval]
 maturity: experimental
 cost_model: open-source
-github_stars: 3393
+github_stars: 3731
 github_stars_last_30d: 1283
 trending_score: 55
 last_commit: "2026-10-09"
@@ -38,9 +38,9 @@ alternatives: [docling]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics and issue count came from the GitHub API. Command counts (47 office, 27 Zotero skills), COM chain, ProgID switching, element types and prerequisites are read from the official README; the harnesses require Windows and were not run."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (3,731 stars, MIT, last push 2026-10-09). Command counts (47 office, 27 Zotero skills), COM chain, ProgID switching and Windows requirements read from the official README; harnesses were not run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

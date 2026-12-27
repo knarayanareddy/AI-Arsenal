@@ -17,10 +17,10 @@ tags:
   - local
 maturity: production
 cost_model: open-source
-github_stars: 13971
+github_stars: 14014
 github_stars_last_30d: 8317
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-18'
 docs_url: https://github.com/huggingface/speech-to-speech#readme
 demo_url: null
 paper_url: null
@@ -53,16 +53,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (5.7k), Apache-2.0 license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08; on GitHub weekly trending same day. Production-proven signal is README-documented (conversation backend for thousands of Reachy Mini robots — first-party but concrete). Latency claims not independently benchmarked.
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 license, and activity verified via GitHub; 14,014 stars, last push 2026-12-18. OpenAI Realtime protocol compatibility and Reachy Mini deployment remain README-documented; latency not benchmarked. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=weekly
-    date: '2026-07-08'
-    description: On GitHub weekly trending; 5.7k stars
+    date: '2026-12-27'
+    description: On GitHub; 14,014 stars as of 2026-12-27
 featured: false
 status: active
 ---

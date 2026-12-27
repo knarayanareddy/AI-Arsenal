@@ -13,10 +13,10 @@ org_or_maintainer: "dmlc"
 tags: [pytorch, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 29070
+github_stars: 29253
 github_stars_last_30d: 269
 trending_score: 37
-last_commit: "2026-12-11"
+last_commit: "2026-12-23"
 docs_url: "https://xgboost.readthedocs.io/"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [scikit-learn-scikit-learn, lightgbm-org-lightgbm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 28801 stars, Apache-2.0 license, C++ primary language, last commit 2026-09-28, 6 GitHub topics (gbm, gbrt, gbdt, machine-learning, xgboost, distributed-systems). Split-finding, DMatrix, gpu_hist, and the distributed trainers are from official docs; the code sample was not executed here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (29,253 stars, last push 2026-12-23, Apache-2.0, C++); docs resolve. Algorithm claims from official docs; sample not executed here. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/dmlc/xgboost", "date": "2026-09-28", "description": "28,801 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -119,4 +119,4 @@ The tabular accuracy bar for the Arsenal: the classical ML entry in this batch i
 - [Python package reference](https://xgboost.readthedocs.io/en/latest/python/python_api.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (28,801 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (29,253 stars, last commit 2026-12-23, license Apache-2.0, verified via GitHub on 2026-12-27)*

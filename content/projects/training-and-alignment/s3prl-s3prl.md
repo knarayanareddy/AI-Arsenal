@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (2566), Apache-2.0 license, last commit 2026-03-12, primary language Python, and all 21 topics were read from the GitHub API. The hub, the upstream and downstream and self-supervised interfaces, the method list, and the matched-condition protocol come from the official README and docs; no checkpoint was downloaded and no representation was computed here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 2,573 stars, last push 2026-03-12, Apache-2.0; docs resolve. Hub interfaces and method list come from official README/docs; no checkpoint downloaded or representation computed."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/s3prl/s3prl", "date": "2026-09-28", "description": "2,566 stars and last commit 2026-03-12 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/s3prl/s3prl", "date": "2026-12-27", "description": "2,573 stars and last commit 2026-03-12 on GitHub as of 2026-12-27 (GitHub)"}]
 featured: false
 status: active
 ---
@@ -133,4 +133,4 @@ This is a frameworks-phase entry in the voice-audio category, and it sits upstre
 - [S3PRL upstream model hub listing](https://github.com/s3prl/s3prl)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (2,566 stars, last commit 2026-03-12, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (2,573 stars, last commit 2026-03-12, license Apache-2.0, verified via GitHub on 2026-12-27)*

@@ -13,7 +13,7 @@ org_or_maintainer: "allenai"
 tags: [training, data]
 maturity: production
 cost_model: open-source
-github_stars: 1571
+github_stars: 1578
 github_stars_last_30d: 23
 trending_score: 17
 last_commit: "2026-08-24"
@@ -41,12 +41,12 @@ alternatives: [olmo, togethercomputer-redpajama-data]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (1548), Apache-2.0 license, last commit 2026-08-24, primary language Python, and all five topics were read from the GitHub API. Tag-based annotation, the inspect command, the decontamination stage with n-gram matching, and the OLMo mixture configs come from the official docs and repository; no corpus was processed and no stage was run here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 1,578 stars, last commit 2026-08-24, Apache-2.0; docs page live. Tagging, inspection and decontamination claims match official docs. Source-based check; no corpus was processed."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/allenai/dolma", "date": "2026-09-28", "description": "1,548 stars and last commit 2026-08-24 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/allenai/dolma", "date": "2026-12-27", "description": "1,578 stars and last commit 2026-08-24 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -139,4 +139,4 @@ This is a data-and-retrieval phase entry in the data-pipelines subcategory and i
 - [Dolma toolkit announcement and OLMo data recipes](https://allenai.org/blog/olmo-open-language-model-87ccfc95f580/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (1,548 stars, last commit 2026-08-24, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (1,578 stars, last commit 2026-08-24, license Apache-2.0, verified via GitHub API on 2026-12-27)*

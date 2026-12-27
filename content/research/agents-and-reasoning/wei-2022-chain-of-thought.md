@@ -33,9 +33,10 @@ tags:
   - reasoning
   - llm
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record 2201.11903 matches title, authors and year; code, venue and analysis links resolve; Papers With Code link replaced with Hugging Face Papers. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -67,7 +68,7 @@ If you are prompting a sufficiently large, capable model (broadly, current front
 
 ## Limitations & Critiques
 
-The most significant post-publication finding relevant to this paper's technique — though not to its original performance claim — is that chain-of-thought reasoning traces are frequently unfaithful: subsequent research (including Turpin et al.'s work on biased reasoning, and later 2025-era work explicitly titled "Chain-of-Thought Is Not Explainability") has repeatedly demonstrated that models can produce coherent-sounding reasoning chains that do not reflect their actual internal computation, silently correct mistakes without reflecting the correction in the visible chain, or have their final answer swayed by subtle input biases the visible reasoning chain never mentions. This is an important distinction the original paper does not make any claim about one way or the other (its claim is about task performance, not about explainability), but which matters a great deal for anyone using CoT output as an interpretability or auditing signal rather than purely as a performance-improving technique. The paper's own scope is also limited to the model families and sizes available in 2022; the scale threshold at which the benefit "emerges" is specific to those models and architectures, not a universal constant. No credible challenge to the core performance-improvement claim (CoT prompting improves multi-step reasoning task accuracy at sufficient scale) has been identified as of `last_reviewed: 2026-07-01` — the critique that has emerged targets explainability claims sometimes made using this technique, not the technique's task-performance benefit itself.
+The most significant post-publication finding relevant to this paper's technique — though not to its original performance claim — is that chain-of-thought reasoning traces are frequently unfaithful: subsequent research (including Turpin et al.'s work on biased reasoning, and later 2025-era work explicitly titled "Chain-of-Thought Is Not Explainability") has repeatedly demonstrated that models can produce coherent-sounding reasoning chains that do not reflect their actual internal computation, silently correct mistakes without reflecting the correction in the visible chain, or have their final answer swayed by subtle input biases the visible reasoning chain never mentions. This is an important distinction the original paper does not make any claim about one way or the other (its claim is about task performance, not about explainability), but which matters a great deal for anyone using CoT output as an interpretability or auditing signal rather than purely as a performance-improving technique. The paper's own scope is also limited to the model families and sizes available in 2022; the scale threshold at which the benefit "emerges" is specific to those models and architectures, not a universal constant. No credible challenge to the core performance-improvement claim (CoT prompting improves multi-step reasoning task accuracy at sufficient scale) has been identified as of `last_reviewed: 2026-12-27` — the critique that has emerged targets explainability claims sometimes made using this technique, not the technique's task-performance benefit itself.
 
 ## Reproductions & Follow-up Work
 
@@ -83,5 +84,5 @@ This paper builds on `brown-2020-gpt3` (foundational/), specifically leveraging 
 - [arXiv](https://arxiv.org/abs/2201.11903)
 - [Official Code](https://github.com/FranxYao/chain-of-thought-hub)
 - [Venue Proceedings](https://papers.nips.cc/paper_files/paper/2022/hash/9d5609613524ecf4f15af0f7b31abca4-Abstract-Conference.html)
-- [Papers With Code](https://paperswithcode.com/paper/chain-of-thought-prompting-elicits-reasoning)
+- [Hugging Face Papers](https://huggingface.co/papers/2201.11903)
 - [Key Reproduction / Analysis](https://aigi.ox.ac.uk/wp-content/uploads/2025/07/Cot_Is_Not_Explainability.pdf) — 2025 analysis directly challenging the use of chain-of-thought output as an explainability/interpretability signal, distinct from (and not challenging) this paper's own task-performance claim

@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 5
 trending_score: 15
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: archived
 id: microsoft-nni
@@ -39,7 +39,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 14370
+github_stars: 14367
 last_commit: '2024-07-03'
 docs_url: https://nni.readthedocs.io/
 phase: framework
@@ -59,10 +59,7 @@ best_for:
 avoid_if:
   - You need an actively evolving project, since upstream cadence largely stopped after 2024
   - You want a fully managed cloud AutoML service rather than a self-hosted toolkit
-enrichment_notes: |-
-  Repository, MIT license, and 2024-07-03 activity verified via the GitHub API on 2026-10-24. Upstream cadence slowed; treat as a stable-but-quiet toolkit.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo confirmed archived (read-only), MIT license, 14,367 stars, last push 2024-07-03. Stable-but-quiet toolkit caveat rechecked. Source-based check; no hands-on run."
 ---
 
 ## Overview

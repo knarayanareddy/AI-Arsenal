@@ -4,7 +4,7 @@ name: Agent Skills (Addy Osmani)
 type: tool
 job:
   - prototyping
-description: Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents
+description: "Collection of 26 markdown SKILL.md skills and 10 lifecycle slash commands that install process gates into Claude Code, Cursor, Codex and 70+ agents"
 url: https://github.com/addyosmani/agent-skills
 cost_model: open-source
 pricing_detail: Free and open source (MIT)
@@ -26,7 +26,7 @@ alternatives:
   - superpowers
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -43,15 +43,15 @@ avoid_when:
   - You are on an agent with no documented integration, because Cursor, Copilot and OpenCode each need manual placement of skill files and rule files in their own directories rather than a plugin install.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (73.2k), MIT license, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-08; on GitHub daily trending the same day. Repo created 2026-02 by Addy Osmani (Google Chrome engineering lead). Skill content quality assessed from the README's documented command structure, not independently exercised here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (126,914 stars, MIT, last push 2026-12-23); README still lists 26 skills, 10 slash commands and install for 70+ agents; docs/getting-started.md resolves. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: High-signal single-curator skills pack with a clear mechanism (per-lifecycle-stage slash commands with quality gates) and rapid adoption; deliberately smaller scope than whole-methodology frameworks
 status: active
 buzz_sources:
   - source: github-trending
-    url: https://github.com/trending?since=daily
-    date: '2026-07-08'
-    description: On GitHub daily and weekly trending; 73.2k stars
+    url: https://github.com/addyosmani/agent-skills
+    date: '2026-12-27'
+    description: 126,914 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)
 ---
 
 ## Overview
@@ -65,7 +65,7 @@ The decision it resolves is how you make an agent's process consistent rather th
 ## Key Features
 
 - Zero runtime: it is Markdown, so there is nothing to deploy, version-pin or keep alive.
-- Two dozen skills map onto a real delivery lifecycle rather than a grab-bag of prompts, and each carries verification gates rather than vague advice.
+- Twenty-six skills map onto a real delivery lifecycle rather than a grab-bag of prompts, and each carries verification gates rather than vague advice.
 - Works across the major harnesses through a single npx installer plus native plugin paths for the most-used ones.
 - MIT licensed and explicitly reusable, with a documented comparison against the two main alternatives.
 

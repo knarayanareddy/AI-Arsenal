@@ -1,0 +1,251 @@
+[
+  {
+    "slice": "slice-01-projects-1",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-01-projects-1.json"
+  },
+  {
+    "slice": "slice-02-projects-2",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-02-projects-2.json"
+  },
+  {
+    "slice": "slice-03-projects-3",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-03-projects-3.json"
+  },
+  {
+    "slice": "slice-04-projects-4",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-04-projects-4.json"
+  },
+  {
+    "slice": "slice-05-projects-5",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-05-projects-5.json"
+  },
+  {
+    "slice": "slice-06-projects-6",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-06-projects-6.json"
+  },
+  {
+    "slice": "slice-07-projects-7",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-07-projects-7.json"
+  },
+  {
+    "slice": "slice-08-projects-8",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-08-projects-8.json"
+  },
+  {
+    "slice": "slice-09-projects-9",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-09-projects-9.json"
+  },
+  {
+    "slice": "slice-10-projects-10",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-10-projects-10.json"
+  },
+  {
+    "slice": "slice-11-projects-11",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-11-projects-11.json"
+  },
+  {
+    "slice": "slice-12-projects-12",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-12-projects-12.json"
+  },
+  {
+    "slice": "slice-13-projects-13",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-13-projects-13.json"
+  },
+  {
+    "slice": "slice-14-projects-14",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-14-projects-14.json"
+  },
+  {
+    "slice": "slice-15-projects-15",
+    "kind": "projects",
+    "count": 25,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-15-projects-15.json"
+  },
+  {
+    "slice": "slice-16-projects-16",
+    "kind": "projects",
+    "count": 23,
+    "types": [
+      "project"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-16-projects-16.json"
+  },
+  {
+    "slice": "slice-17-tools-1",
+    "kind": "tools",
+    "count": 25,
+    "types": [
+      "tool"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-17-tools-1.json"
+  },
+  {
+    "slice": "slice-18-tools-2",
+    "kind": "tools",
+    "count": 25,
+    "types": [
+      "tool"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-18-tools-2.json"
+  },
+  {
+    "slice": "slice-19-tools-3",
+    "kind": "tools",
+    "count": 25,
+    "types": [
+      "tool"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-19-tools-3.json"
+  },
+  {
+    "slice": "slice-20-tools-4",
+    "kind": "tools",
+    "count": 25,
+    "types": [
+      "tool"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-20-tools-4.json"
+  },
+  {
+    "slice": "slice-21-tools-5",
+    "kind": "tools",
+    "count": 1,
+    "types": [
+      "tool"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-21-tools-5.json"
+  },
+  {
+    "slice": "slice-22-benchmarks-1",
+    "kind": "benchmarks",
+    "count": 25,
+    "types": [
+      "benchmark"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-22-benchmarks-1.json"
+  },
+  {
+    "slice": "slice-23-benchmarks-2",
+    "kind": "benchmarks",
+    "count": 25,
+    "types": [
+      "benchmark"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-23-benchmarks-2.json"
+  },
+  {
+    "slice": "slice-24-mixed-1",
+    "kind": "mixed",
+    "count": 25,
+    "types": [
+      "architecture",
+      "build-example",
+      "community"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-24-mixed-1.json"
+  },
+  {
+    "slice": "slice-25-mixed-2",
+    "kind": "mixed",
+    "count": 25,
+    "types": [
+      "community",
+      "observability",
+      "paper"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-25-mixed-2.json"
+  },
+  {
+    "slice": "slice-26-mixed-3",
+    "kind": "mixed",
+    "count": 25,
+    "types": [
+      "paper",
+      "tip"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-26-mixed-3.json"
+  },
+  {
+    "slice": "slice-27-mixed-4",
+    "kind": "mixed",
+    "count": 22,
+    "types": [
+      "tip",
+      "trend"
+    ],
+    "file": "/tmp/stale-refresh/slices/slice-27-mixed-4.json"
+  }
+]

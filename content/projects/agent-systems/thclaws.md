@@ -12,10 +12,10 @@ primary_language: Rust
 tags: [agents, inference, security]
 maturity: beta
 cost_model: open-source
-github_stars: 1281
+github_stars: 1291
 github_stars_last_30d: 54
 trending_score: 19
-last_commit: "2026-12-06"
+last_commit: "2026-12-24"
 docs_url: "https://thclaws.ai/manual"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [supervision, aionui, cowagent, omnigent-tool]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (MIT OR Apache-2.0), last commit, primary language (Rust), topics and issue count came from the GitHub API. Workspace layout (.thclaws/bots/<name>/), per-agent isolation, the eight-agent ceiling, upgrade migration behaviour and surfaces are read from the official README release notes; the binary was not installed."
+enrichment_notes: "Refreshed 2026-12-27: repo and licence (MIT OR Apache-2.0) verified via GitHub; stars 1,291, last push 2026-12-24; site links checked. Workspace and isolation claims unchanged. Source-based check; binary not installed."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -94,7 +94,7 @@ Before upgrading an existing workspace, commit or back up: the migration into .t
 
 ## Limitations
 
-The v0.126.0 upgrade moved existing workspaces into .thclaws/bots/main/, which breaks editors, scripts and other clones holding the old absolute path; that migration is the first thing to check before adopting. An older thClaws binary will not open an upgraded folder, so mixed versions across machines break the workspace. Isolation also means agents cannot easily collaborate, which is a real limitation if you want them to build on each other's output without an explicit handoff. With roughly 1,200 stars, 8 open issues and active daily commits, the project is young and the workspace layout may change again. Hosted workspaces on thClaws.cloud are not covered by the migration path.
+The v0.126.0 upgrade moved existing workspaces into .thclaws/bots/main/, which breaks editors, scripts and other clones holding the old absolute path; that migration is the first thing to check before adopting. An older thClaws binary will not open an upgraded folder, so mixed versions across machines break the workspace. Isolation also means agents cannot easily collaborate, which is a real limitation if you want them to build on each other's output without an explicit handoff. With roughly 1,300 stars, 8 open issues and active daily commits, the project is young and the workspace layout may change again. Hosted workspaces on thClaws.cloud are not covered by the migration path.
 
 ## Relation to the Arsenal
 

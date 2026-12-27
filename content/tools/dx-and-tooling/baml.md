@@ -7,7 +7,7 @@ job:
 description: 'DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output'
 url: https://www.boundaryml.com
 cost_model: open-source
-pricing_detail: Apache-2.0 open-source toolchain; free (BoundaryML offers paid tooling/support around it)
+pricing_detail: "Apache-2.0 open-source toolchain; free (Boundary Cloud hosted service has a free tier and paid plans)"
 tags:
   - structured-output
   - llm
@@ -21,7 +21,7 @@ free_tier_limits: Open-source and free; you pay your own LLM provider costs
 self_hostable: true
 open_source: true
 source_url: https://github.com/BoundaryML/baml
-docs_url: https://docs.boundaryml.com/home
+docs_url: "https://developer.boundaryml.com/"
 github_url: https://github.com/BoundaryML/baml
 alternatives:
   - instructor
@@ -31,7 +31,7 @@ integrates_with:
   - openai-agents-sdk
   - langchain
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -46,20 +46,20 @@ avoid_when:
   - Your use case is a couple of one-off prompts; the DSL + build step is overhead you won't recoup
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (8,528), Apache-2.0 license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (9,723 stars, Apache-2.0, last push 2026-12-27); docs moved to developer.boundaryml.com; boundaryml.com/pricing confirms BAML is free and open source with a hosted free tier. Feature claims from official docs; no hands-on run."
 verdict: recommended
 verdict_rationale: Strong prompts-as-code approach with model-agnostic schema-aligned parsing; the cost is adopting a DSL + codegen workflow
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/BoundaryML/baml
-    date: '2026-07-08'
-    description: 8,528 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "9,723 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview
 
-BAML (Boundary AI Markup Language) treats LLM calls as typed functions defined in `.baml` files: you declare input/output schemas and the prompt, and BAML generates a type-safe client for Python/TypeScript. Its "Schema-Aligned Parsing" coerces and repairs imperfect model output into the declared type rather than relying solely on constrained decoding, so it works across providers.
+BAML (Boundary AI Markup Language) treats LLM calls as typed functions defined in `.baml` files: you declare input/output schemas and the prompt, and BAML generates type-safe clients for Python, TypeScript, Ruby, Go and other languages. Its "Schema-Aligned Parsing" coerces and repairs imperfect model output into the declared type rather than relying solely on constrained decoding, so it works across providers.
 
 ## Why It's in the Arsenal
 
@@ -68,7 +68,7 @@ It earns a place because it tackles two recurring pains at once: unversioned, un
 ## Key Features
 
 - `.baml` DSL for typed prompts and input/output schemas
-- Generated, type-safe clients for Python and TypeScript
+- Generated, type-safe clients for Python, TypeScript, Ruby, Go and other languages
 - Schema-Aligned Parsing that repairs near-miss JSON from any model
 - Playground/VS Code tooling and testable prompt functions
 
@@ -94,7 +94,7 @@ baml-cli init
 
 - Prompts-as-code: typed, testable, version-controlled
 - Provider-agnostic reliable structured output
-- Polyglot (Python + TypeScript) with good editor tooling
+- Polyglot (Python, TypeScript, Ruby, Go and more) with good editor tooling
 
 ## Limitations / When NOT to Use
 
@@ -102,7 +102,7 @@ baml-cli init
 - Overhead for tiny/one-off prompt use
 - Another artifact type (`.baml`) in the repo to maintain
 
-- _Verified for BAML: stars, license and last-commit come from the GitHub API as of 2026-07-08; the feature list and integration surface are read from the project's own documentation. The best_when/avoid_when judgement above is documentation-derived and has not been re-confirmed against hands-on production use in this environment, so treat the cost, limits and failure modes as claims to check against your workload._
+- _Verified for BAML: stars, license and last-commit come from the GitHub API as of 2026-12-27; the feature list and integration surface are read from the project's own documentation. The best_when/avoid_when judgement above is documentation-derived and has not been re-confirmed against hands-on production use in this environment, so treat the cost, limits and failure modes as claims to check against your workload._
 
 ## Integration Patterns
 
@@ -113,12 +113,12 @@ baml-cli init
 ## Resources
 
 - [Official Site](https://www.boundaryml.com)
-- [Documentation](https://docs.boundaryml.com/home)
+- [Documentation](https://developer.boundaryml.com/)
 - [GitHub](https://github.com/BoundaryML/baml)
 
 ## Buzz & Reception
 
-- 8,528 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 9,723 stars on GitHub as of 2026-12-27 (verified via GitHub).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; verified on GitHub.*

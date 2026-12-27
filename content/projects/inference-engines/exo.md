@@ -16,10 +16,10 @@ tags:
   - local
 maturity: experimental
 cost_model: open-source
-github_stars: 48783
+github_stars: 48975
 github_stars_last_30d: 2696
 trending_score: 55
-last_commit: '2026-11-06'
+last_commit: "2026-11-06"
 docs_url: https://github.com/exo-explore/exo
 demo_url: null
 paper_url: null
@@ -49,16 +49,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 46.1k stars, Apache-2.0, last push 2026-06-23 verified via the GitHub API on 2026-07-08. Cadence has slowed relative to peak; marked experimental. Performance depends heavily on network and device mix and is not benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: exo-explore/exo verified via ungh.cc and GitHub (48,975 stars, last push 2026-11-06, Apache-2.0); repo resolves and description matches. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending
     date: '2026-07-08'
-    description: 46.1k stars; widely shared distributed-local-inference project
+    description: 48,975 stars; widely shared distributed-local-inference project
 featured: false
 status: active
 ---

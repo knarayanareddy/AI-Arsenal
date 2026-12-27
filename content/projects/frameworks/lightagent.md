@@ -12,7 +12,7 @@ primary_language: Python
 tags: [agents, stateful, tool-use, pytorch]
 maturity: beta
 cost_model: open-source
-github_stars: 1258
+github_stars: 1262
 github_stars_last_30d: 33
 trending_score: 18
 last_commit: "2026-11-15"
@@ -21,7 +21,7 @@ demo_url: null
 phase: framework
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [org-backed]
 ecosystem_role:
   - "Gives you the runtime discipline of a large framework in a small surface, with event-sourced durability and policy gates."
 best_for:
@@ -39,9 +39,9 @@ alternatives: [langgraph, pydantic-ai]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 1225, Apache-2.0, Python, last commit 2026-09-16, topics, homepage. From README: v0.10.0 event-sourced runtime with sessions, capability registry, budgets, compaction, FTS5; v0.9.x Connector, traces, LightFlow; max_tool_iterations; arXiv 2509.09292. Hook signatures not read."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 1,262 stars and last push 2026-11-15 verified live via ungh.cc/GitHub. actively-maintained signal replaced with org-backed (last push 2026-11-15). Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

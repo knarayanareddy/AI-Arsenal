@@ -14,8 +14,8 @@ audience:
   - enterprise
 access: public
 activity_level: very-active
-activity_evidence: "Confirmed weekly cadence: episode published 2026-06-18 (Biohub crossover), consistent with a long, uninterrupted weekly release history through 2026 (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "Weekly Thursday cadence confirmed: latest episode 2026-12-22 (Jensen Huang), with prior episodes 2026-12-17, 2026-12-10, 2026-12-03 and 2026-11-19 in the show's RSS feed and podcast directories; about 193 episodes total (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Prioritize episodes with named lab/company founders (e.g. NVIDIA, Anthropic, robotics and infra startups) over general commentary episodes if you want frontier-lab-adjacent signal"
@@ -25,9 +25,9 @@ what_to_avoid:
 owner_org: "Sarah Guo and Elad Gil (Conviction)"
 cost: "free"
 related_communities: []
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Weekly cadence corroborated across multiple independent podcast-directory sources (podscripts.co, playpodcast.net, podscan.fm) that agree on a consistent weekly release history through mid-2026."
+enrichment_notes: "Refreshed 2026-12-27: show RSS feed and podcast directories checked; weekly episodes continue through 2026-12-22 (Jensen Huang episode), with 193 episodes listed. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -54,7 +54,7 @@ Don't treat guest predictions as neutral analysis -- many guests are founders or
 
 ## Activity & health
 
-Weekly cadence confirmed via a dated episode (2026-06-18, a Biohub crossover episode) and corroborated across multiple independent podcast-directory sources (podscripts.co, playpodcast.net, podscan.fm) that agree on a consistent, uninterrupted weekly release history through mid-2026 (checked 2026-07-06).
+Weekly Thursday cadence confirmed via the show's RSS feed and podcast directories: latest episode 2026-12-22 (Jensen Huang), with prior episodes on 2026-12-17, 2026-12-10, 2026-12-03 and 2026-11-19; about 193 episodes are listed (checked 2026-12-27).
 
 ## Safety & moderation
 
@@ -67,7 +67,8 @@ Complements this Arsenal's project and architecture coverage with founder/invest
 ## Resources
 
 - [No Priors](https://www.no-priors.com/)
+- [No Priors podcast RSS feed](https://feeds.megaphone.fm/nopriors)
 - [Independent podcast directory confirming weekly cadence](https://podscripts.co/podcasts/no-priors-artificial-intelligence-technology-startups/)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

@@ -12,10 +12,10 @@ primary_language: Python
 tags: [multimodal, voice]
 maturity: beta
 cost_model: open-source
-github_stars: 1156
+github_stars: 1160
 github_stars_last_30d: 38
 trending_score: 18
-last_commit: "2026-12-12"
+last_commit: "2026-12-25"
 docs_url: "https://mosi.cn/models/mova"
 demo_url: null
 phase: foundation-model
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "GitHub API verified stars, license, primary language, topics, last commit, homepage and issue count. Architecture description, benchmark size, release dates and ComfyUI/API availability are read from the README; no generation was run, and the lip-sync and sound-effect quality claims are the authors' reported results."
+enrichment_notes: "Refreshed 2026-12-27: repo OpenMOSS/MOVA verified (1,160 stars, last push 2026-12-25, Apache-2.0); docs site and arXiv 2602.08794 title checked. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

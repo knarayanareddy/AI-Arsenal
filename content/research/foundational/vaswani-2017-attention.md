@@ -34,9 +34,10 @@ tags:
   - foundational
   - llm
 added_date: "2026-06-14"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: verified
+enrichment_notes: "Refreshed 2026-12-27: arXiv record, authors, tensor2tensor repo, NeurIPS page and resource links re-checked. Source-based check; no hands-on run."
 ---
 
 ## Overview

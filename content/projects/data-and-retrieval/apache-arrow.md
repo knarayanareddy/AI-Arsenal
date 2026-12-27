@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 337
 trending_score: 42
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 status: active
 id: apache-arrow
@@ -40,8 +40,8 @@ tags:
   - retrieval
 maturity: production
 cost_model: open-source
-github_stars: 17494
-last_commit: '2026-12-11'
+github_stars: 17475
+last_commit: "2026-12-25"
 docs_url: https://arrow.apache.org/
 phase: data-and-retrieval
 domain:
@@ -62,10 +62,7 @@ avoid_if:
   - You only need a dataframe library in one language, because Arrow adds a format contract and dependency surface a single-language tool does not need.
   - Your data is small row-oriented records that a database handles fine, because the columnar layout's advantage appears at scale and in vectorised operations.
   - You need one library rather than a foundation specification, since Arrow is a set of components and choosing the wrong one for your job is easy.
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. Foundational infrastructure rather than an end-user tool.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 17,475 stars, last commit 2026-12-25, Apache-2.0; arrow.apache.org live. Component list and format claims match official docs. Source-based check; no hands-on run."
 ---
 
 ## Overview

@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, multimodal, local]
 maturity: production
 cost_model: open-source
-github_stars: 5926
+github_stars: 5969
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: "2026-12-12"
+last_commit: "2026-12-24"
 docs_url: "https://ai.google.dev/gemma/docs/core"
 demo_url: null
 paper_url: null
@@ -40,9 +40,9 @@ alternatives: [gemma-3, qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Re-verified 2026-10-25 (GitHub API: 5817 stars, last push 2026-10-15). Corrected a factual error: interleaved local/global attention shipped in Gemma 2, not Gemma 3 (arXiv:2408.00118). The entry documents the 2024 generation only; see gemma-3 and the gemma-4 report."
+enrichment_notes: "Refreshed 2026-12-27: repo verified (5,969 stars, last push 2026-12-24); Gemma 1/2 weights unchanged. The earlier correction that interleaved local/global attention shipped in Gemma 2 (arXiv:2408.00118) still stands. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

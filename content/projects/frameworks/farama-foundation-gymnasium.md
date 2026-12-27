@@ -13,10 +13,10 @@ org_or_maintainer: "Farama-Foundation"
 tags: [rlhf, benchmark, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 12914
+github_stars: 12954
 github_stars_last_30d: 324
 trending_score: 41
-last_commit: "2026-12-08"
+last_commit: "2026-12-26"
 docs_url: "https://gymnasium.farama.org"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [supervision]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (12590), MIT license, last commit 2026-09-27, Python as primary language and the topic list were API-verified. Space types, the terminated/truncated split, vector API modes, wrappers, and the passive checker are from the official docs and source; throughput and multi-agent caveats are engineering judgement, not benchmarked here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (12,954 stars, last push 2026-12-26, MIT, Python); docs resolve. API claims from official docs; no benchmark run. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/Farama-Foundation/Gymnasium", "date": "2026-09-28", "description": "12,590 stars and last commit 2026-09-27 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -123,4 +123,4 @@ This is the environment contract for the reinforcement-learning entries in conte
 - [Gymnasium API reference](https://gymnasium.farama.org/api/env/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (12,590 stars, last commit 2026-09-27, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (12,954 stars, last commit 2026-12-26, license MIT, verified via GitHub on 2026-12-27)*

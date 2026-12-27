@@ -5,7 +5,7 @@
     "generate": "pnpm run editorial:baseline",
     "prune": "pnpm run editorial:baseline:prune",
     "warning": "Do not edit by hand. CI fails on findings not listed here and on stale (resolved) entries.",
-    "count": 440
+    "count": 428
   },
   "entries": [
     {
@@ -1209,22 +1209,10 @@
       "finding": "contains rejected boilerplate: /the choice between them is a deployment and cost decision before it is a capability one/i"
     },
     {
-      "fingerprint": "content/tools/dx-and-tooling/claude-artifact-player.md::rejected-boilerplate::2914139aef4900e8",
-      "file": "content/tools/dx-and-tooling/claude-artifact-player.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
       "fingerprint": "content/tools/dx-and-tooling/codebase-memory-mcp.md::rejected-boilerplate::ffcec2898bc6fd3f",
       "file": "content/tools/dx-and-tooling/codebase-memory-mcp.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
-      "fingerprint": "content/tools/dx-and-tooling/continue-dev.md::rejected-boilerplate::1e96dd0b857f7b54",
-      "file": "content/tools/dx-and-tooling/continue-dev.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
     },
     {
       "fingerprint": "content/tools/dx-and-tooling/copilotkit-tool.md::rejected-boilerplate::8f3616c117b93e8a",
@@ -1251,28 +1239,10 @@
       "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
     },
     {
-      "fingerprint": "content/tools/dx-and-tooling/dropstone-3.md::rejected-boilerplate::fb5715a4e93352bb",
-      "file": "content/tools/dx-and-tooling/dropstone-3.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
-      "fingerprint": "content/tools/dx-and-tooling/gemini-cli.md::rejected-boilerplate::4f50e43d47ecb3c5",
-      "file": "content/tools/dx-and-tooling/gemini-cli.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
       "fingerprint": "content/tools/dx-and-tooling/github-copilot.md::rejected-boilerplate::381588e51f1ff349",
       "file": "content/tools/dx-and-tooling/github-copilot.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
-    },
-    {
-      "fingerprint": "content/tools/dx-and-tooling/google-pomelli-2-0.md::rejected-boilerplate::eaf7a3db6ffae11e",
-      "file": "content/tools/dx-and-tooling/google-pomelli-2-0.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /the mechanism named in this entry's architecture is what to check against your own pipeline/i"
     },
     {
       "fingerprint": "content/tools/dx-and-tooling/goose.md::rejected-boilerplate::4de1e9c5bb4af49e",
@@ -1381,30 +1351,6 @@
       "file": "content/tools/dx-and-tooling/openai-codex-cli.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
-    },
-    {
-      "fingerprint": "content/tools/dx-and-tooling/qursor.md::rejected-boilerplate::75e2d26605026fd9",
-      "file": "content/tools/dx-and-tooling/qursor.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
-      "fingerprint": "content/tools/dx-and-tooling/recursi.md::rejected-boilerplate::e889a4b94c32040c",
-      "file": "content/tools/dx-and-tooling/recursi.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
-    },
-    {
-      "fingerprint": "content/tools/dx-and-tooling/shellmate.md::rejected-boilerplate::1554b4ef47993dab",
-      "file": "content/tools/dx-and-tooling/shellmate.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the part to check against your own pipeline before trusting the feature list/i"
-    },
-    {
-      "fingerprint": "content/tools/dx-and-tooling/shellmate.md::rejected-boilerplate::6fe3a68705be6520",
-      "file": "content/tools/dx-and-tooling/shellmate.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /which is the specific claim the rest of the entry has to support/i"
     },
     {
       "fingerprint": "content/tools/dx-and-tooling/streamlit.md::rejected-boilerplate::3145cdb199c39f83",
@@ -1643,12 +1589,6 @@
     {
       "fingerprint": "content/tools/evaluation-and-observability/skillspector.md::rejected-boilerplate::4fa24a36a937ec14",
       "file": "content/tools/evaluation-and-observability/skillspector.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
-      "fingerprint": "content/tools/evaluation-and-observability/spotlight-by-backplanes.md::rejected-boilerplate::312fd8842c68cf4c",
-      "file": "content/tools/evaluation-and-observability/spotlight-by-backplanes.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
     },
@@ -2151,12 +2091,6 @@
       "finding": "contains rejected boilerplate: /no separate documentation site is recorded for this entry yet/i"
     },
     {
-      "fingerprint": "content/tools/orchestration/memoriq.md::rejected-boilerplate::c51ccd3334644cff",
-      "file": "content/tools/orchestration/memoriq.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
-    },
-    {
       "fingerprint": "content/tools/orchestration/metaflow-tool.md::rejected-boilerplate::4cb83f5c39e10bde",
       "file": "content/tools/orchestration/metaflow-tool.md",
       "rule": "rejected-boilerplate",
@@ -2257,12 +2191,6 @@
       "file": "content/tools/orchestration/rowboat.md",
       "rule": "rejected-boilerplate",
       "finding": "contains rejected boilerplate: /follow the upstream project's own installation instructions/i"
-    },
-    {
-      "fingerprint": "content/tools/orchestration/seaticket.md::rejected-boilerplate::03d98fc02484857b",
-      "file": "content/tools/orchestration/seaticket.md",
-      "rule": "rejected-boilerplate",
-      "finding": "contains rejected boilerplate: /either survives contact with your data or does not/i"
     },
     {
       "fingerprint": "content/tools/orchestration/serviette.md::rejected-boilerplate::22b99a328b0e6277",

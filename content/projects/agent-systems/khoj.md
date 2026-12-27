@@ -15,10 +15,10 @@ tags:
   - rag
 maturity: production
 cost_model: self-hostable
-github_stars: 38430
+github_stars: 38549
 github_stars_last_30d: 899
 trending_score: 55
-last_commit: '2026-08-02'
+last_commit: '2026-12-20'
 docs_url: https://docs.khoj.dev
 demo_url: null
 paper_url: null
@@ -52,9 +52,9 @@ integrates_with:
   - ollama
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (35,524), primary language, license, and last commit (2026-06-24) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (38,549 stars, AGPL-3.0, last push 2026-12-20); docs.khoj.dev and README checked for self-host and surface claims. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

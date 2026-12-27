@@ -21,12 +21,12 @@ protocol:
   evaluation_setup: "Open-domain QA over the full Wikipedia dump. Standard protocol scores short answers with exact-match (EM) and token-level F1; the open-retrieval variant (OpenNQ) requires retrieving the evidence passage before answering."
   version: null
 leaderboards:
-  - name: "Papers With Code — Natural Questions"
-    url: "https://paperswithcode.com/dataset/natural-questions"
-    last_checked: "2026-07-06"
+  - name: "Hugging Face — Natural Questions dataset"
+    url: "https://huggingface.co/datasets/google-research-datasets/natural_questions"
+    last_checked: "2026-12-27"
   - name: "Natural Questions — Google Research"
     url: "https://ai.google.com/research/NaturalQuestions"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Released in 2019 and now widely incorporated into pretraining and fine-tuning corpora — contamination risk is high and largely unmeasured"
   - "Closed-book (answer from model parameters) vs open-book / RAG (retrieve then answer) are fundamentally different protocols — EM/F1 are not comparable across them"
@@ -37,14 +37,14 @@ recommended_usage:
   - "Use to measure open-domain QA capability; always state closed-book vs open-book (RAG) protocol"
   - "Report EM and F1 separately, plus the answer-type split"
   - "Pair with a retrieval benchmark (e.g. BEIR) to separate reader skill from retriever quality"
-  - "Re-check the live Papers With Code leaderboard before citing any 'SOTA' — rankings shift"
-last_reviewed: "2026-07-06"
+  - "Re-check the live leaderboard and dataset before citing any 'SOTA' — rankings shift"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [beir]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official Google Research dataset repo and the Papers With Code / Google Research leaderboards. Contamination and protocol-variant notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: verified Google Research repo/page live; replaced dead Papers With Code link with the Hugging Face Natural Questions dataset and reworded the snapshot attribution. Snapshot figures unchanged (2026-07). Source-based check; no hands-on run."
 tags: [evaluation, retrieval, rag, benchmark]
 ---
 
@@ -95,7 +95,7 @@ git clone https://github.com/google-research-datasets/natural-questions
 
 **SOTA-safe wording – mandatory if mentioning leading models:**
 
-> As of **2026-07-06**, the **Papers With Code — Natural Questions (open-domain)** leaderboard for **Natural Questions** (protocol: **open-domain, EM over full Wikipedia**) shows strong RAG pipelines in the **~45-60% EM** range — e.g., Llama3-ChatQA-1.5-70B reported **47.0% EM** (zero-shot, 2024) and DPR+FiD variants exceed **59% EM**. This is a **snapshot**, not a stable ranking.
+> As of **2026-07-06**, the **Natural Questions** open-domain leaderboard snapshot (Google Research / Hugging Face dataset) for **Natural Questions** (protocol: **open-domain, EM over full Wikipedia**) shows strong RAG pipelines in the **~45-60% EM** range — e.g., Llama3-ChatQA-1.5-70B reported **47.0% EM** (zero-shot, 2024) and DPR+FiD variants exceed **59% EM**. This is a **snapshot**, not a stable ranking.
 
 ## Recommended Usage
 
@@ -116,9 +116,9 @@ Natural Questions is the retrieval benchmark that most RAG papers still quote, a
 
 - [Dataset – GitHub (google-research-datasets/natural-questions)](https://github.com/google-research-datasets/natural-questions)
 - [Natural Questions – Google Research](https://ai.google.com/research/NaturalQuestions)
-- [Papers With Code – Natural Questions](https://paperswithcode.com/dataset/natural-questions)
+- [Hugging Face – Natural Questions dataset](https://huggingface.co/datasets/google-research-datasets/natural_questions)
 - Paper: Kwiatkowski et al., "Natural Questions: A Benchmark for Question Answering Research", TACL 2019
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

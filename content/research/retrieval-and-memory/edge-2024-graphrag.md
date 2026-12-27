@@ -33,9 +33,10 @@ tags:
   - rag
   - retrieval
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record, authors, microsoft/graphrag repo and resource links re-checked; updated tianpan.co link to its canonical URL. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -83,4 +84,4 @@ This paper builds on `lewis-2020-rag` (foundational/), extending that paper's re
 - [arXiv](https://arxiv.org/abs/2404.16130)
 - [Official Code](https://github.com/microsoft/graphrag)
 - [Papers With Code](https://paperswithcode.com/paper/from-local-to-global-a-graph-rag-approach-to)
-- [Key Reproduction / Analysis](https://tianpan.co/blog/2026-04-09-graphrag-production-when-vector-search-hits-ceiling/) — 2026 independent production analysis of GraphRAG's cost structure, Microsoft's LazyGraphRAG/Dynamic Community Selection mitigations, and the LightRAG lighter-weight alternative
+- [Key Reproduction / Analysis](https://tianpan.co/blog/2026/04/09/graphrag-production-when-vector-search-hits-ceiling) — 2026 independent production analysis of GraphRAG's cost structure, Microsoft's LazyGraphRAG/Dynamic Community Selection mitigations, and the LightRAG lighter-weight alternative

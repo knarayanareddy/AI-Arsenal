@@ -33,9 +33,10 @@ tags:
   - evaluation
   - rag
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record, authors, RAGAS code repo and docs link re-checked (docs redirect to /en/stable/). Source-based check; no hands-on run."
 ---
 
 ## Overview

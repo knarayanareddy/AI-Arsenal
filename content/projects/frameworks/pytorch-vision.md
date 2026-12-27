@@ -13,10 +13,10 @@ org_or_maintainer: "pytorch"
 tags: [vision, pytorch, training]
 maturity: production
 cost_model: open-source
-github_stars: 18068
+github_stars: 18090
 github_stars_last_30d: 137
 trending_score: 26
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://pytorch.org/vision"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [kornia-kornia, detectron2, mmdetection]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (17931), BSD-3-Clause license, last commit 2026-09-28, Python as primary language and the topic list were API-verified. v2 transform semantics, the weights-enum recipe mechanism, and model and ops contents are from the official docs; no model was downloaded or trained for this entry."
+enrichment_notes: "Refreshed 2026-12-27: repo, BSD-3-Clause license, and docs.pytorch.org/vision verified via GitHub; 18,090 stars, last push 2026-12-26. v2 transform and weights-enum details remain from official docs. Source-based check; no model was trained."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/pytorch/vision", "date": "2026-09-28", "description": "17,931 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/pytorch/vision", "date": "2026-12-27", "description": "18,090 stars and last push 2026-12-26 on GitHub as of 2026-12-27"}]
 featured: false
 status: active
 ---
@@ -120,4 +120,4 @@ This is the vision entry in content/projects/frameworks that the model entries i
 - [Transforms v2 API guide](https://pytorch.org/vision/stable/transforms.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (17,931 stars, last commit 2026-09-28, license BSD-3-Clause, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (18,090 stars, last commit 2026-12-26, license BSD-3-Clause, verified on GitHub)*

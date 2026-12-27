@@ -15,10 +15,10 @@ tags:
   - tool-use
 maturity: beta
 cost_model: open-source
-github_stars: 29804
+github_stars: 29819
 github_stars_last_30d: 4992
 trending_score: 55
-last_commit: '2026-12-10'
+last_commit: '2026-12-23'
 docs_url: https://alibaba.github.io/page-agent/
 demo_url: https://alibaba.github.io/page-agent/
 paper_url: null
@@ -46,16 +46,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (24.8k), MIT license, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-07; on GitHub weekly and monthly trending. Architecture description (in-page script, DOM-based perception, MCP support) from the project's own documentation.
+enrichment_notes: "Refreshed 2026-12-27: repo and docs checked via GitHub; stars 29,819, last push 2026-12-23; npm package page-agent and script-tag integration confirmed in README. Source-based check; no hands-on run."
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=weekly
-    date: '2026-07-07'
-    description: On GitHub weekly and monthly trending; 24.8k stars
+    date: '2026-12-27'
+    description: 29,819 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: active
 ---
@@ -79,9 +79,23 @@ Upstream: LLM providers for planning. Downstream: any web app that embeds it. Co
 ## Getting Started
 
 ```bash
-# See the project's official documentation (Resources below) for the
-# canonical deployment command for this specific agent system.
+npm install page-agent
 ```
+
+```javascript
+import { PageAgent } from 'page-agent'
+
+const agent = new PageAgent({
+    model: 'qwen3.8-flash',
+    baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+    apiKey: 'YOUR_API_KEY',
+    language: 'en-US',
+})
+
+await agent.execute('Click the login button')
+```
+
+You can also load the library from a script tag (`page-agent@1.12.4` on jsDelivr) for a one-line demo integration; see the documentation for details.
 
 ## Key Use Cases
 
@@ -91,7 +105,7 @@ Upstream: LLM providers for planning. Downstream: any web app that embeds it. Co
 ## Strengths
 
 - In-page, DOM-native architecture: no browser infrastructure to operate, and perception is cheaper and faster than vision-based agents on structured UIs
-- Org-backed (Alibaba), MIT-licensed, and very actively developed (24.8k stars, pushed 2026-07-07)
+- Org-backed (Alibaba), MIT-licensed, and very actively developed (29.8k stars, pushed 2026-12-23)
 
 ## Limitations
 

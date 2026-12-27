@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [data, tool-use, routing]
 maturity: beta
 cost_model: self-hostable
-github_stars: 2976
+github_stars: 2706
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: "2026-12-12"
+last_commit: "2026-12-18"
 docs_url: "https://butterbase.ai"
 demo_url: null
 phase: data-and-retrieval
@@ -38,9 +38,9 @@ alternatives: [supabase]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 3690, Apache-2.0, TypeScript, last commit 2026-09-27, topics. From README: route paths, Deno functions, Durable Objects, edge SSR, KV in v0.2.0, AI gateway, RAG, MCP server, Supabase alternative framing. SETUP.md and runtime behavior not read."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 2,706 stars, last commit 2026-12-18, Apache-2.0; site live. Postgres, functions, AI gateway and MCP claims unchanged. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

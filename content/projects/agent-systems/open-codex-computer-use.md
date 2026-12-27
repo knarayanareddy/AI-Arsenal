@@ -6,17 +6,17 @@ artifact_type: library
 category: agents
 subcategory: autonomous
 description: "MCP server giving Codex, Claude Code and Gemini CLI non-intrusive desktop control through the OS accessibility API"
-github_url: "https://github.com/iFurySt/open-codex-computer-use"
+github_url: "https://github.com/iFurySt/open-computer-use"
 license: MIT
 primary_language: Other
 tags: [tool-use, guardrails]
 maturity: beta
 cost_model: open-source
-github_stars: 3232
+github_stars: 3360
 github_stars_last_30d: 961
 trending_score: 55
-last_commit: "2026-12-12"
-docs_url: "https://github.com/iFurySt/open-codex-computer-use#readme"
+last_commit: "2026-12-13"
+docs_url: "https://github.com/iFurySt/open-computer-use#readme"
 demo_url: null
 phase: agent-system
 domain: [general-purpose]
@@ -38,9 +38,9 @@ alternatives: [browser-harness, harness-anything, claude-code, gemini-cli]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language (Swift), topics and issue count came from the GitHub API. Install commands, MCP config shape, macOS permission requirements, host install helpers and skill install are read from the official README; no desktop automation run was performed."
+enrichment_notes: "Refreshed 2026-12-27: repo moved to iFurySt/open-computer-use (3,360 stars, MIT, last push 2026-12-13); old open-codex-computer-use URL redirects. Install helpers, MCP config and macOS permissions from official README; no GUI run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -101,6 +101,6 @@ This is the desktop-computer-use entry in content/projects/agent-systems, and th
 
 ## Resources
 
-- [GitHub — iFurySt/open-codex-computer-use](https://github.com/iFurySt/open-codex-computer-use)
+- [GitHub — iFurySt/open-computer-use](https://github.com/iFurySt/open-computer-use)
 - [npm — open-computer-use](https://www.npmjs.com/package/open-computer-use)
-- [Related project — open-browser-use](https://github.com/iFurySt/open-codex-browser-use)
+- [Related project — open-browser-use](https://github.com/iFurySt/open-browser-use)

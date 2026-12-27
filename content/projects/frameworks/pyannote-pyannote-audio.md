@@ -13,7 +13,7 @@ org_or_maintainer: "pyannote"
 tags: [voice, research]
 maturity: production
 cost_model: open-source
-github_stars: 10899
+github_stars: 10937
 github_stars_last_30d: 301
 trending_score: 39
 last_commit: "2026-12-03"
@@ -41,12 +41,12 @@ alternatives: [whisper]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (10598), MIT license, last commit 2026-09-24, Python as primary language and the topic list were API-verified. Powerset segmentation decoding, ECAPA embeddings, agglomerative clustering, gated Hub pipeline access, and the 3.1 versus 4.x split come from official docs and repo history; accuracy and real-time-factor caveats are engineering judgement, not measured here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license, 10,937 stars, Python, and last push 2026-12-03 verified live; www.pyannote.ai resolves. The old pyannote.audio link no longer resolves, so Resources now points to pyannote.ai. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/pyannote/pyannote-audio", "date": "2026-09-28", "description": "10,598 stars and last commit 2026-09-24 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/pyannote/pyannote-audio", "date": "2026-12-27", "description": "10,937 stars and last commit 2026-12-03 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -115,9 +115,9 @@ This is the diarization entry in content/projects/frameworks, and it pairs direc
 
 ## Resources
 
-- [pyannote.audio documentation](https://pyannote.audio)
+- [pyannote.ai documentation](https://www.pyannote.ai)
 - [pyannote.audio GitHub repository](https://github.com/pyannote/pyannote-audio)
 - [pyannote diarization models on Hugging Face](https://huggingface.co/pyannote/speaker-diarization-3.1)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (10,598 stars, last commit 2026-09-24, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (10,937 stars, last commit 2026-12-03, license MIT, verified via GitHub on 2026-12-27)*

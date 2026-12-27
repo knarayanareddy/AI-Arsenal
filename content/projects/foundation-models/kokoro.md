@@ -16,7 +16,7 @@ tags:
   - efficiency
 maturity: production
 cost_model: open-source
-github_stars: 10764
+github_stars: 11059
 github_stars_last_30d: 1123
 trending_score: 55
 last_commit: '2025-08-06'
@@ -49,9 +49,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (9,641) and last push 2025-08-06 verified via the GitHub API on 2026-10-24; checkpoint-release cadence, reach better measured by HF download volume. Arena-ranking claim reflects TTS-Arena community results at release; admitted below the usual star bar as the efficiency anchor of open TTS.
+enrichment_notes: "Refreshed 2026-12-27: repo verified (11,059 stars, last push 2025-08-06, Apache-2.0); checkpoint-release cadence unchanged; arena and efficiency claims remain from release record. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

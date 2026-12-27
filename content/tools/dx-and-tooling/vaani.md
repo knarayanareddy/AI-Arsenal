@@ -4,26 +4,26 @@ name: Vaani
 type: tool
 job:
   - structured-output
-description: Fast, private macOS dictation with AI formatting and editing
-url: https://vaani.app
-cost_model: freemium
-pricing_detail: Free tier with paid upgrades
+description: Open-source macOS dictation app with a global hotkey, AI formatting and a choice of cloud or on-device transcription
+url: https://github.com/Onkarj012/Vaani
+cost_model: open-source
+pricing_detail: MIT open source; free (local whisper.cpp offline, or bring your own API keys for cloud STT)
 tags:
   - structured-output
 maturity: production
 stack:
-  - python
+  - typescript
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
-self_hostable: false
-open_source: false
-source_url: null
-docs_url: null
-github_url: null
+free_tier_limits: Fully free and open source; cloud STT providers are billed by your own API key
+self_hostable: true
+open_source: true
+source_url: https://github.com/Onkarj012/Vaani
+docs_url: https://github.com/Onkarj012/Vaani#readme
+github_url: https://github.com/Onkarj012/Vaani
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -37,12 +37,9 @@ avoid_when:
   - You need a cross-platform or open-source dictation solution
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source macOS-only product sourced from a curated newsletter; not independently verified.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: vaani.app now shows 'Coming Soon'; the linked product is the MIT-licensed Onkarj012/Vaani macOS dictation app (TypeScript, last push 2026-12-25), offering cloud STT providers or local whisper.cpp. Source-based check; no hands-on run."
 verdict: watching
-verdict_rationale: Local dictation tool; compare against Wispr Flow and MacWhisper
+verdict_rationale: Open-source macOS dictation app; compare against Wispr Flow and MacWhisper
 status: active
 buzz_sources:
   - source: newsletter
@@ -53,54 +50,57 @@ buzz_sources:
 
 ## Overview
 
-Vaani is a closed-source, freemium macOS dictation app that captures speech and transcribes it on-device, then runs an AI formatting pass to clean up and structure the text before it is inserted. Its selling point is being fast, private, and local-first — keeping audio on the machine rather than sending it to a cloud transcription provider.
+Vaani is an MIT-licensed, open-source macOS dictation app: press a global hotkey, speak, and the text appears at the cursor in any app. It supports cloud speech-to-text providers (Groq, OpenAI, Deepgram, Anthropic, OpenRouter) through their provider API endpoints with your own keys, or fully local transcription via whisper.cpp, then applies an AI formatting pass using a language model. The official site, vaani.app, showed "Coming Soon" on 2026-12-27; the GitHub repository is the working product surface.
 
 ## Why It's in the Arsenal
 
-Vaani is tracked as a local-first dictation option to compare against Wispr Flow and MacWhisper: it is a fit when macOS-native, private, on-device transcription matters, and a non-starter if you need cross-platform support or an open-source tool. See Strengths / Limitations before adopting it.
+Vaani is tracked as an open-source, local-first dictation option to compare against Wispr Flow and MacWhisper: it fits when macOS-native dictation with a choice of offline transcription or bring-your-own-key cloud models matters, and it is not a fit if you need Windows, Linux, or a long-established vendor. See Strengths / Limitations before adopting it.
 
 ## Key Features
 
-- On-device, private macOS dictation with audio kept local
-- AI formatting and editing pass over the transcribed text
-- Freemium, closed-source, and macOS-only; not self-hostable
+- MIT-licensed, self-hostable macOS app with a global hotkey
+- Choice of cloud STT providers (your own API keys) or local whisper.cpp offline
+- AI formatting pass over the transcribed text; no subscription or telemetry claimed
+- macOS-only; small project with a single maintainer
 
 ## Architecture / How It Works
 
-Its internals are unpublished. From the description it captures microphone audio and runs speech-to-text locally on the Mac, then applies a generative formatting pass — punctuation, structure, light editing — before inserting the result into the active app. Doing transcription on-device is what lets it claim privacy and low latency, at the cost of being macOS-only rather than cross-platform.
+A hotkey starts capture in the macOS app; audio goes either to the configured cloud STT provider or to local whisper.cpp, and the transcript then passes through an AI formatting step (punctuation, structure, light editing) before insertion at the cursor. Cloud mode sends audio to the chosen provider with your key; offline mode keeps it on the Mac but needs a local whisper.cpp setup.
 
 ## Getting Started
 
 ```bash
-# Open the project page and follow the documented onboarding.
-# https://vaani.app
+# Download a release and grant the macOS permissions it asks for:
+# https://github.com/Onkarj012/Vaani/releases
 ```
 
 ## Use Cases
 
-1. **Integrating Vaani**: the structured-output call is a dependency with its own failure modes, not a library call — settle timeout, retry and what happens when it is unavailable before the first request goes through.
-2. **Validating the choice**: put Vaani and its named alternatives on the same task with the same data, and record the number that would make you switch — that criterion, not the feature list, is the decision.
-3. **Deciding at all**: nothing is catalogued against Vaani here, so the honest first step is confirming the structured-output job needs a dedicated tool rather than the simpler approach you already have.
+1. **Dictating into any macOS app**: use the global hotkey to speak text into an editor, terminal, chat or ticket field, with AI formatting applied before insertion.
+2. **Offline vs cloud trade-off**: choose local whisper.cpp when audio must stay on the Mac, or a cloud STT provider with your own key when you want a hosted model.
+3. **Validating the choice**: compare Vaani against Wispr Flow and MacWhisper on the same dictation tasks and note which transcript and latency you prefer before standardising.
 
 ## Strengths
 
-- Beyond the marketing, Vaani's own notes are the useful part: its internals are unpublished. From the description it captures microphone audio and runs speech-to-text locally on the Mac, then applies a generative formatting pass — punctuation, structure, light editing — before inserting the result into the active app. Doing transcription on-device is what lets it claim privacy and low latency, at the cost of being macOS-only rather than cross-platform.
-- No direct sibling is catalogued for Vaani in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.
-- Vaani is a service call, so its failure surface is timeouts, quotas and key expiry rather than anything you can patch.
-- What this entry cannot give you is measured behaviour: measure Vaani's latency and its error rate under a degraded upstream before it carries production traffic.
+- MIT-licensed and self-hostable: the code is public instead of a closed binary, so the transcription and formatting paths can be audited.
+- Two deployment modes in one app: cloud providers with your own API keys, or local whisper.cpp for offline dictation.
+- No subscription or telemetry is claimed by the project, unlike several freemium dictation apps.
+- What this entry cannot give you is measured accuracy: test Vaani on your own voice, accents and vocabulary before relying on it daily.
 
 ## Limitations / When NOT to Use
 
-- There is no self-hosted path to Vaani, so quota and rate-limit changes are the vendor's to make and yours to absorb.
-- Documentation for Vaani describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
+- macOS only; there is no Windows or Linux client.
+- Small project: two GitHub stars and a single maintainer as of 2026-12-27, so long-term support is not guaranteed.
+- Cloud mode sends audio to third-party STT providers and needs your own API keys; offline mode depends on a local whisper.cpp setup.
 
 ## Integration Patterns
 
-Vaani integrates at the OS input layer rather than as a service: it inserts formatted text into whatever macOS app has focus, so it composes with any editor or text field system-wide but offers no documented API, cross-platform client, or self-hostable backend. Integration is therefore local and implicit — it behaves like a smarter keyboard, not a component you wire into a pipeline.
+Vaani integrates at the OS input layer: it inserts formatted text into whatever macOS app has focus, so it composes with any editor or text field system-wide but offers no documented API or cross-platform client. Integration is local and implicit — it behaves like a smarter keyboard, not a component you wire into a pipeline.
 
 ## Resources
 
-- [Vaani](https://vaani.app)
+- [GitHub — Onkarj012/Vaani](https://github.com/Onkarj012/Vaani)
+- [vaani.app](https://vaani.app) (showed "Coming Soon" on 2026-12-27)
 
 ## Buzz & Reception
 
@@ -108,4 +108,4 @@ Vaani integrates at the OS input layer rather than as a service: it inserts form
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer_

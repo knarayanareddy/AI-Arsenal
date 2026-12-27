@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [vision, data, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 29418
+github_stars: 29692
 github_stars_last_30d: 1593
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-25"
 docs_url: "https://huggingface.co/docs/lerobot"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 27825 stars, Apache-2.0 license, Python primary language, last commit 2026-09-28, empty topics, homepage huggingface.co/docs/lerobot. Dataset format, policy interface, evaluation protocol, and hardware drivers are from official docs; the training command flags reflect documented usage and were not run on hardware."
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 29,692 stars, last push 2026-12-25, Apache-2.0; docs resolve. Dataset format, policy interface, evaluation protocol and hardware drivers come from official docs; no hardware run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/huggingface/lerobot", "date": "2026-09-28", "description": "27,825 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/huggingface/lerobot", "date": "2026-12-27", "description": "29,692 stars and last commit 2026-12-25 on GitHub as of 2026-12-27 (GitHub)"}]
 featured: false
 status: active
 ---
@@ -111,4 +111,4 @@ The robotics branch of the training-and-alignment phase, and the place in the Ar
 - [Datasets and policies on the Hub](https://huggingface.co/lerobot)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (27,825 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (29,692 stars, last commit 2026-12-25, license Apache-2.0, verified via GitHub on 2026-12-27)*

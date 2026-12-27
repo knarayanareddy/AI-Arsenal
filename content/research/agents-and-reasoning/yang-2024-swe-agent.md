@@ -13,7 +13,7 @@ authors:
 arxiv_id: "2405.15793"
 arxiv_url: "https://arxiv.org/abs/2405.15793"
 pdf_url: "https://arxiv.org/pdf/2405.15793"
-code_url: "https://github.com/princeton-nlp/SWE-agent"
+code_url: "https://github.com/SWE-agent/SWE-agent"
 venue_url: "https://openreview.net/forum?id=WgTk8kwCu9"
 
 practical_applicability: medium
@@ -33,9 +33,10 @@ tags:
   - agents
   - code-gen
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record 2405.15793 matches title, authors and year; code URL updated to canonical SWE-agent/SWE-agent; Papers With Code link replaced with Hugging Face Papers. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -67,7 +68,7 @@ If you are building or customizing a coding agent, this paper's core lesson — 
 
 ## Limitations & Critiques
 
-The paper's own benchmark numbers are specific to the SWE-bench and HumanEvalFix benchmarks and the models available in 2024; both the underlying models and the broader field's understanding of effective agent scaffolding have advanced substantially since, meaning these specific numbers should be treated as a historical reference point demonstrating the ACI concept's value, not a current-state benchmark. Notably, the same research team behind SWE-agent and SWE-bench has itself since built "mini-SWE-agent" — described in that project's own documentation as "the 100 line AI agent that solves..." SWE-bench tasks using "no tools, no special scaffold structure; just a simple ReAct agent loop" — which is a striking, authoritative signal from the original authors that as underlying models have become more capable, some of the original ACI's engineering complexity may no longer be strictly necessary to achieve strong results, though this doesn't invalidate the original paper's finding that interface design mattered a great deal at the capability level available in 2024. No independent, credible failed-replication challenge to the paper's core comparative claim (ACI design improves performance over a raw-shell baseline, holding the model constant) has been identified as of `last_reviewed: 2026-07-01`.
+The paper's own benchmark numbers are specific to the SWE-bench and HumanEvalFix benchmarks and the models available in 2024; both the underlying models and the broader field's understanding of effective agent scaffolding have advanced substantially since, meaning these specific numbers should be treated as a historical reference point demonstrating the ACI concept's value, not a current-state benchmark. Notably, the same research team behind SWE-agent and SWE-bench has itself since built "mini-SWE-agent" — described in that project's own documentation as "the 100 line AI agent that solves..." SWE-bench tasks using "no tools, no special scaffold structure; just a simple ReAct agent loop" — which is a striking, authoritative signal from the original authors that as underlying models have become more capable, some of the original ACI's engineering complexity may no longer be strictly necessary to achieve strong results, though this doesn't invalidate the original paper's finding that interface design mattered a great deal at the capability level available in 2024. No independent, credible failed-replication challenge to the paper's core comparative claim (ACI design improves performance over a raw-shell baseline, holding the model constant) has been identified as of `last_reviewed: 2026-12-27`.
 
 ## Reproductions & Follow-up Work
 
@@ -81,7 +82,7 @@ This paper builds on `yao-2022-react` (this phase folder), using essentially the
 
 - [Paper (PDF)](https://arxiv.org/pdf/2405.15793)
 - [arXiv](https://arxiv.org/abs/2405.15793)
-- [Official Code](https://github.com/princeton-nlp/SWE-agent)
+- [Official Code](https://github.com/SWE-agent/SWE-agent)
 - [Venue Proceedings](https://openreview.net/forum?id=WgTk8kwCu9)
-- [Papers With Code](https://paperswithcode.com/paper/swe-agent-agent-computer-interfaces-enable)
+- [Hugging Face Papers](https://huggingface.co/papers/2405.15793)
 - [Key Reproduction / Analysis](https://www.swebench.com/verified.html) — the official, actively maintained SWE-bench Verified leaderboard, the authoritative current source for how SWE-agent and its many successors compare today, well beyond this paper's own original 2024 numbers

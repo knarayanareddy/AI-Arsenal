@@ -68,7 +68,7 @@ decision_tree: |
       Judge -->|"Yes"| LLMJudge["Use LLM-as-judge for ongoing evaluation, with periodic human audit"]
 
 confidence: "emerging-consensus"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Golden Dataset + Deterministic Assertions"
@@ -103,7 +103,7 @@ common_mistakes:
   - "Running evaluation only offline before launch, with no online/production monitoring signal — offline eval-set performance does not guarantee production performance on the live input distribution, which can drift from the eval set over time."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -149,4 +149,4 @@ This decision interacts closely with [Choosing an Observability Tool](./choose-o
 - [Langfuse](../../projects/benchmarks-and-evals/langfuse.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

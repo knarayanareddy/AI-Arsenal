@@ -12,7 +12,7 @@ data_sensitivity:
   - pii
   - secrets
   - regulated
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 
 instrumentation_contract:
   sampling: "100% of traces pass through the redaction layer before any persistence -- this is not a sampled control, since even one unredacted trace reaching storage is the failure this entry exists to prevent"
@@ -53,6 +53,7 @@ added_date: "2026-07-06"
 added_by: "maintainer"
 status: "active"
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: entry re-read; Presidio stars updated to 12,800+ after the repo moved to data-privacy-stack/presidio; explainx.ai guide live, pctechmag link bot-blocked (403). Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -169,10 +170,10 @@ This entry is referenced by, rather than duplicated in, every other observabilit
 
 ## Resources
 
-Evidence for `verification_status: production-verified`: gateway-boundary PII detection and redaction using a layered regex-plus-NER approach (commonly implemented with Microsoft Presidio, an MIT-licensed, widely adopted open-source tool with 8,800+ GitHub stars as of 2026) is a standard, extensively documented production pattern for LLM systems handling user data, cited across multiple independent 2026 practitioner sources.
+Evidence for `verification_status: production-verified`: gateway-boundary PII detection and redaction using a layered regex-plus-NER approach (commonly implemented with Microsoft Presidio (repository now at data-privacy-stack/presidio), an MIT-licensed, widely adopted open-source tool with 12,800+ GitHub stars as of 2026-12-27) is a standard, extensively documented production pattern for LLM systems handling user data, cited across multiple independent 2026 practitioner sources.
 
 - [Microsoft Presidio PII Detection Guide (2026)](https://explainx.ai/blog/microsoft-presidio-pii-detection-anonymization-guide-2026) — the detection/anonymization library this entry's implementation is based on
 - [PII Redaction for LLMs in 2026](https://pctechmag.com/2026/06/pii-redaction-for-llms-in-2026-how-to-strip-sensitive-data-before-it-leaves-your-perimeter/) — corroborates the gateway-boundary-before-persistence pattern this entry follows
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

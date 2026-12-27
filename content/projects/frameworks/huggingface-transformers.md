@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [multimodal, fine-tuning]
 maturity: production
 cost_model: open-source
-github_stars: 169754
+github_stars: 170334
 github_stars_last_30d: 2999
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-25"
 docs_url: "https://huggingface.co/docs/transformers"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 166755 stars, Apache-2.0 license, Python primary language, last commit 2026-09-28, 18 GitHub topics. Architecture claims (Auto* registries, DynamicCache, GenerationConfig, processor classes, safetensors loading) are drawn from official docs and source layout, not hands-on benchmarking."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 170,334 stars and last push 2026-12-25 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/huggingface/transformers", "date": "2026-09-28", "description": "166,755 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source":"github-trending","url":"https://github.com/huggingface/transformers","date":"2026-12-27","description":"170,334 stars and last commit 2026-12-25 on GitHub as of 2026-12-27 (verified via GitHub and ungh.cc)"}]
 featured: false
 status: active
 ---
@@ -110,4 +110,4 @@ The framework-phase dependency hub for the rest of the Arsenal: content/projects
 - [Model Hub, where the checkpoints and configs are versioned](https://huggingface.co/models)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (166,755 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (170,334 stars, last commit 2026-12-25, license Apache-2.0, verified via GitHub on 2026-12-27)*

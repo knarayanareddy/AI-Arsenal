@@ -26,7 +26,7 @@ alternatives:
   - gitingest
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -41,15 +41,15 @@ avoid_when:
   - You need semantic selection of relevant files; Repomix packs mechanically, it doesn't rank
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (26,966), license, and last push (2026-07-05) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: verified yamadashy/repomix live (30.2k stars, last push 2026-12-27, MIT) and repomix.com docs. Feature claims are from official docs; no hands-on run."
 verdict: recommended
 verdict_rationale: The standard utility for the pack-the-repo workflow; simple, safe (secret scanning), and CI-friendly
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/yamadashy/repomix
-    date: '2026-07-08'
-    description: 26,966 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 30,159 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -111,7 +111,7 @@ npx repomix@latest
 
 ## Buzz & Reception
 
-- 26,966 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 30,159 stars on GitHub as of 2026-12-27 (verified via the GitHub API); last push 2026-12-27.
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

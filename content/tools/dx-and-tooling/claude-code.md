@@ -29,7 +29,7 @@ alternatives:
   - gemini-cli
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -46,15 +46,15 @@ avoid_when:
   - You are scripting the agent as a library inside your own service, because the published surface is a CLI plus plugins, with no embeddable engine.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (136,859), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: verified anthropics/claude-code live (160.6k stars, last push 2026-12-27), docs and installer script; repo still has no LICENSE file and the README still marks npm install deprecated. Source-based check; no hands-on run."
 verdict: best-in-class
 verdict_rationale: The reference implementation of terminal agentic coding; the skills/MCP/hooks ecosystem documented across this catalog largely originated here
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/anthropics/claude-code
-    date: '2026-07-08'
-    description: 136,859 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 160,599 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -114,4 +114,4 @@ This is the anchor entry in content/tools/dx-and-tooling and the loop that the o
 
 ## Buzz & Reception
 
-Supplies the loop most coding-agent entries in this phase wrap: repository-aware edits, command execution and git work in one binary with the model already chosen.
+Supplies the loop most coding-agent entries in this phase wrap: repository-aware edits, command execution and git work in one binary with the model already chosen. 160,599 stars on GitHub as of 2026-12-27 (verified via the GitHub API); last push 2026-12-27.

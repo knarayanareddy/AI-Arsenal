@@ -13,10 +13,10 @@ org_or_maintainer: "Ultralytics"
 tags: [multimodal, efficiency, data]
 maturity: production
 cost_model: open-source
-github_stars: 64211
+github_stars: 64564
 github_stars_last_30d: 1387
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://docs.ultralytics.com"
 demo_url: null
 paper_url: null
@@ -41,13 +41,13 @@ alternatives: [ultralytics, rf-detr, detectron2, grounding-dino, supervision]
 integrates_with: [pytorch-vision, onnx-onnx, tensorrt-llm, openvino]
 corresponding_tool_entry: null
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: 62,824 stars, 92 open issues, AGPL-3.0, last push 2026-10-25. README shows YOLO26 as the current line with detection/segmentation/semantic-segmentation/depth/classify/pose/OBB tasks, YOLO26n at 40.9 mAP / 1.7 ms T4 TensorRT, and an Enterprise Licence route for commercial use."
+enrichment_notes: "Refreshed 2026-12-27: 64,564 stars, AGPL-3.0, last push 2026-12-27 verified via GitHub. README still lists YOLO26 as latest (YOLO27 is preview-only); YOLO26n 40.9 mAP / 1.7 ms T4 claims unchanged. Source-based check; no hands-on run."
 added_date: "2026-07-08"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
-  - {"source": "github-trending", "url": "https://github.com/ultralytics/ultralytics", "date": "2026-07-08", "description": "59,255 stars on GitHub as of 2026-07-08 (GitHub API); 62,824 by 2026-10-25"}
+  - {"source": "github-trending", "url": "https://github.com/ultralytics/ultralytics", "date": "2026-12-27", "description": "64,564 stars on GitHub as of 2026-12-27"}
 featured: false
 status: active
 ---
@@ -60,7 +60,7 @@ Around the models sits the part that actually gets adopted — a uniform API whe
 
 ## Why it's in the Arsenal
 
-Most computer-vision frameworks are research frameworks, and research frameworks assume you have a PhD student's time. Ultralytics assumes you have a dataset and a deadline. That is a real category difference, and it is why the repository has 62,000 stars and appears in so many production systems whose source never mentions it as a research dependency.
+Most computer-vision frameworks are research frameworks, and research frameworks assume you have a PhD student's time. Ultralytics assumes you have a dataset and a deadline. That is a real category difference, and it is why the repository has 64,564 stars and appears in so many production systems whose source never mentions it as a research dependency.
 
 YOLO26 sharpened the engineering story in ways that matter beyond accuracy tables. End-to-end NMS-free inference removes a post-processing step that was always awkward to export and profile — non-maximum suppression is a Python/C++ kernel whose Triton implementation on the GPU is a common export failure. Removing it makes the exported graph closer to the trained graph, which is why the export story is better than a per-point mAP win.
 

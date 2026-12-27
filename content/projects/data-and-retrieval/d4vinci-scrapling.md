@@ -13,10 +13,10 @@ org_or_maintainer: "D4Vinci"
 tags: [retrieval, pytorch]
 maturity: beta
 cost_model: open-source
-github_stars: 109170
+github_stars: 110691
 github_stars_last_30d: 24958
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://scrapling.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [browser-use, opendataloader-project-opendataloader-pdf, playwrigh
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 84212 stars, BSD-3-Clause license, Python primary language, last commit 2026-09-27, 20 GitHub topics including mcp-server, stealth, xpath. Driver names, escalation behavior, and adaptive-matcher design come from the official docs and source; not hands-on verified against defended sites."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 110,691 stars, last commit 2026-12-26, BSD-3-Clause; docs live. Driver, escalation and adaptive-selector claims match docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/D4Vinci/Scrapling", "date": "2026-09-28", "description": "84,212 stars and last commit 2026-09-27 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/D4Vinci/Scrapling", "date": "2026-12-27", "description": "110,691 stars and last commit 2026-12-26 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -112,4 +112,4 @@ The live-web branch of the data-and-retrieval phase, sitting alongside the file-
 - [Parsel documentation, the selector syntax it builds on](https://parsel.readthedocs.io/en/latest/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (84,212 stars, last commit 2026-09-27, license BSD-3-Clause, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (110,691 stars, last commit 2026-12-26, license BSD-3-Clause, verified via GitHub API on 2026-12-27)*

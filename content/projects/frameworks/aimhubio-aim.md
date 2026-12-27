@@ -13,7 +13,7 @@ org_or_maintainer: "aimhubio"
 tags: [monitoring, self-hosted, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 6306
+github_stars: 6312
 github_stars_last_30d: 37
 trending_score: 18
 last_commit: "2026-11-07"
@@ -24,7 +24,7 @@ paper_id: null
 phase: framework
 domain: [general-purpose]
 relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained]
+health_signals: [community-driven]
 ecosystem_role:
   - "Experiment tracker with a fast UI, comparison views, and a self-hosted deployment mode — the lightweight alternative when a hosted ML tracker is not acceptable."
 best_for:
@@ -41,12 +41,12 @@ alternatives: [mlflow]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (6269), Apache-2.0 license, last commit 2026-09-27, primary language Python, and all 16 topics were read from the GitHub API. RocksDB storage, the Rust core, the CLI diff command, and in-process server mode come from the official docs; no server was started and no run was logged here."
+enrichment_notes: "Refreshed 2026-12-27: repo aimhubio/aim verified (6,312 stars, last push 2026-11-07, Apache-2.0); docs and quickstart links resolve. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/aimhubio/aim", "date": "2026-09-28", "description": "6,269 stars and last commit 2026-09-27 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/aimhubio/aim", "date": "2026-12-27", "description": "6,312 stars and last commit 2026-11-07 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -123,4 +123,4 @@ This is a framework-phase entry in the evaluation category, read next to the ben
 - [Aim quickstart guide](https://aimstack.readthedocs.io/en/stable/getting_started/quick_start.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (6,269 stars, last commit 2026-09-27, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (6,312 stars, last commit 2026-11-07, license Apache-2.0, verified via GitHub API on 2026-12-27)*

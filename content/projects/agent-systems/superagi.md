@@ -25,7 +25,7 @@ featured: false
 github_stars_last_30d: 55
 trending_score: 19
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: watching
 id: superagi
@@ -44,7 +44,7 @@ tags:
   - docker
 maturity: beta
 cost_model: open-source
-github_stars: 17767
+github_stars: 17760
 last_commit: '2025-01-22'
 docs_url: https://superagi.com/docs/
 phase: agent-system
@@ -66,7 +66,7 @@ avoid_if:
   - You are starting a new project, because the last commit on record is from January 2025 and the surrounding agent frameworks have moved on substantially since.
   - You need a library rather than a platform, since the unit of deployment is a Docker Compose stack with Postgres, Redis, Celery and nginx rather than a pip package.
   - You want hosted support or an SLA, because the community routes in the README run to a Discord, a subreddit and a maintainer's social account rather than a support contract.
-enrichment_notes: Repository, MIT license, and 2025-01-22 activity verified via the GitHub API on 2026-07-12. Upstream cadence slowed; include as a reference-era platform. Dormancy re-checked 2026-10-24, when the GitHub API reported 17712 stars, 263 open issues and last push 2025-01-22; claims re-read against the repository and status set to watching.
+enrichment_notes: "Refreshed 2026-12-27: repo and MIT licence checked via GitHub; stars 17,760, last push 2025-01-22 (still dormant, status watching). README and docs links checked. Source-based check; no hands-on run."
 ---
 
 ## Overview

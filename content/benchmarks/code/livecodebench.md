@@ -23,10 +23,10 @@ protocol:
 leaderboards:
   - name: "LiveCodeBench Leaderboard"
     url: "https://livecodebench.github.io/"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "CodeSOTA – LiveCodeBench"
     url: "https://www.codesota.com/benchmark/livecodebench"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Contamination-controlled by design (date-segmented), but you must select the right post-cutoff window per model – comparing a 2023-cutoff model on 2024+ problems vs a 2025-cutoff model on the same set is unfair"
   - "Score depends on the release version (v1 vs v2) and whether code_generation_lite is used – results are not directly comparable across versions"
@@ -37,13 +37,13 @@ recommended_usage:
   - "Always state the release version (v1/v2) and whether code_generation_lite was used"
   - "Report all four scenarios (generation, self-repair, execution, test-output) – don't reduce to a single number"
   - "Pair with SWE-bench for repo-scale signal and HumanEval/MBPP for saturated function synthesis"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [humaneval, mbpp]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official LiveCodeBench repo, livecodebench.github.io, and the primary paper. Contamination-control and version/window protocol notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: checked livecodebench.github.io, repo, CodeSOTA page, and arXiv:2403.07974 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags: [evaluation, code-gen, benchmark]
 ---
 
@@ -124,4 +124,4 @@ Contamination-resistant code benchmark. Complements code-generation projects and
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

@@ -36,9 +36,10 @@ tags:
   - efficiency
   - transformers
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: verified
+enrichment_notes: "Refreshed 2026-12-27: arXiv record, authors, ICML page and links re-checked; replaced a dead analysis link (sifal.social) with a 2024 ACL Findings survey. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -86,4 +87,4 @@ This paper builds on `vaswani-2017-attention` (foundational/) — both the draft
 - [arXiv](https://arxiv.org/abs/2211.17192)
 - [Venue Proceedings](https://proceedings.mlr.press/v202/leviathan23a.html)
 - [Papers With Code](https://paperswithcode.com/paper/fast-inference-from-transformers-via)
-- [Key Reproduction / Analysis](https://sifal.social/posts/Speculative-Decoding-Making-Language-Models-Generate-Faster-Without-Losing-Their-Minds/) — analysis covering both this paper and the concurrent, independently-developed Chen et al. (2023) DeepMind paper, and the production inference engines (vLLM, TensorRT-LLM) that have since integrated the technique
+- [Key Reproduction / Analysis](https://aclanthology.org/2024.findings-acl.456.pdf) — 2024 ACL Findings survey of speculative decoding covering this paper, Chen et al.'s concurrent speculative sampling paper, and the production inference engines that have adopted the technique

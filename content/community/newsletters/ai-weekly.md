@@ -17,8 +17,8 @@ audience:
   - enterprise
 access: public
 activity_level: very-active
-activity_evidence: "Public archive showed issues dated 2026-09-01, 2026-08-30, 2026-08-24, and 2026-08-20 when checked on 2026-09-05"
-last_checked: "2026-09-05"
+activity_evidence: "RSS feed shows issues #546 (2026-12-10), #547 (2026-12-12), #548 (2026-12-15), #549 (2026-12-17) and #550 (2026-12-23); roughly three editions per week (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Use the three-times-weekly editions to scan developments surfaced by influential AI experts and organizations"
@@ -34,9 +34,9 @@ tags:
   - trending
 description: "Ranks and explains AI developments using signals from what influential experts and organizations are reading and sharing"
 enrichment_status: reviewed
-enrichment_notes: "Cadence verified against four recent dates in the public issue archive on 2026-09-05."
+enrichment_notes: "Refreshed 2026-12-27: RSS feed checked; issues #546-#550 were published 2026-12-10 through 2026-12-23, confirming the three-times-weekly cadence. Source-based check; no hands-on run."
 related_communities: []
-last_reviewed: "2026-09-05"
+last_reviewed: "2026-12-27"
 ---
 
 ## Overview
@@ -63,7 +63,7 @@ Do not treat the rankings or summaries as a replacement for the cited primary so
 
 ## Activity & health
 
-The public archive showed issues dated 2026-09-01, 2026-08-30, 2026-08-24, and 2026-08-20 when checked on 2026-09-05, supporting a frequent and current publishing cadence.
+The RSS feed shows issues #550 (2026-12-23), #549 (2026-12-17), #548 (2026-12-15), #547 (2026-12-12) and #546 (2026-12-10) (checked 2026-12-27), supporting a frequent and current three-times-weekly publishing cadence.
 
 ## Safety & moderation
 
@@ -80,4 +80,4 @@ Complements the Arsenal's research, tools, projects, and trending sections with 
 - [RSS feed](https://aiweekly.co/feed)
 
 ---
-*Last reviewed: 2026-09-05 by @alexisdufresne*
+*Last reviewed: 2026-12-27 by @alexisdufresne*

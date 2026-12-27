@@ -15,10 +15,10 @@ tags:
   - embeddings
 maturity: production
 cost_model: open-source
-github_stars: 123313
+github_stars: 124468
 github_stars_last_30d: 6695
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-26'
 docs_url: https://docs.browser-use.com/llms.txt
 demo_url: null
 paper_url: null
@@ -52,9 +52,9 @@ integrates_with:
   - browserbase
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (103,506), primary language, license, and last commit (2026-07-08) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 124,468 stars, last push 2026-12-26, MIT, Python. Architecture and positioning claims unchanged in official docs/README. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

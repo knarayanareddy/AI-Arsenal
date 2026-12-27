@@ -17,7 +17,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 24729
+github_stars: 24944
 github_stars_last_30d: 617
 trending_score: 55
 last_commit: '2026-12-11'
@@ -57,9 +57,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (24,112), Apache-2.0 license, and last commit (2026-05-25) verified via the GitHub API on 2026-10-24. Capability claims from the paper/README; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (24,944 stars, last push 2026-12-11, Apache-2.0, Python); capability claims match README and paper arXiv:2412.10117. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

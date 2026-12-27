@@ -14,8 +14,8 @@ audience:
   - enterprise
 access: public
 activity_level: very-active
-activity_evidence: "Direct fetch of community.openai.com (2026-07-06) shows dozens of threads with 'Activity: July 6, 2026' (same day as the check) across the API, ChatGPT, Codex, and Bugs categories, including threads with 300+ replies and tens of thousands of views (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "Direct fetch of community.openai.com latest feed on 2026-12-27 shows same-day posts (16:53 and 17:07 UTC), e.g. 'Introducing OpenAI Voyager and GPT-Ada' with 4 replies and 11,325 views; 30 topics on the latest page (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Read the pinned 'Read this before posting a new question' topic in the API category first -- it sets scope (this forum is for API/developer-platform discussion, not general ChatGPT consumer chat, with narrow exceptions)"
@@ -27,9 +27,9 @@ owner_org: "OpenAI"
 cost: "free"
 related_communities: []
 related_tools: []
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Activity evidence is a direct, same-day fetch showing live 'Activity: July 6, 2026' timestamps on multiple threads -- the strongest possible activity signal available for this vertical (same-day, first-party, directly observed)."
+enrichment_notes: "Refreshed 2026-12-27: community.openai.com latest feed fetched; same-day posts on 2026-12-27 and a 30-topic latest page confirm very-active usage. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -56,7 +56,7 @@ Don't post general ChatGPT consumer-app questions in the API-focused categories 
 
 ## Activity & health
 
-A direct fetch of community.openai.com on 2026-07-06 shows dozens of threads with "Activity: July 6, 2026" -- the same day as this check -- spanning the API, ChatGPT, Codex, and Bugs categories, including threads with 300+ replies and views in the tens of thousands (e.g. a "Codex Rate Limits Discussion Thread" with 411 replies and 26,957 views, active the same day). This is a same-day, first-party, directly observed signal, the strongest evidence category used anywhere in this vertical, supporting `activity_level: very-active`.
+A direct fetch of community.openai.com's latest feed on 2026-12-27 shows same-day posts (2026-12-27 16:53 and 17:07 UTC), including "Introducing OpenAI Voyager and GPT-Ada" (4 replies, 11,325 views) and "Sound generation in ChatGPT and Codex" (8 replies, 4,977 views); the latest page lists 30 topics (checked 2026-12-27). This is a same-day, first-party, directly observed signal, supporting `activity_level: very-active`.
 
 ## Safety & moderation
 
@@ -72,4 +72,4 @@ Complements this Arsenal's tool and build-example coverage of OpenAI's API surfa
 - [Direct evidence: live "Hot topics" activity feed showing same-day threads](https://community.openai.com/hot)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

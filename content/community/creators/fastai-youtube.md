@@ -11,26 +11,26 @@ audience:
   - beginner
   - practitioner
 access: public
-activity_level: intermittent
-activity_evidence: No dated 2026 upload evidence was found within a reasonable search effort; a 2025-era ranking source cites 184 videos and a course catalog that includes a 'Practical Deep Learning for Coders 2026' entry, but no confirmed recent upload date was located (checked 2026-07-06)
-last_checked: '2026-07-06'
+activity_level: active
+activity_evidence: '2026 uploads confirmed: channel RSS feed lists SIWC (Solve It With Code) lessons published 2026-11-17; channel page shows SIWC v1 and v2 lessons about one month old (checked 2026-12-27)'
+last_checked: '2026-12-27'
 safety_level: generally-safe
 how_to_get_value:
   - Start with the 'Practical Deep Learning for Coders' course series specifically -- this is fast.ai's flagship, most-referenced educational product, distinct from ad hoc individual videos
   - Treat this as a foundational learning resource to work through once, not a channel to check for regular new content
 what_to_avoid:
-  - Don't expect frequent new uploads -- evidence found during this review suggests a slower, course-release-driven cadence rather than ongoing regular content, though this could not be fully confirmed with a dated 2026 source
+  - Don't expect a strict weekly upload schedule -- 2026 output arrived as a batch of Solve It With Code course lessons on 2026-11-17, so treat this as course-driven releases rather than continuous content
 owner_org: fast.ai (Jeremy Howard and collaborators)
 cost: free
 related_communities: []
-last_reviewed: '2026-07-06'
+last_reviewed: '2026-12-27'
 enrichment_status: reviewed
-enrichment_notes: 'No credible, dated 2026 activity signal was found for this channel specifically within a reasonable search effort. activity_level: intermittent is a best-effort estimate based on the channel''s course-driven (rather than continuous) publishing model described by third-party sources, not a confirmed recent upload date. This is the weakest-evidence entry in this batch and should be re-checked by a maintainer before being treated as current.'
+enrichment_notes: 'Refreshed 2026-12-27: channel page and RSS feed checked. SIWC (Solve It With Code) lessons were published 2026-11-17, and the channel page lists recent uploads about one month old, replacing the earlier no-2026-evidence estimate. Source-based check; no hands-on run.'
 ---
 
 ## Overview
 
-fast.ai's YouTube channel, home to the "Practical Deep Learning for Coders" course series and related deep learning education content, created by Jeremy Howard and collaborators.
+fast.ai's YouTube channel, home to the "Practical Deep Learning for Coders" course series, the 2026 "Solve It With Code" (SIWC) lessons, and related deep learning education content, created by Jeremy Howard and collaborators.
 
 ## Who it's for
 
@@ -39,7 +39,7 @@ Beginners and practitioners who want a top-down, code-first introduction to deep
 ## What you'll get
 
 - The "Practical Deep Learning for Coders" course series, a widely-referenced, code-first deep learning curriculum
-- A course-based (rather than continuous-upload) content model, meaning most value is concentrated in a small number of structured series rather than spread across frequent individual videos
+- A course-based (rather than continuous-upload) content model: the channel published a batch of Solve It With Code lessons in November 2026 alongside its older Practical Deep Learning for Coders series, so most value is concentrated in structured courses rather than frequent individual videos
 
 ## How to get value fast
 
@@ -47,11 +47,11 @@ Start directly with the "Practical Deep Learning for Coders" course series rathe
 
 ## What to avoid
 
-Don't expect frequent new uploads. Evidence found during this review points to a slower, course-release-driven publishing cadence, though a confirmed dated 2026 upload could not be located during this review -- see the honesty note in Activity & health below.
+Don't expect a strict weekly upload schedule. The 2026 output arrived as a batch of Solve It With Code course lessons on 2026-11-17, so treat this channel as course-driven releases rather than continuous content.
 
 ## Activity & health
 
-**No public activity signal confirmed for 2026 was found within a reasonable search effort.** A 2025-era third-party ranking source cites 184 total videos and references a "Practical Deep Learning for Coders 2026" course entry existing in the catalog, which implies at least some 2026-era content, but no specific dated recent upload could be independently confirmed (checked 2026-07-06). `activity_level: intermittent` reflects the described course-driven (not continuous) publishing model rather than a confirmed measurement, and this entry's `enrichment_status: draft` flags that the evidence here is weaker than the rest of this batch.
+**2026 uploads confirmed.** The channel RSS feed lists a batch of "SIWC Lesson" videos (Solve It With Code, lessons 2 through 16) published on 2026-11-17, and the channel videos page lists "Solve It With Code v1: Lesson 1" and "Build an AI Agent From Scratch—How to Solve it With Code, v2 Lesson 2" as roughly one month old (checked 2026-12-27). This supports `activity_level: active`: the channel ships structured course material in batches rather than on a continuous schedule.
 
 ## Safety & moderation
 
@@ -67,4 +67,4 @@ Complements this Arsenal's foundational/educational coverage alongside other ind
 - [Third-party 2025 ranking citing video count and course catalog](https://pwskills.com/blog/data-science/ai-youtubers)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

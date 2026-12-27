@@ -12,7 +12,7 @@ primary_language: Python
 tags: [security, agents]
 maturity: beta
 cost_model: self-hostable
-github_stars: 1254
+github_stars: 1232
 github_stars_last_30d: 0
 trending_score: 15
 last_commit: "2026-10-01"
@@ -21,7 +21,7 @@ demo_url: null
 phase: benchmark-and-eval
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [community-driven]
 ecosystem_role:
   - "Replaces a one-shot audit prompt with an orchestrated agent pipeline that filters tool false positives before deep verification."
 best_for:
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 1425, AGPL-3.0, Python, last commit 2026-09-03, topics. From README: five-agent graph, three audit modes, ReAct loop, FinalizeFinding, port layout, pinned v1.0.5 compose URL, 30 CVE and 14 project badges. CVE claim not independently verified; accuracy untested."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 1,232, last push 2026-10-01, AGPL-3.0, Python); docs links resolve. No push in 30 days, so health_signals changed from actively-maintained to community-driven. CVE claims still unverified. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

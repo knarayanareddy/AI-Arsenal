@@ -1,14 +1,14 @@
 ---
 id: xiurouter
-name: XiuRouter
+name: XiuAI
 type: tool
 job:
   - production-serving
   - prototyping
 description: Hosted multi-model API service with OpenAI, Anthropic, and Gemini protocol routes plus scoped keys and usage records
-url: https://router.xiu.ai/
+url: https://xiu.ai/
 cost_model: usage-based
-pricing_detail: Usage-based; prices vary by model and service group and are published on the live pricing page
+pricing_detail: Usage-based; input, output, cache-read, and cache-write rates are published per 1M tokens on the live pricing page
 tags:
   - llm
   - routing
@@ -28,9 +28,9 @@ alternatives:
   - portkey
 integrates_with: []
 added_date: '2026-08-28'
-last_reviewed: '2026-08-28'
+last_reviewed: '2026-12-27'
 added_by: MuduiClaw
-reviewed_by: null
+reviewed_by: ai-assisted
 verdict: watching
 verdict_rationale: The live service is usable, but independent usage evidence and longer-term reliability history are not yet represented here
 status: active
@@ -46,22 +46,21 @@ avoid_when:
   - You require every listed model to support every protocol without validating the target combination
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Operator-submitted entry. Public endpoints and official documentation were checked on 2026-08-28; independent production usage has not been reviewed.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: xiu.ai, /pricing and docs.xiu.ai/router checked live; product now branded XiuAI (XiuLab Inc), site URL moved to xiu.ai, four protocol routes and scoped keys confirmed. Source-based check; no hands-on run."
 buzz_sources: []
 ---
 
 ## Overview
 
-XiuRouter is a hosted model API service operated by XiuLab Inc. It exposes
-OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and Gemini
-GenerateContent routes for applications, agents, and developer tools.
+XiuAI (formerly presented as XiuRouter) is a hosted model API service operated
+by XiuLab Inc. The product site now uses the XiuAI brand at `xiu.ai`; the
+console still lives at `router.xiu.ai`. It exposes OpenAI Chat Completions,
+OpenAI Responses, Anthropic Messages, and Gemini GenerateContent routes for
+applications, agents, and developer tools.
 
 ## Why It's in the Arsenal
 
-XiuRouter belongs in the serving and deployment layer because it gives
+XiuAI belongs in the serving and deployment layer because it gives
 developers protocol-specific routes to multiple model providers without
 requiring them to run a gateway. It is especially relevant when an application
 mixes OpenAI-style clients with software that expects Anthropic or Gemini
@@ -77,7 +76,7 @@ request formats.
 ## Architecture / How It Works
 
 Clients use the base URL that matches their protocol, authenticate with a
-XiuRouter API key, and explicitly select the target model and service group.
+XiuAI API key, and explicitly select the target model and service group.
 The service forwards the request through that selected route and records model,
 token, status, latency, and cost details for later review. It does not
 automatically switch providers when the selected route fails. Model
@@ -132,13 +131,14 @@ request paths; follow the current documentation for each client.
 
 ## Resources
 
-- [Official Site](https://router.xiu.ai/)
+- [Official Site](https://xiu.ai/)
 - [Documentation](https://docs.xiu.ai/router/)
-- [Pricing](https://router.xiu.ai/en/pricing)
+- [Pricing](https://xiu.ai/pricing)
+- [Console](https://router.xiu.ai/)
 
 ## Buzz & Reception
 
 Independent production reports have not yet been added to this entry.
 
 ---
-*Last reviewed: 2026-08-28 by @MuduiClaw*
+*Last reviewed: 2026-12-27 by @MuduiClaw*

@@ -14,7 +14,7 @@ repo_url: null
 demo_url: null
 added_date: "2026-06-14"
 added_by: "maintainer"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 status: "active"
 phase: "agent-systems"
 build_status: "tested"
@@ -37,7 +37,7 @@ related_tips:
   - "validate-tool-arguments-before-execution"
   - "add-a-max-step-budget-to-every-agent"
 enrichment_status: "reviewed"
-enrichment_notes: "The full tool-calling loop (model decides to call a tool, tool executes, model produces a final answer) was executed end-to-end using a scripted fake chat model standing in for a real LLM, on the exact pinned versions above. The step-budget/recursion-limit failure mode was also independently triggered and its exact error type (GraphRecursionError) and message confirmed. The real OpenAI-model wiring shown in the code is standard and current but was not itself exercised against a live paid API in this pass."
+enrichment_notes: "Refreshed 2026-12-27: links and related entries checked live; no re-run. Tool-calling loop was executed with a scripted fake chat model on the pinned versions; the GraphRecursionError step-budget failure was confirmed directly. Real OpenAI wiring was not exercised against a live paid API. Source-based check; no hands-on run."
 ---
 
 ## What You're Building
@@ -175,4 +175,4 @@ Add a second, different tool and observe how the model chooses between them (thi
 - Extends into: [Multi-Tool Agent](../agent-systems/intermediate-multi-tool-agent.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

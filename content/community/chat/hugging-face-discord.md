@@ -14,8 +14,8 @@ audience:
   - researcher
 access: public
 activity_level: active
-activity_evidence: No official member/message-count dashboard is published; a 2026 third-party platform review independently describes the Discord as 'active and helpful,' and the Hugging Face forum (a distinct but linked community surface) shows same-day posts as of 2026-07-03 (checked 2026-07-06)
-last_checked: '2026-07-06'
+activity_evidence: No official member/message-count dashboard is published; a 2026 third-party platform review independently describes the Discord as 'active and helpful,' and the Hugging Face forum (a distinct but linked community surface) shows same-day posts as of 2026-12-27 (checked 2026-12-27)
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - 'Join via the official hf.co/join/discord link, then follow the #how-to-access-discord channel''s current verification steps (the exact flow has changed several times; always use the in-app instructions rather than an old screenshot)'
@@ -29,9 +29,9 @@ related_communities:
   - huggingface-youtube
 related_tools:
   - hugging-face-hub
-last_reviewed: '2026-07-06'
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: 'activity_level is a best-effort estimate: Discord does not expose public member/message counts without joining, so this is based on a third-party review''s qualitative description plus the adjacent, publicly-browsable Hugging Face forum''s confirmed same-day activity as a proxy signal, not a direct measurement of the Discord itself. Downgrade to community-reported-strength evidence rather than a hard number.'
+enrichment_notes: 'Refreshed 2026-12-27: invite redirect (discord.com/invite/JfAtkvEtRb) and forum activity checked live; same-day forum posts confirmed. activity_level remains a best-effort estimate: Discord exposes no public member/message counts, so this rests on indirect evidence. Source-based check; no hands-on run.'
 ---
 
 ## Overview
@@ -58,7 +58,7 @@ Old invite links circulating in blog posts, forum threads, or Stack Overflow ans
 
 ## Activity & health
 
-No official public dashboard exposes Discord member or message counts. A 2026 third-party platform review (pecollective.com's LlamaIndex/Hugging Face tooling roundup) independently describes the community as "active and helpful." As a proxy signal, the adjacent, publicly browsable Hugging Face discussion forum (`discuss.huggingface.co`, a related but separate surface) shows same-day topic activity as of 2026-07-03, consistent with a broadly active overall community ecosystem (checked 2026-07-06). This is treated as `activity_level: active` rather than `very-active` specifically because the primary claim rests on indirect evidence, not a direct Discord-side measurement.
+No official public dashboard exposes Discord member or message counts. A 2026 third-party platform review (pecollective.com's LlamaIndex/Hugging Face tooling roundup) independently describes the community as "active and helpful." As a proxy signal, the adjacent, publicly browsable Hugging Face discussion forum (`discuss.huggingface.co`, a related but separate surface) shows same-day topic activity as of 2026-12-27, consistent with a broadly active overall community ecosystem (checked 2026-12-27). This is treated as `activity_level: active` rather than `very-active` specifically because the primary claim rests on indirect evidence, not a direct Discord-side measurement.
 
 ## Safety & moderation
 
@@ -74,4 +74,4 @@ Complements [Hugging Face Hub](../../tools/model-layer/hugging-face-hub.md) as t
 - [Hugging Face Forums: "Join the Hugging Face Discord!" (verification troubleshooting thread)](https://discuss.huggingface.co/t/join-the-hugging-face-discord/11263)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 1094
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: tiktoken
@@ -38,7 +38,7 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 19827
+github_stars: 19922
 last_commit: '2026-11-08'
 docs_url: https://github.com/openai/tiktoken
 phase: data-and-retrieval
@@ -58,10 +58,7 @@ best_for:
 avoid_if:
   - You are targeting non-OpenAI models, whose tokenizers differ and need their own libraries
   - You need to train a new tokenizer, which is not tiktoken's purpose
-enrichment_notes: |-
-  Repository, MIT license, and 2026-05-24 activity verified via the GitHub API on 2026-07-12. Encodings are OpenAI-model-specific.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified via ungh.cc and GitHub: 19,922 stars, last push 2026-11-08, MIT, active. Encodings are OpenAI-model-specific. Source-based check; no hands-on run."
 ---
 
 ## Overview

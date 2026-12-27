@@ -24,7 +24,7 @@ featured: false
 github_stars_last_30d: 62
 trending_score: 20
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: emotivoice
@@ -60,12 +60,9 @@ best_for:
   - You need emotion-controllable English/Chinese speech driven by simple style prompts across many preset voices
   - You want an Apache-2.0 TTS engine with an easy web UI and batch scripting for expressive output
 avoid_if:
-  - You need active upstream maintenance, since commits slowed after 2024
+  - You need a steady release cadence, since upstream has long quiet periods (last push 2026-09-03 after a gap)
   - You need zero-shot cloning of arbitrary voices rather than a fixed preset voice bank
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and last commit 2024-08-13 verified via the GitHub API on 2026-07-12. Included with a maintenance caveat.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo verified (8,548 stars, last push 2026-09-03, Apache-2.0, Python); README confirms prompt-controlled emotion over preset voices. Maintains a long-gap release cadence. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -98,7 +95,7 @@ Explicit prompt-based emotion control, thousands of preset voices, bilingual Eng
 
 ## Limitations
 
-Upstream activity slowed after 2024, it uses preset voices rather than zero-shot cloning, emotion control is prompt-conditioned and can be inconsistent, and language strength is centered on English and Chinese.
+Upstream activity is sporadic (last push 2026-09-03 after a long gap), it uses preset voices rather than zero-shot cloning, emotion control is prompt-conditioned and can be inconsistent, and language strength is centered on English and Chinese.
 
 ## Relation to the Arsenal
 

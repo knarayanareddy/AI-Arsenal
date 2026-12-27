@@ -23,10 +23,10 @@ protocol:
 leaderboards:
   - name: "MS MARCO Passage Ranking Leaderboard (archived)"
     url: "https://microsoft.github.io/MSMARCO-Passage-Ranking-Submissions/leaderboard/"
-    last_checked: "2026-07-06"
-  - name: "Papers With Code — MS MARCO"
-    url: "https://paperswithcode.com/dataset/ms-marco"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
+  - name: "Hugging Face — MS MARCO dataset"
+    url: "https://huggingface.co/datasets/microsoft/ms_marco"
+    last_checked: "2026-12-27"
 known_issues:
   - "Public leaderboard has been closed since 2021 — there is no live ranking; any quoted 'SOTA' is a historical snapshot that may be years out of date"
   - "Train/dev queries and passages are widely present in pretraining and fine-tuning corpora; contamination risk is high and unquantified"
@@ -38,13 +38,13 @@ recommended_usage:
   - "Always state the MS MARCO version (V1 vs V2.1) and metric (MRR@10 vs nDCG@10) when reporting a number"
   - "Pair with BEIR or a fresh in-domain eval — MS MARCO training data is heavily reused across the field"
   - "Prefer an open, recency-controlled retrieval set for production RAG decisions"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [beir]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official Microsoft/GitHub dataset repo and the archived MS MARCO leaderboard. Contamination, protocol-version, and closed-leaderboard notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: verified microsoft/msmarco and the archived MS MARCO leaderboard live (closed since 2021); replaced dead Papers With Code link with the Hugging Face ms_marco dataset. Source-based check; no hands-on run."
 tags: [evaluation, retrieval, rag, benchmark]
 ---
 
@@ -117,9 +117,9 @@ Retrieval / RAG evaluation benchmark. Complements RAG projects in `content/proje
 
 - [Dataset – GitHub (microsoft/msmarco)](https://github.com/microsoft/msmarco)
 - [MS MARCO Passage Ranking Leaderboard (archived)](https://microsoft.github.io/MSMARCO-Passage-Ranking-Submissions/leaderboard/)
-- [Papers With Code – MS MARCO](https://paperswithcode.com/dataset/ms-marco)
+- [Hugging Face – MS MARCO dataset](https://huggingface.co/datasets/microsoft/ms_marco)
 - Paper: Nguyen et al., "MS MARCO: A Human Generated MAchine Reading COmprehension Dataset", NeurIPS 2016 Workshop
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

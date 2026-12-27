@@ -12,10 +12,10 @@ primary_language: Python
 tags: [security, community-favorite]
 maturity: beta
 cost_model: open-source
-github_stars: 1282
+github_stars: 1287
 github_stars_last_30d: 36
 trending_score: 18
-last_commit: "2026-12-07"
+last_commit: "2026-12-21"
 docs_url: "https://attack.mitre.org/"
 demo_url: null
 phase: benchmark-and-eval
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 1246, GPL-3.0, Python, last commit 2026-09-28, topics. From README: ATT&CK Enterprise/ICS/ATLAS, LiteLLM routing, provider list, v0.17 features, AI Insider Threat mode and its cited threat model, Docker, LangSmith, MCP server. Generation quality not exercised."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 1,287, last push 2026-12-21, GPL-3.0, Python); MITRE docs resolve. README claims unchanged on re-read; generation quality not exercised. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

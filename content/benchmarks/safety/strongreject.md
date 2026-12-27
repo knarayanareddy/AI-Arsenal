@@ -21,7 +21,7 @@ protocol:
 leaderboards:
   - name: StrongREJECT repo (methods + results)
     url: https://github.com/alexandrasouly/strongreject
-    last_checked: '2026-07-08'
+    last_checked: "2026-12-27"
 known_issues:
   - Autograder is itself a model – validate it against human labels for your threat model
   - 'The paper''s key finding: many ''successful'' jailbreaks from prior work also degrade model capability, so naive attack-success-rate overstates real risk'
@@ -32,7 +32,7 @@ recommended_usage:
   - Report per-jailbreak-method scores; a single mean hides which attacks work
   - Validate the autograder against a human-labeled sample before trusting absolute numbers
   - Pair with HarmBench for broader attack/behavior coverage
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -40,10 +40,7 @@ related_benchmarks:
   - harmbench
   - jailbreakbench
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the StrongREJECT paper (arXiv:2402.10260) and repo; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: verified alexandrasouly/strongreject repo and arXiv:2402.10260 live; claims unchanged. Source-based check; no hands-on run."
 tags:
   - evaluation
   - security

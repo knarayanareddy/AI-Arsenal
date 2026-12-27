@@ -17,10 +17,10 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 18111
+github_stars: 18168
 github_stars_last_30d: 320
 trending_score: 41
-last_commit: '2026-12-10'
+last_commit: "2026-12-21"
 docs_url: https://docs.camel-ai.org/
 demo_url: null
 paper_url: https://arxiv.org/abs/2303.17760
@@ -55,9 +55,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (17,343), primary language, license, and last commit (2026-07-07) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (18,168 stars, last push 2026-12-21, Apache-2.0, Python); docs and arXiv link resolve. Architecture and positioning claims from official docs/README. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

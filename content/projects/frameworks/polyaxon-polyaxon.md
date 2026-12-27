@@ -13,10 +13,10 @@ org_or_maintainer: "polyaxon"
 tags: [orchestration]
 maturity: production
 cost_model: open-source
-github_stars: 3756
+github_stars: 3760
 github_stars_last_30d: 19
 trending_score: 17
-last_commit: "2026-12-06"
+last_commit: "2026-12-24"
 docs_url: "https://polyaxon.com"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [clearml, mlflow, zenml]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (3737), Apache-2.0 license, last commit 2026-09-24, and the 20 topics were read from the GitHub API; upstream reports primary language as Other. The Kubernetes operator model, artifact lineage graph, matrix sweeps, and promotion flow come from the official docs and site; no server was installed and no run was tracked here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 3,760 stars, and last push 2026-12-24 verified live; polyaxon.com and docs.polyaxon.com resolve. Control-plane claims rechecked against docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/polyaxon/polyaxon", "date": "2026-09-28", "description": "3,737 stars and last commit 2026-09-24 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/polyaxon/polyaxon", "date": "2026-12-27", "description": "3,760 stars and last commit 2026-12-24 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -133,4 +133,4 @@ This is a framework-phase entry in the tooling category, and it is the heavyweig
 - [Polyaxon self-hosting guide](https://docs.polyaxon.com/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (3,737 stars, last commit 2026-09-24, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (3,760 stars, last commit 2026-12-24, license Apache-2.0, verified via GitHub on 2026-12-27)*

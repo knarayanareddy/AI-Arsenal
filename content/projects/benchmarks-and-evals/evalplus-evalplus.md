@@ -13,7 +13,7 @@ org_or_maintainer: "evalplus"
 tags: [benchmark, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 1851
+github_stars: 1855
 github_stars_last_30d: 31
 trending_score: 17
 last_commit: "2025-10-02"
@@ -41,9 +41,9 @@ alternatives: [swe-bench-swe-bench]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (1820), Apache-2.0 license, last commit 2025-10-02, primary language Python, and all seven topics were read from the GitHub API. Test generation approach, the pass@1 and eff@1 metrics, the CLI and Python entry points, and the NeurIPS 2023 and COLM 2024 attribution come from the official README and paper; no model was evaluated and no dataset was downloaded here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 1,855, last push 2025-10-02, Apache-2.0, Python); project site resolves. No push since October 2025; metric and harness claims re-read from the README. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/evalplus/evalplus", "date": "2026-09-28", "description": "1,820 stars and last commit 2025-10-02 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -130,4 +130,4 @@ This is a benchmarks-and-evals phase entry and is the rigor counterpart to the S
 - [EvalPlus paper, NeurIPS 2023](https://arxiv.org/abs/2305.01210)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (1,820 stars, last commit 2025-10-02, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (1,855 stars, last commit 2025-10-02, license Apache-2.0, verified via GitHub on 2026-12-27)*

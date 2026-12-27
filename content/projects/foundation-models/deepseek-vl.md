@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 8
 trending_score: 16
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: watching
 id: deepseek-vl
@@ -40,7 +40,7 @@ tags:
   - inference
 maturity: beta
 cost_model: open-source
-github_stars: 4196
+github_stars: 4193
 last_commit: '2024-04-24'
 docs_url: https://github.com/deepseek-ai/DeepSeek-VL
 phase: foundation-model
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - You need the newest state of the art, where later VL models (including DeepSeek's own successors) surpass it
   - You need lightweight edge inference, since VLMs require significant GPU memory
-enrichment_notes: Repository, MIT license, and 2024-04-24 activity verified via the GitHub API on 2026-07-12. Superseded by newer DeepSeek VL releases; included as an MIT-licensed reference model. Dormancy re-checked 2026-10-24, when the GitHub API reported 4188 stars and last push 2024-04-24; claims in the entry re-read against the repository.
+enrichment_notes: "Refreshed 2026-12-27: repo verified (4,193 stars, last push 2024-04-24, MIT); still dormant and superseded by later DeepSeek VL releases. Source-based check; no hands-on run."
 ---
 
 ## Overview

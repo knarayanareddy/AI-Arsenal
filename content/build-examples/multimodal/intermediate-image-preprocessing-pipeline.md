@@ -16,7 +16,7 @@ estimated_time: "60-90 minutes"
 repo_url: null
 added_date: "2026-09-03"
 added_by: maintainer
-last_reviewed: "2026-09-03"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
 status: active
 phase: multimodal
@@ -37,7 +37,7 @@ cost_estimate: "Free (CPU only, no weights). Preprocessing only; VLM inference i
 related_tips:
   - "pin-dependencies-for-inference-images"
   - "match-training-and-inference-prompt-formats"
-enrichment_notes: "Executed in-sandbox: 18 pytest cases passed on Python 3.11.2 (Debian 12), offline, on synthetic images. Pillow 12.3.0, numpy 2.4.6. EXIF rotation, alpha compositing, aspect bucketing, padding and per-channel normalisation are all verified. NOT executed: any VLM forward pass -- no weights, no GPU, so tensor correctness is checked by shape and range only, not by model output."
+enrichment_notes: "Executed in-sandbox: 18 pytest cases passed on Python 3.11.2 (Debian 12), offline, on synthetic images. Pillow 12.3.0, numpy 2.4.6. EXIF rotation, alpha compositing, aspect bucketing, padding and per-channel normalisation are all verified. NOT executed: any VLM forward pass -- no weights, no GPU, so tensor correctness is checked by shape and range only, not by model output. Refreshed 2026-12-27: links checked live; no re-run. Source-based check; no hands-on run."
 ---
 
 # Multimodal Image Preprocessing: Orientation, Buckets, Normalisation

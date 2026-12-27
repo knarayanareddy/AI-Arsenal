@@ -15,7 +15,7 @@ repo_url: null
 demo_url: null
 added_date: "2026-06-14"
 added_by: "maintainer"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 status: "active"
 phase: "agent-systems"
 build_status: "tested"
@@ -37,7 +37,7 @@ related_tips:
   - "cap-agent-tool-retries"
   - "require-human-approval-for-irreversible-actions"
 enrichment_status: "reviewed"
-enrichment_notes: "The full StateGraph (planner -> researcher -> writer -> reviewer, with a conditional edge routing back to researcher on rejection or to END on approval) was executed end-to-end in this sandbox using stub node functions on the pinned langgraph==1.2.7, and produced the correct final state including a successful review-loop pass. Real LLM calls inside each node (as opposed to the stub logic used to verify the graph's control flow) were not executed against a live model in this pass."
+enrichment_notes: "Refreshed 2026-12-27: links and related entries checked live; no re-run. StateGraph control flow (planner -> researcher -> writer -> reviewer, bounded review loop) was executed end-to-end with stub nodes on langgraph==1.2.7; real LLM calls inside nodes were not exercised. Source-based check; no hands-on run."
 ---
 
 ## What You're Building
@@ -212,4 +212,4 @@ Replace the researcher node's LLM-only evidence generation with real retrieval a
 - Extends: [Multi-Tool Agent](../agent-systems/intermediate-multi-tool-agent.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

@@ -16,10 +16,10 @@ tags:
   - training
 maturity: production
 cost_model: self-hostable
-github_stars: 64211
+github_stars: 64564
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: '2026-12-12'
+last_commit: '2026-12-27'
 docs_url: https://docs.ultralytics.com
 demo_url: null
 paper_url: null
@@ -51,16 +51,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (59.2k), AGPL-3.0, and daily active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. AGPL applying to trained-model derivatives reflects Ultralytics' own licensing FAQ; accuracy/speed claims per model family come from Ultralytics' published benchmarks, not re-measured here.
+enrichment_notes: "Refreshed 2026-12-27: repo, AGPL-3.0, and activity verified via GitHub; 64,564 stars, last push 2026-12-27. AGPL and export claims remain as documented. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/ultralytics/ultralytics
-    date: '2026-07-08'
-    description: 59.2k stars, the dominant real-time CV training/deployment framework
+    date: '2026-12-27'
+    description: 64.5k stars, the dominant real-time CV training/deployment framework
 featured: false
 status: active
 ---
@@ -71,7 +71,7 @@ Ultralytics packages the YOLO model lineage into a single framework: pretrained 
 
 ## Why it's in the Arsenal
 
-The Arsenal's computer-vision coverage needs its center of gravity: for closed-set real-time detection — still the bulk of deployed CV — Ultralytics is the default by adoption (59k+ stars, daily commits), completeness (data → training → export), and edge-deployability. It also carries the space's most important licensing gotcha, which alone justifies a documented entry.
+The Arsenal's computer-vision coverage needs its center of gravity: for closed-set real-time detection — still the bulk of deployed CV — Ultralytics is the default by adoption (64k+ stars, frequent commits), completeness (data → training → export), and edge-deployability. It also carries the space's most important licensing gotcha, which alone justifies a documented entry.
 
 ## Architecture
 

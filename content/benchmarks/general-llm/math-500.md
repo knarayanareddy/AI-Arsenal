@@ -21,7 +21,7 @@ protocol:
 leaderboards:
   - name: MATH-500 dataset card (reference results linked)
     url: https://huggingface.co/datasets/HuggingFaceH4/MATH-500
-    last_checked: '2026-07-08'
+    last_checked: '2026-12-27'
 known_issues:
   - Near-saturated for frontier reasoning models (95%+ as of 2025-2026); discriminative mainly for small/distilled models
   - Answer-extraction and equivalence-checking (e.g. 0.5 vs 1/2) differ across harnesses and shift scores several points
@@ -32,7 +32,7 @@ recommended_usage:
   - Report the answer-equivalence checker used (sympy-based vs string match)
   - For frontier models, escalate to AIME-style competition sets – MATH-500 no longer separates them
   - Prefer pass@1 with stated temperature; maj@k inflates comparisons if unlabeled
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -40,10 +40,7 @@ related_benchmarks:
   - gsm8k
   - gpqa-diamond
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the HF dataset card and Hendrycks MATH paper (arXiv:2103.03874); URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: checked HFH4/MATH-500 dataset and arXiv:2103.03874 (both live). No stale factual claims found. Source-based check; no hands-on run."
 tags:
   - evaluation
   - reasoning

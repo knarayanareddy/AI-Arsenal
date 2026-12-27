@@ -18,12 +18,12 @@ protocol:
   evaluation_setup: "5-shot, 4-option multiple choice, reported as accuracy. 0-shot and chain-of-thought variants also exist in the wild."
   version: null
 leaderboards:
-  - name: "Papers With Code — MMLU"
-    url: "https://paperswithcode.com/dataset/mmlu"
-    last_checked: "2026-07-06"
+  - name: "Hugging Face — MMLU dataset"
+    url: "https://huggingface.co/datasets/cais/mmlu"
+    last_checked: "2026-12-27"
   - name: "Hugging Face Open LLM Leaderboard (MMLU)"
-    url: "https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard"
-    last_checked: "2026-07-06"
+    url: "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    last_checked: "2026-12-27"
 known_issues:
   - "Widely present in pretraining corpora; test-set contamination is a known, unquantified risk — reported scores may partly reflect memorization rather than capability"
   - "5-shot vs 0-shot vs CoT variants produce different numbers — always state the exact protocol when comparing models"
@@ -34,13 +34,13 @@ recommended_usage:
   - "Always compare models under the same few-shot/CoT protocol"
   - "Pair with a harder reasoning benchmark (GPQA, MMLU-Pro) to separate frontier models"
   - "Re-check the live leaderboard before decisions — rankings shift frequently"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmlu-pro]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via official dataset repo, Papers With Code / HF leaderboards, and the primary paper. Contamination and protocol-variant notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: verified hendrycks/test, arXiv:2009.03300 and HF Open LLM Leaderboard live; replaced dead Papers With Code link with the HF cais/mmlu dataset and updated the Open LLM Leaderboard URL. Snapshot scores unchanged (2026-07). Source-based check; no hands-on run."
 tags: [evaluation, llm, reasoning]
 ---
 
@@ -89,7 +89,7 @@ lm_eval --model hf \
 
 **SOTA-safe wording – mandatory if mentioning leading models:**
 
-> As of **2026-07-06**, the **Papers With Code / Hugging Face Open LLM Leaderboard** for **MMLU** (protocol: **5-shot**) shows frontier models clustered above **90%** — e.g., o3 at 91.4% and Gemini 2.5 Pro at 90.3% were reported in April 2026 tracking. This is a **snapshot**, not a stable ranking.
+> As of **2026-07-06**, the **Hugging Face Open LLM Leaderboard** for **MMLU** (protocol: **5-shot**) shows frontier models clustered above **90%** — e.g., o3 at 91.4% and Gemini 2.5 Pro at 90.3% were reported in April 2026 tracking. This is a **snapshot**, not a stable ranking.
 
 ## Recommended Usage
 
@@ -110,9 +110,9 @@ General LLM capability benchmark. Use alongside `content/architectures/model-sel
 
 - [Dataset – GitHub (hendrycks/test)](https://github.com/hendrycks/test)
 - [Paper – Hendrycks et al., "Measuring Massive Multitask Language Understanding", arXiv:2009.03300](https://arxiv.org/abs/2009.03300)
-- [Papers With Code – MMLU](https://paperswithcode.com/dataset/mmlu)
-- [Hugging Face Open LLM Leaderboard](https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard)
+- [Hugging Face – MMLU dataset](https://huggingface.co/datasets/cais/mmlu)
+- [Hugging Face Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard)
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

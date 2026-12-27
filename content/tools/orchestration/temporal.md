@@ -31,7 +31,7 @@ alternatives:
 integrates_with:
   - langgraph
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -47,15 +47,15 @@ avoid_when:
   - You cannot operate a stateful service with its own database, since the server owns event history and namespaces, and a single-tenant batch script does not need that surface.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (21,489), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: temporalio/temporal 25,295 stars, MIT, last push 2026-12-26 via GitHub; temporal.io and docs.temporal.io resolve. Metadata refresh only. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: The de facto durable-execution standard; the strongest answer to 'my agent died mid-task' in production
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/temporalio/temporal
-    date: '2026-07-08'
-    description: 21,489 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 25,295 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview

@@ -15,10 +15,10 @@ tags:
   - agents
 maturity: production
 cost_model: open-source
-github_stars: 33506
+github_stars: 33951
 github_stars_last_30d: 2233
 trending_score: 55
-last_commit: '2026-12-11'
+last_commit: "2026-12-25"
 docs_url: https://help.getzep.com/graphiti
 demo_url: null
 paper_url: https://arxiv.org/abs/2501.13956
@@ -52,16 +52,16 @@ integrates_with:
   - zep
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (28,508), primary language, license, and last commit (2026-07-08) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 33,951 stars, last commit 2026-12-25, Apache-2.0; docs site live. Temporal knowledge-graph claims from official docs. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/getzep/graphiti
-    date: '2026-07-08'
-    description: 28,508 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 33,951 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: active
 ---

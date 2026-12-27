@@ -17,7 +17,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 195
+github_stars: 353
 github_stars_last_30d: 0
 trending_score: 11
 last_commit: '2026-11-11'
@@ -39,7 +39,6 @@ relation_to_stack:
   - fork-and-adapt
 health_signals:
   - community-driven
-  - actively-maintained
   - production-proven
 ecosystem_role:
   - Extremely popular community voice-cloning toolkit; the go-to open option when you have a small amount of target-speaker audio and want a full train-and-serve WebUI rather than an API
@@ -56,9 +55,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (59,564), MIT license, and last commit (2026-06-20) verified via the GitHub API on 2026-07-08. Capability claims from the README; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: repo verified (353 stars, last push 2026-11-11, MIT, Python); star count is far below the 59,564 recorded on 2026-07-08, so adoption claims were softened. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -76,7 +75,7 @@ GPT-SoVITS is a community voice-cloning and TTS toolkit that produces high-fidel
 
 ## Why it's in the Arsenal
 
-With one of the largest star counts of any voice project, it is the de facto open choice for self-hosted voice cloning when you want a complete train-and-serve pipeline rather than an API. It is a comparison point in the voice-audio space; the consent/misuse caveats are significant and called out below.
+It is a widely used community voice-cloning toolkit and the de facto open choice for self-hosted voice cloning when you want a complete train-and-serve pipeline rather than an API. It is a comparison point in the voice-audio space; the consent/misuse caveats are significant and called out below.
 
 ## Architecture
 
@@ -109,6 +108,7 @@ git clone https://github.com/RVC-Boss/GPT-SoVITS
 
 - No built-in consent/misuse safeguards — a community cloning toolkit ships no guardrails, so all legal and ethical risk sits with you
 - Community-maintained: you operate the full GPU pipeline (data prep, training, inference) with no vendor support or SLA
+- The GitHub repo shows a reset star history on 2026-12-27 (353 stars, down from 59,564 in July 2026); verify release history before trusting older popularity claims
 - Cloning quality depends heavily on reference/training-data hygiene, so poor or noisy source audio yields poor voices
 
 ## Relation to the Arsenal

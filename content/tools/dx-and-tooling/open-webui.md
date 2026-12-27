@@ -7,7 +7,7 @@ job:
 description: Self-hosted, extensible chat UI for local and API LLMs with RAG, tools, and multi-user management built in
 url: https://openwebui.com
 cost_model: open-source
-pricing_detail: Free self-hosted (BSD-3 with branding clause); optional enterprise licensing
+pricing_detail: "Free self-hosted (Open WebUI License, BSD-3-style with a branding clause); enterprise license available"
 tags:
   - llm
   - self-hosted
@@ -32,7 +32,7 @@ integrates_with:
   - ollama
   - litellm
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -47,15 +47,15 @@ avoid_when:
   - You only need a personal desktop runner; LM Studio or Jan are lighter for single-user use
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (144,723), license, and last push (2026-07-02) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: verified open-webui/open-webui live (162.2k stars, last push 2026-12-25). LICENSE is the Open WebUI License (BSD-3-style; altering branding needs an enterprise licence above 50 users). Feature claims from official docs; no hands-on run."
 verdict: best-in-class
 verdict_rationale: The de facto standard self-hosted LLM front-end; unmatched feature breadth for team deployments
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/open-webui/open-webui
-    date: '2026-07-08'
-    description: 144,723 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 162,209 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -117,7 +117,7 @@ docker run -d -p 3000:8080 -v open-webui:/app/backend/data ghcr.io/open-webui/op
 
 ## Buzz & Reception
 
-- 144,723 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 162,209 stars on GitHub as of 2026-12-27 (verified via the GitHub API); last push 2026-12-25.
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

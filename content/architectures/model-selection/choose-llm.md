@@ -69,7 +69,7 @@ decision_tree: |
       Need -->|"Lowest cost"| CostRoute["Start with the smallest model that passes your eval set; escalate only on failure"]
 
 confidence: "evolving"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Self-Hosted Open-Weight (local or GPU server)"
@@ -104,7 +104,7 @@ common_mistakes:
   - "Assuming self-hosted serving will be simple: getting competitive latency and throughput out of vLLM/SGLang requires real batching, quantization, and capacity-planning work, not just installing the engine and pointing it at a model checkpoint."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -159,4 +159,4 @@ This decision precedes and constrains [Choosing an Agent Framework](./choose-age
 - [DeepSeek-V3/R1](../../projects/foundation-models/deepseek-v3-r1.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

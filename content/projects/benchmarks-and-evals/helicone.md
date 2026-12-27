@@ -17,10 +17,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: freemium
-github_stars: 6316
+github_stars: 6335
 github_stars_last_30d: 507
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-20'
 docs_url: https://docs.helicone.ai/
 demo_url: null
 paper_url: null
@@ -62,9 +62,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Re-verified 2026-10-25: GitHub API 6238 stars, 172 open issues, last push 2026-10-24. Body rewritten from the README, which now positions the proxy as an AI gateway (100+ providers, routing, fallbacks, sessions, 10k free requests/month) and documents the five-service self-hosted stack.'
+enrichment_notes: 'Refreshed 2026-12-27: GitHub API (stars 6,335, 218 open issues, Apache-2.0, last push 2026-12-20); docs and gateway host reachable. Pricing, free-tier and self-host claims re-read; source-based check; no hands-on run.'
 added_date: '2026-06-13'
-last_reviewed: '2026-10-25'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -144,7 +144,7 @@ The free tier is 10,000 requests a month without a card, which is enough to see 
 - **The hop is the trade.** Every request goes through Helicone's infrastructure on the hosted product, which adds a network leg to your critical path and puts a third party inside your data flow. The async logging SDK removes the hop but is a thinner product, and the two paths do not have identical features.
 - **Evaluation is not the strong suit.** Datasets, evaluators and experiment comparison are present but shallow compared with Langfuse or LangSmith; teams that want observability and rigorous evals usually end up running two tools.
 - **Self-hosting is real work.** Five services including ClickHouse and MinIO, a compose script as the supported path, and Helm gated behind an enterprise contact — the open-source licence is not the same as a turnkey self-hosted deployment.
-- **A crowded category with fast-moving scope.** 172 open issues at review time, a product that has shifted from "proxy for logs" to "AI gateway" within a year, and competitors (Portkey, Langfuse, Braintrust) converging on the same feature set. Interfaces and pricing are worth re-checking at each upgrade, not assumed stable.
+- **A crowded category with fast-moving scope.** 218 open issues at review time, a product that has shifted from "proxy for logs" to "AI gateway" within a year, and competitors (Portkey, Langfuse, Braintrust) converging on the same feature set. Interfaces and pricing are worth re-checking at each upgrade, not assumed stable.
 - **Cost figures are only as good as the provider mapping.** Helicone computes spend from its own table of provider prices; a provider price change, a cached-token discount or a batch tier that it does not model shows up as a wrong number in a dashboard people make decisions from.
 - **Governance claims need the contract, not the README.** SOC 2 and GDPR compliance are asserted on the hosted product, so for regulated work the audit report and the data-processing terms are the artifacts to review, and self-hosting is the alternative to negotiating them.
 

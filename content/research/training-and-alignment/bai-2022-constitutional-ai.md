@@ -34,9 +34,10 @@ tags:
   - rlhf
   - training
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record, authors and resource links re-checked; no official code repo exists and has_code remains false. Source-based check; no hands-on run."
 ---
 
 ## Overview

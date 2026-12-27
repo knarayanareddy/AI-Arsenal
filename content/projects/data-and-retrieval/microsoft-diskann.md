@@ -13,10 +13,10 @@ org_or_maintainer: "microsoft"
 tags: [embeddings, retrieval, rag]
 maturity: production
 cost_model: open-source
-github_stars: 1985
+github_stars: 1986
 github_stars_last_30d: 48
 trending_score: 19
-last_commit: "2026-12-12"
+last_commit: "2026-12-19"
 docs_url: "https://github.com/microsoft/DiskANN"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [pgvector]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (1937), MIT license, last commit 2026-09-28, and primary language Rust were read from the GitHub API; the topics array is empty upstream and no homepage is declared. The disk-first graph layout, cached hot set, filtered search during traversal, and the Rust-over-C++ structure come from the official README and papers; no index was built here."
+enrichment_notes: "Refreshed 2026-12-27: microsoft/DiskANN verified on GitHub (1,986 stars, last push 2026-12-19, MIT); stars, last_commit and footer updated. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/microsoft/DiskANN", "date": "2026-09-28", "description": "1,937 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -132,4 +132,4 @@ This is a data-and-retrieval phase entry in the vector-databases subcategory, an
 - [FreshDiskANN, a freshness-focused follow-up](https://arxiv.org/abs/2105.09613)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (1,937 stars, last commit 2026-09-28, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (1,986 stars, last commit 2026-12-19, license MIT, verified via GitHub API on 2026-12-27)*

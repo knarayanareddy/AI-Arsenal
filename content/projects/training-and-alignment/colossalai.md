@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 41427
+github_stars: 41426
 github_stars_last_30d: 20
 trending_score: 17
-last_commit: '2026-12-12'
+last_commit: '2026-12-26'
 docs_url: https://colossalai.org/
 demo_url: null
 paper_url: null
@@ -50,16 +50,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 41.4k stars, Apache-2.0, last push 2026-05-25 verified via the GitHub API on 2026-07-08. Overlaps with DeepSpeed/Megatron; positioned as a unified-API alternative rather than best-in-class. Performance claims are the project's own and not benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 41,426 stars, last push 2026-12-26, Apache-2.0; docs site resolves. Overlaps with DeepSpeed/Megatron; performance claims are the project's own and not benchmarked here. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending
-    date: '2026-07-08'
-    description: 41.4k stars; widely known large-model training system
+    date: '2026-12-27'
+    description: 41,426 stars; widely known large-model training system (GitHub)
 featured: false
 status: active
 ---

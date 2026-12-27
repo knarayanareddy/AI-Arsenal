@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 209
 trending_score: 32
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: pyod
@@ -39,8 +39,8 @@ tags:
   - evaluation
 maturity: production
 cost_model: open-source
-github_stars: 10122
-last_commit: '2026-11-22'
+github_stars: 10146
+last_commit: '2026-12-19'
 docs_url: https://pyod.readthedocs.io/
 phase: framework
 domain:
@@ -59,10 +59,7 @@ best_for:
 avoid_if:
   - Your problem is supervised classification rather than unsupervised anomaly detection
   - You need a managed streaming anomaly-detection service rather than a library
-enrichment_notes: |-
-  Repository, BSD-2-Clause license, and 2026-06-17 activity verified via the GitHub API on 2026-07-12. Detector choice and thresholds require domain validation.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo, BSD-2-Clause license, 60+ detector coverage, and activity verified via GitHub (10,146 stars, last push 2026-12-19). Detector choice and thresholds still require domain validation. Source-based check; no hands-on run."
 ---
 
 ## Overview

@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [rag, embeddings, retrieval, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 24013
+github_stars: 24127
 github_stars_last_30d: 2278
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-26"
 docs_url: "https://github.com/pgvector/pgvector"
 demo_url: null
 paper_url: null
@@ -45,9 +45,9 @@ alternatives: [milvus, qdrant]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: pgvector's production-proven status is well-established precisely because it rides on PostgreSQL's decades-long production track record; the extension itself is widely adopted specifically because teams already trust and operate Postgres in production.
+enrichment_notes: "Refreshed 2026-12-27: pgvector/pgvector verified on GitHub (24,127 stars, last push 2026-12-26; PostgreSQL license confirmed in LICENSE); stars and last_commit updated. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

@@ -16,10 +16,10 @@ tags:
   - local
 maturity: production
 cost_model: open-source
-github_stars: 69150
+github_stars: 69665
 github_stars_last_30d: 2595
 trending_score: 55
-last_commit: '2026-12-11'
+last_commit: '2026-12-24'
 docs_url: https://docs.anythingllm.com
 demo_url: null
 paper_url: null
@@ -54,9 +54,9 @@ integrates_with:
   - lm-studio
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (62,914), primary language, license, and last commit (2026-07-08) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 69,665 stars, last push 2026-12-24, MIT. Architecture and positioning claims unchanged in official docs/README. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

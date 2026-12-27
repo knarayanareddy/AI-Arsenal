@@ -16,10 +16,10 @@ tags:
   - data
 maturity: production
 cost_model: open-source
-github_stars: 26724
+github_stars: 27198
 github_stars_last_30d: 3756
 trending_score: 55
-last_commit: '2026-11-21'
+last_commit: '2026-12-24'
 docs_url: https://github.com/m-bain/whisperX#readme
 demo_url: null
 paper_url: https://arxiv.org/abs/2303.00747
@@ -51,16 +51,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (22.9k), BSD-2-Clause, and active maintenance (last push 2026-06-26) verified via the GitHub API on 2026-07-08. The 70x-realtime figure and alignment accuracy are from the WhisperX paper (arXiv:2303.00747, INTERSPEECH 2023) using large-v2 with batching; diarization quality depends on the pyannote model version and is not re-measured here.
+enrichment_notes: "Refreshed 2026-12-27: repo verified; 27,198 stars, BSD-2-Clause, last push 2026-12-24. 70x-realtime figure and alignment accuracy from the WhisperX paper (arXiv:2303.00747); source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/m-bain/whisperX
-    date: '2026-07-08'
-    description: 22.9k stars, research-origin (INTERSPEECH 2023), actively maintained
+    date: '2026-12-27'
+    description: 27,198 stars on GitHub as of 2026-12-27, research-origin (INTERSPEECH 2023), actively maintained
 featured: false
 status: active
 ---

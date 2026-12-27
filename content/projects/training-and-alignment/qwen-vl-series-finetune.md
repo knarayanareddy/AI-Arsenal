@@ -12,7 +12,7 @@ primary_language: Python
 tags: [fine-tuning, multimodal, rlhf]
 maturity: beta
 cost_model: open-source
-github_stars: 1986
+github_stars: 1987
 github_stars_last_30d: 14
 trending_score: 16
 last_commit: "2026-09-09"
@@ -21,7 +21,7 @@ demo_url: null
 phase: training-and-alignment
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [community-driven]
 ecosystem_role:
   - "Gives a Qwen-VL owner one maintained script family for SFT, preference and RL training without adopting a general multi-model trainer."
 best_for:
@@ -38,9 +38,9 @@ alternatives: [gemma, gemma-3, qwen, maestro]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "GitHub API verified stars, license, primary language, topics, last commit, default branch and issue count. Feature list, dependency versions, install methods and the window-attention patch are read from the README; no training run was executed and no memory or throughput figure was measured."
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 1,987 stars, last push 2026-09-09, Apache-2.0. Feature list, dependency versions, install methods and the window-attention patch come from the README; no training run executed."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

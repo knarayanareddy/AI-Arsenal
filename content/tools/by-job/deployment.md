@@ -9,7 +9,7 @@ tags:
   - data
 related_entries: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-13"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -173,14 +173,14 @@ This table is exhaustive for tools tagged with job = deployment.
 | Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|
 | [agentgateway](../serving-and-deployment/agentgateway.md) | serving and deployment | freemium | Yes | Yes | Yes | rust | recommended |
-| [Envoy AI Gateway](../serving-and-deployment/ai-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | go | recommended |
+| [Agent Router (formerly Envoy AI Gateway)](../serving-and-deployment/ai-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | go | recommended |
 | [Anyscale](../serving-and-deployment/anyscale.md) | serving and deployment | usage-based | Yes | No | No | python | solid-choice |
 | [Apache APISIX AI Gateway](../serving-and-deployment/apache-apisix-ai-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | polyglot | solid-choice |
 | [AWS Bedrock](../serving-and-deployment/aws-bedrock.md) | serving and deployment | usage-based | Yes | No | No | polyglot | recommended |
 | [AxonHub](../serving-and-deployment/axonhub.md) | serving and deployment | open-source | Yes | Yes | Yes | go | solid-choice |
 | [Microsoft Foundry Agent Service](../orchestration/azure-ai-foundry-agent-service.md) | orchestration | usage-based | No | No | No | polyglot | solid-choice |
 | [Azure AI Studio](../serving-and-deployment/azure-ai-studio.md) | serving and deployment | usage-based | Yes | No | No | polyglot | recommended |
-| [Baseten](../serving-and-deployment/baseten.md) | serving and deployment | usage-based | Yes | No | No | python | recommended |
+| [Baseten](../serving-and-deployment/baseten.md) | serving and deployment | usage-based | No | No | No | python | recommended |
 | [Beam AI](../orchestration/beam-ai.md) | orchestration | freemium | Yes | Yes | No | typescript | solid-choice |
 | [Beam](../serving-and-deployment/beam-cloud.md) | serving and deployment | usage-based | No | Yes | No | python, typescript | solid-choice |
 | [Amazon Bedrock AgentCore Gateway](../serving-and-deployment/bedrock-agentcore-gateway.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
@@ -200,7 +200,7 @@ This table is exhaustive for tools tagged with job = deployment.
 | [fal](../serving-and-deployment/fal-ai.md) | serving and deployment | usage-based | No | No | No | python, typescript | solid-choice |
 | [Fly.io](../serving-and-deployment/fly-io.md) | serving and deployment | usage-based | Yes | No | No | polyglot | recommended |
 | [GMI Cloud](../serving-and-deployment/gmi-cloud.md) | serving and deployment | usage-based | No | No | No | python | solid-choice |
-| [Google Vertex AI](../serving-and-deployment/google-vertex-ai.md) | serving and deployment | usage-based | Yes | No | No | polyglot | solid-choice |
+| [Google Vertex AI (Gemini Enterprise Agent Platform)](../serving-and-deployment/google-vertex-ai.md) | serving and deployment | usage-based | Yes | No | No | polyglot | solid-choice |
 | [GPUStack](../serving-and-deployment/gpustack.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [Hatchet](../orchestration/hatchet.md) | orchestration | freemium | Yes | Yes | Yes | go, python, typescript | solid-choice |
 | [Hugging Face Inference Endpoints](../serving-and-deployment/hf-inference-endpoints.md) | serving and deployment | usage-based | Yes | No | No | python, typescript | recommended |
@@ -245,7 +245,7 @@ This table is exhaustive for tools tagged with job = deployment.
 | [ToolHive](../serving-and-deployment/toolhive.md) | serving and deployment | open-source | No | Yes | Yes | go | watching |
 | [Tray.ai](../orchestration/tray-ai.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [Trigger.dev](../orchestration/trigger-dev.md) | orchestration | freemium | Yes | Yes | Yes | typescript, python | solid-choice |
-| [NVIDIA Triton Inference Server](../serving-and-deployment/triton-inference-server.md) | serving and deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
+| [NVIDIA Dynamo-Triton (formerly Triton Inference Server)](../serving-and-deployment/triton-inference-server.md) | serving and deployment | open-source | Yes | Yes | Yes | cpp, python | recommended |
 | [TrueFoundry MCP Gateway](../serving-and-deployment/truefoundry-mcp-gateway.md) | serving and deployment | freemium | Yes | Yes | No | polyglot | solid-choice |
 | [Tyk AI Gateway](../serving-and-deployment/tyk-ai-gateway.md) | serving and deployment | freemium | Yes | Yes | Yes | go | solid-choice |
 | [Vercel](../serving-and-deployment/vercel.md) | serving and deployment | freemium | Yes | No | No | typescript | best-in-class |

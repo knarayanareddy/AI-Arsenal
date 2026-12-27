@@ -23,10 +23,10 @@ protocol:
 leaderboards:
   - name: "MT-Bench – LMSYS"
     url: "https://github.com/lm-sys/FastChat/tree/main/fastchat/llm_judge"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "MT-Bench human judgments (HF)"
     url: "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Judge-model dependence is the dominant source of variance – MT-Bench with GPT-4 judge is not comparable to MT-Bench with a different judge; always state the judge"
   - "Length bias: judges favor longer responses – a high score can reflect verbosity, not quality"
@@ -37,13 +37,13 @@ recommended_usage:
   - "Use as rapid iteration signal, not a sole production quality gate"
   - "Calibrate your judge against human labels on YOUR task distribution before trusting scores"
   - "Pair with Arena-Hard-Auto / WildBench (auto-judged, harder) and human eval"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [llm-as-a-judge]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official FastChat judge harness, HF human-judgment dataset, and the primary paper. Judge-model/version protocol variance emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: checked FastChat judge harness path, HF mt_bench_human_judgments dataset, and arXiv:2306.05685 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags: [evaluation, llm, benchmark]
 ---
 
@@ -120,4 +120,4 @@ Evaluation-methods benchmark – meta-evaluation. Complements evaluation tools a
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

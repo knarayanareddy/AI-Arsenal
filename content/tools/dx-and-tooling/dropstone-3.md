@@ -5,10 +5,10 @@ type: tool
 job:
   - orchestration
   - prototyping
-description: Collaborative AI workspace for teams to build, describe, and ship software together
-url: https://github.com/search?q=dropstone.ai
+description: Collaborative AI coding agent and workspace by Blankline with persistent memory across chat, CLI and dashboard
+url: https://www.dropstone.io/
 cost_model: freemium
-pricing_detail: Free tier with paid plans
+pricing_detail: "Free tier with limited monthly usage; Lite $5/mo, Pro $15/mo, Max from $75/mo; Enterprise custom"
 tags:
   - orchestration
   - agents
@@ -16,7 +16,7 @@ maturity: beta
 stack:
   - typescript
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
+free_tier_limits: "Free plan: limited monthly usage and up to 5 image/file uploads per day"
 self_hostable: false
 open_source: false
 source_url: null
@@ -25,90 +25,96 @@ github_url: null
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
 audience:
   - prototype
 best_when:
-  - Your team wants a collaborative AI workspace to describe and ship software together without setting up dev tooling first
-  - You're exploring AI-assisted software collaboration for early-stage or internal projects
+  - Your team wants a shared AI coding workspace with persistent memory across chat, CLI and dashboard so context survives sessions
+  - You want a free tier to test a multi-model coding agent (Dropstone Fast/Pro/Heavy) before paying for higher usage
 avoid_when:
-  - You need an open-source or self-hostable collaborative development environment
-  - Your team already has an established IDE/CI workflow that this would duplicate rather than improve
+  - You need an open-source or self-hostable coding environment — Dropstone is closed-source and hosted
+  - Your team already has an established IDE/CI workflow and only needs a single-agent CLI — a full workspace adds little
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source product sourced from a curated newsletter; not independently verified against production usage.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: verified dropstone.io live (by Blankline); pricing page lists Free, Lite $5/mo, Pro $15/mo, Max $75/mo, Enterprise. Product now centers a CLI and cross-surface memory. Source-based check; no hands-on run."
 verdict: watching
-verdict_rationale: Team-coding workspace; compare with Cursor and Continue
+verdict_rationale: Commercial AI coding workspace with persistent memory and multi-agent CLI; promising, but young and changing fast
 status: active
 buzz_sources:
   - source: newsletter
     url: https://toolradar.com/featured/techpresso
     date: '2026-06-14'
-    description: Featured in Techpresso as a orchestration tool
+    description: Featured in Techpresso as an orchestration tool
 ---
 
 ## Overview
 
-Dropstone 3 is a closed-source, freemium collaborative AI workspace where a team describes software in natural language and builds it together without first standing up conventional dev tooling. Built on a TypeScript stack and positioned for early-stage or internal projects, it aims to compress setup so a group can go from description to a running artifact inside one shared environment.
+Dropstone 3 is a closed-source, freemium AI coding workspace from Blankline (Chennai, India). Version 3 launched in February 2026 with "Share Chat" — a link that lets humans and agents share one workspace, context and memory in real time. The current product positions itself as an AI coding agent with persistent memory across Chat, the CLI, dashboard and remote MCP tools, with model slots branded Dropstone Fast, Pro and Heavy. Pricing runs from a free tier with limited monthly usage through Lite, Pro and Max to Enterprise, and the desktop app and CLI are available for Windows, macOS and Linux.
 
 ## Why It's in the Arsenal
 
-The entry exists because Dropstone 3 is a collaborative AI workspace for teams to build, describe, and ship software together. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than evidence of uniqueness. It is marked beta, so pin the interface rather than tracking it.
+Most coding tools are single-player: one developer, one conversation, one machine. Dropstone's bet is that the workspace itself should hold the team's memory and context, so a colleague, a client or a second agent can join a shared session and continue the work. That is a different shape from an IDE plugin, and it is why the entry belongs in the orchestration set. The caveats are equally real: the product is closed, young, and its pricing and model lineup changed several times during 2026, so it suits evaluation and short projects rather than a long-lived platform commitment.
 
 ## Key Features
 
-- Shared, description-driven software building for teams
-- Removes the upfront dev-environment and toolchain setup
-- Freemium and closed-source; TypeScript-based and not self-hostable
+- Shared workspaces with persistent memory across Chat, CLI and dashboard
+- Multiplayer "Share Chat" links for humans and agents in one session
+- Multiple model tiers (Fast, Pro, Heavy) that can be swapped without changing keys or configs
+- Web search inside the agent, subagents and Remote MCP tool connections
+- Free tier plus Lite, Pro, Max and Enterprise plans
 
 ## Architecture / How It Works
 
-Its internals are unpublished. From the description it provides a hosted, multi-user workspace that turns natural-language descriptions into software artifacts, coordinating collaborators in one environment and abstracting the individual dev-environment setup each would otherwise do. The hosted, closed-source model is why it is not self-hostable and why it tends to overlap an existing IDE/CI workflow rather than plug into one.
+Dropstone runs as a hosted service with desktop, CLI and dashboard clients. The agent executes code and tool calls against a project workspace, and a shared memory/context layer stores project knowledge so later sessions and collaborators reuse it. Remote MCP connects external tools to the agent, while the CLI exposes the same agent loop outside the app. Because the core and the hosted service are proprietary, the model implementation, storage and limits are controlled by Blankline rather than the user.
 
 ## Getting Started
 
-```bash
-# Open the project page and follow the documented onboarding.
-# https://github.com/search?q=dropstone.ai
+Create a free account or download the CLI/desktop app from dropstone.io. The free tier includes limited monthly usage and caps on image/file uploads; paid tiers unlock more usage.
+
+```text
+https://www.dropstone.io/
+https://www.dropstone.io/pricing
 ```
 
 ## Use Cases
 
-1. **Where it sits**: on the orchestration, prototyping leg, which means the decisions that matter are timeout, retry and degraded-mode behaviour, plus an interface boundary so Dropstone 3 can be swapped without touching callers.
-2. **Validating the choice**: put Dropstone 3 and its named alternatives on the same task with the same data, and record the number that would make you switch — that criterion, not the feature list, is the decision.
-3. **Deciding at all**: nothing is catalogued against Dropstone 3 here, so the honest first step is confirming the orchestration, prototyping job needs a dedicated tool rather than the simpler approach you already have.
+1. **Shared project context**: start a workspace for an early-stage project so the agent remembers requirements and decisions across chat and CLI sessions.
+2. **Collaborative debugging**: share a workspace link so a teammate or client can join the same AI context and live preview.
+3. **Low-cost trial**: use the free tier to test whether a multi-model coding agent fits before committing to a paid plan.
+4. **Remote tool use**: connect internal tools through Remote MCP while keeping the agent in one workflow.
 
 ## Strengths
 
-- The implementation detail worth reading before adopting Dropstone 3 is specific — its internals are unpublished. From the description it provides a hosted, multi-user workspace that turns natural-language descriptions into software artifacts, coordinating collaborators in one environment and abstracting the individual dev-environment setup each would otherwise do. The hosted, closed-source model is why it is not self-hostable and why it tends to overlap an existing IDE/CI workflow rather than plug into one — and that is where a capability claim either survives contact with your data or does not.
-- No direct sibling is catalogued for Dropstone 3 in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.
-- Dropstone 3 is a service call, so its failure surface is timeouts, quotas and key expiry rather than anything you can patch.
-- Marked beta, so Dropstone 3's interface may still move; pin the version you build against rather than tracking latest.
+- Persistent cross-surface memory directly addresses the context loss that plagues single-player coding agents.
+- Multiplayer Share Chat is an unusual capability in this category and fits client-facing or pair-programming work.
+- Free entry tier plus several low-cost paid plans make evaluation cheap.
+- CLI, dashboard and remote MCP support give more than one surface for the same workspace.
 
 ## Limitations / When NOT to Use
 
-- Depending on Dropstone 3 means depending on someone else's availability and pricing, and the exit cost rises with how deeply it is wired into your call sites.
-- Documentation for Dropstone 3 describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
-- Dropstone 3 is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.
+- Closed-source and hosted: code, data and memory stay inside the vendor's workspace and cannot be self-hosted.
+- The product is young and fast-moving; pricing, model names and packaging changed several times in 2026, so pin expectations and check the pricing page before committing.
+- The free tier is capped (limited monthly usage, 5 images/file uploads per day), and team collaboration has historically sat in higher-priced tiers.
+- Depending on Dropstone means depending on one vendor's availability, pricing and roadmap for core development work.
 
 ## Integration Patterns
 
-Dropstone aims to be the environment rather than a component in one: it centralizes build-and-ship inside its own workspace, so it competes with — rather than integrates into — an existing IDE/CI workflow. With no published API or self-hosting, integration is limited to using it as a standalone collaborative surface for prototyping and internal projects.
+Dropstone aims to be the environment rather than a component in one: it centralizes chat, CLI, memory and agent execution inside its own workspace, so it competes with an existing IDE/CI workflow rather than plugging into it. Use it where the primary need is shared context across people and agents, and keep exportable copies of code and prompts because there is no self-hosted escape hatch. Teams that need an open-source agent should compare with `cline`; teams that need a local Linux agent with MCP should compare with `goose`.
 
 ## Resources
 
-- [Dropstone 3](https://github.com/search?q=dropstone.ai)
+- [Dropstone](https://www.dropstone.io/)
+- [Pricing](https://www.dropstone.io/pricing)
+- [Downloads](https://www.dropstone.io/downloads)
 
 ## Buzz & Reception
 
-- Featured in [Techpresso](https://toolradar.com/featured/techpresso).
+- Launched v3 on Product Hunt in February 2026 with 204 upvotes and featured in Techpresso; pricing moved to Free, Lite $5/mo, Pro $15/mo and Max from $75/mo by the end of 2026.
+- Reviews note the ambitious multiplayer/context pitch alongside thin documentation and a fast-changing product.
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer; verified via the official site and pricing page._

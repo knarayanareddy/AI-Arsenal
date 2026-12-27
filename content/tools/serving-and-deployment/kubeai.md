@@ -31,7 +31,7 @@ integrates_with:
   - vllm
   - ollama
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -45,15 +45,15 @@ avoid_when:
   - You need a general model-serving platform for arbitrary Python models, not just LLM/embedding backends
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (1,221), Apache-2.0 license, and last push (2026-07-03) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: kubeai-project/kubeai 1,298 stars, Apache-2.0, last push 2026-12-15 via GitHub; kubeai.org resolves. Metadata refresh only. Source-based check; no hands-on run."
 verdict: solid-choice
 verdict_rationale: Focused, ops-friendly way to serve LLMs on K8s with autoscaling; value is tied to already running on Kubernetes
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/kubeai-project/kubeai
-    date: '2026-07-08'
-    description: 1,221 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 1,298 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -101,7 +101,7 @@ helm install kubeai kubeai/kubeai
 - Scoped to LLM/embedding backends, not arbitrary models
 - Cold starts from zero add first-request latency
 
-- _Verified for KubeAI: stars, license and last-commit come from the GitHub API as of 2026-07-08; the feature list and integration surface are read from the project's own documentation. The best_when/avoid_when judgement above is documentation-derived and has not been re-confirmed against hands-on production use in this environment, so treat the cost, limits and failure modes as claims to check against your workload._
+- _Verified for KubeAI: stars, license and last-commit come from the GitHub API as of 2026-12-27; the feature list and integration surface are read from the project's own documentation. The best_when/avoid_when judgement above is documentation-derived and has not been re-confirmed against hands-on production use in this environment, so treat the cost, limits and failure modes as claims to check against your workload._
 
 ## Integration Patterns
 
@@ -116,7 +116,7 @@ helm install kubeai kubeai/kubeai
 
 ## Buzz & Reception
 
-- 1,221 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 1,298 stars on GitHub as of 2026-12-27 (verified via the GitHub API).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

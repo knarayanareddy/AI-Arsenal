@@ -12,7 +12,7 @@ primary_language: Go
 tags: [code-gen, llm, caching, orchestration]
 maturity: beta
 cost_model: open-source
-github_stars: 934
+github_stars: 903
 github_stars_last_30d: 4
 trending_score: 15
 last_commit: "2026-10-14"
@@ -38,9 +38,9 @@ alternatives: [dao-code, crewai, deepseek-reasonix, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language (Go), topics and issue count came from the GitHub API. Install commands, workflow API (agent/parallel), disabled-by-default flag, config keys and the 98% cache claim are read from the official README; the cache figure was not independently measured."
+enrichment_notes: "Refreshed 2026-12-27: repo, MIT licence and README claims checked via GitHub; stars 903, last push 2026-10-14; npm and docs links checked. The 98% cache claim is the project's own and was not independently measured."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -93,7 +93,7 @@ To enable workflows, run /config in the TUI or set `[workflows] enabled = true` 
 
 ## Limitations
 
-The 98% figure is the project's own measurement of its own preferred workflow on its own preferred model; on a different codebase, a different system prompt or a shorter session the number will be lower, and there is no independent evaluation. DeepSeek-native by construction, so there is no provider fallback and no local model path, which makes the tool hostage to one vendor's availability and pricing. Dynamic Workflows ship disabled, so a first-time user may not discover the feature that differentiates it. JavaScript execution inside the agent runtime is a meaningful trust decision, since a workflow can issue arbitrary tool calls. With roughly 930 stars, 21 open issues and last activity around August 2026, the project is young and outside battle-testing.
+The 98% figure is the project's own measurement of its own preferred workflow on its own preferred model; on a different codebase, a different system prompt or a shorter session the number will be lower, and there is no independent evaluation. DeepSeek-native by construction, so there is no provider fallback and no local model path, which makes the tool hostage to one vendor's availability and pricing. Dynamic Workflows ship disabled, so a first-time user may not discover the feature that differentiates it. JavaScript execution inside the agent runtime is a meaningful trust decision, since a workflow can issue arbitrary tool calls. With roughly 900 stars, 21 open issues and last activity in October 2026, the project is young and outside battle-testing.
 
 ## Relation to the Arsenal
 

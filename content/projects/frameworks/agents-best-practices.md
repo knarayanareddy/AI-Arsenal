@@ -12,7 +12,7 @@ primary_language: Other
 tags: [agents, structured-output, guardrails]
 maturity: alpha
 cost_model: open-source
-github_stars: 2461
+github_stars: 2482
 github_stars_last_30d: 104
 trending_score: 23
 last_commit: "2026-10-19"
@@ -21,7 +21,7 @@ demo_url: null
 phase: framework
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [community-driven]
 ecosystem_role:
   - "Encodes one opinionated doctrine for where autonomy stops and a human approves, instead of leaving tool permissions to improvisation."
 best_for:
@@ -38,9 +38,9 @@ alternatives: [crewai, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 2357, MIT, null primary language, last commit 2026-09-22, topics. From README: install commands, SKILL.md plus references layout, nine use cases, freshness/self-update behavior. references/ contents and audit procedures were not read or run."
+enrichment_notes: "Refreshed 2026-12-27: repo DenisSergeevitch/agents-best-practices verified (2,482 stars, last push 2026-10-19, MIT); SKILL.md entrypoint checked. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

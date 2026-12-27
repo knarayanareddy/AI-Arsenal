@@ -14,7 +14,7 @@ arxiv_id: "2305.18290"
 arxiv_url: "https://arxiv.org/abs/2305.18290"
 pdf_url: "https://arxiv.org/pdf/2305.18290"
 code_url: "https://github.com/eric-mitchell/direct-preference-optimization"
-venue_url: "https://papers.nips.cc/paper_files/paper/2023"
+venue_url: "https://proceedings.neurips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"
 
 practical_applicability: high
 reproduction_status: reproduced
@@ -36,9 +36,10 @@ tags:
   - rlhf
   - training
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record, authors, DPO repo and analysis link re-checked; replaced generic NeurIPS venue URL with the specific DPO proceedings page. Source-based check; no hands-on run."
 ---
 
 ## Overview

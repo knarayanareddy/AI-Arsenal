@@ -20,7 +20,7 @@ github_url: "https://github.com/meta-pytorch/torchtune"
 alternatives: [axolotl, llamafactory, mlx-lm, peft, unsloth]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -38,7 +38,7 @@ verdict: deprecated
 verdict_rationale: Excellent reference implementation of PyTorch post-training, but upstream development wound down in 2025 — adopt as reading material or as code you own, not as a maintained dependency
 status: watching
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: repo is meta-pytorch/torchtune (5,823 stars, 469 open issues, last push 2026-09-09). README carries a warning that torchtune is no longer actively maintained and development wound down in 2025 (issue #2883). Recipe and model coverage recorded from the README's own tables."
+enrichment_notes: "Re-verified 2026-12-27: repo is meta-pytorch/torchtune (5,844 stars, last push 2026-11-19, BSD-3-Clause). README still warns that torchtune is no longer actively maintained and development wound down in 2025 (issue #2883). Recipe and model coverage from the README tables. Source-based check; no hands-on run."
 ---
 
 > **TL;DR:** The most readable PyTorch post-training codebase there is — and no longer maintained, which makes it a template to copy rather than a library to depend on.
@@ -59,7 +59,7 @@ Post-training libraries split into two kinds: those that hide the loop behind co
 
 That makes it the reference for a specific job: writing your own recipe. A team that forks a recipe and owns it has a maintainable asset; a team that installs the package and expects new model support has a dead dependency, and the entry needs to say which of those it is recommending.
 
-It is also a warning about documentation drift in the other direction: the README's "recent updates" list still reads as current from May 2025, and 469 open issues remain open. A project can look alive from the file list and be finished.
+It is also a warning about documentation drift in the other direction: the README's "recent updates" list still reads as current from May 2025, and hundreds of open issues remain open. A project can look alive from the file list and be finished.
 
 ## Key Features
 
@@ -131,7 +131,7 @@ The dataset component is where every adaptation starts: point it at your JSONL, 
 
 ## Limitations / When NOT to Use
 
-- **Unmaintained since 2025.** The README warns explicitly; no new architectures, no fixes, no security response, and 469 open issues that no one is triaging.
+- **Unmaintained since 2025.** The README warns explicitly; no new architectures, no fixes, no security response, and hundreds of open issues that no one is triaging.
 - **Model coverage is frozen at mid-2025.** Llama 4 and Qwen3 are the last additions; anything newer requires implementing the architecture yourself.
 - **Deprecation is not the same as abandonment by the ecosystem.** Most successor tools inherited the recipes' ideas, which means forks diverge and existing fixes are not merged anywhere.
 - **The config system is polarising.** A YAML instantiation layer between you and the recipe is more machinery than the "just Python" pitch suggests.
@@ -160,4 +160,4 @@ The dataset component is where every adaptation starts: point it at your JSONL, 
 - Its wind-down is now the most important thing to know about it, and the README's own notice is the primary source rather than any third-party commentary.
 
 ---
-*Last reviewed: 2026-10-25 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

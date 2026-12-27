@@ -16,7 +16,7 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 2633
+github_stars: 2638
 github_stars_last_30d: 27
 trending_score: 17
 last_commit: '2026-07-11'
@@ -35,7 +35,6 @@ relation_to_stack:
 health_signals:
   - research-origin
   - org-backed
-  - actively-maintained
 ecosystem_role:
   - 'The benchmark that measures what coding agents actually do all day: multi-step tasks executed in real Docker-sandboxed terminals with outcome-based verification, adopted by frontier labs as a headline agentic metric alongside SWE-bench.'
 best_for:
@@ -51,9 +50,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (2,606), primary language, license, and last commit (2026-07-11) verified via the GitHub API on 2026-10-24. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 2,638, last push 2026-07-11, Apache-2.0, Python); tbench.ai docs resolve. No push in 30 days, so actively-maintained was dropped; 1.x/2.0 lineage claims re-read. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -120,9 +119,6 @@ tb run --agent claude-code --model claude-sonnet-4-5 --task-id hello-world
 The terminal-side complement to `swe-bench` (repository patches) and the harness most often reported alongside it when frontier labs characterise a coding agent. For the agents it measures, see `openhands`, `openai-agents-sdk` and the coding-agent entries in [Frameworks](../frameworks/_index.md).
 
 For what to do with a failing task, the loop is `terminal-bench` to reproduce, then the agent's own tracing (`openlit`, `langfuse`) to find the step that broke.
-## Relation to the Arsenal
-
-This is the benchmark-and-eval entry for Terminal-Bench in this phase, and the honest way to use it is as one candidate among the alternatives listed in the phase index rather than as a default. Read the Strengths and Limitations sections before adopting it: the operational cost, the model or service dependencies, and the failure behaviour are what decide whether it fits your workload, and none of those are settled by the feature list alone.
 
 ## Resources
 
@@ -130,4 +126,4 @@ This is the benchmark-and-eval entry for Terminal-Bench in this phase, and the h
 - [Documentation](https://www.tbench.ai/docs/run-terminal-bench-2-0)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; github_stars 2427 as of 2026-07-08; last commit 2026-01-22; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; github_stars 2638 as of 2026-12-27; last commit 2026-07-11; verified via GitHub.*

@@ -48,9 +48,9 @@ alternatives: [langfuse, langsmith-platform, phoenix, helicone, opik]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-26: lunary.ai states $20/user/month with payment required to activate a workspace, SOC 2 Type II and ISO 27001, and self-hosting in your VPC via Kubernetes or Docker. The former OSS repo lunary-ai/lunary now returns 404; lunary-py is archived and lunary-js was last pushed 2026-04-08. Entry corrected from 'open-source' to proprietary and cost_model to paid."
+enrichment_notes: "Refreshed 2026-12-27: lunary.ai, docs.lunary.ai and pricing page resolve; home page still states SOC 2 Type II, ISO 27001 and VPC self-hosting. GitHub repo remains unavailable (404); no pricing change observed. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-26"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

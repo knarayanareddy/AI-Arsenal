@@ -24,7 +24,7 @@ featured: false
 github_stars_last_30d: 135
 trending_score: 26
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 status: active
 id: deep-searcher
@@ -43,8 +43,8 @@ tags:
   - agents
 maturity: beta
 cost_model: open-source
-github_stars: 8422
-last_commit: '2026-09-22'
+github_stars: 8425
+last_commit: "2026-09-22"
 docs_url: https://zilliztech.github.io/deep-searcher/
 phase: data-and-retrieval
 domain:
@@ -65,10 +65,7 @@ avoid_if:
   - You need report quality you can defend to a regulator, because the reasoning is model-generated over retrieved evidence and the excerpt publishes no citation-fidelity evaluation.
   - You are on a tight schedule with no GPU budget, because the default LLM configuration is a hosted model and the reasoner does multi-step reasoning over a retrieved set.
   - You need web crawling to work, because the README states web crawling capability is under development and the example path needs a third-party crawl API key.
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2025-11-19 activity verified via the GitHub API on 2026-07-12. Agentic loops cost multiple LLM calls per query.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 8,425 stars, last commit 2026-09-22, Apache-2.0; docs page live. Agentic loop costs multiple LLM calls per query. Source-based check; no hands-on run."
 ---
 
 ## Overview

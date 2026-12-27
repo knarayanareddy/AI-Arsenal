@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, tool-use, structured-output]
 maturity: beta
 cost_model: open-source
-github_stars: 21667
+github_stars: 21956
 github_stars_last_30d: 3929
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: null
 demo_url: null
 paper_url: null
@@ -39,9 +39,9 @@ alternatives: [langgraph, fastapi]
 integrates_with: []
 corresponding_tool_entry: pydantic-ai-tool
 enrichment_status: reviewed
-enrichment_notes: Backed by the Pydantic team (widely used, well-established validation library maintainers), which gives credible org-backing signal even without a large historical production case-study base given the project's relative newness.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license, 21,956 stars, Python, and last push 2026-12-27 verified live; Pydantic-team backing rechecked. Typed-output positioning from docs only. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

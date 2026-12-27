@@ -7,7 +7,7 @@ job:
 description: Search API purpose-built for LLMs and agents — returns ranked, cleaned, LLM-ready results (and optional extracted content) from a single query call
 url: https://www.tavily.com/
 cost_model: freemium
-pricing_detail: Free tier with a monthly API-credit allowance; usage-based paid plans above it
+pricing_detail: "Free tier with 1,000 API credits per month; paid usage-based plans above it"
 tags:
   - agents
   - retrieval
@@ -16,11 +16,11 @@ maturity: production
 stack:
   - python
 free_tier: true
-free_tier_limits: Free monthly API-credit allowance for development; paid tiers scale credits
+free_tier_limits: "1,000 free API credits per month, no credit card required"
 self_hostable: false
 open_source: false
 source_url: https://github.com/tavily-ai
-docs_url: https://docs.tavily.com/welcome
+docs_url: "https://docs.tavily.com/"
 github_url: https://github.com/tavily-ai
 alternatives:
   - exa
@@ -28,7 +28,7 @@ alternatives:
   - jina-reader
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -43,7 +43,7 @@ avoid_when:
   - Data residency or offline operation is required — it is a hosted API with no self-hosted option
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Official Python SDK (tavily-ai/tavily-python) verified at 1.3k stars, MIT, last push 2026-06-10 via GitHub API on 2026-07-08. The search API itself is a closed hosted service; free-tier credit limits are directional (confirm current numbers on the pricing page).
+enrichment_notes: "Refreshed 2026-12-27: tavily.com pricing checked (1,000 free API credits/month, no card); Python SDK repo verified (1,439 stars, MIT, last push 2026-10-26). Search API is a closed hosted service. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: The de facto search API for agent frameworks — LLM-tuned ranking and cleaned, token-efficient results make it a lower-friction default than scraping search engines yourself
 status: active
@@ -109,9 +109,9 @@ pip install tavily-python
 ## Resources
 
 - [Website](https://www.tavily.com/)
-- [Documentation](https://docs.tavily.com/welcome)
+- [Documentation](https://docs.tavily.com/)
 - [GitHub (tavily-ai)](https://github.com/tavily-ai)
 
 ## Buzz & Reception
 
-Tavily has become the commonly-documented default search tool across LLM agent frameworks; its open-source Python SDK sits at ~1.3k stars (GitHub API, 2026-07-08) with the closed search service behind it.
+Tavily has become the commonly-documented default search tool across LLM agent frameworks; its open-source Python SDK sits at ~1.4k stars (GitHub API, 2026-12-27) with the closed search service behind it.

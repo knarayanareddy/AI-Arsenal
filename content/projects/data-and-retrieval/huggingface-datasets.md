@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [data, streaming, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 22236
+github_stars: 22295
 github_stars_last_30d: 222
 trending_score: 33
-last_commit: "2026-12-10"
+last_commit: "2026-12-23"
 docs_url: "https://huggingface.co/docs/datasets"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [apache-arrow, polars]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (22014), Apache-2.0 license, last commit 2026-09-28, Python as primary language, and the topic list were verified via the GitHub API. Fingerprinting, Arrow storage, and streaming internals are described from official docs and the README; no local install or benchmark was run for this entry."
+enrichment_notes: "Refreshed 2026-12-27: huggingface/datasets verified on GitHub (22,295 stars, last push 2026-12-23, Apache-2.0); stars, last_commit and footer updated; docs URL resolves. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/huggingface/datasets", "date": "2026-09-28", "description": "22,014 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -119,4 +119,4 @@ This is the upstream data contract for content/projects/data-and-retrieval sibli
 - [Dataset viewer and Hub search](https://huggingface.co/datasets)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (22,014 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (22,295 stars, last commit 2026-12-23, license Apache-2.0, verified via GitHub API on 2026-12-27)*

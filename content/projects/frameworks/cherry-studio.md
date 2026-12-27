@@ -17,10 +17,10 @@ tags:
   - tool-use
 maturity: production
 cost_model: open-source
-github_stars: 54368
+github_stars: 54843
 github_stars_last_30d: 2153
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: "2026-12-27"
 docs_url: https://cherryai.com/docs/en/
 demo_url: null
 paper_url: null
@@ -61,9 +61,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (48,319), AGPL-3.0 license, and last commit (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims from the docs/README; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (54,843 stars, last push 2026-12-27, AGPL-3.0, TypeScript); docs resolve. Development guide moved to docs/dev/contrib/development.md and the link was updated. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -129,4 +129,4 @@ This is the desktop-client entry in content/projects/frameworks, and its role in
 
 - [GitHub — CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio)
 - [Official site — cherry-ai.com](https://cherry-ai.com)
-- [Development setup and profile isolation docs](https://github.com/CherryHQ/cherry-studio/blob/main/docs/contrib/development.md)
+- [Development setup and profile isolation docs](https://github.com/CherryHQ/cherry-studio/blob/main/docs/dev/contrib/development.md)

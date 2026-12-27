@@ -1,6 +1,6 @@
 # AI Arsenal — Dense Context Summary
 
-Generated: 2026-12-27T14:15:03.134Z | Entries: 2153 | Schema version: 1.0.0
+Generated: 2026-12-27T17:20:48.931Z | Entries: 2153 | Schema version: 1.0.0
 
 AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineering. It is designed for humans browsing GitHub, LLMs ingesting context, autonomous agents routing to files, and future UI/API consumers.
 
@@ -39,101 +39,101 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 ## Top Projects by Category
 
 ### agents
-- OpenClaw (⭐396068, score:55) — Self-hosted personal AI agent that runs on your own hardware and reaches you through messaging channels you already use
-- ECC (⭐321761, score:55) — MIT-licensed harness layer installing 68 agents, 286 skills, hooks, memory and AgentShield scanning into Claude Code, Codex and others
-- DeepSeek Harness (⭐293978, score:55) — DeepSeek's open agent harness (dsh): every component — model adapter, tool registry, agent loop — is a replaceable plugin on the Cordis framework
+- OpenClaw (⭐396886, score:55) — Self-hosted personal AI agent that runs on your own hardware and reaches you through messaging channels you already use
+- ECC (⭐329877, score:55) — MIT-licensed harness layer installing 68 agents, 286 skills, hooks, memory and AgentShield scanning into Claude Code, Codex and others
+- DeepSeek Harness (⭐300835, score:55) — DeepSeek's open agent harness (dsh): every component — model adapter, tool registry, agent loop — is a replaceable plugin on the Cordis framework
 - Hermes Agent (⭐271052, score:55) — Nous Research's self-improving personal agent with a TUI, messaging gateway, skill authoring and seven terminal backends
-- opencode (⭐232645, score:55) — MIT-licensed terminal coding agent in TypeScript that edits files, runs shell commands, and exposes a client/server session protocol
+- opencode (⭐236615, score:55) — MIT-licensed terminal coding agent in TypeScript that edits files, runs shell commands, and exposes a client/server session protocol
 
 ### code-generation
-- screenshot-to-code (⭐81764, score:55) — Converts screenshots, mockups, and Figma designs into working frontend code (HTML/Tailwind, React, Vue) using multimodal LLMs — with video-to-prototype support
+- screenshot-to-code (⭐81946, score:55) — Converts screenshots, mockups, and Figma designs into working frontend code (HTML/Tailwind, React, Vue) using multimodal LLMs — with video-to-prototype support
 - Open Code Review (⭐59305, score:55) — Alibaba's open-sourced code review CLI that pairs deterministic rules pipelines with an LLM agent emitting line-level review comments
-- Continue (⭐36662, score:55) — Open-source coding agent shipped as a CLI, VS Code extension and JetBrains plugin, now frozen at a final 2.0.0 release
-- Kilo Code (⭐28293, score:55) — IDE-based agentic coding platform shipped as a VS Code and JetBrains extension with a model-agnostic gateway
-- PR-Agent (⭐17037, score:55) — Open-source pull-request reviewer that summarises, reviews, and suggests changes from the diff
+- Continue (⭐36743, score:55) — Open-source coding agent shipped as a CLI, VS Code extension and JetBrains plugin, now frozen at a final 2.0.0 release
+- Kilo Code (⭐28413, score:55) — IDE-based agentic coding platform shipped as a VS Code and JetBrains extension with a model-agnostic gateway
+- PR-Agent (⭐17305, score:55) — Open-source pull-request reviewer that summarises, reviews, and suggests changes from the diff
 
 ### computer-vision
-- PaddleOCR (⭐94275, score:55) — Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment
-- opencv (⭐92006, score:55) — Apache-2.0 C++/Python computer-vision library covering decode, filtering, geometry, calibration, and DNN inference
-- Tesseract OCR (⭐77901, score:55) — The long-standing open-source OCR engine that recognizes text in 100+ languages using an LSTM line recognizer, widely used as the default OCR backend
-- Ultralytics YOLO (⭐64211, score:55) — Real-time vision framework: YOLO26 detection, segmentation, depth, pose, OBB and tracking behind one train/validate/export API — AGPL-3.0 or a paid licence
-- Supervision (⭐52033, score:55) — Roboflow's model-agnostic CV utilities — one Detections API over any detector, plus annotators, zone/line analytics, tracking, and dataset tools
+- PaddleOCR (⭐95033, score:55) — Baidu's OCR and document-parsing toolkit: PP-OCRv6 for 50-language text spotting and a 0.9B document VLM, with models small enough for edge deployment
+- opencv (⭐92190, score:55) — Apache-2.0 C++/Python computer-vision library covering decode, filtering, geometry, calibration, and DNN inference
+- Tesseract OCR (⭐78124, score:55) — The long-standing open-source OCR engine that recognizes text in 100+ languages using an LSTM line recognizer, widely used as the default OCR backend
+- Ultralytics YOLO (⭐64564, score:55) — Real-time vision framework: YOLO26 detection, segmentation, depth, pose, OBB and tracking behind one train/validate/export API — AGPL-3.0 or a paid licence
+- Supervision (⭐52316, score:55) — Roboflow's model-agnostic CV utilities — one Detections API over any detector, plus annotators, zone/line analytics, tracking, and dataset tools
 
 ### data-pipelines
-- Scrapling (⭐109170, score:55) — BSD-3-Clause adaptive scraping framework that detects blocking, escalates to a stealth browser, and re-locates selectors when markup shifts
-- ClickHouse (⭐51525, score:55) — Apache-2.0 columnar OLAP engine with vectorized execution, MergeTree storage, and sub-second scans over event and trace data
-- DuckDB (⭐43942, score:55) — In-process analytical SQL engine that queries Parquet and CSV files directly from the FROM clause
-- Marker (⭐41244, score:55) — Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode
-- Polars (⭐40826, score:55) — A fast, multi-threaded DataFrame library in Rust with a lazy query optimizer and Arrow memory model, a high-performance alternative to pandas for AI/ML data
+- Scrapling (⭐110691, score:55) — BSD-3-Clause adaptive scraping framework that detects blocking, escalates to a stealth browser, and re-locates selectors when markup shifts
+- ClickHouse (⭐51786, score:55) — Apache-2.0 columnar OLAP engine with vectorized execution, MergeTree storage, and sub-second scans over event and trace data
+- DuckDB (⭐44491, score:55) — In-process analytical SQL engine that queries Parquet and CSV files directly from the FROM clause
+- Marker (⭐41357, score:55) — Apache-2.0 document converter: model-based layout, tables and equations to Markdown/JSON across PDF, Office, HTML and EPUB, with optional LLM hybrid mode
+- Polars (⭐40915, score:55) — A fast, multi-threaded DataFrame library in Rust with a lazy query optimizer and Arrow memory model, a high-performance alternative to pandas for AI/ML data
 
 ### evaluation
-- scikit-learn (⭐68493, score:55) — BSD-3-Clause classical ML library defining the estimator, transformer, and Pipeline contracts that tabular and structured stages still use
-- AiSOC (⭐9860, score:55) — A Docker Compose security operations center that normalizes telemetry, runs a rule library, and audits LLM triage step by step
-- VulnClaw (⭐4078, score:55) — An autonomous penetration-testing CLI that runs recon, discovery, exploitation, and reporting from natural language with evidence-gated output
-- SWE-bench (⭐6329, score:47) — Real GitHub issues paired with hidden fail-to-pass and pass-to-pass test suites, and the harness that turns a patch into a resolution rate
-- Gymnasium (⭐12914, score:41) — Standard API for reinforcement-learning environments with spaces, vectorisation, and a curated env registry
+- scikit-learn (⭐68724, score:55) — BSD-3-Clause classical ML library defining the estimator, transformer, and Pipeline contracts that tabular and structured stages still use
+- AiSOC (⭐9668, score:55) — A Docker Compose security operations center that normalizes telemetry, runs a rule library, and audits LLM triage step by step
+- VulnClaw (⭐4120, score:55) — An autonomous penetration-testing CLI that runs recon, discovery, exploitation, and reporting from natural language with evidence-gated output
+- SWE-bench (⭐6378, score:47) — Real GitHub issues paired with hidden fail-to-pass and pass-to-pass test suites, and the harness that turns a patch into a resolution rate
+- Gymnasium (⭐12954, score:41) — Standard API for reinforcement-learning environments with spaces, vectorisation, and a curated env registry
 
 ### llms
-- ponytail (⭐210428, score:55) — An agent skill that pushes agents toward the laziest sufficient solution, with a benchmarked code-volume reduction writeup
-- tensorflow (⭐201296, score:55) — Apache-2.0 tensor and autodiff framework with graph execution, distributed strategies, and the broadest export surface of any DL stack
-- Ollama (⭐189974, score:55) — Local runtime for downloading, running, and serving open-weight models on developer machines
-- transformers (⭐169754, score:55) — Apache-2.0 model-definition layer exposing one AutoModel API over thousands of text, vision, audio, and multimodal checkpoints
-- llama.cpp (⭐138970, score:55) — C/C++ inference engine for GGUF models on CPUs, consumer GPUs and Apple silicon, with a unified \`llama\` CLI and OpenAI-compatible server
+- ponytail (⭐220186, score:55) — An agent skill that pushes agents toward the laziest sufficient solution, with a benchmarked code-volume reduction writeup
+- tensorflow (⭐200314, score:55) — Apache-2.0 tensor and autodiff framework with graph execution, distributed strategies, and the broadest export surface of any DL stack
+- Ollama (⭐191515, score:55) — Local runtime for downloading, running, and serving open-weight models on developer machines
+- transformers (⭐170334, score:55) — Apache-2.0 model-definition layer exposing one AutoModel API over thousands of text, vision, audio, and multimodal checkpoints
+- llama.cpp (⭐140827, score:55) — C/C++ inference engine for GGUF models on CPUs, consumer GPUs and Apple silicon, with a unified \`llama\` CLI and OpenAI-compatible server
 
 ### multimodal
 - Stable Diffusion WebUI (⭐165431, score:55) — AUTOMATIC1111's browser-based application for local Stable Diffusion image generation with an extensive extension ecosystem for control, upscaling
-- ComfyUI (⭐151046, score:55) — GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay
-- Fooocus (⭐54105, score:55) — GPL-3.0 minimal UI over SDXL and Flux that reduces image generation to prompt, style, aspect ratio, and advanced knobs
-- Hugging Face Diffusers (⭐35093, score:55) — The de facto Python library for diffusion models, providing pipelines, schedulers, and model components for image, video, and audio generation in PyTorch
+- ComfyUI (⭐153210, score:55) — GPL-3.0 node-graph engine for diffusion and video models where a saved workflow is a JSON graph other tools can replay
+- Fooocus (⭐54157, score:55) — GPL-3.0 minimal UI over SDXL and Flux that reduces image generation to prompt, style, aspect ratio, and advanced knobs
+- Hugging Face Diffusers (⭐35201, score:55) — The de facto Python library for diffusion models, providing pipelines, schedulers, and model components for image, video, and audio generation in PyTorch
 - Open-Sora (⭐29984, score:55) — Open-source text/image-to-video generation model and training pipeline from HPC-AI Tech, aiming for an accessible reproduction of Sora-style video synthesis
 
 ### observability
-- Langfuse (⭐38525, score:55) — Open-source LLM observability platform for traces, evals, prompts, metrics, and datasets
+- Langfuse (⭐39106, score:55) — Open-source LLM observability platform for traces, evals, prompts, metrics, and datasets
 - Opik (⭐23608, score:55) — Open-source Comet platform for LLM tracing, evaluation, prompt optimization, and dashboards
-- DeepEval (⭐20211, score:55) — A pytest-shaped evaluation framework for LLM apps, with RAG, agent-trajectory and multimodal metrics in one Apache-2.0 Python library
-- Phoenix (⭐12634, score:55) — Arize Phoenix open-source observability and evaluation platform for LLM, RAG, and agent systems
+- DeepEval (⭐20509, score:55) — A pytest-shaped evaluation framework for LLM apps, with RAG, agent-trajectory and multimodal metrics in one Apache-2.0 Python library
+- Phoenix (⭐12825, score:55) — Arize Phoenix open-source observability and evaluation platform for LLM, RAG, and agent systems
 - Rerun (⭐11987, score:55) — Visualize, query, and stream multimodal and robotics data for AI development
 
 ### rag
-- Firecrawl (⭐219728, score:55) — Web data API with search, scrape, crawl and map endpoints, AGPL-licensed and also sold as a hosted service
-- RAGFlow (⭐95479, score:55) — Open-source RAG engine combining document understanding, retrieval, and agent capabilities
-- Crawl4AI (⭐88912, score:55) — Open-source crawler that turns any page into LLM-ready Markdown, runnable locally or through a hosted API with MCP
-- Docling (⭐71884, score:55) — IBM-originated document parser producing a unified DoclingDocument with layout, tables, formulas and OCR
-- TrendRadar (⭐64341, score:55) — A self-hosted trend and news aggregator with AI filtering, translation, push delivery to chat platforms, and an MCP server
+- Firecrawl (⭐224332, score:55) — Web data API with search, scrape, crawl and map endpoints, AGPL-licensed and also sold as a hosted service
+- RAGFlow (⭐95923, score:55) — Open-source RAG engine combining document understanding, retrieval, and agent capabilities
+- Crawl4AI (⭐89474, score:55) — Open-source crawler that turns any page into LLM-ready Markdown, runnable locally or through a hosted API with MCP
+- Docling (⭐72473, score:55) — IBM-originated document parser producing a unified DoclingDocument with layout, tables, formulas and OCR
+- TrendRadar (⭐64832, score:55) — A self-hosted trend and news aggregator with AI filtering, translation, push delivery to chat platforms, and an MCP server
 
 ### tooling
 - Supabase (⭐115921, score:55) — Open-source backend platform: Postgres database, auth, storage, and realtime APIs
-- MCP Reference Servers (⭐92794, score:55) — Reference implementations of Model Context Protocol servers that expose files, search, and APIs to agents
+- MCP Reference Servers (⭐93214, score:55) — Reference implementations of Model Context Protocol servers that expose files, search, and APIs to agents
 - Context7 (⭐66305, score:55) — Up-to-date code documentation platform for LLMs and AI coding editors through retrieval and MCP access
-- Cherry Studio (⭐54368, score:55) — AGPL-3.0 Electron desktop client for many LLM providers, with 300+ preset assistants, local Ollama and LM Studio support, MCP and an enterprise tier
+- Cherry Studio (⭐54843, score:55) — AGPL-3.0 Electron desktop client for many LLM providers, with 300+ preset assistants, local Ollama and LM Studio support, MCP and an enterprise tier
 - SillyTavern (⭐36694, score:55) — Local LLM front end unifying text, image and TTS backends with lorebooks, Visual Novel mode and a large extension ecosystem
 
 ### voice-audio
-- Whisper (⭐114601, score:55) — OpenAI's open-source speech recognition model: robust multilingual transcription and translation trained on 680k hours of audio
-- whisper.cpp (⭐56114, score:55) — A dependency-free C/C++ port of OpenAI's Whisper that runs speech-to-text on CPU and consumer hardware via the ggml/GGUF tensor library
-- VoxCPM (⭐44026, score:55) — A tokenizer-free text-to-speech model that generates speech in a continuous acoustic space for multilingual synthesis, creative voice design
-- Handy (⭐42328, score:55) — MIT-licensed Rust desktop app for fully offline Whisper-family speech-to-text, built as a Tauri v2 native client
-- Fish Speech (⭐34126, score:55) — An open text-to-speech model family using a dual autoregressive transformer over grouped audio tokens with the Firefly neural codec for fast
+- Whisper (⭐115772, score:55) — OpenAI's open-source speech recognition model: robust multilingual transcription and translation trained on 680k hours of audio
+- whisper.cpp (⭐56499, score:55) — A dependency-free C/C++ port of OpenAI's Whisper that runs speech-to-text on CPU and consumer hardware via the ggml/GGUF tensor library
+- VoxCPM (⭐44726, score:55) — A tokenizer-free text-to-speech model that generates speech in a continuous acoustic space for multilingual synthesis, creative voice design
+- Handy (⭐43992, score:55) — MIT-licensed Rust desktop app for fully offline Whisper-family speech-to-text, built as a Tauri v2 native client
+- Fish Speech (⭐34368, score:55) — An open text-to-speech model family using a dual autoregressive transformer over grouped audio tokens with the Firefly neural codec for fast
 
 ## Top Tools by Job
 
 ### data-labeling
-- Airbyte — Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations
+- Airbyte — Open-source ELT platform with a 700+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations
 - Apify — Web scraping and automation platform with ready-made Actors, datasets, proxies and an MCP server
 - Argilla — Human feedback and dataset curation UI in maintenance mode, with script-defined annotation and evaluation workflows
 - dlt — Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference
 - Extend — Document AI API for parsing, extracting and classifying PDFs and other business documents
 
 ### deployment
+- Agent Router (formerly Envoy AI Gateway) — Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally
 - agentgateway — Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway
 - Amazon Bedrock AgentCore Gateway — AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
 - Anyscale — Managed platform from the creators of Ray for running distributed AI workloads — training, batch inference, and serving — on autoscaling Ray clusters
 - Apache APISIX AI Gateway — Apache-2.0 API gateway with AI plugins for multi-provider proxying, token limits, prompt controls and observability
-- AWS Bedrock — AWS managed service for accessing foundation models and building generative AI apps
 
 ### evaluation
 - Agentic Security — Open-source scanner and fuzzer that probes LLM endpoints with multimodal, multi-step jailbreak and reinforcement-learning attack suites
-- AgentOps — Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
+- AgentOps — Python SDK and open-source dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
 - AI Infra Guard — Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product
 - any-agent — Mozilla AI's thin adapter layer that runs one agent interface across six different agent frameworks
 - Argilla — Human feedback and dataset curation UI in maintenance mode, with script-defined annotation and evaluation workflows
@@ -160,7 +160,7 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - MLflow — Open-source platform for experiment tracking, model registry, and ML lifecycle management
 
 ### monitoring
-- AgentOps — Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
+- AgentOps — Python SDK and open-source dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
 - Arize AX — Managed agent observability and evaluation platform with issue detection, experiments and managed agents
 - Bito — AI code review platform plus an AI model router for coding agents, with codebase context and spend analytics
 - Cekura — Voice AI evaluation and monitoring platform with simulated call testing, benchmarks, and production call scoring
@@ -174,15 +174,15 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - agenticSeek — Fully local autonomous AI agent alternative to proprietary platforms, combining local LLMs, headless web browsing, and code execution without external API depe…
 
 ### production-serving
+- Agent Router (formerly Envoy AI Gateway) — Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally
 - agentgateway — Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway
 - Amazon Bedrock AgentCore Gateway — AWS managed gateway that turns APIs, Lambda functions and services into MCP tools for agents
 - Anthropic API — First-party Claude API with Messages, managed agents, tool use, MCP, structured outputs, and prompt caching
 - Anyscale — Managed platform from the creators of Ray for running distributed AI workloads — training, batch inference, and serving — on autoscaling Ray clusters
-- Apache APISIX AI Gateway — Apache-2.0 API gateway with AI plugins for multi-provider proxying, token limits, prompt controls and observability
 
 ### prompt-management
 - AdalFlow — PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted
-- Cloudskill — Manage, govern, and distribute skills for AI agents across teams
+- Cloudskill — Hosted catalogue that versions, reviews, distributes and audits AI agent skills across a team
 - Humanloop — A platform for prompt management, evaluation, and product feedback workflows
 - Langfuse Prompts — Prompt management and versioning workflows inside the Langfuse observability platform
 - LangSmith Hub — LangSmith prompt and dataset workflows for LangChain and LangGraph applications
@@ -191,7 +191,7 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - Activepieces — Open-source workspace for AI agents, flows, tables, chat and MCP tools with 770+ app integrations
 - AdalFlow — PyTorch-style library that makes LLM prompts differentiable parameters so RAG and agent pipelines can be auto-optimised rather than hand-prompted
 - Agency Swarm — Open-source Python framework for multi-agent orchestration built on the OpenAI Agents SDK and Responses API
-- Agent Skills (Addy Osmani) — Collection of roughly two dozen markdown SKILL.md workflows and slash commands that install process gates into Claude Code, Cursor, Codex and 70 other agents
+- Agent Skills (Addy Osmani) — Collection of 26 markdown SKILL.md skills and 10 lifecycle slash commands that install process gates into Claude Code, Cursor, Codex and 70+ agents
 - AI Engineering From Scratch — Dependency-light implementations of transformers, agent loops, RAG and MCP servers written to be read and run
 
 ### security-and-guardrails
@@ -205,13 +205,13 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 - Anthropic API — First-party Claude API with Messages, managed agents, tool use, MCP, structured outputs, and prompt caching
 - BAML — DSL for LLM functions: define typed prompts/schemas in .baml files and generate type-safe clients with parsing that repairs malformed model output
 - Basedash — AI-native platform for generating dashboards, reports, and insights from natural-language queries
-- Claude Artifact Player — Interact with and manage AI-generated artifacts from Claude and similar models
 - DB-GPT — Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving
+- Extend — Document AI API for parsing, extracting and classifying PDFs and other business documents
 
 ### tracing
-- AgentOps — Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
+- AgentOps — Python SDK and open-source dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
 - Arize AX — Managed agent observability and evaluation platform with issue detection, experiments and managed agents
-- Conan — Live HUD for monitoring and interacting with AI agent sessions on macOS
+- Conan — Native macOS live HUD that wraps Claude Code sessions, surfacing prompts, tool calls, skills and token usage
 - Datadog LLM Observability — Datadog module for tracing, monitoring and evaluating LLM and agent calls beside infrastructure telemetry
 - HoneyHive — Agent observability platform with OpenTelemetry tracing, online and offline evals, prompt management, and datasets
 
@@ -225,7 +225,7 @@ AI Arsenal is a Markdown-first, schema-enforced knowledge base for AI engineerin
 ### web-scraping
 - Agent Browser Shield — Secure AI web browsing by cleaning content and masking PII during agent runs
 - Agent Reach — Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site
-- Airbyte — Open-source ELT platform with a 600+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations
+- Airbyte — Open-source ELT platform with a 700+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations
 - Apify — Web scraping and automation platform with ready-made Actors, datasets, proxies and an MCP server
 - Brave Search API — Independent web search API with an LLM Context endpoint and no dependency on Google or Bing
 

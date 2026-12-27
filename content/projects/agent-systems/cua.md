@@ -17,10 +17,10 @@ tags:
   - evaluation
 maturity: beta
 cost_model: open-source
-github_stars: 35563
+github_stars: 37166
 github_stars_last_30d: 13420
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-27'
 docs_url: https://github.com/trycua/cua#readme
 demo_url: null
 paper_url: null
@@ -53,9 +53,9 @@ integrates_with:
   - browser-use
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (22,143), forks (1,523), licence (MIT), and last commit (2026-09-03) verified via the GitHub API on 2026-09-03. The API reports HTML as dominant across a polyglot monorepo (Rust, Python, TypeScript, Go, Swift); Python is recorded as the agent-facing integration surface.
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 37,166 stars, last push 2026-12-27, MIT. Polyglot monorepo (Rust, Python, TypeScript, Go, Swift); Python kept as the agent-facing surface. Source-based check; no hands-on run."
 added_date: '2026-09-03'
-last_reviewed: '2026-09-03'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -69,7 +69,7 @@ status: active
 
 ## Overview
 
-Cua is the infrastructure side of computer-use agents: a set of open virtualisation drivers, an API for standing up fleets of disposable desktop operating systems, and task benchmarks for evaluating agents that act through a graphical interface. Where most projects in this lane give an agent a browser, Cua gives it a whole machine — macOS, Windows, or Linux — reachable through a consistent action schema of clicks, keystrokes, and screenshots. The repository is a polyglot monorepo spanning Rust, Python, TypeScript, Go, and Swift, with Python as the surface most agent authors integrate against. It reached roughly 22,100 stars by 2026-09-03.
+Cua is the infrastructure side of computer-use agents: a set of open virtualisation drivers, an API for standing up fleets of disposable desktop operating systems, and task benchmarks for evaluating agents that act through a graphical interface. Where most projects in this lane give an agent a browser, Cua gives it a whole machine — macOS, Windows, or Linux — reachable through a consistent action schema of clicks, keystrokes, and screenshots. The repository is a polyglot monorepo spanning Rust, Python, TypeScript, Go, and Swift, with Python as the surface most agent authors integrate against. It reached roughly 37,200 stars by 2026-12-27.
 
 ## Why it's in the Arsenal
 
@@ -125,4 +125,4 @@ Catalogued as an agent-system because it is deployed as running infrastructure, 
 - [README](https://github.com/trycua/cua#readme)
 
 ---
-*Confirmed against the GitHub API on 2026-09-03 by @maintainer — enrichment_status: draft. 22,143 stars, 1,523 forks, MIT, last commit 2026-09-03. Primary language recorded as Python: the API reports HTML as dominant across a polyglot monorepo, which reflects bundled web assets rather than the integration surface.*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (37,166 stars, MIT, last commit 2026-12-27, verified via GitHub on 2026-12-27). Primary language recorded as Python: the API reports HTML as dominant across a polyglot monorepo, which reflects bundled web assets rather than the integration surface.*

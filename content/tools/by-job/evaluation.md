@@ -9,7 +9,7 @@ tags:
   - data
 related_entries: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-13"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -173,7 +173,7 @@ This table is exhaustive for tools tagged with job = evaluation.
 | Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|
 | [Agentic Security](../evaluation-and-observability/agentic-security.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
-| [AgentOps](../evaluation-and-observability/agentops.md) | evaluation and observability | freemium | Yes | No | Yes | python | watching |
+| [AgentOps](../evaluation-and-observability/agentops.md) | evaluation and observability | freemium | Yes | Yes | Yes | python | watching |
 | [AI Infra Guard](../evaluation-and-observability/ai-infra-guard.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | use-with-caution |
 | [any-agent](../orchestration/any-agent.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Argilla](../data-ingestion/argilla.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
@@ -213,7 +213,7 @@ This table is exhaustive for tools tagged with job = evaluation.
 | [Latitude](../evaluation-and-observability/latitude.md) | evaluation and observability | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [LM Evaluation Harness (EleutherAI)](../evaluation-and-observability/lm-evaluation-harness.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | best-in-class |
 | [Malm](../evaluation-and-observability/malm.md) | evaluation and observability | open-source | Yes | Yes | Yes | typescript | watching |
-| [Monako Glass](../evaluation-and-observability/monako-glass.md) | evaluation and observability | paid | No | No | No | python | watching |
+| [Monako Glass](../evaluation-and-observability/monako-glass.md) | evaluation and observability | paid | No | No | No | python | deprecated |
 | [Open-SWE](../orchestration/open-swe.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [OpenAI Evals](../evaluation-and-observability/openai-evals.md) | evaluation and observability | open-source | Yes | Yes | Yes | python | solid-choice |
 | [OpenGuardrails](../evaluation-and-observability/openguardrails.md) | evaluation and observability | freemium | Yes | Yes | Yes | polyglot | solid-choice |

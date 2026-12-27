@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [rag, retrieval, agents, cloud]
 maturity: production
 cost_model: open-source
-github_stars: 95479
+github_stars: 95923
 github_stars_last_30d: 12824
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://ragflow.io/docs/dev/"
 demo_url: null
 paper_url: null
@@ -45,9 +45,9 @@ alternatives: [elasticsearch, redis-memory]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: RAGFlow (maintained by InfiniFlow) shows active 2026 release activity (v0.25.1 and ongoing nightly builds per third-party deployment guides) and a documented public roadmap for 2026, confirming ongoing maintenance; independent named enterprise production deployments were not found beyond community self-hosting guides.
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 95,923 stars, last push 2026-12-26, Apache-2.0, active; ragflow.io docs return 200. Maintained by InfiniFlow. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

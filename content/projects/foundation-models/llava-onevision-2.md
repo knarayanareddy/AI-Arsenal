@@ -6,17 +6,17 @@ artifact_type: library
 category: llms
 subcategory: open-source-models
 description: "Open 8B vision-language model releasing data, encoders, training code, checkpoints and logs for image, video and spatial tasks"
-github_url: "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2"
+github_url: "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5"
 license: Apache-2.0
 primary_language: Python
 tags: [multimodal, llm, data]
 maturity: beta
 cost_model: open-source
-github_stars: 1266
+github_stars: 1337
 github_stars_last_30d: 52
 trending_score: 19
-last_commit: "2026-12-01"
-docs_url: "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2"
+last_commit: "2026-12-27"
+docs_url: "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5"
 demo_url: null
 phase: foundation-model
 domain: [general-purpose]
@@ -38,9 +38,9 @@ alternatives: [vllm, qwen3-vl]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "GitHub API verified stars, license, primary language, topics, last commit, homepage and issue count. Architecture, dataset names, report IDs and serving links are read from the README; no checkpoint was downloaded and no benchmark was re-run here."
+enrichment_notes: "Refreshed 2026-12-27: upstream repo renamed to LLaVA-OneVision-2.5 (1,337 stars, last push 2026-12-27, MIT); HF 8B checkpoint still resolves. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -50,7 +50,7 @@ status: active
 
 ## Overview
 
-LLaVA-OneVision-2 is the next generation of the LLaVA-OneVision family from EvolvingLMMs-Lab, an 8B multimodal model that unifies single images, long-form video and spatial understanding under one architecture. Its distinguishing contribution is OneVision-Encoder and OneVision-Encoder-Lang, HEVC-style vision transformers that add a codec-stream input mode alongside plain images and uniform-frame video. In that mode the encoder selects only motion-rich and residual-rich patches and samples dense frames sparsely, which buys much longer temporal coverage for a fixed token budget than uniform frame sampling. The release is unusually complete: model weights on Hugging Face, the LLaVA-OneVision-2-Data and VideoCaption and Spatial datasets, a technical report at arXiv 2605.25979, a codec playground, documented vLLM and NVIDIA NeMo serving paths, and evaluation reproduction instructions. The wider family history includes OneVision-Encoder (arXiv 2602.08683) and an RL recipe for LLaVA-OneVision-1.5 released in December 2025.
+LLaVA-OneVision-2 is the next generation of the LLaVA-OneVision family from EvolvingLMMs-Lab, an 8B multimodal model that unifies single images, long-form video and spatial understanding under one architecture. The upstream repository was renamed to LLaVA-OneVision-2.5. Its distinguishing contribution is OneVision-Encoder and OneVision-Encoder-Lang, HEVC-style vision transformers that add a codec-stream input mode alongside plain images and uniform-frame video. In that mode the encoder selects only motion-rich and residual-rich patches and samples dense frames sparsely, which buys much longer temporal coverage for a fixed token budget than uniform frame sampling. The release is unusually complete: model weights on Hugging Face, the LLaVA-OneVision-2-Data and VideoCaption and Spatial datasets, a technical report at arXiv 2605.25979, a codec playground, documented vLLM and NVIDIA NeMo serving paths, and evaluation reproduction instructions. The wider family history includes OneVision-Encoder (arXiv 2602.08683) and an RL recipe for LLaVA-OneVision-1.5 released in December 2025.
 
 ## Why it's in the Arsenal
 
@@ -69,8 +69,8 @@ It overlaps with other open multimodal model lines, including Qwen2.5-VL and Qwe
 Clone the repository for the full training and data pipeline, or pull the released instruction checkpoint directly from the Hugging Face Hub. The README documents a 4B quick start on a single node as the cheapest first step.
 
 ```bash
-git clone https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.git
-cd LLaVA-OneVision-2
+git clone https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5.git
+cd LLaVA-OneVision-2.5
 ```
 
 ```python
@@ -108,6 +108,6 @@ This is a model entry in content/projects/foundation-models, sitting next to oth
 
 ## Resources
 
-- [Repository and quick start](https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2)
+- [Repository and quick start](https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5)
 - [Technical report (arXiv 2605.25979)](https://arxiv.org/pdf/2605.25979)
 - [Model weights on Hugging Face](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct)

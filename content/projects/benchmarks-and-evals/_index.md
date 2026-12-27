@@ -47,15 +47,15 @@ Before selecting an evaluation/observability platform:
 ### Most Popular
 
 - [iFixAi](./ifixai.md) — ⭐ 47334
-- [Langfuse](./langfuse.md) — ⭐ 38525
+- [Langfuse](./langfuse.md) — ⭐ 39106
 - [Opik](./opik.md) — ⭐ 23608
-- [DeepEval](./deepeval.md) — ⭐ 20211
-- [Ragas for RAG Evaluation](./ragas-rag-evaluation.md) — ⭐ 16593
-- [Phoenix](./phoenix.md) — ⭐ 12634
-- [AiSOC](./aisoc.md) — ⭐ 9860
+- [DeepEval](./deepeval.md) — ⭐ 20509
+- [Ragas for RAG Evaluation](./ragas-rag-evaluation.md) — ⭐ 16694
+- [Phoenix](./phoenix.md) — ⭐ 12825
+- [AiSOC](./aisoc.md) — ⭐ 9668
 - [Harbor](./harbor.md) — ⭐ 8422
-- [OpenCompass](./opencompass.md) — ⭐ 7692
-- [OpenLLMetry](./openllmetry.md) — ⭐ 7572
+- [OpenCompass](./opencompass.md) — ⭐ 7723
+- [OpenLLMetry](./openllmetry.md) — ⭐ 7603
 
 ### Browse All
 

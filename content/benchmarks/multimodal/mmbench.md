@@ -20,7 +20,7 @@ protocol:
 leaderboards:
   - name: "Open VLM Leaderboard (OpenCompass)"
     url: "https://opencompass-open-vlm-leaderboard.hf.space/"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Graded by a ChatGPT-as-judge, which can disagree with humans and with itself – the judge is a source of variance, not ground truth"
   - "Some questions are answerable from text alone without the image – pair with vision-required variants (e.g., MMBench-EN-v1.1 / MMMU-Pro) for stricter signal"
@@ -31,13 +31,13 @@ recommended_usage:
   - "Report per-dimension breakdown – aggregate hides modality-specific failure modes"
   - "Prefer vision-required variants when you need to isolate the visual contribution"
   - "Pair with MMMU (expert knowledge) and MathVista (visual math) for broader multimodal coverage"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [mmmu]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official MMBench repo/leaderboard, the Open VLM Leaderboard, and the primary paper. Judge-variance and vision-required protocol notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: verified open-compass/MMBench, Open VLM Leaderboard and arXiv:2307.06281 live; claims unchanged. Snapshot scores left dated 2026-07. Source-based check; no hands-on run."
 tags: [evaluation, multimodal, vision, benchmark]
 ---
 
@@ -81,7 +81,7 @@ git clone https://github.com/open-compass/MMBench
 ## How to Interpret Scores
 
 - Report per-dimension breakdown – aggregate hides failure modes
-- As of **2026-07-06**, check the live leaderboard – frontier VLMs cluster ~85-88%
+- Re-checked **2026-12-27**: check the live leaderboard – frontier VLMs cluster ~85-88%
 - Use vision-required variants to isolate visual contribution
 - Pair with MMMU and MathVista
 
@@ -112,4 +112,4 @@ Multimodal evaluation benchmark. Complements multimodal projects and build examp
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

@@ -15,10 +15,10 @@ tags:
   - chunking
 maturity: production
 cost_model: open-source
-github_stars: 36662
+github_stars: 36743
 github_stars_last_30d: 609
 trending_score: 55
-last_commit: '2026-12-09'
+last_commit: '2026-12-24'
 docs_url: https://docs.continue.dev
 demo_url: null
 paper_url: null
@@ -30,7 +30,6 @@ relation_to_stack:
   - deploy-as-is
   - fork-and-adapt
 health_signals:
-  - actively-maintained
   - org-backed
   - community-driven
 ecosystem_role:
@@ -54,18 +53,18 @@ integrates_with:
   - vllm
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (34.7k), Apache-2.0, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. Capability descriptions from official docs; comparative capability claims are qualitative, not benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: repo verified; 36,743 stars, last push 2026-12-24, Apache-2.0. README still states the repository is no longer actively maintained and read-only (final 2.0.0). Set status deprecated and removed actively-maintained signal. Source-based check."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/continuedev/continue
     date: '2026-07-08'
-    description: 34.7k stars, Apache-2.0, active development
+    description: 34.7k stars, Apache-2.0, active development (recorded 2026-07-08; README now states read-only and no longer actively maintained)
 featured: false
-status: active
+status: deprecated
 ---
 
 ## Overview

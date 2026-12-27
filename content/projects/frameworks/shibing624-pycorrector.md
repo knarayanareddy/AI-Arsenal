@@ -13,7 +13,7 @@ org_or_maintainer: "shibing624"
 tags: [llm]
 maturity: production
 cost_model: open-source
-github_stars: 6548
+github_stars: 6551
 github_stars_last_30d: 20
 trending_score: 17
 last_commit: "2026-07-25"
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (6528), Apache-2.0 license, last commit 2026-07-25, primary language Python, and all eight topics were read from the GitHub API. Backend names, the MacBERT span-tagging plus filling design, KenLM usage, and the training scripts come from the official README; no model was downloaded and no correction was run here."
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 license, and docs verified via GitHub and the MulanAI product page; 6,551 stars, last push 2026-07-25. Backend list remains from the official README. Source-based check; no model was downloaded."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/shibing624/pycorrector", "date": "2026-09-28", "description": "6,528 stars and last commit 2026-07-25 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/shibing624/pycorrector", "date": "2026-12-27", "description": "6,551 stars and last push 2026-07-25 on GitHub as of 2026-12-27"}]
 featured: false
 status: active
 ---
@@ -121,4 +121,4 @@ This is a framework-phase library that consumes the output of the OCR and speech
 - [MulanAI corrector product page](https://www.mulanai.com/product/corrector/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (6,528 stars, last commit 2026-07-25, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (6,551 stars, last commit 2026-07-25, license Apache-2.0, verified on GitHub)*

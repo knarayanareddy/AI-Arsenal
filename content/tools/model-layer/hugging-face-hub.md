@@ -20,7 +20,7 @@ github_url: null
 alternatives: [dvc, mlflow, weights-biases]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -37,7 +37,7 @@ verdict: best-in-class
 verdict_rationale: Not the only way to host a model, but the only one with ecosystem gravity — every runtime resolves a Hub ID by default, which is a feature no competitor can copy
 status: active
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: client repo huggingface/huggingface_hub is 4,005 stars, Apache-2.0, last push 2026-10-24. Hub capability claims — Git-backed model/dataset/Space repositories, LFS and Xet storage, fine-grained tokens, gated repositories, datasets streaming, `hf` CLI and `HF_HUB_OFFLINE` — are from the Hub and client documentation."
+enrichment_notes: "Re-verified 2026-12-27: client repo huggingface/huggingface_hub is 4,170 stars, Apache-2.0, last push 2026-12-23; Hub and docs pages resolve. Capability claims — Git-backed model/dataset/Space repos, LFS/Xet, fine-grained tokens, gated repos, datasets streaming, `hf` CLI, `HF_HUB_OFFLINE` — from Hub docs. Source-based check; no hands-on run."
 ---
 
 > **TL;DR:** The distribution layer the open-model ecosystem agreed on. Its value is not storage — it is that `Qwen/Qwen3.8-27B` resolves everywhere, and that a commit hash makes it reproducible.
@@ -166,4 +166,4 @@ Two habits make the platform safe to depend on: pin revisions in anything reprod
 - Complaints follow three themes — access to gated models, storage costs for private use, and reproducibility when a revision is not pinned — all of which are configuration decisions rather than platform defects.
 
 ---
-*Last reviewed: 2026-10-25 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

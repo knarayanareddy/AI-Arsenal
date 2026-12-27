@@ -13,10 +13,10 @@ org_or_maintainer: "scikit-learn"
 tags: [data, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 68493
+github_stars: 68724
 github_stars_last_30d: 1086
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-24"
 docs_url: "https://scikit-learn.org"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 67407 stars, BSD-3-Clause license, Python primary language, last commit 2026-09-24, 5 GitHub topics, homepage scikit-learn.org. Claims about estimator tags, __data__ protocol, joblib memmapping, and _partial_fit are from official docs and release notes; no models were trained locally."
+enrichment_notes: "Refreshed 2026-12-27: repo, BSD-3-Clause license, docs, and activity verified via GitHub; 68,724 stars, last push 2026-12-24. Estimator/Pipeline and leakage-prevention claims remain from official docs. Source-based check; no models trained."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/scikit-learn/scikit-learn", "date": "2026-09-28", "description": "67,407 stars and last commit 2026-09-24 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/scikit-learn/scikit-learn", "date": "2026-12-27", "description": "68,724 stars and last push 2026-12-24 on GitHub as of 2026-12-27"}]
 featured: false
 status: active
 ---
@@ -121,4 +121,4 @@ The tabular and evaluation baseline that the rest of the Arsenal measures agains
 - [Common pitfalls and API changes](https://scikit-learn.org/stable/common_pitfalls.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (67,407 stars, last commit 2026-09-24, license BSD-3-Clause, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (68,724 stars, last commit 2026-12-24, license BSD-3-Clause, verified on GitHub)*

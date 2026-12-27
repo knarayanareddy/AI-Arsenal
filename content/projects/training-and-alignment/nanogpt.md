@@ -13,7 +13,7 @@ org_or_maintainer: "Andrej Karpathy"
 tags: [training, llm, foundational]
 maturity: production
 cost_model: open-source
-github_stars: 65538
+github_stars: 65954
 github_stars_last_30d: 1469
 trending_score: 55
 last_commit: "2025-11-12"
@@ -41,9 +41,9 @@ alternatives: [karpathy-nanochat, litgpt, torchtune, karpathy-micrograd]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: 64,069 stars, 353 open issues, MIT, last push 2025-11-12 — no commits for roughly a year. Deliberately frozen as a completed teaching artifact; status set to watching and the successor (karpathy/nanochat, 58,916 stars, last push 2026-09-07) named in the body."
+enrichment_notes: "Refreshed 2026-12-27: 65,954 stars, MIT, last push 2025-11-12 — still frozen. Deliberately a completed teaching artifact; successor karpathy-nanochat last pushed 2026-09-07. Source-based check; no hands-on run."
 added_date: "2026-07-08"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -127,7 +127,7 @@ Sample from a checkpoint with `python sample.py --out_dir=out-shakespeare-char`.
 - **GPT-2 architecture only.** No RoPE, GQA, SwiGLU or RMSNorm means no modern weights load; adapting it to a current model is a rewrite, not a config change.
 - **Frozen since November 2025.** No security or compatibility updates; a future PyTorch release that changes an API will break it and nobody upstream is watching.
 - **Single-node DDP is the ceiling.** No FSDP, no tensor or pipeline parallelism, no sharding — the moment the model exceeds one node's memory, this codebase is finished.
-- **353 open issues and no maintainer triage.** It is a teaching artifact, and issue reports are mostly questions that the README answered.
+- **A large open-issue backlog and no maintainer triage.** It is a teaching artifact, and issue reports are mostly questions that the README answered.
 - **No checkpoint interop.** Converting to or from Hugging Face format is manual work, which is exactly the undifferentiated effort `litgpt` exists to remove.
 - **Not a fine-tuning tool.** The instruction-tuning path, chat templates and preference optimisation all live elsewhere; do not try to make this a chat-model trainer.
 

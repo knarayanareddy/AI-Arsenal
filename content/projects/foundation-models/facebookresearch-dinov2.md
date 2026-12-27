@@ -13,10 +13,10 @@ org_or_maintainer: "facebookresearch"
 tags: [vision, embeddings]
 maturity: production
 cost_model: open-source
-github_stars: 13622
+github_stars: 13664
 github_stars_last_30d: 246
 trending_score: 35
-last_commit: "2026-11-05"
+last_commit: "2026-12-15"
 docs_url: null
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (13376), Apache-2.0, last commit 2026-06-03, Python, and the topic list were API-verified; no homepage field. Self-distillation with multi-crop, centering plus sharpening, the distilled ViT sizes, and get_intermediate_layers come from the official repo and paper. Comparative claims against CLIP and MAE reflect published results, not runs performed here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified (13,664 stars, last push 2026-12-15, Apache-2.0, Python); release cadence unchanged. Distillation and probe claims remain from official repo and paper. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/facebookresearch/dinov2", "date": "2026-09-28", "description": "13,376 stars and last commit 2026-06-03 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -119,4 +119,4 @@ This is the vision counterpart to the language-model entries in content/projects
 - [Self-supervised vision foundation models announcement](https://github.com/facebookresearch/dinov2/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (13,376 stars, last commit 2026-06-03, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (13,664 stars, last commit 2026-12-15, license Apache-2.0, verified via GitHub on 2026-12-27)*

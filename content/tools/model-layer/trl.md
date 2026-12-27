@@ -32,7 +32,7 @@ integrates_with:
   - peft
   - unsloth
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -47,15 +47,15 @@ avoid_when:
   - Maximum single-GPU throughput on a budget; Unsloth's fused kernels are faster for QLoRA-style runs
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (18,795), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: huggingface/trl verified (20,098 stars, Apache-2.0, last push 2026-12-26) via ungh.cc and GitHub; docs page resolves. Feature claims from official docs. Source-based check; no hands-on run."
 verdict: best-in-class
 verdict_rationale: The canonical post-training library; new alignment algorithms typically land here first
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/huggingface/trl
-    date: '2026-07-08'
-    description: 18,795 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 20,098 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -120,7 +120,7 @@ pip install trl
 
 ## Buzz & Reception
 
-- 18,795 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 20,098 stars on GitHub as of 2026-12-27 (verified via the GitHub API).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer*

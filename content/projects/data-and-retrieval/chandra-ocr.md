@@ -25,7 +25,7 @@ featured: false
 github_stars_last_30d: 501
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 status: active
 id: chandra-ocr
@@ -43,8 +43,8 @@ tags:
   - self-hosted
 maturity: production
 cost_model: self-hostable
-github_stars: 12839
-last_commit: '2026-12-11'
+github_stars: 12905
+last_commit: "2026-12-23"
 docs_url: https://documentation.datalab.to
 phase: data-and-retrieval
 domain:
@@ -66,7 +66,7 @@ avoid_if:
   - You need unrestricted commercial self-hosting, because the weights carry a modified OpenRAIL-M licence that is free for research, personal use and startups under $2M and cannot be used competitively against Datalab's own API.
   - You need high-volume throughput on a modest budget, because the measured figure is 1.44 pages per second at 96 concurrent sequences on a single H100 80GB with a 60-second average latency and 156-second P95.
   - You need a light CPU or laptop path, because the model is a GPU inference workload served through vLLM or Hugging Face rather than a lightweight binary.
-enrichment_notes: Repository, Apache-2.0 license, and 2026-06-26 activity verified via the GitHub API on 2026-07-12. From the Datalab team behind Marker; accuracy claims are project-reported.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 12,905 stars, last commit 2026-12-23, Apache-2.0; docs page live. OCR model claims remain project-reported. Source-based check; no hands-on run."
 ---
 
 ## Overview

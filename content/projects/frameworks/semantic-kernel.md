@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, tool-use, planning]
 maturity: production
 cost_model: open-source
-github_stars: 28875
+github_stars: 28918
 github_stars_last_30d: 761
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-25"
 docs_url: null
 demo_url: null
 paper_url: null
@@ -39,9 +39,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Per Visual Studio Magazine's April 2026 coverage of Agent Framework 1.0, Microsoft explicitly frames the new framework as building on and providing migration guidance from Semantic Kernel, indicating Semantic Kernel is being superseded for new agent-development work.
+enrichment_notes: "Refreshed 2026-12-27: repo, MIT license, and activity verified via GitHub; 28,918 stars, last push 2026-12-25. Microsoft still positions Agent Framework as the successor for new agent work; Semantic Kernel remains for existing .NET/Python/Java apps. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

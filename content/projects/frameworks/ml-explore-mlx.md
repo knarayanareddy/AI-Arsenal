@@ -13,10 +13,10 @@ org_or_maintainer: "ml-explore"
 tags: [local]
 maturity: beta
 cost_model: open-source
-github_stars: 29478
+github_stars: 29633
 github_stars_last_30d: 896
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://ml-explore.github.io/mlx/"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 28582 stars, MIT license, C++ primary language, last commit 2026-09-28, single topic 'mlx', homepage ml-explore.github.io. Lazy evaluation, unified-memory scheduling, reverse-mode grad, and conversion utilities are from official docs; the code sample was not executed on Apple hardware here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license, 29,633 stars, C++ primary language, and last push 2026-12-26 verified live. Lazy evaluation, unified-memory scheduling, and conversion claims rechecked against official docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/ml-explore/mlx", "date": "2026-09-28", "description": "28,582 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/ml-explore/mlx", "date": "2026-12-27", "description": "29,633 stars and last commit 2026-12-26 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -118,4 +118,4 @@ The Apple-silicon branch of the frameworks folder, and the local counterpart to 
 - [MLX examples repository](https://github.com/ml-explore/mlx-examples)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (28,582 stars, last commit 2026-09-28, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (29,633 stars, last commit 2026-12-26, license MIT, verified via GitHub on 2026-12-27)*

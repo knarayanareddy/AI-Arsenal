@@ -15,10 +15,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: self-hostable
-github_stars: 48135
+github_stars: 48635
 github_stars_last_30d: 3080
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-27'
 docs_url: https://www.librechat.ai
 demo_url: null
 paper_url: null
@@ -51,9 +51,9 @@ integrates_with:
   - ollama
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (40,447), primary language, license, and last commit (2026-07-08) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live at LibreChat-AI/LibreChat (48,635 stars, MIT, last push 2026-12-27); fixed wrong clone/resource owner (was dagezt/LibreChat). Architecture and provider claims from official docs. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -86,7 +86,7 @@ It competes with Open WebUI and Text-generation-WebUI in the self-hosted chat-cl
 The standard self-hosted path is Docker Compose with a .env file, which brings up the API, web client, MongoDB and the code interpreter:
 
 ```bash
-git clone https://github.com/dagezt/LibreChat.git
+git clone https://github.com/LibreChat-AI/LibreChat.git
 cd LibreChat
 cp .env.example .env
 docker compose up -d
@@ -117,6 +117,6 @@ This is the platform entry in content/projects/agent-systems and the place to lo
 
 ## Resources
 
-- [GitHub — LibreChat-AI/LibreChat](https://github.com/dagezt/LibreChat)
+- [GitHub — LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)
 - [Docs — librechat.ai](https://www.librechat.ai)
 - [Code interpreter — ClickHouse/code-interpreter](https://github.com/ClickHouse/code-interpreter)

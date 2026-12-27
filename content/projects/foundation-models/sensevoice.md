@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 340
 trending_score: 42
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: sensevoice
@@ -31,7 +31,7 @@ category: voice-audio
 subcategory: open-source-models
 description: A non-autoregressive multilingual speech-understanding model from Alibaba that jointly does ASR, spoken-language identification, emotion recognition
 github_url: https://github.com/QwenAudio/SenseVoice
-license: NOASSERTION
+license: MIT
 primary_language: Python
 tags:
   - voice
@@ -40,8 +40,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 9918
-last_commit: '2026-12-11'
+github_stars: 10001
+last_commit: '2026-12-24'
 docs_url: https://fun-audio-llm.github.io/
 phase: foundation-model
 domain:
@@ -58,9 +58,9 @@ best_for:
   - You need more than transcription, for example emotion and audio-event tags, from one low-latency model
   - You want very fast multilingual recognition and can accept a non-autoregressive accuracy/latency trade-off
 avoid_if:
-  - You cannot verify the repository's non-standard license for commercial use
+  - You cannot accept the repository's MIT license or the separate terms on the model checkpoint
   - You need word-level timestamps and streaming as first-class features, which autoregressive models handle more directly
-enrichment_notes: Repository and 2026-09-30 activity verified via the GitHub API on 2026-10-24. License metadata is NOASSERTION; verify before commercial use. Speed comparisons vs. Whisper are project-reported.
+enrichment_notes: "Refreshed 2026-12-27: repo QwenAudio/SenseVoice verified (10,001 stars, last push 2026-12-24); LICENSE file is MIT, correcting the earlier NOASSERTION metadata; project page resolves. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -93,7 +93,7 @@ Joint transcription plus paralinguistic labels, very fast non-autoregressive inf
 
 ## Limitations
 
-The license is reported as NOASSERTION and must be reviewed; non-autoregressive decoding can trail top autoregressive systems on hard audio; streaming and word-level timestamps are less central; and emotion/event labels are coarse and should be validated on your own data.
+The repository now carries an MIT LICENSE file (verified 2026-12-27), though the model card should still be checked before commercial use; non-autoregressive decoding can trail top autoregressive systems on hard audio; streaming and word-level timestamps are less central; and emotion/event labels are coarse and should be validated on your own data.
 
 ## Relation to the Arsenal
 

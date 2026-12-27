@@ -13,7 +13,7 @@ org_or_maintainer: "lllyasviel"
 tags: [vision, multimodal]
 maturity: beta
 cost_model: open-source
-github_stars: 54105
+github_stars: 54157
 github_stars_last_30d: 896
 trending_score: 55
 last_commit: "2025-12-01"
@@ -41,9 +41,9 @@ alternatives: [comfy-org-comfyui]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 53209 stars, GPL-3.0 license, Python primary language, last commit 2025-12-01 (noted as effectively frozen), empty topics, no homepage field. Supported model families and the three-control design come from the repository README; the Flux path and advanced-panel contents were read from code and docs, not run."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (54,157 stars, GPL-3.0, Python, last push 2025-12-01, still frozen); SDXL/Flux support and three-control design from README. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/lllyasviel/Fooocus", "date": "2026-09-28", "description": "53,209 stars and last commit 2025-12-01 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -107,4 +107,4 @@ The deliberately minimal end of the image-generation surface represented in cont
 - [Community discussion index for model-specific guidance](https://github.com/lllyasviel/Fooocus/discussions)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (53,209 stars, last commit 2025-12-01, license GPL-3.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (54,157 stars, last commit 2025-12-01, license GPL-3.0, verified via GitHub API on 2026-12-27)*

@@ -29,7 +29,7 @@ integrates_with:
   - composio
   - litellm
 added_date: '2026-07-08'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -46,15 +46,15 @@ avoid_when:
   - You are choosing between agent architectures on quality grounds alone, because the SDK is a harness not a model, so output quality still depends on the model you wire in.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (6,483), Apache-2.0 license, and last push (2026-07-08) verified via the GitHub API on 2026-10-24 (repo resolves from strands-agents/sdk-python). Feature claims from official docs; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: strands-agents/harness-sdk 9,568 stars, Apache-2.0, last push 2026-12-25 via GitHub; strandsagents.com resolves and README matches the SDK and harness description. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Clean model-driven agent SDK with strong MCP/provider support and AWS backing; the model-driven-loop category is still consolidating against graph-based frameworks
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/strands-agents/harness-sdk
-    date: '2026-07-08'
-    description: 6,483 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 9,568 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview

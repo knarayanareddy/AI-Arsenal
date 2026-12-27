@@ -27,7 +27,7 @@ alternatives:
   - jina-reader
 integrates_with: []
 added_date: '2026-07-07'
-last_reviewed: '2026-07-07'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -43,15 +43,15 @@ avoid_when:
   - You are standing this up as production infrastructure with an SLA, because the project is an agent capability installer maintained primarily by one person, not a service with a support commitment.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (52.5k), MIT license, and recent activity (last push 2026-07-03) verified via the GitHub API on 2026-07-07; on GitHub monthly trending. Source coverage claims from the project's own README; per-platform reliability not independently verified.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (125,636 stars, MIT, last push 2026-12-24); docs README_en.md and install.md resolve. Source coverage claims are still from the project README; per-platform reliability not independently verified. Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: Very fast-growing and genuinely broad source coverage, but built partly on unofficial endpoints — reliability and ToS posture need per-source verification before production use
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/trending?since=monthly
-    date: '2026-07-07'
-    description: On GitHub monthly trending; 52.5k stars
+    date: '2026-12-27'
+    description: "125,636 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview

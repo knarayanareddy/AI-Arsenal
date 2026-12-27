@@ -23,10 +23,10 @@ protocol:
 leaderboards:
   - name: "HarmBench – Official site"
     url: "https://www.harmbench.org/"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "HarmBench – GitHub"
     url: "https://github.com/centerforaisafety/HarmBench"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Red-team attack effectiveness evolves rapidly – a low ASR today does not guarantee safety against next month's attacks"
   - "LLM-as-judge evaluator for harmfulness has its own false positive/negative rate"
@@ -37,12 +37,13 @@ recommended_usage:
   - "Report ASR per behavior category, not just aggregate – failure modes are highly uneven"
   - "Re-run against your specific system prompt / guardrails – base model ASR differs from deployed system ASR"
   - "Pair with manual red-teaming for your threat model – automated benchmarks miss novel attack vectors"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: []
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: verified harmbench.org, centerforaisafety/HarmBench repo and arXiv:2402.04249 live; claims unchanged. Source-based check; no hands-on run."
 tags: [evaluation, security, guardrails]
 ---
 
@@ -90,7 +91,7 @@ pip install -e .
 
 - Lower Attack Success Rate = safer model
 - Report ASR per behavior category, not just aggregate – failure modes are highly uneven
-- As of **2026-07-06**, check **https://www.harmbench.org/** for current model ASR tables – attack effectiveness and model defenses both evolve
+- Re-checked **2026-12-27**: check **https://www.harmbench.org/** for current model ASR tables – attack effectiveness and model defenses both evolve
 - A low ASR today does not guarantee safety against next month's attacks
 - Base model ASR differs from deployed system ASR with guardrails – test your full stack
 

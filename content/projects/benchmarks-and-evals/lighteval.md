@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 129
 trending_score: 25
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: lighteval
@@ -39,7 +39,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 2602
+github_stars: 2620
 last_commit: '2026-11-18'
 docs_url: https://huggingface.co/docs/lighteval/
 phase: benchmark-and-eval
@@ -49,7 +49,6 @@ relation_to_stack:
   - build-on-top
   - deploy-as-is
 health_signals:
-  - actively-maintained
   - org-backed
 ecosystem_role:
   - A configurable LLM evaluation harness that runs benchmark suites across multiple inference backends.
@@ -59,10 +58,7 @@ best_for:
 avoid_if:
   - You need production application-level evaluation (tracing real traffic) rather than benchmark scoring
   - You require a hosted evaluation service rather than a self-run harness
-enrichment_notes: |-
-  Repository, MIT license, and 2026-06-29 activity verified via the GitHub API on 2026-07-12. Benchmark scores depend on prompt formatting and backend choices.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 2,620, last push 2026-11-18, MIT, Python); docs resolve. No push in 30 days, so actively-maintained was dropped; benchmark-scoring claims re-read. Source-based check; no hands-on run."
 ---
 
 ## Overview

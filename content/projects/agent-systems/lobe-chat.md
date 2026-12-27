@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 86621
+github_stars: 86954
 github_stars_last_30d: 3747
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-27'
 docs_url: https://lobehub.com/docs
 demo_url: null
 paper_url: null
@@ -53,9 +53,9 @@ integrates_with:
   - ollama
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (79.6k), TypeScript, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. License nuance (Apache-2.0 base with additional terms) from the repository's LICENSE file. Feature claims from official docs; not independently benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (86,954 stars, TypeScript, last push 2026-12-27); API reports NOASSERTION while LICENSE is Apache-2.0 with additional terms. Feature claims from official docs; not benchmarked here."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

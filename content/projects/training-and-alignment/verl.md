@@ -13,10 +13,10 @@ org_or_maintainer: "verl-project (initiated by ByteDance Seed)"
 tags: [alignment, fine-tuning, llm]
 maturity: production
 cost_model: open-source
-github_stars: 24543
+github_stars: 24668
 github_stars_last_30d: 536
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://verl.readthedocs.io/en/latest/"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2409.19256v2"
@@ -41,9 +41,9 @@ alternatives: [openrlhf, trl, deepspeed]
 integrates_with: [vllm, sglang, megatron-lm]
 corresponding_tool_entry: null
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: 24,007 stars, 1,394 open issues, Apache-2.0, last push 2026-10-23, repo now under verl-project (migrated from volcengine in 2026-01). README documents the HybridFlow model, FSDP/Megatron and vLLM/SGLang integration, 3D-HybridEngine resharding, and the extracted verl-recipe plus verl-vla/omni/SpeCo/RL-Insight ecosystem."
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 24,668 stars, last push 2026-12-26, Apache-2.0, repo under verl-project. README still documents HybridFlow, FSDP/Megatron, vLLM/SGLang, 3D-HybridEngine and the verl-recipe/VLA/omni ecosystem. Source-based check; no hands-on run."
 added_date: "2026-07-08"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -129,7 +129,7 @@ Two things to get right before a long run: the rollout engine's GPU memory fract
 ## Limitations
 
 - **The abstraction has a cost.** Understanding the controller/worker split, device mapping and transfer queue takes real time; teams expecting `trainer.train()` will be lost for a week.
-- **1,394 open issues.** Velocity is high and so is the ratio of open questions to answers; expect to debug against source rather than documentation.
+- **A large open-issue backlog.** Velocity is high and so is the ratio of open questions to answers; expect to debug against source rather than documentation.
 - **Internals move.** The recipe extraction to a submodule and the org migration both changed workflows in 2026, and experimental modules are explicitly unstable.
 - **Cluster assumptions are baked in.** A single-GPU run is possible but pointless — the value is in multi-node scheduling, and the setup burden reflects that.
 - **Rollout/training mismatch is a silent quality risk.** Numerical differences between the inference and training implementations of the same weights distort the policy gradient, which is what the separate `vexact` project exists to address.

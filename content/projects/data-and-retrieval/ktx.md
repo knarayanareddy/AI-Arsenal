@@ -12,7 +12,7 @@ primary_language: TypeScript
 tags: [data, tool-use]
 maturity: beta
 cost_model: self-hostable
-github_stars: 1653
+github_stars: 1665
 github_stars_last_30d: 50
 trending_score: 19
 last_commit: "2026-12-08"
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 1603, Apache-2.0, TypeScript, last commit 2026-09-11, topics, homepage. From README: ingestion and serving flows, context-engine stages, wiki Markdown and semantic-layer YAML outputs, join graph with chasm/fan trap resolution, MCP serving, no extra billing. Connectors untested."
+enrichment_notes: "Refreshed 2026-12-27: Kaelio/ktx verified on GitHub (1,665 stars, last push 2026-12-08, Apache-2.0); stars and last_commit updated; docs URL resolves. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

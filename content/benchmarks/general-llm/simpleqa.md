@@ -27,7 +27,7 @@ protocol:
 leaderboards:
   - name: OpenAI simple-evals (reference results in repo)
     url: https://github.com/openai/simple-evals
-    last_checked: '2026-07-08'
+    last_checked: "2026-12-27"
 known_issues:
   - Judge-model grading introduces grader dependence; borderline answers can flip between graders
   - Adversarially collected against 2024-era GPT-4 – difficulty is calibrated to that family and transfers unevenly
@@ -38,7 +38,7 @@ recommended_usage:
   - Use to compare hallucination propensity across model versions under identical no-tool conditions
   - Do not evaluate browsing/RAG systems on it – use BrowseComp or RAG benchmarks instead
   - Date every score and note the grader model used
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -46,10 +46,7 @@ related_benchmarks:
   - truthfulqa
   - hle
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the SimpleQA paper (arXiv:2411.04368) and the openai/simple-evals repo; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: verified openai/simple-evals and arXiv:2411.04368 live; claims and protocol unchanged. Source-based check; no hands-on run."
 tags:
   - evaluation
   - llm

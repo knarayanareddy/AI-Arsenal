@@ -13,7 +13,7 @@ org_or_maintainer: "NVIDIA"
 tags: [agents, tool-use, guardrails]
 maturity: production
 cost_model: open-source
-github_stars: 2725
+github_stars: 2726
 github_stars_last_30d: 78
 trending_score: 21
 last_commit: "2026-12-08"
@@ -24,7 +24,7 @@ paper_id: null
 phase: framework
 domain: [general-purpose]
 relation_to_stack: [build-on-top, deploy-as-is]
-health_signals: [actively-maintained, org-backed]
+health_signals: [org-backed]
 ecosystem_role:
   - "Toolkit for connecting LLMs to enterprise systems and data, with profiling and guardrail hooks that let an agent stack be tuned and wrapped for production use."
 best_for:
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (2647), Apache-2.0 license, last commit 2026-09-26, and primary language Python were read from the GitHub API; the topics array is empty upstream. Profiling of steps and tool calls, guardrail middleware, multi-agent handoffs, and the evaluation layer come from the official docs and examples; no agent was run and no provider key was used here."
+enrichment_notes: "Refreshed 2026-12-27: repo archived 2026-12-09 (EOL at v1.10.0); Apache-2.0, 2,726 stars, last push 2026-12-08. NVIDIA's migration guide names NeMo Relay, NeMo Fabric, and NeMo Helix as successors. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/NeMo-Agent-Toolkit", "date": "2026-09-28", "description": "2,647 stars and last commit 2026-09-26 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/NeMo-Agent-Toolkit", "date": "2026-12-27", "description": "2,726 stars and last commit 2026-12-08 on GitHub as of 2026-12-27 (GitHub API); archived 2026-12-09"}]
 featured: false
 status: archived
 ---
@@ -122,7 +122,7 @@ python -m nemo_agent_toolkit.eval \
 
 ## Limitations
 
-The framework carries real weight: configuration, plugin registration, and its own conventions are a day of reading before the first tool call, which is a poor trade for a simple two-step agent. The NVIDIA orientation means parts of the wider ecosystem assume NeMo services or NVIDIA hardware, and while the model call is OpenAI-compatible, the surrounding tooling is less portable than a framework that is vendor-neutral by construction. The evaluation story is only as good as the question set you write, so an agent can look well-evaluated against thirty easy questions while failing in production. Profilers and middleware add latency and can mask the behavior you are trying to measure, and a large plugin surface is where version upgrades tend to break things. It is also young enough that its APIs have moved between releases.
+- **End of life.** NVIDIA archived the repository on 2026-12-09 and marked the toolkit end-of-life at v1.10.0. The README migration guide points to NeMo Relay (observability, middleware, governance), NeMo Fabric (agent execution), and NeMo Helix (evaluation, optimization, hardening). Installed copies keep working under Apache-2.0, but there will be no fixes or updates. The framework carries real weight: configuration, plugin registration, and its own conventions are a day of reading before the first tool call, which is a poor trade for a simple two-step agent. The NVIDIA orientation means parts of the wider ecosystem assume NeMo services or NVIDIA hardware, and while the model call is OpenAI-compatible, the surrounding tooling is less portable than a framework that is vendor-neutral by construction. The evaluation story is only as good as the question set you write, so an agent can look well-evaluated against thirty easy questions while failing in production. Profilers and middleware add latency and can mask the behavior you are trying to measure, and a large plugin surface is where version upgrades tend to break things. It is also young enough that its APIs have moved between releases.
 
 ## Relation to the Arsenal
 
@@ -135,4 +135,4 @@ This is a framework-phase entry in the agent-systems category, and it is the NVI
 - [NeMo Agent toolkit examples](https://github.com/NVIDIA/NeMo-Agent-Toolkit/tree/main/examples)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (2,647 stars, last commit 2026-09-26, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (2,726 stars, last commit 2026-12-08, license Apache-2.0, repository archived 2026-12-09, verified via GitHub on 2026-12-27)*

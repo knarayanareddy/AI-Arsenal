@@ -23,7 +23,7 @@ protocol:
 leaderboards:
   - name: Video-MME leaderboard
     url: https://video-mme.github.io/
-    last_checked: '2026-07-08'
+    last_checked: "2026-12-27"
 known_issues:
   - Frame-sampling density is a confound — scores depend heavily on how many frames a model can ingest, not only its reasoning
   - Multiple-choice format allows elimination strategies and can overstate genuine understanding
@@ -34,7 +34,7 @@ recommended_usage:
   - Focus on the long-video bucket to distinguish real temporal understanding from single-frame captioning
   - Compare with/without subtitles to see how much a model leans on text vs. vision
   - Pair with an image benchmark (MMMU/MMBench) to separate video-specific ability from general multimodal skill
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -43,10 +43,7 @@ related_benchmarks:
   - mmbench
   - seed-bench
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the Video-MME paper (arXiv:2405.21075) and video-mme.github.io leaderboard; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: verified video-mme.github.io leaderboard and arXiv:2405.21075 live; claims unchanged. Source-based check; no hands-on run."
 tags:
   - evaluation
   - multimodal

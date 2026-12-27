@@ -13,10 +13,10 @@ org_or_maintainer: "huginn"
 tags: [monitoring, agents]
 maturity: production
 cost_model: open-source
-github_stars: 50763
+github_stars: 50918
 github_stars_last_30d: 758
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: null
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [n8n]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 50005 stars, MIT license, primary language reported as Other (Ruby-dominant repo), last commit 2026-09-26, 12 GitHub topics, no homepage. Agent types, change-detection modes, and the V8 JavaScriptAgent sandbox are read from official docs; the platform was not deployed in this session."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (50,918 stars, MIT, last push 2026-12-26); primary language reported as Other (Ruby-dominant). Agent types, change-detection modes and the V8 sandbox read from official docs; platform not deployed."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/huginn/huginn", "date": "2026-09-28", "description": "50,005 stars and last commit 2026-09-26 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -107,4 +107,4 @@ The pre-LLM precedent in the agent-systems phase, and the clearest example in th
 - [Agent development guide](https://github.com/huginn/huginn/blob/master/CONTRIBUTING.md)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (50,005 stars, last commit 2026-09-26, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (50,918 stars, last commit 2026-12-26, license MIT, verified via GitHub API on 2026-12-27)*

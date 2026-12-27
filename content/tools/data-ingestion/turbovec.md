@@ -20,7 +20,7 @@ github_url: "https://github.com/RyanCodrai/turbovec"
 alternatives: [faiss, qdrant, lancedb]
 integrates_with: [langchain, llamaindex, haystack]
 added_date: "2026-10-24"
-last_reviewed: "2026-10-24"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -35,11 +35,11 @@ avoid_when:
   - "Your embedding dimension is not a multiple of 8 or is wider than 16,384, or you need bit widths other than 2 and 4"
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (17,418), forks (1,489), open issues (23), licence (MIT), language (Rust), contributors (8) and last push (2026-10-07) verified via the GitHub API on 2026-10-24 for a repository created 2026-03-26. The 4.4x FAISS FastScan and 7.8x/15.5x memory figures are the author's published benchmarks on OpenAI and GloVe corpora, not independently reproduced here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (17,601 stars, 1,493 forks, MIT, last push 2026-10-07) and docs/api.md resolves. 4.4x FAISS FastScan and 7.8x/15.5x memory figures are the author's published benchmarks, not independently reproduced. Source-based check; no hands-on run."
 verdict: solid-choice
 verdict_rationale: "The right answer for a large, frequently updated embedding set that has to stay in-process — provided you accept linear-scan latency and lossy quantization"
 status: active
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/RyanCodrai/turbovec", "date": "2026-10-24", "description": "17,418 stars and 1,489 forks by 2026-10-24 (GitHub API); implements the TurboQuant paper (ICLR 2026)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/RyanCodrai/turbovec", "date": "2026-12-27", "description": "17,601 stars and 1,493 forks by 2026-12-27 (ungh.cc/GitHub); implements the TurboQuant paper (ICLR 2026)"}]
 ---
 
 ## Overview
@@ -121,5 +121,5 @@ Inputs must be 2-D `float32`; other dtypes raise rather than converting silently
 
 ## Buzz & Reception
 
-- 17,418 stars and 1,489 forks as of 2026-10-24 (GitHub API), with 23 open issues — a small, active backlog rather than a launch spike left unattended.
+- 17,601 stars and 1,493 forks as of 2026-12-27 (GitHub), with 25 open issues; the last push was 2026-10-07, so activity has slowed since launch.
 - Positioned explicitly against FAISS FastScan on speed and memory at matched bit rate, with the benchmark scripts published in the repository.

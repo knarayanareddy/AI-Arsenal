@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [embeddings, retrieval, rag, pytorch]
 maturity: production
 cost_model: open-source
-github_stars: 19371
+github_stars: 19423
 github_stars_last_30d: 242
 trending_score: 34
-last_commit: "2026-12-11"
+last_commit: "2026-12-24"
 docs_url: "https://www.sbert.net"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [chroma, milvus, onnxruntime, qdrant]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (19129), Apache-2.0 license, last commit 2026-09-24 and Python as primary language were API-verified; the topic list came back empty from the API. Module stack, pooling, CrossEncoder scoring, and loss functions are described from official docs; no checkpoint was downloaded or benchmarked for this entry."
+enrichment_notes: "Refreshed 2026-12-27: repo and docs (sbert.net) verified (19,423 stars, last push 2026-12-24, Apache-2.0, Python); module and training claims remain from official docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/huggingface/sentence-transformers", "date": "2026-09-28", "description": "19,129 stars and last commit 2026-09-24 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -115,4 +115,4 @@ This is the default embedding layer referenced by the RAG entries in content/pro
 - [Semantic search tutorial](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (19,129 stars, last commit 2026-09-24, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (19,423 stars, last commit 2026-12-24, license Apache-2.0, verified via GitHub on 2026-12-27)*

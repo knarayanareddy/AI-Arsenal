@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [rag, retrieval, embeddings, llamaindex]
 maturity: production
 cost_model: open-source
-github_stars: 53240
+github_stars: 53391
 github_stars_last_30d: 3131
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-22"
 docs_url: "https://developers.llamaindex.ai/"
 demo_url: null
 paper_url: null
@@ -45,9 +45,9 @@ alternatives: [crewai, langchain, langgraph]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: LlamaIndex is one of the two most commonly cited RAG frameworks (alongside LangChain) across LLMOps production case-study collections, and LlamaParse (also in this catalog) is its commercial document-parsing companion product, giving concrete evidence of both open-source and commercial production usage.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license, 53,391 stars and last push 2026-12-22 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

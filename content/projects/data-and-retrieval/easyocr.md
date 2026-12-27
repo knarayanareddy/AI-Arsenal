@@ -25,7 +25,7 @@ featured: false
 github_stars_last_30d: 175
 trending_score: 29
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 status: active
 id: easyocr
@@ -42,8 +42,8 @@ tags:
   - evaluation
 maturity: production
 cost_model: open-source
-github_stars: 30212
-last_commit: '2026-11-13'
+github_stars: 30249
+last_commit: "2026-11-13"
 docs_url: https://www.jaided.ai/easyocr
 phase: data-and-retrieval
 domain:
@@ -65,10 +65,7 @@ avoid_if:
   - You need handwritten text recognition today, because the roadmap section lists handwritten text support as still to come.
   - You need document layout understanding, tables or reading order, because this is character recognition rather than a layout-aware document parser.
   - You need active development pace, because the release notes stop at version 1.7.2 from September 2024 and the last commit in the repository is from December 2025.
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2025-12-05 activity verified via the GitHub API on 2026-07-12. GPU strongly improves throughput.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 30,249 stars, last commit 2026-11-13, Apache-2.0. Language and model claims unchanged; no OCR run. Source-based check; no hands-on run."
 ---
 
 ## Overview

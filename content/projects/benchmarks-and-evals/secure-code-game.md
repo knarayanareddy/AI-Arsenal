@@ -12,16 +12,16 @@ primary_language: Other
 tags: [security, agents, guardrails, community-favorite]
 maturity: production
 cost_model: open-source
-github_stars: 2872
+github_stars: 2878
 github_stars_last_30d: 34
 trending_score: 18
 last_commit: "2026-11-01"
-docs_url: "https://gh.io/scg"
+docs_url: "https://securitylab.github.com/secure-code-game/"
 demo_url: null
 phase: benchmark-and-eval
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [org-backed]
 ecosystem_role:
   - "Teaches agent-specific weaknesses - tool abuse, memory poisoning, multi-agent trust - in a sandbox with no setup."
 best_for:
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 2838, MIT, JavaScript, last commit 2026-09-13, topics, homepage. From README: template-repo workflow, Codespaces under three minutes, 60-hour Actions allowance, Season 4 agentic ~2h, Season 3 LLM ~1.5h, Season 2 CodeQL ~6h, Season 1 Python/C ~6h, 10,000 players claim. Exercises unverified."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 2,878, last push 2026-11-01, MIT, multi-language); docs URL resolves to GitHub Security Lab page. No push in 30 days, so actively-maintained was replaced with org-backed. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

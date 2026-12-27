@@ -12,7 +12,7 @@ primary_language: Other
 tags: [memory, rag, graphs]
 maturity: alpha
 cost_model: open-source
-github_stars: 1173
+github_stars: 1188
 github_stars_last_30d: 94
 trending_score: 23
 last_commit: "2026-11-01"
@@ -21,7 +21,7 @@ demo_url: null
 phase: framework
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [community-driven]
 ecosystem_role:
   - "Lets you compare memory designs side by side on one agent instead of trusting a single vendor's numbers."
 best_for:
@@ -38,9 +38,9 @@ alternatives: [graphiti, langchain, letta, mem0]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 1079, Apache-2.0, Jupyter Notebook, last commit 2026-09-21, topics. From README: 30 notebooks, learning paths, decision tree, LoCoMo section. Notebook internals and any recall figures were not read or executed."
+enrichment_notes: "Refreshed 2026-12-27: repo NirDiamant/Agent_Memory_Techniques verified (1,188 stars, last push 2026-11-01, Apache-2.0; README lists 30 notebooks); author links resolve. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

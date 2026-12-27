@@ -24,7 +24,7 @@ featured: false
 github_stars_last_30d: 4382
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: whisper-cpp
@@ -44,7 +44,7 @@ tags:
   - streaming
 maturity: production
 cost_model: open-source
-github_stars: 56114
+github_stars: 56499
 last_commit: '2026-12-11'
 docs_url: https://github.com/ggml-org/whisper.cpp
 phase: inference-engine
@@ -64,7 +64,7 @@ best_for:
 avoid_if:
   - You need training or fine-tuning of Whisper; this is inference-only and expects existing GGUF checkpoints
   - You require the absolute lowest word-error-rate at scale on datacenter GPUs, where the PyTorch/faster-whisper path can be tuned further
-enrichment_notes: Repository, MIT license, and 2026-07-11 activity verified via the GitHub API on 2026-07-12. Accuracy/latency characteristics are model- and hardware-dependent and not benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: repo verified; 56,499 stars, MIT, last push 2026-12-11. Accuracy/latency are model- and hardware-dependent and not benchmarked here. Source-based check; no hands-on run."
 ---
 
 ## Overview

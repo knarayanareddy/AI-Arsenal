@@ -13,10 +13,10 @@ org_or_maintainer: "apache"
 tags: [inference]
 maturity: production
 cost_model: open-source
-github_stars: 13949
+github_stars: 13995
 github_stars_last_30d: 168
 trending_score: 28
-last_commit: "2026-12-11"
+last_commit: "2026-12-22"
 docs_url: "https://tvm.apache.org/"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [sglang, vllm, tensorrt-llm, nvidia-tensorrt]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (13781), Apache-2.0 license, last commit 2026-09-28, Python as primary language and the topic list were API-verified. Dialect layering, schedule primitives, auto-scheduler, and TVM Runtime structure are from the official architecture docs; the TE snippet follows the documented schedule API but was not compiled for this entry, and XLA and TensorRT positioning is engineering judgement."
+enrichment_notes: "Refreshed 2026-12-27: apache/tvm verified via ungh.cc and GitHub (13,995 stars, last push 2026-12-22, Apache-2.0); docs at tvm.apache.org resolve; dialect and schedule claims left as written. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/apache/tvm", "date": "2026-09-28", "description": "13,781 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/apache/tvm", "date": "2026-09-28", "description": "13,995 stars and last commit 2026-12-22 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -126,4 +126,4 @@ This is the compiler-layer entry in content/projects/inference-engines and the r
 - [Relax and TensorIR dialect guides](https://tvm.apache.org/docs/arch/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (13,781 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (13,995 stars, last commit 2026-12-22, license Apache-2.0, verified via GitHub on 2026-12-27)*

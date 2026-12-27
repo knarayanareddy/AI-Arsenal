@@ -13,7 +13,7 @@ org_or_maintainer: "spotify"
 tags: [embeddings, rag]
 maturity: production
 cost_model: open-source
-github_stars: 14352
+github_stars: 14372
 github_stars_last_30d: 48
 trending_score: 19
 last_commit: "2025-10-29"
@@ -41,12 +41,12 @@ alternatives: [duckdb, polars, qdrant, weaviate]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (14304), Apache-2.0 license, last commit 2025-10-29, C++ as primary language and the topic list were API-verified; the repo has no homepage field. The random-projection tree construction, search path, and file layout are from reading the repository source; the recall comparison against hnswlib and ScaNN reflects published benchmarks, not runs performed here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 14,372 stars, last push 2025-10-29, Apache-2.0, not archived. Still lightly maintained; architecture and recall claims re-read and unchanged. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/spotify/annoy", "date": "2026-09-28", "description": "14,304 stars and last commit 2025-10-29 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/spotify/annoy", "date": "2026-12-27", "description": "14,372 stars and last commit 2025-10-29 on GitHub as of 2026-12-27 (ungh.cc/GitHub)"}]
 featured: false
 status: active
 ---
@@ -123,4 +123,4 @@ This is the minimal vector-search entry in content/projects/data-and-retrieval, 
 - [hnswlib, the mutable graph-index alternative](https://github.com/nmslib/hnswlib)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (14,304 stars, last commit 2025-10-29, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (14,372 stars, last commit 2025-10-29, license Apache-2.0, verified via GitHub on 2026-12-27)*

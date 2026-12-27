@@ -59,7 +59,7 @@ decision_tree: |
       CostSensitive -->|"No"| Cloud
 
 confidence: "evolving"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Local-First Stack"
@@ -85,7 +85,7 @@ common_mistakes:
   - "Assuming local-first is automatically cheaper at scale — local hardware has real procurement and maintenance costs that can exceed cloud billing at certain usage patterns, and this should be calculated rather than assumed."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -160,4 +160,4 @@ Directly related to [Choosing a Model](../model-selection/choose-llm.md)'s local
 - [LanceDB](../../projects/data-and-retrieval/lancedb.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

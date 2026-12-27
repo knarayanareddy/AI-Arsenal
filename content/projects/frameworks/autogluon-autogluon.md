@@ -13,10 +13,10 @@ org_or_maintainer: "autogluon"
 tags: [evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 10867
+github_stars: 10886
 github_stars_last_30d: 116
 trending_score: 24
-last_commit: "2026-12-12"
+last_commit: "2026-12-23"
 docs_url: "https://auto.gluon.ai/"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [dbt-labs-dbt, h2oai-h2o-3, lightgbm-org-lightgbm, scikit-learn-sc
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (10751), Apache-2.0 license, last commit 2026-09-28, Python as primary language and the topic list were API-verified. Preset names, bagging and stacking behaviour, SequentialPredictor, leaderboard(), SHAP, and the modality-specific predictors are from official docs; cost scaling and release-stability caveats are engineering judgement, not measured here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (10,886 stars, last push 2026-12-23, Apache-2.0, Python); docs resolve. Architecture and preset claims from official docs; no benchmark run. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/autogluon/autogluon", "date": "2026-09-28", "description": "10,751 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -121,4 +121,4 @@ This is the AutoML entry in content/projects/frameworks, and it is the natural n
 - [AutoGluon tabular quickstart](https://auto.gluon.ai/stable/tutorials/tabular/quickstart.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (10,751 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (10,886 stars, last commit 2026-12-23, license Apache-2.0, verified via GitHub on 2026-12-27)*

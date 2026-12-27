@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 202
 trending_score: 31
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 status: watching
 id: coqui-tts
@@ -43,9 +43,9 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 46338
-last_commit: '2024-08-16'
-docs_url: https://tts.readthedocs.io
+github_stars: 46370
+last_commit: "2024-08-16"
+docs_url: "https://github.com/coqui-ai/TTS/tree/dev/docs"
 phase: framework
 domain:
   - audio
@@ -63,7 +63,7 @@ best_for:
 avoid_if:
   - You need an actively maintained upstream; the original company wound down and pushes here effectively stopped in 2024, so treat it as community-maintained
   - You only need simple one-off synthesis and would be better served by a smaller single-model package or a hosted API
-enrichment_notes: Repository, MPL-2.0 license, and last-commit date of 2024-08-16 verified via the GitHub API on 2026-07-12. The upstream company ceased operations; community forks continue. Included with an explicit maintenance caveat. Dormancy re-checked 2026-10-24, when the GitHub API reported 46136 stars and last push 2024-08-16; claims in the entry re-read against the repository.
+enrichment_notes: "Refreshed 2026-12-27: repo unchanged (46,370 stars, last push 2024-08-16, MPL-2.0); still dormant since 2024. tts.readthedocs.io no longer resolves, so docs_url now points to the repo docs folder. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -105,5 +105,5 @@ It anchors the voice-audio category as a training-capable counterpart to inferen
 ## Resources
 
 - [GitHub repository](https://github.com/coqui-ai/TTS)
-- [Documentation](https://tts.readthedocs.io)
+- [Documentation](https://github.com/coqui-ai/TTS/tree/dev/docs)
 - [XTTS model card](https://huggingface.co/coqui/XTTS-v2)

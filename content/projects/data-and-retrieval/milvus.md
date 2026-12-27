@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [retrieval, data, kubernetes, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 46856
+github_stars: 46958
 github_stars_last_30d: 2094
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://github.com/milvus-io/milvus"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [microsoft-diskann, qdrant]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Milvus has a long production track record (predating the LLM/RAG wave, originally built for general large-scale similarity search) and is backed by Zilliz, which also offers a managed cloud version — this combination of open-source maturity plus commercial backing gives strong production-proven signal.
+enrichment_notes: "Refreshed 2026-12-27: milvus-io/milvus verified on GitHub (46,958 stars, last push 2026-12-27, Apache-2.0); stars and last_commit updated. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

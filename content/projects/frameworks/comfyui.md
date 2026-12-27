@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 151046
+github_stars: 153210
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: '2026-12-12'
+last_commit: "2026-12-27"
 docs_url: https://docs.comfy.org
 demo_url: null
 paper_url: null
@@ -49,9 +49,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (142,561), primary language, license, and last commit (2026-10-24) verified via the GitHub API on 2026-10-24. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (153,210 stars, last push 2026-12-27, GPL-3.0, Python); docs resolve. Claims from official docs/README. Overlaps the newer comfy-org-comfyui entry. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-10-24'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -116,4 +116,4 @@ ComfyUI is the node-graph engine that has become the de facto interface for open
 - [Documentation](https://docs.comfy.org)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer — enrichment_status: draft (119,901 stars, last commit 2026-07-08, verified via GitHub API on 2026-07-08)*
+*Last reviewed: 2026-12-27 by @maintainer — source-based refresh; see enrichment_notes for the verified repository metadata.*

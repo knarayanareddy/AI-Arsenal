@@ -53,7 +53,7 @@ decision_tree: |
       Uptime -->|"No, still early"| ProductStack
 
 confidence: "established"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Research Platform Stack"
@@ -79,7 +79,7 @@ common_mistakes:
   - "Using this stack for production serving rather than experimentation — its component choices (notebooks, experiment tracking, ad hoc GPU allocation) are optimized for iteration speed on research questions, not for serving reliability."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -154,4 +154,4 @@ Directly related to [RAG vs Fine-Tuning](../system-design/rag-vs-fine-tuning.md)
 - [RAGAS](../../projects/benchmarks-and-evals/ragas-rag-evaluation.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

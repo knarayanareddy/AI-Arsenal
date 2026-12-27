@@ -13,11 +13,11 @@ org_or_maintainer: null
 tags: [llm, rag, evaluation, reasoning]
 maturity: production
 cost_model: open-source
-github_stars: 39498
+github_stars: 39685
 github_stars_last_30d: 4488
 trending_score: 55
-last_commit: "2026-12-12"
-docs_url: null
+last_commit: "2026-12-26"
+docs_url: "https://dspy.ai/"
 demo_url: null
 paper_url: null
 paper_id: null
@@ -39,9 +39,9 @@ alternatives: [langchain, llamaindex]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: DSPy originated from Stanford NLP research (research-origin confirmed by its academic authorship and continued Stanford affiliation) and has since been adopted by a substantial open-source community (35K+ GitHub stars), a credible dual signal of both research rigor and practical adoption.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (39,685 stars, last push 2026-12-26, MIT, Python); dspy.ai resolves and is now listed as the docs_url. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -101,4 +101,4 @@ DSPy is Stanford's framework for programming — not prompting — LMs, compilin
 ## Resources
 
 - [GitHub](https://github.com/stanfordnlp/dspy)
-- [Documentation](https://github.com/stanfordnlp/dspy)
+- [Documentation](https://dspy.ai/)

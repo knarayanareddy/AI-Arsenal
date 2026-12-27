@@ -29,7 +29,7 @@ alternatives:
 integrates_with:
   - trl
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -44,7 +44,7 @@ avoid_when:
   - You cannot define any reliable success signal or judge for the task — RL without a trustworthy reward will optimize the wrong thing
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: OpenPipe/ART verified ~10.3k stars, Apache-2.0, last push 2026-07-08 via GitHub API. RULER (LLM-judge reward) effectiveness is reported by the project and early adopters; RL fine-tuning results are task-dependent — validate on your own task before trusting sample-efficiency claims.
+enrichment_notes: "Refreshed 2026-12-27: OpenPipe/ART verified (10,981 stars, Apache-2.0, last push 2026-12-18) via ungh.cc and GitHub; openpipe.ai and art.openpipe.ai resolve. RULER effectiveness is project-reported; validate on your own task. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: A focused, fast-moving open-source library that makes RL fine-tuning of agents tractable by cutting reward engineering via an LLM judge — a distinct capability from SFT-oriented fine-tuning tools
 status: active
@@ -113,4 +113,4 @@ pip install openpipe-art
 
 ## Buzz & Reception
 
-ART reached ~10.3k GitHub stars with active daily development (GitHub API, 2026-07-08), reflecting strong interest in practical RL fine-tuning for agents and in the RULER judge-as-reward idea specifically.
+ART reached ~11.0k GitHub stars with active development (last push 2026-12-18, GitHub API checked 2026-12-27), reflecting strong interest in practical RL fine-tuning for agents and in the RULER judge-as-reward idea specifically.

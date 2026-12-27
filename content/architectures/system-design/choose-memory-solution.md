@@ -90,7 +90,7 @@ decision_tree: |
       Volume -->|"Yes"| Semantic["Use vector/semantic memory (DIY vector store, or Mem0/Zep for a managed abstraction)"]
 
 confidence: "context-dependent"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Vector/Semantic Memory (DIY or Mem0/Zep)"
@@ -115,7 +115,7 @@ common_mistakes:
   - "Skipping a retention/deletion policy until a compliance or privacy incident forces the issue — memory that persists across sessions is a data-governance surface from day one, not an afterthought to add before a security review."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -169,4 +169,4 @@ Vector database choice ([Choose a Vector Database](../data-strategy/choose-vecto
 - [pgvector](../../projects/data-and-retrieval/pgvector.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

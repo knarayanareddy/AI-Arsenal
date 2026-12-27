@@ -17,10 +17,10 @@ tags:
   - docker
 maturity: production
 cost_model: open-source
-github_stars: 10528
+github_stars: 10924
 github_stars_last_30d: 3595
 trending_score: 55
-last_commit: '2026-12-08'
+last_commit: '2026-12-21'
 docs_url: https://mini-swe-agent.com/latest/
 demo_url: null
 paper_url: https://arxiv.org/abs/2405.15793
@@ -55,9 +55,9 @@ integrates_with:
   - e2b
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (6,933), forks (964), licence (MIT), language (Python), created 2025-06-28, last commit (2026-09-03) verified via the GitHub API on 2026-09-03. The >74% SWE-bench Verified figure and the list of adopting organisations are maintainer-reported in the README, not independently reproduced here. production-proven rests on those named adopters rather than on verification by this catalogue.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (10,924 stars, MIT, Python, last push 2026-12-21). The >74% SWE-bench Verified figure and adopter list remain maintainer-reported in the README, not independently reproduced here."
 added_date: '2026-09-03'
-last_reviewed: '2026-09-03'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -124,4 +124,4 @@ Catalogued as an agent-system because it is a runnable system rather than an imp
 - [SWE-agent paper (arXiv 2405.15793)](https://arxiv.org/abs/2405.15793)
 
 ---
-*Facts from the GitHub API on 2026-09-03 by @maintainer — enrichment_status: draft. 6,933 stars, 964 forks, MIT, Python, created 2025-06-28, last commit 2026-09-03. Benchmark and adopter claims are maintainer-reported.*
+*Facts from the GitHub API on 2026-12-27 by @maintainer — enrichment_status: reviewed. 10,924 stars, MIT, Python, last commit 2026-12-21. Benchmark and adopter claims are maintainer-reported.*

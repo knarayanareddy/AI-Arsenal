@@ -1,12 +1,12 @@
 ---
 id: triton-inference-server
-name: NVIDIA Triton Inference Server
+name: NVIDIA Dynamo-Triton (formerly Triton Inference Server)
 type: tool
 job:
   - production-serving
   - deployment
-description: NVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles
-url: https://developer.nvidia.com/triton-inference-server
+description: "NVIDIA's Dynamo-Triton server (formerly Triton Inference Server) for TensorRT, PyTorch, ONNX and vLLM, with dynamic batching and ensembles"
+url: https://developer.nvidia.com/dynamo-triton
 cost_model: open-source
 pricing_detail: BSD-3 open source; enterprise support via NVIDIA AI Enterprise
 tags:
@@ -32,7 +32,7 @@ alternatives:
 integrates_with:
   - vllm
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: serving-and-deployment
@@ -46,24 +46,24 @@ avoid_when:
   - Non-NVIDIA hardware as your primary target; much of Triton's value assumes the NVIDIA stack
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (10,815), license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: NVIDIA renamed Triton Inference Server to Dynamo-Triton, part of the Dynamo platform; developer.nvidia.com/triton-inference-server redirects. triton-inference-server/server 11,226 stars, BSD-3-Clause, last push 2026-12-24. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: The industry-standard multi-framework inference server; overkill for LLM-only stacks but unmatched for mixed fleets
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/triton-inference-server/server
-    date: '2026-07-08'
-    description: 10,815 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 11,226 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
 
-NVIDIA's open-source inference server used across industry for production model serving: one server process hosts models from any backend (TensorRT, PyTorch, ONNX Runtime, Python, vLLM), providing HTTP/gRPC APIs, dynamic batching, model versioning, ensembles/pipelines, and detailed metrics.
+NVIDIA's open-source inference server, now branded NVIDIA Dynamo-Triton (formerly Triton Inference Server) and part of the NVIDIA Dynamo platform: one server process hosts models from any backend (TensorRT, PyTorch, ONNX Runtime, Python, vLLM), providing HTTP/gRPC APIs, dynamic batching, model versioning, ensembles/pipelines, and detailed metrics.
 
 ## Why It's in the Arsenal
 
-The entry exists because NVIDIA Triton Inference Server is a nVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles. Read it beside `bentoml`, `ray-serve`, `kserve`: the choice between them is a deployment and cost decision before it is a capability one.
+The entry exists because Dynamo-Triton (formerly NVIDIA Triton Inference Server) is NVIDIA's production inference server for any framework (TensorRT, PyTorch, ONNX, vLLM) with dynamic batching and model ensembles. NVIDIA positions Dynamo as the successor framework for large-scale LLM inference, with Dynamo-Triton serving the broader model fleet. Read it beside `bentoml`, `ray-serve`, `kserve`: the choice between them is a deployment and cost decision before it is a capability one.
 
 ## Key Features
 
@@ -110,13 +110,13 @@ docker run --gpus=all --rm -p 8000:8000 -v $PWD/models:/models nvcr.io/nvidia/tr
 
 ## Resources
 
-- [Official Site](https://developer.nvidia.com/triton-inference-server)
+- [Official Site](https://developer.nvidia.com/dynamo-triton)
 - [Documentation](https://docs.nvidia.com/deeplearning/triton-inference-server/)
 - [GitHub](https://github.com/triton-inference-server/server)
 
 ## Buzz & Reception
 
-- 10,815 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 11,226 stars on GitHub as of 2026-12-27 (verified via the GitHub API).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

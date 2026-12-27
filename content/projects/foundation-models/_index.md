@@ -46,15 +46,15 @@ Before selecting a foundation model:
 
 ### Most Popular
 
-- [Whisper](./whisper.md) — ⭐ 114601
-- [DeepSeek-V3 / R1](./deepseek-v3-r1.md) — ⭐ 105021
-- [Segment Anything (SAM)](./segment-anything.md) — ⭐ 55246
-- [VoxCPM](./voxcpm.md) — ⭐ 44026
+- [Whisper](./whisper.md) — ⭐ 115772
+- [DeepSeek-V3 / R1](./deepseek-v3-r1.md) — ⭐ 105071
+- [Segment Anything (SAM)](./segment-anything.md) — ⭐ 55331
+- [VoxCPM](./voxcpm.md) — ⭐ 44726
 - [ChatTTS](./chattts.md) — ⭐ 40065
-- [Bark](./bark.md) — ⭐ 39412
-- [OpenVoice](./openvoice.md) — ⭐ 38429
+- [Bark](./bark.md) — ⭐ 39421
+- [OpenVoice](./openvoice.md) — ⭐ 38492
 - [CLIP (OpenAI)](./clip.md) — ⭐ 34728
-- [Fish Speech](./fish-speech.md) — ⭐ 34126
+- [Fish Speech](./fish-speech.md) — ⭐ 34368
 - [Open-Sora](./open-sora.md) — ⭐ 29984
 
 ### Browse All
@@ -133,7 +133,7 @@ Before selecting a foundation model:
 - [Omnilingual ASR](./omnilingual-asr.md) — Meta's speech recognition family covering more than 1,600 languages, including zero-shot adaptation to languages with few paired examples
 - [Open-Sora](./open-sora.md) — Open-source text/image-to-video generation model and training pipeline from HPC-AI Tech, aiming for an accessible reproduction of Sora-style video synthesis
 - [OpenEmbed](./openembed.md) — UCSC's fully open multimodal embedding family (0.8B to 9B) with 51M curated training pairs and open post-training recipes
-- [OpenPhone](./openphone.md) — HKUDS phone-agent models plus PhoneCLI, which exposes Android and iOS app actions as callable commands for mobile agents
+- [PhoneGo (formerly OpenPhone)](./openphone.md) — HKUDS phone-use agent: the PhoneGo Android app, OpenPhone model/dataset, and PhoneCLI command layer for mobile agents
 - [OpenVoice](./openvoice.md) — An instant voice-cloning model from MIT and MyShell that separates tone color from a base speaker, enabling cross-lingual cloning and style control
 - [Phi-4](./phi-4.md) — Microsoft small language model family optimized for efficient reasoning and local-friendly deployment
 - [Phi Cookbook](./phi-cookbook.md) — Microsoft's Phi course: inference, quantization and fine-tuning recipes for the Phi family across ONNX, MLX, Ollama, NIM and mobile

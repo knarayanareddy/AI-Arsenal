@@ -17,10 +17,10 @@ tags:
   - security
 maturity: production
 cost_model: self-hostable
-github_stars: 33764
+github_stars: 33945
 github_stars_last_30d: 1493
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-26'
 docs_url: https://onyx.app
 demo_url: null
 paper_url: null
@@ -53,9 +53,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (30.7k) and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. License split (MIT core + ee directory) from the repository. Connector count and permission-sync claims from official docs; not independently tested here.
+enrichment_notes: "Refreshed 2026-12-27: onyx-dot-app/onyx verified on GitHub (33,945 stars, last push 2026-12-26); license is split MIT core plus ee directory, so NOASSERTION stays; stars and last_commit updated. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

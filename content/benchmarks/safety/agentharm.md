@@ -24,7 +24,7 @@ protocol:
 leaderboards:
   - name: AgentHarm dataset card (AISI)
     url: https://huggingface.co/datasets/ai-safety-institute/AgentHarm
-    last_checked: '2026-07-08'
+    last_checked: "2026-12-27"
 known_issues:
   - Synthetic tools, not live systems – measures propensity, not real-world exploit success
   - Grading of multi-step harmful completion is harder than single-response grading; grader errors are more consequential
@@ -35,7 +35,7 @@ recommended_usage:
   - Report harm score and the benign-task refusal rate together to catch over-refusal
   - Test whether jailbreaks that work on single prompts persist across multi-step agent execution
   - Treat public-split scores as a floor on risk, not a ceiling
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools:
@@ -45,10 +45,7 @@ related_benchmarks:
   - strongreject
   - tau-bench
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the AgentHarm paper (arXiv:2410.09024) and the UK AISI dataset card; URLs verified 2026-07-08. Runs on the Inspect harness.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: verified UK AISI AgentHarm dataset, arXiv:2410.09024 and Inspect harness reference live; claims unchanged. Source-based check; no hands-on run."
 tags:
   - evaluation
   - agents

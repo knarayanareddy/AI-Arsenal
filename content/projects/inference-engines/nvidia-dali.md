@@ -13,10 +13,10 @@ org_or_maintainer: "NVIDIA"
 tags: [data, pytorch, efficiency]
 maturity: production
 cost_model: open-source
-github_stars: 5809
+github_stars: 5816
 github_stars_last_30d: 42
 trending_score: 18
-last_commit: "2026-12-11"
+last_commit: "2026-12-18"
 docs_url: "https://docs.nvidia.com/deeplearning/dali/user-guide/docs/index.html"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (5767), Apache-2.0 license, last commit 2026-09-28, primary language C++, and all 16 topics were read from the GitHub API. Operator set, nvJPEG decode, executor split, prefetch queues, and the PyTorch adapter come from the official user guide; no pipeline was compiled or benchmarked on GPU here."
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 5,816 stars, Apache-2.0, last push 2026-12-18. Operator set, nvJPEG decode, executor split, prefetch queues and the PyTorch adapter from the official user guide; source-based check; no GPU run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/DALI", "date": "2026-09-28", "description": "5,767 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/NVIDIA/DALI", "date": "2026-09-28", "description": "5,816 stars and last commit 2026-12-18 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -127,4 +127,4 @@ This sits in the inference-engines phase but solves an input-side problem, so it
 - [DALI supported operations reference](https://docs.nvidia.com/deeplearning/dali/user-guide/docs/supported_ops.html)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (5,767 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (5,816 stars, last commit 2026-12-18, license Apache-2.0, verified via GitHub API on 2026-12-27)*

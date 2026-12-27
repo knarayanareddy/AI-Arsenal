@@ -25,7 +25,7 @@ featured: false
 github_stars_last_30d: 182
 trending_score: 30
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: mobileagent
@@ -42,8 +42,8 @@ tags:
   - agents
 maturity: beta
 cost_model: open-source
-github_stars: 9443
-last_commit: '2026-11-03'
+github_stars: 9467
+last_commit: '2026-12-14'
 docs_url: https://github.com/X-PLUG/MobileAgent
 phase: agent-system
 domain:
@@ -66,7 +66,7 @@ avoid_if:
   - You need an off-the-shelf API product with an SLA, because the hosted paths named in the README are Alibaba Bailian and ModelScope demos rather than a service you contract.
   - You need stable Android automation for a production app without human review, because GUI grounding accuracy degrades with unfamiliar layouts.
   - You are pinned to a stack that cannot host a 32B or 235B checkpoint, since the flagship sizes assume datacenter hardware.
-enrichment_notes: Official repository from Alibaba X-PLUG, MIT license, and 2026-07-07 activity were reviewed on 2026-07-12. Results are research-reported and not independently production-verified.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (9,467 stars, MIT, last push 2026-12-14); GUI-Owl family details from README. Results are research-reported and not independently production-verified."
 ---
 
 ## Overview
@@ -112,7 +112,7 @@ Online demos on ModelScope and Alibaba Bailian need no local hardware; the READM
 
 ## Limitations
 
-GUI grounding is inherently fragile: unfamiliar layouts, small hit targets and visual noise all reduce reliability, and the benchmark claims are self-reported by the project. The largest checkpoints assume datacenter GPUs, so the 32B and 235B variants are not a workstation proposition while the small ones give up accuracy. The repository is a research release train from a lab, last updated in mid-2026, so the code and checkpoint pairings move faster than a production deployment can track. And actions executed on a real device need containment, which this project does not provide.
+GUI grounding is inherently fragile: unfamiliar layouts, small hit targets and visual noise all reduce reliability, and the benchmark claims are self-reported by the project. The largest checkpoints assume datacenter GPUs, so the 32B and 235B variants are not a workstation proposition while the small ones give up accuracy. The repository is a research release train from a lab (last push 2026-12-14), so the code and checkpoint pairings move faster than a production deployment can track. And actions executed on a real device need containment, which this project does not provide.
 
 ## Relation to the Arsenal
 

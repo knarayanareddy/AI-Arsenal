@@ -16,7 +16,7 @@ tags:
   - evaluation
 maturity: beta
 cost_model: open-source
-github_stars: 15713
+github_stars: 15951
 github_stars_last_30d: 1889
 trending_score: 55
 last_commit: '2026-12-10'
@@ -57,16 +57,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (13,824), MIT license, and last commit (2026-06-15) verified via the GitHub API on 2026-07-08. Capability claims from the paper/docs; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: repo and MIT licence verified via GitHub; stars 15,951, last push 2026-12-10; docs and arXiv link checked. Capability claims from the paper/docs; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/microsoft/RD-Agent
-    date: '2026-07-08'
-    description: 13,824 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 15,951 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: active
 ---

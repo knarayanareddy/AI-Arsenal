@@ -21,12 +21,9 @@ protocol:
   evaluation_setup: "0-shot. Generate Python function body from docstring + signature. Evaluate with provided unit tests. Report pass@k."
   version: null
 leaderboards:
-  - name: "Papers with Code – HumanEval"
-    url: "https://paperswithcode.com/sota/code-generation-on-humaneval"
-    last_checked: "2026-07-06"
   - name: "EvalPlus Leaderboard"
     url: "https://evalplus.github.io/leaderboard.html"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Only 164 problems – small test set, high variance, easy to overfit"
   - "Original HumanEval has incomplete test coverage – use HumanEval+ (EvalPlus) with 80× more tests for robust scores"
@@ -37,12 +34,13 @@ recommended_usage:
   - "Report pass@1 for cost-realistic comparison; pass@10 for capability ceiling"
   - "Pair with a real-world coding benchmark like SWE-bench for practical signal"
   - "Always state temperature, sampling strategy, and whether HumanEval or HumanEval+ was used"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
-related_benchmarks: []
+related_benchmarks: [mbpp, swe-bench, livecodebench]
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: Papers with Code leaderboard now redirects to HF Trending; replaced with EvalPlus Leaderboard and added related code benchmarks. HF dataset, repo, and arXiv:2107.03374 live. Source-based check; no hands-on run."
 tags: [evaluation, code-gen, benchmark]
 ---
 
@@ -90,7 +88,7 @@ Dataset: https://huggingface.co/datasets/openai/openai_humaneval
 
 ## How to Interpret Scores
 
-- As of **2026-07-06**, check the **Papers with Code HumanEval** leaderboard and **EvalPlus Leaderboard** for current scores – rankings change with new code model releases
+- As of **2026-12-27**, check the **EvalPlus Leaderboard** for current scores – rankings change with new code model releases
 - Above ~85% pass@1 on HumanEval+ indicates strong Python synthesis capability
 - Small absolute differences (<2pp) on n=164 are within noise – use HumanEval+ or aggregate with other coding benchmarks
 - Always note whether HumanEval or HumanEval+ was used – scores are not comparable
@@ -105,7 +103,9 @@ Dataset: https://huggingface.co/datasets/openai/openai_humaneval
 
 ## Related Benchmarks
 
-None yet in the Arsenal for code – see `content/benchmarks/code/` index.
+- [MBPP](./mbpp.md) – entry-level Python function synthesis
+- [LiveCodeBench](./livecodebench.md) – contamination-resistant code generation
+- [SWE-bench](./swe-bench.md) – repository-scale software engineering
 
 ## Relation to the Arsenal
 
@@ -116,5 +116,4 @@ HumanEval is the reference point for functional correctness in code generation a
 - [Dataset – Hugging Face](https://huggingface.co/datasets/openai/openai_humaneval)
 - [EvalPlus – HumanEval+](https://github.com/evalplus/evalplus)
 - [EvalPlus Leaderboard](https://evalplus.github.io/leaderboard.html)
-- [Papers with Code – HumanEval](https://paperswithcode.com/sota/code-generation-on-humaneval)
 - Paper: Chen et al., "Evaluating Large Language Models Trained on Code", arXiv:2107.03374

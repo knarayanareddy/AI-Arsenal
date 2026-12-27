@@ -16,10 +16,10 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 41244
+github_stars: 41357
 github_stars_last_30d: 3964
 trending_score: 55
-last_commit: '2026-12-11'
+last_commit: '2026-12-23'
 docs_url: https://github.com/datalab-to/marker#readme
 demo_url: null
 paper_url: null
@@ -51,9 +51,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Re-verified 2026-10-26: 40,650 stars, 494 open issues, pushed 2026-10-22. Licence corrected — the code is Apache-2.0 (the entry claimed GPL-3.0), weights are modified AI Pubs OpenRAIL-M free below $5M funding/revenue. Formats now include PDF, image, PPTX, DOCX, XLSX, HTML and EPUB; olmocr-bench 76.0% balanced, 83.5% born-digital.'
+enrichment_notes: "Refreshed 2026-12-27: datalab-to/marker verified on GitHub (41,357 stars, last push 2026-12-23); code Apache-2.0, weights OpenRAIL-M; stars, last_commit and footer updated. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-10-26'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -132,4 +132,4 @@ Downstream, it feeds the chunking and indexing layers: `llamaindex` and `langcha
 - [Documentation](https://github.com/datalab-to/marker#readme)
 
 ---
-*Last reviewed: 2026-10-26 by @maintainer; github_stars 40,650 as of 2026-10-26; last commit 2026-10-22; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; github_stars 41,357 as of 2026-12-27; last commit 2026-12-23; both verified via the GitHub API.*

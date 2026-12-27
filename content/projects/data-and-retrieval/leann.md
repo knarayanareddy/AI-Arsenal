@@ -25,7 +25,7 @@ featured: false
 github_stars_last_30d: 904
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: leann
@@ -44,8 +44,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 13870
-last_commit: '2026-12-09'
+github_stars: 13878
+last_commit: '2026-12-26'
 docs_url: https://arxiv.org/abs/2506.08276
 phase: data-and-retrieval
 domain:
@@ -66,10 +66,7 @@ avoid_if:
   - You need deterministic, reproducible embeddings, because on-demand recomputation means the index is a function of the model and the pruning, not a fixed stored artefact.
   - You cannot run a local embedding model, since the whole storage argument depends on recomputing embeddings rather than reading them from disk.
   - You need a production service with an SLA, because the project is research-origin work from a university lab with a Slack community and a public roadmap rather than a support contract.
-enrichment_notes: |-
-  Repository, MIT license, and 2026-07-03 activity verified via the GitHub API on 2026-07-12. MLSys 2026 paper; storage-savings figures are project-reported.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: StarTrail-org/LEANN verified on GitHub (13,878 stars, last push 2026-12-26, MIT); stars and last_commit updated; arXiv link resolves. Source-based check; no hands-on run."
 ---
 
 ## Overview

@@ -21,7 +21,7 @@ docs_url: "https://docs.cohere.com/"
 demo_url: null
 paper_url: null
 paper_id: null
-hf_url: "https://huggingface.co/CohereForAI/c4ai-command-r-plus"
+hf_url: "https://huggingface.co/CohereLabs/c4ai-command-r-plus"
 model_sizes: [104B]
 benchmark_scores: []
 supports_quantization: false
@@ -45,14 +45,14 @@ alternatives: [cohere]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Cohere's own docs (Sept 2025 deprecation notice) confirm command-r/command-r-plus were deprecated for new customers effective Sept 15 2025 and are being phased toward Command A / Command A+; existing users can continue on command-r-plus-08-2024 but it is legacy, not current flagship. Architecture: 104B dense transformer, 128K context, tool-use and RAG-focused post-training per Cohere's model card."
+enrichment_notes: "Refreshed 2026-12-27: HF model card and Cohere deprecations page checked; Command R+ is deprecated for new customers (superseded by Command A / Command A+). HF URL redirects to CohereLabs. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-status: active
+status: deprecated
 ---
 
 ## Overview
@@ -80,7 +80,7 @@ pip install transformers accelerate
 ```python
 from transformers import pipeline
 
-# Command R+ weights are on Hugging Face under CohereForAI (non-commercial license; see Resources).
+# Command R+ weights are on Hugging Face under CohereLabs (non-commercial license; see Resources).
 generate = pipeline("text-generation", model="CohereForAI/c4ai-command-r-plus")
 print(generate("Explain retrieval augmented generation in one sentence.", max_new_tokens=64)[0]["generated_text"])
 ```
@@ -102,6 +102,7 @@ print(generate("Explain retrieval augmented generation in one sentence.", max_ne
 - Adoption risk for Command R+ is mostly operational rather than technical — resource cost at your scale, dependency failure behaviour, and the upgrade path when interfaces move.
 - Nothing in this entry substitutes for running Command R+ against your own data; the specifics that decide adoption — your corpus, your latency budget, your ops capacity — are not represented here.
 - No alternative is catalogued alongside Command R+ here, so the entry cannot tell you what it is better than; treat that absence as a gap in the comparison rather than as a verdict.
+- Deprecated for new Cohere API customers since 2025-09-15; existing users stay on `command-r-plus-08-2024`, and new builds belong on Command A or Command A+.
 
 ## Relation to the Arsenal
 

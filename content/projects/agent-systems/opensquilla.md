@@ -12,10 +12,10 @@ primary_language: Python
 tags: [routing, efficiency, memory]
 maturity: beta
 cost_model: open-source
-github_stars: 7182
+github_stars: 7107
 github_stars_last_30d: 120
 trending_score: 25
-last_commit: "2026-12-12"
+last_commit: "2026-12-20"
 docs_url: "https://opensquilla.ai/"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [crewai, helicone, langchain, langfuse]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (Apache-2.0), last commit, primary language, topics and issue count came from the GitHub API. SquillaRouter behaviour, tool compression, provider list, install commands, gateway defaults and feature table are read from the official README and product guide; routing quality was not measured."
+enrichment_notes: "Refreshed 2026-12-27: repo and README checked; stars 7,107, last push 2026-12-20, latest release v0.5.8 (wheel URL updated). Source-based check; routing quality not measured."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -69,7 +69,7 @@ OpenSquilla competes with LiteLLM and Portkey at the routing and gateway layer, 
 Python 3.12+. The recommended path is the quick terminal install of the release wheel, then onboard and start the gateway:
 
 ```bash
-uv tool install --python 3.12 "opensquilla[recommended] @ https://github.com/TokenRhythm/opensquilla/releases/download/v0.5.5/opensquilla-0.5.5-py3-none-any.whl"
+uv tool install --python 3.12 "opensquilla[recommended] @ https://github.com/TokenRhythm/opensquilla/releases/download/v0.5.8/opensquilla-0.5.8-py3-none-any.whl"
 opensquilla onboard
 opensquilla gateway run
 ```

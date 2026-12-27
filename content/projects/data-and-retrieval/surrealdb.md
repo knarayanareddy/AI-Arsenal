@@ -7,13 +7,13 @@ category: rag
 subcategory: vector-databases
 description: Multi-model database combining graph, document, vector, and time-series for AI agents
 github_url: "https://github.com/surrealdb/surrealdb"
-license: Apache-2.0
+license: BSL-1.1 (Change License Apache-2.0 on 2030-01-01)
 primary_language: Rust
 org_or_maintainer: null
 tags: [rag, retrieval, agents]
 maturity: production
 cost_model: open-source
-github_stars: 33421
+github_stars: 33481
 github_stars_last_30d: 5421
 trending_score: 55
 last_commit: "2026-12-06"
@@ -39,9 +39,9 @@ alternatives: [milvus, lancedb]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: SurrealDB raised a $23M Series A extension (total $44M) in Feb 2026 citing 'strong momentum in real-world usage'; 2.3M downloads and 31K stars reported. Independent named enterprise cases beyond investor-quoted customers (e.g. Later) were limited.
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 33,481 stars, last push 2026-12-06, active. License file is Business Source License 1.1 (not Database Service use), converting to Apache-2.0 on 2030-01-01; frontmatter corrected from Apache-2.0. Source-based check; no hands-on run."
 added_date: "2026-06-14"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

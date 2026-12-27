@@ -28,7 +28,7 @@ alternatives:
   - repomix
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -44,15 +44,15 @@ avoid_when:
   - You want an always-current view of a moving repository, because you generate the digest once and the result goes stale as quickly as the upstream code does.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (15,028), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (16,419 stars, MIT, last push 2026-12-23); gitingest.com hosted site live; README still lists Python 3.8+. Feature claims from official docs; no hands-on run."
 verdict: solid-choice
 verdict_rationale: The lowest-friction repo-to-prompt tool; Repomix is the more controllable sibling for serious use
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/coderamp-labs/gitingest
-    date: '2026-07-08'
-    description: 15,028 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "16,419 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview

@@ -25,7 +25,7 @@ featured: false
 github_stars_last_30d: 108
 trending_score: 24
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: hf-optimum
@@ -43,8 +43,8 @@ tags:
   - fine-tuning
 maturity: production
 cost_model: open-source
-github_stars: 3546
-last_commit: '2026-12-07'
+github_stars: 3557
+last_commit: "2026-12-14"
 docs_url: https://huggingface.co/docs/optimum/
 phase: inference-engine
 domain:
@@ -65,10 +65,7 @@ best_for:
 avoid_if:
   - You are not in the Transformers ecosystem, where using the backend runtimes directly may be simpler
   - You need a full serving stack rather than an optimization/export bridge
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-07 activity verified via the GitHub API on 2026-07-12. A bridge layer; performance comes from the underlying backends.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: huggingface/optimum verified via ungh.cc and GitHub (3,557 stars, last push 2026-12-14, Apache-2.0); docs resolve. Source-based check; no hands-on run."
 ---
 
 ## Overview

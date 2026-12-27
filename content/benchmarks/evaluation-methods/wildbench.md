@@ -23,10 +23,10 @@ protocol:
 leaderboards:
   - name: "WildBench – GitHub"
     url: "https://github.com/allenai/WildBench"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "WildBench Leaderboard (HF)"
     url: "https://huggingface.co/spaces/allenai/WildBench"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Judge-model dependence: WB-Score shifts with the judge; always report the judge model/version"
   - "Task-specific checklists help but are still LLM-graded – residual judge bias (length/style) remains"
@@ -37,13 +37,13 @@ recommended_usage:
   - "Use as a fast, real-user-distribution proxy that correlates with Chatbot Arena Elo (~0.95)"
   - "Report per-category breakdown – aggregate hides task-type weaknesses"
   - "Pair with MT-Bench / Arena-Hard-Auto and human eval for triangulation"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [llm-as-a-judge]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official WildBench repo/leaderboard and the primary paper. Judge-model/version protocol variance and scale (0-1 vs 1-10) notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: checked allenai/WildBench repo, HF leaderboard Space (V2), and arXiv:2406.04770 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags: [evaluation, llm, benchmark]
 ---
 
@@ -120,4 +120,4 @@ Evaluation-methods benchmark – meta-evaluation. Complements evaluation tooling
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

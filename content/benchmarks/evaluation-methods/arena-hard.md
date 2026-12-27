@@ -14,16 +14,16 @@ metrics:
     notes: "Win rate vs the GPT-4-0314 baseline, length-controlled"
 protocol:
   dataset: "Arena-Hard-Auto (LMSYS, 2024)"
-  dataset_url: "https://github.com/lmarena/arena-hard-auto"
+  dataset_url: "https://github.com/Arena-OSS/arena-hard-auto"
   evaluation_setup: "500 difficult queries (filtered from Chatbot Arena logs to be contamination-resistant). Candidate model vs baseline (GPT-4-0314) answers are judged by an LLM judge; report length-controlled win rate. Protocol varies with judge model/version."
   version: null
 leaderboards:
   - name: "Arena-Hard-Auto – GitHub"
-    url: "https://github.com/lmarena/arena-hard-auto"
-    last_checked: "2026-07-06"
+    url: "https://github.com/Arena-OSS/arena-hard-auto"
+    last_checked: "2026-12-27"
   - name: "Arena-Hard-Auto Leaderboard"
-    url: "https://github.com/lmarena/arena-hard-auto#leaderboard"
-    last_checked: "2026-07-06"
+    url: "https://github.com/Arena-OSS/arena-hard-auto#leaderboard"
+    last_checked: "2026-12-27"
 known_issues:
   - "Judge-model dependence: scores shift when the judge (or baseline) changes – always report both"
   - "Query set is fixed and now somewhat dated – contamination-mitigated at release, but aging as models train on 2024-era data"
@@ -34,13 +34,13 @@ recommended_usage:
   - "Use as a fast, automated proxy for Chatbot Arena Elo – not a replacement for human preference"
   - "Re-run on a current query set if evaluating a recently-released model"
   - "Pair with MT-Bench and human preference (Arena) for triangulation"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [llm-as-a-judge]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official Arena-Hard-Auto repo/leaderboard and the primary paper. Judge/baseline protocol variance and set-aging notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo moved from lmarena to Arena-OSS/arena-hard-auto; all URLs updated. Verified #leaderboard anchor, HF viewer Space, and arXiv:2406.11939. Source-based check; no hands-on run."
 tags: [evaluation, llm, benchmark]
 ---
 
@@ -57,7 +57,7 @@ Does not measure: factual correctness directly, safety, or multi-turn tool use; 
 ## Dataset & Protocol
 
 - **Dataset:** Arena-Hard-Auto – 500 challenging queries
-- **Dataset URL:** https://github.com/lmarena/arena-hard-auto
+- **Dataset URL:** https://github.com/Arena-OSS/arena-hard-auto
 - **Evaluation setup:** candidate vs baseline answers judged by LLM; length-controlled win rate vs GPT-4-0314. Judge-dependent.
 - **Version:** –
 
@@ -68,7 +68,7 @@ Does not measure: factual correctness directly, safety, or multi-turn tool use; 
 ## How to Run
 
 ```bash
-git clone https://github.com/lmarena/arena-hard-auto
+git clone https://github.com/Arena-OSS/arena-hard-auto
 cd arena-hard-auto
 # See repo README for gen_answer.py / gen_judgement.py / show_results.py.
 ```
@@ -109,9 +109,9 @@ Evaluation-methods benchmark – meta-evaluation. Complements evaluation tooling
 
 ## Resources
 
-- [GitHub – Arena-Hard-Auto](https://github.com/lmarena/arena-hard-auto)
+- [GitHub – Arena-Hard-Auto](https://github.com/Arena-OSS/arena-hard-auto)
 - Paper: Li et al., "Arena-Hard-Auto: An Automatic Benchmark for LLM Chatbots", arXiv:2406.11939
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

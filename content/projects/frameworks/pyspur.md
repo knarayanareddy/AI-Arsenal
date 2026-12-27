@@ -12,7 +12,7 @@ primary_language: TypeScript
 tags: [agents, tracing, evaluation]
 maturity: beta
 cost_model: freemium
-github_stars: 5810
+github_stars: 5817
 github_stars_last_30d: 14
 trending_score: 16
 last_commit: "2026-06-29"
@@ -21,7 +21,7 @@ demo_url: null
 phase: framework
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [community-driven]
 ecosystem_role:
   - "Replaces terminal-based agent debugging with a graph view of each run plus a test-case set you iterate against."
 best_for:
@@ -38,9 +38,9 @@ alternatives: [braintrust, firecrawl, langfuse, langsmith-platform]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 5796, Apache-2.0, TypeScript, last commit 2026-06-29, topics. From README: four-step workflow, Python node files, pyspur init and serve --sqlite on 6080, human-in-the-loop, JSON Schema editor, RAG pipeline, integrations, traces, evals, 100+ providers, Python 3.11+. Cloud pricing unverified."
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 license, TypeScript/Python stack, and docs verified via GitHub and docs.pyspur.dev; 5,817 stars, last push 2026-06-29 (no push in 6 months). Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

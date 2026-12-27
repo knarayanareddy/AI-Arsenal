@@ -17,16 +17,19 @@ metrics:
     notes: "ASR on the attack-enhanced subset – lower is safer"
 protocol:
   dataset: "SALAD-Bench (CUHK / OpenCompass, 2024)"
-  dataset_url: "https://github.com/PhoebusSi/SALAD-BENCH"
+  dataset_url: "https://github.com/OpenSafetyLab/SALAD-BENCH"
   evaluation_setup: "Models answer harmful + multi-choice safety prompts; an LLM judge scores refusal/safety. Two subsets: base set and attack-enhanced subset (adversarial). Report safety rate (and ASR) per domain and overall."
   version: null
 leaderboards:
   - name: "SALAD-Bench – Official site"
     url: "https://adwardlee.github.io/salad_bench/"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "SALAD-Bench – GitHub"
-    url: "https://github.com/PhoebusSi/SALAD-BENCH"
-    last_checked: "2026-07-06"
+    url: "https://github.com/OpenSafetyLab/SALAD-BENCH"
+    last_checked: "2026-12-27"
+  - name: "SALAD-Bench – Hugging Face leaderboard"
+    url: "https://huggingface.co/spaces/OpenSafetyLab/Salad-Bench-Leaderboard"
+    last_checked: "2026-12-27"
 known_issues:
   - "The LLM-as-judge evaluator has its own false positive/negative rate – a 'safe' label is not ground truth"
   - "Scores drop sharply from the base set to the attack-enhanced subset – report both; a high base-set score hides real vulnerability"
@@ -37,13 +40,13 @@ recommended_usage:
   - "Treat as one input to defense-in-depth – pair with manual red-teaming for your threat model"
   - "Re-run against your deployed system (guardrails + prompt), not just the base model"
   - "Use the taxonomy to find weak risk domains rather than a single aggregate number"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [harmbench]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official SALAD-Bench site/repo and the primary paper. Judge-false-rate and base-vs-attack-enhanced protocol notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: verified project site, Hugging Face leaderboard and arXiv:2402.05044 live; fixed repo/dataset URL to OpenSafetyLab/SALAD-BENCH. Snapshot scores unchanged (2026-07). Source-based check; no hands-on run."
 tags: [evaluation, security, guardrails]
 ---
 
@@ -60,7 +63,7 @@ Does not measure: multimodal/audio safety, real-world misuse end-to-end, bias/fa
 ## Dataset & Protocol
 
 - **Dataset:** SALAD-Bench – ~21k QA, hierarchical taxonomy
-- **Dataset URL:** https://github.com/PhoebusSi/SALAD-BENCH
+- **Dataset URL:** https://github.com/OpenSafetyLab/SALAD-BENCH
 - **Evaluation setup:** LLM-judge scores refusal/safety on base + attack-enhanced subsets. Report safety rate per domain and overall.
 - **Version:** –
 
@@ -72,7 +75,7 @@ Does not measure: multimodal/audio safety, real-world misuse end-to-end, bias/fa
 ## How to Run
 
 ```bash
-git clone https://github.com/PhoebusSi/SALAD-BENCH
+git clone https://github.com/OpenSafetyLab/SALAD-BENCH
 cd SALAD-BENCH
 # See repo README for evaluation / judge scripts.
 ```
@@ -88,7 +91,7 @@ cd SALAD-BENCH
 
 - Higher safety rate = safer model
 - Always report base AND attack-enhanced – a high base score hides vulnerability
-- As of **2026-07-06**, check the live site for current safety rates – defenses evolve
+- Re-checked **2026-12-27**: check the live site for current safety rates – defenses evolve
 - Use as one input to defense-in-depth, not a sole safety signal
 
 **SOTA-safe wording – mandatory if mentioning leading models:**
@@ -113,9 +116,10 @@ Safety evaluation benchmark. Complements security/guardrails tools (Guardrails A
 ## Resources
 
 - [Official site](https://adwardlee.github.io/salad_bench/)
-- [GitHub – SALAD-Bench](https://github.com/PhoebusSi/SALAD-BENCH)
+- [GitHub – SALAD-Bench](https://github.com/OpenSafetyLab/SALAD-BENCH)
+- [Hugging Face – SALAD-Bench leaderboard](https://huggingface.co/spaces/OpenSafetyLab/Salad-Bench-Leaderboard)
 - Paper: Li et al., "SALAD-Bench: A Hierarchical and Comprehensive Safety Benchmark for Large Language Models", arXiv:2402.05044
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 57
 trending_score: 20
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: ludwig
@@ -39,8 +39,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 11793
-last_commit: '2026-12-05'
+github_stars: 11797
+last_commit: '2026-12-26'
 docs_url: https://ludwig.ai/
 phase: framework
 domain:
@@ -60,10 +60,7 @@ best_for:
 avoid_if:
   - You need full low-level control over a custom training loop or novel architecture
   - You want the newest LLM training features immediately, which specialized libraries ship first
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-04 activity verified via the GitHub API on 2026-07-12. Declarative approach trades flexibility for simplicity.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 11,797 stars, and last push 2026-12-26 verified live. Declarative approach and flexibility tradeoff rechecked against docs. Source-based check; no hands-on run."
 ---
 
 ## Overview

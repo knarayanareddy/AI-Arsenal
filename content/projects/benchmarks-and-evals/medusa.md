@@ -12,7 +12,7 @@ primary_language: Python
 tags: [security, community-favorite]
 maturity: beta
 cost_model: open-source
-github_stars: 1031
+github_stars: 1037
 github_stars_last_30d: 38
 trending_score: 18
 last_commit: "2026-08-10"
@@ -21,7 +21,7 @@ demo_url: null
 phase: benchmark-and-eval
 domain: [general-purpose]
 relation_to_stack: [build-on-top]
-health_signals: [actively-maintained]
+health_signals: [community-driven]
 ecosystem_role:
   - "Detects the AI-specific compromise paths that traditional SAST rule sets were never written to look for."
 best_for:
@@ -41,9 +41,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 993, AGPL-3.0, Python, last commit 2026-08-10, topics, homepage. From README: 40,000+ patterns, scan --git, secrets scan with 21 issuer types and y/n/s/a/q purge, 200 CVE detections, 28+ editor config types, v2026.7 features, content-hash cache, SARIF output. Precision unmeasured."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 1,037, last push 2026-08-10, AGPL-3.0, Python); site and PyPI resolve. No push in 30 days, so actively-maintained was replaced with community-driven. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

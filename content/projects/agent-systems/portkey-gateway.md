@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 410
 trending_score: 48
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: portkey-gateway
@@ -38,7 +38,7 @@ tags:
   - guardrails
 maturity: beta
 cost_model: freemium
-github_stars: 13508
+github_stars: 13571
 last_commit: '2026-11-20'
 docs_url: https://portkey.ai/docs
 phase: agent-system
@@ -61,9 +61,7 @@ avoid_if:
   - You want an open-source license for a commercial product without conditions, because the repository is MIT but the hosted gateway and enterprise features are separately commercial.
   - You are serving a single provider on a single workload where a direct SDK call would do, because a gateway is a hop and a dependency you now have to operate.
 enrichment_notes: |-
-  Repository, MIT license, and 2026-05-25 activity verified via the GitHub API on 2026-07-12. Adds a hop in the request path; account for its latency and availability.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+  Refreshed 2026-12-27: repo, MIT licence and docs links checked via GitHub; stars 13,571, last push 2026-11-20. Source-based check; no hands-on gateway run.
 ---
 
 ## Overview

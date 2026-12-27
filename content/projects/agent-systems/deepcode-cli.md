@@ -15,7 +15,7 @@ cost_model: open-source
 github_stars: 2190
 github_stars_last_30d: 0
 trending_score: 15
-last_commit: "2026-12-10"
+last_commit: "2026-12-15"
 docs_url: "https://github.com/lessweb/deepcode-cli#readme"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [dao-code, codewhale, langchain, cline]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics and issue count came from the GitHub API. Install command, settings keys, slash-command table, skill directory precedence and the tuning rationale are read from the official README; the third-party benchmark was not rerun."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 2,190 stars, last push 2026-12-15, MIT, TypeScript. Install command, settings keys, slash commands and skill-directory precedence unchanged in README; benchmark not rerun. Source-based check."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

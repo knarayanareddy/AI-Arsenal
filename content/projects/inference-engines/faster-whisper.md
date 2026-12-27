@@ -16,10 +16,10 @@ tags:
   - quantization
 maturity: production
 cost_model: open-source
-github_stars: 27462
+github_stars: 27848
 github_stars_last_30d: 3348
 trending_score: 55
-last_commit: '2026-11-25'
+last_commit: "2026-12-21"
 docs_url: https://github.com/SYSTRAN/faster-whisper#readme
 demo_url: null
 paper_url: null
@@ -50,16 +50,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (24.1k), MIT, and last push (2025-11-19) verified via the GitHub API on 2026-07-08 — release cadence is slower than app-layer projects, consistent with a mature runtime. The ~4x speed and quantization figures are the project's own benchmarks against openai/whisper, widely corroborated by community reports but not re-measured here.
+enrichment_notes: "Refreshed 2026-12-27: SYSTRAN/faster-whisper verified via ungh.cc and GitHub (27,848 stars, last push 2026-12-21, MIT); stale cadence bullet updated. Speed claims not re-measured. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/SYSTRAN/faster-whisper
     date: '2026-07-08'
-    description: 24.1k stars, MIT, backbone of the Whisper deployment ecosystem
+    description: 27,848 stars, MIT, backbone of the Whisper deployment ecosystem
 featured: false
 status: active
 ---
@@ -104,7 +104,7 @@ for s in segments:
 ## Limitations
 
 - Inherits Whisper's architectural limits: 30-second windowing, hallucination on silence/noise (mitigated but not solved by VAD), and no native diarization or precise word timing
-- Slower release cadence (last push 2025-11) — fine for a mature runtime, but new Whisper-family variants can take time to land
+- Release cadence is steady (last push 2026-12-21), though new Whisper-family variants can still take time to land
 
 ## Relation to the Arsenal
 

@@ -13,7 +13,7 @@ org_or_maintainer: "stanford-futuredata"
 tags: [retrieval, rag, embeddings]
 maturity: production
 cost_model: open-source
-github_stars: 3967
+github_stars: 3972
 github_stars_last_30d: 26
 trending_score: 17
 last_commit: "2025-10-14"
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (3941), MIT license, last commit 2025-10-14, and primary language Python were read from the GitHub API; the topics array is empty upstream and no homepage is declared. MaxSim scoring, per-token normalization asymmetry, PLAID two-bit residual quantization, and the ColBERTv2 checkpoint come from the official README and papers; no index was built and no retrieval was run here."
+enrichment_notes: "Refreshed 2026-12-27: repo stanford-futuredata/ColBERT verified (3,972 stars, last push 2025-10-14, MIT); README claims and links checked. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/stanford-futuredata/ColBERT", "date": "2026-09-28", "description": "3,941 stars and last commit 2025-10-14 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/stanford-futuredata/ColBERT", "date": "2026-12-27", "description": "3,972 stars and last commit 2025-10-14 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -129,4 +129,4 @@ This is a foundation-model phase entry in the RAG subcategory, and it is the ret
 - [PLAID index paper, SIGIR 2022](https://arxiv.org/abs/2105.09798)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (3,941 stars, last commit 2025-10-14, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (3,972 stars, last commit 2025-10-14, license MIT, verified via GitHub API on 2026-12-27)*

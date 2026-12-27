@@ -6,17 +6,17 @@ artifact_type: library
 category: agents
 subcategory: autonomous
 description: "Rust terminal agent that reads a repo, edits files and runs commands on hosted or local models, with fleet mode for multi-agent work"
-github_url: "https://github.com/Hmbown/Codewhale"
+github_url: "https://github.com/codewhale-hq/Codewhale"
 license: MIT
 primary_language: Rust
 tags: [code-gen, inference, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 41246
+github_stars: 41313
 github_stars_last_30d: 209
 trending_score: 32
-last_commit: "2026-12-12"
-docs_url: "https://github.com/Hmbown/Codewhale/blob/main/docs/README.md"
+last_commit: "2026-12-26"
+docs_url: "https://github.com/codewhale-hq/Codewhale/blob/main/docs/README.md"
 demo_url: null
 phase: agent-system
 domain: [general-purpose]
@@ -38,9 +38,9 @@ alternatives: [crewai, deepseek-reasonix, langgraph, ollama]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics and issue count came from the GitHub API. Install commands, permission modes, runtime architecture, provider options and packaging channels are read from the official README and docs; no agent run was performed here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified; 41,313 stars, last push 2026-12-26, MIT, Rust. Repository moved from Hmbown/Codewhale to codewhale-hq/Codewhale (old URL redirects); github_url and links updated. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -98,6 +98,6 @@ This is a terminal-first coding agent in content/projects/agent-systems, and it 
 
 ## Resources
 
-- [GitHub — Hmbown/Codewhale](https://github.com/Hmbown/Codewhale)
-- [Install and PATH help — docs/INSTALL.md](https://github.com/Hmbown/Codewhale/blob/main/docs/INSTALL.md)
-- [crates.io — codewhale-cli](https://github.com/Hmbown/Codewhale)
+- [GitHub — codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale)
+- [Install and PATH help — docs/INSTALL.md](https://github.com/codewhale-hq/Codewhale/blob/main/docs/INSTALL.md)
+- [crates.io — codewhale-cli](https://github.com/codewhale-hq/Codewhale)

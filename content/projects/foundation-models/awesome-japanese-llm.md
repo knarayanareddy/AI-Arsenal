@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [community-favorite, research, security]
 maturity: beta
 cost_model: open-source
-github_stars: 1451
+github_stars: 1456
 github_stars_last_30d: 18
 trending_score: 16
-last_commit: "2026-12-12"
+last_commit: "2026-12-21"
 docs_url: "https://llm-jp.github.io/awesome-japanese-llm"
 demo_url: null
 phase: foundation-model
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "GitHub API verified stars, license, primary language, topics, last commit, homepage and issue count. Table contents, the licence warning and the site URL are read from the README; individual model licences and the accuracy of every row were not independently checked."
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 1,456 stars, last push 2026-12-21, Apache-2.0, active; rendered site returns 200. Table contents and licence warning re-read from README; individual model licences not independently checked. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

@@ -13,11 +13,11 @@ org_or_maintainer: null
 tags: [tool-use, data, agents, local]
 maturity: production
 cost_model: usage-based
-github_stars: 26305
+github_stars: 26423
 github_stars_last_30d: 866
 trending_score: 55
-last_commit: "2026-12-12"
-docs_url: "https://stagehand.dev"
+last_commit: "2026-12-24"
+docs_url: "https://docs.stagehand.dev"
 demo_url: null
 paper_url: null
 paper_id: null
@@ -35,9 +35,9 @@ alternatives: [playwright, firecrawl]
 integrates_with: [browserbase]
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Architecture (CDP-native as of v3, removing the prior Playwright dependency for a 44% performance improvement on complex DOM interactions; act()/extract()/observe()/agent() primitives; multi-provider LLM support) is sourced from Browserbase's own deepwiki documentation and corroborated by independent third-party comparison coverage (scrapfly.io), not just marketing copy.
+enrichment_notes: "Refreshed 2026-12-27: repo and docs checked via GitHub; stars 26,423, last push 2026-12-24, MIT licence. README now documents TypeScript, Python and Go SDKs on v4 (CDP-native, local runs need Chrome); install command updated."
 added_date: "2026-06-14"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -48,7 +48,7 @@ status: active
 
 ## Overview
 
-Stagehand is a browser automation SDK built by Browserbase around three verbs. observe() takes a natural-language description and returns real selectors for the matching elements, which is what lets you keep secrets out of the prompt: you fill a password field with page.locator(...).fill(process.env.APP_PASSWORD) and the credential never becomes a token. act() performs an interaction and re-resolves its target at execution time, so a layout change degrades to a re-plan rather than a crash. extract() takes an instruction plus a Zod or Pydantic schema and returns validated data. The browser handle is yours - a local Chromium launched with a persistent userDataDir, or a hosted browser - and the README shows both TypeScript and Python entry points.
+Stagehand is a browser automation SDK built by Browserbase around three verbs. observe() takes a natural-language description and returns real selectors for the matching elements, which is what lets you keep secrets out of the prompt: you fill a password field with page.locator(...).fill(process.env.APP_PASSWORD) and the credential never becomes a token. act() performs an interaction and re-resolves its target at execution time, so a layout change degrades to a re-plan rather than a crash. extract() takes an instruction plus a Zod or Pydantic schema and returns validated data. The browser handle is yours - a local Chrome launched with a persistent userDataDir, or a hosted browser - and the README documents TypeScript, Python and Go SDKs.
 
 ## Why it's in the Arsenal
 
@@ -56,7 +56,7 @@ The recurring decision in browser automation is where the model meets the page. 
 
 ## Architecture
 
-The SDK sits on top of a Playwright-compatible browser handle, which is why localBrowser.launch with a userDataDir is enough to get a persistent profile and cookies survive across runs. Stagehand.create attaches a model - the README example uses an openai/gpt-5.4-mini-style identifier with an API key - and each verb issues a request that returns structured data rather than prose. observe() returns selector strings, which you hand straight to page.locator. act() resolves and performs in one step, which is where the self-healing behaviour comes from, because the resolution happens against the current DOM rather than against a cached plan. extract() combines a read of the page with schema validation, so downstream code gets typed fields and a shape failure is a validation error rather than a parsing bug.
+The SDK drives a local Chrome browser through a CDP-native handle (since v3, with no Playwright dependency), which is why localBrowser.launch with a userDataDir is enough to get a persistent profile and cookies survive across runs. Stagehand.create attaches a model - the README example uses an openai/gpt-5.4-mini-style identifier with an API key - and each verb issues a request that returns structured data rather than prose. observe() returns selector strings, which you hand straight to page.locator. act() resolves and performs in one step, which is where the self-healing behaviour comes from, because the resolution happens against the current DOM rather than against a cached plan. extract() combines a read of the page with schema validation, so downstream code gets typed fields and a shape failure is a validation error rather than a parsing bug.
 
 ## Ecosystem Position
 
@@ -67,9 +67,10 @@ Stagehand competes with Playwright and Puppeteer, which are deterministic driver
 Install the package and the browser it drives, then resolve a target before acting on it:
 
 ```bash
-npm install @browserbasehq/stagehand zod
-npx playwright install chromium
+npm install @browserbasehq/stagehand 'zod@~4.4.3'
 ```
+
+Local runs need Chrome installed. Python (`pip install stagehand`) and Go (`go get github.com/browserbase/stagehand/packages/sdk-go/v4@v4.0.0`) SDKs are also published.
 
 The README's opening example launches localBrowser with a userDataDir of ./browser-data, calls Stagehand.create with a model name and API key, then uses observe, act and extract against the live page.
 
@@ -97,5 +98,5 @@ This is an agent-systems phase entry and the closest thing in the folder to an e
 ## Resources
 
 - [GitHub - browserbase/stagehand](https://github.com/browserbase/stagehand)
-- [Docs - stagehand.dev](https://stagehand.dev)
+- [Docs - docs.stagehand.dev](https://docs.stagehand.dev)
 - [Quickstart and TypeScript/Python examples in the README](https://github.com/browserbase/stagehand#readme)

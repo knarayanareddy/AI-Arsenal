@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 21
 trending_score: 17
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: upsonic
@@ -40,7 +40,7 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 7976
+github_stars: 7983
 last_commit: '2026-06-18'
 docs_url: https://docs.upsonic.ai
 phase: agent-system
@@ -63,9 +63,7 @@ avoid_if:
   - You want unconstrained agent execution across your machine, because the workspace restriction is a deliberate default you would have to work around.
   - You need typed, schema-validated model output as the primary contract, because the API here is task-and-tool oriented rather than typed end to end.
 enrichment_notes: |-
-  Repository, MIT license, and 2026-06-18 activity verified via the GitHub API on 2026-07-12. Reliability features help but do not guarantee correctness.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+  Refreshed 2026-12-27: repo, MIT licence and docs links checked via GitHub; stars 7,983, last push 2026-06-18. Source-based check; reliability features do not guarantee correctness and no hands-on run was performed.
 ---
 
 ## Overview

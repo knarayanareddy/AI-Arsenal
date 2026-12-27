@@ -13,10 +13,10 @@ org_or_maintainer: "catboost"
 tags: [evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 9240
+github_stars: 9273
 github_stars_last_30d: 121
 trending_score: 25
-last_commit: "2026-12-11"
+last_commit: "2026-12-26"
 docs_url: "https://catboost.ai"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [lightgbm-org-lightgbm, h2oai-h2o-3]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (9119), Apache-2.0 license, last commit 2026-09-28, C++ as primary language and the topic list were API-verified. Symmetric oblivious trees, ordered target statistics, MaxCatToOnehot, max_ctr_complexity, and the objective set come from the official docs; performance and memory caveats reflect documented behaviour and engineering judgement, not measurements run here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (9,273 stars, last push 2026-12-26, Apache-2.0, C++); docs resolve. Feature and CTR claims from official docs; no benchmark run. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/catboost/catboost", "date": "2026-09-28", "description": "9,119 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -121,4 +121,4 @@ This is the categorical-first tabular learner in content/projects/frameworks and
 - [CatBoost categorical features handling guide](https://catboost.ai/docs/en/features/categorical-features)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (9,119 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (9,273 stars, last commit 2026-12-26, license Apache-2.0, verified via GitHub on 2026-12-27)*

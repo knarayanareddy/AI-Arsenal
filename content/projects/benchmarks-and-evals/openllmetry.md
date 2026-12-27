@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [observability, tracing, monitoring, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 7572
+github_stars: 7603
 github_stars_last_30d: 66
 trending_score: 20
-last_commit: "2026-12-10"
+last_commit: "2026-12-27"
 docs_url: "https://www.traceloop.com/docs/openllmetry"
 demo_url: null
 paper_url: null
@@ -46,9 +46,9 @@ alternatives: [langfuse, langsmith-platform, phoenix, helicone]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Backed by Traceloop (a named company with a commercial hosted product built on the same open-source instrumentation), giving credible org-backing signal distinct from a purely community project.
+enrichment_notes: "Refreshed 2026-12-27: GitHub API (stars 7,603, 520 open issues, Apache-2.0, last push 2026-12-27); docs resolve. OpenTelemetry instrumentation-only positioning and Traceloop backing unchanged. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -93,13 +93,13 @@ Read OpenLLMetry beside the entries it overlaps in this phase rather than alone:
 - Package-per-provider design means you install only the instrumentor for the libraries you actually call — `opentelemetry-instrumentation-openai`, `-anthropic`, `-langchain`, `-vectorstore` — rather than a monolith that patches everything.
 - It emits OpenTelemetry spans following the GenAI semantic conventions, so LLM calls sit in the same trace as your HTTP and database spans instead of in a parallel silo.
 - The wrapper SDK (`traceloop-sdk`) is thin enough to be removable — it configures exporters and adds workflow decorators, and dropping back to raw OTel is not a rewrite.
-- Apache-2.0, 7,506 stars, and active development with a push in October 2026; the instrumentation packages track upstream SDK releases closely, which is the maintenance work that matters.
+- Apache-2.0, 7,603 stars, and active development with a push on 2026-12-27; the instrumentation packages track upstream SDK releases closely, which is the maintenance work that matters.
 - Zero-cost adoption for a team that already runs an OTel collector: the change is a package install and a provider registration, not a new vendor.
 ## Limitations
 
 - **It is not an observability platform.** There is no UI, no dataset, no evaluator and no prompt registry in this repository — you get spans and you own the backend, which is either the point or a disappointment depending on what you expected.
 - **The vendor's own product is a separate thing.** Traceloop's hosted platform is the commercial surface, so "add the platform later" is a purchase, and the open-source path stays a library.
-- **809 open issues against 7,506 stars.** A large fraction are integration-specific breakages after an upstream SDK release, and the volume tells you how much of the maintenance is version-chasing.
+- **520 open issues against 7,603 stars.** A large fraction are integration-specific breakages after an upstream SDK release, and the volume tells you how much of the maintenance is version-chasing.
 - **Semantic conventions are still moving.** Attribute names for GenAI spans have changed during the standard's development; a dashboard or alert built on attribute names needs re-checking across upgrades.
 - **Auto-instrumentation has a coverage ceiling.** It captures calls that go through instrumented libraries; bespoke HTTP calls to a provider, hand-rolled streaming, or a framework without an instrumentor are invisible until you add manual spans.
 - **Patching at import time is order-sensitive.** An instrumentor registered after the library has already been imported can silently capture nothing, and the symptom is an empty dashboard rather than an error.

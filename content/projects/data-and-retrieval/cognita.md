@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 0
 trending_score: 15
 added_date: '2026-07-12'
-last_reviewed: '2026-10-24'
+last_reviewed: "2026-12-27"
 added_by: maintainer
 status: archived
 id: cognita
@@ -41,7 +41,7 @@ tags:
 maturity: experimental
 cost_model: open-source
 github_stars: 4409
-last_commit: '2026-11-17'
+last_commit: "2026-11-17"
 docs_url: https://github.com/truefoundry/cognita#readme
 phase: data-and-retrieval
 domain:
@@ -50,7 +50,6 @@ relation_to_stack:
   - build-on-top
   - deploy-as-is
 health_signals:
-  - actively-maintained
   - org-backed
 ecosystem_role:
   - A structured RAG framework that turns notebook-style pipelines into modular, deployable, API-driven services.
@@ -62,10 +61,7 @@ avoid_if:
   - You need a maintained product, because the README opens with a notice that the project is no longer actively maintained.
   - You want new features or bug fixes, because the repository is archived and the GitHub API confirms the archived flag.
   - You are starting a new production retrieval system, because adopting an unmaintained platform's structure means you own every future dependency upgrade yourself.
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-03-13 activity verified via the GitHub API on 2026-10-24. Production framing; expect to operate backing services.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo confirmed archived (public archive); 4,409 stars, last commit 2026-11-17, Apache-2.0. Unmaintained notice still in README. Source-based check; no hands-on run."
 ---
 
 ## Overview

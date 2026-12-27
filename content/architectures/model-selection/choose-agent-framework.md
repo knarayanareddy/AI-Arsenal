@@ -89,7 +89,7 @@ decision_tree: |
       Provider -->|"Coding-environment agent"| OpenHands["Use OpenHands"]
 
 confidence: "evolving"
-tradeoffs_as_of: "2026-07-06"
+tradeoffs_as_of: "2026-12-27"
 
 approach_implementations:
   - approach_name: "Explicit State Graph (LangGraph)"
@@ -127,13 +127,13 @@ related_decisions:
   - choose-deployment-target
 
 common_mistakes:
-  - "Choosing AutoGen for new work: AutoGen is Microsoft's legacy multi-agent framework, and Microsoft Agent Framework is its named successor — existing AutoGen users should have an explicit migration plan, and new projects should default to Microsoft Agent Framework unless there is a specific reason to use the legacy framework."
+  - "Choosing AutoGen for new work: AutoGen is Microsoft's legacy multi-agent framework (its GitHub repository is archived as of 2026-12-27), and Microsoft Agent Framework is its named successor — existing AutoGen users should have an explicit migration plan, and new projects should default to Microsoft Agent Framework unless there is a specific reason to use the legacy framework."
   - "Reaching for a full graph framework (LangGraph) for a single-prompt or single-tool-loop agent, importing state-modeling overhead that a simpler abstraction would have avoided entirely."
   - "Using a low-level API within a framework that the framework's own maintainers have deprecated in favor of a higher-level replacement: LangGraph's prebuilt.create_react_agent, for example, is deprecated as of LangGraph 1.0 in favor of langchain.agents.create_agent — check current deprecation notices for whichever framework you choose before building on an API path the maintainers are actively moving away from."
   - "Committing to a provider-native SDK without confirming your workflow's specific control-flow needs (retries, human-in-the-loop, checkpointing) are actually supported at the maturity level you need — provider-native SDKs vary significantly in how much of this they've built out at any given time."
 
 added_date: "2026-06-13"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 enrichment_status: "reviewed"
@@ -166,11 +166,11 @@ The decision tree in this entry's frontmatter encodes the full branching logic; 
 
 ## Approach Deep-Dives
 
-**Explicit state graphs (LangGraph)** treat state, branching, and interruption as first-class modeling concerns, at the cost of more upfront design work than a simpler abstraction — this is a deliberate tradeoff, appropriate once a workflow genuinely has multiple distinct stages or needs production-durable checkpointing, and overkill for a single-loop agent. **Role-based frameworks (CrewAI, MetaGPT patterns)** fit naturally when a problem decomposes into distinct responsibilities, and reduce boilerplate for that specific shape of problem, but become more awkward than a graph framework once you need fine-grained control that doesn't map onto the role metaphor. **Provider-native SDKs** are the correct default once you're already committed to that provider's ecosystem — they are not a fallback for teams who couldn't decide, but the pragmatic choice for teams optimizing for tight integration and vendor support within an existing commitment. This entry's own catalog explicitly tracks one framework transition worth naming directly: AutoGen is Microsoft's legacy multi-agent framework, and Microsoft Agent Framework is its stated successor — this is not a hypothetical future migration, it is a currently active one.
+**Explicit state graphs (LangGraph)** treat state, branching, and interruption as first-class modeling concerns, at the cost of more upfront design work than a simpler abstraction — this is a deliberate tradeoff, appropriate once a workflow genuinely has multiple distinct stages or needs production-durable checkpointing, and overkill for a single-loop agent. **Role-based frameworks (CrewAI, MetaGPT patterns)** fit naturally when a problem decomposes into distinct responsibilities, and reduce boilerplate for that specific shape of problem, but become more awkward than a graph framework once you need fine-grained control that doesn't map onto the role metaphor. **Provider-native SDKs** are the correct default once you're already committed to that provider's ecosystem — they are not a fallback for teams who couldn't decide, but the pragmatic choice for teams optimizing for tight integration and vendor support within an existing commitment. This entry's own catalog explicitly tracks one framework transition worth naming directly: AutoGen is Microsoft's legacy multi-agent framework (repository archived), and Microsoft Agent Framework is its stated successor — this is not a hypothetical future migration, it is a currently active one.
 
 ## Common Mistakes
 
-- **Choosing AutoGen for new work.** It is legacy; Microsoft Agent Framework is the named successor, and new projects should default there absent a specific reason not to.
+- **Choosing AutoGen for new work.** It is legacy and its repository is archived (checked 2026-12-27); Microsoft Agent Framework is the named successor, and new projects should default there absent a specific reason not to.
 - **Reaching for LangGraph for a single-prompt or single-tool-loop agent.** This imports state-modeling overhead a simpler abstraction would have avoided.
 - **Building on a framework API the maintainers have already deprecated**, such as LangGraph's `prebuilt.create_react_agent` in favor of `langchain.agents.create_agent` as of LangGraph 1.0 — check current deprecation notices before building on a path the framework is actively moving away from.
 - **Committing to a provider-native SDK without confirming it supports your specific control-flow needs** (retries, human-in-the-loop, checkpointing) at the maturity level required — these vary significantly across provider SDKs at any given time.
@@ -193,4 +193,4 @@ This decision is downstream of [Choosing a Model](./choose-llm.md), since provid
 - [Dify](../../projects/frameworks/dify.md)
 
 ---
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

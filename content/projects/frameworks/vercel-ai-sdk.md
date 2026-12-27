@@ -13,10 +13,10 @@ org_or_maintainer: "Vercel"
 tags: [agents, structured-output, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 28524
+github_stars: 28739
 github_stars_last_30d: 1018
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://ai-sdk.dev/docs/introduction"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [langchain, mastra, openai-agents-sdk, tanstack-ai]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: 27,506 stars, 1,480 open issues, last push 2026-10-25, TypeScript. README confirms Node 22+, `npm install ai`, Vercel AI Gateway as the default provider path, `Output.object` with Zod, `ToolLoopAgent`, `createAgentUIStreamResponse`, `@ai-sdk/react` useChat, and `npx skills add vercel/ai` for coding agents."
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 LICENSE file, docs, and activity verified via GitHub; 28,739 stars, last push 2026-12-27. ToolLoopAgent, Output.object and UI stream claims remain from official docs. Source-based check; no hands-on run."
 added_date: "2026-07-08"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

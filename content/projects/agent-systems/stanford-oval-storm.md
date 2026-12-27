@@ -13,7 +13,7 @@ org_or_maintainer: "stanford-oval"
 tags: [retrieval, rag, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 32049
+github_stars: 32097
 github_stars_last_30d: 534
 trending_score: 55
 last_commit: "2025-09-30"
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 31515 stars, MIT license, Python primary language, last commit 2025-09-30 (activity has slowed), 9 GitHub topics including agentic-rag, deep-research, naacl. Four-stage structure, perspective-conditioned question generation, and citation behavior are from the README and the published paper; the pipeline was not executed in this session."
+enrichment_notes: "Refreshed 2026-12-27: repo verified via GitHub; stars 32,097, MIT, last push 2025-09-30 (upstream dormant for over a year). README and paper claims unchanged; pipeline not executed."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/stanford-oval/storm", "date": "2026-09-28", "description": "31,515 stars and last commit 2025-09-30 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/stanford-oval/storm",     "date": "2026-12-27", "description": "32,097 stars and last commit 2025-09-30 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -96,7 +96,7 @@ The run writes a full article with citations and keeps the intermediate outline 
 
 ## Limitations
 
-It is research reference code, not a service: dependencies move with upstream projects, there is no stability or support commitment, and hardening it for production is on you. Cost and latency are high, because the pipeline issues many retrieval and model calls per section and the question stage multiplies across perspectives, so a full article is an order of magnitude more expensive than a single completion. Output quality tracks the retrieval corpus, and on a topic where the web has little or the pages are paywalled, the citations degrade to whatever the summarizer could salvage. The pipeline is a fixed linear sequence with no revision loop, so a bad section is not revisited, and the language model client is written against a hosted API, which means adapting it to a local model means writing a client and re-tuning prompts. It also assumes English-language Wikipedia as the topic-derivation source, which limits it for other subject areas.
+It is research reference code, not a service: dependencies move with upstream projects, there is no stability or support commitment, and hardening it for production is on you. The upstream repository has not been pushed since 2025-09-30, so treat it as a frozen reference implementation rather than a maintained dependency. Cost and latency are high, because the pipeline issues many retrieval and model calls per section and the question stage multiplies across perspectives, so a full article is an order of magnitude more expensive than a single completion. Output quality tracks the retrieval corpus, and on a topic where the web has little or the pages are paywalled, the citations degrade to whatever the summarizer could salvage. The pipeline is a fixed linear sequence with no revision loop, so a bad section is not revisited, and the language model client is written against a hosted API, which means adapting it to a local model means writing a client and re-tuning prompts. It also assumes English-language Wikipedia as the topic-derivation source, which limits it for other subject areas.
 
 ## Relation to the Arsenal
 
@@ -109,4 +109,4 @@ The academic reference for the deep-research entry in this batch, and the cleare
 - [Live demo at storm.genie.stanford.edu](https://storm.genie.stanford.edu)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (31,515 stars, last commit 2025-09-30, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (32,097 stars, last commit 2025-09-30, license MIT, verified via GitHub API on 2026-12-27)*

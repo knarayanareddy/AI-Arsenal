@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [retrieval, cloud, data, rag]
 maturity: production
 cost_model: usage-based
-github_stars: 457
+github_stars: 458
 github_stars_last_30d: 5
 trending_score: 14
-last_commit: "2026-12-11"
+last_commit: "2026-12-18"
 docs_url: "https://docs.pinecone.io"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [lancedb, milvus, qdrant, zvec]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Pinecone was one of the earliest and most widely-cited managed vector databases in the initial RAG wave (2023-2024) and remains frequently referenced in production RAG architecture discussions, though as a closed-source product its internal architecture is less independently verifiable than the open-source alternatives in this catalog.
+enrichment_notes: "Refreshed 2026-12-27: pinecone-io/python-sdk verified on GitHub (458 stars, last push 2026-12-18, Apache-2.0); stars and last_commit updated. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

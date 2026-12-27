@@ -16,10 +16,10 @@ tags:
   - retrieval
 maturity: production
 cost_model: open-source
-github_stars: 3538
+github_stars: 3555
 github_stars_last_30d: 194
 trending_score: 31
-last_commit: '2026-12-12'
+last_commit: '2026-12-26'
 docs_url: https://embeddings-benchmark.github.io/mteb/
 demo_url: null
 paper_url: https://arxiv.org/abs/2210.07316
@@ -51,9 +51,9 @@ integrates_with:
   - sentence-transformers
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (3,344), primary language, license, and last commit (2026-07-07) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 3,555, last push 2026-12-26, Apache-2.0, Python); docs and paper link resolve. Architecture and positioning claims re-read from official docs; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
@@ -119,4 +119,4 @@ This is the benchmark-and-eval entry for MTEB in this phase, and the honest way 
 - [Documentation](https://embeddings-benchmark.github.io/mteb/)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; github_stars 3344 as of 2026-07-08; last commit 2026-07-07; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; github_stars 3555 as of 2026-12-27; last commit 2026-12-26; both verified via GitHub.*

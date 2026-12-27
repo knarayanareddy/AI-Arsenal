@@ -13,7 +13,7 @@ org_or_maintainer: "snakers4"
 tags: [voice, streaming, onnx, edge]
 maturity: production
 cost_model: open-source
-github_stars: 10883
+github_stars: 10998
 github_stars_last_30d: 570
 trending_score: 55
 last_commit: "2026-11-26"
@@ -41,12 +41,12 @@ alternatives: [faster-whisper, whisper, whisperx]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (10313), MIT, last commit 2026-09-23, Python, and the topic list were API-verified; no homepage field. The two-stage dilated CNN design, 512-sample frame chunking, ONNX and TorchScript exports, and the post-processing parameter names come from the official README and source. Latency and model-size figures are the project's published numbers, not re-measured here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified; 10,998 stars, MIT, last push 2026-11-26. Two-stage dilated CNN design, 512-sample frames, ONNX/TorchScript exports from the README/source; source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/snakers4/silero-vad", "date": "2026-09-28", "description": "10,313 stars and last commit 2026-09-23 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/snakers4/silero-vad", "date": "2026-09-28", "description": "10,998 stars and last commit 2026-11-26 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -125,4 +125,4 @@ This is the voice-activity entry in content/projects/inference-engines, and it i
 - [WebRTC VAD, the classical alternative](https://github.com/ricky0123/vad)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (10,313 stars, last commit 2026-09-23, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (10,998 stars, last commit 2026-11-26, license MIT, verified via GitHub API on 2026-12-27)*

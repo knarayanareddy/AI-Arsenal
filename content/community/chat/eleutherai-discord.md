@@ -14,8 +14,8 @@ audience:
   - enterprise
 access: public
 activity_level: very-active
-activity_evidence: "Own paper: org is organized entirely as a Discord, 'almost all research discussion' happens there; ran 2026 'Summer of Open AI Research' program (applications closed 2026-06-08) fully through this server (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "EleutherAI's site links its Discord (discord.gg/eleutherai) as the community entry point; site publications dated through 2026-12-14; ran 2026 'Summer of Open AI Research' program (applications closed 2026-06-08) through this server (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Join via the get-involved page's current invite link (EleutherAI does not use a single permanent vanity Discord URL; the link is republished on their site when rotated)"
@@ -28,9 +28,9 @@ cost: "free"
 related_communities:
   - "laion"
 related_projects: []
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Activity claim is grounded in EleutherAI's own peer-reviewed description of its organizational structure (arXiv 2210.06413) plus a live, dated 2026 program (SOAR) run through the server -- stronger evidence than a typical third-party review, hence enrichment_status: reviewed rather than draft."
+enrichment_notes: "Refreshed 2026-12-27: site, invite link and dated research activity checked live. Activity claim is grounded in EleutherAI's own peer-reviewed description of its organizational structure (arXiv 2210.06413) plus publications dated through 2026-12-14 and the 2026 SOAR program run through the server. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -57,7 +57,7 @@ This is not a typical vendor support Discord. EleutherAI's own published descrip
 
 ## Activity & health
 
-EleutherAI is unusual among the entries in this directory: it does not merely *have* a Discord, it *is* organized as one. Its own peer-reviewed paper on its organizational model states that "almost all research discussion and project coordination" occurs there. As a dated, concrete 2026 activity signal, the organization's "Summer of Open AI Research" program had applications open through 2026-06-08 and was run fully online through this Discord (checked 2026-07-06). This is a stronger and more current evidence base than a typical third-party community review, supporting `activity_level: very-active`.
+EleutherAI is unusual among the entries in this directory: it does not merely *have* a Discord, it *is* organized as one. Its own peer-reviewed paper on its organizational model states that "almost all research discussion and project coordination" occurs there. As dated, concrete activity signals, the organization's site lists publications through 2026-12-14 and links its Discord as the community entry point; its "Summer of Open AI Research" program had applications open through 2026-06-08 and was run fully online through this Discord (checked 2026-12-27). This is a stronger and more current evidence base than a typical third-party community review, supporting `activity_level: very-active`.
 
 ## Safety & moderation
 
@@ -74,4 +74,4 @@ Related to [LAION](../datasets/laion.md) as another community-driven open-AI res
 - [EleutherAI Summer of Open AI Research 2026 program announcement](https://opportunitiesforyouth.org/2026/05/28/eleutherai-summer-of-open-ai-research-2026-fully-online-ai-research-mentorship-program-for-aspiring-researchers-worldwide/)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

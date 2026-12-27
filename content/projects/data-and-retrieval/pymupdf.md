@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 1097
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: pymupdf
@@ -39,8 +39,8 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 11298
-last_commit: '2026-12-12'
+github_stars: 11391
+last_commit: '2026-12-26'
 docs_url: https://pymupdf.readthedocs.io/
 phase: data-and-retrieval
 domain:
@@ -60,7 +60,7 @@ best_for:
 avoid_if:
   - Your PDFs are scanned images with no text layer, which require an OCR engine rather than extraction
   - AGPL-3.0 copyleft is incompatible with your product and you cannot obtain a commercial MuPDF license
-enrichment_notes: Repository, AGPL-3.0 license, and 2026-07-11 activity verified via the GitHub API on 2026-07-12. AGPL/commercial dual license from Artifex; review terms before proprietary use.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified via ungh.cc and GitHub: 11,391 stars, last push 2026-12-26, AGPL-3.0, active; docs return 200. AGPL/commercial dual license from Artifex; review terms before proprietary use. Source-based check; no hands-on run."
 ---
 
 ## Overview

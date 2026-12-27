@@ -14,8 +14,8 @@ audience:
   - enterprise
 access: paid
 activity_level: active
-activity_evidence: "2026 edition confirmed as ran June 29 - July 2, 2026 in San Francisco (multiple independently cross-checked 2026 event-listing sources); a companion AI Engineer Europe 2026 edition ran April 8-10 in London (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "Official site lists the next editions: AI Engineer World's Fair 2027 runs June 29 - July 1, 2027 in San Francisco, and AI Engineer Europe 2027 runs February 17-19, 2027 in London; the 2026 editions ran June 29 - July 2, 2026 in San Francisco and April 8-10, 2026 in London (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Register early -- pricing sources describe an early-bird structure with meaningful savings versus late/on-site pricing ($999-$1,699 range for the 2026 edition depending on tier and timing)"
@@ -28,9 +28,9 @@ cost: "$999-$1,699 (2026 main event, tier/timing-dependent)"
 related_communities:
   - "latent-space-newsletter"
   - "latent-space-podcast"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Event dates and scale (29 tracks, 400+ sessions) cross-checked across multiple independent 2026 event-aggregator sources that agree on timing; pricing figures are consistent across two independent sources."
+enrichment_notes: "Refreshed 2026-12-27: official ai.engineer site checked; it lists World's Fair 2027 for June 29 - July 1, 2027 in San Francisco and AI Engineer Europe 2027 for February 17-19, 2027 in London. 2026 scale figures left as historical. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -43,7 +43,7 @@ Practitioners, founders, and enterprise teams who want deep, current, engineerin
 
 ## What you'll get
 
-- A very large technical program: the 2026 main edition ran 29 tracks and 400+ sessions across multiple days
+- A very large technical program: the 2026 main edition ran 29 tracks and 400+ sessions across multiple days; the next main edition is scheduled for June 29 - July 1, 2027 in San Francisco
 - A dedicated full workshop day (Day 1) separate from the main multi-track conference days
 - Direct access to 100+ expo partners spanning foundation-model providers to GPU/infra vendors
 
@@ -57,7 +57,7 @@ Don't treat this as a small, easily-browsable single-track event -- at this scal
 
 ## Activity & health
 
-The 2026 main edition is confirmed by multiple independently cross-checked event-listing sources to have run June 29 - July 2, 2026 in San Francisco, with a companion AI Engineer Europe 2026 edition having run April 8-10, 2026 in London (checked 2026-07-06). This is a confirmed, current, recurring annual event, supporting `activity_level: active` (recurring annual cadence, not `very-active`, which this rubric reserves for daily/weekly-cadence entities).
+The official ai.engineer site lists the next editions: AI Engineer World's Fair 2027 runs June 29 - July 1, 2027 in San Francisco, and AI Engineer Europe 2027 runs February 17-19, 2027 in London. The 2026 main edition ran June 29 - July 2, 2026 in San Francisco, with AI Engineer Europe 2026 on April 8-10, 2026 in London (checked 2026-12-27). This is a confirmed, current, recurring annual event, supporting `activity_level: active` (recurring annual cadence, not `very-active`, which this rubric reserves for daily/weekly-cadence entities).
 
 ## Safety & moderation
 
@@ -73,4 +73,4 @@ Run by the same organization as [Latent Space (Newsletter)](../newsletters/laten
 - [Third-party 2026 conference calendar confirming dates and scale](https://eventbrowse.com/event/ai-engineer-worlds-fair-2026/)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

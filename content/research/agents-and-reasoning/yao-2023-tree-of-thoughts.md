@@ -33,9 +33,10 @@ tags:
   - reasoning
   - agents
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record, authors, code repo, NeurIPS page and resource links re-checked; replaced the broken Papers With Code link with the Hugging Face Papers page. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -83,5 +84,5 @@ This paper builds directly on `wei-2022-chain-of-thought` (this phase folder), g
 - [arXiv](https://arxiv.org/abs/2305.10601)
 - [Official Code](https://github.com/princeton-nlp/tree-of-thought-llm)
 - [Venue Proceedings](https://papers.nips.cc/paper_files/paper/2023/hash/271db9922b8d1f4dd7aaef84ed5ac703-Abstract-Conference.html)
-- [Papers With Code](https://paperswithcode.com/paper/tree-of-thoughts-deliberate-problem-solving)
+- [Hugging Face Papers](https://huggingface.co/papers/2305.10601)
 - [Key Reproduction / Analysis](https://lilianweng.github.io/posts/2023-06-23-agent/) — independent survey situating Tree of Thoughts alongside other structured-reasoning and agent-planning techniques, including its relationship to search algorithms more broadly

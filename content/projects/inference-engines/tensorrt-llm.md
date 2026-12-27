@@ -16,10 +16,10 @@ tags:
   - efficiency
 maturity: production
 cost_model: open-source
-github_stars: 15254
+github_stars: 15400
 github_stars_last_30d: 1189
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-27'
 docs_url: https://nvidia.github.io/TensorRT-LLM/
 demo_url: null
 paper_url: null
@@ -53,16 +53,16 @@ integrates_with:
   - triton-inference-server
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (14,065), primary language, license, and last commit (2026-07-08) verified via the GitHub API on 2026-07-08. Architecture and positioning claims are from official docs/README; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 15,400 stars, last push 2026-12-27. LICENSE confirms Apache-2.0 by default with some kernel/cubin directories under the NVIDIA Software License Agreement. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/NVIDIA/TensorRT-LLM
     date: '2026-07-08'
-    description: 14,065 stars on GitHub as of 2026-07-08 (GitHub API)
+    description: 15,400 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: active
 ---
@@ -119,4 +119,4 @@ TensorRT-LLM is NVIDIA's peak-throughput serving runtime for Hopper/Blackwell GP
 - [Documentation](https://nvidia.github.io/TensorRT-LLM/)
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer — enrichment_status: draft (14,065 stars, last commit 2026-07-08, verified via GitHub API on 2026-07-08)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (15,400 stars, last commit 2026-12-27, license Apache-2.0, verified via GitHub API on 2026-12-27)*

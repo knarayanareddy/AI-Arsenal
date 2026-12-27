@@ -4,10 +4,10 @@ name: Gemini CLI
 type: tool
 job:
   - prototyping
-description: Google's open-source terminal AI agent that brings Gemini models to the command line with a generous free tier
+description: Google's open-source terminal coding agent, now scoped to Gemini Code Assist enterprise workflows; free and Pro/Ultra access moved to Antigravity CLI
 url: https://github.com/google-gemini/gemini-cli
-cost_model: freemium
-pricing_detail: Open-source CLI; generous free personal quota with a Google account, paid via API key beyond that
+cost_model: usage-based
+pricing_detail: "Open-source CLI; requires Gemini Code Assist Standard/Enterprise or Code Assist for GitHub on Google Cloud (legacy paid API/Vertex keys also supported). No free tier or Google AI Pro/Ultra access"
 tags:
   - code-gen
   - agents
@@ -15,12 +15,12 @@ tags:
 maturity: production
 stack:
   - typescript
-free_tier: true
-free_tier_limits: Free personal usage quota with a Google account; limits may change
+free_tier: false
+free_tier_limits: null
 self_hostable: false
 open_source: true
 source_url: https://github.com/google-gemini/gemini-cli
-docs_url: https://google-gemini.github.io/gemini-cli/
+docs_url: https://geminicli.com/docs/
 github_url: https://github.com/google-gemini/gemini-cli
 alternatives:
   - claude-code
@@ -28,7 +28,7 @@ alternatives:
   - openai-codex-cli
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -36,88 +36,91 @@ audience:
   - prototype
   - production
 best_when:
-  - You want a free-tier agentic coding CLI to evaluate the workflow before committing to a paid tool
-  - You are on the Google/Gemini stack and want MCP support plus built-in web search grounding in the terminal
+  - You have a Gemini Code Assist Standard/Enterprise or Code Assist for GitHub licence on Google Cloud and want Google's open-source terminal agent
+  - You need to keep a legacy Gemini CLI workflow running with existing paid API or Vertex keys
 avoid_when:
-  - You need the model itself to be open or self-hostable — the CLI is Apache-2.0 but calls hosted Gemini
-  - Your benchmark-critical workloads have only been validated on Claude/GPT-family coding models
+  - You use free individual access, Google AI Pro or Google AI Ultra — those moved to Antigravity CLI on 2026-06-18
+  - You need Gemini 4-generation models or benchmark-grade Gemini results — the README says this CLI is not tuned for Gemini 4+ and is not for model benchmarks
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (105,843), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
-verdict: recommended
-verdict_rationale: The lowest-friction free entry into terminal agentic coding, and fully open-source client code
+enrichment_notes: "Refreshed 2026-12-27: verified google-gemini/gemini-cli live (110.3k stars, last push 2026-12-24). README now limits Gemini CLI to Gemini Code Assist Standard/Enterprise and Code Assist for GitHub; free and Google AI Pro/Ultra access moved to Antigravity CLI on 2026-06-18. No hands-on run."
+verdict: use-with-caution
+verdict_rationale: Open-source terminal agent now scoped to Gemini Code Assist enterprise workflows; free and Pro/Ultra users should use Antigravity CLI instead
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/google-gemini/gemini-cli
-    date: '2026-07-08'
-    description: 105,843 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 110,295 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
 
-An open-source (Apache-2.0) AI agent for the terminal from Google: a Gemini-powered agent loop with file editing, shell execution, MCP support, and web grounding, notable for its unusually generous free personal quota.
+Gemini CLI is Google's open-source (Apache-2.0) terminal AI agent for Gemini models: a Node.js CLI with file editing, shell execution, MCP server support and built-in web tools. Its role narrowed sharply in 2026. The README now marks it as designed for Gemini Code Assist Standard/Enterprise licences and Code Assist for GitHub on Google Cloud, and states that free individual access plus Google AI Pro and Google AI Ultra moved to Antigravity CLI (`agy`) on 18 June 2026. It is also explicitly not tuned for Gemini 4-generation models and not intended for Gemini model benchmarks. Legacy paid API and Vertex keys still work, and the project remains actively maintained for enterprise Code Assist workflows.
 
 ## Why It's in the Arsenal
 
-Gemini CLI appears here as a reference point for the prototyping job. The useful question is what it would cost you to operate, which the sections below try to answer.
+Gemini CLI was the lowest-friction free entry into terminal agentic coding in early 2026, and that is what this entry originally captured. The current picture is narrower: it is a maintained enterprise client for Google Cloud customers with Code Assist licences, while Google's free and consumer-facing terminal work moved to Antigravity CLI. It stays catalogued so engineers can tell the three Google CLIs apart — Antigravity CLI for Gemini 4 and consumer plans, Gemini CLI for Code Assist enterprises, and gemini-api-cli for stateless API access.
 
 ## Key Features
 
-- Agent loop with built-in file, shell, and web-search tools
+- Agent loop with file, shell and web-search/fetch tools
 - MCP server support for custom tool integration
-- Free personal quota; open-source client under Apache-2.0
+- Open-source Apache-2.0 client in TypeScript, installable with npm, npx, Homebrew or MacPorts
+- Works with Gemini Code Assist Standard/Enterprise and Code Assist for GitHub; legacy paid API/Vertex keys supported
+- Weekly preview releases and documented migration path to Antigravity CLI
 
 ## Architecture / How It Works
 
-A Node.js CLI that streams a ReAct-style loop against Gemini models: built-in tools (grep, file edit, terminal, web fetch/search) plus user-configured MCP servers are exposed to the model, with user confirmation before mutating actions.
+A Node.js CLI streams a ReAct-style loop against Gemini models: built-in tools (grep, file edit, terminal, web fetch/search) plus user-configured MCP servers are exposed to the model, with user confirmation before mutating actions. Authentication and entitlement now run through Google Cloud Code Assist or legacy API keys, which is why free personal Google accounts and Google AI Pro/Ultra plans are no longer supported. The same harness is not tuned for Gemini 4+, and the README warns against using it to benchmark Gemini models.
 
 ## Getting Started
 
-Install the npm package, then make one call to confirm the credentials, network path and configuration are reachable before wiring Gemini CLI into anything else. The command below calls the hosted service against the `prototyping` job and returns a result you can inspect directly.
+Install the CLI, then authenticate with a Gemini Code Assist licence or a legacy API/Vertex key.
 
 ```bash
 npm install -g @google/gemini-cli
 gemini
 ```
 
-Follow the official documentation at https://google-gemini.github.io/gemini-cli/ for the authentication and configuration options, because the defaults in the quickstart are the ones most likely to need changing for real traffic.
+Follow the official docs at https://geminicli.com/docs/ for authentication and configuration. If you were using the free tier or a Google AI Pro/Ultra plan, follow the migration guide to Antigravity CLI instead.
 
 ## Use Cases
 
-1. **Where it sits**: on the prototyping leg, which means the decisions that matter are timeout, retry and degraded-mode behaviour, plus an interface boundary so Gemini CLI can be swapped without touching callers.
-2. **Measuring it**: the two numbers this entry does not give you are end-to-end latency at your real request shape and the error rate when the upstream is degraded; both are worth recording before you depend on Gemini CLI.
-3. **Choosing between candidates**: Gemini CLI's comparison set is `claude-code`, `aider`, `openai-codex-cli`; the axis that separates them is what you operate, so answer that before reading the feature lists.
+1. **Enterprise Code Assist terminal agent**: give developers inside a Google Cloud organization a terminal agent covered by existing Gemini Code Assist Standard/Enterprise licences.
+2. **Legacy API/Vertex workflows**: keep existing paid API or Vertex key setups running in the familiar CLI.
+3. **Migration reference**: read the README's comparison table when deciding between Antigravity CLI, Gemini API CLI and Gemini CLI.
 
 ## Strengths
 
-- The implementation detail worth reading before adopting Gemini CLI is specific — a Node.js CLI that streams a ReAct-style loop against Gemini models: built-in tools (grep, file edit, terminal, web fetch/search) plus user-configured MCP servers are exposed to the model, with user confirmation before mutating actions — and that is where a capability claim either survives contact with your data or does not.
-- Gemini CLI overlaps `claude-code`, `aider`, `openai-codex-cli` in this phase. Read those entries before choosing: the feature comparison is usually closer than the deployment comparison, and the latter is what you inherit.
-- Gemini CLI is reached over an API rather than vendored, so replacing it is a client swap; the offset is that its availability and pricing are the vendor's to change.
-- What this entry cannot give you is measured behaviour: measure Gemini CLI's latency and its error rate under a degraded upstream before it carries production traffic.
+- Fully open-source Apache-2.0 client maintained by Google for enterprise Code Assist users.
+- Mature agent loop with MCP support, weekly preview releases and broad install options.
+- Clear published guidance on which Google CLI fits which account type and model generation.
 
 ## Limitations / When NOT to Use
 
-- Depending on Gemini CLI means depending on someone else's availability and pricing, and the exit cost rises with how deeply it is wired into your call sites.
-- Documentation for Gemini CLI describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
-- Where Gemini CLI overlaps `claude-code`, `aider`, `openai-codex-cli`, choosing on feature lists alone is the mistake; the deciding axis is operational.
+- **Entitlement gate**: authentication requires a Cloud Code Assist subscription or legacy Vertex/API billing credentials, so personal accounts without that billing setup cannot use the agent.
+- **Harness lag for newest checkpoints**: Google states the agent loop was not tuned for the latest model generation; tool-calling quality and latency on newer checkpoints must be measured rather than assumed.
+- **Excluded from evaluation use**: the project documentation rules out using the CLI as a model benchmark harness, so it is unsuitable for producing comparable scores.
+- **Hosted inference dependency**: the TypeScript client is Apache-2.0, but every request goes to Google's hosted endpoints, so there is no offline or alternative-provider mode.
 
 ## Integration Patterns
 
-- *Wiring*: adopt Gemini CLI as a TypeScript package in the same runtime as your API against the `prototyping` job.  Wire it behind a thin adapter so the rest of your system depends on your interface rather than on this tool's API surface, which keeps a swap or a rollback cheap.
-- *Alternatives*: `claude-code`, `aider`, `openai-codex-cli` solve the same job in this phase. The decision between them is usually deployment model and operational cost rather than feature list, so compare what each one asks you to run: a managed service you pay per call, a self-hosted process you operate, or a library you embed in your own service.
-- *Deployment and cost*: Confirm which tier you are on before committing: free-tier limits change, and a self-hosted option usually exists if the hosted quota becomes the constraint.
-- *Before production*: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.
+- *Enterprise wiring*: install the CLI where Cloud Code Assist authentication is available, and pin a version if you need stable agent behaviour.
+- *Alternatives*: `claude-code`, `aider` and `openai-codex-cli` solve the same terminal-agent job. For free or consumer Google accounts, use Antigravity CLI (`agy`); for scripts and CI calling Gemini models directly, use Gemini API CLI (`gemini-api`).
+- *MCP*: register MCP servers the same way as before; that surface is unchanged.
 
 ## Resources
 
 - [Official Site](https://github.com/google-gemini/gemini-cli)
-- [Documentation](https://google-gemini.github.io/gemini-cli/)
-- [GitHub](https://github.com/google-gemini/gemini-cli)
+- [Documentation](https://geminicli.com/docs/)
+- [Transition to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
 
 ## Buzz & Reception
 
-- 105,843 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 110,295 stars on GitHub as of 2026-12-27 (verified via the GitHub API); last push 2026-12-24.
+- Google moved free and consumer terminal access to Antigravity CLI in June 2026, leaving Gemini CLI as the enterprise Code Assist client.
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+
+*Last reviewed: 2026-12-27 by @maintainer; verified via the README, GitHub API and documentation.*

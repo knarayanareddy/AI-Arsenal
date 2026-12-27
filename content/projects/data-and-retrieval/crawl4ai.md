@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [rag, retrieval]
 maturity: production
 cost_model: freemium
-github_stars: 88912
+github_stars: 89474
 github_stars_last_30d: 4498
 trending_score: 55
-last_commit: "2026-11-30"
+last_commit: "2026-12-25"
 docs_url: "https://docs.crawl4ai.com"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [browser-use, docling, stagehand]
 integrates_with: []
 corresponding_tool_entry: crawl4ai-tool
 enrichment_status: reviewed
-enrichment_notes: This entry is architecturally identical to the crawl4ai-tool entry in the tools vertical (content/tools/data-ingestion/); this project entry documents the project's architecture and ecosystem position, while the tool entry covers usage-oriented job guidance. See corresponding_tool_entry cross-reference.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 89,474 stars, last commit 2026-12-25, Apache-2.0; docs.crawl4ai.com live. Pairs with the crawl4ai-tool entry. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

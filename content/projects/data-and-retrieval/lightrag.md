@@ -17,10 +17,10 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 41135
+github_stars: 41334
 github_stars_last_30d: 3666
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-25'
 docs_url: https://github.com/HKUDS/LightRAG
 demo_url: null
 paper_url: https://arxiv.org/abs/2410.05779
@@ -56,9 +56,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (37,469), MIT license, and last commit (2026-07-08) verified via the GitHub API on 2026-07-08. Architecture claims from the paper/README; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: HKUDS/LightRAG verified on GitHub (41,334 stars, last push 2026-12-25, MIT); stars and last_commit updated; arXiv link resolves. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

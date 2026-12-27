@@ -12,7 +12,7 @@ primary_language: Python
 tags: [voice, local, multimodal, streaming]
 maturity: experimental
 cost_model: open-source
-github_stars: 2116
+github_stars: 2119
 github_stars_last_30d: 47
 trending_score: 19
 last_commit: "2026-08-03"
@@ -38,9 +38,9 @@ alternatives: [gemma, llama-cpp, kokoro, fastapi]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (Apache-2.0), last commit, primary language, topics and issue count came from the GitHub API. Architecture diagram, module layout, llama.cpp build requirements, model choices, action-head benchmark and mode list are read from the official README; the voice pipeline was not run."
+enrichment_notes: "Refreshed 2026-12-27: repo, Apache-2.0 licence and README claims checked via GitHub; stars 2,119, last push 2026-08-03 (slow release cadence). Source-based check; voice pipeline not run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

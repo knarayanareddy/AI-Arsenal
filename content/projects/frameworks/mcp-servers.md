@@ -17,10 +17,10 @@ tags:
   - security
 maturity: production
 cost_model: open-source
-github_stars: 92794
+github_stars: 93214
 github_stars_last_30d: 2751
 trending_score: 55
-last_commit: '2026-12-11'
+last_commit: '2026-12-26'
 docs_url: https://github.com/modelcontextprotocol/servers#readme
 demo_url: null
 paper_url: null
@@ -57,23 +57,23 @@ integrates_with:
   - gemini-cli
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: 'Stars (90,043), forks (11,546), language (TypeScript), last commit (2026-09-03) verified via the GitHub API on 2026-09-03. The API reports NOASSERTION because the repo documents a transition: Apache-2.0 for new code and specs, CC-BY-4.0 for docs, MIT for legacy.'
+enrichment_notes: 'Refreshed 2026-12-27: GitHub repo and license split (Apache-2.0 new code, MIT legacy, CC-BY-4.0 docs) rechecked; 93,214 stars, TypeScript, last push 2026-12-26. docs_url resolves. Source-based check; no hands-on run.'
 added_date: '2026-09-03'
-last_reviewed: '2026-09-03'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/modelcontextprotocol/servers
-    date: '2026-09-03'
-    description: 90,043 stars on GitHub as of 2026-09-03 (GitHub API)
+    date: '2026-12-27'
+    description: 93,214 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: active
 ---
 
 ## Overview
 
-This repository is the reference implementation set for the Model Context Protocol: a collection of small, independent servers that expose capabilities such as filesystem access, web fetching, memory, and third-party API calls to any agent that speaks the protocol. Each server is a separate process, typically launched over stdio by the client, and declares the tools, resources, and prompts it supports during capability negotiation. The protocol itself is specified elsewhere; what this repository supplies is conforming code you can read, run, and copy, plus the community-contributed servers that grew around it. It reached roughly 90,000 stars by 2026-09-03.
+This repository is the reference implementation set for the Model Context Protocol: a collection of small, independent servers that expose capabilities such as filesystem access, web fetching, memory, and third-party API calls to any agent that speaks the protocol. Each server is a separate process, typically launched over stdio by the client, and declares the tools, resources, and prompts it supports during capability negotiation. The protocol itself is specified elsewhere; what this repository supplies is conforming code you can read, run, and copy, plus the community-contributed servers that grew around it. It reached roughly 93,000 stars by 2026-12-27.
 
 ## Why it's in the Arsenal
 
@@ -124,4 +124,4 @@ Catalogued as a framework-phase entry because these are libraries and processes 
 - [README and server inventory](https://github.com/modelcontextprotocol/servers#readme)
 
 ---
-*Facts pulled from the GitHub API on 2026-09-03 by @maintainer — enrichment_status: draft. 90,043 stars, 11,546 forks, TypeScript, last commit 2026-09-03. Licence recorded as Apache-2.0 for new contributions; the repository documents MIT legacy code and CC-BY-4.0 documentation.*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (93,214 stars, TypeScript, last commit 2026-12-26, verified via GitHub on 2026-12-27; licence recorded as Apache-2.0 for new contributions, with MIT legacy code and CC-BY-4.0 documentation).*

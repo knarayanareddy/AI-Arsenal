@@ -45,9 +45,9 @@ alternatives: [qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "TII has publicly moved its flagship line to Falcon-H1 (hybrid SSM+attention, 0.5B-34B, Apache-2.0) per falcon-lm.github.io and Hugging Face model cards; Falcon-3 remains available but is not TII's current focus. License note: Falcon-3 ships under a TII-custom Falcon-LLM license (Apache-2.0-based with acceptable-use terms), distinct from Falcon-H1 which is plain Apache-2.0."
+enrichment_notes: "Refreshed 2026-12-27: Hugging Face model card (tiiuae/Falcon3-7B-Base) and TII falcon-3 tutorial resolve; license remains TII Falcon-LLM custom; successor Falcon-H1 remains TII's current line. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

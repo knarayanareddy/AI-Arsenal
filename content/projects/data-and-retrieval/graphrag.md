@@ -16,10 +16,10 @@ tags:
   - retrieval
 maturity: production
 cost_model: open-source
-github_stars: 37019
+github_stars: 37520
 github_stars_last_30d: 2762
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-21'
 docs_url: https://microsoft.github.io/graphrag/
 demo_url: null
 paper_url: https://arxiv.org/abs/2404.16130
@@ -49,9 +49,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (34.2k), MIT license, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. Global-vs-local query claims from the GraphRAG paper (arXiv:2404.16130); cost characteristics from official docs and widely-reported community experience, not benchmarked here.
+enrichment_notes: "Refreshed 2026-12-27: microsoft/graphrag verified on GitHub (37,520 stars, last push 2026-12-21, MIT license); stars and last_commit updated. Paper and docs links resolve. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

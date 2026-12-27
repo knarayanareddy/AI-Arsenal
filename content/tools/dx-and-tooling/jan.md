@@ -5,7 +5,7 @@ type: tool
 job:
   - prototyping
 description: Open-source, offline-first ChatGPT alternative desktop app powered by llama.cpp
-url: https://jan.ai
+url: https://www.jan.ai/
 cost_model: open-source
 pricing_detail: Free and open source (Apache-2.0)
 tags:
@@ -21,14 +21,14 @@ free_tier_limits: Open-source software; no imposed usage limits
 self_hostable: true
 open_source: true
 source_url: https://github.com/janhq/jan
-docs_url: https://jan.ai/docs
+docs_url: https://docs.jan.ai/
 github_url: https://github.com/janhq/jan
 alternatives:
   - lm-studio
   - open-webui
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-10-24'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -42,15 +42,15 @@ avoid_when:
   - Team/multi-user deployments — use Open WebUI on a server instead
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (43,449), license, and last push (2026-07-08) verified via the GitHub API on 2026-10-24. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: verified janhq/jan live (46.9k stars, last push 2026-11-23, Apache-2.0 with attribution request); jan.ai and docs.jan.ai live. Feature claims are from official docs; no hands-on run."
 verdict: solid-choice
 verdict_rationale: The best fully-open desktop chat app; choose it when open source outweighs LM Studio's polish
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/janhq/jan
-    date: '2026-07-08'
-    description: 43,449 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 46,915 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -109,13 +109,13 @@ Follow the official documentation at https://jan.ai/docs for the authentication 
 
 ## Resources
 
-- [Official Site](https://jan.ai)
-- [Documentation](https://jan.ai/docs)
+- [Official Site](https://www.jan.ai/)
+- [Documentation](https://docs.jan.ai/)
 - [GitHub](https://github.com/janhq/jan)
 
 ## Buzz & Reception
 
-- 43,449 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 46,915 stars on GitHub as of 2026-12-27 (verified via the GitHub API); last push 2026-11-23.
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; both verified via the GitHub API.*

@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, local, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 189974
+github_stars: 191515
 github_stars_last_30d: 15918
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://ollama.com/"
 demo_url: null
 paper_url: null
@@ -45,9 +45,9 @@ alternatives: [llama-cpp, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Ollama has become the de facto standard reference point in local-LLM tutorials, benchmarks, and comparisons across the ecosystem (frequently cited alongside llama.cpp in the search results gathered for this migration), constituting strong practical-adoption evidence beyond star count alone.
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 191,515 stars, MIT, last push 2026-12-26. Local-runtime positioning unchanged; source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

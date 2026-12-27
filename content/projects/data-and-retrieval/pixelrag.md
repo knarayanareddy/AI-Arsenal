@@ -12,10 +12,10 @@ primary_language: Python
 tags: [retrieval, multimodal, rag, chunking]
 maturity: alpha
 cost_model: freemium
-github_stars: 11466
+github_stars: 11482
 github_stars_last_30d: 1355
 trending_score: 55
-last_commit: "2026-12-09"
+last_commit: "2026-12-26"
 docs_url: "https://pixelrag.ai/docs"
 demo_url: null
 phase: data-and-retrieval
@@ -38,9 +38,9 @@ alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 10111, Apache-2.0, Python, last commit 2026-09-27, topics, homepage. From README: arXiv 2606.28344, Berkeley affiliations, pixelshot command, api.pixelrag.ai endpoint, 8.28M page index, image-as-query, pixelbrowse skill, Colab demo. Paper numbers not reproduced."
+enrichment_notes: "Refreshed 2026-12-27: repo verified via ungh.cc and GitHub: 11,482 stars, last push 2026-12-26, Apache-2.0, active. pixelrag.ai and docs return 200; README still lists arXiv 2606.28344, pixelshot, api.pixelrag.ai index and pixelbrowse skill. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

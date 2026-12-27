@@ -16,7 +16,7 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 13787
+github_stars: 13803
 github_stars_last_30d: 59
 trending_score: 20
 last_commit: '2026-12-09'
@@ -51,16 +51,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Re-verified 2026-10-25 via the GitHub API (13,728 stars, 317 open issues, last push 2026-10-13) and against the README model table, which is the evidence for the staleness limitation. Sections rewritten from the README and tutorials.
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 13,803 stars, last push 2026-12-09, Apache-2.0. README model list still tops out at Llama 3.3, Qwen2.5, Gemma 3 and Phi 4; tutorials URL resolves. Source-based check; not run."
 added_date: '2026-07-08'
-last_reviewed: '2026-10-25'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/Lightning-AI/litgpt
-    date: '2026-10-25'
-    description: 13,728 stars and 317 open issues on GitHub as of 2026-10-25 (GitHub API)
+    date: '2026-12-27'
+    description: 13,803 stars and last commit 2026-12-09 on GitHub as of 2026-12-27 (GitHub)
 featured: false
 status: active
 ---
@@ -108,7 +108,7 @@ litgpt finetune_lora microsoft/phi-2 --data JSON --data.json_path my_data.json
 
 - **The model list lags the field, and the README shows it.** As of October 2026 the supported architectures top out at Llama 3.3, Qwen2.5, Gemma 3 and Phi 4 — no Llama 4, Qwen3, Gemma 4 or DeepSeek base models. Because each architecture is hand-written, a new release is work rather than a config entry, so budget for porting a model yourself or waiting.
 - **From-scratch implementations mean from-scratch divergence.** A hand-written model can differ subtly from the reference in a way that shows up only in loss curves or long-context behaviour; the repository is well tested, but you are trusting its tests on the architecture you pick, not the upstream lab's.
-- **317 open issues** at review time against a small maintainer team, and the project is vendor-adjacent: Lightning AI funds it and the README advertises Lightning Cloud GPUs, which is normal but means roadmap priorities and documentation framing follow the company.
+- **A large open-issue backlog** at review time against a small maintainer team, and the project is vendor-adjacent: Lightning AI funds it and the README advertises Lightning Cloud GPUs, which is normal but means roadmap priorities and documentation framing follow the company.
 - **YAML-first teams will find it slower to start.** Axolotl and LLaMA-Factory let a non-engineer fine-tune from a config file; LitGPT assumes someone who will read and edit Python and is comfortable with Fabric's launch model.
 - **No published throughput numbers for your hardware.** The README's performance claims are qualitative, so time-to-train and memory per GPU at your sequence length and batch size are measurements you take during the first run, not figures you can plan from.
 ## Relation to the Arsenal
@@ -121,4 +121,4 @@ This is a self-hosted training and fine-tuning stack in content/projects/trainin
 - [Documentation](https://github.com/Lightning-AI/litgpt/tree/main/tutorials)
 
 ---
-*Last reviewed: 2026-10-25 by @maintainer; github_stars 13728 as of 2026-10-25; last commit 2026-10-13; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; github_stars 13803 as of 2026-12-27; last commit 2026-12-09; both verified via GitHub.*

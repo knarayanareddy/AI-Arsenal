@@ -12,10 +12,10 @@ primary_language: Python
 tags: [agents, memory]
 maturity: beta
 cost_model: open-source
-github_stars: 48321
+github_stars: 48527
 github_stars_last_30d: 1169
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://docs.cowagent.ai/intro/index"
 demo_url: null
 phase: agent-system
@@ -38,9 +38,9 @@ alternatives: [gini-agent, astrbot, chroma, crewai]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (MIT), last commit, primary language, topics and issue count came from the GitHub API. Memory tiers, Deep Dream distillation, knowledge wiki, evolution loop, team model and Skill Hub are read from the official README and linked docs; no harness was run here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 48,527 stars, last push 2026-12-26, MIT, Python. Memory tiers, Deep Dream, knowledge wiki, evolution loop, teams and Skill Hub unchanged in README/docs. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

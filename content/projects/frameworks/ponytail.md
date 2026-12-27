@@ -12,10 +12,10 @@ primary_language: Other
 tags: [agents, community-favorite, code-gen, structured-output]
 maturity: beta
 cost_model: open-source
-github_stars: 210428
+github_stars: 220186
 github_stars_last_30d: 63047
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-14"
 docs_url: "https://ponytail.dev"
 demo_url: null
 phase: framework
@@ -38,9 +38,9 @@ alternatives: [claude-code, fastapi]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 147381, MIT, JavaScript, last commit 2026-09-14, topics, homepage. From README: ~54% mean and up to 94% code reduction, ~20% cheaper, ~27% faster, 12 tasks, Haiku 4.5 n=4, FastAPI+React repo, benchmarks writeup, npm package. Benchmarks not verified."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, MIT license, 220,186 stars, and last commit 2026-12-14 verified live; ponytail.dev resolves. README benchmark claims (about 54% mean code reduction) rechecked but not re-run. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

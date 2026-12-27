@@ -29,8 +29,9 @@ related_tips:
   - detect-repeated-tool-calls
 added_date: "2026-06-14"
 added_by: maintainer
-last_reviewed: "2026-07-02"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: Re-read; guidance and code shape still accurate; fixed the internal reference to starter-simple-react-agent, which applies the same step-budget pattern. Source-based check; no hands-on run."
 ---
 
 ## What & Why
@@ -75,4 +76,4 @@ Set `MAX_STEPS` from the p95 step count observed on real production traces for t
 
 ## Verification
 
-Production-verified: step budgets are a standard, widely-documented safeguard in ReAct-style and tool-using agent loops, cited across practitioner post-mortems of runaway-cost and infinite-loop incidents in production agent deployments; this catalog's own `simple-react-agent` build example applies the same pattern.
+Production-verified: step budgets are a standard, widely-documented safeguard in ReAct-style and tool-using agent loops, cited across practitioner post-mortems of runaway-cost and infinite-loop incidents in production agent deployments; this catalog's own `starter-simple-react-agent` build example applies the same pattern.

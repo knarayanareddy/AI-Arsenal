@@ -16,10 +16,10 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 4033
+github_stars: 4039
 github_stars_last_30d: 123
 trending_score: 25
-last_commit: '2026-12-09'
+last_commit: "2026-12-09"
 docs_url: https://lightning.ai/docs/litserve
 demo_url: null
 paper_url: null
@@ -57,16 +57,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Star count (3,910), Apache-2.0 license, and last commit (2026-07-06) verified via the GitHub API on 2026-07-08. Feature claims from the docs/README; not hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: Lightning-AI/LitServe verified via ungh.cc and GitHub (4,039 stars, last push 2026-12-09, Apache-2.0); docs resolve. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/Lightning-AI/LitServe
     date: '2026-07-08'
-    description: 3,910 stars on GitHub as of 2026-07-08 (GitHub API)
+    description: 4,039 stars on GitHub as of 2026-12-27 (GitHub API)
 featured: false
 status: active
 ---

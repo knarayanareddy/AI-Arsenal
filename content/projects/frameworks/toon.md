@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [structured-output, efficiency, inference]
 maturity: beta
 cost_model: open-source
-github_stars: 25709
+github_stars: 25774
 github_stars_last_30d: 273
 trending_score: 37
-last_commit: "2026-12-07"
+last_commit: "2026-12-26"
 docs_url: "https://toonformat.dev"
 demo_url: null
 phase: framework
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 25436, MIT, TypeScript, last commit 2026-09-03, topics, homepage. From README: spec v4.1, four forms including keyed tabular, nested field groups, ~117 vs ~66 token example, lossless JSON encoding claim, npm @toon-format/toon. Benchmarks not reproduced."
+enrichment_notes: "Refreshed 2026-12-27: repo, MIT license, site, and activity verified via GitHub; 25,774 stars, last push 2026-12-26. Spec, TypeScript SDK, CLI and token-count example remain from official README. Source-based check; benchmarks not reproduced."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

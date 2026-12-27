@@ -30,7 +30,7 @@ integrates_with:
   - openai-agents-sdk
   - langchain
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -47,18 +47,15 @@ avoid_when:
   - You are on a Node build that cannot accept a Rust-based native toolchain, since the TypeScript package carries its own implementation.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Star count (1,512), MIT license, and last push (2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims from official docs; not hands-on verified here.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: Mirascope/mirascope 1,542 stars, MIT, last push 2026-12-23 via GitHub; mirascope.com resolves. Metadata refresh only. Source-based check; no hands-on run."
 verdict: solid-choice
 verdict_rationale: Clean, low-abstraction LLM toolkit for teams that want to stay in idiomatic Python; smaller ecosystem than the big frameworks
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/Mirascope/mirascope
-    date: '2026-07-08'
-    description: 1,512 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 1,542 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview

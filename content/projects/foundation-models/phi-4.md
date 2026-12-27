@@ -30,7 +30,7 @@ api_compatible: null
 phase: foundation-model
 domain: [language, reasoning]
 relation_to_stack: [deploy-as-is, build-on-top, study-and-reference]
-health_signals: [org-backed, actively-maintained]
+health_signals: [org-backed]
 ecosystem_role:
   - Microsoft's synthetic-data-centric small language model, optimized for reasoning-per-parameter rather than raw scale
 best_for:
@@ -45,9 +45,9 @@ alternatives: [gemma, gemma-3, tiktoken, qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Architecture and training details (14B dense decoder-only transformer, 4096 default context extended to 16K during midtraining, tiktoken tokenizer with 100,352 vocab, ~10T training tokens with heavy synthetic-data emphasis, full attention rather than phi-3-medium's 2K sliding window) are sourced directly from Microsoft's Phi-4 Technical Report (arXiv 2412.08905), not marketing copy.
+enrichment_notes: "Refreshed 2026-12-27: Hugging Face model card microsoft/phi-4 verified (MIT, last modified 2026-07-14, 283,706 downloads, 2,344 likes); architecture and training details remain from arXiv 2412.08905. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

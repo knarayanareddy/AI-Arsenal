@@ -25,7 +25,7 @@ featured: false
 github_stars_last_30d: 226
 trending_score: 33
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: leon
@@ -43,8 +43,8 @@ tags:
   - tool-use
 maturity: alpha
 cost_model: open-source
-github_stars: 17776
-last_commit: '2026-12-12'
+github_stars: 17801
+last_commit: '2026-12-27'
 docs_url: https://getleon.ai
 phase: agent-system
 domain:
@@ -67,9 +67,7 @@ avoid_if:
   - You want to deploy this today and have someone answer tickets, because the maintainer calls it an actively previewed rebuild rather than a finished assistant.
   - You are looking for the 2019-era intent-classification assistant, because the README states outright that Leon is no longer that and is being rebuilt around tools, context, memory and agentic execution.
 enrichment_notes: |-
-  Repository, MIT license, and 2026-06-29 activity verified via the GitHub API on 2026-07-12. Capability depends on installed skills and configured models.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+  Refreshed 2026-12-27: GitHub repo verified live (17,801 stars, MIT, last push 2026-12-27). README still flags 2.0 as a developer preview with docs describing the legacy architecture. Source-based check; no hands-on run.
 ---
 
 ## Overview

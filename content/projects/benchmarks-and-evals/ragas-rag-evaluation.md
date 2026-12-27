@@ -13,11 +13,11 @@ org_or_maintainer: null
 tags: [rag, evaluation, retrieval, observability]
 maturity: production
 cost_model: open-source
-github_stars: 16593
+github_stars: 16694
 github_stars_last_30d: 2238
 trending_score: 55
 last_commit: "2026-11-14"
-docs_url: "https://github.com/vibrantlabsai/ragas"
+docs_url: "https://docs.ragas.io/"
 demo_url: null
 paper_url: null
 paper_id: null
@@ -30,7 +30,7 @@ api_compatible: null
 phase: benchmark-and-eval
 domain: [language]
 relation_to_stack: [build-on-top]
-health_signals: [community-driven, actively-maintained]
+health_signals: [community-driven]
 ecosystem_role:
   - The standard open-source evaluation framework specifically for RAG pipeline quality (retrieval and generation) — consolidates the former duplicate ragas.md entry
 best_for:
@@ -45,9 +45,9 @@ alternatives: [deepeval, promptfoo, ragas]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Consolidates the former duplicate ragas.md entry (same repo, now under github.com/vibrantlabsai/ragas after an org rename). Kept as canonical ID per the migration rule: this entry had real inbound content references; ragas.md had none beyond auto-generated indexes."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (stars 16,694, last push 2026-11-14, Apache-2.0, Python); docs.ragas.io resolves and is now the docs_url. Kept as canonical ID from the former duplicate merge. No push in 30 days, so actively-maintained was dropped. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -101,4 +101,4 @@ This is the benchmark-and-eval entry for Ragas for RAG Evaluation in this phase,
 ## Resources
 
 - [GitHub](https://github.com/vibrantlabsai/ragas)
-- [Documentation](https://github.com/vibrantlabsai/ragas)
+- [Documentation](https://docs.ragas.io/)

@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 1008
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: ltx-video
@@ -40,7 +40,7 @@ tags:
   - inference
 maturity: beta
 cost_model: open-source
-github_stars: 11681
+github_stars: 11847
 last_commit: '2026-11-02'
 docs_url: https://ltx.io/model
 phase: foundation-model
@@ -50,7 +50,6 @@ relation_to_stack:
   - deploy-as-is
   - build-on-top
 health_signals:
-  - actively-maintained
   - org-backed
 ecosystem_role:
   - A speed-optimized diffusion-transformer video generator that produces high-resolution clips faster than real time on a single GPU.
@@ -60,10 +59,7 @@ best_for:
 avoid_if:
   - You need the highest cinematic quality or long-duration coherence, where larger closed models lead
   - You lack a capable GPU, since video diffusion is memory- and compute-intensive
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-01-05 activity verified via the GitHub API on 2026-07-12. Speed claims are project-reported and hardware-dependent.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo and model page verified (11,847 stars, last push 2026-11-02, Apache-2.0, Python); speed claims stay project-reported. Source-based check; no hands-on run."
 ---
 
 ## Overview

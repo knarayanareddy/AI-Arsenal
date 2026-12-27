@@ -20,10 +20,10 @@ protocol:
 leaderboards:
   - name: "WebArena Leaderboard"
     url: "https://webarena.dev/"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
   - name: "CodeSOTA – WebArena"
     url: "https://www.codesota.com/benchmark/webarena"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Scores depend on the agent architecture and prompt engineering (e.g., HITL site-specific tips pushed top agents from ~55% to ~72%) – a raw model number ignores the scaffold"
   - "Many tasks are web-dependent and break when target sites change – results are not perfectly reproducible over time"
@@ -34,13 +34,13 @@ recommended_usage:
   - "Report the agent scaffold (planner, memory, HITL tips) alongside any score"
   - "Run against the public task set; beware site-drift when reproducing older numbers"
   - "Pair with a domain-specific agent benchmark if your use case is narrow"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [gaia]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via the official WebArena repo, webarena.dev, and the primary paper. Scaffold/protocol-variant notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: checked webarena.dev, web-arena-x/webarena repo, CodeSOTA page, and arXiv:2307.13854 (all live). No stale factual claims found. Source-based check; no hands-on run."
 tags: [evaluation, agents, benchmark]
 ---
 
@@ -114,4 +114,4 @@ Web-agent evaluation benchmark. Complements agent frameworks in `content/project
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

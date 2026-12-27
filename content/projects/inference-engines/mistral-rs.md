@@ -16,7 +16,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 7928
+github_stars: 7979
 github_stars_last_30d: 487
 trending_score: 54
 last_commit: '2026-12-04'
@@ -50,9 +50,9 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (7.4k), MIT, and active development (last push 2026-07-07) verified via the GitHub API on 2026-07-08. Feature claims (ISQ, modality coverage, PagedAttention) from official docs; no independent benchmarking here. Below the usual star bar but admitted as the leading Rust-native inference server, complementing the candle entry.
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 7,979 stars, MIT, last push 2026-12-04. Feature claims (ISQ, modality coverage, PagedAttention) from official docs; source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

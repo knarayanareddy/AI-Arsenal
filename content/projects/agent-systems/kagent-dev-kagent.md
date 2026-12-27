@@ -13,10 +13,10 @@ org_or_maintainer: "kagent-dev"
 tags: [agents, kubernetes, tool-use]
 maturity: alpha
 cost_model: open-source
-github_stars: 4722
+github_stars: 4822
 github_stars_last_30d: 846
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-24"
 docs_url: "https://kagent.dev"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (3876), Apache-2.0 license, last commit 2026-09-28, primary language Go, and all five topics including cncf and mcp were read from the GitHub API. The controller reconciliation model, MCP tool discovery, custom resource design, and Helm-based install come from the official README and docs; no cluster was created and no agent was deployed here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live (4,822 stars, Apache-2.0, Go, last push 2026-12-24); controller reconciliation model, MCP tool discovery, custom resources and Helm install from official README/docs. No cluster created."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/kagent-dev/kagent", "date": "2026-09-28", "description": "3,876 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -133,4 +133,4 @@ This is an agent-systems phase entry that sits between the agent frameworks, whi
 - [kagent Helm charts](https://github.com/kagent-dev/kagent/tree/main/helm)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (3,876 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (4,822 stars, last commit 2026-12-24, license Apache-2.0, verified via GitHub API on 2026-12-27)*

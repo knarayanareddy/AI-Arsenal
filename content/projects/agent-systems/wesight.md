@@ -12,7 +12,7 @@ primary_language: TypeScript
 tags: [agents, observability, routing]
 maturity: beta
 cost_model: open-source
-github_stars: 985
+github_stars: 987
 github_stars_last_30d: 54
 trending_score: 19
 last_commit: "2026-11-08"
@@ -38,9 +38,9 @@ alternatives: [aionui, langgraph, openclaw, claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (MIT), last commit, primary language, topics and issue count came from the GitHub API. Supported agent list, telemetry fields, channel support, platform coverage and install steps are read from the official README; the app was not run."
+enrichment_notes: "Refreshed 2026-12-27: repo, MIT licence and README claims checked via GitHub; stars 987, last push 2026-11-08; site and releases links checked. Source-based check; app not run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -91,7 +91,7 @@ Configure a provider and model per engine, then use the Cowork chat surface or c
 
 ## Limitations
 
-macOS and Windows only in the public releases, so there is no Linux path. Being an Electron supervisor means another process and another memory footprint between you and the agent, and it sees every prompt and every token your agents handle. Roughly 11 open issues on a 900-star project with frequent commits suggests active but thinly staffed development, and a roadmap is published rather than a stability record. SkillHub and scheduled tasks add dependency surfaces whose supply chain you have to consider. Built-in agent runtime coverage is a nice-to-have but not the strength here; the strength is supervision of agents you install yourself.
+macOS and Windows only in the public releases, so there is no Linux path. Being an Electron supervisor means another process and another memory footprint between you and the agent, and it sees every prompt and every token your agents handle. Roughly 11 open issues on a 990-star project with frequent commits suggests active but thinly staffed development, and a roadmap is published rather than a stability record. SkillHub and scheduled tasks add dependency surfaces whose supply chain you have to consider. Built-in agent runtime coverage is a nice-to-have but not the strength here; the strength is supervision of agents you install yourself.
 
 ## Relation to the Arsenal
 

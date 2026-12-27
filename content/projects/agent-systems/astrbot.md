@@ -12,10 +12,10 @@ primary_language: Python
 tags: [agents, security]
 maturity: production
 cost_model: open-source
-github_stars: 48341
+github_stars: 48873
 github_stars_last_30d: 7182
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://docs.astrbot.app/"
 demo_url: null
 phase: agent-system
@@ -31,16 +31,16 @@ best_for:
 avoid_if:
   - "You need a rich graphical client, because AstrBot's primary surface is a chat adapter plus a WebUI, and the chat-first design cannot express a real editor or terminal."
   - "You are deploying in an environment where AGPL-3.0 terms are unacceptable, because the copyleft reaches any network-served modification you ship."
-  - "You need deterministic latency on a large account base, because a very high open-issue count on a 41k-star repo signals the kind of churn that produces regressions under load."
+  - "You need deterministic latency on a large account base, because a very high open-issue count on a 48k-star repo signals the kind of churn that produces regressions under load."
 upstream_dependencies: []
 downstream_consumers: []
 alternatives: [dify, ollama, cowagent, crewai]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license (AGPL-3.0), last commit, primary language, topics and open-issue count came from the GitHub API. Adapter list, model and speech provider tables, plugin count and deploy paths are read from the official README; none of the platforms were connected during authoring."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 48,873 stars, last push 2026-12-27, AGPL-3.0, Python. Adapter list, provider tables and deploy paths unchanged in README. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []
@@ -91,7 +91,7 @@ Upgrade in place with `uv tool upgrade astrbot --python 3.12`, or deploy via Doc
 
 ## Limitations
 
-AGPL-3.0 is the first thing to settle if you intend to modify and serve it, and the license also constrains how plugins interact with a hosted variant. Chat platforms impose their own ceilings that no amount of framework work removes: message length limits, rate limits, and the need for platform review or bot registration that varies by region. Roughly 1,500 open issues against a 41k-star repository points at real churn, so plan for upgrade friction. The plugin marketplace is a supply-chain surface worth reviewing before installing third-party plugins, and STT/TTS coverage across Chinese vendor endpoints is uneven outside the platforms the maintainers use.
+AGPL-3.0 is the first thing to settle if you intend to modify and serve it, and the license also constrains how plugins interact with a hosted variant. Chat platforms impose their own ceilings that no amount of framework work removes: message length limits, rate limits, and the need for platform review or bot registration that varies by region. Roughly 1,500 open issues against a 48k-star repository points at real churn, so plan for upgrade friction. The plugin marketplace is a supply-chain surface worth reviewing before installing third-party plugins, and STT/TTS coverage across Chinese vendor endpoints is uneven outside the platforms the maintainers use.
 
 ## Relation to the Arsenal
 

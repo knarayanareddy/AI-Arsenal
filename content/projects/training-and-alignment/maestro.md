@@ -12,10 +12,10 @@ primary_language: Python
 tags: [fine-tuning, multimodal, edge]
 maturity: beta
 cost_model: open-source
-github_stars: 2697
+github_stars: 2696
 github_stars_last_30d: 1
 trending_score: 15
-last_commit: "2026-11-23"
+last_commit: "2026-12-21"
 docs_url: "https://maestro.roboflow.com"
 demo_url: null
 phase: training-and-alignment
@@ -38,9 +38,9 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "GitHub API verified stars, license, primary language, topics, last commit, homepage and issue count. Model recipes, install extras, CLI flags and Colab links are read from the README; no fine-tune was run, so the VRAM and throughput figures implied by the Colab claims are unverified."
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 2,696 stars, last push 2026-12-21, Apache-2.0; docs site and PyPI resolve. Model recipes, install extras, CLI flags and Colab links come from the README; no fine-tune run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

@@ -13,10 +13,10 @@ org_or_maintainer: "kestra-io"
 tags: [orchestration, data]
 maturity: production
 cost_model: open-source
-github_stars: 30494
+github_stars: 30615
 github_stars_last_30d: 2093
 trending_score: 55
-last_commit: "2026-12-11"
+last_commit: "2026-12-25"
 docs_url: "https://kestra.io/docs"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: []
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: 28401 stars, Apache-2.0 license, Java primary language, last commit 2026-09-28, 20 GitHub topics including ai-agents, data-orchestration, workflow-automation. Trigger types, task catalog, control-flow semantics, and AI task types are from official docs; the platform was not deployed in this session."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, Apache-2.0 license, 30,615 stars and last push 2026-12-25 verified live via ungh.cc/GitHub. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/kestra-io/kestra", "date": "2026-09-28", "description": "28,401 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source":"github-trending","url":"https://github.com/kestra-io/kestra","date":"2026-12-27","description":"30,615 stars and last commit 2026-12-25 on GitHub as of 2026-12-27 (verified via GitHub and ungh.cc)"}]
 featured: false
 status: active
 ---
@@ -105,4 +105,4 @@ The scheduling and orchestration layer of the data-and-retrieval phase, and the 
 - [Plugin catalog](https://kestra.io/docs/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (28,401 stars, last commit 2026-09-28, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (30,615 stars, last commit 2026-12-25, license Apache-2.0, verified via GitHub on 2026-12-27)*

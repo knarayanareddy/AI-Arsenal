@@ -7,7 +7,7 @@ job:
 description: Firecracker-microVM sandboxes for running model-generated code, plus code-interpreter and desktop-control SDKs for agents
 url: https://e2b.dev
 cost_model: usage-based
-pricing_detail: Free hobby tier with usage credits; usage-based pro plans; open-source infra self-hostable
+pricing_detail: "Hobby free with one-time $100 usage credits; Pro from $150/month plus usage; open-source runtime self-hostable"
 tags:
   - agents
   - llm
@@ -17,7 +17,7 @@ stack:
   - python
   - go
 free_tier: true
-free_tier_limits: Hobby tier includes monthly sandbox-hours credit
+free_tier_limits: "Hobby: free with a one-time $100 usage credit (lower sandbox concurrency); Pro $150/month plus usage costs"
 self_hostable: true
 open_source: true
 source_url: https://github.com/e2b-dev/E2B
@@ -30,7 +30,7 @@ integrates_with:
   - langchain
   - langgraph
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: orchestration
@@ -47,15 +47,15 @@ avoid_when:
   - You have a hard requirement that code never leave your own infrastructure, because the hosted product is the documented path even though the client libraries are open source.
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (12,897), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: e2b-dev/E2B 15,389 stars, Apache-2.0, last push 2026-12-26; e2b-dev/runtime (Apache-2.0) has a self-host guide. Pricing page: Hobby free with one-time $100 credit, Pro from $150/month plus usage. Source-based check; no hands-on run."
 verdict: recommended
 verdict_rationale: The category leader for agent code-execution sandboxes; microVM isolation is the right default for untrusted code
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/e2b-dev/E2B
-    date: '2026-07-08'
-    description: 12,897 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 15,389 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -108,7 +108,7 @@ E2B competes with the in-process execution tools that agent frameworks reach for
 
 ## Limitations / When NOT to Use
 
-The quickstart requires an E2B account and API key, so the open-source client libraries alone are not a self-hosted story: the README documents signing up to the service to get a key before the first sandbox runs. Every command is a network round trip into a remote microVM, which adds latency to each agent step and makes the tool a poor fit for tight interactive loops. Being metered means a runaway agent loop is a cost incident, so you need concurrency and budget caps in your own code. The client libraries being Apache-2.0 does not make the sandboxing fabric open source, so the security boundary is a vendor claim that must be assessed rather than audited by you.
+The quickstart requires an E2B account and API key: the hosted service is the documented first path, and the README takes you to sign-up before the first sandbox runs. Every command is a network round trip into a remote microVM, which adds latency to each agent step and makes the tool a poor fit for tight interactive loops. Being metered means a runaway agent loop is a cost incident, so you need concurrency and budget caps in your own code. The client SDKs and the runtime (e2b-dev/runtime, Apache-2.0) are open source with a self-host guide, so self-hosting is possible, but you then own the microVM fleet, upgrades and capacity planning.
 
 ## Integration Patterns
 

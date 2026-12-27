@@ -13,7 +13,7 @@ org_or_maintainer: "optuna"
 tags: [retrieval, training]
 maturity: production
 cost_model: open-source
-github_stars: 15171
+github_stars: 15292
 github_stars_last_30d: 317
 trending_score: 40
 last_commit: "2026-12-11"
@@ -41,12 +41,12 @@ alternatives: [dvc]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (14854), MIT license, last commit 2026-09-25, Python as primary language and the topic list were API-verified. Sampler and pruner names, storage modes, define-by-run semantics, and the callback wiring are from official docs; the compute-cost warnings are engineering judgement rather than measurements for this entry."
+enrichment_notes: "Refreshed 2026-12-27: GitHub verified 15,292 stars, last push 2026-12-11, MIT; docs and site resolve. Sampler, pruner and storage claims come from official docs; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/optuna/optuna", "date": "2026-09-28", "description": "14,854 stars and last commit 2026-09-25 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/optuna/optuna", "date": "2026-12-27", "description": "15,292 stars and last commit 2026-12-11 on GitHub as of 2026-12-27 (GitHub)"}]
 featured: false
 status: active
 ---
@@ -124,4 +124,4 @@ This is the search layer in content/projects/training-and-alignment: the fine-tu
 - [Optuna website and tutorials](https://optuna.org)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (14,854 stars, last commit 2026-09-25, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (15,292 stars, last commit 2026-12-11, license MIT, verified via GitHub on 2026-12-27)*

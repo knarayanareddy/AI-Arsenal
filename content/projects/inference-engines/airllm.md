@@ -12,10 +12,10 @@ primary_language: Other
 tags: [efficiency, inference, training]
 maturity: beta
 cost_model: open-source
-github_stars: 44230
+github_stars: 44630
 github_stars_last_30d: 9079
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-25"
 docs_url: null
 demo_url: null
 phase: inference-engine
@@ -38,9 +38,9 @@ alternatives: [ollama, llama-cpp, sglang, vllm]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "GitHub API verified stars, license, primary language, topics, last commit, open-issue count and creation date. VRAM figures, disk requirements, dependency pins and code snippets come from the README and were not measured on this machine; no model was run."
+enrichment_notes: "Refreshed 2026-12-27: lyogavin/airllm verified via ungh.cc and GitHub (44,630 stars, last push 2026-12-25, Apache-2.0); README VRAM and disk figures were not re-measured. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

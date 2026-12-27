@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, graphs, cloud, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 310
+github_stars: 516
 github_stars_last_30d: 0
 trending_score: 12
-last_commit: "2026-12-12"
+last_commit: "2026-12-26"
 docs_url: "https://learn.microsoft.com/en-us/agent-framework/"
 demo_url: null
 paper_url: null
@@ -39,9 +39,9 @@ alternatives: [autogen, semantic-kernel]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Microsoft shipped Agent Framework 1.0 for Python and .NET in April 2026 per Visual Studio Magazine's coverage, explicitly as the designated evolution/successor to both AutoGen and Semantic Kernel, with official migration guides for users of both predecessor projects.
+enrichment_notes: "Refreshed 2026-12-27: Microsoft repo, MIT license, 516 stars, and last push 2026-12-26 verified live; April 2026 1.0 release and AutoGen/Semantic Kernel successor framing rechecked against Visual Studio Magazine. Source-based check; no hands-on run."
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:

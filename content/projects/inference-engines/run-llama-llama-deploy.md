@@ -41,12 +41,12 @@ alternatives: [llamaindex]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (2068), MIT license, last commit 2026-04-06, primary language Python, and all six topics were read from the GitHub API. The event-driven execution model, generated typed API, model deployments with a selector, and the CLI surface come from the official docs; no deployment was run and no control plane was started here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified and confirmed archived (public archive, last push 2026-11-13); 2,062 stars, MIT; docs.llamaindex.ai resolves but the specific llama_deploy docs page is gone. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/run-llama/llama_deploy", "date": "2026-09-28", "description": "2,068 stars and last commit 2026-04-06 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/run-llama/llama_deploy", "date": "2026-09-28", "description": "2,062 stars and last push 2026-11-13 on GitHub as of 2026-12-27; repository archived (GitHub)"}]
 featured: false
 status: archived
 ---
@@ -129,7 +129,7 @@ A long run streams progress as events, so a client disconnect does not kill the 
 
 ## Limitations
 
-The deployment model is built on LlamaIndex workflow abstractions, so a team using a different agent framework gets nothing from it, which is a real scope limit rather than a preference. Event-driven execution and a separate control plane add infrastructure: a serverless-style layer, a control plane service, and its store are all components you now operate, and that is heavy for a single internal agent. The project is young and pre-1.0, so configuration formats, the CLI surface, and deployment behavior have all shifted between releases, and there is no long record of production failures to learn from. Streaming a long run well is not the same as handling a partial failure mid-tool-call, where resume and idempotency are your problem. Auth is basic, so anything beyond a trusted network needs a gateway in front of it, and adding one more service to a small stack is a cost teams underestimate.
+Upstream is archived (public archive, last push 2026-11-13), so expect no further fixes or releases. The deployment model is built on LlamaIndex workflow abstractions, so a team using a different agent framework gets nothing from it, which is a real scope limit rather than a preference. Event-driven execution and a separate control plane add infrastructure: a serverless-style layer, a control plane service, and its store are all components you now operate, and that is heavy for a single internal agent. The project is young and pre-1.0, so configuration formats, the CLI surface, and deployment behavior have all shifted between releases, and there is no long record of production failures to learn from. Streaming a long run well is not the same as handling a partial failure mid-tool-call, where resume and idempotency are your problem. Auth is basic, so anything beyond a trusted network needs a gateway in front of it, and adding one more service to a small stack is a cost teams underestimate.
 
 ## Relation to the Arsenal
 
@@ -138,8 +138,7 @@ This is an inference-engine phase entry in the tools subcategory, and it is the 
 ## Resources
 
 - [llama_deploy GitHub repository](https://github.com/run-llama/llama_deploy)
-- [llama_deploy documentation](https://developers.llamaindex.ai/)
-- [llama_deploy CLI reference](https://developers.llamaindex.ai/python/llama_deploy/)
+- [llama_deploy documentation](https://github.com/run-llama/llama_deploy#readme)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (2,068 stars, last commit 2026-04-06, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (2,062 stars, archived, last push 2026-11-13, license MIT, verified via GitHub on 2026-12-27)*

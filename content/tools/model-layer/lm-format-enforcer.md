@@ -29,7 +29,7 @@ alternatives:
 integrates_with:
   - vllm
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: model-layer
@@ -43,15 +43,15 @@ avoid_when:
   - You need a full grammar/programming model for generation; Outlines and Guidance offer richer languages
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (2,024), license, and last push (2026-04-04) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: noamgat/lm-format-enforcer verified (2,047 stars, MIT, last push 2026-12-03) via ungh.cc and GitHub; the earlier 2026-04-04 push date was stale. Feature claims from official docs. Source-based check; no hands-on run."
 verdict: solid-choice
 verdict_rationale: A pragmatic, engine-integrated constrained-decoding option; Outlines has more mindshare but LMFE's flexibility approach reduces schema-forcing artifacts
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/noamgat/lm-format-enforcer
-    date: '2026-07-08'
-    description: 2,024 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: 2,047 stars on GitHub as of 2026-12-27 (GitHub API)
 ---
 
 ## Overview
@@ -114,7 +114,7 @@ pip install lm-format-enforcer
 
 ## Buzz & Reception
 
-- 2,024 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 2,047 stars on GitHub as of 2026-12-27 (verified via the GitHub API).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer*

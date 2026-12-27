@@ -3,7 +3,7 @@ id: "practical-ai-podcast"
 title: "Practical AI (Changelog)"
 entry_type: community
 kind: creator
-url: "https://changelog.com/practicalai"
+url: "https://practicalai.show/"
 topics:
   - llm-engineering
   - infra
@@ -12,8 +12,8 @@ audience:
   - practitioner
 access: public
 activity_level: very-active
-activity_evidence: "Confirmed weekly cadence: E361 published 2026-06-25, E360 on 2026-06-11, E359 on 2026-06-04, E358 on 2025-05-28 -- roughly biweekly-to-weekly through mid-2026; Podchaser independently lists 'Active' status with latest episode 2026-02-18 (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "Weekly cadence confirmed via the show's RSS feed: episodes published 2026-12-17 ('An AI Agent Walks Into a Bank…'), 2026-12-10 and 2026-12-03; the feed lists 387 items (checked 2026-12-27). The old changelog.com/practicalai URL now redirects to practicalai.show."
+last_checked: "2026-12-27"
 safety_level: generally-safe
 how_to_get_value:
   - "Look for 'Fully Connected' episodes specifically if you want the hosts' own analysis (e.g. Stanford AI Index breakdowns) rather than a guest interview"
@@ -23,9 +23,9 @@ what_to_avoid:
 owner_org: "Changelog Media"
 cost: "free"
 related_communities: []
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "Cadence cross-checked between a direct show-page fetch (dated episodes through June 2026) and an independent third-party podcast directory (Podchaser) that separately lists the show as 'Active' -- two independent sources agree."
+enrichment_notes: "Refreshed 2026-12-27: show RSS feed checked; weekly episodes continue through 2026-12-17 and the feed lists 387 items. URL updated to practicalai.show (the former changelog.com/practicalai path redirects there). Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -38,7 +38,7 @@ Practitioners who want AI content focused on what's actually shipping in product
 
 ## What you'll get
 
-- A long-running (since 2018), consistently active show with a large back catalog (340+ episodes as of 2026)
+- A long-running (since 2018), consistently active show with a large back catalog (387 items in the RSS feed as of 2026-12-27)
 - A recurring "Fully Connected" format where the two hosts break down current reports (e.g. the Stanford AI Index) and industry news directly
 - Interviews with practitioners actually deploying AI systems, not just researchers or vendors
 
@@ -52,7 +52,7 @@ Don't assume every episode is a deep technical how-to -- the "Fully Connected" f
 
 ## Activity & health
 
-Confirmed cadence via a direct show-page fetch: E361 (2026-06-25), E360 (2026-06-11), E359 (2026-06-04), and E358 (2025-05-28) -- roughly weekly-to-biweekly through mid-2026. An independent third-party podcast directory (Podchaser) separately lists the show's status as "Active" (checked 2026-07-06). Two independently corroborating sources support `activity_level: very-active`.
+Weekly cadence confirmed via the show's RSS feed: episodes published 2026-12-17 ("An AI Agent Walks Into a Bank…"), 2026-12-10 ("Building Safer AI Agents: Zero Trust & Risk Management") and 2026-12-03; the feed lists 387 items (checked 2026-12-27). This consistent weekly publishing supports `activity_level: very-active`.
 
 ## Safety & moderation
 
@@ -64,8 +64,8 @@ Complements this Arsenal's build-examples and production-deployment coverage wit
 
 ## Resources
 
-- [Practical AI (Changelog)](https://changelog.com/practicalai)
-- [Third-party directory confirming active status](https://www.podchaser.com/podcasts/practical-ai-699732)
+- [Practical AI](https://practicalai.show/)
+- [Practical AI RSS feed](https://practicalai.show/feed)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*

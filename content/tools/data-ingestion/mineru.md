@@ -7,7 +7,7 @@ job:
 description: OpenDataLab's high-fidelity PDF-to-Markdown/JSON extraction tool built on layout, formula, and table recognition models
 url: https://mineru.net
 cost_model: open-source
-pricing_detail: AGPL-3.0 open source; hosted API on mineru.net
+pricing_detail: "Apache-2.0 with additional terms (commercial licence above 100M MAU or $20M/month revenue); hosted API on mineru.net"
 tags:
   - data
   - rag
@@ -27,7 +27,7 @@ alternatives:
   - llamaparse
 integrates_with: []
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -36,21 +36,21 @@ audience:
   - research
 best_when:
   - Scientific/technical PDFs where formulas (to LaTeX), tables (to HTML), and multi-column layouts must survive extraction
-  - Corpus-scale document processing on your own GPUs with a permissively usable pipeline (model weights are open)
+  - Corpus-scale document processing on your own GPUs (model weights are open; Apache-2.0 plus additional terms)
 avoid_when:
-  - AGPL is a problem for your product's licensing posture
+  - "The additional licence terms are a problem: commercial use needs a separate licence above 100M MAU or $20M monthly revenue, and online services must attribute MinerU"
   - Simple digital-native PDFs — lighter converters (MarkItDown, pypdf) are much cheaper to run
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: Star count (73,903), license, and last push (2026-07-08) verified via the GitHub API on 2026-07-08. Feature claims are from official docs; not yet hands-on verified here.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (86,272 stars, last push 2026-12-26); LICENSE.md is Apache-2.0 plus additional terms (commercial licence above 100M MAU or $20M/month revenue; attribution for online services); docs site resolves. No hands-on run."
 verdict: recommended
-verdict_rationale: Among the strongest open PDF-extraction stacks, especially for scientific documents; AGPL and GPU needs are the tradeoffs
+verdict_rationale: Among the strongest open PDF-extraction stacks, especially for scientific documents; the additional licence terms and GPU needs are the tradeoffs
 status: active
 buzz_sources:
   - source: github-trending
     url: https://github.com/opendatalab/MinerU
-    date: '2026-07-08'
-    description: 73,903 stars on GitHub as of 2026-07-08 (GitHub API)
+    date: '2026-12-27'
+    description: "86,272 stars on GitHub as of 2026-12-27 (ungh.cc/GitHub)"
 ---
 
 ## Overview
@@ -116,7 +116,7 @@ Follow the official documentation at https://opendatalab.github.io/MinerU/ for t
 
 ## Buzz & Reception
 
-- 73,903 stars on GitHub as of 2026-07-08 (verified via the GitHub API).
+- 86,272 stars on GitHub as of 2026-12-27 (verified via GitHub).
 
 ---
-*Last reviewed: 2026-07-08 by @maintainer; both verified via the GitHub API.*
+*Last reviewed: 2026-12-27 by @maintainer; verified on GitHub.*

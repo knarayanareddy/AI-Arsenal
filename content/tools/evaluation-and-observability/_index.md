@@ -45,13 +45,13 @@ _No star-tracked entries yet._
 ### Browse All
 
 - [Agentic Security](./agentic-security.md) — Open-source scanner and fuzzer that probes LLM endpoints with multimodal, multi-step jailbreak and reinforcement-learning attack suites
-- [AgentOps](./agentops.md) — Python SDK and MIT-licensed dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
+- [AgentOps](./agentops.md) — Python SDK and open-source dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
 - [AI Infra Guard](./ai-infra-guard.md) — Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product
 - [Arize AX](./arize-ax.md) — Managed agent observability and evaluation platform with issue detection, experiments and managed agents
 - [Astra Autonomous Pentest](./astra-autonomous-pentest.md) — Continuous AI-powered penetration testing for applications, APIs, and cloud infrastructure
 - [Cekura](./cekura.md) — Voice AI evaluation and monitoring platform with simulated call testing, benchmarks, and production call scoring
-- [Code Arena](./code-arena.md) — Benchmark and compare AI models in a competitive coding environment
-- [Conan](./conan.md) — Live HUD for monitoring and interacting with AI agent sessions on macOS
+- [Code Arena](./code-arena.md) — Benchmark and compare AI coding models by having them build apps side by side, with community votes feeding public leaderboards
+- [Conan](./conan.md) — Native macOS live HUD that wraps Claude Code sessions, surfacing prompts, tool calls, skills and token usage
 - [Confident AI](./confident-ai.md) — LLM evaluation and observability platform built around the open-source DeepEval framework
 - [Coval](./coval.md) — Simulation, evaluation and observability platform specialized for voice and chat AI agents
 - [Datadog LLM Observability](./datadog-llm-observability.md) — Datadog module for tracing, monitoring and evaluating LLM and agent calls beside infrastructure telemetry
@@ -82,7 +82,7 @@ _No star-tracked entries yet._
 - [LLM Guard](./llm-guard.md) — Open-source security toolkit of input/output scanners for LLM interactions — prompt injection, PII, toxicity, and more
 - [LM Evaluation Harness (EleutherAI)](./lm-evaluation-harness.md) — The de facto standard benchmark harness for language models — hundreds of academic tasks behind one CLI, and the backend of the Open LLM Leaderboard
 - [Malm](./malm.md) — Open-source evals that run real tasks against a CLI or MCP server with Claude Code, Codex, or OpenCode
-- [Monako Glass](./monako-glass.md) — Visualize and understand AI model outputs with dynamic Pulse Rings and overlays
+- [Monako Glass](./monako-glass.md) — AI-output visualization tool with dynamic Pulse Rings (unverified; monako.ai now sells Monako Glass Linux smart glasses)
 - [NeMo Guardrails](./nemo-guardrails.md) — NVIDIA framework for adding programmable guardrails to LLM applications
 - [nvidia_gpu_exporter](./nvidia-gpu-exporter.md) — NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings
 - [OpenAI Evals](./openai-evals.md) — An open-source framework for evaluating language model behavior
@@ -97,8 +97,8 @@ _No star-tracked entries yet._
 - [Rebuff](./rebuff.md) — Prompt injection detection and guardrail toolkit for LLM applications
 - [Roark](./roark.md) — Voice and chat AI quality platform for simulated calls, production call monitoring, and audio-native scoring
 - [SkillSpector](./skillspector.md) — Security scanner from NVIDIA that detects vulnerabilities and malicious patterns in AI agent skills
-- [Spotlight by Backplanes](./spotlight-by-backplanes.md) — Understand, improve, and track AI agent sessions with observability tooling
-- [Superlog](./superlog.md) — Real-time log aggregation platform designed for serverless debugging
+- [Spotlight by Backplanes](./spotlight-by-backplanes.md) — Session reports for Claude Code and Codex that show what the coding agent built, what to fix, and where tokens went
+- [Superlog](./superlog.md) — AI telemetry analysis that scans logs, finds production issues alerts miss, and posts findings with root cause to Slack
 - [TruLens](./trulens.md) — An evaluation and tracking toolkit for LLM and RAG applications
 - [UltraEval-Audio](./ultraeval-audio.md) — OpenBMB framework for evaluating ASR, TTS, audio codec, and audio-language models
 - [UpTrain](./uptrain.md) — Open-source LLM evaluation toolkit with 20+ prebuilt checks for RAG quality, safety, and conversation metrics

@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [data, security, tool-use, routing]
 maturity: beta
 cost_model: self-hostable
-github_stars: 6382
+github_stars: 6460
 github_stars_last_30d: 471
 trending_score: 53
-last_commit: "2026-12-12"
+last_commit: "2026-12-27"
 docs_url: "https://oomol.com"
 demo_url: null
 phase: data-and-retrieval
@@ -38,9 +38,9 @@ alternatives: [n8n, composio]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "API-verified: stars 5911, Apache-2.0, TypeScript, last commit 2026-09-28, topics, homepage. From README: 1500+ providers, 10000+ actions, four credential types, lazy-loaded executors, SDK/oo CLI/MCP/OpenAPI surfaces, SQLite or PostgreSQL, Node.js 22+. Dynamic badge counts not fetched."
+enrichment_notes: "Refreshed 2026-12-27: oomol-lab/open-connector verified on GitHub (6,460 stars, last push 2026-12-27). LICENSE.txt is a modified Apache 2.0 (extra conditions), recorded as Apache-2.0. Stars and last_commit updated. Source-based check; no hands-on run."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

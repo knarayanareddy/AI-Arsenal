@@ -8,7 +8,7 @@ job:
 description: Secure AI web browsing by cleaning content and masking PII during agent runs
 url: https://github.com/pixiebrix/agent-browser-shield
 cost_model: freemium
-pricing_detail: Free tier with paid upgrades
+pricing_detail: "Source-available under PolyForm Shield 1.0.0 (free for most uses; commercial licence required to offer a competing product); PixieBrix browser platform from $5/user/month (annual)"
 tags:
   - security
   - retrieval
@@ -16,16 +16,16 @@ maturity: beta
 stack:
   - python
 free_tier: true
-free_tier_limits: See official pricing page; limits may change
-self_hostable: false
+free_tier_limits: "The extension is free to use under PolyForm Shield 1.0.0; a commercial licence is required for competing products"
+self_hostable: true
 open_source: false
-source_url: null
-docs_url: null
-github_url: null
+source_url: "https://github.com/pixiebrix/agent-browser-shield"
+docs_url: "https://pixiebrix.github.io/agent-browser-shield/"
+github_url: "https://github.com/pixiebrix/agent-browser-shield"
 alternatives: []
 integrates_with: []
 added_date: '2026-06-14'
-last_reviewed: '2026-06-30'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: data-ingestion
@@ -36,13 +36,10 @@ best_when:
   - You need a defensive layer against prompt-injection-via-webpage attacks during agentic browsing
 avoid_when:
   - Your agents never browse untrusted live web content (the risk this tool addresses doesn't apply)
-  - You need an open-source or self-hostable security layer
+  - You need an OSI open-source licence or a hosted service with an SLA
 version_tracked: null
 enrichment_status: reviewed
-enrichment_notes: |-
-  Closed-source security product sourced from a curated newsletter; not independently verified against production usage or third-party security review.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub (38 stars, last push 2026-12-23); source-available under PolyForm Shield 1.0.0 (not OSI open source), browser extension with 35+ rules; PixieBrix pricing checked (Starter $5/user/mo annual). Source-based check; no hands-on run."
 verdict: watching
 verdict_rationale: New PII-masking browser layer; verify coverage of your data classes
 status: active
@@ -55,7 +52,7 @@ buzz_sources:
 
 ## Overview
 
-A security tool that sits between an autonomous agent and the live web, sanitizing page content and masking PII before it reaches the model, defending against prompt-injection-via-webpage attacks.
+A browser extension from PixieBrix that applies 35+ rules to keep an AI agent safe while browsing, sanitizing page content and masking PII before it reaches the model and defending against prompt-injection-via-webpage attacks.
 
 ## Why It's in the Arsenal
 
@@ -76,7 +73,7 @@ The pipeline is fetch to parse to normalise, and each stage drops information; t
 ## Getting Started
 
 ```bash
-# Open the project page and follow the documented onboarding.
+# Load the unpacked extension (Node >= 24, Bun >= 1.3, Chrome 148+) or follow the README:
 # https://github.com/pixiebrix/agent-browser-shield
 ```
 
@@ -95,7 +92,7 @@ The pipeline is fetch to parse to normalise, and each stage drops information; t
 
 ## Limitations / When NOT to Use
 
-- Depending on Agent Browser Shield means depending on someone else's availability and pricing, and the exit cost rises with how deeply it is wired into your call sites.
+- The licence is source-available (PolyForm Shield 1.0.0), not OSI open source: use is free, but offering a competing product requires a commercial licence from PixieBrix.
 - Documentation for Agent Browser Shield describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.
 - Agent Browser Shield is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.
 
@@ -116,4 +113,4 @@ The pipeline is fetch to parse to normalise, and each stage drops information; t
 
 ---
 
-_Last reviewed: 2026-06-30 by @maintainer; both verified via the GitHub API._
+_Last reviewed: 2026-12-27 by @maintainer; repo and licence verified on GitHub._

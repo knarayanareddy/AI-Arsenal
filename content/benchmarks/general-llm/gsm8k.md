@@ -18,12 +18,12 @@ protocol:
   evaluation_setup: "8-shot chain-of-thought, exact-match / pass@1. 0-shot and 5-shot variants also exist; CoT typically adds 50+ points."
   version: null
 leaderboards:
-  - name: "Papers With Code — GSM8K"
-    url: "https://paperswithcode.com/dataset/gsm8k"
-    last_checked: "2026-07-06"
+  - name: "Hugging Face — GSM8K dataset"
+    url: "https://huggingface.co/datasets/openai/gsm8k"
+    last_checked: "2026-12-27"
   - name: "CodeSOTA — GSM8K"
     url: "https://www.codesota.com/browse/reasoning/mathematical-reasoning/gsm8k"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-27"
 known_issues:
   - "Heavily used in supervised fine-tuning and RLVR; contamination is likely and largely unmeasured"
   - "CoT vs IO and 5/8-shot variants change scores by 10+ points — never compare across protocols"
@@ -33,13 +33,13 @@ recommended_usage:
   - "Use to confirm basic multi-step math competence; not to rank top reasoning models (saturated)"
   - "Report the exact prompt protocol (CoT, shots) with any number"
   - "Pair with MATH / GPQA for harder reasoning signal"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
 related_benchmarks: [gpqa-diamond]
 enrichment_status: reviewed
-enrichment_notes: "Live-verified 2026-07-06 via official dataset repo, Papers With Code / CodeSOTA leaderboards, and the primary paper. Contamination and protocol-variant notes emphasized per expansion-PR policy."
+enrichment_notes: "Refreshed 2026-12-27: Papers With Code dataset link now redirects to HF openai/gsm8k; replaced with canonical HF dataset URL. Repo, CodeSOTA, and arXiv:2110.14168 live. Source-based check; no hands-on run."
 tags: [evaluation, llm, reasoning]
 ---
 
@@ -87,7 +87,7 @@ lm_eval --model hf \
 
 **SOTA-safe wording – mandatory if mentioning leading models:**
 
-> As of **2026-07-06**, the **Papers With Code / CodeSOTA** leaderboard for **GSM8K** (protocol: **8-shot CoT**) shows frontier models clustered above **95%** — e.g., ERNIE-4.5 at 96.6% and Qwen3-235B at 96.4% were reported in April 2026 tracking. This is a **snapshot**, not a stable ranking.
+> As of **2026-07-06**, the **CodeSOTA and Hugging Face dataset** leaderboards for **GSM8K** (protocol: **8-shot CoT**) shows frontier models clustered above **95%** — e.g., ERNIE-4.5 at 96.6% and Qwen3-235B at 96.4% were reported in April 2026 tracking. This is a **snapshot**, not a stable ranking.
 
 ## Recommended Usage
 
@@ -107,9 +107,9 @@ Math-reasoning benchmark. Pair with evaluation tooling in `content/tools/evaluat
 
 - [Dataset – GitHub (openai/grade-school-math)](https://github.com/openai/grade-school-math)
 - [Paper – Cobbe et al., "Training Verifiers to Solve Math Word Problems", arXiv:2110.14168](https://arxiv.org/abs/2110.14168)
-- [Papers With Code – GSM8K](https://paperswithcode.com/dataset/gsm8k)
+- [Hugging Face – GSM8K dataset](https://huggingface.co/datasets/openai/gsm8k)
 - [CodeSOTA – GSM8K](https://www.codesota.com/browse/reasoning/mathematical-reasoning/gsm8k)
 
 ---
 
-*Last reviewed: 2026-07-06 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

@@ -22,7 +22,7 @@ featured: false
 github_stars_last_30d: 3079
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: sherpa-onnx
@@ -42,8 +42,8 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 16592
-last_commit: '2026-12-12'
+github_stars: 16913
+last_commit: '2026-12-26'
 docs_url: https://k2-fsa.github.io/sherpa/onnx/index.html
 phase: inference-engine
 domain:
@@ -62,7 +62,7 @@ best_for:
 avoid_if:
   - You want a single named SOTA model rather than a runtime that hosts many exported models
   - Your deployment is a cloud GPU service where a Python/PyTorch serving stack is simpler to tune
-enrichment_notes: Repository, Apache-2.0 license, and 2026-07-10 activity verified via the GitHub API on 2026-07-12. Accuracy depends on the specific exported model chosen, not the runtime.
+enrichment_notes: "Refreshed 2026-12-27: repo and docs verified; 16,913 stars, Apache-2.0, last push 2026-12-26. Accuracy depends on the specific exported model chosen, not the runtime; source-based check; no hands-on run."
 ---
 
 ## Overview

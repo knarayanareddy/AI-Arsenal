@@ -38,9 +38,10 @@ tags:
   - training
   - efficiency
 added_date: "2026-06-13"
-last_reviewed: "2026-07-01"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 enrichment_status: reviewed
+enrichment_notes: "Refreshed 2026-12-27: arXiv record, authors, microsoft/LoRA repo, OpenReview page and PEFT docs link re-checked. Source-based check; no hands-on run."
 ---
 
 ## Overview

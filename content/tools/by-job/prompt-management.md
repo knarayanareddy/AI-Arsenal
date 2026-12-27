@@ -9,7 +9,7 @@ tags:
   - data
 related_entries: []
 added_date: "2026-06-13"
-last_reviewed: "2026-06-13"
+last_reviewed: "2026-12-27"
 added_by: "maintainer"
 status: "active"
 ---
@@ -140,7 +140,7 @@ This table is exhaustive for tools tagged with job = prompt-management.
 | [Portkey](../serving-and-deployment/portkey.md) | serving and deployment | freemium | Yes | Yes | Yes | python, typescript | recommended |
 | [PromptBranch](../dx-and-tooling/promptbranch.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | watching |
 | [PromptKit](../dx-and-tooling/promptkit.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | watching |
-| [PromptLayer](../dx-and-tooling/promptlayer.md) | dx and tooling | freemium | Yes | Yes | No | python, typescript | solid-choice |
+| [PromptLayer](../dx-and-tooling/promptlayer.md) | dx and tooling | freemium | No | No | No | python, typescript | deprecated |
 | [Prompty](../dx-and-tooling/prompty.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript, python | solid-choice |
 | [Vellum](../dx-and-tooling/vellum.md) | dx and tooling | freemium | Yes | No | No | python | solid-choice |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->

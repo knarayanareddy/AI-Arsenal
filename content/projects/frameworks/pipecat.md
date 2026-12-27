@@ -17,10 +17,10 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 17758
+github_stars: 18213
 github_stars_last_30d: 2595
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-26'
 docs_url: https://github.com/pipecat-ai/pipecat#readme
 demo_url: null
 paper_url: null
@@ -54,23 +54,23 @@ integrates_with:
   - ollama
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (15,163), forks (2,625), licence (BSD-2-Clause), primary language (Python), created 2023-12-27, and last commit (2026-09-03) verified via the GitHub API on 2026-09-03. Maintainer attribution to Daily comes from the repository description. Architecture claims derive from the README and repository topics, not hands-on verification.
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo, BSD-2-Clause license, 18,213 stars, Python, and last push 2026-12-26 verified live; maintainer attribution to Daily from repo description. Architecture claims from README, not hands-on run."
 added_date: '2026-09-03'
-last_reviewed: '2026-09-03'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/pipecat-ai/pipecat
-    date: '2026-09-03'
-    description: 15,163 stars on GitHub as of 2026-09-03 (GitHub API), created 2023-12-27
+    date: '2026-12-27'
+    description: 18,213 stars on GitHub as of 2026-12-27 (GitHub API), created 2023-12-27
 featured: false
 status: active
 ---
 
 ## Overview
 
-Pipecat is a Python framework for realtime voice and multimodal conversational applications, released under the permissive BSD-2-Clause licence and maintained by Daily alongside its community. Its organising idea is that everything moving through a voice session — microphone audio, transcription partials, model tokens, synthesised speech, transport events — is a typed frame, and an application is a directed pipeline of processors that consume and emit those frames. That framing turns latency and interruption handling into pipeline concerns you can inspect and reorder, rather than behaviour locked inside a hosted endpoint. It has been developed since 2023-12-27 and reached roughly 15,200 stars by 2026-09-03.
+Pipecat is a Python framework for realtime voice and multimodal conversational applications, released under the permissive BSD-2-Clause licence and maintained by Daily alongside its community. Its organising idea is that everything moving through a voice session — microphone audio, transcription partials, model tokens, synthesised speech, transport events — is a typed frame, and an application is a directed pipeline of processors that consume and emit those frames. That framing turns latency and interruption handling into pipeline concerns you can inspect and reorder, rather than behaviour locked inside a hosted endpoint. It has been developed since 2023-12-27 and reached roughly 18,200 stars by 2026-12-27.
 
 ## Why it's in the Arsenal
 
@@ -126,4 +126,4 @@ Catalogued in the framework phase because it is a library you build an applicati
 - [README](https://github.com/pipecat-ai/pipecat#readme)
 
 ---
-*Recorded from the GitHub API on 2026-09-03 by @maintainer — enrichment_status: draft. 15,163 stars, 2,625 forks, BSD-2-Clause, Python, created 2023-12-27, last commit 2026-09-03.*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (18,213 stars, BSD-2-Clause, Python, created 2023-12-27, last commit 2026-12-26, verified via GitHub on 2026-12-27).*

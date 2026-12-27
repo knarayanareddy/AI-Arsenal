@@ -12,7 +12,7 @@ primary_language: TypeScript
 tags: [agents, routing, stateful, inference]
 maturity: alpha
 cost_model: open-source
-github_stars: 2420
+github_stars: 2268
 github_stars_last_30d: 67
 trending_score: 20
 last_commit: "2026-07-18"
@@ -38,9 +38,9 @@ alternatives: [claude-code]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars, license, last commit, primary language, topics and issue count came from the GitHub API. Gateway architecture, ports, disk layout, provider list, control types and install commands are read from the official README and docs index; the runtime was not installed or exercised."
+enrichment_notes: "Refreshed 2026-12-27: repo verified on GitHub; 2,268 stars, last push 2026-07-18, MIT, TypeScript. Gateway architecture, ports, disk layout, providers and install commands unchanged in README/docs; runtime not installed. Source-based check."
 added_date: '2026-09-28'
-last_reviewed: '2026-09-28'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

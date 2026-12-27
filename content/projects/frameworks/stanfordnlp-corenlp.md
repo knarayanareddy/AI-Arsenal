@@ -13,11 +13,11 @@ org_or_maintainer: "stanfordnlp"
 tags: [data]
 maturity: production
 cost_model: open-source
-github_stars: 10131
+github_stars: 10134
 github_stars_last_30d: 9
 trending_score: 16
-last_commit: "2026-12-12"
-docs_url: "http://stanfordnlp.github.io/CoreNLP/"
+last_commit: "2026-12-23"
+docs_url: "https://stanfordnlp.github.io/CoreNLP/"
 demo_url: null
 paper_url: null
 paper_id: null
@@ -41,12 +41,12 @@ alternatives: [explosion-spacy]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (10122), GPL-3.0 license, last commit 2026-09-28, Java as primary language and the topic list were API-verified. Annotator list, pipeline construction, token and POS stability, the TensorFlow Lite neural components, and the stanza relationship come from official docs and repo history; the CPU-only latency and licence-constraint warnings are documented behaviour and engineering judgement."
+enrichment_notes: "Refreshed 2026-12-27: repo, GPL-3.0 license, docs, and activity verified via GitHub; 10,134 stars, last push 2026-12-23. Annotator pipeline and TensorFlow Lite CPU claims remain from official docs. Source-based check; no pipeline run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/stanfordnlp/CoreNLP", "date": "2026-09-28", "description": "10,122 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/stanfordnlp/CoreNLP", "date": "2026-12-27", "description": "10,134 stars and last push 2026-12-23 on GitHub as of 2026-12-27"}]
 featured: false
 status: active
 ---
@@ -125,4 +125,4 @@ This is the Java NLP entry in content/projects/frameworks, and the useful readin
 - [Stanza, the modern successor client](https://github.com/stanfordnlp/stanza)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (10,122 stars, last commit 2026-09-28, license GPL-3.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (10,134 stars, last commit 2026-12-23, license GPL-3.0, verified on GitHub)*

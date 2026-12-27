@@ -16,10 +16,10 @@ tags:
   - tool-use
 maturity: production
 cost_model: open-source
-github_stars: 52033
+github_stars: 52316
 github_stars_last_30d: 4668
 trending_score: 55
-last_commit: '2026-12-12'
+last_commit: '2026-12-26'
 docs_url: https://supervision.roboflow.com
 demo_url: null
 paper_url: null
@@ -49,16 +49,16 @@ alternatives:
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: Stars (47.3k), MIT, and active development (last push 2026-07-08) verified via the GitHub API on 2026-07-08. Model-connector coverage per official docs; maintained by Roboflow with a large community.
+enrichment_notes: "Refreshed 2026-12-27: repo, MIT license, docs, and activity verified via GitHub; 52,316 stars, last push 2026-12-26. Detections API and Roboflow backing remain as documented. Source-based check; no hands-on run."
 added_date: '2026-07-08'
-last_reviewed: '2026-07-08'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources:
   - source: github-trending
     url: https://github.com/roboflow/supervision
-    date: '2026-07-08'
-    description: 47.3k stars, MIT, Roboflow-backed
+    date: '2026-12-27'
+    description: 52.3k stars, MIT, Roboflow-backed
 featured: false
 status: active
 ---
@@ -69,7 +69,7 @@ Supervision is the utility layer between CV models and CV applications: `sv.Dete
 
 ## Why it's in the Arsenal
 
-Every applied CV project re-implements the same postprocessing — drawing, counting, zone logic, format conversion — and Supervision is the community's consolidation of that layer (47k+ stars). Its model-agnostic core also has architectural value: it decouples application logic from detector choice, which is exactly the coupling that makes CV codebases brittle as the model landscape shifts under them.
+Every applied CV project re-implements the same postprocessing — drawing, counting, zone logic, format conversion — and Supervision is the community's consolidation of that layer (52k+ stars). Its model-agnostic core also has architectural value: it decouples application logic from detector choice, which is exactly the coupling that makes CV codebases brittle as the model landscape shifts under them.
 
 ## Architecture
 

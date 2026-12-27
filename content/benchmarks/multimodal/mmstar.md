@@ -25,15 +25,15 @@ known_issues:
   - Multiple-choice format still permits some elimination strategies
   - Capability taxonomy is the authors' choice and may not map to your use case
 leaderboards:
-  - name: MMStar (Papers with Code)
-    url: https://paperswithcode.com/dataset/mmstar
-    last_checked: '2026-07-08'
+  - name: MMStar — Hugging Face dataset
+    url: https://huggingface.co/datasets/Lin-Chen/MMStar
+    last_checked: "2026-12-27"
 recommended_usage:
   - Prefer it over older multimodal MCQ benchmarks when you specifically want to test vision-dependence, not text priors
   - Read the multimodal-gain metric — it quantifies how much the image actually helped versus a text-only baseline
   - Use the per-capability breakdown to target weaknesses (e.g. fine-grained perception vs. logical reasoning)
   - Combine with a larger benchmark (MMMU/MMBench) for coverage, using MMStar as the vision-honesty check
-last_reviewed: '2026-07-08'
+last_reviewed: "2026-12-27"
 reference_paper: null
 benchmark_suite_project: null
 harness_tools: []
@@ -42,10 +42,7 @@ related_benchmarks:
   - mmbench
   - seed-bench
 enrichment_status: reviewed
-enrichment_notes: |-
-  Authored from the MMStar paper (arXiv:2403.20330) and MMStar-Benchmark/MMStar repo; URLs verified 2026-07-08.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: verified MMStar-Benchmark/MMStar repo and arXiv:2403.20330 live; replaced dead Papers With Code link with the Hugging Face Lin-Chen/MMStar dataset page. Claims unchanged. Source-based check; no hands-on run."
 tags:
   - evaluation
   - multimodal
@@ -91,7 +88,7 @@ git clone https://github.com/MMStar-Benchmark/MMStar
 ## How to Interpret Scores
 
 - Read accuracy together with the multimodal-gain metric: a high accuracy but low gain means the model is leaning on text priors, not vision.
-- As of **2026-07-08**, MMStar is a standard "vision-honesty" check precisely because it exposes models that score well on other benchmarks via language shortcuts.
+- As of **2026-12-27**, MMStar remains a standard "vision-honesty" check precisely because it exposes models that score well on other benchmarks via language shortcuts.
 - Use the per-capability breakdown rather than the single number to locate concrete perception vs. reasoning gaps.
 
 ## Recommended Usage
@@ -113,6 +110,6 @@ Vision-dependence-focused multimodal benchmark in the multimodal category; a rig
 
 ## Resources
 
-- [MMStar (Papers with Code)](https://paperswithcode.com/dataset/mmstar)
+- [MMStar dataset — Hugging Face](https://huggingface.co/datasets/Lin-Chen/MMStar)
 - [MMStar-Benchmark/MMStar repo](https://github.com/MMStar-Benchmark/MMStar)
 - [MMStar paper — Chen et al., 2024](https://arxiv.org/abs/2403.20330)

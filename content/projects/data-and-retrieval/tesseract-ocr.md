@@ -21,7 +21,7 @@ featured: false
 github_stars_last_30d: 2639
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: tesseract-ocr
@@ -40,8 +40,8 @@ tags:
   - data
 maturity: production
 cost_model: open-source
-github_stars: 77901
-last_commit: '2026-12-12'
+github_stars: 78124
+last_commit: '2026-12-25'
 docs_url: https://tesseract-ocr.github.io/
 phase: data-and-retrieval
 domain:
@@ -61,10 +61,7 @@ best_for:
 avoid_if:
   - Your inputs are complex layouts, tables, or handwriting, where vision-language OCR models are more accurate
   - You need built-in layout analysis and reading-order reconstruction beyond simple page segmentation
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-09 activity verified via the GitHub API on 2026-07-12. Accuracy is best on clean printed text; preprocessing matters.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified via ungh.cc and GitHub: 78,124 stars, last push 2026-12-25, Apache-2.0, active; docs return 200. Accuracy is best on clean printed text; preprocessing matters. Source-based check; no hands-on run."
 ---
 
 ## Overview

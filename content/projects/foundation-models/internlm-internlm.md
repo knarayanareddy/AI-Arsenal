@@ -13,7 +13,7 @@ org_or_maintainer: "InternLM"
 tags: [llm]
 maturity: production
 cost_model: open-source
-github_stars: 7276
+github_stars: 7277
 github_stars_last_30d: 0
 trending_score: 15
 last_commit: "2025-10-30"
@@ -41,9 +41,9 @@ alternatives: [qwen]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (7277), Apache-2.0 license, last commit 2025-10-30, primary language Python, and all ten topics were read from the GitHub API. Model sizes, the 256K long-context claim, grouped-query attention, and the InternEvo framework come from the official README and documentation; no checkpoint was downloaded or benchmarked here."
+enrichment_notes: "Refreshed 2026-12-27: repo verified (7,277 stars, last push 2025-10-30, Apache-2.0, Python); docs (internlm.readthedocs.io) resolve; model and code claims remain from README/docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/InternLM/InternLM", "date": "2026-09-28", "description": "7,277 stars and last commit 2025-10-30 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -115,4 +115,4 @@ This is a foundation-model entry, so it is read alongside the other base model c
 - [InternLM weights on Hugging Face](https://huggingface.co/internlm)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (7,277 stars, last commit 2025-10-30, license Apache-2.0, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (7,277 stars, last commit 2025-10-30, license Apache-2.0, verified via GitHub on 2026-12-27)*

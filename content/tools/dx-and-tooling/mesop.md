@@ -20,7 +20,7 @@ github_url: "https://github.com/mesop-dev/mesop"
 alternatives: [chainlit, fastapi, gradio, streamlit]
 integrates_with: []
 added_date: "2026-06-13"
-last_reviewed: "2026-10-25"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 phase: dx-and-tooling
@@ -37,7 +37,7 @@ verdict: deprecated
 verdict_rationale: Archived upstream with no maintenance commitment; keep it as a readable example of component-tree Python UIs, not as a dependency
 status: archived
 enrichment_status: verified
-enrichment_notes: "Re-verified 2026-10-25: mesop-dev/mesop is archived (6,579 stars, 109 open issues, last push 2026-09-26). README carries a warning that Mesop is no longer maintained as of September 30, 2026, with no further updates, bug fixes or support."
+enrichment_notes: "Refreshed 2026-12-27: mesop-dev/mesop is still archived (6,562 stars, last push 2026-09-26). README archival notice dated 30 September 2026 remains; docs and PyPI links live. Source-based check; no hands-on run."
 ---
 
 > **TL;DR:** A well-designed Python UI framework that stopped being maintained on 30 September 2026 — useful to read, and the wrong thing to build on.
@@ -150,4 +150,4 @@ Pin the version in any environment that still runs Mesop, and check whether your
 - Noted at launch for bringing a component model to Python UI work and for being used inside Google; the archival notice now supersedes most of that coverage.
 
 ---
-*Last reviewed: 2026-10-25 by @maintainer*
+*Last reviewed: 2026-12-27 by @maintainer*

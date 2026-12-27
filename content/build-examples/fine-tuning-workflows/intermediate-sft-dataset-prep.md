@@ -15,7 +15,7 @@ estimated_time: "60-90 minutes"
 repo_url: null
 added_date: "2026-09-03"
 added_by: maintainer
-last_reviewed: "2026-09-03"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
 status: active
 phase: fine-tuning-workflows
@@ -39,7 +39,7 @@ related_tips:
   - "inspect-your-training-data-by-hand"
   - "match-training-and-inference-prompt-formats"
   - "version-datasets-and-adapters-together"
-enrichment_notes: "Executed in-sandbox: 16 pytest cases passed on Python 3.11.2 (Debian 12), offline. Tokenizer is a real tiktoken BPE built from an inline byte-level vocab, because no pretrained vocab is downloadable here; label masking, dedupe and the split are tokenizer-agnostic. NOT executed: any actual training step, no GPU, no weights, no real tokenizer."
+enrichment_notes: "Executed in-sandbox: 16 pytest cases passed on Python 3.11.2 (Debian 12), offline. Tokenizer is a real tiktoken BPE built from an inline byte-level vocab, because no pretrained vocab is downloadable here; label masking, dedupe and the split are tokenizer-agnostic. NOT executed: any actual training step, no GPU, no weights, no real tokenizer. Refreshed 2026-12-27: links checked live; no re-run. Source-based check; no hands-on run."
 ---
 
 # Fine-Tuning Dataset Prep: Validate, Mask, Dedupe, Split

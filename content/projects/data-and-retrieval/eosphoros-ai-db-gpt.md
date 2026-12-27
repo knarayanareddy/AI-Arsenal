@@ -13,10 +13,10 @@ org_or_maintainer: "eosphoros-ai"
 tags: [agents, data, rag, orchestration]
 maturity: beta
 cost_model: open-source
-github_stars: 20406
+github_stars: 20454
 github_stars_last_30d: 348
 trending_score: 43
-last_commit: "2026-12-12"
+last_commit: "2026-12-23"
 docs_url: "http://docs.dbgpt.cn"
 demo_url: null
 paper_url: null
@@ -41,12 +41,12 @@ alternatives: [langchain, langgraph, openai-agents-sdk, unstructured]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (20058), MIT license, last commit 2026-09-28, Python as primary language and the topic list were API-verified. AWEL operator semantics, connector behaviour, and the RAG/Text2SQL module structure come from the official docs and README; the read-only-safety and schema-scaling warnings are engineering judgement about this class of tool, not claims from the project."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified live; 20,454 stars, last commit 2026-12-23, MIT; docs site live. AWEL and RAG/Text2SQL claims match official docs. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
-buzz_sources: [{"source": "github-trending", "url": "https://github.com/eosphoros-ai/DB-GPT", "date": "2026-09-28", "description": "20,058 stars and last commit 2026-09-28 on GitHub as of 2026-09-28 (GitHub API)"}]
+buzz_sources: [{"source": "github-trending", "url": "https://github.com/eosphoros-ai/DB-GPT", "date": "2026-12-27", "description": "20,454 stars and last commit 2026-12-23 on GitHub as of 2026-12-27 (GitHub API)"}]
 featured: false
 status: active
 ---
@@ -108,4 +108,4 @@ This is the data-phase entry in content/projects/data-and-retrieval that assumes
 - [AWEL workflow documentation](http://docs.dbgpt.cn/docs/awel/introduction)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (20,058 stars, last commit 2026-09-28, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (20,454 stars, last commit 2026-12-23, license MIT, verified via GitHub API on 2026-12-27)*

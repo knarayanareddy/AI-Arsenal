@@ -23,7 +23,7 @@ featured: false
 github_stars_last_30d: 575
 trending_score: 55
 added_date: '2026-07-12'
-last_reviewed: '2026-07-12'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 status: active
 id: hf-tokenizers
@@ -41,8 +41,8 @@ tags:
   - fine-tuning
 maturity: production
 cost_model: open-source
-github_stars: 11453
-last_commit: '2026-12-12'
+github_stars: 11454
+last_commit: '2026-12-24'
 docs_url: https://huggingface.co/docs/tokenizers
 phase: data-and-retrieval
 domain:
@@ -61,10 +61,7 @@ best_for:
 avoid_if:
   - You only need OpenAI token counts, where tiktoken matches those models exactly
   - You need no tokenization control and a model's default `AutoTokenizer` already suffices
-enrichment_notes: |-
-  Repository, Apache-2.0 license, and 2026-07-12 activity verified via the GitHub API on 2026-07-12. Tightly coupled to the Hugging Face stack.
-
-  Promoted draft→reviewed on 2026-12-13 by scripts/promote-drafts.js (review record complete, third-party signal present, coupling rules passed, github claims re-verified live). Batch report: docs/reports/draft-promotion-2026-12-13.md
+enrichment_notes: "Refreshed 2026-12-27: huggingface/tokenizers verified on GitHub (11,454 stars, last push 2026-12-24, Apache-2.0); stars, last_commit and dates updated; docs URL resolves. Source-based check; no hands-on run."
 ---
 
 ## Overview

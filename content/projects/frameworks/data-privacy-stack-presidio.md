@@ -13,10 +13,10 @@ org_or_maintainer: "data-privacy-stack"
 tags: [security, guardrails]
 maturity: production
 cost_model: open-source
-github_stars: 12290
+github_stars: 12804
 github_stars_last_30d: 1216
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-24"
 docs_url: "https://presidio.dataprivacystack.org"
 demo_url: null
 paper_url: null
@@ -41,9 +41,9 @@ alternatives: [cleanlab, explosion-spacy]
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Stars (11074), MIT license, last commit 2026-09-24, Python as primary language and the topic list were API-verified. The AnalyzerEngine and AnonymizerEngine split, PatternRecognizer and ContextAwareEnhancer, operator set, image redactor, and API package come from official docs; recall, performance, and pseudonymisation warnings are engineering judgement about the technique, not measured here."
+enrichment_notes: "Refreshed 2026-12-27: GitHub repo verified (12,804 stars, last push 2026-12-24, MIT, Python); repo moved from microsoft/presidio to data-privacy-stack/presidio and links were updated. Docs resolve. Source-based check; no hands-on run."
 added_date: "2026-09-28"
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-27"
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: [{"source": "github-trending", "url": "https://github.com/data-privacy-stack/presidio", "date": "2026-09-28", "description": "11,074 stars and last commit 2026-09-24 on GitHub as of 2026-09-28 (GitHub API)"}]
@@ -115,8 +115,8 @@ This is the privacy layer in content/projects/frameworks, and it is the step tha
 ## Resources
 
 - [Presidio documentation](https://microsoft.github.io/presidio/)
-- [Presidio GitHub organization and repos](https://github.com/microsoft/presidio)
+- [Presidio GitHub organization and repos](https://github.com/data-privacy-stack/presidio)
 - [Presidio Analyzer API reference](https://microsoft.github.io/presidio/analyzer/)
 
 ---
-*Last reviewed: 2026-09-28 by @maintainer — enrichment_status: reviewed (11,074 stars, last commit 2026-09-24, license MIT, verified via GitHub API on 2026-09-28)*
+*Last reviewed: 2026-12-27 by @maintainer — enrichment_status: reviewed (12,804 stars, last commit 2026-12-24, license MIT, verified via GitHub on 2026-12-27)*

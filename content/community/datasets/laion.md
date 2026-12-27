@@ -13,8 +13,8 @@ audience:
   - practitioner
 access: public
 activity_level: intermittent
-activity_evidence: "Most recent major, confirmed release is Re-LAION-5B (2024-08-30); no dated 2026 major release found, though the org's dataset is still actively referenced in 2026-era third-party technical coverage (checked 2026-07-06)"
-last_checked: "2026-07-06"
+activity_evidence: "Latest release is LAION-BVD (published 2026-08-26), a 10-million-hour open video dataset, following Open-sci-ref 0.01 (2025-08-18) and Re-LAION-5B (2024-08-30); releases are sporadic rather than monthly (checked 2026-12-27)"
+last_checked: "2026-12-27"
 safety_level: caution
 safety_notes:
   - "The original LAION-5B dataset was found by Stanford Internet Observatory researcher David Thiel (December 2023) to contain approximately 1,008 links to suspected child sexual abuse material (CSAM) among its 5.8 billion image-text pairs; LAION immediately took the dataset offline upon notification."
@@ -30,9 +30,9 @@ owner_org: "LAION (non-profit, Germany)"
 cost: "free"
 related_communities:
   - "eleutherai-discord"
-last_reviewed: "2026-07-06"
+last_reviewed: "2026-12-27"
 enrichment_status: reviewed
-enrichment_notes: "The CSAM finding and subsequent Re-LAION-5B remediation are corroborated across multiple independent, dated sources (Ars Technica, the-decoder.com, 404 Media, and LAION's own blog post), all describing consistent facts and figures (1,008 original flagged links, 2,236 removed in the cleaned release). This is treated as well-established, not a single-source claim."
+enrichment_notes: "Refreshed 2026-12-27: LAION blog checked; LAION-BVD (2026-08-26) is a newer release than the Re-LAION-5B date previously cited, so the activity evidence was updated. The Re-LAION-5B safety facts are unchanged and remain corroborated by multiple sources. Source-based check; no hands-on run."
 ---
 
 ## Overview
@@ -59,7 +59,7 @@ Only download the Re-LAION-5B (research or research-safe variant) or later safet
 
 ## Activity & health
 
-The most recent major, independently-confirmed release is Re-LAION-5B (2024-08-30). No dated 2026 major new dataset release from LAION was found within a reasonable search effort during this review, though multiple 2026-era third-party technical guides continue to actively reference and use Re-LAION-5B, indicating the dataset remains a live, in-use resource even without a confirmed new release this year (checked 2026-07-06). Rated `intermittent` to reflect this: the organization and dataset remain relevant and referenced, but no recent (2026) release activity could be confirmed.
+The most recent release on LAION's blog is LAION-BVD (2026-08-26), a 10-million-hour open video dataset for multimodal research, following Open-sci-ref 0.01 (2025-08-18) and Re-LAION-5B (2024-08-30). The blog also documents LAION-DISCO-12M and earlier 2025 releases (checked 2026-12-27). Rated `intermittent` because releases come in sporadic batches rather than on a regular cadence, even though LAION remains a live, in-use resource.
 
 ## Safety & moderation
 
@@ -77,4 +77,4 @@ Related to [EleutherAI Discord](../chat/eleutherai-discord.md) as another commun
 - [404 Media: independent corroborating report on the CSAM finding and cleanup](https://www.404media.co/massive-ai-dataset-back-online-after-being-cleaned-of-child-sexual-abuse-material/)
 
 ---
-*Last reviewed: 2026-07-06 by @migration-agent*
+*Last reviewed: 2026-12-27 by @migration-agent*
