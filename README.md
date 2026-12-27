@@ -199,7 +199,7 @@ pnpm run dev
 
 ## Website
 
-The live site is **https://knarayanareddy.github.io/AI-Arsenal/**.
+The live site is [knarayanareddy.github.io/AI-Arsenal](https://knarayanareddy.github.io/AI-Arsenal/).
 
 `web/` is a Vite + React application. Each entry has a statically generated page at `/{collection}/{id}/`, for example `/tools/anthropic-api/` or `/papers/ainslie-2023-gqa/`. Pages are built from `data/*.json`; the content and data layers stay the source of truth.
 
