@@ -43,6 +43,13 @@ test('ogImageHtml renders the computed counts, never hardcoded ones', () => {
   assert.match(html, /<b>14<\/b> JSON Schemas/);
 });
 
+test('ogImageHtml embeds fonts so text renders without system fonts', () => {
+  const html = ogImageHtml({ entries: 1, pages: 2, schemas: 3 });
+  assert.match(html, /@font-face/);
+  assert.match(html, /url\(data:font\/woff2;base64,/);
+  assert.match(html, /font-family: 'Funnel Sans'/);
+});
+
 test('missing entries.total fails instead of using a stale fallback', () => {
   const dir = fixture({ stats: JSON.stringify({ entries: {} }), sitemap: null });
   assert.throws(() => readOgImageCounts(dir), /no numeric entries\.total/);

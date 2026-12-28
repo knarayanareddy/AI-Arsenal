@@ -14,6 +14,7 @@
  * Run: pnpm run generate:og-image   (after `cd web && pnpm run build`)
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process';
@@ -137,15 +138,38 @@ export function readOgImageCounts(repoRoot = root) {
   return { entries, pages, schemas };
 }
 
-export function ogImageHtml({ entries, pages, schemas }) {
+// Embed the brand fonts as data URLs. Serverless Chromium images can ship
+// with no usable system fonts; without this the card renders icons, chips and
+// background but no words. Vendored woff2 files also keep the card identical
+// on CI, macOS and Linux.
+const OG_FONTS = [
+  { family: 'Funnel Sans', file: 'funnel-sans-latin-400-normal.woff2', weight: 400 },
+  { family: 'Funnel Sans', file: 'funnel-sans-latin-700-normal.woff2', weight: 700 },
+  { family: 'Funnel Display', file: 'funnel-display-latin-700-normal.woff2', weight: 700 },
+  { family: 'JetBrains Mono', file: 'jetbrains-mono-latin-500-normal.woff2', weight: 500 },
+];
+
+export function ogImageFontCss() {
+  return OG_FONTS.map(({ family, file, weight }) => {
+    const fontPath = path.join(here, 'assets', 'fonts', file);
+    if (!fs.existsSync(fontPath)) {
+      throw new Error(`missing OG font ${path.relative(root, fontPath)}`);
+    }
+    const base64 = fs.readFileSync(fontPath).toString('base64');
+    return `@font-face { font-family: '${family}'; font-style: normal; font-weight: ${weight}; src: url(data:font/woff2;base64,${base64}) format('woff2'); }`;
+  }).join('\n');
+}
+
+export function ogImageHtml({ entries, pages, schemas }, { fontCss = ogImageFontCss() } = {}) {
   const fmt = (n) => Number(n).toLocaleString('en-US');
   return `<!doctype html>
 <html><head><meta charset="utf-8"><style>
+  ${fontCss}
   * { margin: 0; box-sizing: border-box; }
   body {
     width: 1200px; height: 630px; overflow: hidden;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    background: radial-gradient(1200px 630px at 15% -10%, #10233d 0%, #0a1120 45%, #070b14 100%);
+    font-family: 'Funnel Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: radial-gradient(900px 600px at 92% 8%, #123a5a 0%, transparent 58%), radial-gradient(1200px 630px at 10% -10%, #10233d 0%, #0a1120 45%, #070b14 100%);
     color: #e8eef7; position: relative;
   }
   .grid {
@@ -157,39 +181,47 @@ export function ogImageHtml({ entries, pages, schemas }) {
   }
   .accent { position: absolute; top: 0; left: 0; width: 100%; height: 6px;
     background: linear-gradient(90deg, #00bbff, #38bdf8 40%, transparent 90%); }
-  .wrap { position: relative; padding: 64px 72px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+  .wrap { position: relative; padding: 52px 64px 50px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
   .brand { display: flex; align-items: center; gap: 16px; }
-  .logo { width: 52px; height: 52px; border-radius: 13px; background: rgba(0,187,255,.12);
+  .logo { width: 54px; height: 54px; border-radius: 14px; background: rgba(0,187,255,.12);
     border: 1px solid rgba(0,187,255,.45); display: flex; align-items: center; justify-content: center; }
-  .brand h1 { font-size: 34px; letter-spacing: .14em; font-weight: 700; color: #fff; }
-  .brand span { display: block; font-size: 15px; letter-spacing: .3em; color: #7dd3fc; font-weight: 500; margin-top: 3px; }
-  h2 { font-size: 64px; line-height: 1.12; font-weight: 700; color: #fff; max-width: 900px; letter-spacing: -0.02em; }
+  .brand h1 { font-family: 'Funnel Display', 'Funnel Sans', sans-serif; font-size: 33px; letter-spacing: .12em; font-weight: 700; color: #fff; line-height: 1.05; }
+  .brand span { display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .16em; color: #7dd3fc; font-weight: 500; margin-top: 6px; }
+  .source { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: #9fd8f7;
+    border: 1px solid rgba(125,211,252,.28); background: rgba(12,35,58,.6); padding: 9px 14px; border-radius: 999px; }
+  .hero { max-width: 1010px; }
+  h2 { font-family: 'Funnel Display', 'Funnel Sans', sans-serif; font-size: 68px; line-height: 1.05; font-weight: 700; color: #fff; letter-spacing: -0.025em; }
   h2 em { font-style: normal; color: #38bdf8; }
-  .sub { font-size: 25px; color: #9fb3cf; margin-top: 22px; max-width: 940px; line-height: 1.45; }
-  .chips { display: flex; gap: 14px; }
-  .chip { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 21px; color: #cfe6fa;
+  .sub { font-size: 22px; color: #a9bdd8; margin-top: 20px; max-width: 920px; line-height: 1.45; }
+  .chips { display: flex; flex-wrap: wrap; gap: 11px; }
+  .chip { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; color: #cfe6fa; font-weight: 500;
     background: rgba(14,30,52,.85); border: 1px solid rgba(56,189,248,.35);
-    padding: 12px 22px; border-radius: 999px; }
+    padding: 10px 18px; border-radius: 999px; }
   .chip b { color: #7dd3fc; font-weight: 700; }
+  .chip.hot { color: #062432; background: #38bdf8; border-color: #38bdf8; }
 </style></head>
 <body>
   <div class="grid"></div><div class="accent"></div>
   <div class="wrap">
-    <div class="brand">
-      <div class="logo">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00bbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+    <div class="top">
+      <div class="brand">
+        <div class="logo">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00bbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <div><h1>AI ARSENAL</h1><span>OPEN-SOURCE AI ENGINEERING CATALOGUE</span></div>
       </div>
-      <div><h1>AI ARSENAL</h1><span>SCHEMA-FIRST CATALOGUE</span></div>
+      <div class="source">website · JSON API · MCP</div>
     </div>
-    <div>
-      <h2>Encyclopedia of <em>AI Engineering</em></h2>
-      <p class="sub">Tools, projects, research papers and architecture decision trees — validated against ${schemas} JSON Schemas, with freshness, verdicts and alternatives on every entry.</p>
+    <div class="hero">
+      <h2>Find the right AI tool.<br><em>Skip the hype.</em></h2>
+      <p class="sub">Tools, projects, papers and architecture guides — validated against ${schemas} JSON Schemas, with dated reviews, alternatives and agent-readable data.</p>
     </div>
     <div class="chips">
-      <div class="chip"><b>${fmt(entries)}</b> entries</div>
+      <div class="chip hot"><b>${fmt(entries)}</b> entries</div>
       <div class="chip"><b>${fmt(pages)}</b> static pages</div>
       <div class="chip"><b>${schemas}</b> JSON Schemas</div>
-      <div class="chip">verified &amp; dated</div>
+      <div class="chip">MCP-ready</div>
     </div>
   </div>
 </body></html>`;
@@ -223,7 +255,6 @@ async function launch() {
   const br = path.join(binDir, 'bin', 'al2023.tar.br');
   let env = { ...process.env };
   if (fs.existsSync(br)) {
-    const os = await import('node:os');
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'og-chromium-'));
     execFileSync('tar', ['-xf', '-', '-C', tmp], {
       input: zlib.brotliDecompressSync(fs.readFileSync(br)),
@@ -231,8 +262,15 @@ async function launch() {
     const libDir = path.join(tmp, 'lib');
     if (fs.existsSync(libDir)) env.LD_LIBRARY_PATH = libDir;
   }
+  const executablePath = await chromium.executablePath();
+  // executablePath() unpacks the bundled fonts to <tmp>/fonts. Minimal
+  // containers do not run the package's AL2023 setup hook, so point
+  // fontconfig at that directory explicitly or Chromium renders no text.
+  env.FONTCONFIG_PATH ??= path.join(os.tmpdir(), 'fonts');
+  env.FONTCONFIG_FILE ??= path.join(env.FONTCONFIG_PATH, 'fonts.conf');
+  env.HOME ??= os.tmpdir();
   return puppeteer.launch({
-    executablePath: await chromium.executablePath(),
+    executablePath,
     args: [...chromium.args, '--no-sandbox', '--disable-setuid-sandbox'],
     headless: true,
     env,
@@ -251,6 +289,7 @@ async function main() {
     const page = await browser.newPage();
     await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
     await page.setContent(html, { waitUntil: 'networkidle0' });
+    await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: outPath, type: 'png', clip: { x: 0, y: 0, width: 1200, height: 630 } });
     fs.writeFileSync(outPath, withOgImageCounts(fs.readFileSync(outPath), counts));
     const kb = Math.round(fs.statSync(outPath).size / 1024);

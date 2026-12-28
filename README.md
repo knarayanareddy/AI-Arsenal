@@ -1,11 +1,45 @@
+<div align="center">
+
+<img src="docs/assets/readme-home.png" alt="AI Arsenal web app: search and filter the catalogue, browse featured entries, and preview an entry" width="100%">
+
 # 🧰 AI Arsenal
 
-> A schema-first, Markdown-native knowledge base for AI engineering tools, projects, papers, architectures, tips, and build examples — designed for humans, LLMs, autonomous agents, and API consumers.
+**Find the right AI tool. Skip the hype.**
+
+An open-source, schema-first catalogue of AI engineering tools, open-source projects, LLM frameworks, RAG and agent systems, research papers, benchmarks, and architecture guides. Catalogue entries carry dated reviews and machine-readable JSON; tool entries also carry a plain-language verdict.
+
+[**Browse the live site**](https://knarayanareddy.github.io/AI-Arsenal/) · [**Use the MCP server**](#mcp-server) · [**Get the JSON data**](#static-data-access) · [**Contribute**](#contributing)
 
 [![Website](https://img.shields.io/badge/site-knarayanareddy.github.io%2FAI--Arsenal-blue)](https://knarayanareddy.github.io/AI-Arsenal/)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](./LICENSE)
 [![Content License: CC-BY-4.0](https://img.shields.io/badge/content-CC--BY--4.0-lightgrey.svg)](./LICENSE-CONTENT)
 [![Node](https://img.shields.io/badge/Node-%3E%3D20-339933.svg)](https://nodejs.org/)
+
+</div>
+
+## Why AI Arsenal?
+
+- **Curated, not scraped.** Entries pass a JSON Schema check, a controlled taxonomy, and an editorial quality gate. Low-signal links do not get in.
+- **Decisions, not just descriptions.** Tool entries carry a verdict, best-when and avoid-when guidance, alternatives, cost model, and licence. Catalogue entries show when they were last reviewed and link to their source.
+- **Built for humans and agents.** The same catalogue powers the website, a static JSON API, [`llms.txt`](./web/public/llms.txt), [`skill.md`](./web/public/skill.md), and an MCP server.
+- **Open and forkable.** Content is Markdown plus YAML frontmatter under CC-BY-4.0. Code is MIT.
+
+## Screenshots
+
+| Technology Radar | Stack Builder |
+|:---:|:---:|
+| [![Technology Radar: tools grouped on Adopt, Trial, Assess, Hold and Removed rings](docs/assets/readme-radar.png)](https://knarayanareddy.github.io/AI-Arsenal/radar/) | [![Stack Builder: filter by decision area, cost, maturity and tags, with a reason for each match](docs/assets/readme-stack.png)](https://knarayanareddy.github.io/AI-Arsenal/stack/) |
+| Every tool on an evidence ring, with the criteria and cap published. | Pick filters and see **why** each architecture, tool, or project matched. |
+
+## Start Here
+
+| Goal | Fast path |
+|---|---|
+| Find a tool for a task | [Search the live catalogue](https://knarayanareddy.github.io/AI-Arsenal/) or press `Ctrl/Cmd + K` |
+| Compare two tools | [Browse alternatives and side-by-side pages](https://knarayanareddy.github.io/AI-Arsenal/tools/) |
+| Plan a production stack | [Stack Builder](https://knarayanareddy.github.io/AI-Arsenal/stack/) and [architecture guides](./content/architectures/) |
+| Give an agent the catalogue | [MCP server](#mcp-server) or [`llms.txt`](./web/public/llms.txt) |
+| Build on the dataset | [Static JSON API](#static-data-access) or [`data/`](./data/) |
 
 AI Arsenal is built around one core idea: **structured knowledge is more useful than scattered lists**. Every curated entry is a Markdown file with validated YAML frontmatter. That single source of truth feeds three surfaces: a browsable GitHub knowledge base, a static website with per-entry pages (`web/`, deployed to GitHub Pages), and a generated JSON data API under `data/`. Agents can read the same catalogue in three ways: over MCP, through `llms.txt` / `skill.md`, or by fetching the JSON directly.
 
@@ -13,6 +47,9 @@ AI Arsenal is built around one core idea: **structured knowledge is more useful 
 
 ## Table of Contents
 
+- [Why AI Arsenal?](#why-ai-arsenal)
+- [Screenshots](#screenshots)
+- [Start Here](#start-here)
 - [Overview](#overview)
 - [Key Features](#key-features)
 - [What Is Included](#what-is-included)
@@ -37,6 +74,7 @@ AI Arsenal is built around one core idea: **structured knowledge is more useful 
 - [Important Files](#important-files)
 - [FAQ](#faq)
 - [Security](#security)
+- [Share AI Arsenal](#share-ai-arsenal)
 - [License](#license)
 
 ---
@@ -616,6 +654,8 @@ Read [`docs/automation-policy.md`](./docs/automation-policy.md) and [`docs/maint
 
 ## Contributing
 
+Found a broken link, a missing tool, or an outdated fact? Open an issue or send a pull request. First-time contributors are welcome.
+
 Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) first. Also see [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) and [`GOVERNANCE.md`](./GOVERNANCE.md).
 
 Before opening a PR:
@@ -708,6 +748,7 @@ These principles guide repository structure, schema choices, automation, and con
 | [`docs/llm-agent-guide.md`](./docs/llm-agent-guide.md) | LLM and agent usage guide |
 | [`docs/maintainer-runbook.md`](./docs/maintainer-runbook.md) | Maintainer operations guide |
 | [`docs/automation-policy.md`](./docs/automation-policy.md) | Automation and CI policy |
+| [`docs/growth-playbook.md`](./docs/growth-playbook.md) | Discovery, sharing, and launch plan with source notes |
 | [`docs/provenance.md`](./docs/provenance.md) | Content provenance and `enrichment_status` meanings |
 | [`docs/release-process.md`](./docs/release-process.md) | Release process |
 | [`docs/troubleshooting.md`](./docs/troubleshooting.md) | Common errors and fixes |
@@ -759,6 +800,16 @@ Open an issue for content or tooling problems. For security issues, follow [`SEC
 - Never commit secrets, tokens, or private data. Link-check and star-refresh workflows read `GITHUB_TOKEN` from the workflow environment only.
 - The MCP server reads local JSON files under `data/` (or `AI_ARSENAL_DATA_DIR`) and writes protocol messages to stdout only. It makes no network calls.
 - External links and sources are checked by automation, but content is informational. Verify commands and code before you run them.
+
+---
+
+## Share AI Arsenal
+
+If this catalogue saves you time:
+
+- **Star the repository** at [knarayanareddy/AI-Arsenal](https://github.com/knarayanareddy/AI-Arsenal). Stars help more engineers find it.
+- **Share the live site** when a teammate asks which AI tool to use: [knarayanareddy.github.io/AI-Arsenal](https://knarayanareddy.github.io/AI-Arsenal/).
+- **Send one good entry** instead of ten average ones. See [Contributing](#contributing).
 
 ---
 
