@@ -13,8 +13,9 @@ org_or_maintainer: "Meta AI Research (FAIR)"
 tags: [vision, embeddings, research, transformers, inference]
 maturity: production
 cost_model: open-source
-github_stars: 11986
-trending_score: 0
+github_stars: 12002
+github_stars_last_30d: 16
+trending_score: 31
 last_commit: "2026-11-02"
 docs_url: "https://ai.meta.com/dinov3/"
 demo_url: null

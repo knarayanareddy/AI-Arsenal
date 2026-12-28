@@ -17,10 +17,10 @@ tags:
   - security
 maturity: production
 cost_model: open-source
-github_stars: 93214
-github_stars_last_30d: 2751
-trending_score: 55
-last_commit: '2026-12-26'
+github_stars: 93271
+github_stars_last_30d: 477
+trending_score: 63
+last_commit: "2026-12-26"
 docs_url: https://github.com/modelcontextprotocol/servers#readme
 demo_url: null
 paper_url: null

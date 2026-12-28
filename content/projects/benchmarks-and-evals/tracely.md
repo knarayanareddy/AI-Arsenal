@@ -18,9 +18,10 @@ tags:
   - guardrails
 maturity: beta
 cost_model: open-source
-github_stars: 1116
-trending_score: 0
-last_commit: '2026-12-19'
+github_stars: 1117
+github_stars_last_30d: 1
+trending_score: 30
+last_commit: "2026-12-28"
 docs_url: https://doc.tracely-ai.com
 demo_url: null
 paper_url: null

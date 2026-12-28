@@ -17,9 +17,10 @@ tags:
   - efficiency
 maturity: beta
 cost_model: open-source
-github_stars: 9975
-trending_score: 0
-last_commit: '2026-12-25'
+github_stars: 10718
+github_stars_last_30d: 743
+trending_score: 70
+last_commit: "2026-12-28"
 docs_url: https://basaltllm.com
 demo_url: null
 paper_url: null

@@ -15,10 +15,10 @@ tags:
   - rag
 maturity: production
 cost_model: self-hostable
-github_stars: 38549
-github_stars_last_30d: 899
-trending_score: 55
-last_commit: '2026-12-20'
+github_stars: 38558
+github_stars_last_30d: 128
+trending_score: 25
+last_commit: "2026-12-20"
 docs_url: https://docs.khoj.dev
 demo_url: null
 paper_url: null

@@ -21,8 +21,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 4382
-trending_score: 55
+github_stars_last_30d: 435
+trending_score: 50
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -44,8 +44,8 @@ tags:
   - streaming
 maturity: production
 cost_model: open-source
-github_stars: 56499
-last_commit: '2026-12-11'
+github_stars: 56549
+last_commit: "2026-12-11"
 docs_url: https://github.com/ggml-org/whisper.cpp
 phase: inference-engine
 domain:

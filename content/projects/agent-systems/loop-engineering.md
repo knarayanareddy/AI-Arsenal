@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [orchestration, community-favorite, kubernetes]
 maturity: beta
 cost_model: open-source
-github_stars: 11962
-github_stars_last_30d: 582
-trending_score: 55
-last_commit: "2026-12-26"
+github_stars: 11974
+github_stars_last_30d: 62
+trending_score: 20
+last_commit: "2026-12-28"
 docs_url: "https://cobusgreyling.github.io/loop-engineering/"
 demo_url: null
 phase: agent-system

@@ -13,9 +13,10 @@ org_or_maintainer: OpenCompass
 tags: [evaluation, multimodal, vision, benchmark]
 maturity: beta
 cost_model: open-source
-github_stars: 4528
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars: 4527
+github_stars_last_30d: 0
+trending_score: 30
+last_commit: "2026-12-28"
 docs_url: null
 demo_url: null
 paper_url: null

@@ -18,7 +18,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 6704
+github_stars_last_30d: 502
 trending_score: 55
 added_date: "2026-07-19"
 last_reviewed: "2026-12-26"
@@ -41,8 +41,8 @@ tags:
   - "reasoning"
 maturity: alpha
 cost_model: open-source
-github_stars: 19869
-last_commit: "2026-12-12"
+github_stars: 20371
+last_commit: "2026-12-28"
 docs_url: https://microsoft.github.io/SkillOpt/
 phase: training-and-alignment
 domain:

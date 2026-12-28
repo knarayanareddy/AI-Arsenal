@@ -13,8 +13,9 @@ org_or_maintainer: "Model Context Protocol project"
 tags: [mcp, agents, tool-use, structured-output]
 maturity: production
 cost_model: open-source
-github_stars: 25258
-trending_score: 0
+github_stars: 25303
+github_stars_last_30d: 45
+trending_score: 34
 last_commit: "2026-12-23"
 docs_url: "https://py.sdk.modelcontextprotocol.io/"
 demo_url: null

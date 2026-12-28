@@ -18,9 +18,10 @@ tags:
   - graphs
 maturity: beta
 cost_model: open-source
-github_stars: 23892
-trending_score: 0
-last_commit: '2026-12-25'
+github_stars: 27716
+github_stars_last_30d: 3824
+trending_score: 70
+last_commit: "2026-12-28"
 docs_url: null
 demo_url: null
 paper_url: null

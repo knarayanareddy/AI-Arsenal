@@ -13,9 +13,9 @@ org_or_maintainer: "apache"
 tags: [inference]
 maturity: production
 cost_model: open-source
-github_stars: 13995
-github_stars_last_30d: 168
-trending_score: 28
+github_stars: 14001
+github_stars_last_30d: 52
+trending_score: 19
 last_commit: "2026-12-22"
 docs_url: "https://tvm.apache.org/"
 demo_url: null

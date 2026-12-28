@@ -18,9 +18,10 @@ tags:
   - code-gen
 maturity: beta
 cost_model: open-source
-github_stars: 6539
-trending_score: 0
-last_commit: '2026-12-22'
+github_stars: 7107
+github_stars_last_30d: 568
+trending_score: 70
+last_commit: "2026-12-26"
 docs_url: null
 demo_url: null
 paper_url: null

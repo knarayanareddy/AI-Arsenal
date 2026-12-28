@@ -13,9 +13,9 @@ org_or_maintainer: "ggml-org"
 tags: [inference, quantization, local]
 maturity: production
 cost_model: open-source
-github_stars: 16453
-github_stars_last_30d: 1023
-trending_score: 55
+github_stars: 16457
+github_stars_last_30d: 18
+trending_score: 16
 last_commit: "2026-12-24"
 docs_url: "https://github.com/ggml-org/ggml"
 demo_url: null

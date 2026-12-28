@@ -13,9 +13,9 @@ org_or_maintainer: "facebookresearch"
 tags: [vision, embeddings]
 maturity: production
 cost_model: open-source
-github_stars: 13664
-github_stars_last_30d: 246
-trending_score: 35
+github_stars: 13671
+github_stars_last_30d: 49
+trending_score: 19
 last_commit: "2026-12-15"
 docs_url: null
 demo_url: null

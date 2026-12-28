@@ -13,8 +13,9 @@ org_or_maintainer: "Patrick Kidger and contributors"
 tags: [jax, training, inference]
 maturity: production
 cost_model: open-source
-github_stars: 3015
-trending_score: 0
+github_stars: 3019
+github_stars_last_30d: 4
+trending_score: 30
 last_commit: "2026-10-25"
 docs_url: "https://docs.kidger.site/equinox"
 demo_url: null

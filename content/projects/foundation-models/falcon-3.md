@@ -6,31 +6,43 @@ artifact_type: model
 category: llms
 subcategory: open-source-models
 description: TII open model family with compact 1B to 10B text-only variants for local deployment
-github_url: "https://huggingface.co/tiiuae/Falcon3-7B-Base"
+github_url: https://huggingface.co/tiiuae/Falcon3-7B-Base
 license: TII Falcon-LLM License 2.0
 primary_language: Other
 org_or_maintainer: null
-tags: [llm, inference, local, efficiency]
+tags:
+  - llm
+  - inference
+  - local
+  - efficiency
 maturity: production
 cost_model: open-source
 github_stars: 0
 github_stars_last_30d: 0
-trending_score: 15
-last_commit: "2024-12-17"
-docs_url: "https://falcon-lm.github.io/tutorials/falcon-3/"
+trending_score: 0
+last_commit: '2024-12-17'
+docs_url: https://falcon-lm.github.io/tutorials/falcon-3/
 demo_url: null
 paper_url: null
 paper_id: null
-hf_url: "https://huggingface.co/tiiuae"
-model_sizes: [1B, 3B, 7B, 10B]
+hf_url: https://huggingface.co/tiiuae
+model_sizes:
+  - 1B
+  - 3B
+  - 7B
+  - 10B
 benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
 phase: foundation-model
-domain: [language]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [org-backed]
+domain:
+  - language
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - org-backed
 ecosystem_role:
   - UAE-backed (TII) open-weight small/mid-size model family
 best_for:
@@ -41,13 +53,14 @@ avoid_if:
   - You need the broadest possible community tooling support — Falcon models have meaningfully smaller ecosystem adoption than Llama or Qwen, so quantization/fine-tuning recipes are less abundant
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [qwen]
+alternatives:
+  - qwen
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Refreshed 2026-12-27: Hugging Face model card (tiiuae/Falcon3-7B-Base) and TII falcon-3 tutorial resolve; license remains TII Falcon-LLM custom; successor Falcon-H1 remains TII's current line. Source-based check; no hands-on run."
-added_date: "2026-06-13"
-last_reviewed: "2026-12-27"
+enrichment_notes: 'Refreshed 2026-12-27: Hugging Face model card (tiiuae/Falcon3-7B-Base) and TII falcon-3 tutorial resolve; license remains TII Falcon-LLM custom; successor Falcon-H1 remains TII''s current line. Source-based check; no hands-on run.'
+added_date: '2026-06-13'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

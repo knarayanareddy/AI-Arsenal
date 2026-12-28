@@ -13,8 +13,9 @@ org_or_maintainer: "MiniMax"
 tags: [multimodal, vision, voice, inference, transformers, huggingface]
 maturity: beta
 cost_model: open-source
-github_stars: 13000
-trending_score: 0
+github_stars: 13045
+github_stars_last_30d: 45
+trending_score: 34
 last_commit: "2026-10-28"
 docs_url: null
 demo_url: null

@@ -16,10 +16,10 @@ tags:
   - structured-output
 maturity: production
 cost_model: open-source
-github_stars: 9799
-github_stars_last_30d: 663
-trending_score: 55
-last_commit: '2026-12-21'
+github_stars: 9802
+github_stars_last_30d: 53
+trending_score: 29
+last_commit: "2026-12-28"
 docs_url: https://docs.spring.io/spring-ai/reference/
 demo_url: null
 paper_url: null

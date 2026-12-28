@@ -17,10 +17,10 @@ tags:
   - security
 maturity: production
 cost_model: self-hostable
-github_stars: 33945
-github_stars_last_30d: 1493
-trending_score: 55
-last_commit: '2026-12-26'
+github_stars: 33962
+github_stars_last_30d: 198
+trending_score: 31
+last_commit: "2026-12-28"
 docs_url: https://onyx.app
 demo_url: null
 paper_url: null

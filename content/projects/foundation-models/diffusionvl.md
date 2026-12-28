@@ -14,7 +14,8 @@ tags: [multimodal, vision, inference, research, transformers]
 maturity: experimental
 cost_model: open-source
 github_stars: 169
-trending_score: 0
+github_stars_last_30d: 0
+trending_score: 26
 last_commit: "2026-07-08"
 docs_url: null
 demo_url: null

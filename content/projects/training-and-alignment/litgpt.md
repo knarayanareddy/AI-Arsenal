@@ -16,10 +16,10 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 13803
-github_stars_last_30d: 59
-trending_score: 20
-last_commit: '2026-12-09'
+github_stars: 13806
+github_stars_last_30d: 19
+trending_score: 27
+last_commit: "2026-12-09"
 docs_url: https://github.com/Lightning-AI/litgpt/tree/main/tutorials
 demo_url: null
 paper_url: null

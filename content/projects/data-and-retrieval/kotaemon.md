@@ -14,7 +14,8 @@ tags: [rag, retrieval, self-hosted, local]
 maturity: beta
 cost_model: open-source
 github_stars: 25978
-trending_score: 0
+github_stars_last_30d: 0
+trending_score: 30
 last_commit: "2026-07-14"
 docs_url: "https://cinnamon.github.io/kotaemon/"
 demo_url: "https://huggingface.co/spaces/cin-model/kotaemon"

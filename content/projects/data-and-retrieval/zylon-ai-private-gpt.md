@@ -13,9 +13,9 @@ org_or_maintainer: "zylon-ai"
 tags: [rag, self-hosted, tool-use]
 maturity: beta
 cost_model: open-source
-github_stars: 57703
-github_stars_last_30d: 132
-trending_score: 26
+github_stars: 57701
+github_stars_last_30d: 21
+trending_score: 27
 last_commit: "2026-12-23"
 docs_url: "https://www.zylon.ai/private-gpt"
 demo_url: null

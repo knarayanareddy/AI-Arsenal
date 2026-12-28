@@ -19,8 +19,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2211
-trending_score: 55
+github_stars_last_30d: 103
+trending_score: 23
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - rag
 maturity: beta
 cost_model: open-source
-github_stars: 13798
-last_commit: '2026-12-26'
+github_stars: 13809
+last_commit: "2026-12-26"
 docs_url: https://developers.llamaindex.ai/liteparse/
 phase: data-and-retrieval
 domain:

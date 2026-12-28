@@ -14,8 +14,8 @@ tags: [vision, pytorch]
 maturity: production
 cost_model: open-source
 github_stars: 6489
-github_stars_last_30d: 12
-trending_score: 16
+github_stars_last_30d: 2
+trending_score: 25
 last_commit: "2026-12-22"
 docs_url: "https://mmcv.readthedocs.io/en/latest/"
 demo_url: null

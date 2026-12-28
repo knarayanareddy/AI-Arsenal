@@ -12,8 +12,8 @@ primary_language: Python
 tags: [data, tool-use, self-hosted]
 maturity: production
 cost_model: self-hostable
-github_stars: 64832
-github_stars_last_30d: 1743
+github_stars: 64905
+github_stars_last_30d: 564
 trending_score: 55
 last_commit: "2026-12-26"
 docs_url: "https://trendradar.sandev.cc/zh/"

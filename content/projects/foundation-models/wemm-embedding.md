@@ -13,8 +13,9 @@ org_or_maintainer: "Tencent WeChat Vision"
 tags: [embeddings, multimodal, vision, voice, retrieval, transformers]
 maturity: beta
 cost_model: open-source
-github_stars: 1999
-trending_score: 0
+github_stars: 2002
+github_stars_last_30d: 3
+trending_score: 30
 last_commit: "2026-12-25"
 docs_url: null
 demo_url: null

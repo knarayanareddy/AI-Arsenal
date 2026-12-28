@@ -13,10 +13,10 @@ org_or_maintainer: "scikit-learn"
 tags: [data, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 68724
-github_stars_last_30d: 1086
-trending_score: 55
-last_commit: "2026-12-24"
+github_stars: 68783
+github_stars_last_30d: 290
+trending_score: 48
+last_commit: "2026-12-28"
 docs_url: "https://scikit-learn.org"
 demo_url: null
 paper_url: null

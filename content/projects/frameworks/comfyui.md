@@ -13,10 +13,10 @@ org_or_maintainer: "Comfy-Org"
 tags: [vision, graphs, tool-use, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 153210
-github_stars_last_30d: 15732
-trending_score: 55
-last_commit: "2026-12-27"
+github_stars: 153611
+github_stars_last_30d: 2565
+trending_score: 65
+last_commit: "2026-12-28"
 docs_url: "https://docs.comfy.org"
 demo_url: null
 paper_url: null

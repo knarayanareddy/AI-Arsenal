@@ -13,9 +13,9 @@ org_or_maintainer: "oobabooga"
 tags: [local, llm, quantization, self-hosted, inference]
 maturity: production
 cost_model: open-source
-github_stars: 47769
-github_stars_last_30d: 41
-trending_score: 18
+github_stars: 47772
+github_stars_last_30d: 11
+trending_score: 26
 last_commit: "2026-08-17"
 docs_url: "https://github.com/oobabooga/textgen/wiki"
 demo_url: null

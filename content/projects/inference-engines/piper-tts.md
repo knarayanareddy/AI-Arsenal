@@ -16,8 +16,8 @@ integrates_with: []
 corresponding_tool_entry: null
 buzz_sources: []
 featured: false
-github_stars_last_30d: 42
-trending_score: 18
+github_stars_last_30d: 10
+trending_score: 16
 added_date: "2026-07-12"
 added_by: maintainer
 status: archived
@@ -37,7 +37,7 @@ tags:
   - "streaming"
 maturity: production
 cost_model: open-source
-github_stars: 11349
+github_stars: 11359
 last_commit: "2025-08-26"
 docs_url: https://rhasspy.github.io/piper-samples/
 phase: inference-engine

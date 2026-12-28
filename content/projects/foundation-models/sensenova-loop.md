@@ -13,8 +13,9 @@ org_or_maintainer: "SenseTime / OpenSenseNova"
 tags: [llm, multimodal, vision, reasoning, efficiency, transformers]
 maturity: beta
 cost_model: open-source
-github_stars: 375
-trending_score: 0
+github_stars: 376
+github_stars_last_30d: 1
+trending_score: 28
 last_commit: "2026-12-02"
 docs_url: null
 demo_url: null

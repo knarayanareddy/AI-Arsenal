@@ -13,8 +13,9 @@ org_or_maintainer: Zilliz
 tags: [retrieval, code-gen, mcp, embeddings]
 maturity: beta
 cost_model: open-source
-github_stars: 12797
-trending_score: 0
+github_stars: 12801
+github_stars_last_30d: 4
+trending_score: 30
 last_commit: "2026-11-24"
 docs_url: null
 demo_url: null

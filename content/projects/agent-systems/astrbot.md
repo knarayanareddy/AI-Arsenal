@@ -12,10 +12,10 @@ primary_language: Python
 tags: [agents, security]
 maturity: production
 cost_model: open-source
-github_stars: 48873
-github_stars_last_30d: 7182
+github_stars: 48943
+github_stars_last_30d: 602
 trending_score: 55
-last_commit: "2026-12-27"
+last_commit: "2026-12-28"
 docs_url: "https://docs.astrbot.app/"
 demo_url: null
 phase: agent-system

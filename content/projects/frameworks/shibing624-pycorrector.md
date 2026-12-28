@@ -14,8 +14,8 @@ tags: [llm]
 maturity: production
 cost_model: open-source
 github_stars: 6551
-github_stars_last_30d: 20
-trending_score: 17
+github_stars_last_30d: 3
+trending_score: 25
 last_commit: "2026-07-25"
 docs_url: "https://www.mulanai.com/product/corrector/"
 demo_url: null

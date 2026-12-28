@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 129
-trending_score: 25
+github_stars_last_30d: 21
+trending_score: 17
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -39,8 +39,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 2620
-last_commit: '2026-11-18'
+github_stars: 2623
+last_commit: "2026-11-18"
 docs_url: https://huggingface.co/docs/lighteval/
 phase: benchmark-and-eval
 domain:

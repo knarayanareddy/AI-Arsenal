@@ -13,9 +13,9 @@ tags: [code-gen, inference, security]
 maturity: beta
 cost_model: open-source
 github_stars: 1797
-github_stars_last_30d: 110
-trending_score: 24
-last_commit: "2026-12-22"
+github_stars_last_30d: 0
+trending_score: 15
+last_commit: "2026-12-28"
 docs_url: "https://github.com/Twigpine/zero/blob/main/docs/INSTALL.md"
 demo_url: null
 phase: agent-system

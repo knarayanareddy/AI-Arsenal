@@ -13,9 +13,9 @@ org_or_maintainer: "567-labs"
 tags: [structured-output, llm, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 14224
-github_stars_last_30d: 233
-trending_score: 34
+github_stars: 14230
+github_stars_last_30d: 44
+trending_score: 29
 last_commit: "2026-12-22"
 docs_url: "https://python.useinstructor.com/"
 demo_url: null

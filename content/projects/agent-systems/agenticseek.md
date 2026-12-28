@@ -12,9 +12,9 @@ primary_language: Python
 tags: [local, planning]
 maturity: beta
 cost_model: self-hostable
-github_stars: 27768
-github_stars_last_30d: 384
-trending_score: 46
+github_stars: 27781
+github_stars_last_30d: 35
+trending_score: 18
 last_commit: "2026-12-24"
 docs_url: "https://github.com/Fosowl/agenticSeek#readme"
 demo_url: null

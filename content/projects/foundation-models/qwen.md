@@ -13,9 +13,9 @@ org_or_maintainer: "Alibaba Qwen team"
 tags: [llm, inference, reasoning, code-gen, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 4569
-github_stars_last_30d: 225
-trending_score: 33
+github_stars: 4577
+github_stars_last_30d: 28
+trending_score: 17
 last_commit: "2026-08-17"
 docs_url: "https://qwen.ai/"
 demo_url: "https://chat.qwen.ai/"

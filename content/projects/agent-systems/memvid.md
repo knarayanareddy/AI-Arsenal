@@ -22,8 +22,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 897
-trending_score: 55
+github_stars_last_30d: 109
+trending_score: 24
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - embeddings
 maturity: beta
 cost_model: open-source
-github_stars: 17564
-last_commit: '2026-07-14'
+github_stars: 17570
+last_commit: "2026-07-14"
 docs_url: https://docs.memvid.com
 phase: agent-system
 domain:

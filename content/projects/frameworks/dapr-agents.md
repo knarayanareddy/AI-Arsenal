@@ -13,9 +13,10 @@ org_or_maintainer: "Dapr project (CNCF)"
 tags: [agents, orchestration, stateful, kubernetes, cloud, tool-use]
 maturity: beta
 cost_model: open-source
-github_stars: 788
-trending_score: 0
-last_commit: "2026-12-23"
+github_stars: 790
+github_stars_last_30d: 2
+trending_score: 30
+last_commit: "2026-12-28"
 docs_url: "https://docs.dapr.io/developing-applications/dapr-agents/"
 demo_url: null
 paper_url: null

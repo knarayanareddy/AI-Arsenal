@@ -13,8 +13,9 @@ org_or_maintainer: Zleap AI
 tags: [rag, retrieval, graphs, self-hosted, embeddings]
 maturity: beta
 cost_model: open-source
-github_stars: 3163
-trending_score: 0
+github_stars: 3169
+github_stars_last_30d: 6
+trending_score: 30
 last_commit: "2026-12-08"
 docs_url: null
 demo_url: null

@@ -17,10 +17,10 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 24944
-github_stars_last_30d: 617
-trending_score: 55
-last_commit: '2026-12-11'
+github_stars: 25036
+github_stars_last_30d: 307
+trending_score: 40
+last_commit: "2026-12-11"
 docs_url: https://github.com/QwenAudio/CosyVoice
 demo_url: null
 paper_url: https://arxiv.org/abs/2412.10117

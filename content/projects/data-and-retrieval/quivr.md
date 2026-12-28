@@ -13,9 +13,10 @@ org_or_maintainer: The Vibe Company
 tags: [rag, retrieval, self-hosted, data, multimodal]
 maturity: beta
 cost_model: open-source
-github_stars: 39728
-trending_score: 0
-last_commit: "2026-12-21"
+github_stars: 39727
+github_stars_last_30d: 0
+trending_score: 30
+last_commit: "2026-12-28"
 docs_url: "https://docs.quivr.thevibecompany.co"
 demo_url: null
 paper_url: null

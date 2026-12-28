@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [llm, inference, quantization, edge, local]
 maturity: production
 cost_model: open-source
-github_stars: 3917
-github_stars_last_30d: 164
-trending_score: 28
+github_stars: 3918
+github_stars_last_30d: 4
+trending_score: 15
 last_commit: "2026-12-24"
 docs_url: "https://github.com/microsoft/PhiCookBook#readme"
 demo_url: null

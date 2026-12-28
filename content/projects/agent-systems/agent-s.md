@@ -18,9 +18,10 @@ tags:
   - local
 maturity: beta
 cost_model: open-source
-github_stars: 13339
-trending_score: 0
-last_commit: '2026-12-25'
+github_stars: 13366
+github_stars_last_30d: 27
+trending_score: 32
+last_commit: "2026-12-26"
 docs_url: null
 demo_url: null
 paper_url: null

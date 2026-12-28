@@ -17,9 +17,10 @@ tags:
   - retrieval
 maturity: beta
 cost_model: open-source
-github_stars: 58
-trending_score: 0
-last_commit: '2026-12-01'
+github_stars: 59
+github_stars_last_30d: 1
+trending_score: 24
+last_commit: "2026-12-01"
 docs_url: null
 demo_url: null
 paper_url: https://arxiv.org/abs/2611.40240

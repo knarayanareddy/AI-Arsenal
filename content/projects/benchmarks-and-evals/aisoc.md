@@ -12,10 +12,10 @@ primary_language: Python
 tags: [security, self-hosted]
 maturity: beta
 cost_model: self-hostable
-github_stars: 9668
-github_stars_last_30d: 7487
-trending_score: 55
-last_commit: "2026-12-26"
+github_stars: 9763
+github_stars_last_30d: 0
+trending_score: 15
+last_commit: "2026-12-28"
 docs_url: "https://beenuar.github.io/AiSOC/"
 demo_url: null
 phase: benchmark-and-eval

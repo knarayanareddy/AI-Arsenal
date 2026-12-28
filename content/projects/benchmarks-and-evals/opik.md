@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [observability, tracing, evaluation, monitoring]
 maturity: production
 cost_model: open-source
-github_stars: 23608
-github_stars_last_30d: 706
-trending_score: 55
-last_commit: "2026-12-12"
+github_stars: 23738
+github_stars_last_30d: 130
+trending_score: 25
+last_commit: "2026-12-28"
 docs_url: "https://www.comet.com/docs/opik/"
 demo_url: null
 paper_url: null

@@ -6,31 +6,40 @@ artifact_type: model
 category: llms
 subcategory: open-source-models
 description: Cohere model family oriented toward enterprise RAG, tool use, and multilingual workflows
-github_url: "https://huggingface.co/CohereLabs/c4ai-command-r-plus"
+github_url: https://huggingface.co/CohereLabs/c4ai-command-r-plus
 license: Custom
 primary_language: Other
 org_or_maintainer: null
-tags: [llm, rag, tool-use, multimodal]
+tags:
+  - llm
+  - rag
+  - tool-use
+  - multimodal
 maturity: production
 cost_model: open-source
 github_stars: 0
 github_stars_last_30d: 0
-trending_score: 15
-last_commit: "2025-04-16"
-docs_url: "https://docs.cohere.com/"
+trending_score: 0
+last_commit: '2025-04-16'
+docs_url: https://docs.cohere.com/
 demo_url: null
 paper_url: null
 paper_id: null
-hf_url: "https://huggingface.co/CohereLabs/c4ai-command-r-plus"
-model_sizes: [104B]
+hf_url: https://huggingface.co/CohereLabs/c4ai-command-r-plus
+model_sizes:
+  - 104B
 benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
 phase: foundation-model
-domain: [language]
-relation_to_stack: [deploy-as-is, build-on-top]
-health_signals: [org-backed]
+domain:
+  - language
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+health_signals:
+  - org-backed
 ecosystem_role:
   - Enterprise RAG- and tool-use-optimized chat model, positioned as Cohere's mid-tier open-weight offering
 best_for:
@@ -41,13 +50,14 @@ avoid_if:
   - You need a permissively licensed model for unrestricted commercial redistribution — Command R+ ships under Cohere's custom, non-Apache/MIT license (CC-BY-NC for research use; commercial use requires a separate agreement)
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [cohere]
+alternatives:
+  - cohere
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Refreshed 2026-12-27: HF model card and Cohere deprecations page checked; Command R+ is deprecated for new customers (superseded by Command A / Command A+). HF URL redirects to CohereLabs. Source-based check; no hands-on run."
-added_date: "2026-06-13"
-last_reviewed: "2026-12-27"
+enrichment_notes: 'Refreshed 2026-12-27: HF model card and Cohere deprecations page checked; Command R+ is deprecated for new customers (superseded by Command A / Command A+). HF URL redirects to CohereLabs. Source-based check; no hands-on run.'
+added_date: '2026-06-13'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

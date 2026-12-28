@@ -13,9 +13,9 @@ org_or_maintainer: "lllyasviel"
 tags: [vision, multimodal]
 maturity: beta
 cost_model: open-source
-github_stars: 54157
-github_stars_last_30d: 896
-trending_score: 55
+github_stars: 54180
+github_stars_last_30d: 75
+trending_score: 21
 last_commit: "2025-12-01"
 docs_url: null
 demo_url: null

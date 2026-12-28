@@ -14,9 +14,9 @@ tags: [data, pytorch, efficiency]
 maturity: production
 cost_model: open-source
 github_stars: 5816
-github_stars_last_30d: 42
-trending_score: 18
-last_commit: "2026-12-18"
+github_stars_last_30d: 7
+trending_score: 16
+last_commit: "2026-12-28"
 docs_url: "https://docs.nvidia.com/deeplearning/dali/user-guide/docs/index.html"
 demo_url: null
 paper_url: null

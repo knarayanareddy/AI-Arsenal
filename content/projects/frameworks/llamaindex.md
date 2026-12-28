@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [rag, retrieval, embeddings, llamaindex]
 maturity: production
 cost_model: open-source
-github_stars: 53391
-github_stars_last_30d: 3131
-trending_score: 55
+github_stars: 53415
+github_stars_last_30d: 175
+trending_score: 29
 last_commit: "2026-12-22"
 docs_url: "https://developers.llamaindex.ai/"
 demo_url: null

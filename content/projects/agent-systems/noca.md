@@ -18,9 +18,10 @@ tags:
   - research
 maturity: experimental
 cost_model: open-source
-github_stars: 12922
-trending_score: 0
-last_commit: '2026-12-23'
+github_stars: 13980
+github_stars_last_30d: 1058
+trending_score: 70
+last_commit: "2026-12-23"
 docs_url: null
 demo_url: null
 paper_url: null

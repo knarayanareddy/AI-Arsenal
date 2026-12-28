@@ -13,8 +13,9 @@ org_or_maintainer: "MOSS AI / OpenMOSS"
 tags: [voice, streaming, local, efficiency, transformers]
 maturity: beta
 cost_model: open-source
-github_stars: 4829
-trending_score: 0
+github_stars: 4830
+github_stars_last_30d: 1
+trending_score: 30
 last_commit: "2026-11-28"
 docs_url: null
 demo_url: "https://huggingface.co/spaces/OpenMOSS-Team/MOSS-TTS-Nano"

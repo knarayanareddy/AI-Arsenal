@@ -13,8 +13,9 @@ org_or_maintainer: MLC AI
 tags: [llm, inference, streaming, local, edge, structured-output]
 maturity: beta
 cost_model: open-source
-github_stars: 19511
-trending_score: 0
+github_stars: 19524
+github_stars_last_30d: 13
+trending_score: 31
 last_commit: "2026-12-12"
 docs_url: "https://webllm.mlc.ai/docs/"
 demo_url: null

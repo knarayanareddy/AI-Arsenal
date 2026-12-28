@@ -18,9 +18,10 @@ tags:
   - local
 maturity: beta
 cost_model: open-source
-github_stars: 76410
-trending_score: 0
-last_commit: '2026-12-23'
+github_stars: 76882
+github_stars_last_30d: 472
+trending_score: 68
+last_commit: "2026-12-28"
 docs_url: https://hindsight.ai/oss
 demo_url: null
 paper_url: https://arxiv.org/abs/2512.12818

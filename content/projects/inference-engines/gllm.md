@@ -12,10 +12,10 @@ primary_language: Python
 tags: [inference, training]
 maturity: beta
 cost_model: open-source
-github_stars: 76
-github_stars_last_30d: 3
-trending_score: 10
-last_commit: "2026-12-24"
+github_stars: 75
+github_stars_last_30d: 0
+trending_score: 9
+last_commit: "2026-12-28"
 docs_url: "https://github.com/gty111/gLLM"
 demo_url: null
 phase: inference-engine

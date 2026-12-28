@@ -18,7 +18,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
+github_stars_last_30d: 3
 trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
@@ -40,7 +40,7 @@ tags:
 maturity: beta
 cost_model: open-source
 github_stars: 6441
-last_commit: '2026-08-28'
+last_commit: "2026-08-28"
 docs_url: https://github.com/flashlight/wav2letter/wiki
 phase: framework
 domain:

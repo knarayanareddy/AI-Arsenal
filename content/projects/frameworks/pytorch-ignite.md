@@ -13,8 +13,9 @@ org_or_maintainer: PyTorch
 tags: [pytorch, training, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 4817
-trending_score: 0
+github_stars: 4818
+github_stars_last_30d: 1
+trending_score: 30
 last_commit: "2026-12-22"
 docs_url: "https://pytorch.org/ignite/"
 demo_url: null

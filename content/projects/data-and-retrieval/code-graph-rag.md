@@ -18,9 +18,10 @@ tags:
   - mcp
 maturity: beta
 cost_model: open-source
-github_stars: 5492
-trending_score: 0
-last_commit: '2026-12-25'
+github_stars: 5493
+github_stars_last_30d: 1
+trending_score: 30
+last_commit: "2026-12-28"
 docs_url: null
 demo_url: null
 paper_url: null

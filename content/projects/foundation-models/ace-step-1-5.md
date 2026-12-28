@@ -13,8 +13,9 @@ org_or_maintainer: "ACE-Music (StepFun)"
 tags: [voice, local, inference, efficiency, transformers]
 maturity: production
 cost_model: open-source
-github_stars: 16696
-trending_score: 0
+github_stars: 16859
+github_stars_last_30d: 163
+trending_score: 43
 last_commit: "2026-12-14"
 docs_url: null
 demo_url: "https://huggingface.co/spaces/ACE-Step/ACE-Step-v1.5"

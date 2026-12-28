@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, rag, evaluation, reasoning]
 maturity: production
 cost_model: open-source
-github_stars: 39685
-github_stars_last_30d: 4488
-trending_score: 55
-last_commit: "2026-12-26"
+github_stars: 39711
+github_stars_last_30d: 213
+trending_score: 32
+last_commit: "2026-12-28"
 docs_url: "https://dspy.ai/"
 demo_url: null
 paper_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: "cvat-ai"
 tags: [vision, data]
 maturity: production
 cost_model: open-source
-github_stars: 17365
-github_stars_last_30d: 486
-trending_score: 54
-last_commit: "2026-12-25"
+github_stars: 17380
+github_stars_last_30d: 86
+trending_score: 32
+last_commit: "2026-12-28"
 docs_url: "https://www.cvat.ai"
 demo_url: null
 paper_url: null

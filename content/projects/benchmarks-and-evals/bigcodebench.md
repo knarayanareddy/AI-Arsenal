@@ -14,7 +14,7 @@ tags: [evaluation, code-gen, llm]
 maturity: production
 cost_model: open-source
 github_stars: 519
-github_stars_last_30d: 3
+github_stars_last_30d: 0
 trending_score: 14
 last_commit: "2026-01-03"
 docs_url: "https://bigcode-bench.github.io/"

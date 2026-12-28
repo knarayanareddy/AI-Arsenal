@@ -13,8 +13,8 @@ tags: [voice, local, multimodal, streaming]
 maturity: experimental
 cost_model: open-source
 github_stars: 2119
-github_stars_last_30d: 47
-trending_score: 19
+github_stars_last_30d: 3
+trending_score: 15
 last_commit: "2026-08-03"
 docs_url: "https://github.com/fikrikarim/parlor#readme"
 demo_url: null

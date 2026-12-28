@@ -13,10 +13,10 @@ org_or_maintainer: "tensorflow"
 tags: [training, battle-tested]
 maturity: production
 cost_model: open-source
-github_stars: 200314
-github_stars_last_30d: 713
-trending_score: 55
-last_commit: "2026-12-26"
+github_stars: 200412
+github_stars_last_30d: 0
+trending_score: 25
+last_commit: "2026-12-28"
 docs_url: "https://tensorflow.org"
 demo_url: null
 paper_url: null

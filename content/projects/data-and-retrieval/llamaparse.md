@@ -13,8 +13,8 @@ org_or_maintainer: null
 tags: [data, cloud, featured]
 maturity: production
 cost_model: paid
-github_stars: 4269
-github_stars_last_30d: 1
+github_stars: 4268
+github_stars_last_30d: 0
 trending_score: 15
 last_commit: "2026-11-10"
 docs_url: "https://github.com/run-llama/llama_cloud_services#readme"

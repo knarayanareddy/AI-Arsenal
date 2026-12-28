@@ -13,9 +13,10 @@ org_or_maintainer: eigent-ai
 tags: [agents, mcp, tool-use, local, orchestration]
 maturity: beta
 cost_model: open-source
-github_stars: 16073
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars: 16086
+github_stars_last_30d: 13
+trending_score: 31
+last_commit: "2026-12-28"
 docs_url: "https://www.eigent.ai/docs/self-hosting"
 demo_url: "https://www.eigent.ai/download"
 paper_url: null

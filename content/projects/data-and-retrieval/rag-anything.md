@@ -13,9 +13,10 @@ org_or_maintainer: HKUDS
 tags: [rag, retrieval, multimodal, graphs]
 maturity: beta
 cost_model: open-source
-github_stars: 25854
-trending_score: 0
-last_commit: "2026-12-23"
+github_stars: 25877
+github_stars_last_30d: 23
+trending_score: 32
+last_commit: "2026-12-28"
 docs_url: "https://github.com/HKUDS/RAG-Anything/tree/main/docs"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2510.12323"

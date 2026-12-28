@@ -13,10 +13,10 @@ org_or_maintainer: "jax-ml"
 tags: [research, training]
 maturity: production
 cost_model: open-source
-github_stars: 36844
-github_stars_last_30d: 405
-trending_score: 47
-last_commit: "2026-12-27"
+github_stars: 36851
+github_stars_last_30d: 88
+trending_score: 32
+last_commit: "2026-12-28"
 docs_url: "https://docs.jax.dev"
 demo_url: null
 paper_url: null

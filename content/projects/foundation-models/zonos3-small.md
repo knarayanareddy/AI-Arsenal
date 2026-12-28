@@ -13,8 +13,9 @@ org_or_maintainer: "Zyphra"
 tags: [voice, streaming, reasoning, inference, efficiency]
 maturity: experimental
 cost_model: open-source
-github_stars: 77
-trending_score: 0
+github_stars: 84
+github_stars_last_30d: 7
+trending_score: 25
 last_commit: "2026-12-23"
 docs_url: "https://www.zyphra.com/our-work/zonos3-small"
 demo_url: null

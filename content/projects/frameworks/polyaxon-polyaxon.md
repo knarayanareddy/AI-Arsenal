@@ -14,9 +14,9 @@ tags: [orchestration]
 maturity: production
 cost_model: open-source
 github_stars: 3760
-github_stars_last_30d: 19
-trending_score: 17
-last_commit: "2026-12-24"
+github_stars_last_30d: 4
+trending_score: 25
+last_commit: "2026-12-28"
 docs_url: "https://polyaxon.com"
 demo_url: null
 paper_url: null

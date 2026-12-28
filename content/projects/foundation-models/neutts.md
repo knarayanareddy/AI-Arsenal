@@ -13,8 +13,9 @@ org_or_maintainer: "Neuphonic"
 tags: [voice, local, streaming, efficiency, inference]
 maturity: beta
 cost_model: open-source
-github_stars: 6667
-trending_score: 0
+github_stars: 6747
+github_stars_last_30d: 80
+trending_score: 36
 last_commit: "2026-12-25"
 docs_url: null
 demo_url: null

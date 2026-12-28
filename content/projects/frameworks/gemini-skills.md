@@ -16,9 +16,10 @@ tags:
   - structured-output
 maturity: beta
 cost_model: open-source
-github_stars: 8190
-trending_score: 0
-last_commit: '2026-12-18'
+github_stars: 8528
+github_stars_last_30d: 338
+trending_score: 57
+last_commit: "2026-12-18"
 docs_url: null
 demo_url: null
 paper_url: null

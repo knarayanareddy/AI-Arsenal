@@ -13,10 +13,10 @@ org_or_maintainer: "google"
 tags: [jax, research, training]
 maturity: production
 cost_model: open-source
-github_stars: 7395
-github_stars_last_30d: 52
-trending_score: 19
-last_commit: "2026-12-22"
+github_stars: 7396
+github_stars_last_30d: 12
+trending_score: 26
+last_commit: "2026-12-28"
 docs_url: "https://flax.readthedocs.io"
 demo_url: null
 paper_url: null

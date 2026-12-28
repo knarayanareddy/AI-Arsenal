@@ -17,8 +17,8 @@ integrates_with:
 corresponding_tool_entry: llm-d-tool
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1651
-trending_score: 55
+github_stars_last_30d: 108
+trending_score: 24
 added_date: '2026-07-11'
 added_by: maintainer
 status: active
@@ -40,8 +40,8 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 5451
-last_commit: "2026-12-12"
+github_stars: 5559
+last_commit: "2026-12-28"
 docs_url: https://llm-d.ai/
 phase: inference-engine
 domain:

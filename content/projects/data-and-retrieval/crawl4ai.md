@@ -13,8 +13,8 @@ org_or_maintainer: null
 tags: [rag, retrieval]
 maturity: production
 cost_model: freemium
-github_stars: 89474
-github_stars_last_30d: 4498
+github_stars: 89532
+github_stars_last_30d: 620
 trending_score: 55
 last_commit: "2026-12-25"
 docs_url: "https://docs.crawl4ai.com"

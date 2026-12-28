@@ -14,8 +14,8 @@ tags: [vision]
 maturity: production
 cost_model: open-source
 github_stars: 14510
-github_stars_last_30d: 74
-trending_score: 21
+github_stars_last_30d: 2
+trending_score: 25
 last_commit: "2026-05-28"
 docs_url: null
 demo_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: "anomalyco"
 tags: [code-gen, pytorch, tool-use, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 236615
-github_stars_last_30d: 22107
+github_stars: 237220
+github_stars_last_30d: 4575
 trending_score: 55
-last_commit: "2026-12-26"
+last_commit: "2026-12-28"
 docs_url: "https://opencode.ai"
 demo_url: null
 paper_url: null

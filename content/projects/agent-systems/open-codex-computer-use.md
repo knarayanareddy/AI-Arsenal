@@ -12,9 +12,9 @@ primary_language: Other
 tags: [tool-use, guardrails]
 maturity: beta
 cost_model: open-source
-github_stars: 3360
-github_stars_last_30d: 961
-trending_score: 55
+github_stars: 3366
+github_stars_last_30d: 6
+trending_score: 15
 last_commit: "2026-12-13"
 docs_url: "https://github.com/iFurySt/open-computer-use#readme"
 demo_url: null

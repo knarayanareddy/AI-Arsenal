@@ -13,8 +13,9 @@ org_or_maintainer: "Adventists AI"
 tags: [voice, streaming, reasoning, tool-use, local, transformers]
 maturity: beta
 cost_model: open-source
-github_stars: 914
-trending_score: 0
+github_stars: 927
+github_stars_last_30d: 13
+trending_score: 31
 last_commit: "2026-12-22"
 docs_url: null
 demo_url: "https://huggingface.co/spaces/adventists-ai/Sophon-Realtime-v2"

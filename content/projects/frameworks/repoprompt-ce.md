@@ -12,10 +12,10 @@ primary_language: Other
 tags: [memory, edge, tool-use, code-gen]
 maturity: beta
 cost_model: open-source
-github_stars: 1012
-github_stars_last_30d: 69
-trending_score: 21
-last_commit: "2026-12-27"
+github_stars: 1013
+github_stars_last_30d: 6
+trending_score: 15
+last_commit: "2026-12-28"
 docs_url: "https://repoprompt.com"
 demo_url: null
 phase: framework

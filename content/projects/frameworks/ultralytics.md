@@ -16,10 +16,10 @@ tags:
   - training
 maturity: production
 cost_model: self-hostable
-github_stars: 64564
+github_stars: 64599
 github_stars_last_30d: 0
-trending_score: 15
-last_commit: '2026-12-27'
+trending_score: 25
+last_commit: "2026-12-28"
 docs_url: https://docs.ultralytics.com
 demo_url: null
 paper_url: null

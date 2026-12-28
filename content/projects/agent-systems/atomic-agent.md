@@ -12,9 +12,9 @@ primary_language: TypeScript
 tags: [local, inference, memory]
 maturity: alpha
 cost_model: open-source
-github_stars: 3671
-github_stars_last_30d: 1124
-trending_score: 55
+github_stars: 3677
+github_stars_last_30d: 38
+trending_score: 18
 last_commit: "2026-12-18"
 docs_url: "https://github.com/AtomicBot-ai/atomic-agent#readme"
 demo_url: null

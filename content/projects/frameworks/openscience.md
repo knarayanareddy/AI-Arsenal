@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [agents, research, local, observability]
 maturity: beta
 cost_model: open-source
-github_stars: 4519
-github_stars_last_30d: 704
-trending_score: 55
-last_commit: "2026-12-27"
+github_stars: 4529
+github_stars_last_30d: 30
+trending_score: 17
+last_commit: "2026-12-28"
 docs_url: "https://openscience.sh/docs"
 demo_url: null
 phase: framework

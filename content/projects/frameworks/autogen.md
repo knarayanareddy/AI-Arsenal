@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [agents, orchestration, planning, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 62047
-github_stars_last_30d: 3064
-trending_score: 55
+github_stars: 62048
+github_stars_last_30d: 59
+trending_score: 20
 last_commit: "2026-11-12"
 docs_url: "https://microsoft.github.io/autogen/"
 demo_url: null
@@ -48,7 +48,7 @@ buzz_sources:
   - {"source":"github-trending","url":"https://github.com/microsoft/autogen/discussions/7066","date":"2026-06-13","description":"AutoGen update discussion"}
   - {"source":"conference","url":"https://visualstudiomagazine.com/articles/2026/04/06/microsoft-ships-production-ready-agent-framework-1-0-for-net-and-python.aspx","date":"2026-04-06","description":"Visual Studio Magazine reports Microsoft Agent Framework 1.0 as the official successor, with migration guides for existing AutoGen users"}
 featured: false
-status: "archived"
+status: archived
 ---
 
 ## Overview

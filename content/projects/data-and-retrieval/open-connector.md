@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [data, security, tool-use, routing]
 maturity: beta
 cost_model: self-hostable
-github_stars: 6460
-github_stars_last_30d: 471
-trending_score: 53
-last_commit: "2026-12-27"
+github_stars: 6464
+github_stars_last_30d: 82
+trending_score: 22
+last_commit: "2026-12-28"
 docs_url: "https://oomol.com"
 demo_url: null
 phase: data-and-retrieval

@@ -13,9 +13,10 @@ org_or_maintainer: PyTorch
 tags: [inference, edge, local, quantization, pytorch, multimodal]
 maturity: beta
 cost_model: open-source
-github_stars: 5264
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 5268
+github_stars_last_30d: 4
+trending_score: 30
+last_commit: "2026-12-28"
 docs_url: "https://docs.pytorch.org/executorch/stable/"
 demo_url: null
 paper_url: null

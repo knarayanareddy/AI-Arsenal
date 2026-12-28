@@ -18,9 +18,10 @@ tags:
   - vision
 maturity: beta
 cost_model: open-source
-github_stars: 10491
-trending_score: 0
-last_commit: '2026-12-12'
+github_stars: 10540
+github_stars_last_30d: 49
+trending_score: 34
+last_commit: "2026-12-26"
 docs_url: https://docs.mobilerun.ai
 demo_url: null
 paper_url: null

@@ -13,9 +13,10 @@ org_or_maintainer: "MindSpore community"
 tags: [training, inference, self-hosted, efficiency, vision]
 maturity: production
 cost_model: open-source
-github_stars: 4745
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 4749
+github_stars_last_30d: 4
+trending_score: 30
+last_commit: "2026-12-28"
 docs_url: "https://www.mindspore.cn/tutorials/en/master/beginner/introduction.html"
 demo_url: null
 paper_url: null

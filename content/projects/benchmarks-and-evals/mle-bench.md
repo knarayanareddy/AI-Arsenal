@@ -13,8 +13,9 @@ org_or_maintainer: OpenAI
 tags: [evaluation, benchmark, agents, data, code-gen]
 maturity: beta
 cost_model: open-source
-github_stars: 1829
-trending_score: 0
+github_stars: 1831
+github_stars_last_30d: 2
+trending_score: 30
 last_commit: "2026-12-22"
 docs_url: null
 demo_url: null

@@ -14,9 +14,9 @@ tags: [pytorch, transformers]
 maturity: production
 cost_model: open-source
 github_stars: 3642
-github_stars_last_30d: 81
-trending_score: 21
-last_commit: "2026-12-24"
+github_stars_last_30d: 7
+trending_score: 16
+last_commit: "2026-12-28"
 docs_url: "https://docs.nvidia.com/deeplearning/transformer-engine/"
 demo_url: null
 paper_url: null

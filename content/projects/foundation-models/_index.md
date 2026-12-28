@@ -46,16 +46,16 @@ Before selecting a foundation model:
 
 ### Most Popular
 
-- [Whisper](./whisper.md) — ⭐ 115772
-- [DeepSeek-V3 / R1](./deepseek-v3-r1.md) — ⭐ 105071
-- [Segment Anything (SAM)](./segment-anything.md) — ⭐ 55331
-- [VoxCPM](./voxcpm.md) — ⭐ 44726
-- [ChatTTS](./chattts.md) — ⭐ 40065
-- [Bark](./bark.md) — ⭐ 39421
-- [OpenVoice](./openvoice.md) — ⭐ 38492
-- [CLIP (OpenAI)](./clip.md) — ⭐ 34728
-- [Fish Speech](./fish-speech.md) — ⭐ 34368
-- [Open-Sora](./open-sora.md) — ⭐ 29984
+- [Whisper](./whisper.md) — ⭐ 116674
+- [DeepSeek-V3 / R1](./deepseek-v3-r1.md) — ⭐ 105088
+- [Segment Anything (SAM)](./segment-anything.md) — ⭐ 55332
+- [VoxCPM](./voxcpm.md) — ⭐ 45183
+- [ChatTTS](./chattts.md) — ⭐ 40229
+- [Bark](./bark.md) — ⭐ 39420
+- [OpenVoice](./openvoice.md) — ⭐ 38509
+- [CLIP (OpenAI)](./clip.md) — ⭐ 34760
+- [Fish Speech](./fish-speech.md) — ⭐ 34400
+- [Open-Sora](./open-sora.md) — ⭐ 30016
 
 ### Browse All
 

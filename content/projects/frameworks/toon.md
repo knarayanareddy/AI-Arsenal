@@ -12,9 +12,9 @@ primary_language: TypeScript
 tags: [structured-output, efficiency, inference]
 maturity: beta
 cost_model: open-source
-github_stars: 25774
-github_stars_last_30d: 273
-trending_score: 37
+github_stars: 25777
+github_stars_last_30d: 68
+trending_score: 20
 last_commit: "2026-12-26"
 docs_url: "https://toonformat.dev"
 demo_url: null

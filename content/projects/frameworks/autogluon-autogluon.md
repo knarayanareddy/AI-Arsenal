@@ -13,10 +13,10 @@ org_or_maintainer: "autogluon"
 tags: [evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 10886
-github_stars_last_30d: 116
-trending_score: 24
-last_commit: "2026-12-23"
+github_stars: 10890
+github_stars_last_30d: 23
+trending_score: 17
+last_commit: "2026-12-28"
 docs_url: "https://auto.gluon.ai/"
 demo_url: null
 paper_url: null

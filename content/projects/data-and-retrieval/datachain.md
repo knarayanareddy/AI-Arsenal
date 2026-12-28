@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 15
-trending_score: 16
+github_stars_last_30d: 2
+trending_score: 15
 added_date: '2026-07-11'
 last_reviewed: '2026-12-26'
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Python
 tags: [retrieval, agents]
 maturity: beta
 cost_model: freemium
-github_stars: 2832
-last_commit: "2026-12-12"
+github_stars: 2834
+last_commit: "2026-12-28"
 docs_url: "https://docs.datachain.ai"
 phase: data-and-retrieval
 domain:

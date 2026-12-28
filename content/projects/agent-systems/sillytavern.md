@@ -18,7 +18,7 @@ enrichment_status: 'reviewed'
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2807
+github_stars_last_30d: 521
 trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-12-26"
@@ -36,8 +36,8 @@ primary_language: Other
 tags: [multimodal, llm]
 maturity: production
 cost_model: open-source
-github_stars: 36694
-last_commit: "2026-12-11"
+github_stars: 37215
+last_commit: "2026-12-28"
 docs_url: "https://docs.sillytavern.app/"
 phase: agent-system
 domain:

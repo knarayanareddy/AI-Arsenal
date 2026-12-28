@@ -6,31 +6,42 @@ artifact_type: model
 category: llms
 subcategory: open-source-models
 description: Microsoft small language model family optimized for efficient reasoning and local-friendly deployment
-github_url: "https://huggingface.co/microsoft/phi-4"
+github_url: https://huggingface.co/microsoft/phi-4
 license: MIT
 primary_language: Other
 org_or_maintainer: null
-tags: [llm, reasoning, local, efficiency]
+tags:
+  - llm
+  - reasoning
+  - local
+  - efficiency
 maturity: production
 cost_model: open-source
 github_stars: 0
 github_stars_last_30d: 0
-trending_score: 15
-last_commit: "2026-07-14"
-docs_url: "https://huggingface.co/microsoft/phi-4"
+trending_score: 0
+last_commit: '2026-07-14'
+docs_url: https://huggingface.co/microsoft/phi-4
 demo_url: null
 paper_url: null
 paper_id: null
-hf_url: "https://huggingface.co/microsoft/phi-4"
-model_sizes: [14B]
+hf_url: https://huggingface.co/microsoft/phi-4
+model_sizes:
+  - 14B
 benchmark_scores: []
 supports_quantization: false
 supported_formats: []
 api_compatible: null
 phase: foundation-model
-domain: [language, reasoning]
-relation_to_stack: [deploy-as-is, build-on-top, study-and-reference]
-health_signals: [org-backed]
+domain:
+  - language
+  - reasoning
+relation_to_stack:
+  - deploy-as-is
+  - build-on-top
+  - study-and-reference
+health_signals:
+  - org-backed
 ecosystem_role:
   - Microsoft's synthetic-data-centric small language model, optimized for reasoning-per-parameter rather than raw scale
 best_for:
@@ -41,13 +52,17 @@ avoid_if:
   - You need strong multimodal or agentic tool-use capability out of the box — Phi-4's core strength is text reasoning/knowledge density, not multimodal or agent-native behavior (Microsoft's separate Phi-4-multimodal variant addresses the former)
 upstream_dependencies: []
 downstream_consumers: []
-alternatives: [gemma, gemma-3, tiktoken, qwen]
+alternatives:
+  - gemma
+  - gemma-3
+  - tiktoken
+  - qwen
 integrates_with: []
 corresponding_tool_entry: null
 enrichment_status: reviewed
-enrichment_notes: "Refreshed 2026-12-27: Hugging Face model card microsoft/phi-4 verified (MIT, last modified 2026-07-14, 283,706 downloads, 2,344 likes); architecture and training details remain from arXiv 2412.08905. Source-based check; no hands-on run."
-added_date: "2026-06-13"
-last_reviewed: "2026-12-27"
+enrichment_notes: 'Refreshed 2026-12-27: Hugging Face model card microsoft/phi-4 verified (MIT, last modified 2026-07-14, 283,706 downloads, 2,344 likes); architecture and training details remain from arXiv 2412.08905. Source-based check; no hands-on run.'
+added_date: '2026-06-13'
+last_reviewed: '2026-12-27'
 added_by: maintainer
 reviewed_by: ai-assisted
 buzz_sources: []

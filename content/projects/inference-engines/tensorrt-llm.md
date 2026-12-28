@@ -16,10 +16,10 @@ tags:
   - efficiency
 maturity: production
 cost_model: open-source
-github_stars: 15400
-github_stars_last_30d: 1189
-trending_score: 55
-last_commit: '2026-12-27'
+github_stars: 15412
+github_stars_last_30d: 158
+trending_score: 28
+last_commit: "2026-12-28"
 docs_url: https://nvidia.github.io/TensorRT-LLM/
 demo_url: null
 paper_url: null

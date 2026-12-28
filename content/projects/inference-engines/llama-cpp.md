@@ -13,10 +13,10 @@ org_or_maintainer: "ggml-org"
 tags: [llm, inference, quantization, local]
 maturity: production
 cost_model: open-source
-github_stars: 140827
-github_stars_last_30d: 22576
+github_stars: 141073
+github_stars_last_30d: 2103
 trending_score: 55
-last_commit: "2026-12-26"
+last_commit: "2026-12-28"
 docs_url: "https://llama.app"
 demo_url: null
 paper_url: null

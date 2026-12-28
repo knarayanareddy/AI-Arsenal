@@ -18,7 +18,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 9564
+github_stars_last_30d: 667
 trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-12-26"
@@ -42,8 +42,8 @@ tags:
   - "research"
 maturity: beta
 cost_model: open-source
-github_stars: 86395
-last_commit: "2026-12-12"
+github_stars: 87062
+last_commit: "2026-12-28"
 docs_url: https://deerflow.tech
 phase: framework
 domain:

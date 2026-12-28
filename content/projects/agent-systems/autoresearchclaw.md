@@ -13,8 +13,9 @@ org_or_maintainer: AIMING Lab (UNC)
 tags: [agents, research, planning, tool-use, stateful]
 maturity: experimental
 cost_model: open-source
-github_stars: 15124
-trending_score: 0
+github_stars: 15137
+github_stars_last_30d: 13
+trending_score: 31
 last_commit: "2026-08-19"
 docs_url: null
 demo_url: null

@@ -16,8 +16,8 @@ integrates_with: []
 corresponding_tool_entry: null
 buzz_sources: []
 featured: false
-github_stars_last_30d: 227
-trending_score: 33
+github_stars_last_30d: 20
+trending_score: 17
 added_date: "2026-07-19"
 added_by: maintainer
 status: active
@@ -38,8 +38,8 @@ tags:
   - "local"
 maturity: alpha
 cost_model: open-source
-github_stars: 1673
-last_commit: "2026-12-01"
+github_stars: 1693
+last_commit: "2026-12-28"
 docs_url: https://github.com/waybarrios/vllm-mlx
 phase: inference-engine
 domain:

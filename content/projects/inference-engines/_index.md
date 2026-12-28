@@ -46,16 +46,16 @@ Before selecting an inference engine:
 
 ### Most Popular
 
-- [Ollama](./ollama.md) — ⭐ 191515
-- [llama.cpp](./llama-cpp.md) — ⭐ 140827
-- [vLLM](./vllm.md) — ⭐ 99670
-- [whisper.cpp](./whisper-cpp.md) — ⭐ 56499
-- [LocalAI](./localai.md) — ⭐ 51156
-- [exo (exo-explore)](./exo.md) — ⭐ 48975
-- [TextGen (formerly text-generation-webui)](./text-generation-webui.md) — ⭐ 47769
-- [airllm](./airllm.md) — ⭐ 44630
-- [Handy](./cjpais-handy.md) — ⭐ 43992
-- [SGLang](./sglang.md) — ⭐ 40235
+- [Ollama](./ollama.md) — ⭐ 191736
+- [llama.cpp](./llama-cpp.md) — ⭐ 141073
+- [vLLM](./vllm.md) — ⭐ 99778
+- [whisper.cpp](./whisper-cpp.md) — ⭐ 56549
+- [LocalAI](./localai.md) — ⭐ 51200
+- [exo (exo-explore)](./exo.md) — ⭐ 48992
+- [TextGen (formerly text-generation-webui)](./text-generation-webui.md) — ⭐ 47772
+- [airllm](./airllm.md) — ⭐ 44682
+- [Handy](./cjpais-handy.md) — ⭐ 44177
+- [SGLang](./sglang.md) — ⭐ 40273
 
 ### Browse All
 

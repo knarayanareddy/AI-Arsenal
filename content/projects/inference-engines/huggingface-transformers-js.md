@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [pytorch, onnx, security]
 maturity: production
 cost_model: open-source
-github_stars: 16534
-github_stars_last_30d: 167
-trending_score: 28
-last_commit: "2026-12-23"
+github_stars: 16537
+github_stars_last_30d: 41
+trending_score: 18
+last_commit: "2026-12-28"
 docs_url: "https://huggingface.co/docs/transformers.js"
 demo_url: null
 paper_url: null

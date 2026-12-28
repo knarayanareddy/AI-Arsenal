@@ -14,7 +14,8 @@ tags: [llm, research, training, transformers, efficiency]
 maturity: experimental
 cost_model: open-source
 github_stars: 361
-trending_score: 0
+github_stars_last_30d: 0
+trending_score: 28
 last_commit: "2026-12-01"
 docs_url: "https://github.com/allenai/olmicro/tree/main/docs"
 demo_url: null

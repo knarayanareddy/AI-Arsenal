@@ -13,8 +13,9 @@ org_or_maintainer: "Google DeepMind"
 tags: [jax, training, efficiency]
 maturity: production
 cost_model: open-source
-github_stars: 2392
-trending_score: 0
+github_stars: 2391
+github_stars_last_30d: 0
+trending_score: 30
 last_commit: "2026-12-23"
 docs_url: "https://optax.readthedocs.io"
 demo_url: null

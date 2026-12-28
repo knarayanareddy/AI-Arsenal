@@ -18,9 +18,10 @@ tags:
   - reasoning
 maturity: beta
 cost_model: open-source
-github_stars: 5097
-trending_score: 0
-last_commit: '2026-07-22'
+github_stars: 5102
+github_stars_last_30d: 5
+trending_score: 30
+last_commit: "2026-07-22"
 docs_url: null
 demo_url: null
 paper_url: null

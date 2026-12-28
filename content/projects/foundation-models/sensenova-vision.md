@@ -19,8 +19,9 @@ tags:
 maturity: beta
 cost_model: open-source
 github_stars: 748
-trending_score: 0
-last_commit: '2026-12-21'
+github_stars_last_30d: 0
+trending_score: 29
+last_commit: "2026-12-21"
 docs_url: null
 demo_url: null
 paper_url: https://arxiv.org/abs/2607.06560

@@ -18,9 +18,10 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 44098
-trending_score: 0
-last_commit: '2026-12-25'
+github_stars: 44196
+github_stars_last_30d: 98
+trending_score: 38
+last_commit: "2026-12-28"
 docs_url: null
 demo_url: null
 paper_url: null

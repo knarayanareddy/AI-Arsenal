@@ -13,9 +13,10 @@ org_or_maintainer: paperclipai
 tags: [agents, orchestration, stateful, planning]
 maturity: beta
 cost_model: open-source
-github_stars: 124414
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 124990
+github_stars_last_30d: 576
+trending_score: 70
+last_commit: "2026-12-28"
 docs_url: "https://docs.paperclip.ing"
 demo_url: null
 paper_url: null

@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 7077
-trending_score: 55
+github_stars_last_30d: 421
+trending_score: 49
 added_date: '2026-07-11'
 last_reviewed: '2026-12-26'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - data
 maturity: beta
 cost_model: open-source
-github_stars: 41020
-last_commit: "2026-12-12"
+github_stars: 41441
+last_commit: "2026-12-28"
 docs_url: https://github.com/VectifyAI/PageIndex
 phase: data-and-retrieval
 domain:

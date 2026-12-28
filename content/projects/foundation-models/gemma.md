@@ -13,7 +13,7 @@ org_or_maintainer: null
 tags: [llm, inference, multimodal, local]
 maturity: production
 cost_model: open-source
-github_stars: 5969
+github_stars: 5974
 github_stars_last_30d: 0
 trending_score: 15
 last_commit: "2026-12-24"

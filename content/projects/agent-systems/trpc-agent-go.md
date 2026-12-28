@@ -18,8 +18,8 @@ enrichment_status: 'reviewed'
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 134
-trending_score: 26
+github_stars_last_30d: 34
+trending_score: 18
 added_date: "2026-07-19"
 last_reviewed: "2026-12-26"
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Go
 tags: [retrieval, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 1963
-last_commit: "2026-12-12"
+github_stars: 1997
+last_commit: "2026-12-28"
 docs_url: "https://trpc-group.github.io/trpc-agent-go/"
 phase: agent-system
 domain:

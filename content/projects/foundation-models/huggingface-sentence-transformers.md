@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [embeddings, retrieval, rag, pytorch]
 maturity: production
 cost_model: open-source
-github_stars: 19423
-github_stars_last_30d: 242
-trending_score: 34
-last_commit: "2026-12-24"
+github_stars: 19437
+github_stars_last_30d: 66
+trending_score: 20
+last_commit: "2026-12-28"
 docs_url: "https://www.sbert.net"
 demo_url: null
 paper_url: null

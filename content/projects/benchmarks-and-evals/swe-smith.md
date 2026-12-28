@@ -13,8 +13,9 @@ org_or_maintainer: SWE-bench
 tags: [evaluation, benchmark, agents, code-gen, data, training]
 maturity: beta
 cost_model: open-source
-github_stars: 855
-trending_score: 0
+github_stars: 857
+github_stars_last_30d: 2
+trending_score: 30
 last_commit: "2026-12-21"
 docs_url: "https://swesmith.com/"
 demo_url: null

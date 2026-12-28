@@ -12,9 +12,9 @@ primary_language: Python
 tags: [multimodal, llm, data]
 maturity: beta
 cost_model: open-source
-github_stars: 1337
-github_stars_last_30d: 52
-trending_score: 19
+github_stars: 1355
+github_stars_last_30d: 18
+trending_score: 16
 last_commit: "2026-12-27"
 docs_url: "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5"
 demo_url: null

@@ -14,8 +14,8 @@ tags: [benchmark, evaluation]
 maturity: production
 cost_model: open-source
 github_stars: 1855
-github_stars_last_30d: 31
-trending_score: 17
+github_stars_last_30d: 4
+trending_score: 15
 last_commit: "2025-10-02"
 docs_url: "https://evalplus.github.io"
 demo_url: null

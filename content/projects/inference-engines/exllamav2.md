@@ -16,9 +16,9 @@ tags:
   - local
 maturity: production
 cost_model: open-source
-github_stars: 4665
-github_stars_last_30d: 80
-trending_score: 21
+github_stars: 4666
+github_stars_last_30d: 5
+trending_score: 15
 last_commit: "2026-03-04"
 docs_url: https://github.com/turboderp-org/exllamav2#readme
 demo_url: null

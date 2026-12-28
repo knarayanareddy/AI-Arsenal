@@ -13,8 +13,9 @@ org_or_maintainer: "tmc and contributors"
 tags: [langchain, llm, agents, orchestration, rag, retrieval]
 maturity: beta
 cost_model: open-source
-github_stars: 9835
-trending_score: 0
+github_stars: 9836
+github_stars_last_30d: 1
+trending_score: 30
 last_commit: "2026-12-20"
 docs_url: "https://tmc.github.io/langchaingo/docs/"
 demo_url: null

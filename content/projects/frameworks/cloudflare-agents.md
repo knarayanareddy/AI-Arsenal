@@ -13,9 +13,10 @@ org_or_maintainer: Cloudflare
 tags: [agents, serverless, edge, stateful, mcp, streaming, cloud]
 maturity: beta
 cost_model: open-source
-github_stars: 6327
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars: 6345
+github_stars_last_30d: 18
+trending_score: 31
+last_commit: "2026-12-28"
 docs_url: "https://developers.cloudflare.com/agents/"
 demo_url: null
 paper_url: null

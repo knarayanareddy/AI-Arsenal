@@ -18,7 +18,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 10832
+github_stars_last_30d: 1157
 trending_score: 55
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
@@ -40,8 +40,8 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 44726
-last_commit: '2026-11-09'
+github_stars: 45183
+last_commit: "2026-11-09"
 docs_url: https://voxcpm.com
 phase: foundation-model
 domain:

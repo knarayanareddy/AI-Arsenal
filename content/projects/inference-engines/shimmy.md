@@ -16,8 +16,8 @@ integrates_with: []
 corresponding_tool_entry: null
 buzz_sources: []
 featured: false
-github_stars_last_30d: 401
-trending_score: 47
+github_stars_last_30d: 9
+trending_score: 16
 added_date: "2026-07-19"
 added_by: maintainer
 status: active
@@ -39,7 +39,7 @@ tags:
   - "efficiency"
 maturity: beta
 cost_model: self-hostable
-github_stars: 6053
+github_stars: 6062
 last_commit: "2026-11-12"
 docs_url: https://github.com/Michael-A-Kuykendall/shimmy
 phase: inference-engine

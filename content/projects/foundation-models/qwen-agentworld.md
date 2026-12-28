@@ -13,8 +13,9 @@ org_or_maintainer: "Alibaba Qwen Team"
 tags: [llm, agents, reasoning, tool-use, huggingface]
 maturity: beta
 cost_model: open-source
-github_stars: 1063
-trending_score: 0
+github_stars: 1064
+github_stars_last_30d: 1
+trending_score: 30
 last_commit: "2026-07-20"
 docs_url: "https://qwen.ai/blog?id=qwen-agentworld"
 demo_url: null

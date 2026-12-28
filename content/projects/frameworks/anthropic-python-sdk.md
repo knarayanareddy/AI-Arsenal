@@ -13,8 +13,9 @@ org_or_maintainer: Anthropic
 tags: [anthropic, llm, tool-use, streaming]
 maturity: production
 cost_model: open-source
-github_stars: 4223
-trending_score: 0
+github_stars: 4238
+github_stars_last_30d: 15
+trending_score: 31
 last_commit: "2026-12-22"
 docs_url: "https://platform.claude.com/docs/en/api/sdks/python"
 demo_url: null

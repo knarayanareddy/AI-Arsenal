@@ -13,10 +13,10 @@ org_or_maintainer: "NVIDIA-NeMo"
 tags: [voice, training, inference]
 maturity: production
 cost_model: open-source
-github_stars: 18867
+github_stars: 18882
 github_stars_last_30d: 0
-trending_score: 15
-last_commit: "2026-12-24"
+trending_score: 25
+last_commit: "2026-12-28"
 docs_url: "https://docs.nvidia.com/nemo/speech/nightly/index.html"
 demo_url: null
 paper_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: "data-privacy-stack"
 tags: [security, guardrails]
 maturity: production
 cost_model: open-source
-github_stars: 12804
-github_stars_last_30d: 1216
+github_stars: 12890
+github_stars_last_30d: 600
 trending_score: 55
-last_commit: "2026-12-24"
+last_commit: "2026-12-27"
 docs_url: "https://presidio.dataprivacystack.org"
 demo_url: null
 paper_url: null

@@ -18,9 +18,10 @@ tags:
   - monitoring
 maturity: beta
 cost_model: open-source
-github_stars: 5833
-trending_score: 0
-last_commit: '2026-11-10'
+github_stars: 5835
+github_stars_last_30d: 2
+trending_score: 30
+last_commit: "2026-11-17"
 docs_url: null
 demo_url: null
 paper_url: null

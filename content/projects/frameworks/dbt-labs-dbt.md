@@ -13,10 +13,10 @@ org_or_maintainer: "dbt-labs"
 tags: [data]
 maturity: production
 cost_model: open-source
-github_stars: 14364
-github_stars_last_30d: 343
-trending_score: 42
-last_commit: "2026-12-24"
+github_stars: 14373
+github_stars_last_30d: 90
+trending_score: 22
+last_commit: "2026-12-27"
 docs_url: "https://getdbt.com"
 demo_url: null
 paper_url: null

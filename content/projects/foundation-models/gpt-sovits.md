@@ -17,10 +17,10 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 353
-github_stars_last_30d: 0
-trending_score: 11
-last_commit: '2026-11-11'
+github_stars: 367
+github_stars_last_30d: 172
+trending_score: 27
+last_commit: "2026-11-11"
 docs_url: https://github.com/RVC-Boss/GPT-SoVITS
 demo_url: null
 paper_url: null

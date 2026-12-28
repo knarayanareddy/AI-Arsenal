@@ -13,8 +13,9 @@ org_or_maintainer: Google
 tags: [llm, multimodal, tool-use, structured-output, streaming]
 maturity: production
 cost_model: open-source
-github_stars: 4165
-trending_score: 0
+github_stars: 4171
+github_stars_last_30d: 6
+trending_score: 30
 last_commit: "2026-12-23"
 docs_url: "https://googleapis.github.io/python-genai/"
 demo_url: null

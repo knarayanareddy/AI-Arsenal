@@ -13,8 +13,9 @@ org_or_maintainer: zaidmukaddam
 tags: [agents, rag, retrieval, research, streaming]
 maturity: beta
 cost_model: open-source
-github_stars: 11994
-trending_score: 0
+github_stars: 11995
+github_stars_last_30d: 1
+trending_score: 30
 last_commit: "2026-08-12"
 docs_url: null
 demo_url: "https://scira.ai"

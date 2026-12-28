@@ -13,9 +13,10 @@ org_or_maintainer: "Model Context Protocol project"
 tags: [mcp, agents, tool-use, structured-output]
 maturity: production
 cost_model: open-source
-github_stars: 13994
-trending_score: 0
-last_commit: "2026-12-24"
+github_stars: 14017
+github_stars_last_30d: 23
+trending_score: 32
+last_commit: "2026-12-28"
 docs_url: "https://ts.sdk.modelcontextprotocol.io/v2/"
 demo_url: null
 paper_url: null

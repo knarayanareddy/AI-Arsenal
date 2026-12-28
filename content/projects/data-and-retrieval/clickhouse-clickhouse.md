@@ -13,10 +13,10 @@ org_or_maintainer: "ClickHouse"
 tags: [data, observability, embeddings]
 maturity: production
 cost_model: open-source
-github_stars: 51786
-github_stars_last_30d: 1402
-trending_score: 55
-last_commit: "2026-12-26"
+github_stars: 51814
+github_stars_last_30d: 289
+trending_score: 48
+last_commit: "2026-12-28"
 docs_url: "https://clickhouse.com/docs"
 demo_url: null
 paper_url: null

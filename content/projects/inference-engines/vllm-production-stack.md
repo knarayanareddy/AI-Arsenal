@@ -13,8 +13,9 @@ org_or_maintainer: vLLM project
 tags: [inference, kubernetes, routing, caching, self-hosted]
 maturity: beta
 cost_model: open-source
-github_stars: 2779
-trending_score: 0
+github_stars: 2784
+github_stars_last_30d: 5
+trending_score: 30
 last_commit: "2026-11-07"
 docs_url: "https://docs.vllm.ai/projects/production-stack"
 demo_url: null

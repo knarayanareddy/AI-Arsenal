@@ -13,8 +13,9 @@ org_or_maintainer: iFlytek
 tags: [agents, orchestration, mcp, tool-use, planning]
 maturity: beta
 cost_model: open-source
-github_stars: 8958
-trending_score: 0
+github_stars: 8964
+github_stars_last_30d: 6
+trending_score: 30
 last_commit: "2026-12-16"
 docs_url: "https://iflytek.github.io/astron-agent/"
 demo_url: null

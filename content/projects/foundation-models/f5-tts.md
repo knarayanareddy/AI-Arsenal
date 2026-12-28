@@ -16,10 +16,10 @@ tags:
   - inference
 maturity: production
 cost_model: open-source
-github_stars: 15827
-github_stars_last_30d: 845
-trending_score: 55
-last_commit: '2026-12-26'
+github_stars: 15834
+github_stars_last_30d: 87
+trending_score: 22
+last_commit: "2026-12-26"
 docs_url: https://github.com/SWivid/F5-TTS
 demo_url: https://huggingface.co/spaces/mrfakename/E2-F5-TTS
 paper_url: https://arxiv.org/abs/2410.06885

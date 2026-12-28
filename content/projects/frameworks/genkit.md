@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 520
-trending_score: 55
+github_stars_last_30d: 35
+trending_score: 18
 added_date: '2026-07-11'
 last_reviewed: '2026-12-26'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - rag
 maturity: beta
 cost_model: open-source
-github_stars: 6720
-last_commit: "2026-12-12"
+github_stars: 6755
+last_commit: "2026-12-25"
 docs_url: https://genkit.dev/
 phase: framework
 domain:

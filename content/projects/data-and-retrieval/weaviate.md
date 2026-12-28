@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [rag, embeddings, retrieval, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 17021
-github_stars_last_30d: 671
-trending_score: 55
-last_commit: "2026-12-24"
+github_stars: 17022
+github_stars_last_30d: 28
+trending_score: 17
+last_commit: "2026-12-28"
 docs_url: "https://weaviate.io/developers/weaviate/"
 demo_url: null
 paper_url: null

@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 36
-trending_score: 18
+github_stars_last_30d: 13
+trending_score: 16
 added_date: '2026-07-11'
 last_reviewed: '2026-12-26'
 added_by: maintainer
@@ -36,7 +36,7 @@ primary_language: C++
 tags: [multimodal, embeddings]
 maturity: production
 cost_model: freemium
-github_stars: 9279
+github_stars: 9292
 last_commit: "2026-05-21"
 docs_url: "https://docs.deeplake.ai/latest/"
 phase: data-and-retrieval

@@ -13,9 +13,10 @@ org_or_maintainer: Microsoft
 tags: [agents, tool-use, local, efficiency]
 maturity: beta
 cost_model: open-source
-github_stars: 14729
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 14984
+github_stars_last_30d: 255
+trending_score: 50
+last_commit: "2026-12-28"
 docs_url: "https://microsoft.github.io/FreeHand/"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2612.02442"

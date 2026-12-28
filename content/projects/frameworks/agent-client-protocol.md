@@ -13,9 +13,10 @@ org_or_maintainer: "Agent Client Protocol project"
 tags: [agents, code-gen, tool-use, streaming]
 maturity: beta
 cost_model: open-source
-github_stars: 4958
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 4965
+github_stars_last_30d: 7
+trending_score: 31
+last_commit: "2026-12-28"
 docs_url: "https://agentclientprotocol.com"
 demo_url: null
 paper_url: null

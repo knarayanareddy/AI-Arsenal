@@ -13,7 +13,7 @@ tags: [agents, tracing, evaluation]
 maturity: beta
 cost_model: freemium
 github_stars: 5817
-github_stars_last_30d: 14
+github_stars_last_30d: 7
 trending_score: 16
 last_commit: "2026-06-29"
 docs_url: "https://docs.pyspur.dev/"

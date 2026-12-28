@@ -13,8 +13,8 @@ tags: [security, agents, guardrails, community-favorite]
 maturity: production
 cost_model: open-source
 github_stars: 2878
-github_stars_last_30d: 34
-trending_score: 18
+github_stars_last_30d: 6
+trending_score: 15
 last_commit: "2026-11-01"
 docs_url: "https://github.com/skills/secure-code-game"
 demo_url: null

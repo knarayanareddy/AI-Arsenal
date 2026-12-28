@@ -13,10 +13,10 @@ org_or_maintainer: "Ultralytics"
 tags: [multimodal, efficiency, data]
 maturity: production
 cost_model: open-source
-github_stars: 64564
-github_stars_last_30d: 1387
-trending_score: 55
-last_commit: "2026-12-27"
+github_stars: 64599
+github_stars_last_30d: 388
+trending_score: 56
+last_commit: "2026-12-28"
 docs_url: "https://docs.ultralytics.com"
 demo_url: null
 paper_url: null

@@ -17,9 +17,9 @@ tags:
 maturity: production
 cost_model: open-source
 github_stars: 5739
-github_stars_last_30d: 103
-trending_score: 23
-last_commit: '2026-09-23'
+github_stars_last_30d: 9
+trending_score: 16
+last_commit: "2026-09-23"
 docs_url: https://github.com/huggingface/alignment-handbook
 demo_url: null
 paper_url: https://arxiv.org/abs/2310.16944

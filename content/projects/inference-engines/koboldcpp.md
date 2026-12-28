@@ -13,9 +13,10 @@ org_or_maintainer: LostRuins
 tags: [llm, inference, local, quantization, multimodal, vision]
 maturity: production
 cost_model: open-source
-github_stars: 12631
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars: 12651
+github_stars_last_30d: 20
+trending_score: 32
+last_commit: "2026-12-27"
 docs_url: null
 demo_url: null
 paper_url: null

@@ -13,9 +13,10 @@ org_or_maintainer: EverMind AI
 tags: [memory, retrieval, agents, self-hosted, local]
 maturity: beta
 cost_model: open-source
-github_stars: 14209
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars: 14222
+github_stars_last_30d: 13
+trending_score: 31
+last_commit: "2026-12-28"
 docs_url: "https://docs.evermind.ai"
 demo_url: null
 paper_url: null

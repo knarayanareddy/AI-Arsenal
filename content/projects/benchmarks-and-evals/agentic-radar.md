@@ -18,9 +18,10 @@ tags:
   - guardrails
 maturity: beta
 cost_model: open-source
-github_stars: 1091
-trending_score: 0
-last_commit: '2026-11-13'
+github_stars: 1093
+github_stars_last_30d: 2
+trending_score: 30
+last_commit: "2026-11-13"
 docs_url: null
 demo_url: null
 paper_url: null

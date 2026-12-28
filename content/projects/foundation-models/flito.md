@@ -13,8 +13,9 @@ org_or_maintainer: "Apple AIML Research"
 tags: [vision, local, inference, efficiency, research]
 maturity: experimental
 cost_model: open-source
-github_stars: 611
-trending_score: 0
+github_stars: 636
+github_stars_last_30d: 25
+trending_score: 31
 last_commit: "2026-12-21"
 docs_url: "https://apple-aiml-research.github.io/ml-flito/"
 demo_url: null

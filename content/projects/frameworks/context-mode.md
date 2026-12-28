@@ -17,9 +17,10 @@ tags:
   - memory
 maturity: beta
 cost_model: freemium
-github_stars: 44468
-trending_score: 0
-last_commit: '2026-12-25'
+github_stars: 44999
+github_stars_last_30d: 531
+trending_score: 70
+last_commit: "2026-12-28"
 docs_url: https://contextmode.ai/docs/how-saving-works
 demo_url: null
 paper_url: null

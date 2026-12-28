@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 901
-trending_score: 55
+github_stars_last_30d: 110
+trending_score: 24
 added_date: "2026-07-12"
 last_reviewed: "2026-12-26"
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - "efficiency"
 maturity: beta
 cost_model: open-source
-github_stars: 8432
-last_commit: "2026-12-12"
+github_stars: 8542
+last_commit: "2026-12-22"
 docs_url: https://github.com/Blaizzy/mlx-audio
 phase: foundation-model
 domain:

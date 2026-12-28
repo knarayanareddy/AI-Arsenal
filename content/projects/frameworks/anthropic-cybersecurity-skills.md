@@ -12,10 +12,10 @@ primary_language: Python
 tags: [agents, security]
 maturity: alpha
 cost_model: open-source
-github_stars: 38198
-github_stars_last_30d: 3963
+github_stars: 38297
+github_stars_last_30d: 825
 trending_score: 55
-last_commit: "2026-12-10"
+last_commit: "2026-12-28"
 docs_url: "https://agentskills.io"
 demo_url: null
 phase: framework

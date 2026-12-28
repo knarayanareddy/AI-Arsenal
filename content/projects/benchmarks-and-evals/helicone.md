@@ -17,10 +17,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: freemium
-github_stars: 6335
-github_stars_last_30d: 507
-trending_score: 55
-last_commit: '2026-12-20'
+github_stars: 6336
+github_stars_last_30d: 20
+trending_score: 17
+last_commit: "2026-12-20"
 docs_url: https://docs.helicone.ai/
 demo_url: null
 paper_url: null

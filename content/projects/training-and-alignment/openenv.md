@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 196
-trending_score: 31
+github_stars_last_30d: 44
+trending_score: 19
 added_date: "2026-07-19"
 last_reviewed: "2026-12-26"
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - "huggingface"
 maturity: beta
 cost_model: open-source
-github_stars: 2962
-last_commit: "2026-12-11"
+github_stars: 3006
+last_commit: "2026-12-28"
 docs_url: https://huggingface.co/docs/openenv
 phase: training-and-alignment
 domain:

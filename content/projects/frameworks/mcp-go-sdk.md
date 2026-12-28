@@ -13,9 +13,10 @@ org_or_maintainer: "Model Context Protocol project"
 tags: [mcp, agents, tool-use, structured-output]
 maturity: beta
 cost_model: open-source
-github_stars: 5509
-trending_score: 0
-last_commit: "2026-12-22"
+github_stars: 5519
+github_stars_last_30d: 10
+trending_score: 31
+last_commit: "2026-12-28"
 docs_url: "https://pkg.go.dev/github.com/modelcontextprotocol/go-sdk"
 demo_url: null
 paper_url: null

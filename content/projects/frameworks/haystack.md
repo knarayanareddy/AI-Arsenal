@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [rag, retrieval, orchestration, agents]
 maturity: production
 cost_model: open-source
-github_stars: 27332
-github_stars_last_30d: 1654
-trending_score: 55
-last_commit: "2026-12-25"
+github_stars: 27341
+github_stars_last_30d: 128
+trending_score: 25
+last_commit: "2026-12-28"
 docs_url: "https://docs.haystack.deepset.ai/"
 demo_url: null
 paper_url: null

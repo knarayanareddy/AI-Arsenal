@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [observability, tracing, monitoring, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 3187
-github_stars_last_30d: 629
-trending_score: 55
-last_commit: "2026-12-27"
+github_stars: 3188
+github_stars_last_30d: 37
+trending_score: 18
+last_commit: "2026-12-28"
 docs_url: "https://docs.openlit.io/"
 demo_url: null
 paper_url: null

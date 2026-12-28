@@ -18,7 +18,7 @@ enrichment_status: 'reviewed'
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 17054
+github_stars_last_30d: 2911
 trending_score: 55
 added_date: "2026-07-19"
 last_reviewed: "2026-12-26"
@@ -36,8 +36,8 @@ primary_language: Go
 tags: [agents, llm]
 maturity: production
 cost_model: open-source
-github_stars: 59305
-last_commit: "2026-12-12"
+github_stars: 62216
+last_commit: "2026-12-28"
 docs_url: "https://open-codereview.ai"
 phase: agent-system
 domain:

@@ -17,9 +17,9 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 18168
-github_stars_last_30d: 320
-trending_score: 41
+github_stars: 18172
+github_stars_last_30d: 61
+trending_score: 20
 last_commit: "2026-12-21"
 docs_url: https://docs.camel-ai.org/
 demo_url: null

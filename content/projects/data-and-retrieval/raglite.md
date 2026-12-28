@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 24
-trending_score: 17
+github_stars_last_30d: 1
+trending_score: 15
 added_date: "2026-07-19"
 last_reviewed: '2026-12-26'
 added_by: maintainer
@@ -41,7 +41,7 @@ tags:
   - "efficiency"
 maturity: beta
 cost_model: open-source
-github_stars: 1219
+github_stars: 1220
 last_commit: "2026-11-01"
 docs_url: https://github.com/superlinear-ai/raglite
 phase: data-and-retrieval

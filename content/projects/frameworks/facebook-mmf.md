@@ -18,7 +18,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 0
+github_stars_last_30d: 1
 trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: "2026-12-27"
@@ -39,7 +39,7 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 5636
+github_stars: 5637
 last_commit: "2026-12-16"
 docs_url: https://mmf.sh/
 phase: framework

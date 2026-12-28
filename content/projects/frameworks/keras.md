@@ -13,8 +13,9 @@ org_or_maintainer: "Keras team"
 tags: [jax, pytorch, transformers, training, inference, vision]
 maturity: production
 cost_model: open-source
-github_stars: 64508
-trending_score: 0
+github_stars: 64510
+github_stars_last_30d: 2
+trending_score: 30
 last_commit: "2026-12-23"
 docs_url: "https://keras.io"
 demo_url: null

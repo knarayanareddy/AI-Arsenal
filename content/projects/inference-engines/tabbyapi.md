@@ -13,9 +13,10 @@ org_or_maintainer: theroyallab
 tags: [llm, inference, quantization, local, structured-output]
 maturity: beta
 cost_model: open-source
-github_stars: 1577
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars: 1579
+github_stars_last_30d: 2
+trending_score: 30
+last_commit: "2026-12-27"
 docs_url: null
 demo_url: null
 paper_url: null

@@ -17,10 +17,10 @@ tags:
   - local
 maturity: production
 cost_model: open-source
-github_stars: 34213
-github_stars_last_30d: 2837
-trending_score: 55
-last_commit: "2026-12-27"
+github_stars: 34255
+github_stars_last_30d: 283
+trending_score: 48
+last_commit: "2026-12-28"
 docs_url: https://www.cognee.ai
 demo_url: null
 paper_url: null

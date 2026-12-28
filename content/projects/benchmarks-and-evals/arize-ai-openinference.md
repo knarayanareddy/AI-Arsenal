@@ -13,10 +13,10 @@ org_or_maintainer: "Arize-ai"
 tags: [observability, tracing, llm]
 maturity: production
 cost_model: open-source
-github_stars: 1383
-github_stars_last_30d: 123
-trending_score: 25
-last_commit: "2026-12-27"
+github_stars: 1384
+github_stars_last_30d: 23
+trending_score: 17
+last_commit: "2026-12-28"
 docs_url: "https://arize-ai.github.io/openinference/"
 demo_url: null
 paper_url: null

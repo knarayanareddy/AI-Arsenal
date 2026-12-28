@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 93
-trending_score: 22
+github_stars_last_30d: 21
+trending_score: 17
 added_date: '2026-07-11'
 last_reviewed: "2026-12-26"
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - tool-use
 maturity: beta
 cost_model: open-source
-github_stars: 1052
-last_commit: "2026-12-12"
+github_stars: 1073
+last_commit: "2026-12-28"
 docs_url: https://github.com/pipelab-org/pipelock
 phase: benchmark-and-eval
 domain:

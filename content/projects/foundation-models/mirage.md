@@ -18,9 +18,10 @@ tags:
   - voice
 maturity: experimental
 cost_model: open-source
-github_stars: 25
-trending_score: 0
-last_commit: '2026-12-08'
+github_stars: 27
+github_stars_last_30d: 2
+trending_score: 22
+last_commit: "2026-12-08"
 docs_url: https://kyutai.org/mirage
 demo_url: https://mirage.kyutai.org
 paper_url: https://arxiv.org/abs/2612.11602

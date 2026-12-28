@@ -13,9 +13,9 @@ org_or_maintainer: "explosion"
 tags: [battle-tested]
 maturity: production
 cost_model: open-source
-github_stars: 34169
-github_stars_last_30d: 211
-trending_score: 32
+github_stars: 34179
+github_stars_last_30d: 41
+trending_score: 18
 last_commit: "2026-12-25"
 docs_url: "https://spacy.io"
 demo_url: null

@@ -13,9 +13,9 @@ org_or_maintainer: "Andrej Karpathy"
 tags: [training, llm, foundational]
 maturity: production
 cost_model: open-source
-github_stars: 65954
-github_stars_last_30d: 1469
-trending_score: 55
+github_stars: 66003
+github_stars_last_30d: 465
+trending_score: 52
 last_commit: "2025-11-12"
 docs_url: "https://github.com/karpathy/nanoGPT#readme"
 demo_url: null

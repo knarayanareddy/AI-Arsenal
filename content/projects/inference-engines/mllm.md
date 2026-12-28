@@ -16,8 +16,8 @@ integrates_with: []
 corresponding_tool_entry: null
 buzz_sources: []
 featured: false
-github_stars_last_30d: 95
-trending_score: 23
+github_stars_last_30d: 3
+trending_score: 15
 added_date: '2026-07-11'
 added_by: maintainer
 status: active
@@ -39,8 +39,8 @@ tags:
   - edge
 maturity: beta
 cost_model: open-source
-github_stars: 1654
-last_commit: "2026-12-04"
+github_stars: 1657
+last_commit: "2026-12-14"
 docs_url: https://github.com/UbiquitousLearning/mllm
 phase: inference-engine
 domain:

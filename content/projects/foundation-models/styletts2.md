@@ -19,7 +19,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 17
+github_stars_last_30d: 11
 trending_score: 16
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
@@ -41,8 +41,8 @@ tags:
   - fine-tuning
 maturity: beta
 cost_model: open-source
-github_stars: 6398
-last_commit: '2024-08-10'
+github_stars: 6400
+last_commit: "2024-08-10"
 docs_url: https://github.com/yl4579/StyleTTS2
 phase: foundation-model
 domain:

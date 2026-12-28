@@ -13,9 +13,9 @@ org_or_maintainer: "google-ai-edge"
 tags: [vision, streaming]
 maturity: production
 cost_model: open-source
-github_stars: 38357
-github_stars_last_30d: 1026
-trending_score: 55
+github_stars: 38416
+github_stars_last_30d: 285
+trending_score: 38
 last_commit: "2026-12-25"
 docs_url: "https://ai.google.dev/edge/mediapipe"
 demo_url: null

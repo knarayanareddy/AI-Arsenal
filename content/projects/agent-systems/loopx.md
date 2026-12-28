@@ -13,9 +13,10 @@ org_or_maintainer: loopx-project
 tags: [agents, orchestration, planning, stateful]
 maturity: beta
 cost_model: open-source
-github_stars: 6900
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 6910
+github_stars_last_30d: 10
+trending_score: 31
+last_commit: "2026-12-28"
 docs_url: "https://loopx-project.github.io/loopx/docs/"
 demo_url: null
 paper_url: null

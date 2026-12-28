@@ -13,10 +13,10 @@ org_or_maintainer: "feast-dev"
 tags: [data]
 maturity: production
 cost_model: open-source
-github_stars: 7415
-github_stars_last_30d: 82
-trending_score: 22
-last_commit: "2026-12-26"
+github_stars: 7416
+github_stars_last_30d: 23
+trending_score: 27
+last_commit: "2026-12-28"
 docs_url: "https://docs.feast.dev"
 demo_url: null
 paper_url: null

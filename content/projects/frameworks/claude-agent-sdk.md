@@ -13,9 +13,10 @@ org_or_maintainer: Anthropic
 tags: [agents, anthropic, tool-use, mcp, orchestration]
 maturity: beta
 cost_model: open-source
-github_stars: 8865
-trending_score: 0
-last_commit: "2026-12-24"
+github_stars: 8898
+github_stars_last_30d: 33
+trending_score: 33
+last_commit: "2026-12-28"
 docs_url: "https://platform.claude.com/docs/en/agent-sdk/python"
 demo_url: null
 paper_url: null

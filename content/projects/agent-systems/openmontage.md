@@ -12,10 +12,10 @@ primary_language: Python
 tags: [multimodal, agents, voice]
 maturity: beta
 cost_model: usage-based
-github_stars: 91312
-github_stars_last_30d: 25500
-trending_score: 55
-last_commit: "2026-12-24"
+github_stars: 91632
+github_stars_last_30d: 320
+trending_score: 41
+last_commit: "2026-12-28"
 docs_url: "https://github.com/OpenMontageInc/OpenMontage/blob/main/docs/ARCHITECTURE.md"
 demo_url: null
 phase: agent-system

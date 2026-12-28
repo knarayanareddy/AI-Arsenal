@@ -13,8 +13,9 @@ org_or_maintainer: "Meta Reality Labs / SpAItial / UCL"
 tags: [vision, multimodal, research, inference]
 maturity: experimental
 cost_model: open-source
-github_stars: 514
-trending_score: 0
+github_stars: 518
+github_stars_last_30d: 4
+trending_score: 29
 last_commit: "2026-12-21"
 docs_url: "https://remysabathier.github.io/actionmesh/"
 demo_url: "https://huggingface.co/spaces/facebook/ActionMesh"

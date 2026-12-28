@@ -13,9 +13,10 @@ org_or_maintainer: "Tracel AI"
 tags: [training, inference, self-hosted, efficiency, local]
 maturity: beta
 cost_model: open-source
-github_stars: 16514
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars: 16524
+github_stars_last_30d: 10
+trending_score: 31
+last_commit: "2026-12-28"
 docs_url: "https://burn.dev/docs/burn"
 demo_url: null
 paper_url: null

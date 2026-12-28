@@ -46,16 +46,16 @@ Before selecting a data/retrieval component:
 
 ### Most Popular
 
-- [Firecrawl](./firecrawl.md) — ⭐ 224332
-- [claude-mem](./claude-mem.md) — ⭐ 124126
-- [Supabase](./supabase.md) — ⭐ 115921
-- [Scrapling](./d4vinci-scrapling.md) — ⭐ 110691
-- [RAGFlow](./ragflow.md) — ⭐ 95923
-- [PaddleOCR](./paddleocr.md) — ⭐ 95033
-- [Crawl4AI](./crawl4ai.md) — ⭐ 89474
-- [Tesseract OCR](./tesseract-ocr.md) — ⭐ 78124
-- [Hindsight](./hindsight.md) — ⭐ 76410
-- [Docling](./docling.md) — ⭐ 72473
+- [Firecrawl](./firecrawl.md) — ⭐ 224975
+- [claude-mem](./claude-mem.md) — ⭐ 124434
+- [Supabase](./supabase.md) — ⭐ 116560
+- [Scrapling](./d4vinci-scrapling.md) — ⭐ 110877
+- [RAGFlow](./ragflow.md) — ⭐ 96221
+- [PaddleOCR](./paddleocr.md) — ⭐ 95098
+- [Crawl4AI](./crawl4ai.md) — ⭐ 89532
+- [Tesseract OCR](./tesseract-ocr.md) — ⭐ 78143
+- [Hindsight](./hindsight.md) — ⭐ 76882
+- [Docling](./docling.md) — ⭐ 72536
 
 ### Browse All
 

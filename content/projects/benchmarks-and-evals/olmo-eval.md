@@ -14,8 +14,9 @@ tags: [evaluation, benchmark, llm, agents, research]
 maturity: beta
 cost_model: open-source
 github_stars: 84
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars_last_30d: 0
+trending_score: 25
+last_commit: "2026-12-27"
 docs_url: null
 demo_url: null
 paper_url: null

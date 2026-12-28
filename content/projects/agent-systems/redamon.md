@@ -13,8 +13,9 @@ org_or_maintainer: samugit83
 tags: [agents, security, graphs, self-hosted, tool-use]
 maturity: beta
 cost_model: open-source
-github_stars: 3950
-trending_score: 0
+github_stars: 3987
+github_stars_last_30d: 37
+trending_score: 33
 last_commit: "2026-12-18"
 docs_url: "https://www.redamon.org/"
 demo_url: null

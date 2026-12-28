@@ -18,7 +18,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 7371
+github_stars_last_30d: 771
 trending_score: 55
 added_date: '2026-07-11'
 last_reviewed: '2026-12-26'
@@ -40,8 +40,8 @@ tags:
   - data
 maturity: beta
 cost_model: freemium
-github_stars: 66305
-last_commit: "2026-12-12"
+github_stars: 67076
+last_commit: "2026-12-28"
 docs_url: https://github.com/upstash/context7
 phase: framework
 domain:

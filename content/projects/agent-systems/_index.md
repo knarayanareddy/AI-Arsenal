@@ -45,16 +45,16 @@ Before selecting an agent system:
 
 ### Most Popular
 
-- [REA](./rea.md) — ⭐ 510700
-- [OpenClaw](./openclaw.md) — ⭐ 396886
-- [ECC](./ecc.md) — ⭐ 329877
-- [DeepSeek Harness](./deepseek-harness.md) — ⭐ 300835
-- [Hermes Agent](./hermes-agent.md) — ⭐ 271052
-- [opencode](./anomalyco-opencode.md) — ⭐ 236615
-- [opencode](./opencode.md) — ⭐ 236615
-- [Browser Use](./browser-use.md) — ⭐ 124468
-- [Paperclip](./paperclip.md) — ⭐ 124414
-- [Open Design](./open-design.md) — ⭐ 113526
+- [REA](./rea.md) — ⭐ 513933
+- [OpenClaw](./openclaw.md) — ⭐ 396985
+- [ECC](./ecc.md) — ⭐ 330941
+- [DeepSeek Harness](./deepseek-harness.md) — ⭐ 301679
+- [Hermes Agent](./hermes-agent.md) — ⭐ 276930
+- [opencode](./anomalyco-opencode.md) — ⭐ 237220
+- [opencode](./opencode.md) — ⭐ 237220
+- [Paperclip](./paperclip.md) — ⭐ 124990
+- [Browser Use](./browser-use.md) — ⭐ 124584
+- [T3 Code](./t3-code.md) — ⭐ 115355
 
 ### Browse All
 

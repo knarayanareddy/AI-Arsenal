@@ -14,9 +14,9 @@ tags: [data, orchestration]
 maturity: production
 cost_model: open-source
 github_stars: 5674
-github_stars_last_30d: 71
-trending_score: 21
-last_commit: "2026-12-24"
+github_stars_last_30d: 9
+trending_score: 26
+last_commit: "2026-12-28"
 docs_url: "https://docs.zenml.io"
 demo_url: null
 paper_url: null

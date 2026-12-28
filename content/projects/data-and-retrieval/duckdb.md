@@ -22,7 +22,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2179
+github_stars_last_30d: 628
 trending_score: 55
 added_date: '2026-07-12'
 last_reviewed: "2026-12-27"
@@ -44,8 +44,8 @@ tags:
   - local
 maturity: production
 cost_model: open-source
-github_stars: 44491
-last_commit: "2026-12-24"
+github_stars: 44570
+last_commit: "2026-12-28"
 docs_url: http://www.duckdb.org
 phase: data-and-retrieval
 domain:

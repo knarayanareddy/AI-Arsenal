@@ -13,9 +13,9 @@ org_or_maintainer: "pyannote"
 tags: [voice, research]
 maturity: production
 cost_model: open-source
-github_stars: 10937
-github_stars_last_30d: 301
-trending_score: 39
+github_stars: 10941
+github_stars_last_30d: 42
+trending_score: 28
 last_commit: "2026-12-03"
 docs_url: "https://www.pyannote.ai"
 demo_url: null

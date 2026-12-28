@@ -12,10 +12,10 @@ primary_language: Python
 tags: [local, multimodal]
 maturity: beta
 cost_model: open-source
-github_stars: 1322
-github_stars_last_30d: 6
+github_stars: 1324
+github_stars_last_30d: 2
 trending_score: 15
-last_commit: "2026-12-23"
+last_commit: "2026-12-27"
 docs_url: "https://github.com/Capsize-Games/airunner/wiki"
 demo_url: null
 phase: agent-system

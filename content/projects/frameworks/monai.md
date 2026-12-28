@@ -13,8 +13,9 @@ org_or_maintainer: "Project MONAI"
 tags: [pytorch, vision, multimodal, training, inference, self-hosted]
 maturity: production
 cost_model: open-source
-github_stars: 8935
-trending_score: 0
+github_stars: 8938
+github_stars_last_30d: 3
+trending_score: 30
 last_commit: "2026-12-20"
 docs_url: "https://monai.readthedocs.io/en/latest/"
 demo_url: null

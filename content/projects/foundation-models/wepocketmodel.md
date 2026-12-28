@@ -13,9 +13,10 @@ org_or_maintainer: "Tencent WeChat Vision"
 tags: [multimodal, vision, embeddings, reasoning, local, transformers]
 maturity: beta
 cost_model: open-source
-github_stars: 1306
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars: 1309
+github_stars_last_30d: 3
+trending_score: 30
+last_commit: "2026-12-28"
 docs_url: null
 demo_url: null
 paper_url: "https://arxiv.org/abs/2611.27365"

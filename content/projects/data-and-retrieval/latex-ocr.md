@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 51
-trending_score: 19
+github_stars_last_30d: 4
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -39,8 +39,8 @@ tags:
   - inference
 maturity: beta
 cost_model: open-source
-github_stars: 16654
-last_commit: '2025-01-18'
+github_stars: 16656
+last_commit: "2025-01-18"
 docs_url: https://lukas-blecher.github.io/LaTeX-OCR/
 phase: data-and-retrieval
 domain:

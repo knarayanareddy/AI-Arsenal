@@ -13,9 +13,9 @@ org_or_maintainer: "SWE-bench"
 tags: [benchmark, code-gen, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 6378
-github_stars_last_30d: 401
-trending_score: 47
+github_stars: 6379
+github_stars_last_30d: 50
+trending_score: 19
 last_commit: "2026-09-18"
 docs_url: "https://www.swebench.com"
 demo_url: null

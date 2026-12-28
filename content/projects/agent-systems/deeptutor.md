@@ -13,9 +13,10 @@ org_or_maintainer: HKUDS
 tags: [agents, rag, memory, mcp, research]
 maturity: beta
 cost_model: open-source
-github_stars: 69240
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 69674
+github_stars_last_30d: 434
+trending_score: 65
+last_commit: "2026-12-28"
 docs_url: "https://deeptutor.info"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2604.26962"

@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 86954
-github_stars_last_30d: 3747
-trending_score: 55
-last_commit: '2026-12-27'
+github_stars: 86992
+github_stars_last_30d: 371
+trending_score: 45
+last_commit: "2026-12-28"
 docs_url: https://lobehub.com/docs
 demo_url: null
 paper_url: null

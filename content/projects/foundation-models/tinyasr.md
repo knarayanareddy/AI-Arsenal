@@ -13,8 +13,9 @@ org_or_maintainer: "dkaraush / TelegramMessenger"
 tags: [voice, local, streaming, efficiency, inference]
 maturity: beta
 cost_model: open-source
-github_stars: 606
-trending_score: 0
+github_stars: 2904
+github_stars_last_30d: 2298
+trending_score: 70
 last_commit: "2026-12-23"
 docs_url: null
 demo_url: "https://dkaraush.github.io/tinyasr/web/"

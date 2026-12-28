@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1057
-trending_score: 55
+github_stars_last_30d: 326
+trending_score: 41
 added_date: '2026-07-11'
 last_reviewed: '2026-12-26'
 added_by: maintainer
@@ -36,8 +36,8 @@ primary_language: Rust
 tags: [security, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 5319
-last_commit: "2026-12-12"
+github_stars: 5645
+last_commit: "2026-12-28"
 docs_url: "https://nono.sh"
 phase: agent-system
 domain:

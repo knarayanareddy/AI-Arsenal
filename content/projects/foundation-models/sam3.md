@@ -13,8 +13,9 @@ org_or_maintainer: "Meta Superintelligence Labs"
 tags: [vision, multimodal, transformers, research, inference]
 maturity: production
 cost_model: open-source
-github_stars: 12613
-trending_score: 0
+github_stars: 12635
+github_stars_last_30d: 22
+trending_score: 32
 last_commit: "2026-12-18"
 docs_url: null
 demo_url: null

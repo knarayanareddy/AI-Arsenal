@@ -18,9 +18,10 @@ tags:
   - llm
 maturity: beta
 cost_model: open-source
-github_stars: 5868
-trending_score: 0
-last_commit: '2026-12-23'
+github_stars: 5880
+github_stars_last_30d: 12
+trending_score: 31
+last_commit: "2026-12-28"
 docs_url: https://nvidia.github.io/Model-Optimizer
 demo_url: null
 paper_url: null

@@ -16,10 +16,10 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 16371
-github_stars_last_30d: 1554
-trending_score: 55
-last_commit: '2026-12-26'
+github_stars: 16384
+github_stars_last_30d: 79
+trending_score: 31
+last_commit: "2026-12-28"
 docs_url: https://swift.readthedocs.io/en/latest/
 demo_url: null
 paper_url: null

@@ -13,8 +13,9 @@ org_or_maintainer: "CloudWeGo (ByteDance)"
 tags: [agents, llm, orchestration, graphs, streaming, tool-use]
 maturity: beta
 cost_model: open-source
-github_stars: 13951
-trending_score: 0
+github_stars: 13963
+github_stars_last_30d: 12
+trending_score: 31
 last_commit: "2026-12-14"
 docs_url: "https://www.cloudwego.io/docs/eino/"
 demo_url: null

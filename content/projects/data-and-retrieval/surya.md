@@ -17,9 +17,9 @@ tags:
 maturity: production
 cost_model: open-source
 github_stars: 21702
-github_stars_last_30d: 618
-trending_score: 55
-last_commit: '2026-12-23'
+github_stars_last_30d: 27
+trending_score: 27
+last_commit: "2026-12-28"
 docs_url: https://github.com/datalab-to/surya#readme
 demo_url: null
 paper_url: null

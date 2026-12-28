@@ -13,8 +13,9 @@ org_or_maintainer: "A2A Project (Agentic AI Foundation)"
 tags: [agents, orchestration, streaming, tool-use]
 maturity: beta
 cost_model: open-source
-github_stars: 27078
-trending_score: 0
+github_stars: 27106
+github_stars_last_30d: 28
+trending_score: 32
 last_commit: "2026-12-16"
 docs_url: "https://a2a-protocol.org"
 demo_url: null

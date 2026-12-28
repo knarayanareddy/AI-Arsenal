@@ -13,8 +13,9 @@ org_or_maintainer: deepseek-ai
 tags: [llm, inference, caching, batching, quantization, self-hosted]
 maturity: beta
 cost_model: open-source
-github_stars: 28241
-trending_score: 0
+github_stars: 28282
+github_stars_last_30d: 41
+trending_score: 33
 last_commit: "2026-12-16"
 docs_url: null
 demo_url: null

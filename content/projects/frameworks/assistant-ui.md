@@ -13,9 +13,10 @@ org_or_maintainer: "assistant-ui"
 tags: [agents, streaming, tool-use, voice]
 maturity: production
 cost_model: open-source
-github_stars: 13779
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars: 13814
+github_stars_last_30d: 35
+trending_score: 33
+last_commit: "2026-12-28"
 docs_url: "https://www.assistant-ui.com/docs"
 demo_url: null
 paper_url: null

@@ -18,9 +18,10 @@ tags:
   - tool-use
 maturity: beta
 cost_model: open-source
-github_stars: 1249
-trending_score: 0
-last_commit: '2026-10-01'
+github_stars: 1251
+github_stars_last_30d: 2
+trending_score: 30
+last_commit: "2026-10-01"
 docs_url: null
 demo_url: null
 paper_url: null

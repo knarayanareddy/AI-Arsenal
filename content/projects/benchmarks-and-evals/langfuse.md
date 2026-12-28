@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [observability, tracing, evaluation, self-hosted]
 maturity: production
 cost_model: freemium
-github_stars: 39106
-github_stars_last_30d: 9506
+github_stars: 39148
+github_stars_last_30d: 623
 trending_score: 55
-last_commit: "2026-12-27"
+last_commit: "2026-12-28"
 docs_url: "https://langfuse.com/docs"
 demo_url: null
 paper_url: null

@@ -3,11 +3,11 @@ id: "this-week"
 title: "This Week in AI Arsenal"
 entry_type: "trend"
 kind: "weekly-snapshot"
-status: "reviewed"
-as_of: "2026-07-06"
+status: "draft"
+as_of: "2026-12-28"
 window:
-  start: "2026-06-29"
-  end: "2026-07-06"
+  start: "2026-12-21"
+  end: "2026-12-28"
 signals_used:
   - github-stars-velocity
   - github-stars-total
@@ -15,74 +15,74 @@ signals_used:
 sources:
   - source: "github"
     url: "https://github.com/trending"
-    last_checked: "2026-07-06"
+    last_checked: "2026-12-28"
     notes: "GitHub Trending is the primary star-velocity signal."
 ranked_entries:
   - rank: 1
-    entry_id: "deepeval"
+    entry_id: "artex"
     entry_type: "project"
     why_here: "Trending score 70/100 from GitHub star velocity, recency, and buzz sources."
     score_snapshot: 70
   - rank: 2
-    entry_id: "dspy"
+    entry_id: "basalt"
     entry_type: "project"
     why_here: "Trending score 70/100 from GitHub star velocity, recency, and buzz sources."
     score_snapshot: 70
   - rank: 3
-    entry_id: "gemma"
+    entry_id: "context-mode"
     entry_type: "project"
     why_here: "Trending score 70/100 from GitHub star velocity, recency, and buzz sources."
     score_snapshot: 70
   - rank: 4
-    entry_id: "langchain"
+    entry_id: "decepticon"
     entry_type: "project"
     why_here: "Trending score 70/100 from GitHub star velocity, recency, and buzz sources."
     score_snapshot: 70
   - rank: 5
-    entry_id: "phi-cookbook"
+    entry_id: "feynman"
     entry_type: "project"
     why_here: "Trending score 70/100 from GitHub star velocity, recency, and buzz sources."
     score_snapshot: 70
   - rank: 6
-    entry_id: "pydantic-ai"
+    entry_id: "freefall"
     entry_type: "project"
     why_here: "Trending score 70/100 from GitHub star velocity, recency, and buzz sources."
     score_snapshot: 70
   - rank: 7
-    entry_id: "qwen"
+    entry_id: "future-agi"
     entry_type: "project"
     why_here: "Trending score 70/100 from GitHub star velocity, recency, and buzz sources."
     score_snapshot: 70
   - rank: 8
-    entry_id: "semantic-kernel"
+    entry_id: "future-agi-omega"
     entry_type: "project"
     why_here: "Trending score 70/100 from GitHub star velocity, recency, and buzz sources."
     score_snapshot: 70
   - rank: 9
-    entry_id: "surrealdb"
+    entry_id: "harness2"
     entry_type: "project"
-    why_here: "Trending score 60/100 from GitHub star velocity, recency, and buzz sources."
-    score_snapshot: 60
+    why_here: "Trending score 70/100 from GitHub star velocity, recency, and buzz sources."
+    score_snapshot: 70
   - rank: 10
-    entry_id: "microsoft-agent-framework"
+    entry_id: "noca"
     entry_type: "project"
-    why_here: "Trending score 50/100 from GitHub star velocity, recency, and buzz sources."
-    score_snapshot: 50
-last_reviewed: "2026-12-26"
-added_date: "2026-07-06"
+    why_here: "Trending score 70/100 from GitHub star velocity, recency, and buzz sources."
+    score_snapshot: 70
+last_reviewed: "2026-12-28"
+added_date: "2026-12-28"
 added_by: "maintainer"
-enrichment_status: "reviewed"
+enrichment_status: "draft"
 tags:
   - trending
 ---
 
 ## Overview
 
-This weekly snapshot summarizes notable project movement and ecosystem signals.
+This weekly draft summarizes notable project movement and ecosystem signals for maintainer review.
 
 ## What this snapshot covers
 
-Top projects by trending score (GitHub star velocity, recency, and buzz sources) over the trailing 7-day window (2026-06-29 → 2026-07-06).
+Top projects by trending score (GitHub star velocity, recency, and buzz sources) over the trailing 7-day window (2026-12-21 → 2026-12-28).
 
 ## Method (signals + caveats)
 
@@ -90,16 +90,16 @@ Trending scores are computed by `scripts/calculate-trending.js` from structured 
 
 ## Ranked entries (with why)
 
-1. [DeepEval](../projects/benchmarks-and-evals/deepeval.md) — An open-source evaluation framework for testing LLM applications in CI
-2. [DSPy](../projects/frameworks/dspy.md) — A framework for programming and optimizing language model pipelines
-3. [Gemma](../projects/foundation-models/gemma.md) — Google open model family designed for efficient language and multimodal applications
-4. [LangChain](../projects/frameworks/langchain.md) — A framework for composing LLM applications, retrieval flows, tools, and agents
-5. [Phi Cookbook](../projects/foundation-models/phi-cookbook.md) — Microsoft examples and recipes for building with the Phi model family
-6. [Pydantic AI](../projects/frameworks/pydantic-ai.md) — A Python agent framework built around typed models and structured outputs
-7. [Qwen](../projects/foundation-models/qwen.md) — Alibaba open-weight model family covering language, coding, and multimodal use cases
-8. [Semantic Kernel](../projects/frameworks/semantic-kernel.md) — An SDK for integrating AI orchestration into production applications
-9. [SurrealDB](../projects/data-and-retrieval/surrealdb.md) — Multi-model database combining graph, document, vector, and time-series for AI agents
-10. [Microsoft Agent Framework](../projects/frameworks/microsoft-agent-framework.md) — Microsoft framework for Python and .NET agents, workflows, and production orchestration
+1. [ARTEX](content/projects/agent-systems/artex) — Self-hosted multi-agent penetration-testing platform that binds every finding to assets and captured HTTP evidence
+2. [Basalt](content/projects/inference-engines/basalt) — Local LLM inference engine for NVIDIA Blackwell GPUs with MoE expert offloading and OpenAI/Anthropic-compatible APIs
+3. [Context Mode](content/projects/frameworks/context-mode) — Local plugin for coding agents that keeps large tool output out of the context window and reduces transcript size
+4. [Decepticon](content/projects/agent-systems/decepticon) — Open-source autonomous red-team agent with a CLI, Docker Compose stack, Python SDK, and optional attack-chain knowledge graph
+5. [Feynman](content/projects/agent-systems/feynman) — Open-source terminal research agent for planned investigations, literature reviews, paper audits, and citation checks
+6. [Freefall](content/projects/agent-systems/freefall) — Open-source voice and screen agent for desktop that streams audio and display context and can act through a fast decision model
+7. [Future AGI](content/projects/benchmarks-and-evals/future-agi) — Open-source platform for tracing, evaluating, simulating, and improving AI agents with datasets, gateway, and guardrails
+8. [Omega](content/projects/agent-systems/future-agi-omega) — TypeScript framework for long-running, proactive agent teams with persistent memory, sessions, and self-improvement loops
+9. [Harness²](content/projects/frameworks/harness2) — Research framework for recursive agent harnessing that optimizes prompts, tools, memory, and orchestration while keeping model weights fixed
+10. [NVIDIA Open Computer Agent (NOCA)](content/projects/agent-systems/noca) — NVIDIA tool for running computer-use agent experiments across isolated desktops, browsers, and terminals with recorded actions
 
 ## Notable changes to watch
 
@@ -107,8 +107,8 @@ Trending scores are computed by `scripts/calculate-trending.js` from structured 
 
 ## How to use this (links into the Arsenal)
 
-Link the weekly snapshot from monthly digests and launch posts once published. Pair with the [Hall of Fame](./hall-of-fame.md) for evergreen context.
+Link the weekly draft from monthly digests and launch posts once reviewed. Pair with the [Hall of Fame](./hall-of-fame.md) for evergreen context.
 
 ## Sources
 
-- [GitHub Trending](https://github.com/trending) (last_checked: 2026-07-06)
+- [GitHub Trending](https://github.com/trending) (last_checked: 2026-12-28)

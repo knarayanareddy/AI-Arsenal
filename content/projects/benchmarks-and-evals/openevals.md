@@ -13,8 +13,9 @@ org_or_maintainer: LangChain
 tags: [evaluation, llm, structured-output, multimodal]
 maturity: beta
 cost_model: open-source
-github_stars: 1276
-trending_score: 0
+github_stars: 1282
+github_stars_last_30d: 6
+trending_score: 30
 last_commit: "2026-12-25"
 docs_url: "https://docs.langchain.com/oss/python/langchain/evals"
 demo_url: null

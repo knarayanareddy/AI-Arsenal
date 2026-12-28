@@ -13,8 +13,9 @@ org_or_maintainer: feyninc
 tags: [chunking, rag, retrieval, embeddings]
 maturity: beta
 cost_model: open-source
-github_stars: 4874
-trending_score: 0
+github_stars: 4873
+github_stars_last_30d: 0
+trending_score: 30
 last_commit: "2026-12-26"
 docs_url: "https://docs.chonkie.ai"
 demo_url: null

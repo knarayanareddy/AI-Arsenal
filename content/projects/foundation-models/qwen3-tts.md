@@ -18,7 +18,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2577
+github_stars_last_30d: 495
 trending_score: 55
 added_date: "2026-07-19"
 last_reviewed: "2026-12-26"
@@ -40,7 +40,7 @@ tags:
   - "streaming"
 maturity: beta
 cost_model: open-source
-github_stars: 15057
+github_stars: 15552
 last_commit: "2026-03-17"
 docs_url: https://huggingface.co/collections/Qwen/qwen3-tts
 phase: foundation-model

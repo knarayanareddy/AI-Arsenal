@@ -16,8 +16,8 @@ integrates_with: []
 corresponding_tool_entry: null
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1234
-trending_score: 55
+github_stars_last_30d: 107
+trending_score: 24
 added_date: "2026-07-12"
 added_by: maintainer
 status: active
@@ -36,7 +36,7 @@ tags:
   - "inference"
 maturity: production
 cost_model: open-source
-github_stars: 165431
+github_stars: 165538
 last_commit: "2026-03-02"
 docs_url: https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki
 phase: framework

@@ -13,10 +13,10 @@ org_or_maintainer: "LangChain, Inc."
 tags: [llm, rag, agents, orchestration]
 maturity: production
 cost_model: open-source
-github_stars: 151227
-github_stars_last_30d: 11503
+github_stars: 151295
+github_stars_last_30d: 586
 trending_score: 55
-last_commit: "2026-12-27"
+last_commit: "2026-12-28"
 docs_url: "https://docs.langchain.com/oss/python/langchain/overview"
 demo_url: null
 paper_url: null

@@ -17,9 +17,9 @@ tags:
   - edge
 maturity: production
 cost_model: open-source
-github_stars: 21605
-github_stars_last_30d: 476
-trending_score: 53
+github_stars: 21610
+github_stars_last_30d: 16
+trending_score: 16
 last_commit: "2026-12-17"
 docs_url: https://huggingface.github.io/candle/guide/installation.html
 demo_url: null

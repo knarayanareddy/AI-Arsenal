@@ -18,9 +18,10 @@ tags:
   - tool-use
 maturity: experimental
 cost_model: open-source
-github_stars: 2116
-trending_score: 0
-last_commit: '2026-12-15'
+github_stars: 2214
+github_stars_last_30d: 98
+trending_score: 38
+last_commit: "2026-12-22"
 docs_url: null
 demo_url: null
 paper_url: https://arxiv.org/abs/2609.26781

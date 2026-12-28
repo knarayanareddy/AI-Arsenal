@@ -18,9 +18,10 @@ tags:
   - efficiency
 maturity: beta
 cost_model: open-source
-github_stars: 10089
-trending_score: 0
-last_commit: '2026-12-24'
+github_stars: 10097
+github_stars_last_30d: 8
+trending_score: 31
+last_commit: "2026-12-26"
 docs_url: null
 demo_url: null
 paper_url: null

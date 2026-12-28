@@ -13,9 +13,10 @@ org_or_maintainer: OpenAI
 tags: [openai, llm, structured-output, streaming, multimodal]
 maturity: production
 cost_model: open-source
-github_stars: 32449
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars: 32475
+github_stars_last_30d: 26
+trending_score: 32
+last_commit: "2026-12-28"
 docs_url: "https://platform.openai.com/docs/api-reference"
 demo_url: null
 paper_url: null

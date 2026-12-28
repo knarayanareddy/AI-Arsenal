@@ -13,8 +13,8 @@ org_or_maintainer: "aaif-goose"
 tags: [code-gen, pytorch, tool-use, local, agents]
 maturity: production
 cost_model: open-source
-github_stars: 58267
-github_stars_last_30d: 2838
+github_stars: 58323
+github_stars_last_30d: 753
 trending_score: 55
 last_commit: "2026-12-25"
 docs_url: "https://github.com/aaif-goose/goose/"

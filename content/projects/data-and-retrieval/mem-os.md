@@ -18,9 +18,10 @@ tags:
   - multimodal
 maturity: beta
 cost_model: open-source
-github_stars: 12706
-trending_score: 0
-last_commit: '2026-12-19'
+github_stars: 12721
+github_stars_last_30d: 15
+trending_score: 31
+last_commit: "2026-12-28"
 docs_url: null
 demo_url: null
 paper_url: null

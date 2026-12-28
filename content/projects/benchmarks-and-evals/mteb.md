@@ -16,10 +16,10 @@ tags:
   - retrieval
 maturity: production
 cost_model: open-source
-github_stars: 3555
-github_stars_last_30d: 194
-trending_score: 31
-last_commit: '2026-12-26'
+github_stars: 3562
+github_stars_last_30d: 24
+trending_score: 17
+last_commit: "2026-12-28"
 docs_url: https://embeddings-benchmark.github.io/mteb/
 demo_url: null
 paper_url: https://arxiv.org/abs/2210.07316

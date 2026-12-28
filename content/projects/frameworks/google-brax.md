@@ -13,9 +13,9 @@ org_or_maintainer: "google"
 tags: [rlhf, jax, vision, evaluation]
 maturity: production
 cost_model: open-source
-github_stars: 3291
-github_stars_last_30d: 38
-trending_score: 18
+github_stars: 3292
+github_stars_last_30d: 13
+trending_score: 26
 last_commit: "2026-12-21"
 docs_url: "https://github.com/google/brax"
 demo_url: null

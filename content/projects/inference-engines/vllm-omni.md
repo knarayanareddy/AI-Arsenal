@@ -16,8 +16,8 @@ integrates_with: []
 corresponding_tool_entry: null
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2803
-trending_score: 55
+github_stars_last_30d: 328
+trending_score: 41
 added_date: '2026-07-11'
 added_by: maintainer
 status: active
@@ -39,8 +39,8 @@ tags:
   - batching
 maturity: beta
 cost_model: open-source
-github_stars: 8332
-last_commit: "2026-12-12"
+github_stars: 8660
+last_commit: "2026-12-28"
 docs_url: https://github.com/vllm-project/vllm-omni
 phase: inference-engine
 domain:

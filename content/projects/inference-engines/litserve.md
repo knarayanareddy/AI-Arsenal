@@ -17,8 +17,8 @@ tags:
 maturity: beta
 cost_model: open-source
 github_stars: 4039
-github_stars_last_30d: 123
-trending_score: 25
+github_stars_last_30d: 6
+trending_score: 15
 last_commit: "2026-12-09"
 docs_url: https://lightning.ai/docs/litserve
 demo_url: null

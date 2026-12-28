@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, planning, tool-use]
 maturity: production
 cost_model: open-source
-github_stars: 62286
-github_stars_last_30d: 8325
+github_stars: 62348
+github_stars_last_30d: 562
 trending_score: 55
-last_commit: "2026-12-27"
+last_commit: "2026-12-28"
 docs_url: "https://docs.crewai.com/"
 demo_url: null
 paper_url: null

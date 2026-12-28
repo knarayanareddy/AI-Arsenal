@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, code-gen, tool-use, planning]
 maturity: production
 cost_model: open-source
-github_stars: 96452
-github_stars_last_30d: 18576
+github_stars: 96599
+github_stars_last_30d: 1169
 trending_score: 55
-last_commit: "2026-12-27"
+last_commit: "2026-12-28"
 docs_url: "https://docs.all-hands.dev/"
 demo_url: null
 paper_url: null

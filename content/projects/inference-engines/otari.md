@@ -17,9 +17,10 @@ tags:
   - monitoring
 maturity: beta
 cost_model: open-source
-github_stars: 1147
-trending_score: 0
-last_commit: '2026-12-25'
+github_stars: 1151
+github_stars_last_30d: 4
+trending_score: 30
+last_commit: "2026-12-28"
 docs_url: https://otari.ai
 demo_url: null
 paper_url: null

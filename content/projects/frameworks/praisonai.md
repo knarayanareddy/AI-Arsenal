@@ -18,7 +18,7 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1720
+github_stars_last_30d: 510
 trending_score: 55
 added_date: "2026-07-12"
 last_reviewed: "2026-12-26"
@@ -42,8 +42,8 @@ tags:
   - "routing"
 maturity: beta
 cost_model: open-source
-github_stars: 10130
-last_commit: "2026-12-12"
+github_stars: 10640
+last_commit: "2026-12-28"
 docs_url: https://docs.praison.ai
 phase: framework
 domain:

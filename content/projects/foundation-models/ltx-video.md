@@ -19,8 +19,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1008
-trending_score: 55
+github_stars_last_30d: 205
+trending_score: 31
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - inference
 maturity: beta
 cost_model: open-source
-github_stars: 11847
-last_commit: '2026-11-02'
+github_stars: 11886
+last_commit: "2026-12-27"
 docs_url: https://ltx.io/model
 phase: foundation-model
 domain:

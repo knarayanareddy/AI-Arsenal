@@ -13,10 +13,10 @@ org_or_maintainer: "huggingface"
 tags: [caching, huggingface]
 maturity: production
 cost_model: open-source
-github_stars: 4170
-github_stars_last_30d: 189
-trending_score: 30
-last_commit: "2026-12-23"
+github_stars: 4175
+github_stars_last_30d: 47
+trending_score: 19
+last_commit: "2026-12-28"
 docs_url: "https://huggingface.co/docs/huggingface_hub"
 demo_url: null
 paper_url: null

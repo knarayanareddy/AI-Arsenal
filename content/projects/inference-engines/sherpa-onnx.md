@@ -19,8 +19,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 3079
-trending_score: 55
+github_stars_last_30d: 363
+trending_score: 44
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -42,8 +42,8 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 16913
-last_commit: '2026-12-26'
+github_stars: 16955
+last_commit: "2026-12-28"
 docs_url: https://k2-fsa.github.io/sherpa/onnx/index.html
 phase: inference-engine
 domain:

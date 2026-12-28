@@ -16,10 +16,10 @@ tags:
   - llm
 maturity: production
 cost_model: open-source
-github_stars: 41357
-github_stars_last_30d: 3964
-trending_score: 55
-last_commit: '2026-12-23'
+github_stars: 41365
+github_stars_last_30d: 121
+trending_score: 25
+last_commit: "2026-12-28"
 docs_url: https://github.com/datalab-to/marker#readme
 demo_url: null
 paper_url: null

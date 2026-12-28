@@ -13,8 +13,9 @@ org_or_maintainer: "OpenBMB"
 tags: [llm, agents, local, efficiency, reasoning, transformers]
 maturity: beta
 cost_model: open-source
-github_stars: 12228
-trending_score: 0
+github_stars: 12245
+github_stars_last_30d: 17
+trending_score: 31
 last_commit: "2026-12-14"
 docs_url: null
 demo_url: null

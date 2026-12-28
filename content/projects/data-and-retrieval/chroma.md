@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [embeddings, retrieval, rag]
 maturity: production
 cost_model: freemium
-github_stars: 29945
-github_stars_last_30d: 1450
-trending_score: 55
+github_stars: 29971
+github_stars_last_30d: 103
+trending_score: 23
 last_commit: "2026-12-25"
 docs_url: "https://docs.trychroma.com"
 demo_url: null

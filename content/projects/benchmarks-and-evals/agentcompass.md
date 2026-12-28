@@ -13,9 +13,10 @@ org_or_maintainer: OpenCompass
 tags: [evaluation, agents, benchmark, tool-use, research]
 maturity: beta
 cost_model: open-source
-github_stars: 244
-trending_score: 0
-last_commit: "2026-12-25"
+github_stars: 245
+github_stars_last_30d: 1
+trending_score: 27
+last_commit: "2026-12-28"
 docs_url: "https://agent-compass.mintlify.app/"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2607.13705"

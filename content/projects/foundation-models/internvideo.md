@@ -19,8 +19,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 98
-trending_score: 23
+github_stars_last_30d: 1
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -43,8 +43,8 @@ tags:
   - embeddings
 maturity: production
 cost_model: open-source
-github_stars: 2430
-last_commit: '2026-07-02'
+github_stars: 2428
+last_commit: "2026-07-02"
 docs_url: https://github.com/OpenGVLab/InternVideo
 phase: foundation-model
 domain:

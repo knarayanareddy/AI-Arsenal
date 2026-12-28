@@ -13,9 +13,10 @@ org_or_maintainer: OpenByteInc
 tags: [agents, self-hosted, tool-use, planning, data]
 maturity: beta
 cost_model: open-source
-github_stars: 14690
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 14726
+github_stars_last_30d: 36
+trending_score: 33
+last_commit: "2026-12-28"
 docs_url: "https://github.com/OpenByteInc/QuantDinger/tree/main/docs"
 demo_url: "https://ai.quantdinger.com"
 paper_url: null

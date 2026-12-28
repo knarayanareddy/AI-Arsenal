@@ -12,9 +12,9 @@ primary_language: Rust
 tags: [agents, inference, security]
 maturity: beta
 cost_model: open-source
-github_stars: 1291
-github_stars_last_30d: 54
-trending_score: 19
+github_stars: 1292
+github_stars_last_30d: 11
+trending_score: 16
 last_commit: "2026-12-24"
 docs_url: "https://thclaws.ai/manual"
 demo_url: null

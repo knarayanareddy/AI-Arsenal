@@ -18,9 +18,10 @@ tags:
   - planning
 maturity: beta
 cost_model: open-source
-github_stars: 5760
-trending_score: 0
-last_commit: '2026-12-25'
+github_stars: 7239
+github_stars_last_30d: 1479
+trending_score: 70
+last_commit: "2026-12-28"
 docs_url: https://docs.futureagi.com/docs/omega/
 demo_url: null
 paper_url: null

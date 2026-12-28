@@ -13,9 +13,10 @@ org_or_maintainer: Mirabase
 tags: [rag, memory, retrieval, mcp, self-hosted]
 maturity: beta
 cost_model: open-source
-github_stars: 1665
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 1945
+github_stars_last_30d: 280
+trending_score: 52
+last_commit: "2026-12-28"
 docs_url: "https://mirabase.io/developers"
 demo_url: null
 paper_url: null

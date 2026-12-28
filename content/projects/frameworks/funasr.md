@@ -21,8 +21,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 2122
-trending_score: 55
+github_stars_last_30d: 210
+trending_score: 32
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -44,8 +44,8 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 21473
-last_commit: '2026-12-27'
+github_stars: 21499
+last_commit: "2026-12-28"
 docs_url: https://modelscope.github.io/FunASR/
 phase: framework
 domain:

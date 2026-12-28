@@ -17,10 +17,10 @@ tags:
   - efficiency
 maturity: beta
 cost_model: open-source
-github_stars: 6131
-github_stars_last_30d: 385
-trending_score: 46
-last_commit: '2026-12-27'
+github_stars: 6133
+github_stars_last_30d: 51
+trending_score: 29
+last_commit: "2026-12-28"
 docs_url: https://github.com/pytorch/torchtitan#readme
 demo_url: null
 paper_url: https://arxiv.org/abs/2410.06511

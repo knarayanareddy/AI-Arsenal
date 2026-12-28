@@ -12,10 +12,10 @@ primary_language: TypeScript
 tags: [community-favorite, research, security]
 maturity: beta
 cost_model: open-source
-github_stars: 1456
-github_stars_last_30d: 18
-trending_score: 16
-last_commit: "2026-12-21"
+github_stars: 1457
+github_stars_last_30d: 6
+trending_score: 15
+last_commit: "2026-12-28"
 docs_url: "https://llm-jp.github.io/awesome-japanese-llm"
 demo_url: null
 phase: foundation-model

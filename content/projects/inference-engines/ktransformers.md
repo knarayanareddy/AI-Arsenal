@@ -16,9 +16,9 @@ tags:
   - efficiency
 maturity: beta
 cost_model: open-source
-github_stars: 19824
-github_stars_last_30d: 2385
-trending_score: 55
+github_stars: 19827
+github_stars_last_30d: 58
+trending_score: 20
 last_commit: "2026-12-22"
 docs_url: https://kvcache-ai.github.io/ktransformers/
 demo_url: null

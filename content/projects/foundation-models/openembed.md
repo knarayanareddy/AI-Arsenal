@@ -13,8 +13,9 @@ org_or_maintainer: "UCSC-VLAA"
 tags: [embeddings, multimodal, vision, retrieval, research, transformers]
 maturity: experimental
 cost_model: open-source
-github_stars: 70
-trending_score: 0
+github_stars: 71
+github_stars_last_30d: 1
+trending_score: 24
 last_commit: "2026-12-09"
 docs_url: null
 demo_url: null

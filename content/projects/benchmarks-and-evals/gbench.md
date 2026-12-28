@@ -13,9 +13,10 @@ org_or_maintainer: Google DeepMind
 tags: [evaluation, benchmark, inference, multimodal, agents]
 maturity: beta
 cost_model: open-source
-github_stars: 360
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 362
+github_stars_last_30d: 2
+trending_score: 28
+last_commit: "2026-12-27"
 docs_url: "https://google-deepmind.github.io/gbench/"
 demo_url: null
 paper_url: null

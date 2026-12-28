@@ -20,8 +20,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 35
-trending_score: 18
+github_stars_last_30d: 8
+trending_score: 16
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -42,7 +42,7 @@ tags:
 maturity: production
 cost_model: open-source
 github_stars: 9015
-last_commit: '2026-12-25'
+last_commit: "2026-12-25"
 docs_url: https://github.com/Uberi/speech_recognition
 phase: inference-engine
 domain:

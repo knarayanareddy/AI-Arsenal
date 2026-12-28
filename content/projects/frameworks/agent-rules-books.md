@@ -12,9 +12,9 @@ primary_language: Other
 tags: [agents, code-gen, structured-output]
 maturity: production
 cost_model: open-source
-github_stars: 3574
-github_stars_last_30d: 614
-trending_score: 55
+github_stars: 3585
+github_stars_last_30d: 94
+trending_score: 23
 last_commit: "2026-09-10"
 docs_url: "https://ciembor.github.io/agent-rules-books/"
 demo_url: null

@@ -13,10 +13,10 @@ org_or_maintainer: "flashinfer-ai"
 tags: [pytorch, attention, inference]
 maturity: production
 cost_model: open-source
-github_stars: 7183
-github_stars_last_30d: 586
-trending_score: 55
-last_commit: "2026-12-26"
+github_stars: 7190
+github_stars_last_30d: 88
+trending_score: 22
+last_commit: "2026-12-28"
 docs_url: "https://flashinfer.ai"
 demo_url: null
 paper_url: null

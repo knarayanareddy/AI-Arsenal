@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: beta
 cost_model: open-source
-github_stars: 7979
-github_stars_last_30d: 487
-trending_score: 54
-last_commit: '2026-12-04'
+github_stars: 7983
+github_stars_last_30d: 55
+trending_score: 19
+last_commit: "2026-12-04"
 docs_url: https://ericlbuehler.github.io/mistral.rs/
 demo_url: null
 paper_url: null

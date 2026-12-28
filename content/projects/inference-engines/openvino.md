@@ -19,8 +19,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 3350
-trending_score: 55
+github_stars_last_30d: 104
+trending_score: 23
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - multimodal
 maturity: production
 cost_model: open-source
-github_stars: 13939
-last_commit: '2026-12-25'
+github_stars: 13955
+last_commit: "2026-12-28"
 docs_url: https://docs.openvino.ai/
 phase: inference-engine
 domain:

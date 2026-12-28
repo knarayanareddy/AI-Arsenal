@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 911
-trending_score: 55
+github_stars_last_30d: 39
+trending_score: 18
 added_date: "2026-07-19"
 last_reviewed: '2026-12-26'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - "tool-use"
 maturity: beta
 cost_model: open-source
-github_stars: 6561
-last_commit: "2026-12-12"
+github_stars: 6600
+last_commit: "2026-12-28"
 docs_url: https://minish.ai/packages/semble/introduction/
 phase: data-and-retrieval
 domain:

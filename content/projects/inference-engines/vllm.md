@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [llm, inference, batching, caching]
 maturity: production
 cost_model: open-source
-github_stars: 99670
-github_stars_last_30d: 15960
+github_stars: 99778
+github_stars_last_30d: 1048
 trending_score: 55
-last_commit: "2026-12-27"
+last_commit: "2026-12-28"
 docs_url: "https://docs.vllm.ai"
 demo_url: null
 paper_url: null

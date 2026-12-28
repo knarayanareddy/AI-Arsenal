@@ -13,10 +13,10 @@ org_or_maintainer: "huginn"
 tags: [monitoring, agents]
 maturity: production
 cost_model: open-source
-github_stars: 50918
-github_stars_last_30d: 758
-trending_score: 55
-last_commit: "2026-12-26"
+github_stars: 50938
+github_stars_last_30d: 175
+trending_score: 29
+last_commit: "2026-12-28"
 docs_url: null
 demo_url: null
 paper_url: null

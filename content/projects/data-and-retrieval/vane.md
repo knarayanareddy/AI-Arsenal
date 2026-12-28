@@ -13,8 +13,9 @@ org_or_maintainer: ItzCrazyKns
 tags: [rag, retrieval, local, self-hosted]
 maturity: beta
 cost_model: open-source
-github_stars: 38676
-trending_score: 0
+github_stars: 38705
+github_stars_last_30d: 29
+trending_score: 32
 last_commit: "2026-12-01"
 docs_url: "https://github.com/ItzCrazyKns/Vane/tree/master/docs"
 demo_url: null

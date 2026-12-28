@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 191
-trending_score: 30
+github_stars_last_30d: 164
+trending_score: 28
 added_date: "2026-07-12"
 last_reviewed: '2026-12-26'
 added_by: maintainer
@@ -36,7 +36,7 @@ primary_language: Python
 tags: [voice, multimodal, streaming, research]
 maturity: beta
 cost_model: open-source
-github_stars: 40065
+github_stars: 40229
 last_commit: "2026-04-10"
 docs_url: "https://huggingface.co/2Noise/ChatTTS"
 phase: foundation-model

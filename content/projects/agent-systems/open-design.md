@@ -18,9 +18,10 @@ tags:
   - orchestration
 maturity: beta
 cost_model: open-source
-github_stars: 113526
-trending_score: 0
-last_commit: '2026-12-25'
+github_stars: 113843
+github_stars_last_30d: 317
+trending_score: 55
+last_commit: "2026-12-28"
 docs_url: null
 demo_url: null
 paper_url: null

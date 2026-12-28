@@ -13,9 +13,10 @@ org_or_maintainer: "AG-UI Protocol"
 tags: [agents, streaming, stateful, tool-use]
 maturity: beta
 cost_model: open-source
-github_stars: 23964
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 24065
+github_stars_last_30d: 101
+trending_score: 38
+last_commit: "2026-12-28"
 docs_url: "https://docs.ag-ui.com"
 demo_url: null
 paper_url: null

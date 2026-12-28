@@ -13,9 +13,10 @@ org_or_maintainer: iree-org
 tags: [inference, edge, local, self-hosted, efficiency]
 maturity: beta
 cost_model: open-source
-github_stars: 4065
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 4069
+github_stars_last_30d: 4
+trending_score: 30
+last_commit: "2026-12-28"
 docs_url: "https://iree.dev/"
 demo_url: null
 paper_url: null

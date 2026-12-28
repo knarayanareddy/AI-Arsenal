@@ -13,8 +13,9 @@ org_or_maintainer: "Moonshot AI"
 tags: [llm, multimodal, vision, reasoning, agents, transformers]
 maturity: production
 cost_model: open-source
-github_stars: 9210
-trending_score: 0
+github_stars: 9219
+github_stars_last_30d: 9
+trending_score: 31
 last_commit: "2026-08-06"
 docs_url: "https://www.kimi.com/blog/kimi-k3"
 demo_url: null

@@ -17,10 +17,10 @@ tags:
   - local
 maturity: beta
 cost_model: open-source
-github_stars: 16371
-github_stars_last_30d: 2451
-trending_score: 55
-last_commit: '2026-12-25'
+github_stars: 16373
+github_stars_last_30d: 31
+trending_score: 27
+last_commit: "2026-12-28"
 docs_url: https://zvec.org
 demo_url: null
 paper_url: null

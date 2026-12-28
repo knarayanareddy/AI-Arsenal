@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 1709
-trending_score: 55
+github_stars_last_30d: 141
+trending_score: 26
 added_date: "2026-07-19"
 last_reviewed: "2026-12-26"
 added_by: maintainer
@@ -40,8 +40,8 @@ tags:
   - "benchmark"
 maturity: beta
 cost_model: open-source
-github_stars: 10311
-last_commit: "2026-12-12"
+github_stars: 10452
+last_commit: "2026-12-28"
 docs_url: https://github.com/roboflow/rf-detr
 phase: foundation-model
 domain:

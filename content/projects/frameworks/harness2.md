@@ -18,9 +18,10 @@ tags:
   - tool-use
 maturity: experimental
 cost_model: open-source
-github_stars: 33333
-trending_score: 0
-last_commit: '2026-11-02'
+github_stars: 33899
+github_stars_last_30d: 566
+trending_score: 70
+last_commit: "2026-11-02"
 docs_url: null
 demo_url: null
 paper_url: null

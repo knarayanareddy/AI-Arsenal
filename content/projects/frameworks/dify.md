@@ -13,10 +13,10 @@ org_or_maintainer: null
 tags: [agents, orchestration, rag, cloud]
 maturity: production
 cost_model: open-source
-github_stars: 163782
-github_stars_last_30d: 17830
+github_stars: 163874
+github_stars_last_30d: 963
 trending_score: 55
-last_commit: "2026-12-27"
+last_commit: "2026-12-28"
 docs_url: "https://docs.dify.ai/"
 demo_url: null
 paper_url: null

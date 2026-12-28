@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [agents, tool-use, reasoning, local]
 maturity: production
 cost_model: open-source
-github_stars: 30996
-github_stars_last_30d: 2953
-trending_score: 55
+github_stars: 31024
+github_stars_last_30d: 232
+trending_score: 34
 last_commit: "2026-12-24"
 docs_url: "https://huggingface.co/docs/smolagents"
 demo_url: null

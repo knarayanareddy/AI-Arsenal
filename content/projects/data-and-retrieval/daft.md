@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 104
-trending_score: 23
+github_stars_last_30d: 24
+trending_score: 17
 added_date: '2026-07-11'
 last_reviewed: '2026-12-26'
 added_by: maintainer
@@ -36,7 +36,7 @@ primary_language: Rust
 tags: [multimodal, embeddings]
 maturity: beta
 cost_model: open-source
-github_stars: 5893
+github_stars: 5917
 last_commit: "2026-12-09"
 docs_url: "https://docs.daft.ai/"
 phase: data-and-retrieval

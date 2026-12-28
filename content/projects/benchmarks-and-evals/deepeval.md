@@ -13,9 +13,9 @@ org_or_maintainer: null
 tags: [evaluation, llm, observability, monitoring]
 maturity: production
 cost_model: open-source
-github_stars: 20509
-github_stars_last_30d: 4071
-trending_score: 55
+github_stars: 20529
+github_stars_last_30d: 318
+trending_score: 40
 last_commit: "2026-12-27"
 docs_url: "https://deepeval.com"
 demo_url: null

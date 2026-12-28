@@ -13,9 +13,10 @@ org_or_maintainer: claw-eval
 tags: [evaluation, agents, benchmark, tool-use, security]
 maturity: beta
 cost_model: open-source
-github_stars: 979
-trending_score: 0
-last_commit: "2026-12-26"
+github_stars: 981
+github_stars_last_30d: 2
+trending_score: 30
+last_commit: "2026-12-28"
 docs_url: "https://claw-eval.github.io/"
 demo_url: null
 paper_url: "https://arxiv.org/abs/2604.06132"

@@ -13,10 +13,10 @@ org_or_maintainer: supabase
 tags: [data, self-hosted, cloud, retrieval]
 maturity: production
 cost_model: freemium
-github_stars: 115921
-github_stars_last_30d: 41621
+github_stars: 116560
+github_stars_last_30d: 639
 trending_score: 55
-last_commit: "2026-12-12"
+last_commit: "2026-12-28"
 docs_url: "https://supabase.com/docs"
 demo_url: null
 paper_url: null

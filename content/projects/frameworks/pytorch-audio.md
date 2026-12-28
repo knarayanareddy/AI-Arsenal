@@ -13,10 +13,10 @@ org_or_maintainer: "pytorch"
 tags: [voice, pytorch]
 maturity: production
 cost_model: open-source
-github_stars: 2981
-github_stars_last_30d: 25
-trending_score: 17
-last_commit: "2026-12-25"
+github_stars: 2983
+github_stars_last_30d: 9
+trending_score: 26
+last_commit: "2026-12-28"
 docs_url: "https://pytorch.org/audio"
 demo_url: null
 paper_url: null

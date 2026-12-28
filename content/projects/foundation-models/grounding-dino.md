@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 98
-trending_score: 23
+github_stars_last_30d: 18
+trending_score: 16
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -39,8 +39,8 @@ tags:
   - inference
 maturity: production
 cost_model: open-source
-github_stars: 10811
-last_commit: '2024-08-12'
+github_stars: 10816
+last_commit: "2024-08-12"
 docs_url: https://arxiv.org/abs/2303.05499
 phase: foundation-model
 domain:

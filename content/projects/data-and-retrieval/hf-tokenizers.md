@@ -20,8 +20,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 575
-trending_score: 55
+github_stars_last_30d: 4
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -41,8 +41,8 @@ tags:
   - fine-tuning
 maturity: production
 cost_model: open-source
-github_stars: 11454
-last_commit: '2026-12-24'
+github_stars: 11457
+last_commit: "2026-12-28"
 docs_url: https://huggingface.co/docs/tokenizers
 phase: data-and-retrieval
 domain:

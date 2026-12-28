@@ -16,10 +16,10 @@ tags:
   - self-hosted
 maturity: production
 cost_model: open-source
-github_stars: 313
-github_stars_last_30d: 0
-trending_score: 11
-last_commit: '2026-12-26'
+github_stars: 342
+github_stars_last_30d: 198
+trending_score: 39
+last_commit: "2026-12-28"
 docs_url: https://onnxruntime.ai/docs/
 demo_url: null
 paper_url: null

@@ -16,8 +16,8 @@ integrates_with: []
 corresponding_tool_entry: null
 buzz_sources: []
 featured: false
-github_stars_last_30d: 21
-trending_score: 16
+github_stars_last_30d: 3
+trending_score: 15
 added_date: "2026-07-19"
 added_by: maintainer
 status: active
@@ -33,8 +33,8 @@ primary_language: Rust
 tags: [inference, quantization, caching, batching]
 maturity: beta
 cost_model: open-source
-github_stars: 749
-last_commit: "2026-10-18"
+github_stars: 752
+last_commit: "2026-12-22"
 docs_url: "https://github.com/EricLBuehler/candle-vllm#readme"
 phase: inference-engine
 domain:

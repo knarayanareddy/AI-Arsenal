@@ -17,10 +17,10 @@ tags:
   - local
 maturity: production
 cost_model: open-source
-github_stars: 29300
-github_stars_last_30d: 2105
-trending_score: 55
-last_commit: '2026-12-26'
+github_stars: 29351
+github_stars_last_30d: 646
+trending_score: 65
+last_commit: "2026-12-26"
 docs_url: https://huggingface.co/ResembleAI/Chatterbox-Multilingual-TTS
 demo_url: https://huggingface.co/spaces/ResembleAI/Chatterbox
 paper_url: null

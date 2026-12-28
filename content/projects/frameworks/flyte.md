@@ -18,8 +18,8 @@ enrichment_status: reviewed
 reviewed_by: ai-assisted
 buzz_sources: []
 featured: false
-github_stars_last_30d: 677
-trending_score: 55
+github_stars_last_30d: 4
+trending_score: 15
 added_date: '2026-07-12'
 last_reviewed: '2026-12-27'
 added_by: maintainer
@@ -38,8 +38,8 @@ tags:
   - fine-tuning
 maturity: production
 cost_model: open-source
-github_stars: 7815
-last_commit: '2026-12-26'
+github_stars: 7816
+last_commit: "2026-12-28"
 docs_url: https://docs.flyte.org/
 phase: framework
 domain:

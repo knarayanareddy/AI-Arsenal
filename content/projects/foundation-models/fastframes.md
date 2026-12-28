@@ -14,7 +14,8 @@ tags: [vision, inference, efficiency, research, transformers]
 maturity: experimental
 cost_model: open-source
 github_stars: 253
-trending_score: 0
+github_stars_last_30d: 0
+trending_score: 27
 last_commit: "2026-11-18"
 docs_url: "https://apple-aiml-research.github.io/ml-fastframes/"
 demo_url: null
