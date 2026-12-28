@@ -24,7 +24,7 @@ export const HeroTasks: React.FC<{ onTask: (id: TaskId) => void }> = ({ onTask }
     <p className="text-[14px] sm:text-[15px] leading-snug text-ink">
       The opinionated, schema-validated catalogue of AI engineering tools —{' '}
       <span className="text-muted dark:text-neutral-400">
-        every entry carries a verdict, a review date, and agent-readable data.
+        catalogue entries carry dated reviews and agent-readable data; tools also carry a verdict.
       </span>
     </p>
     <div className="flex flex-wrap items-center gap-2 mt-2.5 mb-1">

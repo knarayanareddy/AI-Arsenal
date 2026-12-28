@@ -430,12 +430,15 @@ export const ListView: React.FC<ListViewProps> = ({
                       {initial}
                     </div>
 
-                    {/* Title */}
-                    <span className={`font-semibold text-[14px] shrink-0 transition-colors ${
-                      isHovered 
-                        ? 'text-sky-800 dark:text-sky-400' 
-                        : 'text-neutral-900 dark:text-neutral-100 group-hover:text-sky-800 dark:group-hover:text-sky-400'
-                    }`}>
+                    {/* Title — truncates before it can push row badges out of view. */}
+                    <span
+                      title={name}
+                      className={`font-semibold text-[14px] shrink-0 max-w-[10rem] truncate transition-colors ${
+                        isHovered
+                          ? 'text-sky-800 dark:text-sky-400'
+                          : 'text-neutral-900 dark:text-neutral-100 group-hover:text-sky-800 dark:group-hover:text-sky-400'
+                      }`}
+                    >
                       {name}
                     </span>
 
@@ -447,7 +450,7 @@ export const ListView: React.FC<ListViewProps> = ({
                     <span className="text-dim dark:text-neutral-600 select-none">•</span>
 
                     {/* Description */}
-                    <span className="text-[13px] text-muted dark:text-neutral-400 truncate">
+                    <span className="min-w-0 flex-1 text-[13px] text-muted dark:text-neutral-400 truncate">
                       {desc}
                       {bestFor && (
                         <span className="text-dim dark:text-neutral-500">
@@ -457,8 +460,9 @@ export const ListView: React.FC<ListViewProps> = ({
                     </span>
                   </div>
 
-                  {/* Right: Meta & Preview Trigger on Hover */}
-                  <div className="flex items-center gap-2.5 shrink-0">
+                  {/* Right: stats stay in flow; action buttons overlay on hover
+                      instead of reserving invisible width that clips row badges. */}
+                  <div className="relative flex items-center gap-2.5 shrink-0">
                     {fresh.days !== null && (
                       <span
                         title={`Last verified ${item.last_reviewed}`}
@@ -482,35 +486,35 @@ export const ListView: React.FC<ListViewProps> = ({
                       </span>
                     )}
 
-                    {/* Compare toggle (tray: pick 2–4 → side-by-side) */}
-                    {onToggleCompare && (
-                      <button
-                        type="button"
-                        aria-pressed={compareIds?.includes(item.id) ?? false}
-                        aria-label={`Compare ${name}`}
-                        title="Add to comparison"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onToggleCompare(item.id);
-                        }}
-                        className={`hidden sm:inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-full border transition-all tap ${
-                          compareIds?.includes(item.id)
-                            ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-300 dark:border-sky-700 text-sky-700 dark:text-sky-300'
-                            : 'border-neutral-200 dark:border-neutral-700 text-neutral-400 dark:text-neutral-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
-                        }`}
-                      >
-                        <GitCompare className="size-3" />
-                        {compareIds?.includes(item.id) ? 'Selected' : 'Compare'}
-                      </button>
-                    )}
+                    <div className="pointer-events-none absolute right-0 top-1/2 z-10 flex -translate-y-1/2 items-center gap-1.5 rounded-lg border border-line bg-white/95 px-1.5 py-1 opacity-0 shadow-xs backdrop-blur-sm transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100 dark:bg-[#0c0d12]/95">
+                      {/* Compare toggle (tray: pick 2–4 → side-by-side) */}
+                      {onToggleCompare && (
+                        <button
+                          type="button"
+                          aria-pressed={compareIds?.includes(item.id) ?? false}
+                          aria-label={`Compare ${name}`}
+                          title="Add to comparison"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onToggleCompare(item.id);
+                          }}
+                          className={`inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-full border transition-all tap ${
+                            compareIds?.includes(item.id)
+                              ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-300 dark:border-sky-700 text-sky-700 dark:text-sky-300'
+                              : 'border-neutral-200 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 hover:border-neutral-400 dark:hover:border-neutral-500'
+                          }`}
+                        >
+                          <GitCompare className="size-3" />
+                          {compareIds?.includes(item.id) ? 'Selected' : 'Compare'}
+                        </button>
+                      )}
 
-                    {/* Preview Badge hint */}
-                    <span className={`transition-all duration-200 flex items-center gap-1.5 text-[13px] font-mono text-sky-800 dark:text-sky-400 glass-pill px-2.5 py-0.5 rounded-full ${
-                      isHovered ? 'opacity-100 scale-100 shadow-2xs' : 'opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100'
-                    }`}>
-                      <Layers className="size-2.5" />
-                      Preview ⌘ E
-                    </span>
+                      {/* Preview hint */}
+                      <span className="flex items-center gap-1.5 text-[13px] font-mono text-sky-800 dark:text-sky-400 glass-pill px-2.5 py-0.5 rounded-full">
+                        <Layers className="size-3" />
+                        Preview ⌘ E
+                      </span>
+                    </div>
                   </div>
                 </div>
               );
