@@ -182,7 +182,7 @@ Intentionally separate or future:
 
 ### Prerequisites
 
-- Node.js `>=20`
+- Node.js `>=22`
 - pnpm `>=9` (the repo pins `pnpm@9.15.9` via `packageManager`)
 
 If pnpm is not installed globally, use Corepack:
