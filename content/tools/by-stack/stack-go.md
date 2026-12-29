@@ -78,6 +78,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [CSGHub](../serving-and-deployment/csghub.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | typescript, go, python | recommended |
 | [Docker MCP Gateway](../serving-and-deployment/docker-mcp-gateway.md) | serving and deployment | deployment, production-serving | open-source | Yes | Yes | Yes | go | recommended |
 | [E2B](../orchestration/e2b.md) | orchestration | orchestration | usage-based | Yes | Yes | Yes | typescript, python, go | recommended |
+| [Ferro Labs Model Catalog](../model-layer/ferro-model-catalog.md) | model layer | model-registry | open-source | Yes | Yes | Yes | go | watching |
 | [Gemini API](../model-layer/gemini-api.md) | model layer | production-serving, prototyping, structured-output | usage-based | Yes | No | No | python, typescript, java, go | recommended |
 | [Firebase Genkit](../orchestration/genkit-tool.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | typescript, go, python | recommended |
 | [Hatchet](../orchestration/hatchet.md) | orchestration | orchestration, deployment | freemium | Yes | Yes | Yes | go, python, typescript | solid-choice |
@@ -85,13 +86,20 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [KrakenD AI Gateway](../serving-and-deployment/krakend-ai-gateway.md) | serving and deployment | production-serving, deployment, orchestration | paid | No | Yes | No | go | solid-choice |
 | [KServe](../serving-and-deployment/kserve.md) | serving and deployment | production-serving, deployment | open-source | Yes | Yes | Yes | go, python | solid-choice |
 | [KubeAI](../serving-and-deployment/kubeai.md) | serving and deployment | deployment, production-serving | open-source | Yes | Yes | Yes | go | solid-choice |
+| [Lamatic](../orchestration/lamatic.md) | orchestration | orchestration, prototyping | freemium | Yes | Yes | No | typescript, python, go | solid-choice |
 | [llm-d](../serving-and-deployment/llm-d-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, go | recommended |
 | [LocalAI](../serving-and-deployment/localai-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | go, cpp | recommended |
 | [mcp-toolbox](../orchestration/mcp-toolbox.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | go | recommended |
+| [Multica](../orchestration/multica.md) | orchestration | orchestration, monitoring | freemium | Yes | Yes | No | go | solid-choice |
+| [Muxlio](../orchestration/muxlio.md) | orchestration | orchestration | open-source | Yes | Yes | Yes | go, typescript | watching |
 | [nvidia_gpu_exporter](../evaluation-and-observability/nvidia-gpu-exporter.md) | evaluation and observability | monitoring | open-source | Yes | Yes | Yes | go | recommended |
 | [Obot](../serving-and-deployment/obot.md) | serving and deployment | deployment, orchestration, security-and-guardrails | freemium | Yes | Yes | Yes | go | solid-choice |
+| [Partite Mesh](../orchestration/partite-mesh.md) | orchestration | orchestration, deployment | open-source | Yes | Yes | Yes | go | watching |
+| [PingAlert Agent Guard](../evaluation-and-observability/pingalert-agent-guard.md) | evaluation and observability | security-and-guardrails, orchestration | open-source | Yes | Yes | Yes | go, python, typescript | watching |
+| [Scuro](../serving-and-deployment/scuro.md) | serving and deployment | deployment, security-and-guardrails | open-source | Yes | Yes | Yes | go | watching |
 | [semantic-router](../serving-and-deployment/semantic-router-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | go, python | recommended |
 | [Temporal](../orchestration/temporal.md) | orchestration | orchestration | self-hostable | Yes | Yes | Yes | go, polyglot | recommended |
+| [Testkube](../evaluation-and-observability/testkube.md) | evaluation and observability | evaluation, monitoring | freemium | Yes | Yes | Yes | go | solid-choice |
 | [ToolHive](../serving-and-deployment/toolhive.md) | serving and deployment | security-and-guardrails, deployment | open-source | No | Yes | Yes | go | watching |
 | [Tyk AI Gateway](../serving-and-deployment/tyk-ai-gateway.md) | serving and deployment | production-serving, deployment, orchestration | freemium | Yes | Yes | Yes | go | solid-choice |
 | [Valyu](../data-ingestion/valyu.md) | data ingestion | web-scraping | usage-based | Yes | No | No | python, typescript, go, rust | solid-choice |

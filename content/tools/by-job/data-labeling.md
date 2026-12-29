@@ -133,6 +133,7 @@ This table is exhaustive for tools tagged with job = data-labeling.
 | [Airbyte](../data-ingestion/airbyte.md) | data ingestion | open-source | Yes | Yes | Yes | java, python | solid-choice |
 | [Hugging Face AI Sheets](../data-ingestion/aisheets.md) | data ingestion | open-source | Yes | Yes | Yes | typescript | watching |
 | [Apify](../data-ingestion/apify.md) | data ingestion | freemium | Yes | No | No | polyglot | solid-choice |
+| [Applied Compute Data Engine](../model-layer/applied-compute-data-engine.md) | model layer | paid | No | No | No | python | watching |
 | [Argilla](../data-ingestion/argilla.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
 | [dlt](../data-ingestion/dlt.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
 | [Extend](../data-ingestion/extend-ai.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
@@ -145,6 +146,7 @@ This table is exhaustive for tools tagged with job = data-labeling.
 | [olmOCR](../data-ingestion/olmocr.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
 | [Prodigy](../data-ingestion/prodigy.md) | data ingestion | paid | No | Yes | No | python | recommended |
 | [Scale AI](../data-ingestion/scale-ai.md) | data ingestion | paid | No | No | No | polyglot | solid-choice |
+| [VISTLabel](../data-ingestion/vistlabel.md) | data ingestion | open-source | Yes | Yes | Yes | python | watching |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 
 ## Use Cases

@@ -18,8 +18,8 @@
 - [FinanceBench](./financebench.md)
 - [FollowIR](./followir.md)
 - [FRAMES (Factuality, Retrieval, And reasoning MEasurement Set)](./frames.md)
+- [FRED-SemBench](./fred-sembench.md)
 - [HELMET](./helmet.md)
-- [HotpotQA](./hotpotqa.md)
 
 ## Most Popular
 
@@ -35,6 +35,7 @@ _No star-tracked entries yet._
 - [FinanceBench](./financebench.md) — 
 - [FollowIR](./followir.md) — 
 - [FRAMES (Factuality, Retrieval, And reasoning MEasurement Set)](./frames.md) — 
+- [FRED-SemBench](./fred-sembench.md) — 
 - [HELMET](./helmet.md) — 
 - [HotpotQA](./hotpotqa.md) — 
 - [LoCoMo](./locomo.md) — 

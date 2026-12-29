@@ -138,6 +138,8 @@ This table is exhaustive for tools tagged with job = memory-management.
 | [Memori](../orchestration/memori.md) | orchestration | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Memoriq](../orchestration/memoriq.md) | orchestration | open-source | Yes | Yes | Yes | typescript | watching |
 | [Mixedbread](../data-ingestion/mixedbread.md) | data ingestion | usage-based | Yes | No | No | python, typescript | solid-choice |
+| [NeptuneMemory](../orchestration/neptunememory.md) | orchestration | open-source | No | Yes | Yes | python | solid-choice |
+| [OpenNöe](../orchestration/opennoe.md) | orchestration | freemium | Yes | No | No | polyglot | watching |
 | [Redis](../orchestration/redis-memory.md) | orchestration | self-hostable | Yes | Yes | Yes | polyglot | recommended |
 | [Screenpipe](../data-ingestion/screenpipe.md) | data ingestion | open-source | Yes | Yes | Yes | rust | solid-choice |
 | [TencentDB Agent Memory](../dx-and-tooling/tencentdb-agent-memory.md) | dx and tooling | open-source | Yes | Yes | Yes | typescript | watching |

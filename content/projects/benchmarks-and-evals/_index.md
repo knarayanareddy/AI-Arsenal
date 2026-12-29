@@ -33,16 +33,16 @@ Before selecting an evaluation/observability platform:
 
 ### Recently Added
 
+- [BenchSage](./benchsage.md)
+- [CADFlow](./cadflow-bench.md)
+- [Cyber-Jev-Bench](./cyber-jev-bench.md)
+- [DogmaBench](./dogmabench.md)
+- [EvolvingResearch](./evolvingresearch.md)
+- [RSIBench](./rsibench.md)
+- [tool-eval-bench](./tool-eval-bench.md)
+- [WorldAAKit](./worldaakit.md)
 - [AgentCompass](./agentcompass.md)
 - [AgentEvals](./agentevals.md)
-- [Claw-Eval](./claw-eval.md)
-- [gBench](./gbench.md)
-- [Harbor](./harbor.md)
-- [Inspect Evals](./inspect-evals.md)
-- [MLE-bench](./mle-bench.md)
-- [olmo-eval](./olmo-eval.md)
-- [OpenEvals](./openevals.md)
-- [SWE-bench Pro](./swe-bench-pro-os.md)
 
 ### Most Popular
 
@@ -67,13 +67,18 @@ Before selecting an evaluation/observability platform:
 - [openinference](./arize-ai-openinference.md) — OpenTelemetry semantic conventions and instrumentors for generative-AI spans, so LLM calls carry standard attributes regardless of which SDK issued them
 - [attackgen](./attackgen.md) — Generates tailored incident-response exercise scenarios from threat-actor profiles and MITRE ATT&CK or ATLAS technique sets
 - [AutoCVE](./autocve.md) — A multi-agent platform that audits source code for reportable vulnerabilities and produces CVE-ready findings with reproduction steps
+- [BenchSage](./benchsage.md) — Four-role agent pipeline that turns a plain-language request into an executable agent benchmark using 269 distilled skills
 - [BigCodeBench](./bigcodebench.md) — Code-generation benchmark testing diverse function calls and complex instructions across 139 libraries — the harder successor to HumanEval
 - [Braintrust](./braintrust.md) — TypeScript SDK that emits traces, runs scored evals and wraps OpenAI, LangChain, OpenTelemetry and Temporal code for the Braintrust platform
+- [CADFlow](./cadflow-bench.md) — Multimodal agent benchmark of 130 professional FreeCAD and KiCad assignments graded against 5,173 functional, engineering, and visual criteria
 - [Claw-Eval](./claw-eval.md) — Human-verified agent benchmark and harness with 300 tasks, 2,159 rubrics, and Pass^3 scoring across completion, safety, and robustness
 - [Coze Loop](./coze-loop.md) — Open-source platform for prompt development, agent debugging, evaluation, monitoring, and lifecycle optimization
 - [cve-mcp-server](./cve-mcp-server.md) — A FastMCP server exposing 28 security tools across 24 APIs behind one triage_cve call that computes a composite risk score
+- [Cyber-Jev-Bench](./cyber-jev-bench.md) — Cybersecurity decision benchmark with separate text and vision leaderboards, seven core domains, and offline scoring tools
 - [DeepEval](./deepeval.md) — A pytest-shaped evaluation framework for LLM apps, with RAG, agent-trajectory and multimodal metrics in one Apache-2.0 Python library
+- [DogmaBench](./dogmabench.md) — Execution-grounded benchmark of 46 biomolecular research tasks across DNA, RNA, protein, and cross-modal workflows
 - [evalplus](./evalplus-evalplus.md) — Hardened successor to HumanEval and MBPP that adds far more test inputs to catch solutions passing weak tests
+- [EvolvingResearch](./evolvingresearch.md) — Multi-turn deep research benchmark with 150 tasks and 543 turns that test adaptation to deepening, withdrawal, and direction changes
 - [Future AGI](./future-agi.md) — Open-source platform for tracing, evaluating, simulating, and improving AI agents with datasets, gateway, and guardrails
 - [gBench](./gbench.md) — Gemma and open-model benchmark harness covering serving performance, academic evals, golden smoke tests, and agentic quality
 - [Harbor](./harbor.md) — Framework from the Terminal-Bench creators for running, building, and scaling agent benchmarks across local Docker and cloud sandboxes
@@ -100,12 +105,15 @@ Before selecting an evaluation/observability platform:
 - [Phoenix](./phoenix.md) — Arize Phoenix open-source observability and evaluation platform for LLM, RAG, and agent systems
 - [Pipelock](./pipelock.md) — AI-agent firewall for MCP, A2A, HTTP, and WebSocket egress with exfiltration and SSRF controls
 - [Ragas for RAG Evaluation](./ragas-rag-evaluation.md) — Evaluation framework for measuring retrieval-augmented generation quality and regressions
+- [RSIBench](./rsibench.md) — Benchmark that tests whether coding agents can rewrite their own harness from task trajectories and generalize gains to held-out tasks
 - [secure-code-game](./secure-code-game.md) — A browser-based in-editor game where players secure a simulated AI agent across four self-contained seasons
 - [SWE-bench Pro](./swe-bench-pro-os.md) — Long-horizon software-engineering benchmark with 642 validated V2 tasks across 11 repositories and containerized, locked-protocol grading
 - [SWE-bench](./swe-bench-swe-bench.md) — Real GitHub issues paired with hidden fail-to-pass and pass-to-pass test suites, and the harness that turns a patch into a resolution rate
 - [SWE-smith](./swe-smith.md) — Toolkit and 52k-instance dataset for generating synthetic SWE-agent training tasks from GitHub repositories
 - [Terminal-Bench](./terminal-bench.md) — Benchmark measuring AI agents on real end-to-end tasks in a sandboxed terminal environment, from compiling code to training models
+- [tool-eval-bench](./tool-eval-bench.md) — Deterministic CLI benchmark for tool calling, KV-cache behavior, throughput, and quant drift across local and hosted LLM serving stacks
 - [Tracely](./tracely.md) — Trace-native CI/CD for AI agents that turns production failures into regression tests and release gates
 - [guidellm](./vllm-project-guidellm.md) — Benchmark driver that sweeps concurrency against a live endpoint and reports the first-token and inter-token latency a real user waits on
 - [VLMEvalKit](./vlmevalkit.md) — Open-source evaluation toolkit for vision-language models with one-command benchmark runs and exact or LLM-extracted scoring
 - [VulnClaw](./vulnclaw.md) — An autonomous penetration-testing CLI that runs recon, discovery, exploitation, and reporting from natural language with evidence-gated output
+- [WorldAAKit](./worldaakit.md) — Open evaluation toolkit for world models across visual understanding, generation, interactive response and robotics tracks

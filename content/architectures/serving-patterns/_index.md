@@ -26,6 +26,9 @@ _No entries yet. This category folder was created during the Architectures verti
 
 ### Recently Added
 
+- [Speculative Decoding Strategy: Separate Draft Model vs Looped-Model Block Speculation vs Quantized MoE Self-Speculation](./choose-speculative-decoding-strategy.md)
+- [KV Cache Precision: Uniform Low-Bit vs Functional-Feedback Mixed Precision vs Critical-Layer Protection](./kv-cache-precision.md)
+- [KV Cache Residency: GPU HBM vs Remote CPU Pool vs SSD-Backed Sparse Cache](./kv-cache-residency.md)
 - [Caching LLM Workloads: Provider Prompt Caching, Gateway Response Caching, Semantic Caching, and Prefix/KV Reuse](./choose-caching-strategy.md)
 - [Handling Provider Failures: Retry, Model/Provider Fallback, or a Managed Gateway](./choose-fallback-and-failover-strategy.md)
 - [Choosing a Quantization Strategy: How Low Can You Go Before Quality Breaks?](./choose-quantization-strategy.md)
@@ -45,3 +48,6 @@ _No star-tracked entries yet._
 - [Choosing a Quantization Strategy: How Low Can You Go Before Quality Breaks?](./choose-quantization-strategy.md) — 
 - [Synchronous vs Streaming vs Asynchronous: How Should the Answer Reach the User?](./choose-response-delivery-pattern.md) — 
 - [Choosing an LLM Serving Stack: Managed API, Local Runtime, or Self-Hosted Engine](./choose-serving-stack.md) — 
+- [Speculative Decoding Strategy: Separate Draft Model vs Looped-Model Block Speculation vs Quantized MoE Self-Speculation](./choose-speculative-decoding-strategy.md) — 
+- [KV Cache Precision: Uniform Low-Bit vs Functional-Feedback Mixed Precision vs Critical-Layer Protection](./kv-cache-precision.md) — 
+- [KV Cache Residency: GPU HBM vs Remote CPU Pool vs SSD-Backed Sparse Cache](./kv-cache-residency.md) — 

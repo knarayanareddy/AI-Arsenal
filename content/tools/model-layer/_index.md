@@ -27,16 +27,16 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
+- [Agnes Harness Post-Training Workbench](./agnes-harness-posttrain.md)
+- [AI21 Platform](./ai21-platform.md)
+- [Applied Compute Data Engine](./applied-compute-data-engine.md)
+- [Ferro Labs Model Catalog](./ferro-model-catalog.md)
+- [frugl](./frugl.md)
+- [OpenPond](./openpond.md)
+- [Rogue](./roguelm.md)
+- [Ruskin](./ruskin.md)
 - [Anthropic API](./anthropic-api.md)
 - [bitsandbytes](./bitsandbytes.md)
-- [DeepSeek API](./deepseek-api.md)
-- [Gemini API](./gemini-api.md)
-- [Marvin](./marvin.md)
-- [Mistral AI](./mistral-ai.md)
-- [Nebius Token Factory](./nebius.md)
-- [OpenAI API](./openai-api.md)
-- [xAI API](./xai.md)
-- [XGrammar](./xgrammar.md)
 
 ### Most Popular
 
@@ -45,7 +45,10 @@ _No star-tracked entries yet._
 ### Browse All
 
 - [Hugging Face Accelerate](./accelerate.md) — Thin PyTorch wrapper that runs an existing training loop on CPU, TPU, or single and multi-GPU with fp8, fp16 and bf16 mixed precision
+- [Agnes Harness Post-Training Workbench](./agnes-harness-posttrain.md) — Open-source Agnes Harness plugin for approved SFT, CPT, DPO, GRPO and SWE-RL training, evaluation, and hosted or local deployment
+- [AI21 Platform](./ai21-platform.md) — Post-training platform where AI21 researchers and customer engineers build evals, tune weights and harness, then hand off the recipe
 - [Anthropic API](./anthropic-api.md) — First-party Claude API with Messages, managed agents, tool use, MCP, structured outputs, and prompt caching
+- [Applied Compute Data Engine](./applied-compute-data-engine.md) — Early-access AC2 tool that uses isolated agent swarms to turn enterprise data and traces into graded RL training tasks and graders
 - [Axolotl](./axolotl.md) — Configuration-driven fine-tuning framework for many open-weight LLM families
 - [bitsandbytes](./bitsandbytes.md) — PyTorch library for 8-bit optimizers, LLM.int8(), and 4-bit QLoRA quantization for inference and training
 - [Cerebras Inference](./cerebras-inference.md) — Wafer-scale-engine inference API claiming the fastest open-model token rates available
@@ -57,6 +60,8 @@ _No star-tracked entries yet._
 - [DVC](./dvc.md) — Git-native version control for datasets and models — pointer files in Git, content in a cache, and a pipeline graph that reproduces only what changed
 - [FastEmbed](./fastembed.md) — A lightweight ONNX Runtime library for embedding and reranking without PyTorch
 - [Featherless AI](./featherless-ai.md) — Beta serverless GPU cloud serving open models with prepaid usage and a flat unlimited Chat plan
+- [Ferro Labs Model Catalog](./ferro-model-catalog.md) — Open-source, auditable catalog of LLM pricing, capabilities, lifecycle and provider metadata for gateways, cost tracking and governance
+- [frugl](./frugl.md) — MIT-licensed compiler and language that trains and runs small LLMs on laptops, planning memory before training and targeting C, CUDA and Metal
 - [Gemini API](./gemini-api.md) — Google AI Studio and Gemini Developer API for multimodal Gemini models, with free-tier access on selected models
 - [Groq](./groq.md) — Ultra-low-latency inference on custom LPU hardware, serving open models at hundreds of tokens per second
 - [Guidance](./guidance.md) — Microsoft guidance library for controlling and constraining language model generation
@@ -78,6 +83,7 @@ _No star-tracked entries yet._
 - [oneDNN](./onednn.md) — Open-source performance library offering highly optimized primitives for deep learning workloads, including convolutions, matrix multiplications, and attention…
 - [OpenAI API](./openai-api.md) — First-party API for OpenAI GPT models with Responses API tools, batch tiers, speech, image, and audio models
 - [OpenPipe ART](./openpipe-art.md) — Open-source Agent Reinforcement Trainer that fine-tunes multi-step LLM agents with RL (GRPO) using an LLM-judge reward instead of labeled steps
+- [OpenPond](./openpond.md) — Open-source local-first workspace and managed platform for post-training open models with SFT, RL, benchmarks and serving
 - [OpenRouter](./openrouter.md) — Unified API over 400+ models from all major providers with automatic fallbacks and pass-through pricing
 - [Oumi](./oumi-tool.md) — An open-source, configuration-driven platform to train (SFT, DPO, GRPO), evaluate (LLM-as-a-judge, benchmarks), and infer/deploy multimodal and agentic LLMs ac…
 - [Outlines](./outlines.md) — A library for constrained generation and structured outputs with LLMs
@@ -85,6 +91,8 @@ _No star-tracked entries yet._
 - [Prime Intellect](./prime-intellect.md) — Managed platform to post-train, deploy and improve models with RL, hosted evals and inference
 - [PyTorch Lightning](./pytorch-lightning.md) — The organize-don't-abstract PyTorch training framework — LightningModule structures your code while the Trainer owns distribution and checkpointing
 - [Qwen 3](./qwen-3.md) — Alibaba open-weight model family with multimodal and coding variants
+- [Rogue](./roguelm.md) — Open-source tool that edits MLP weights in open-weight LLMs to reduce refusals without fine-tuning or a single refusal vector
+- [Ruskin](./ruskin.md) — QLoRA trainer that streams 35B–397B mixture-of-experts models from GGUF on a 6–8 GB GPU using GPU, RAM, page cache and NVMe tiers
 - [SambaNova Cloud](./sambanova-cloud.md) — Hosted fast-inference API serving open models through a Chat Completions-style endpoint
 - [Sentence Transformers](./sentence-transformers.md) — The standard Python library for computing, training, and fine-tuning text embedding and reranker models
 - [Tinker](./tinker.md) — Managed fine-tuning and sampling API for open models from Thinking Machines with token-based pricing

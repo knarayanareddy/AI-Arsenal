@@ -27,6 +27,8 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
+- [PromptPro](./promptpro.md)
+- [unrefuse](./unrefuse.md)
 - [Augment Code](./augment-code.md)
 - [Bito](./bito.md)
 - [Code2Prompt](./code2prompt.md)
@@ -35,8 +37,6 @@ Before picking a tool in this phase, consider:
 - [Graphite](./graphite.md)
 - [Greptile](./greptile.md)
 - [Jules](./jules.md)
-- [Junie](./junie.md)
-- [Kimi Code](./kimi-code.md)
 
 ### Most Popular
 
@@ -109,6 +109,7 @@ _No star-tracked entries yet._
 - [PromptBranch](./promptbranch.md) — Local-first prompt library with version branches, multi-model runs, LLM-judge ratings, and a human-approved MCP server
 - [PromptKit](./promptkit.md) — Microsoft's MIT-licensed library of composable personas, protocols, formats, and task templates for engineering prompts
 - [PromptLayer](./promptlayer.md) — Prompt registry, evaluation and observability platform that shut down permanently on 2026-12-22; dashboard and API are offline
+- [PromptPro](./promptpro.md) — Apache-2.0 local prompt library for macOS and Linux with version history, browser extension, CLI, MCP server and A/B testing
 - [Prompty](./prompty.md) — Microsoft prompt asset format and SDKs for managing, debugging, and evaluating LLM prompts
 - [Qoder](./qoder.md) — Agentic coding platform with credit-based plans, repo wiki, cloud agents and bring-your-own-key free tier
 - [Qursor](./qursor.md) — Chrome extension that turns annotated UI elements into structured, code-aware context for AI coding agents
@@ -124,6 +125,7 @@ _No star-tracked entries yet._
 - [Tabby](./tabby-ml.md) — Self-hosted, open-source AI coding assistant: an on-prem alternative to GitHub Copilot with completions and chat
 - [TencentDB Agent Memory](./tencentdb-agent-memory.md) — Fully local agent memory hub combining symbolic short-term compression with a layered long-term store and shared skill, wiki and code-graph assets
 - [Trae](./trae.md) — AI IDE from ByteDance with agent mode, cloud tasks and dollar-usage quotas per plan
+- [unrefuse](./unrefuse.md) — Plugin for Pi, Claude Code and OpenCode that detects refusals and reruns the turn on another provider or model
 - [Vaani](./vaani.md) — Open-source macOS dictation app with a global hotkey, AI formatting and a choice of cloud or on-device transcription
 - [Vellum](./vellum.md) — Commercial platform to build LLM apps — prompt/workflow authoring, evaluation, versioning, and deployment via a visual builder plus SDK
 - [Warp](./warp.md) — Agentic terminal and software-factory platform with cloud sandboxes and usage-based agent hours

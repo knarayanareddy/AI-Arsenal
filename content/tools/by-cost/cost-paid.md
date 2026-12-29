@@ -69,6 +69,8 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 <!-- AUTO-GENERATED TOOL TABLE BELOW — do not edit -->
 | Tool | Phase | Jobs | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|---|
+| [AI21 Platform](../model-layer/ai21-platform.md) | model layer | fine-tuning, evaluation | paid | No | No | No | python | solid-choice |
+| [Applied Compute Data Engine](../model-layer/applied-compute-data-engine.md) | model layer | fine-tuning, data-labeling | paid | No | No | No | python | watching |
 | [Astra Autonomous Pentest](../evaluation-and-observability/astra-autonomous-pentest.md) | evaluation and observability | security-and-guardrails, evaluation | paid | No | No | No | python | watching |
 | [Augment Code](../dx-and-tooling/augment-code.md) | dx and tooling | prototyping | paid | No | No | No | polyglot | solid-choice |
 | [Basedash](../dx-and-tooling/basedash.md) | dx and tooling | structured-output | paid | No | Yes | No | typescript | watching |

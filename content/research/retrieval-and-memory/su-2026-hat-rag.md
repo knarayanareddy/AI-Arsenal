@@ -1,0 +1,83 @@
+---
+id: "su-2026-hat-rag"
+title: "HAT-RAG: A Hierarchical Agentic Retrieval-Augmented Generation Framework for Reliable Industrial Knowledge Question Answering"
+phase: "retrieval-and-memory"
+venue: "arxiv-preprint"
+year: 2026
+authors:
+  - "Su, H."
+  - "Fan, C."
+  - "Lee, J."
+arxiv_id: "2612.37492"
+arxiv_url: "https://arxiv.org/abs/2612.37492"
+pdf_url: "https://arxiv.org/pdf/2612.37492"
+code_url: null
+venue_url: null
+practical_applicability: "medium"
+reproduction_status: "no-code"
+result_status: "current"
+has_code: false
+tldr: "HAT-RAG coordinates four LLM agents to organize industrial documents, interpret queries, retrieve coarse-to-fine, and synthesize verified answers; it reports 96.00% and 87.65% accuracy on IndustrialQA and BioPrintQA without model training."
+key_contribution: "Proposes a hierarchical agentic RAG framework with four specialized LLM agents and an LLM-driven benchmark generation pipeline, reporting 96.00% and 87.65% accuracy on IndustrialQA and BioPrintQA with no additional training."
+superseded_by: null
+builds_on: []
+implemented_in: []
+corresponding_project_entry: null
+tags:
+  - rag
+  - agents
+  - retrieval
+  - evaluation
+  - new-arrival
+added_date: "2026-12-28"
+last_reviewed: "2026-12-28"
+added_by: repo-maintainer
+enrichment_status: draft
+enrichment_notes: "Fetched 2026-12-28: arXiv:2612.37492 abs page (HTTP 200); posted 2026-12-22. Abstract-level review; no code URL listed and no independent reproduction identified. Reported scores are author results on LLM-generated benchmarks with human refinement."
+---
+
+## Overview
+
+Industrial engineers often need answers from large collections of technical documents, where general-purpose LLMs lack proprietary knowledge and can hallucinate. HAT-RAG is a hierarchical, agentic RAG framework that turns unstructured document collections into a queryable knowledge base without additional model training. It coordinates four specialized LLM agents for document organization, query interpretation, coarse-to-fine retrieval and answer synthesis, then evaluates the system on two industrial benchmarks created with an LLM-driven pipeline and human-in-the-loop refinement.
+
+## Why it's in the Arsenal
+
+- It shows how to split industrial RAG into concrete agent roles when no fine-tuning budget exists for domain adaptation.
+- It reports results on two distinct industrial knowledge domains, IndustrialQA and BioPrintQA, instead of a single general web QA benchmark.
+- It pairs the framework with a benchmark-generation procedure, which is useful for teams that lack labelled questions for their own technical corpus.
+
+## Core Contribution
+
+HAT-RAG organizes unstructured industrial documents into a queryable knowledge base through four specialized LLM agents. One agent organizes documents, another interprets the query, a third retrieves relevant content using coarse-to-fine filtering, and a fourth synthesizes answers through iterative reasoning with cross-document evidence accumulation. The framework requires no additional model training or fine-tuning. To measure reliability, the paper develops an LLM-driven benchmark generation pipeline with human-in-the-loop refinement and evaluates HAT-RAG against existing RAG baselines on IndustrialQA and BioPrintQA.
+
+## Key Results
+
+- On IndustrialQA, HAT-RAG reported 96.00% accuracy and 97.06% precision (2026).
+- On BioPrintQA, the system reported 87.65% accuracy and 92.25% precision (2026).
+- The authors report that HAT-RAG outperformed existing RAG baselines on both benchmarks without additional model training or fine-tuning (2026).
+- The evaluation uses an LLM-driven benchmark generation pipeline with human-in-the-loop refinement rather than only pre-existing public test sets (2026).
+
+## Methodology
+
+The framework coordinates four LLM agents across document organization, query interpretation, coarse-to-fine retrieval, and answer synthesis. The synthesis agent performs iterative reasoning and accumulates evidence across documents before producing an answer. No model training or fine-tuning is required. For evaluation, the authors generate questions with an LLM pipeline and refine them with human reviewers, producing IndustrialQA and BioPrintQA. Results are compared with existing RAG baselines on accuracy and precision.
+
+## Practical Applicability
+
+If you are building a question-answering system over heterogeneous industrial documents and cannot fine-tune a model, consider a staged agent design: organize the corpus first, interpret the query explicitly, retrieve coarse-to-fine, then synthesize with cross-document evidence checks. If you lack evaluation data, combine an LLM-generated question pipeline with human review, but keep a separate held-out set for final claims. Measure precision as well as accuracy, because high accuracy on generated questions can still hide unsupported answers.
+
+## Limitations & Critiques
+
+Both reported benchmarks are generated by an LLM-driven pipeline with human refinement, so question style and difficulty may align with the framework's own retrieval and synthesis pattern; the abstract does not report an independently curated external test set. The arXiv record lists no code, prompt set or dataset release, and the baseline names, ablations and per-agent error analysis are absent from the abstract. No latency, token cost or human field evaluation is reported, which matters because four LLM agents add cost over a single retrieval call. The results come from two industrial domains, IndustrialQA and BioPrintQA, and no independent reproduction was identified as of 2026-12-28.
+
+## Reproductions & Follow-up Work
+
+The arXiv page provides no code repository and no third-party replication was identified by 2026-12-28. A replication should release the agent prompts, document-organization procedure and benchmark generation code, then test on an externally built industrial QA set. Reporting per-agent latency, token cost and error examples would show whether the four-agent hierarchy adds value beyond a stronger single-pass RAG baseline.
+
+## Relation to the Arsenal
+
+HAT-RAG connects to `momtaz-2026-mutation-testing-rag`, which tests RAG reliability by mutating pipeline stages, and to `switzer-2026-llm-wiki-vs-raw-documents`, which attributes failures across RAG stages. It also sits beside `noh-2026-graphrag-dual-index` as an alternative route to structured retrieval over technical documents, and its benchmark-generation idea links to evaluation-methods work in the Arsenal.
+
+## Resources
+
+- [Paper (PDF)](https://arxiv.org/pdf/2612.37492)
+- [arXiv](https://arxiv.org/abs/2612.37492) — record and abstract checked 2026-12-28

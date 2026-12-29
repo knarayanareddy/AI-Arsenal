@@ -28,6 +28,8 @@ A tip about batching, caching, or quantization at the serving/inference-engine l
 
 ### Recently Added
 
+- [Add Symbol Index Navigation to Coding Agents Before Text Search](./expose-a-symbol-index-to-coding-agents-before-text-search.md)
+- [Filter Agent Changes With a Judge Only When Replacements Are Cheap](./filter-agent-changes-with-a-judge-only-when-replacements-are-cheap.md)
 - [Test a Cheaper Model on Sampled Production Traces First](./backtest-a-cheaper-model-on-sampled-traces.md)
 - [Cache Deterministic Tool Results by Arguments and Tool Version](./cache-deterministic-tool-results-by-arguments.md)
 - [Cache Document Parsing Output by File Content Hash](./cache-document-parsing-output-by-file-hash.md)
@@ -36,8 +38,6 @@ A tip about batching, caching, or quantization at the serving/inference-engine l
 - [Deduplicate Retrieved Chunks Before Building the Final Prompt](./deduplicate-retrieved-chunks-before-building-prompt.md)
 - [Enforce Per-Tenant Spend Limits at the Model Gateway](./enforce-per-tenant-spend-limits-at-the-gateway.md)
 - [Order Prompt Sections Static First to Preserve Cache Prefixes](./order-prompt-sections-static-first-for-cache-reuse.md)
-- [Record Cached and Uncached Input Tokens as Separate Fields](./record-cached-and-uncached-input-tokens-separately.md)
-- [Summarize Older Conversation Turns With a Cheaper Model](./summarize-older-turns-with-a-cheaper-model.md)
 
 ### Most Popular
 
@@ -60,6 +60,8 @@ _No star-tracked entries yet._
 - [Deduplicate Retrieved Chunks Before Building the Final Prompt](./deduplicate-retrieved-chunks-before-building-prompt.md) — 
 - [Keep Only Relevant Conversation History, Not the Whole Transcript](./drop-unused-conversation-history.md) — 
 - [Enforce Per-Tenant Spend Limits at the Model Gateway](./enforce-per-tenant-spend-limits-at-the-gateway.md) — 
+- [Add Symbol Index Navigation to Coding Agents Before Text Search](./expose-a-symbol-index-to-coding-agents-before-text-search.md) — 
+- [Filter Agent Changes With a Judge Only When Replacements Are Cheap](./filter-agent-changes-with-a-judge-only-when-replacements-are-cheap.md) — 
 - [Measure Time-to-First-Token Separately From Total Generation Time](./measure-first-token-latency.md) — 
 - [Measure p50, p95, and p99 Task Profiles Before Sizing Agent Capacity](./measure-p50-p95-p99-task-profiles.md) — 
 - [Measure Queue Time Separately From Model Generation Time](./measure-queue-time-separately.md) — 

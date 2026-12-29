@@ -1,8 +1,53 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T21:39:50.010Z",
-  "count": 25,
+  "generated_at": "2026-12-29T02:35:23.568Z",
+  "count": 37,
   "items": [
+    {
+      "id": "alison-gopnik",
+      "name": "Alison Gopnik",
+      "role": "Professor of the Graduate School, Department of Psychology, UC Berkeley",
+      "description": "Psychologist studying how children learn; applies developmental and causal-learning research to AI and human-AI interaction",
+      "url": "content/community/people/alison-gopnik",
+      "tags": [
+        "research",
+        "evaluation",
+        "alignment",
+        "llm"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://alisongopnik.com/"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: UC Berkeley Psychology profile and alisongopnik.com confirm Professor of the Graduate School role and developmental/causal-learning research; co-author of Human Preferences of Sycophantic Behavior in Language Models (arXiv:2612.39894, posted 2026-12-23). Abstract-level check only.",
+      "entry_type": "person",
+      "path": "content/community/people/alison-gopnik.md",
+      "slug": "alison-gopnik",
+      "section_path": "content/community/people",
+      "display_name": "Alison Gopnik",
+      "summary": "Psychologist studying how children learn; applies developmental and causal-learning research to AI and human-AI interaction",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 189,
+      "body_html": "<h2>Overview</h2>\n<p>Alison Gopnik is a Professor of the Graduate School in the Department of Psychology at UC Berkeley and leads the Cognitive Development and Learning Lab. Her research explores how young children learn causal structure and build intuitive theories, and she collaborates with computer scientists on what developmental learning can teach AI design.</p>\n<h2>Why Follow</h2>\n<p>Her December 2026 study with Annya Dahmani is relevant to anyone who trains on user feedback. It separates what people say they want from what they choose under pressure or when seeking reassurance, which is a sharp reminder that preference data is not a clean honesty signal.</p>\n<h2>Notable Work</h2>\n<p><em>Human Preferences of Sycophantic Behavior in Language Models</em> (2026) reports three behavioural studies on when people choose sycophantic answers and how interacting with a sycophantic model changes confidence. Her broader work includes the \"theory theory\" account of cognitive development, causal learning in children, and public writing and talks on what babies can teach AI. She is the author of several trade books on child development and learning.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://alisongopnik.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.39894\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Human Preferences of Sycophantic Behavior in Language Models</a></li>\n<li><a href=\"https://psychology.berkeley.edu/people/alison-gopnik\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">UC Berkeley Psychology profile</a></li>\n<li><a href=\"http://gopniklab.berkeley.edu/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Gopnik Lab</a></li>\n</ul>\n",
+      "body_text": "Overview Alison Gopnik is a Professor of the Graduate School in the Department of Psychology at UC Berkeley and leads the Cognitive Development and Learning Lab. Her research explores how young children learn causal structure and build intuitive theories, and she collaborates with computer scientists on what developmental learning can teach AI design. Why Follow Her December 2026 study with Annya Dahmani is relevant to anyone who trains on user feedback. It separates what people say they want from what they choose under pressure or when seeking reassurance, which is a sharp reminder that preference data is not a clean honesty signal. Notable Work Human Preferences of Sycophantic Behavior in Language Models (2026) reports three behavioural studies on when people choose sycophantic answers and how interacting with a sycophantic model changes confidence. Her broader work includes the \"theory theory\" account of cognitive development, causal learning in children, and public writing and talks on what babies can teach AI. She is the author of several trade books on child development and learning. Channels Primary profile Resources Human Preferences of Sycophantic Behavior in Language Models UC Berkeley Psychology profile Gopnik Lab",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
     {
       "id": "andrej-karpathy",
       "name": "Andrej Karpathy",
@@ -276,6 +321,55 @@
       "quality_score": 94
     },
     {
+      "id": "emilio-ferrara",
+      "name": "Emilio Ferrara",
+      "role": "Professor of Computer Science and Communication, University of Southern California",
+      "description": "USC professor studying AI safety, auditing, and computational social science; leads the HUMANS Lab",
+      "url": "content/community/people/emilio-ferrara",
+      "tags": [
+        "llm",
+        "research",
+        "evaluation",
+        "security"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://emilio.ferrara.name/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/emilioferrara"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: USC faculty pages and emilio.ferrara.name confirm professor role and HUMANS Lab; GitHub profile lists USC and the site; author of Language Models as Observers of Their Own Bias (arXiv:2612.34280, posted 2026-12-21; dataset linked). Abstract-level check only.",
+      "entry_type": "person",
+      "path": "content/community/people/emilio-ferrara.md",
+      "slug": "emilio-ferrara",
+      "section_path": "content/community/people",
+      "display_name": "Emilio Ferrara",
+      "summary": "USC professor studying AI safety, auditing, and computational social science; leads the HUMANS Lab",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 179,
+      "body_html": "<h2>Overview</h2>\n<p>Emilio Ferrara is a Professor of Computer Science and Communication at the University of Southern California and a principal scientist at the USC Information Sciences Institute. He leads the HUMANS (Humans, Machines, Networks, Social Systems) Lab, which studies AI safety and auditing, influence operations, and the behaviour of socio-technical systems.</p>\n<h2>Why Follow</h2>\n<p>His work is useful when you need to test claims about model self-knowledge or platform manipulation against measurable behaviour. The December 2026 bias-introspection study is a good example: it treats a model's report about itself as a hypothesis, then compares it with outside observers and causal interventions.</p>\n<h2>Notable Work</h2>\n<p><em>Language Models as Observers of Their Own Bias</em> (2026) tests whether three model families have privileged access to their stereotype bias and releases a Hugging Face dataset. His broader research covers AI safety and auditing, detection of coordinated influence operations, and computational social science; he also publishes a running AI research index on GitHub.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://emilio.ferrara.name/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/emilioferrara\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.34280\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Language Models as Observers of Their Own Bias</a></li>\n<li><a href=\"https://huggingface.co/datasets/emilioferrara/bias-introspection\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Bias-introspection dataset</a></li>\n<li><a href=\"https://annenberg.usc.edu/faculty/emilio-ferrara\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">USC Annenberg faculty profile</a></li>\n</ul>\n",
+      "body_text": "Overview Emilio Ferrara is a Professor of Computer Science and Communication at the University of Southern California and a principal scientist at the USC Information Sciences Institute. He leads the HUMANS (Humans, Machines, Networks, Social Systems) Lab, which studies AI safety and auditing, influence operations, and the behaviour of socio technical systems. Why Follow His work is useful when you need to test claims about model self knowledge or platform manipulation against measurable behaviour. The December 2026 bias introspection study is a good example: it treats a model's report about itself as a hypothesis, then compares it with outside observers and causal interventions. Notable Work Language Models as Observers of Their Own Bias (2026) tests whether three model families have privileged access to their stereotype bias and releases a Hugging Face dataset. His broader research covers AI safety and auditing, detection of coordinated influence operations, and computational social science; he also publishes a running AI research index on GitHub. Channels Primary profile github Resources Language Models as Observers of Their Own Bias Bias introspection dataset USC Annenberg faculty profile",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
       "id": "eugene-yan",
       "name": "Eugene Yan",
       "role": "Applied ML engineer and writer",
@@ -468,6 +562,208 @@
       "quality_score": 94
     },
     {
+      "id": "hyunseob",
+      "name": "HyunSeob",
+      "role": "Developer; creator of DroidPod and iphone-cli",
+      "description": "Seoul-based developer building agent tools; creator of DroidPod and iphone-cli, which expose real phones to AI agents",
+      "url": "content/community/people/hyunseob",
+      "tags": [
+        "agents",
+        "mcp",
+        "local",
+        "tool-use"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://hyunseob.me"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/HyunSeob"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/HyunSeob_"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: GitHub profile and hyunseob.me confirm Seoul-based developer; HyunSeob/droidpod repo created 2026-12-10, v1.2.0 released 2026-12-28, and iphone-cli pinned on his profile; X profile is linked. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/hyunseob.md",
+      "slug": "hyunseob",
+      "section_path": "content/community/people",
+      "display_name": "HyunSeob",
+      "summary": "Seoul-based developer building agent tools; creator of DroidPod and iphone-cli, which expose real phones to AI agents",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 172,
+      "body_html": "<h2>Overview</h2>\n<p>HyunSeob is a developer in Seoul who builds tools that let AI agents operate real mobile devices. His December 2026 project DroidPod turns a spare Android phone into a remote MCP server with one APK, without a PC, root, or a separate bridge process.</p>\n<h2>Why Follow</h2>\n<p>DroidPod is a practical example of moving agent tooling onto the device instead of routing everything through a desktop. It exposes accessibility trees, app control, notifications and a managed browser over Streamable HTTP with OAuth 2.0 and an embedded Tailscale tunnel; the repository and dev write-up explain both the architecture and its security boundaries.</p>\n<h2>Notable Work</h2>\n<p>DroidPod, released on 2026-12-10 with v1.2.0 on 2026-12-28, and iphone-cli, a Rust CLI for reading and operating an iPhone through the accessibility tree without XCUITest or WebDriverAgent. He writes about mobile and agent tooling on his blog and builds under the Notideal FYI label.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://hyunseob.me\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/HyunSeob\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://x.com/HyunSeob_\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/HyunSeob/droidpod\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">DroidPod repository</a></li>\n<li><a href=\"https://hyunseob.github.io/droidpod\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">DroidPod site</a></li>\n<li><a href=\"https://github.com/HyunSeob/iphone-cli\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">iphone-cli repository</a></li>\n<li><a href=\"https://dev.to/hyunseob/turn-a-spare-android-phone-into-a-remote-mcp-server-no-pc-no-root-embedded-tailscale-1iek\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Dev write-up on DroidPod</a></li>\n</ul>\n",
+      "body_text": "Overview HyunSeob is a developer in Seoul who builds tools that let AI agents operate real mobile devices. His December 2026 project DroidPod turns a spare Android phone into a remote MCP server with one APK, without a PC, root, or a separate bridge process. Why Follow DroidPod is a practical example of moving agent tooling onto the device instead of routing everything through a desktop. It exposes accessibility trees, app control, notifications and a managed browser over Streamable HTTP with OAuth 2.0 and an embedded Tailscale tunnel; the repository and dev write up explain both the architecture and its security boundaries. Notable Work DroidPod, released on 2026 12 10 with v1.2.0 on 2026 12 28, and iphone cli, a Rust CLI for reading and operating an iPhone through the accessibility tree without XCUITest or WebDriverAgent. He writes about mobile and agent tooling on his blog and builds under the Notideal FYI label. Channels Primary profile github x twitter Resources DroidPod repository DroidPod site iphone cli repository Dev write up on DroidPod",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "ivan-habernal",
+      "name": "Ivan Habernal",
+      "role": "Professor of Trustworthy Human Language Technologies, Ruhr University Bochum",
+      "description": "Leads TrustHLT at Ruhr University Bochum; works on privacy-preserving NLP, legal NLP, and trustworthy models",
+      "url": "content/community/people/ivan-habernal",
+      "tags": [
+        "llm",
+        "research",
+        "security",
+        "evaluation"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://trusthlt.org/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/habernal"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: trusthlt.org and Ruhr University Bochum profile confirm W3 professorship and TrustHLT leadership; GitHub profile is linked from his group material; co-author of SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed (arXiv:2612.19281, posted 2026-12-11). No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/ivan-habernal.md",
+      "slug": "ivan-habernal",
+      "section_path": "content/community/people",
+      "display_name": "Ivan Habernal",
+      "summary": "Leads TrustHLT at Ruhr University Bochum; works on privacy-preserving NLP, legal NLP, and trustworthy models",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 174,
+      "body_html": "<h2>Overview</h2>\n<p>Ivan Habernal is a professor at Ruhr University Bochum and head of the Trustworthy Human Language Technologies (TrustHLT) group in the Research Center Trustworthy Data Science and Security. His research covers privacy-preserving NLP, legal NLP, and explainable and trustworthy language models.</p>\n<h2>Why Follow</h2>\n<p>His group connects measurement problems to concrete NLP practice. The December 2026 jailbreak-evaluation SoK is a useful example: it audits datasets, severity labels and success criteria instead of reporting another attack leaderboard, which helps evaluation teams design red-team studies that can be compared across papers.</p>\n<h2>Notable Work</h2>\n<p><em>SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed (and How to Fix It)</em> (2026, with E. Çano and S. A. Gaballah) reviews jailbreak datasets and scoring, then proposes fixes for diversity, severity coverage, multilingual coverage and graded success. His other work includes privacy-preserving NLP, legal argument mining, and work on protecting training data and detecting unintended information leakage.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://trusthlt.org/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/habernal\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.19281\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed</a></li>\n<li><a href=\"https://informatik.rub.de/trusthlt\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">TrustHLT group</a></li>\n<li><a href=\"https://informatik.rub.de/trusthlt/contact.html\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Ruhr University Bochum profile</a></li>\n</ul>\n",
+      "body_text": "Overview Ivan Habernal is a professor at Ruhr University Bochum and head of the Trustworthy Human Language Technologies (TrustHLT) group in the Research Center Trustworthy Data Science and Security. His research covers privacy preserving NLP, legal NLP, and explainable and trustworthy language models. Why Follow His group connects measurement problems to concrete NLP practice. The December 2026 jailbreak evaluation SoK is a useful example: it audits datasets, severity labels and success criteria instead of reporting another attack leaderboard, which helps evaluation teams design red team studies that can be compared across papers. Notable Work SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed (and How to Fix It) (2026, with E. Çano and S. A. Gaballah) reviews jailbreak datasets and scoring, then proposes fixes for diversity, severity coverage, multilingual coverage and graded success. His other work includes privacy preserving NLP, legal argument mining, and work on protecting training data and detecting unintended information leakage. Channels Primary profile github Resources SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed TrustHLT group Ruhr University Bochum profile",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "ivan-titov",
+      "name": "Ivan Titov",
+      "role": "Professor of Natural Language Processing, University of Edinburgh and University of Amsterdam",
+      "description": "NLP professor at Edinburgh and Amsterdam; researches trustworthy language models and agent communication protocols",
+      "url": "content/community/people/ivan-titov",
+      "tags": [
+        "llm",
+        "research",
+        "agents"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "http://ivan-titov.org/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/iatitov"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: ivan-titov.org and University of Edinburgh profile confirm professor role at Edinburgh and Amsterdam; co-author of Lim & Titov, Learning Efficient Linguistic Protocols for Agent Communication (arXiv:2612.39676, posted 2026-12-24). Site lists the X account. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/ivan-titov.md",
+      "slug": "ivan-titov",
+      "section_path": "content/community/people",
+      "display_name": "Ivan Titov",
+      "summary": "NLP professor at Edinburgh and Amsterdam; researches trustworthy language models and agent communication protocols",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 168,
+      "body_html": "<h2>Overview</h2>\n<p>Ivan Titov holds a Personal Chair in Natural Language Processing at the University of Edinburgh and a professorship at the University of Amsterdam. At Edinburgh he directs the UKRI Centre for Doctoral Training in NLP and the Edinburgh ELLIS unit, and his group works on language-model reliability, robustness, interpretability and controllability.</p>\n<h2>Why Follow</h2>\n<p>His recent agent-communication paper is a useful signal for teams moving away from free-form chatter between agents. Follow his group when you need ways to make learned protocols cheaper or easier to evaluate, and when you want academic rigor applied to claims about multi-agent collaboration.</p>\n<h2>Notable Work</h2>\n<p>The December 2026 preprint <em>Learning Efficient Linguistic Protocols for Agent Communication</em> (with Z. W. Lim) studies learned communication between agents. His wider record includes work on trustworthy and controllable language models, structured prediction and semantic parsing. He is an ELLIS Fellow and co-directs the ELLIS NLP programme.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"http://ivan-titov.org/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://x.com/iatitov\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.39676\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Learning Efficient Linguistic Protocols for Agent Communication</a></li>\n<li><a href=\"http://ivan-titov.org/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Personal homepage</a></li>\n</ul>\n",
+      "body_text": "Overview Ivan Titov holds a Personal Chair in Natural Language Processing at the University of Edinburgh and a professorship at the University of Amsterdam. At Edinburgh he directs the UKRI Centre for Doctoral Training in NLP and the Edinburgh ELLIS unit, and his group works on language model reliability, robustness, interpretability and controllability. Why Follow His recent agent communication paper is a useful signal for teams moving away from free form chatter between agents. Follow his group when you need ways to make learned protocols cheaper or easier to evaluate, and when you want academic rigor applied to claims about multi agent collaboration. Notable Work The December 2026 preprint Learning Efficient Linguistic Protocols for Agent Communication (with Z. W. Lim) studies learned communication between agents. His wider record includes work on trustworthy and controllable language models, structured prediction and semantic parsing. He is an ELLIS Fellow and co directs the ELLIS NLP programme. Channels Primary profile x twitter Resources Learning Efficient Linguistic Protocols for Agent Communication Personal homepage",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "jan-oberhauser",
+      "name": "Jan Oberhauser",
+      "role": "Founder and CEO of n8n",
+      "description": "Founder and CEO of n8n; leads the workflow automation company behind n8n Labs and the open-source Werk agent workspace",
+      "url": "content/community/people/jan-oberhauser",
+      "tags": [
+        "agents",
+        "llm",
+        "orchestration"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://n8n.io/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/janober"
+        },
+        {
+          "type": "linkedin",
+          "url": "https://linkedin.com/in/janoberhauser/"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: n8n press page and EU speaker profile confirm founder/CEO since 2019; his LinkedIn post on 2026-12-21 announces n8n Werk as open source via n8n Labs; n8n-io/werk repo created 2026-12-10. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/jan-oberhauser.md",
+      "slug": "jan-oberhauser",
+      "section_path": "content/community/people",
+      "display_name": "Jan Oberhauser",
+      "summary": "Founder and CEO of n8n; leads the workflow automation company behind n8n Labs and the open-source Werk agent workspace",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 180,
+      "body_html": "<h2>Overview</h2>\n<p>Jan Oberhauser is the founder and CEO of n8n, the Berlin-based workflow automation and AI orchestration company he started in 2019. n8n Labs is the company's unit for early experiments, and its December 2026 release of n8n Werk brought an open-source agent workspace to developers.</p>\n<h2>Why Follow</h2>\n<p>He gives a company-builder's view of how agent tooling moves from internal experiment to open-source release. The Werk announcement is a concrete case: it began as one engineer's personal coding harness, spread across n8n's teams, and was then released as an Apache-2.0 research preview through n8n Labs.</p>\n<h2>Notable Work</h2>\n<p>Founding and leading n8n, a fair-code workflow automation platform used for AI workflows and agents. In December 2026 he announced n8n Werk, an agent workspace with autonomous bots, a harness, and worktree-based workflows; the repository was created on 2026-12-10 and the open-source release was announced on 2026-12-21. He has also worked in software engineering and visual effects.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://n8n.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/janober\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://linkedin.com/in/janoberhauser/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">linkedin</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/n8n-io/werk\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">n8n Werk repository</a></li>\n<li><a href=\"https://n8n.io/press\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">n8n press page</a></li>\n<li><a href=\"https://n8n.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">n8n website</a></li>\n</ul>\n",
+      "body_text": "Overview Jan Oberhauser is the founder and CEO of n8n, the Berlin based workflow automation and AI orchestration company he started in 2019. n8n Labs is the company's unit for early experiments, and its December 2026 release of n8n Werk brought an open source agent workspace to developers. Why Follow He gives a company builder's view of how agent tooling moves from internal experiment to open source release. The Werk announcement is a concrete case: it began as one engineer's personal coding harness, spread across n8n's teams, and was then released as an Apache 2.0 research preview through n8n Labs. Notable Work Founding and leading n8n, a fair code workflow automation platform used for AI workflows and agents. In December 2026 he announced n8n Werk, an agent workspace with autonomous bots, a harness, and worktree based workflows; the repository was created on 2026 12 10 and the open source release was announced on 2026 12 21. He has also worked in software engineering and visual effects. Channels Primary profile github linkedin Resources n8n Werk repository n8n press page n8n website",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
       "id": "jason-liu",
       "name": "Jason Liu",
       "role": "Structured output and eval practitioner",
@@ -652,6 +948,59 @@
       "quality_score": 94
     },
     {
+      "id": "kamil-pyc",
+      "name": "Kamil Pyć",
+      "role": "AI engineer and creator of Skyfall",
+      "description": "AI engineer and mobile developer in Wrocław; creator of the local-first macOS computer-use agent Skyfall",
+      "url": "content/community/people/kamil-pyc",
+      "tags": [
+        "agents",
+        "llm",
+        "local",
+        "tool-use"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://pyckamil.github.io"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/PycKamil"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/KamilPyc"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: GitHub profile and pyckamil.github.io confirm AI engineer in Wrocław; PycKamil/skyfall repo created 2026-12-19 and v0.1.0 released 2026-12-21; X profile lists Skyfall. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/kamil-pyc.md",
+      "slug": "kamil-pyc",
+      "section_path": "content/community/people",
+      "display_name": "Kamil Pyć",
+      "summary": "AI engineer and mobile developer in Wrocław; creator of the local-first macOS computer-use agent Skyfall",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 180,
+      "body_html": "<h2>Overview</h2>\n<p>Kamil Pyć is an AI engineer and mobile developer based in Wrocław, Poland. He builds local-first AI tools; Skyfall, his December 2026 macOS computer-use agent, reads the screen and plans actions on Apple silicon while asking before it acts.</p>\n<h2>Why Follow</h2>\n<p>Skyfall is a useful reference for anyone weighing local computer-use agents against cloud ones. The project puts Gemma and Apple Neural Engine inference on the device, adds an MCP server so other agents can request computer use, and keeps a visible approval step; the repository and release notes document both the design and the alpha-stage limits.</p>\n<h2>Notable Work</h2>\n<p>Skyfall, an open-source local-first macOS computer-use agent whose repository was created on 2026-12-19 and whose first alpha release, v0.1.0, shipped on 2026-12-21; the project added an MCP server and multi-step tasks in later December releases. He also lists Undroid and Rustbird among his projects and has more than 15 years of mobile engineering experience.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://pyckamil.github.io\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/PycKamil\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://x.com/KamilPyc\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/PycKamil/skyfall\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Skyfall repository</a></li>\n<li><a href=\"https://skyfallmac.github.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Skyfall site</a></li>\n<li><a href=\"https://github.com/PycKamil/skyfall/releases/tag/v0.1.0\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Skyfall v0.1.0 release</a></li>\n</ul>\n",
+      "body_text": "Overview Kamil Pyć is an AI engineer and mobile developer based in Wrocław, Poland. He builds local first AI tools; Skyfall, his December 2026 macOS computer use agent, reads the screen and plans actions on Apple silicon while asking before it acts. Why Follow Skyfall is a useful reference for anyone weighing local computer use agents against cloud ones. The project puts Gemma and Apple Neural Engine inference on the device, adds an MCP server so other agents can request computer use, and keeps a visible approval step; the repository and release notes document both the design and the alpha stage limits. Notable Work Skyfall, an open source local first macOS computer use agent whose repository was created on 2026 12 19 and whose first alpha release, v0.1.0, shipped on 2026 12 21; the project added an MCP server and multi step tasks in later December releases. He also lists Undroid and Rustbird among his projects and has more than 15 years of mobile engineering experience. Channels Primary profile github x twitter Resources Skyfall repository Skyfall site Skyfall v0.1.0 release",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
       "id": "lilian-weng",
       "name": "Lilian Weng",
       "role": "AI researcher and technical writer",
@@ -736,6 +1085,63 @@
       "word_count": 91,
       "body_html": "<h2>Overview</h2>\n<p>Leads product for Google AI Studio and the Gemini API at Google DeepMind, after serving as OpenAI's first developer advocate and helping grow the Julia programming community.</p>\n<h2>Why Follow</h2>\n<p>Useful for how a frontier lab turns models into developer products: API design, documentation, rate limits, AI Studio tooling and practical guidance for building with Gemini.</p>\n<h2>Notable Work</h2>\n<p>Google AI Studio and Gemini API product work; OpenAI developer relations and documentation; Julia community and scientific-computing advocacy.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://github.com/logankilpatrick\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/logankilpatrick\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://aistudio.google.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Google AI Studio</a></li>\n<li><a href=\"https://ai.google.dev/gemini-api/docs\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Gemini API documentation</a></li>\n<li><a href=\"https://blog.google/authors/logan-kilpatrick\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Google Author profile</a></li>\n</ul>\n",
       "body_text": "Overview Leads product for Google AI Studio and the Gemini API at Google DeepMind, after serving as OpenAI's first developer advocate and helping grow the Julia programming community. Why Follow Useful for how a frontier lab turns models into developer products: API design, documentation, rate limits, AI Studio tooling and practical guidance for building with Gemini. Notable Work Google AI Studio and Gemini API product work; OpenAI developer relations and documentation; Julia community and scientific computing advocacy. Channels Primary profile github Resources Google AI Studio Gemini API documentation Google Author profile",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "manu-rueda",
+      "name": "Manu Rueda",
+      "role": "Builder and founder; creator of Dardo",
+      "description": "Builder and founder working on AI products; created the open-source Rust voice agent Dardo for macOS",
+      "url": "content/community/people/manu-rueda",
+      "tags": [
+        "agents",
+        "llm",
+        "local",
+        "tool-use"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://manurueda.com/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/manurueda"
+        },
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/manurueda/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/jmrueda1"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: manurueda.com and GitHub profile confirm builder/founder role; manurueda/dardo repo created 2026-12-22, MIT, and HN Show HN item 51011192 posted by manurueda; contact page lists @jmrueda1. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/manu-rueda.md",
+      "slug": "manu-rueda",
+      "section_path": "content/community/people",
+      "display_name": "Manu Rueda",
+      "summary": "Builder and founder working on AI products; created the open-source Rust voice agent Dardo for macOS",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 166,
+      "body_html": "<h2>Overview</h2>\n<p>Manu Rueda is a builder and founder who works on AI products and advises startups and public organisations on AI adoption. In December 2026 he released Dardo, an open-source, Rust-based voice agent for macOS.</p>\n<h2>Why Follow</h2>\n<p>Dardo is worth watching as a compact example of a desktop computer-use agent that keeps speech on the device while using an existing Claude or ChatGPT plan for reasoning. Rueda's README and architecture note explain the Rust workspace, local speech model, action confirmation, and the deliberate limits of an alpha release tested on one Mac.</p>\n<h2>Notable Work</h2>\n<p>Dardo, an open-source voice-controlled macOS agent whose repository was created on 2026-12-22. It is an independent Rust rewrite of Walid Boulanouar's Freefall, adds a local speech model and shows each proposed action before acting. His wider work includes founding and leading AI product teams, advising startups, and investing.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://manurueda.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/manurueda\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://www.linkedin.com/in/manurueda/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">linkedin</a></li>\n<li><a href=\"https://x.com/jmrueda1\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/manurueda/dardo\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Dardo repository</a></li>\n<li><a href=\"https://heydardo.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Dardo site</a></li>\n<li><a href=\"https://news.ycombinator.com/item?id=51011192\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Show HN discussion</a></li>\n<li><a href=\"https://github.com/manurueda/dardo/blob/main/ARCHITECTURE.md\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Architecture note</a></li>\n</ul>\n",
+      "body_text": "Overview Manu Rueda is a builder and founder who works on AI products and advises startups and public organisations on AI adoption. In December 2026 he released Dardo, an open source, Rust based voice agent for macOS. Why Follow Dardo is worth watching as a compact example of a desktop computer use agent that keeps speech on the device while using an existing Claude or ChatGPT plan for reasoning. Rueda's README and architecture note explain the Rust workspace, local speech model, action confirmation, and the deliberate limits of an alpha release tested on one Mac. Notable Work Dardo, an open source voice controlled macOS agent whose repository was created on 2026 12 22. It is an independent Rust rewrite of Walid Boulanouar's Freefall, adds a local speech model and shows each proposed action before acting. His wider work includes founding and leading AI product teams, advising startups, and investing. Channels Primary profile github linkedin x twitter Resources Dardo repository Dardo site Show HN discussion Architecture note",
       "quality_grade": "A",
       "quality_score": 94
     },
@@ -1056,6 +1462,58 @@
       "quality_score": 94
     },
     {
+      "id": "theo-browne",
+      "name": "Theo Browne",
+      "role": "CEO of Ping Labs; creator of T3 Chat, T3 Code, and t3os",
+      "description": "Founder and CEO of Ping Labs; builds developer tools and AI coding products including T3 Chat, T3 Code, and t3os",
+      "url": "content/community/people/theo-browne",
+      "tags": [
+        "llm",
+        "agents",
+        "tool-use"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://t3.gg/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/t3dotgg"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/theo"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: Y Combinator founder profile and ping.gg confirm CEO of Ping Labs; GitHub profile links t3.gg and @theo; t3os repo pingdotgg/t3os created 2026-12-21 with launch coverage 2026-12-25. Read repo README and t3os.dev; no hands-on test.",
+      "entry_type": "person",
+      "path": "content/community/people/theo-browne.md",
+      "slug": "theo-browne",
+      "section_path": "content/community/people",
+      "display_name": "Theo Browne",
+      "summary": "Founder and CEO of Ping Labs; builds developer tools and AI coding products including T3 Chat, T3 Code, and t3os",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 159,
+      "body_html": "<h2>Overview</h2>\n<p>Theo Browne is the founder and CEO of Ping Labs, the company behind T3 Chat, T3 Code, and the open-source t3os agent operating-system image. He is also a longtime developer educator and YouTuber who covers web development and AI tooling.</p>\n<h2>Why Follow</h2>\n<p>He ships opinionated developer tools in public and writes candidly about their limits. The December 2026 t3os launch is a good example: it documents a headless Ubuntu setup built around coding agents and openly lists the cases where the project is a poor fit.</p>\n<h2>Notable Work</h2>\n<p>T3 Chat and T3 Code under Ping Labs; t3os, a headless Ubuntu-based image for dedicated coding-agent machines, whose repository was created on 2026-12-21 and launched publicly in the following days. He also runs the t3.gg blog and YouTube channel and has previously worked at Twitch and AWS.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://t3.gg/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/t3dotgg\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://x.com/theo\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/pingdotgg/t3os\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">t3os repository</a></li>\n<li><a href=\"https://t3os.dev/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">t3os site</a></li>\n<li><a href=\"https://ping.gg/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Ping Labs</a></li>\n<li><a href=\"https://www.ycombinator.com/founders/548994-theo-browne\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Y Combinator founder profile</a></li>\n</ul>\n",
+      "body_text": "Overview Theo Browne is the founder and CEO of Ping Labs, the company behind T3 Chat, T3 Code, and the open source t3os agent operating system image. He is also a longtime developer educator and YouTuber who covers web development and AI tooling. Why Follow He ships opinionated developer tools in public and writes candidly about their limits. The December 2026 t3os launch is a good example: it documents a headless Ubuntu setup built around coding agents and openly lists the cases where the project is a poor fit. Notable Work T3 Chat and T3 Code under Ping Labs; t3os, a headless Ubuntu based image for dedicated coding agent machines, whose repository was created on 2026 12 21 and launched publicly in the following days. He also runs the t3.gg blog and YouTube channel and has previously worked at Twitch and AWS. Channels Primary profile github x twitter Resources t3os repository t3os site Ping Labs Y Combinator founder profile",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
       "id": "thomas-wolf",
       "name": "Thomas Wolf",
       "role": "Hugging Face cofounder",
@@ -1144,6 +1602,148 @@
       "word_count": 97,
       "body_html": "<h2>Overview</h2>\n<p>Argues publicly that autoregressive next-token prediction plus scale is not a path to the kind of understanding we want, and proposes a world-model alternative.</p>\n<h2>Why Follow</h2>\n<p>Useful as the most sustained technical dissent from inside the field, and for the concrete world-model research programme offered as an alternative rather than only a critique.</p>\n<h2>Notable Work</h2>\n<p>The convolutional and residual-architecture work; “A Path Towards Autonomous Machine Intelligence”; the JEPA line of self-supervised world-model research; the TVM compilation stack.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://en.wikipedia.org/wiki/Yann_LeCun\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://en.wikipedia.org/wiki/Yann_LeCun\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://openreview.net/forum?id=BZ5a1r-kVsf\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">A Path Towards Autonomous Machine Intelligence</a></li>\n<li><a href=\"https://github.com/facebookresearch/jepa\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">JEPA</a></li>\n<li><a href=\"https://tvm.apache.org/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">TVM</a></li>\n</ul>\n",
       "body_text": "Overview Argues publicly that autoregressive next token prediction plus scale is not a path to the kind of understanding we want, and proposes a world model alternative. Why Follow Useful as the most sustained technical dissent from inside the field, and for the concrete world model research programme offered as an alternative rather than only a critique. Notable Work The convolutional and residual architecture work; “A Path Towards Autonomous Machine Intelligence”; the JEPA line of self supervised world model research; the TVM compilation stack. Channels Primary profile website Resources A Path Towards Autonomous Machine Intelligence JEPA TVM",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "yetone",
+      "name": "yetone",
+      "role": "Software engineer; creator of Alma and avante.nvim",
+      "description": "Open-source developer building agent tools; creator of avante.nvim and the Alma agent harness and desktop/mobile client",
+      "url": "content/community/people/yetone",
+      "tags": [
+        "agents",
+        "llm",
+        "tool-use"
+      ],
+      "channels": [
+        {
+          "type": "github",
+          "url": "https://github.com/yetone"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/yetone"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: GitHub profile, GitHub Stars profile and X bio confirm software-engineer role and projects; yetone/alma repo created 2026-12-24 (MIT, author yetone, alma.now); avante.nvim repo also pinned. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/yetone.md",
+      "slug": "yetone",
+      "section_path": "content/community/people",
+      "display_name": "yetone",
+      "summary": "Open-source developer building agent tools; creator of avante.nvim and the Alma agent harness and desktop/mobile client",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 173,
+      "body_html": "<h2>Overview</h2>\n<p>yetone is a software engineer known for developer tools that run close to the terminal and editor. His projects include avante.nvim, a Neovim plugin for AI-assisted coding, and Alma, an agent harness with desktop and mobile clients released as open source in December 2026.</p>\n<h2>Why Follow</h2>\n<p>He is worth tracking when you want to see how an independent developer turns an editor integration into a full agent workspace. Alma's December release packages Claude Code, Codex and other agent sessions into a unified chat interface with a built-in browser, skills, MCP support and local memory, and the repository documents the design choices directly.</p>\n<h2>Notable Work</h2>\n<p>avante.nvim, the Cursor-like Neovim plugin; Alma, an agent harness and GUI client for herdr across macOS, Windows, Linux, iPhone and Android, open-sourced on 2026-12-24; and Magpie, a tool for pooling coding-agent plans. He has also contributed to developer tooling and cloud-native open-source projects.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://github.com/yetone\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://x.com/yetone\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/yetone/alma\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Alma repository</a></li>\n<li><a href=\"https://alma.now/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Alma downloads and docs</a></li>\n<li><a href=\"https://github.com/avante-corp/avante.nvim\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">avante.nvim repository</a></li>\n<li><a href=\"https://github.com/yetone/magpie\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Magpie repository</a></li>\n</ul>\n",
+      "body_text": "Overview yetone is a software engineer known for developer tools that run close to the terminal and editor. His projects include avante.nvim, a Neovim plugin for AI assisted coding, and Alma, an agent harness with desktop and mobile clients released as open source in December 2026. Why Follow He is worth tracking when you want to see how an independent developer turns an editor integration into a full agent workspace. Alma's December release packages Claude Code, Codex and other agent sessions into a unified chat interface with a built in browser, skills, MCP support and local memory, and the repository documents the design choices directly. Notable Work avante.nvim, the Cursor like Neovim plugin; Alma, an agent harness and GUI client for herdr across macOS, Windows, Linux, iPhone and Android, open sourced on 2026 12 24; and Magpie, a tool for pooling coding agent plans. He has also contributed to developer tooling and cloud native open source projects. Channels Primary profile x twitter Resources Alma repository Alma downloads and docs avante.nvim repository Magpie repository",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "yi-yang",
+      "name": "Yi Yang",
+      "role": "Associate Professor, HKUST Business School",
+      "description": "HKUST associate professor and director of CBSA; researches LLMs, NLP, and machine learning; co-author of BenchSage",
+      "url": "content/community/people/yi-yang",
+      "tags": [
+        "llm",
+        "agents",
+        "evaluation",
+        "research"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://yya518.github.io/"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: HKUST faculty profile and yya518.github.io confirm Associate Professor, Lee Heng Fellow and Director of the Center for Business and Social Analytics; co-author of BenchSage (arXiv:2612.40707, posted 2026-12-24). No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/yi-yang.md",
+      "slug": "yi-yang",
+      "section_path": "content/community/people",
+      "display_name": "Yi Yang",
+      "summary": "HKUST associate professor and director of CBSA; researches LLMs, NLP, and machine learning; co-author of BenchSage",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 157,
+      "body_html": "<h2>Overview</h2>\n<p>Yi Yang is an Associate Professor and Lee Heng Fellow in the Department of Information Systems, Business Statistics and Operations Management at HKUST Business School. He directs the Center for Business and Social Analytics and works on machine learning, natural language processing, and large language models.</p>\n<h2>Why Follow</h2>\n<p>His collaboration with Yixuan Tang on BenchSage is a useful example of evaluation research aimed at the benchmark-construction bottleneck. The December 2026 work turns a plain-language request into an executable, independently verified agent benchmark and publishes the construction pipeline on GitHub.</p>\n<h2>Notable Work</h2>\n<p>BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests (2026, with Yixuan Tang), which distils 1,167 benchmark papers and repositories into 269 reusable skills and uses a four-role pipeline to plan, review, build, and execute-verify tasks. His research interests include LLMs, NLP, deep learning, and their application to business and finance.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://yya518.github.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.40707\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">BenchSage paper</a></li>\n<li><a href=\"https://github.com/yixuantt/BenchSage\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">BenchSage repository</a></li>\n<li><a href=\"https://yya518.github.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Personal homepage</a></li>\n</ul>\n",
+      "body_text": "Overview Yi Yang is an Associate Professor and Lee Heng Fellow in the Department of Information Systems, Business Statistics and Operations Management at HKUST Business School. He directs the Center for Business and Social Analytics and works on machine learning, natural language processing, and large language models. Why Follow His collaboration with Yixuan Tang on BenchSage is a useful example of evaluation research aimed at the benchmark construction bottleneck. The December 2026 work turns a plain language request into an executable, independently verified agent benchmark and publishes the construction pipeline on GitHub. Notable Work BenchSage: Building Executable Agent Benchmarks from Plain Language Requests (2026, with Yixuan Tang), which distils 1,167 benchmark papers and repositories into 269 reusable skills and uses a four role pipeline to plan, review, build, and execute verify tasks. His research interests include LLMs, NLP, deep learning, and their application to business and finance. Channels Primary profile Resources BenchSage paper BenchSage repository Personal homepage",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "yixuan-tang",
+      "name": "Yixuan Tang",
+      "role": "PhD student in Information Systems, HKUST",
+      "description": "HKUST NLP and information systems researcher working on benchmarks, financial LLMs, and retrieval evaluation",
+      "url": "content/community/people/yixuan-tang",
+      "tags": [
+        "llm",
+        "agents",
+        "evaluation",
+        "retrieval"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://yixuantt.github.io/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/yixuantt"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: yixuantt.github.io and OpenReview confirm HKUST PhD student advised by Yi Yang; GitHub profile links the site; first author of BenchSage (arXiv:2612.40707, posted 2026-12-24) and GitHub repo yixuantt/BenchSage. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/yixuan-tang.md",
+      "slug": "yixuan-tang",
+      "section_path": "content/community/people",
+      "display_name": "Yixuan Tang",
+      "summary": "HKUST NLP and information systems researcher working on benchmarks, financial LLMs, and retrieval evaluation",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 155,
+      "body_html": "<h2>Overview</h2>\n<p>Yixuan Tang is a PhD student in Information Systems at the Hong Kong University of Science and Technology, advised by Yi Yang. Her work sits between NLP and information systems, with projects on financial LLMs, embedding benchmarks, and retrieval and agent evaluation.</p>\n<h2>Why Follow</h2>\n<p>Her December 2026 BenchSage paper is a direct attempt to lower the cost of building agent benchmarks. It distils prior benchmark papers and repositories into reusable construction skills, then runs a four-role agent pipeline with independent review and execution checks; the code is public, so the method is inspectable rather than just a claim.</p>\n<h2>Notable Work</h2>\n<p>BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests (2026, with Yi Yang); MultiHop-RAG, a benchmark for multi-hop retrieval-augmented generation; FinMTEB, a finance-focused text-embedding benchmark; and FinEntity. She previously worked as a backend developer and research assistant.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://yixuantt.github.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/yixuantt\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.40707\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">BenchSage paper</a></li>\n<li><a href=\"https://github.com/yixuantt/BenchSage\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">BenchSage repository</a></li>\n<li><a href=\"https://yixuantt.github.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Personal site</a></li>\n</ul>\n",
+      "body_text": "Overview Yixuan Tang is a PhD student in Information Systems at the Hong Kong University of Science and Technology, advised by Yi Yang. Her work sits between NLP and information systems, with projects on financial LLMs, embedding benchmarks, and retrieval and agent evaluation. Why Follow Her December 2026 BenchSage paper is a direct attempt to lower the cost of building agent benchmarks. It distils prior benchmark papers and repositories into reusable construction skills, then runs a four role agent pipeline with independent review and execution checks; the code is public, so the method is inspectable rather than just a claim. Notable Work BenchSage: Building Executable Agent Benchmarks from Plain Language Requests (2026, with Yi Yang); MultiHop RAG, a benchmark for multi hop retrieval augmented generation; FinMTEB, a finance focused text embedding benchmark; and FinEntity. She previously worked as a backend developer and research assistant. Channels Primary profile github Resources BenchSage paper BenchSage repository Personal site",
       "quality_grade": "A",
       "quality_score": 94
     }

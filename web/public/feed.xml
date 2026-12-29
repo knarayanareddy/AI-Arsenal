@@ -5,98 +5,98 @@
     <link>https://knarayanareddy.github.io/AI-Arsenal</link>
     <description>Curated AI tools, projects, papers and architectures — new entries, digests and weekly trends.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 21:40:09 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 02:35:43 GMT</lastBuildDate>
     <atom:link href="https://knarayanareddy.github.io/AI-Arsenal/feed.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>Optimizing Agentic Workflows using Meta-tools</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/abuzakuk-2026-agent-workflow-meta-tools/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/abuzakuk-2026-agent-workflow-meta-tools/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Agent Workflow Optimization mines recurring tool-call sequences from traces and compiles them into deterministic composite meta-tools, cutting LLM calls by up to 11.9% and raising task success by up to 4.2 percentage points in the reported tests.</description>
-    </item>
-    <item>
-      <title>HLA: Hadamard Linear Attention</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/ackermann-2026-hadamard-linear-attention/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/ackermann-2026-hadamard-linear-attention/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Moves the nonlinearity of linear attention after query-key similarity, giving a higher-degree rational approximation to softmax without tensor reshaping; tested on a large video diffusion transformer.</description>
-    </item>
-    <item>
-      <title>Atlas: Multi-Scale Attention Improves Long Context Image Modeling</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/agrawal-2025-atlas/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/agrawal-2025-atlas/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Atlas uses multi-scale attention with O(log N) image scales and bidirectional cross-scale communication; at 1024px on high-res ImageNet-100 it reaches 91.04% while running 4.3x faster than ConvNeXt-B.</description>
-    </item>
-    <item>
-      <title>Agent-ToM: Learning to Monitor Autonomous LLM Agents via Theory-of-Mind Reasoning</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/ahmed-2026-agent-tom/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/ahmed-2026-agent-tom/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Agent-ToM monitors autonomous agents by inferring beliefs, intent hypotheses and deviations from task-consistent behaviour, using a two-call Reason-Verify-Refine pipeline and a persistent guardrail memory.</description>
-    </item>
-    <item>
-      <title>RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/an-2026-repeatmem/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/an-2026-repeatmem/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>RepeatMem precomputes query-independent key-to-session access paths for agent memory, then compiles each query into a Boolean selection program to improve scope-complete retrieval without full-scan cost.</description>
-    </item>
-    <item>
-      <title>Benchmarking the Benchmarks: A Validity Audit of Tool-Calling Evaluation</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/bhat-2026-tool-calling-validity-audit/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/bhat-2026-tool-calling-validity-audit/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>An audit of 496 tasks from BFCL v4, tau2-Bench, LiveMCPBench and MCP-Atlas finds 18.5% evaluator-human disagreement; repeated LiveMCPBench runs span 57.9% to 76.8% for the same setup.</description>
-    </item>
-    <item>
-      <title>Parameters vs. Context: Fine-Grained Control of Knowledge Reliance in Language Models</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/bi-2026-parameters-vs-context/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/bi-2026-parameters-vs-context/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>CK-PLUG uses entropy shifts after context insertion to detect knowledge conflicts and one tuning parameter to control whether a model relies on parametric memory or retrieved context.</description>
-    </item>
-    <item>
-      <title>R-KV: Redundancy-aware KV Cache Compression for Reasoning Models</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/cai-2025-r-kv/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/cai-2025-r-kv/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>R-KV targets redundant tokens in chain-of-thought KV caches: keeping 10% of the cache preserves nearly 100% of reasoning performance, and 16% even reaches 105% in the reported runs.</description>
-    </item>
-    <item>
-      <title>Scaling Law for Quantization-Aware Training</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2025-qat-scaling-law/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2025-qat-scaling-law/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Fits quantization error across 268 QAT runs as a function of model size, training tokens, and group size, finding FC2 activation outliers are the main W4A4 bottleneck and weight error grows with more training data.</description>
-    </item>
-    <item>
-      <title>Benchmarking LLM-as-a-Judge for Long-Form Output Evaluation</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-longjudgebench/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-longjudgebench/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>LongJudgeBench evaluates LLM judges on long-form outputs across real-world scenarios and protocols; judges remain unstable across scenarios, and rubrics or references help but are not always sufficient.</description>
-    </item>
-    <item>
-      <title>REDAgentBench: Executable Red Teaming and Faithful Measurement of LLM Agent Systems</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-redagentbench/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-redagentbench/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>REDAgentBench runs executable red-team attacks against tool-using agents in service sandboxes and checks receipts and final state; across six models and three harnesses macro-average attack success was 65.69%.</description>
-    </item>
-    <item>
-      <title>SCOUT: Synergizing Reasoning and Tool-Use for Computer-Use Safety</title>
-      <link>https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-scout/</link>
-      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-scout/</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
-      <description>SCOUT is a two-stage computer-use safety verifier that generates task-specific rubrics, then probes the post-execution environment; it reaches 75.4 unsafe F1 on AutoElicit-Bench and cuts unsafe executions from 30.2% to 17.2%.</description>
-    </item>
     <item>
       <title>AI Arsenal Digest — 2026-12</title>
       <link>https://knarayanareddy.github.io/AI-Arsenal/digests/2026-12/</link>
       <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/digests/2026-12/</guid>
-      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
-      <description>2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 2121 done / 30 queued (30 generated hub/digest pages lack an enrichment field). Catalogue total 2151 entries.</description>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>2026-12 digest: 944 new entries (281 papers, 222 projects, 207 tools, 190 tips, 18 architectures, 14 guides, 12 people), trending leader 9router, enrichment 2121 done / 361 queued. Catalogue total 2482 entries.</description>
+    </item>
+    <item>
+      <title>Agent Execution Isolation: In-Process Tools vs Per-Task Container vs Disposable VM or External KVM Machine</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-execution-isolation/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-execution-isolation/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-harness-evaluation/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-harness-evaluation/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Memory Deletion: Append-Only Log vs Dependency-Scoped Store vs Source Rebuild</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-memory-deletion-policy/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-memory-deletion-policy/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Performance Investment: Bigger Base Model vs Harness Engineering vs Domain Post-Training</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-performance-investment/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-performance-investment/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Refusal: Prompt Rules vs Calibrated Refusal Training vs Policy-Lease Abstention</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-refusal-calibration/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-refusal-calibration/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Skill Storage: Prompt Libraries vs Scoped Procedural Memory vs Weight Distillation</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-skill-storage/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-skill-storage/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent State Handoff: Raw Transcript Replay vs Compact Summary vs Compiled Task State</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-state-handoff/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-state-handoff/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Where to Enforce Agent Tool Permissions: Prompt Rules vs Runtime Control vs Time-Bounded Leases</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-tool-authorization/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-tool-authorization/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Speculative Decoding Strategy: Separate Draft Model vs Looped-Model Block Speculation vs Quantized MoE Self-Speculation</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-speculative-decoding-strategy/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-speculative-decoding-strategy/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Computer-Use Agents: API and CLI Tools vs GUI Control vs External KVM vs Full-Duplex Policy</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/computer-use-control-interface/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/computer-use-control-interface/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Memory Indexing: Raw Event Search vs Compiled Wiki vs Dual-Index Graph Triplets vs Executable Procedures</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/graph-memory-indexing/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/graph-memory-indexing/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>KV Cache Precision: Uniform Low-Bit vs Functional-Feedback Mixed Precision vs Critical-Layer Protection</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/kv-cache-precision/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/kv-cache-precision/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
     </item>
     <item>
       <title>AI Arsenal Digest — 2026-07</title>

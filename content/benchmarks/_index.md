@@ -6,16 +6,18 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [agents](./agents/) | 30 entries | 2026-12-27 |
-| [code](./code/) | 26 entries | 2026-12-27 |
-| [evaluation methods](./evaluation-methods/) | 22 entries | 2026-12-27 |
-| [general llm](./general-llm/) | 36 entries | 2026-12-27 |
-| [multimodal](./multimodal/) | 31 entries | 2026-12-27 |
-| [retrieval rag](./retrieval-rag/) | 26 entries | 2026-12-27 |
-| [safety](./safety/) | 41 entries | 2026-12-27 |
+| [agents](./agents/) | 38 entries | 2026-12-29 |
+| [code](./code/) | 27 entries | 2026-12-29 |
+| [evaluation methods](./evaluation-methods/) | 26 entries | 2026-12-29 |
+| [general llm](./general-llm/) | 40 entries | 2026-12-29 |
+| [multimodal](./multimodal/) | 35 entries | 2026-12-29 |
+| [retrieval rag](./retrieval-rag/) | 27 entries | 2026-12-29 |
+| [safety](./safety/) | 44 entries | 2026-12-29 |
 
 ## Recently Added
 
+- [3DGameAgentBench](./code/3dgameagentbench.md)
+- [AAC-Bench](./multimodal/aac-bench.md)
 - [AgencyBench](./agents/agencybench.md)
 - [Agent-SafetyBench](./safety/agent-safetybench.md)
 - [Agent Security Bench (ASB)](./safety/agent-security-bench.md)
@@ -24,8 +26,6 @@
 - [AgentHarm](./safety/agentharm.md)
 - [AgentJudgeBench](./evaluation-methods/agentjudgebench.md)
 - [AgentWorld](./agents/agentworld.md)
-- [AGIEval](./general-llm/agieval.md)
-- [Aider Polyglot Coding Benchmark](./code/aider-polyglot.md)
 
 ## Most Popular
 
@@ -33,6 +33,8 @@ _No star-tracked entries yet._
 
 ## Browse All
 
+- [3DGameAgentBench](./code/3dgameagentbench.md) — 
+- [AAC-Bench](./multimodal/aac-bench.md) — 
 - [AgencyBench](./agents/agencybench.md) — 
 - [Agent-SafetyBench](./safety/agent-safetybench.md) — 
 - [Agent Security Bench (ASB)](./safety/agent-security-bench.md) — 
@@ -44,6 +46,7 @@ _No star-tracked entries yet._
 - [AGIEval](./general-llm/agieval.md) — 
 - [Aider Polyglot Coding Benchmark](./code/aider-polyglot.md) — 
 - [AlpacaEval 2.0 (Length-Controlled)](./evaluation-methods/alpacaeval.md) — 
+- [Ambiguity in NL-to-LTL](./general-llm/ambiguity-nl2ltl.md) — 
 - [APEX-Agents](./agents/apex-agents.md) — 
 - [APPS](./code/apps.md) — 
 - [AppWorld](./agents/appworld.md) — 
@@ -54,6 +57,7 @@ _No star-tracked entries yet._
 - [AssistantBench](./agents/assistantbench.md) — 
 - [AutoCodeBench](./code/autocodebench.md) — 
 - [BabelJudge](./evaluation-methods/babeljudge.md) — 
+- [BabelTox](./safety/babeltox.md) — 
 - [BABILong](./general-llm/babilong.md) — 
 - [BIG-Bench Extra Hard (BBEH)](./general-llm/bbeh.md) — 
 - [BIG-Bench Hard (BBH)](./general-llm/bbh.md) — 
@@ -74,14 +78,17 @@ _No star-tracked entries yet._
 - [ComplexBench](./general-llm/complexbench.md) — 
 - [ContextualJudgeBench](./evaluation-methods/contextualjudgebench.md) — 
 - [CORE-Bench](./agents/core-bench.md) — 
+- [COVER-DDI](./evaluation-methods/cover-ddi.md) — 
 - [CRAG (Comprehensive RAG Benchmark)](./retrieval-rag/crag.md) — 
 - [CRUXEval (Code Reasoning, Understanding, and eXecution)](./code/crux-eval.md) — 
+- [CS-IF (Code-Switching Instruction Following)](./general-llm/cs-if.md) — 
 - [CVE-Bench](./safety/cve-bench.md) — 
 - [Cybench](./safety/cybench.md) — 
 - [CyberGym: AI Agents on Real-World Vulnerability Reproduction](./safety/cybergym.md) — 
 - [CyberSecEval](./safety/cyberseceval.md) — 
 - [DecodingTrust: Trustworthiness of GPT Models](./safety/decodingtrust.md) — 
 - [DeepResearch Bench](./agents/deepresearch-bench.md) — 
+- [Digital Tycho](./agents/digital-tycho.md) — 
 - [Do-Not-Answer](./safety/do-not-answer.md) — 
 - [DS-1000](./code/ds-1000.md) — 
 - [EQ-Bench](./evaluation-methods/eq-bench.md) — 
@@ -91,6 +98,7 @@ _No star-tracked entries yet._
 - [FollowBench](./general-llm/followbench.md) — 
 - [FollowIR](./retrieval-rag/followir.md) — 
 - [FRAMES (Factuality, Retrieval, And reasoning MEasurement Set)](./retrieval-rag/frames.md) — 
+- [FRED-SemBench](./retrieval-rag/fred-sembench.md) — 
 - [FrontierMath](./general-llm/frontiermath.md) — 
 - [FullStack Bench](./code/fullstackbench.md) — 
 - [GAIA](./agents/gaia.md) — 
@@ -99,6 +107,7 @@ _No star-tracked entries yet._
 - [Global-MMLU](./general-llm/global-mmlu.md) — 
 - [GPQA Diamond](./general-llm/gpqa-diamond.md) — 
 - [GSM8K](./general-llm/gsm8k.md) — 
+- [H²WA: Helpful to the User, Harmless to Others?](./agents/h2wa.md) — 
 - [HAL (Holistic Agent Leaderboard)](./evaluation-methods/hal.md) — 
 - [HallusionBench](./multimodal/hallusionbench.md) — 
 - [Harbor-Index](./agents/harbor-index.md) — 
@@ -111,13 +120,16 @@ _No star-tracked entries yet._
 - [IFBench](./evaluation-methods/ifbench.md) — 
 - [IFEval](./general-llm/ifeval.md) — 
 - [InjecAgent](./safety/injecagent.md) — 
+- [Iris Safety Evaluations (ISE)](./safety/iris-safety-evals.md) — 
 - [JailbreakBench](./safety/jailbreakbench.md) — 
 - [JudgeBench](./evaluation-methods/judgebench.md) — 
 - [JuStRank](./evaluation-methods/justrank.md) — 
 - [KernelBench](./code/kernelbench.md) — 
 - [LAB-Bench](./general-llm/lab-bench.md) — 
+- [LatentRisk-JA](./safety/latentrisk-ja.md) — 
 - [Legal Agent Benchmark 2.0 (LAB 2.0)](./agents/legal-agent-benchmark-2.md) — 
 - [LegalBench](./general-llm/legalbench.md) — 
+- [LFBx (Multilingual Lingsoft Fluency Benchmark)](./general-llm/lfbx.md) — 
 - [LiveAV-Bench](./multimodal/liveav-bench.md) — 
 - [LiveBench 2.0](./evaluation-methods/livebench-2.md) — 
 - [LiveCodeBench](./code/livecodebench.md) — 
@@ -131,6 +143,7 @@ _No star-tracked entries yet._
 - [LongMemEval](./retrieval-rag/longmemeval.md) — 
 - [LongVideoBench](./multimodal/longvideobench.md) — 
 - [LoTTE](./retrieval-rag/lotte.md) — 
+- [MAS-Babel](./agents/mas-babel.md) — 
 - [MATH-500](./general-llm/math-500.md) — 
 - [MATH-Vision (MATH-V)](./multimodal/math-vision.md) — 
 - [MathArena](./general-llm/matharena.md) — 
@@ -165,6 +178,7 @@ _No star-tracked entries yet._
 - [MMMU-Pro](./multimodal/mmmu-pro.md) — 
 - [MMStar](./multimodal/mmstar.md) — 
 - [MMT-Bench](./multimodal/mmt-bench.md) — 
+- [MOPD-Bench](./evaluation-methods/mopd-bench.md) — 
 - [MS MARCO](./retrieval-rag/msmarco.md) — 
 - [MT-Bench](./evaluation-methods/mt-bench.md) — 
 - [MT-Bench-101](./evaluation-methods/mt-bench-101.md) — 
@@ -183,16 +197,22 @@ _No star-tracked entries yet._
 - [OCRBench v2](./multimodal/ocrbench-v2.md) — 
 - [OlympiadBench](./general-llm/olympiadbench.md) — 
 - [OmniDocBench](./multimodal/omnidocbench.md) — 
+- [OmniParseBench (OPB)](./multimodal/omniparsebench.md) — 
+- [OpenProblemBench: Counterexample (OPB-CE)](./general-llm/openproblembench.md) — 
 - [OR-Bench: Over-Refusal Benchmark for LLMs](./safety/or-bench.md) — 
 - [OS-Harm: Safety of Computer-Use Agents](./safety/os-harm.md) — 
 - [OSWorld](./agents/osworld.md) — 
 - [OWE-Bench (OpenWorldEngineer)](./agents/owe-bench.md) — 
+- [PeerEval](./evaluation-methods/peereval.md) — 
 - [PolyGuard: Policy-Grounded Guardrail Benchmark](./safety/polyguard.md) — 
 - [POPE](./multimodal/pope.md) — 
 - [PrivacyLens: Privacy Norm Awareness in Action](./safety/privacy-lens.md) — 
+- [QuickGameBench](./agents/quickgamebench.md) — 
 - [R-Judge](./safety/r-judge.md) — 
 - [RAGBench](./retrieval-rag/ragbench.md) — 
 - [RAGTruth](./retrieval-rag/ragtruth.md) — 
+- [Raster-200k](./multimodal/raster-200k.md) — 
+- [ResearchTree](./evaluation-methods/researchtree.md) — 
 - [RewardBench](./evaluation-methods/rewardbench.md) — 
 - [RGB](./retrieval-rag/rgb.md) — 
 - [RM-Bench](./evaluation-methods/rm-bench.md) — 
@@ -204,11 +224,13 @@ _No star-tracked entries yet._
 - [ScreenSpot-Pro](./multimodal/screenspot-pro.md) — 
 - [SealQA](./retrieval-rag/sealqa.md) — 
 - [SEC-bench: Real-World Security Engineering for LLM Agents](./safety/sec-bench.md) — 
+- [See2Work](./agents/see2work.md) — 
 - [SEED-Bench](./multimodal/seed-bench.md) — 
 - [SHADE-Arena: Sabotage and Monitoring for LLM Agents](./safety/shade-arena.md) — 
 - [SimpleSafetyTests (SST)](./safety/simple-safety-tests.md) — 
 - [SimpleQA](./general-llm/simpleqa.md) — 
 - [SkillsBench](./agents/skillsbench.md) — 
+- [Social Lens](./agents/social-lens.md) — 
 - [SORRY-Bench: Safety Refusal Across 44 Categories](./safety/sorry-bench.md) — 
 - [Spider 2.0](./code/spider-2.md) — 
 - [ST-WebAgentBench: Safety and Trustworthiness for Web Agents](./safety/st-webagentbench.md) — 
@@ -234,12 +256,15 @@ _No star-tracked entries yet._
 - [TrustLLM: Trustworthiness of Large Language Models](./safety/trustllm.md) — 
 - [TruthfulQA](./general-llm/truthfulqa.md) — 
 - [VBench](./multimodal/vbench.md) — 
+- [VegBench](./multimodal/vegbench.md) — 
 - [Video-MME](./multimodal/video-mme.md) — 
 - [Video-MMMU](./multimodal/video-mmmu.md) — 
 - [VisualWebBench](./multimodal/visualwebbench.md) — 
 - [VitaBench](./agents/vitabench.md) — 
 - [VSI-Bench](./multimodal/vsi-bench.md) — 
 - [WebArena](./agents/webarena.md) — 
+- [WebsiteBench](./agents/websitebench.md) — 
+- [WEDex](./agents/wedex.md) — 
 - [WildBench](./evaluation-methods/wildbench.md) — 
 - [WMDP: Weapons of Mass Destruction Proxy](./safety/wmdp.md) — 
 - [WorkArena](./agents/workarena.md) — 

@@ -207,6 +207,7 @@ This table is exhaustive for tools tagged with job = deployment.
 | [Higress AI Gateway](../serving-and-deployment/higress-ai-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | polyglot | solid-choice |
 | [Inferless](../serving-and-deployment/inferless.md) | serving and deployment | usage-based | Yes | No | No | python | solid-choice |
 | [Inngest](../orchestration/inngest.md) | orchestration | freemium | Yes | Yes | No | typescript, python, go | solid-choice |
+| [Isolyn](../serving-and-deployment/isolyn.md) | serving and deployment | open-source | Yes | Yes | Yes | rust | watching |
 | [Kong AI Gateway](../serving-and-deployment/kong-ai-gateway.md) | serving and deployment | paid | No | Yes | No | polyglot | solid-choice |
 | [Koyeb](../serving-and-deployment/koyeb.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [KrakenD AI Gateway](../serving-and-deployment/krakend-ai-gateway.md) | serving and deployment | paid | No | Yes | No | go | solid-choice |
@@ -221,13 +222,17 @@ This table is exhaustive for tools tagged with job = deployment.
 | [NVIDIA NIM](../serving-and-deployment/nvidia-nim.md) | serving and deployment | paid | Yes | Yes | No | python, cpp | solid-choice |
 | [Obot](../serving-and-deployment/obot.md) | serving and deployment | freemium | Yes | Yes | Yes | go | solid-choice |
 | [OpenAI Agents API](../orchestration/openai-agents-api.md) | orchestration | usage-based | No | No | No | python, typescript | watching |
+| [OpenPond](../model-layer/openpond.md) | model layer | usage-based | Yes | Yes | Yes | typescript | solid-choice |
 | [OpenVINO Model Server (OVMS)](../serving-and-deployment/openvino-model-server.md) | serving and deployment | open-source | Yes | Yes | Yes | cpp | solid-choice |
+| [OpenWork](../orchestration/openwork.md) | orchestration | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [OVHcloud AI Endpoints](../serving-and-deployment/ovhcloud-ai-endpoints.md) | serving and deployment | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Parasail](../serving-and-deployment/parasail.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
+| [Partite Mesh](../orchestration/partite-mesh.md) | orchestration | open-source | Yes | Yes | Yes | go | watching |
 | [Pipedream Connect](../orchestration/pipedream-connect.md) | orchestration | freemium | Yes | No | No | polyglot | solid-choice |
 | [Porter](../serving-and-deployment/porter.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Prime Intellect](../model-layer/prime-intellect.md) | model layer | usage-based | No | No | No | python | solid-choice |
 | [Qovery](../serving-and-deployment/qovery.md) | serving and deployment | freemium | Yes | No | No | polyglot | solid-choice |
+| [QuCelerate AI Gateway](../serving-and-deployment/qucelerate-ai-gateway.md) | serving and deployment | open-source | Yes | Yes | Yes | rust | watching |
 | [Railway](../serving-and-deployment/railway.md) | serving and deployment | usage-based | Yes | No | No | polyglot | recommended |
 | [RamaLama](../serving-and-deployment/ramalama.md) | serving and deployment | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Ray Serve](../serving-and-deployment/ray-serve.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
@@ -239,9 +244,11 @@ This table is exhaustive for tools tagged with job = deployment.
 | [RunPod](../serving-and-deployment/runpod.md) | serving and deployment | usage-based | No | No | No | python, polyglot | solid-choice |
 | [SaladCloud](../serving-and-deployment/saladcloud.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Salesforce Agentforce](../orchestration/salesforce-agentforce.md) | orchestration | usage-based | Yes | No | No | polyglot | solid-choice |
+| [Scuro](../serving-and-deployment/scuro.md) | serving and deployment | open-source | Yes | Yes | Yes | go | watching |
 | [Sim](../orchestration/sim.md) | orchestration | freemium | Yes | Yes | Yes | typescript | solid-choice |
 | [SkyPilot](../serving-and-deployment/skypilot.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [Stack AI](../orchestration/stack-ai.md) | orchestration | freemium | Yes | Yes | No | typescript | solid-choice |
+| [Tencent Cloud AI Gateway](../serving-and-deployment/tencent-cloud-ai-gateway.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [ToolHive](../serving-and-deployment/toolhive.md) | serving and deployment | open-source | No | Yes | Yes | go | watching |
 | [Tray.ai](../orchestration/tray-ai.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [Trigger.dev](../orchestration/trigger-dev.md) | orchestration | freemium | Yes | Yes | Yes | typescript, python | solid-choice |
@@ -254,6 +261,7 @@ This table is exhaustive for tools tagged with job = deployment.
 | [Vertex AI Agent Engine](../orchestration/vertex-ai-agent-engine.md) | orchestration | usage-based | Yes | No | No | polyglot | solid-choice |
 | [IBM watsonx Orchestrate](../orchestration/watsonx-orchestrate.md) | orchestration | paid | No | No | No | polyglot | solid-choice |
 | [Windmill](../orchestration/windmill.md) | orchestration | freemium | Yes | Yes | Yes | python, typescript, go | solid-choice |
+| [Zettabyte zSUITE](../serving-and-deployment/zettabyte.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 
 ## Use Cases

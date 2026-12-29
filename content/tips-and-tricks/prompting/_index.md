@@ -28,6 +28,9 @@ A tip about how to size or rerank retrieved chunks belongs in `rag-and-retrieval
 
 ### Recently Added
 
+- [Classify Known and Unknown Questions Before Stating the Closed-Book Answer](./classify-known-vs-unknown-questions-before-stating-the-closed-book-answer.md)
+- [Route Long Local-Context Prompts to Retrieval or Cloud](./route-long-local-context-prompts-to-retrieval-or-cloud.md)
+- [Separate Search Hunches From Retrieved Evidence in the Prompt](./separate-search-hunches-from-retrieved-evidence.md)
 - [Ask for SEARCH/REPLACE Blocks for Code Edits](./ask-for-search-replace-blocks-for-code-edits.md)
 - [Ask the Model to Critique and Rewrite Your Prompt](./ask-the-model-to-critique-and-rewrite-your-prompt.md)
 - [Avoid Assistant Prefill on Newer Claude Models](./avoid-assistant-prefill-on-newer-claude-models.md)
@@ -35,9 +38,6 @@ A tip about how to size or rerank retrieved chunks belongs in `rag-and-retrieval
 - [Keep Provider Reasoning Items Instead of Pasting Visible CoT](./keep-provider-reasoning-items-instead-of-pasting-visible-cot.md)
 - [Keep Real Role Messages Instead of Flattening the Transcript](./keep-real-role-messages-instead-of-flattening-the-transcript.md)
 - [Put Stable Prompt Prefix First for Cache Hits](./put-stable-prompt-prefix-first-for-cache-hits.md)
-- [Require an Explicit Abstention Branch With Evidence](./require-an-explicit-abstention-branch-with-evidence.md)
-- [Set Strict Undefined Variables in Prompt Templates](./set-strict-undefined-variables-in-prompt-templates.md)
-- [Split Long Tasks Into Chained Prompts With Validation Gates](./split-long-tasks-into-chained-prompts-with-validation-gates.md)
 
 ### Most Popular
 
@@ -51,6 +51,7 @@ _No star-tracked entries yet._
 - [Ask for SEARCH/REPLACE Blocks for Code Edits](./ask-for-search-replace-blocks-for-code-edits.md) — 
 - [Ask the Model to Critique and Rewrite Your Prompt](./ask-the-model-to-critique-and-rewrite-your-prompt.md) — 
 - [Avoid Assistant Prefill on Newer Claude Models](./avoid-assistant-prefill-on-newer-claude-models.md) — 
+- [Classify Known and Unknown Questions Before Stating the Closed-Book Answer](./classify-known-vs-unknown-questions-before-stating-the-closed-book-answer.md) — 
 - [Do Not Request Step-by-Step Reasoning From Reasoning Models](./do-not-request-step-by-step-reasoning-from-reasoning-models.md) — 
 - [Give Compaction Explicit Keep and Drop Instructions](./give-compaction-explicit-keep-and-drop-instructions.md) — 
 - [Keep Provider Reasoning Items Instead of Pasting Visible CoT](./keep-provider-reasoning-items-instead-of-pasting-visible-cot.md) — 
@@ -64,6 +65,8 @@ _No star-tracked entries yet._
 - [Rank Context Sections by Expected Usefulness, Not Chronology](./rank-context-by-expected-usefulness.md) — 
 - [Require an Explicit Abstention Branch With Evidence](./require-an-explicit-abstention-branch-with-evidence.md) — 
 - [Reserve Output Token Budget Before Filling Context With Input](./reserve-output-tokens-before-adding-context.md) — 
+- [Route Long Local-Context Prompts to Retrieval or Cloud](./route-long-local-context-prompts-to-retrieval-or-cloud.md) — 
+- [Separate Search Hunches From Retrieved Evidence in the Prompt](./separate-search-hunches-from-retrieved-evidence.md) — 
 - [Separate System Rules From Task-Specific Instructions](./separate-system-and-task-prompts.md) — 
 - [Separate User Content From System Instructions With Roles and Delimiters](./separate-user-content-from-system-instructions.md) — 
 - [Set Strict Undefined Variables in Prompt Templates](./set-strict-undefined-variables-in-prompt-templates.md) — 

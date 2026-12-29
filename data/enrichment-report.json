@@ -1,17 +1,18 @@
 {
-  "generated_at": "2026-12-27T21:40:12.017Z",
+  "generated_at": "2026-12-29T02:35:46.166Z",
   "threshold_days": 180,
-  "total_entries": 2151,
-  "queue": 30,
+  "total_entries": 2482,
+  "queue": 361,
   "done": 2121,
   "by_priority": {
     "p0": 30,
     "p1": 0,
     "p2": 0,
-    "p3": 0
+    "p3": 331
   },
   "by_status": {
-    "(missing)": 30
+    "(missing)": 30,
+    "draft": 331
   },
   "entries": [
     {
@@ -41,7 +42,7 @@
       "path": "content/tools/by-cost/cost-freemium.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -51,7 +52,7 @@
       "path": "content/tools/by-cost/cost-open-source.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -61,7 +62,7 @@
       "path": "content/tools/by-cost/cost-paid.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -71,7 +72,7 @@
       "path": "content/tools/by-cost/cost-self-hostable.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -81,7 +82,7 @@
       "path": "content/tools/by-cost/cost-usage-based.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -91,7 +92,7 @@
       "path": "content/tools/by-job/data-labeling.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -101,7 +102,7 @@
       "path": "content/tools/by-job/deployment.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -111,7 +112,7 @@
       "path": "content/tools/by-job/evaluation.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -121,7 +122,7 @@
       "path": "content/tools/by-job/fine-tuning.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -131,7 +132,7 @@
       "path": "content/tools/by-job/memory-management.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -141,7 +142,7 @@
       "path": "content/tools/by-job/model-registry.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -151,7 +152,7 @@
       "path": "content/tools/by-job/orchestration.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -161,7 +162,7 @@
       "path": "content/tools/by-job/production-serving.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -171,7 +172,7 @@
       "path": "content/tools/by-job/prompt-management.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -181,7 +182,7 @@
       "path": "content/tools/by-job/prototyping.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -191,7 +192,7 @@
       "path": "content/tools/by-job/security-and-guardrails.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -201,7 +202,7 @@
       "path": "content/tools/by-stack/stack-cpp.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -211,7 +212,7 @@
       "path": "content/tools/by-stack/stack-go.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -221,7 +222,7 @@
       "path": "content/tools/by-stack/stack-java.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -231,7 +232,7 @@
       "path": "content/tools/by-stack/stack-julia.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -241,7 +242,7 @@
       "path": "content/tools/by-stack/stack-polyglot.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -251,7 +252,7 @@
       "path": "content/tools/by-stack/stack-python.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -261,7 +262,7 @@
       "path": "content/tools/by-stack/stack-ruby.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -271,7 +272,7 @@
       "path": "content/tools/by-stack/stack-rust.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -281,7 +282,7 @@
       "path": "content/tools/by-stack/stack-typescript.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -291,7 +292,7 @@
       "path": "content/tools/by-job/structured-output.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -301,7 +302,7 @@
       "path": "content/tools/by-job/vector-search.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
       "stale": false
     },
     {
@@ -311,7 +312,3317 @@
       "path": "content/tools/by-job/web-scraping.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 0,
+      "age_days": 2,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "3dgameagentbench",
+      "type": "benchmark",
+      "path": "content/benchmarks/code/3dgameagentbench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "402guard",
+      "type": "project",
+      "path": "content/projects/frameworks/402guard.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "aac-bench",
+      "type": "benchmark",
+      "path": "content/benchmarks/multimodal/aac-bench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "account-for-recurrent-state-when-measuring-prefix-cache-reuse",
+      "type": "tip",
+      "path": "content/tips-and-tricks/inference-and-serving/account-for-recurrent-state-when-measuring-prefix-cache-reuse.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-execution-isolation",
+      "type": "architecture",
+      "path": "content/architectures/system-design/agent-execution-isolation.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-harness-evaluation",
+      "type": "architecture",
+      "path": "content/architectures/evaluation-strategy/agent-harness-evaluation.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-leak-scan",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/agent-leak-scan.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-memory",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/agent-memory.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-memory-deletion-policy",
+      "type": "architecture",
+      "path": "content/architectures/system-design/agent-memory-deletion-policy.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-performance-investment",
+      "type": "architecture",
+      "path": "content/architectures/model-selection/agent-performance-investment.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-refusal-calibration",
+      "type": "architecture",
+      "path": "content/architectures/model-selection/agent-refusal-calibration.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-skill-storage",
+      "type": "architecture",
+      "path": "content/architectures/data-strategy/agent-skill-storage.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-state-handoff",
+      "type": "architecture",
+      "path": "content/architectures/system-design/agent-state-handoff.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-tool-authorization",
+      "type": "architecture",
+      "path": "content/architectures/system-design/agent-tool-authorization.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agent-venus",
+      "type": "project",
+      "path": "content/projects/foundation-models/agent-venus.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agentjam",
+      "type": "project",
+      "path": "content/projects/frameworks/agentjam.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "agnes-harness-posttrain",
+      "type": "tool",
+      "path": "content/tools/model-layer/agnes-harness-posttrain.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ai-iam",
+      "type": "project",
+      "path": "content/projects/agent-systems/ai-iam.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ai-safe2-framework",
+      "type": "project",
+      "path": "content/projects/frameworks/ai-safe2-framework.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ai21-platform",
+      "type": "tool",
+      "path": "content/tools/model-layer/ai21-platform.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "alert-on-reasoning-traces-truncated-before-the-answer",
+      "type": "tip",
+      "path": "content/tips-and-tricks/inference-and-serving/alert-on-reasoning-traces-truncated-before-the-answer.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "alison-gopnik",
+      "type": "person",
+      "path": "content/community/people/alison-gopnik.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "alma",
+      "type": "project",
+      "path": "content/projects/agent-systems/alma.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ambiguity-nl2ltl",
+      "type": "benchmark",
+      "path": "content/benchmarks/general-llm/ambiguity-nl2ltl.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "applied-compute-data-engine",
+      "type": "tool",
+      "path": "content/tools/model-layer/applied-compute-data-engine.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "arslan-2026-diagnose-then-repair",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/arslan-2026-diagnose-then-repair.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "auditing-agent-memory-deletion",
+      "type": "guide",
+      "path": "content/skills/applied/auditing-agent-memory-deletion.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "azad-2026-title-anchors-entity-graphs",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/azad-2026-title-anchors-entity-graphs.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "babeltox",
+      "type": "benchmark",
+      "path": "content/benchmarks/safety/babeltox.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "benchsage",
+      "type": "project",
+      "path": "content/projects/benchmarks-and-evals/benchsage.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "bicsi-2026-2kb-token-shared-kv-cache",
+      "type": "paper",
+      "path": "content/research/architectures/bicsi-2026-2kb-token-shared-kv-cache.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "boo-2026-rotus",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/boo-2026-rotus.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "budgeting-agent-memory-selection-and-order",
+      "type": "guide",
+      "path": "content/skills/applied/budgeting-agent-memory-selection-and-order.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "building-executable-agent-benchmarks",
+      "type": "guide",
+      "path": "content/skills/applied/building-executable-agent-benchmarks.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "buncha-ai",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/buncha-ai.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "butt-2026-hidden-cost-rag-own-answer",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/butt-2026-hidden-cost-rag-own-answer.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "cadflow-bench",
+      "type": "project",
+      "path": "content/projects/benchmarks-and-evals/cadflow-bench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "cano-2026-jailbreak-evaluation-sok",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/cano-2026-jailbreak-evaluation-sok.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "chadha-2026-rlvr-extreme-ratings-olmo3",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/chadha-2026-rlvr-extreme-ratings-olmo3.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "chaurasia-2026-visual-document-retrieval-survey",
+      "type": "paper",
+      "path": "content/research/surveys/chaurasia-2026-visual-document-retrieval-survey.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "check-general-text-drift-after-merging-a-lora-adapter",
+      "type": "tip",
+      "path": "content/tips-and-tricks/fine-tuning/check-general-text-drift-after-merging-a-lora-adapter.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "chen-2026-evicompose",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/chen-2026-evicompose.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "chen-2026-handymem",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/chen-2026-handymem.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "chen-2026-hi-opd",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/chen-2026-hi-opd.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "chen-2026-remnant-memory-deletion",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/chen-2026-remnant-memory-deletion.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "cheng-2026-duplexone",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/cheng-2026-duplexone.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "choose-speculative-decoding-strategy",
+      "type": "architecture",
+      "path": "content/architectures/serving-patterns/choose-speculative-decoding-strategy.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "chord",
+      "type": "tool",
+      "path": "content/tools/orchestration/chord.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "chung-2026-kv-capacity-metastability",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/chung-2026-kv-capacity-metastability.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "classify-known-vs-unknown-questions-before-stating-the-closed-book-answer",
+      "type": "tip",
+      "path": "content/tips-and-tricks/prompting/classify-known-vs-unknown-questions-before-stating-the-closed-book-answer.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "computer-use-control-interface",
+      "type": "architecture",
+      "path": "content/architectures/system-design/computer-use-control-interface.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "correa-2026-rl-planning-recipes",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/correa-2026-rl-planning-recipes.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "cotal",
+      "type": "project",
+      "path": "content/projects/frameworks/cotal.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "cover-ddi",
+      "type": "benchmark",
+      "path": "content/benchmarks/evaluation-methods/cover-ddi.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "cs-if",
+      "type": "benchmark",
+      "path": "content/benchmarks/general-llm/cs-if.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "cui-2026-chiplet-gpu-serving",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/cui-2026-chiplet-gpu-serving.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "cyber-jev-bench",
+      "type": "project",
+      "path": "content/projects/benchmarks-and-evals/cyber-jev-bench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "dahmani-2026-sycophancy-preferences",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/dahmani-2026-sycophancy-preferences.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "dardo",
+      "type": "project",
+      "path": "content/projects/agent-systems/dardo.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "das-2026-sparse-attention-copy-heads",
+      "type": "paper",
+      "path": "content/research/architectures/das-2026-sparse-attention-copy-heads.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "dash0-ai-observability",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/dash0-ai-observability.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "deng-2026-cross-carrier-composition-attacks",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/deng-2026-cross-carrier-composition-attacks.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "dezoort-2026-incidence-transformers",
+      "type": "paper",
+      "path": "content/research/architectures/dezoort-2026-incidence-transformers.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "digital-tycho",
+      "type": "benchmark",
+      "path": "content/benchmarks/agents/digital-tycho.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ding-2026-a4-agent-evolution",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/ding-2026-a4-agent-evolution.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "dm1-flash",
+      "type": "project",
+      "path": "content/projects/foundation-models/dm1-flash.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "dockazor",
+      "type": "tool",
+      "path": "content/tools/orchestration/dockazor.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "docnano",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/docnano.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "docspeaker",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/docspeaker.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "docvortex",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/docvortex.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "dogmabench",
+      "type": "project",
+      "path": "content/projects/benchmarks-and-evals/dogmabench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "droidpod",
+      "type": "project",
+      "path": "content/projects/agent-systems/droidpod.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "du-2026-beyond-safety-scores",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/du-2026-beyond-safety-scores.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "elsayed-2026-looped-weight-space-programming",
+      "type": "paper",
+      "path": "content/research/architectures/elsayed-2026-looped-weight-space-programming.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "emilio-ferrara",
+      "type": "person",
+      "path": "content/community/people/emilio-ferrara.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "evaluating-agent-benchmarks-with-adaptive-sampling",
+      "type": "guide",
+      "path": "content/skills/applied/evaluating-agent-benchmarks-with-adaptive-sampling.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "evaluating-deep-research-agents-across-turns",
+      "type": "guide",
+      "path": "content/skills/applied/evaluating-deep-research-agents-across-turns.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "evolvingresearch",
+      "type": "project",
+      "path": "content/projects/benchmarks-and-evals/evolvingresearch.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "expose-a-symbol-index-to-coding-agents-before-text-search",
+      "type": "tip",
+      "path": "content/tips-and-tricks/cost-and-performance/expose-a-symbol-index-to-coding-agents-before-text-search.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "extruct",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/extruct.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "fahoum-2026-pruning-awakens-jailbreak",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/fahoum-2026-pruning-awakens-jailbreak.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "fakhreddine-2026-audit-starvation",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/fakhreddine-2026-audit-starvation.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "fan-2026-focalrl",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/fan-2026-focalrl.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "fast-prompt-guard",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/fast-prompt-guard.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ferrara-2026-bias-self-observation",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/ferrara-2026-bias-self-observation.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ferro-model-catalog",
+      "type": "tool",
+      "path": "content/tools/model-layer/ferro-model-catalog.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "filter-agent-changes-with-a-judge-only-when-replacements-are-cheap",
+      "type": "tip",
+      "path": "content/tips-and-tricks/cost-and-performance/filter-agent-changes-with-a-judge-only-when-replacements-are-cheap.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "fred-sembench",
+      "type": "benchmark",
+      "path": "content/benchmarks/retrieval-rag/fred-sembench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "frugl",
+      "type": "tool",
+      "path": "content/tools/model-layer/frugl.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "funes",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/funes.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "galimzianov-2026-floor-plan-retrieval-review",
+      "type": "paper",
+      "path": "content/research/surveys/galimzianov-2026-floor-plan-retrieval-review.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "gallinelli-2026-retrieval-epistemic-drift",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/gallinelli-2026-retrieval-epistemic-drift.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "gascity",
+      "type": "project",
+      "path": "content/projects/agent-systems/gascity.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "gkountouras-2026-anchored-feedback",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/gkountouras-2026-anchored-feedback.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "gno",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/gno.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "grad",
+      "type": "project",
+      "path": "content/projects/training-and-alignment/grad.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "graph-memory-indexing",
+      "type": "architecture",
+      "path": "content/architectures/data-strategy/graph-memory-indexing.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "guarding-memory-driven-tool-calls",
+      "type": "guide",
+      "path": "content/skills/applied/guarding-memory-driven-tool-calls.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "h2wa",
+      "type": "benchmark",
+      "path": "content/benchmarks/agents/h2wa.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "halo",
+      "type": "project",
+      "path": "content/projects/training-and-alignment/halo.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "hanai-2026-kvm-lab-agents",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/hanai-2026-kvm-lab-agents.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "he-2026-kvsteer-mixed-precision-kv",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/he-2026-kvsteer-mixed-precision-kv.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "hipengine",
+      "type": "project",
+      "path": "content/projects/inference-engines/hipengine.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "hou-2026-bpo-diversity-rlvr",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/hou-2026-bpo-diversity-rlvr.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "hua-2026-form-bias-ir-rag-survey",
+      "type": "paper",
+      "path": "content/research/surveys/hua-2026-form-bias-ir-rag-survey.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "huang-2026-rank-preserving-pruning-slos",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/huang-2026-rank-preserving-pruning-slos.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "hy4-1-flash",
+      "type": "project",
+      "path": "content/projects/foundation-models/hy4-1-flash.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "hydra-1-flash",
+      "type": "project",
+      "path": "content/projects/foundation-models/hydra-1-flash.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "hyunseob",
+      "type": "person",
+      "path": "content/community/people/hyunseob.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "increase-candidate-pool-when-memory-retrieval-underfills-the-budget",
+      "type": "tip",
+      "path": "content/tips-and-tricks/rag-and-retrieval/increase-candidate-pool-when-memory-retrieval-underfills-the-budget.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "inference-cooperative",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/inference-cooperative.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "inferground",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/inferground.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "inferzero",
+      "type": "project",
+      "path": "content/projects/inference-engines/inferzero.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "infire",
+      "type": "project",
+      "path": "content/projects/inference-engines/infire.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "iris-safety-evals",
+      "type": "benchmark",
+      "path": "content/benchmarks/safety/iris-safety-evals.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "iscan-2026-memory-last-place",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/iscan-2026-memory-last-place.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "isolyn",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/isolyn.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ivan-habernal",
+      "type": "person",
+      "path": "content/community/people/ivan-habernal.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ivan-titov",
+      "type": "person",
+      "path": "content/community/people/ivan-titov.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "jamali-2026-godwit-weight-burning",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/jamali-2026-godwit-weight-burning.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "jan-oberhauser",
+      "type": "person",
+      "path": "content/community/people/jan-oberhauser.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "jia-2026-isothermal-policy-gradients",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/jia-2026-isothermal-policy-gradients.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "k-graph-saas",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/k-graph-saas.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "kamil-pyc",
+      "type": "person",
+      "path": "content/community/people/kamil-pyc.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "keep-authorization-facts-in-a-ledger-outside-compacted-context",
+      "type": "tip",
+      "path": "content/tips-and-tricks/agents-and-orchestration/keep-authorization-facts-in-a-ledger-outside-compacted-context.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "keep-edge-memory-writes-llm-free",
+      "type": "tip",
+      "path": "content/tips-and-tricks/rag-and-retrieval/keep-edge-memory-writes-llm-free.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "kim-2026-constitution-rlaif-moderation",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/kim-2026-constitution-rlaif-moderation.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "knowledge-compiler",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/knowledge-compiler.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "koneru-2026-token-budget-memory",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/koneru-2026-token-budget-memory.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "konyok",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/konyok.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "kurni-2026-policy-leases",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/kurni-2026-policy-leases.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "kv-cache-precision",
+      "type": "architecture",
+      "path": "content/architectures/serving-patterns/kv-cache-precision.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "kv-cache-residency",
+      "type": "architecture",
+      "path": "content/architectures/serving-patterns/kv-cache-residency.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "lamatic",
+      "type": "tool",
+      "path": "content/tools/orchestration/lamatic.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "latentrisk-ja",
+      "type": "benchmark",
+      "path": "content/benchmarks/safety/latentrisk-ja.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "latticedb",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/latticedb.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "lfbx",
+      "type": "benchmark",
+      "path": "content/benchmarks/general-llm/lfbx.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "li-2026-gaipo",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/li-2026-gaipo.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "li-2026-looped-kv-cache-reuse",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/li-2026-looped-kv-cache-reuse.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "li-2026-looplattice-block-speculative",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/li-2026-looplattice-block-speculative.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "li-2026-moe-speculative-runtime-compensation",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/li-2026-moe-speculative-runtime-compensation.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "li-2026-rank-r1-reproducibility",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/li-2026-rank-r1-reproducibility.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "li-2026-rsi-galaxy",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/li-2026-rsi-galaxy.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "liang-2026-staver-moe-routing",
+      "type": "paper",
+      "path": "content/research/architectures/liang-2026-staver-moe-routing.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "lim-2026-elpac",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/lim-2026-elpac.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "limmer-2026-outcome-rl-tool-checks",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/limmer-2026-outcome-rl-tool-checks.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "lin-2026-attunekv-kv-handoff",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/lin-2026-attunekv-kv-handoff.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "liu-2026-memory-is-not-permission",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/liu-2026-memory-is-not-permission.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "liu-2026-rlpgr",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/liu-2026-rlpgr.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "log-the-semantic-contract-beside-numeric-answers",
+      "type": "tip",
+      "path": "content/tips-and-tricks/debugging-and-observability/log-the-semantic-contract-beside-numeric-answers.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "longcat-audiodit2",
+      "type": "project",
+      "path": "content/projects/foundation-models/longcat-audiodit2.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "lourenco-2026-os-intent-capabilities",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/lourenco-2026-os-intent-capabilities.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "lumo-api",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/lumo-api.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "luxir",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/luxir.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ma-2026-typed-effect-metamorphic-testing",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/ma-2026-typed-effect-metamorphic-testing.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "maji-2026-tenant-enterprise-search",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/maji-2026-tenant-enterprise-search.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "manifatura",
+      "type": "project",
+      "path": "content/projects/frameworks/manifatura.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "manu-rueda",
+      "type": "person",
+      "path": "content/community/people/manu-rueda.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "mas-babel",
+      "type": "benchmark",
+      "path": "content/benchmarks/agents/mas-babel.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "mazeika-2026-reckless-self-improvement",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/mazeika-2026-reckless-self-improvement.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "measure-forgetting-and-plasticity-on-every-sequential-post-training-checkpoint",
+      "type": "tip",
+      "path": "content/tips-and-tricks/fine-tuning/measure-forgetting-and-plasticity-on-every-sequential-post-training-checkpoint.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "memkernel",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/memkernel.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "memory-retrieval-token-budget",
+      "type": "architecture",
+      "path": "content/architectures/data-strategy/memory-retrieval-token-budget.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "mi-2026-coles",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/mi-2026-coles.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "miele-2026-basil-1b",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/miele-2026-basil-1b.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "mini-verl",
+      "type": "project",
+      "path": "content/projects/training-and-alignment/mini-verl.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "miniskydive",
+      "type": "project",
+      "path": "content/projects/agent-systems/miniskydive.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "miser",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/miser.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "misra-2026-nonmonotone-best-of-n",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/misra-2026-nonmonotone-best-of-n.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "miyazato-2026-fleet-linear-probes",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/miyazato-2026-fleet-linear-probes.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "mo-2026-ramulus",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/mo-2026-ramulus.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "momtaz-2026-mutation-testing-rag",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/momtaz-2026-mutation-testing-rag.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "mopd-bench",
+      "type": "benchmark",
+      "path": "content/benchmarks/evaluation-methods/mopd-bench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "morera-2026-mapper-chunking",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/morera-2026-mapper-chunking.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "multi-agent-coordination-topology",
+      "type": "architecture",
+      "path": "content/architectures/system-design/multi-agent-coordination-topology.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "multica",
+      "type": "tool",
+      "path": "content/tools/orchestration/multica.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "murali-2026-editrl",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/murali-2026-editrl.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "muse-inference",
+      "type": "project",
+      "path": "content/projects/inference-engines/muse-inference.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "muxlio",
+      "type": "tool",
+      "path": "content/tools/orchestration/muxlio.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "nair-2026-brit-tool-calling",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/nair-2026-brit-tool-calling.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "nemo-retriever",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/nemo-retriever.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "neptunememory",
+      "type": "tool",
+      "path": "content/tools/orchestration/neptunememory.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "neug",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/neug.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "nguyen-2026-sieve-sparse-attention",
+      "type": "paper",
+      "path": "content/research/architectures/nguyen-2026-sieve-sparse-attention.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ni-2026-linear-deception-probes",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/ni-2026-linear-deception-probes.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "nikanjam-2026-mem-gepa",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/nikanjam-2026-mem-gepa.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "noh-2026-graphrag-dual-index",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/noh-2026-graphrag-dual-index.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ockerman-2026-supernova-vector-search",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/ockerman-2026-supernova-vector-search.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ocr-arena",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/ocr-arena.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ocrd",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/ocrd.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "officekit",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/officekit.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "omniparsebench",
+      "type": "benchmark",
+      "path": "content/benchmarks/multimodal/omniparsebench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "open-multi-agent",
+      "type": "project",
+      "path": "content/projects/frameworks/open-multi-agent.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "opendataloader-accessure",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/opendataloader-accessure.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "openeta-rl",
+      "type": "project",
+      "path": "content/projects/training-and-alignment/openeta-rl.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "opennoe",
+      "type": "tool",
+      "path": "content/tools/orchestration/opennoe.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "openpond",
+      "type": "tool",
+      "path": "content/tools/model-layer/openpond.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "openproblembench",
+      "type": "benchmark",
+      "path": "content/benchmarks/general-llm/openproblembench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "openwork",
+      "type": "tool",
+      "path": "content/tools/orchestration/openwork.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "operating-rag-in-production",
+      "type": "guide",
+      "path": "content/skills/applied/operating-rag-in-production.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "partite-mesh",
+      "type": "tool",
+      "path": "content/tools/orchestration/partite-mesh.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "patchbay",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/patchbay.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "pdd-kit",
+      "type": "project",
+      "path": "content/projects/frameworks/pdd-kit.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "pdfctx",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/pdfctx.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "peereval",
+      "type": "benchmark",
+      "path": "content/benchmarks/evaluation-methods/peereval.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "pingalert-agent-guard",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/pingalert-agent-guard.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "plumb",
+      "type": "project",
+      "path": "content/projects/agent-systems/plumb.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "politis-2026-self-persisting-prompt-injection",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/politis-2026-self-persisting-prompt-injection.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "porting-speech-models-to-browser-with-webgpu",
+      "type": "guide",
+      "path": "content/skills/applied/porting-speech-models-to-browser-with-webgpu.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "post-training-regression-evaluation",
+      "type": "architecture",
+      "path": "content/architectures/evaluation-strategy/post-training-regression-evaluation.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "pretrain-index",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/pretrain-index.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "prime-intellect-2026-intellect-4",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/prime-intellect-2026-intellect-4.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "promptpro",
+      "type": "tool",
+      "path": "content/tools/dx-and-tooling/promptpro.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "puri-2026-agent-filesystems-survey",
+      "type": "paper",
+      "path": "content/research/surveys/puri-2026-agent-filesystems-survey.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "pydantic-logfire",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/pydantic-logfire.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "qiu-2026-hylin-hybrid-linear-attention",
+      "type": "paper",
+      "path": "content/research/architectures/qiu-2026-hylin-hybrid-linear-attention.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "qu-2026-diffscope",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/qu-2026-diffscope.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "qucelerate-ai-gateway",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/qucelerate-ai-gateway.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "quickgamebench",
+      "type": "benchmark",
+      "path": "content/benchmarks/agents/quickgamebench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "rao-2026-data-centric-llm-lifecycle-survey",
+      "type": "paper",
+      "path": "content/research/surveys/rao-2026-data-centric-llm-lifecycle-survey.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "raster-200k",
+      "type": "benchmark",
+      "path": "content/benchmarks/multimodal/raster-200k.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "rate-agent-guidance-by-observed-effectiveness",
+      "type": "tip",
+      "path": "content/tips-and-tricks/agents-and-orchestration/rate-agent-guidance-by-observed-effectiveness.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "raven-1",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/raven-1.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "re-annotate-top-retrieved-code-candidates-before-comparing-embeddings",
+      "type": "tip",
+      "path": "content/tips-and-tricks/evaluation/re-annotate-top-retrieved-code-candidates-before-comparing-embeddings.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "report-rubric-sensitivity-before-acting-on-eval-deltas",
+      "type": "tip",
+      "path": "content/tips-and-tricks/evaluation/report-rubric-sensitivity-before-acting-on-eval-deltas.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "researchtree",
+      "type": "benchmark",
+      "path": "content/benchmarks/evaluation-methods/researchtree.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "roguelm",
+      "type": "tool",
+      "path": "content/tools/model-layer/roguelm.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "route-long-local-context-prompts-to-retrieval-or-cloud",
+      "type": "tip",
+      "path": "content/tips-and-tricks/prompting/route-long-local-context-prompts-to-retrieval-or-cloud.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "rsibench",
+      "type": "project",
+      "path": "content/projects/benchmarks-and-evals/rsibench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "run-agent-memory-as-executable-procedures",
+      "type": "tip",
+      "path": "content/tips-and-tricks/agents-and-orchestration/run-agent-memory-as-executable-procedures.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "run-harm-and-attack-evals-after-domain-lora",
+      "type": "tip",
+      "path": "content/tips-and-tricks/fine-tuning/run-harm-and-attack-evals-after-domain-lora.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "run-memory-free-attempts-before-injecting-a-prior-record",
+      "type": "tip",
+      "path": "content/tips-and-tricks/agents-and-orchestration/run-memory-free-attempts-before-injecting-a-prior-record.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "running-local-llms-in-datasette",
+      "type": "guide",
+      "path": "content/skills/applied/running-local-llms-in-datasette.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ruskin",
+      "type": "tool",
+      "path": "content/tools/model-layer/ruskin.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "sagtani-2026-compression-tax",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/sagtani-2026-compression-tax.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "sandboxed-computer-use-stack",
+      "type": "architecture",
+      "path": "content/architectures/reference-stacks/sandboxed-computer-use-stack.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "sandboxing-agent-code-execution-with-sprites",
+      "type": "guide",
+      "path": "content/skills/applied/sandboxing-agent-code-execution-with-sprites.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "sarantinos-2026-marlin-recurrent-kv-memory",
+      "type": "paper",
+      "path": "content/research/architectures/sarantinos-2026-marlin-recurrent-kv-memory.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "saxena-2026-cross-lingual-refusal",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/saxena-2026-cross-lingual-refusal.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "scuro",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/scuro.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "search-evidence-aggregation",
+      "type": "architecture",
+      "path": "content/architectures/data-strategy/search-evidence-aggregation.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "see2work",
+      "type": "benchmark",
+      "path": "content/benchmarks/agents/see2work.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "selvam-2026-good-hunch",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/selvam-2026-good-hunch.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "sensenova-decision-4b",
+      "type": "project",
+      "path": "content/projects/foundation-models/sensenova-decision-4b.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "separate-response-strategy-labels-from-quality-scores-in-conversation-evals",
+      "type": "tip",
+      "path": "content/tips-and-tricks/evaluation/separate-response-strategy-labels-from-quality-scores-in-conversation-evals.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "separate-search-hunches-from-retrieved-evidence",
+      "type": "tip",
+      "path": "content/tips-and-tricks/prompting/separate-search-hunches-from-retrieved-evidence.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "serving-looped-sparse-models-with-vllm",
+      "type": "guide",
+      "path": "content/skills/applied/serving-looped-sparse-models-with-vllm.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "shipyard-rl",
+      "type": "project",
+      "path": "content/projects/training-and-alignment/shipyard-rl.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "shmem",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/shmem.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "shu-2026-reason-judge-act",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/shu-2026-reason-judge-act.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "skill-validator",
+      "type": "project",
+      "path": "content/projects/frameworks/skill-validator.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "skyfall",
+      "type": "project",
+      "path": "content/projects/agent-systems/skyfall.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "skyphone",
+      "type": "project",
+      "path": "content/projects/agent-systems/skyphone.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "social-lens",
+      "type": "benchmark",
+      "path": "content/benchmarks/agents/social-lens.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "sokol-2026-auditing-denied-behaviors",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/sokol-2026-auditing-denied-behaviors.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "song-2026-quantized-kv-error-location",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/song-2026-quantized-kv-error-location.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "spisar-2026-anti-scheming-clauses",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/spisar-2026-anti-scheming-clauses.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "store-graph-triplets-in-a-separate-search-index",
+      "type": "tip",
+      "path": "content/tips-and-tricks/rag-and-retrieval/store-graph-triplets-in-a-separate-search-index.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "su-2026-hat-rag",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/su-2026-hat-rag.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "sun-2026-adamem",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/sun-2026-adamem.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "sun-2026-linear-attention-turing-complete",
+      "type": "paper",
+      "path": "content/research/architectures/sun-2026-linear-attention-turing-complete.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "superintelligence-1",
+      "type": "project",
+      "path": "content/projects/foundation-models/superintelligence-1.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "swazinna-2026-answer-instability",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/swazinna-2026-answer-instability.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "switzer-2026-llm-wiki-vs-raw-documents",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/switzer-2026-llm-wiki-vs-raw-documents.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "t3os",
+      "type": "project",
+      "path": "content/projects/agent-systems/t3os.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "tang-2026-highwayrag",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/tang-2026-highwayrag.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "tang-2026-jupiter-self-distillation",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/tang-2026-jupiter-self-distillation.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "tang-2026-memory-as-program",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/tang-2026-memory-as-program.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "tang-2026-ovhead-reranking",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/tang-2026-ovhead-reranking.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "taskade",
+      "type": "tool",
+      "path": "content/tools/orchestration/taskade.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "tencent-cloud-ai-gateway",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/tencent-cloud-ai-gateway.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "testing-kv-cache-precision-and-admission-in-vllm",
+      "type": "guide",
+      "path": "content/skills/applied/testing-kv-cache-precision-and-admission-in-vllm.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "testkube",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/testkube.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "thakur-2026-shared-judge-divergence",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/thakur-2026-shared-judge-divergence.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "theo-browne",
+      "type": "person",
+      "path": "content/community/people/theo-browne.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "theta",
+      "type": "project",
+      "path": "content/projects/foundation-models/theta.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "tool-eval-bench",
+      "type": "project",
+      "path": "content/projects/benchmarks-and-evals/tool-eval-bench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "traceroot",
+      "type": "tool",
+      "path": "content/tools/evaluation-and-observability/traceroot.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "tracing-slow-sql-in-datasette-with-opentelemetry",
+      "type": "guide",
+      "path": "content/skills/applied/tracing-slow-sql-in-datasette-with-opentelemetry.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "track-per-agent-model-calls-and-tool-starts-with-tracing-callbacks",
+      "type": "tip",
+      "path": "content/tips-and-tricks/debugging-and-observability/track-per-agent-model-calls-and-tool-starts-with-tracing-callbacks.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "trajectdb",
+      "type": "project",
+      "path": "content/projects/data-and-retrieval/trajectdb.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "trawl",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/trawl.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "unrefuse",
+      "type": "tool",
+      "path": "content/tools/dx-and-tooling/unrefuse.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "vaddhiparthy-2026-speculative-decoding-uncertainty",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/vaddhiparthy-2026-speculative-decoding-uncertainty.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "validate-serving-simulator-against-fused-kernel-latency-before-capacity-planning",
+      "type": "tip",
+      "path": "content/tips-and-tricks/inference-and-serving/validate-serving-simulator-against-fused-kernel-latency-before-capacity-planning.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "validate-the-scorer-before-comparing-parser-or-model-outputs",
+      "type": "tip",
+      "path": "content/tips-and-tricks/evaluation/validate-the-scorer-before-comparing-parser-or-model-outputs.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "vegbench",
+      "type": "benchmark",
+      "path": "content/benchmarks/multimodal/vegbench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "verifying-agent-completion-with-production-replay",
+      "type": "guide",
+      "path": "content/skills/applied/verifying-agent-completion-with-production-replay.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "vinodh-2026-e-longrag",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/vinodh-2026-e-longrag.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "vistlabel",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/vistlabel.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wan-2026-gcl-mad",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/wan-2026-gcl-mad.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wang-2026-cosd-user-feedback",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/wang-2026-cosd-user-feedback.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wang-2026-flashadapter-kv-ssd",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/wang-2026-flashadapter-kv-ssd.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wang-2026-mac-nav",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/wang-2026-mac-nav.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wang-2026-phantommail",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/wang-2026-phantommail.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wang-2026-selective-post-training",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/wang-2026-selective-post-training.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wang-2026-skillweave",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/wang-2026-skillweave.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wang-2026-torchspec-disaggregated-draft-training",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/wang-2026-torchspec-disaggregated-draft-training.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "websitebench",
+      "type": "benchmark",
+      "path": "content/benchmarks/agents/websitebench.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "webxtract",
+      "type": "tool",
+      "path": "content/tools/data-ingestion/webxtract.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wedex",
+      "type": "benchmark",
+      "path": "content/benchmarks/agents/wedex.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "weers-2026-cips",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/weers-2026-cips.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wen-2026-reasoning-safety-adversarial-inference",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/wen-2026-reasoning-safety-adversarial-inference.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wendlinger-2026-quantize-repair-check",
+      "type": "paper",
+      "path": "content/research/retrieval-and-memory/wendlinger-2026-quantize-repair-check.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "werk",
+      "type": "project",
+      "path": "content/projects/agent-systems/werk.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "worldaakit",
+      "type": "project",
+      "path": "content/projects/benchmarks-and-evals/worldaakit.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "wu-2026-task-compilers",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/wu-2026-task-compilers.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "xie-2026-post-training-loops",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/xie-2026-post-training-loops.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "xu-2026-ask2attack",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/xu-2026-ask2attack.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "xu-2026-cdup-agent-trajectories",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/xu-2026-cdup-agent-trajectories.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "xu-2026-the-harness",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/xu-2026-the-harness.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "xu-2026-value-flow-dpo",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/xu-2026-value-flow-dpo.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "yang-2026-halo-hybrid-block-diffusion",
+      "type": "paper",
+      "path": "content/research/architectures/yang-2026-halo-hybrid-block-diffusion.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "yao-2026-lambda-meta-genesis",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/yao-2026-lambda-meta-genesis.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "yao-2026-multilingual-alignment-paradox",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/yao-2026-multilingual-alignment-paradox.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "yao-2026-tripwire",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/yao-2026-tripwire.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "ye-2026-mapped-attention-virtual-pages",
+      "type": "paper",
+      "path": "content/research/architectures/ye-2026-mapped-attention-virtual-pages.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "yetone",
+      "type": "person",
+      "path": "content/community/people/yetone.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "yi-yang",
+      "type": "person",
+      "path": "content/community/people/yi-yang.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "yixuan-tang",
+      "type": "person",
+      "path": "content/community/people/yixuan-tang.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "yoagent",
+      "type": "project",
+      "path": "content/projects/frameworks/yoagent.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "zerogravity",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/zerogravity.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "zerostack-client-sdk",
+      "type": "project",
+      "path": "content/projects/frameworks/zerostack-client-sdk.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "zettabyte",
+      "type": "tool",
+      "path": "content/tools/serving-and-deployment/zettabyte.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "zhang-2026-reward-model-debiasing",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/zhang-2026-reward-model-debiasing.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "zhang-2026-v-nerve-verbatim-memorization",
+      "type": "paper",
+      "path": "content/research/evaluation-and-safety/zhang-2026-v-nerve-verbatim-memorization.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "zhao-2026-macrofit-mxfp4",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/zhao-2026-macrofit-mxfp4.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "zhao-2026-nesterov-policy-optimization",
+      "type": "paper",
+      "path": "content/research/training-and-alignment/zhao-2026-nesterov-policy-optimization.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "zhu-2026-authorization-preserving-context",
+      "type": "paper",
+      "path": "content/research/agents-and-reasoning/zhu-2026-authorization-preserving-context.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "zhu-2026-rivus-remote-cpu-kv-cache",
+      "type": "paper",
+      "path": "content/research/inference-and-efficiency/zhu-2026-rivus-remote-cpu-kv-cache.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
+      "stale": false
+    },
+    {
+      "priority": "p3",
+      "id": "zinc",
+      "type": "project",
+      "path": "content/projects/inference-engines/zinc.md",
+      "enrichment_status": "draft",
+      "last_reviewed": "2026-12-28",
+      "age_days": 1,
       "stale": false
     }
   ]

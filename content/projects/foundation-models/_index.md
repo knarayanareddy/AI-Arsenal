@@ -33,16 +33,16 @@ Before selecting a foundation model:
 
 ### Recently Added
 
+- [Agent-Venus](./agent-venus.md)
+- [DM1-Flash](./dm1-flash.md)
+- [Hy4.1 Flash](./hy4-1-flash.md)
+- [Hydra 1 Flash](./hydra-1-flash.md)
+- [LongCat-AudioDiT2](./longcat-audiodit2.md)
+- [SenseNova-Decision 4B](./sensenova-decision-4b.md)
+- [Superintelligence 1](./superintelligence-1.md)
+- [Theta](./theta.md)
 - [ACE-Step 1.5](./ace-step-1-5.md)
 - [ActionMesh](./actionmesh.md)
-- [DiffusionVL](./diffusionvl.md)
-- [DINOv3](./dinov3.md)
-- [FastFrames](./fastframes.md)
-- [FireRedAudio](./fireredaudio.md)
-- [FLiTo](./flito.md)
-- [Hy4](./hy4.md)
-- [Kimi K3](./kimi-k3.md)
-- [MiniCPM5](./minicpm5.md)
 
 ### Most Popular
 
@@ -61,6 +61,7 @@ Before selecting a foundation model:
 
 - [ACE-Step 1.5](./ace-step-1-5.md) — Open-source music foundation model that generates full songs locally with a planner LM, DiT decoder, editing, and LoRA training
 - [ActionMesh](./actionmesh.md) — Meta Reality Labs' video-to-animated-3D-mesh model that generates 4D meshes in under a minute and can animate an existing mesh
+- [Agent-Venus](./agent-venus.md) — Ant inclusionAI's open multimodal MoE agents for tool use, terminal coding, browser, search and computer use, with safety training
 - [AudioCraft (Meta)](./audiocraft.md) — Meta's audio-generation library and open models — MusicGen for text-conditioned music, AudioGen for sound effects, built on the EnCodec codec
 - [awesome-japanese-llm](./awesome-japanese-llm.md) — Volunteer-maintained catalogue of Japanese LLMs with per-model context length, pretraining corpus and license columns
 - [Bark](./bark.md) — A transformer text-to-audio model from Suno that generates speech, non-speech sounds, music, and sound effects from text prompts via GPT-style audio tokens and
@@ -78,6 +79,7 @@ Before selecting a foundation model:
 - [Dia](./dia-tts.md) — A 1.6B-parameter open dialogue text-to-speech model from Nari Labs that generates multi-speaker conversational audio, including non-verbal cues
 - [DiffusionVL](./diffusionvl.md) — ECCV 2026 framework that translates pretrained autoregressive language and vision-language models into diffusion VLMs
 - [DINOv3](./dinov3.md) — Meta's self-supervised vision foundation model family producing high-quality dense features for segmentation, depth, retrieval, and geospatial tasks
+- [DM1-Flash](./dm1-flash.md) — Dexmal's 5B robot foundation model unifying reasoning and dexterous manipulation with Thinking and Non-Thinking modes
 - [EmotiVoice](./emotivoice.md) — A multi-voice, prompt-controlled text-to-speech engine from NetEase Youdao that synthesizes English and Chinese speech with explicit emotion control via style
 - [F5-TTS](./f5-tts.md) — Flow-matching open TTS with zero-shot voice cloning from seconds of reference audio — the fully non-autoregressive design that made open cloning fast and simple
 - [dinov2](./facebookresearch-dinov2.md) — Self-supervised vision foundation model whose ViT backbones are the default feature extractor when no labels exist
@@ -101,6 +103,8 @@ Before selecting a foundation model:
 - [Hunyuan3D-2](./hunyuan3d-2.md) — Tencent's open model for generating high-resolution textured 3D assets from images or text using a two-stage shape-then-texture diffusion pipeline
 - [HunyuanVideo](./hunyuanvideo.md) — Tencent's large open text-to-video generation model with a diffusion-transformer backbone and a 3D VAE, targeting cinematic-quality clips
 - [Hy4](./hy4.md) — Tencent Hy's 770B-A49B multimodal MoE with Gated DeepSeek Sparse Attention, a 1M-token context, and a built-in DFly2 speculative drafter
+- [Hy4.1 Flash](./hy4-1-flash.md) — Tencent Hy's 220B-A12B multimodal MoE with 1M context, LatentMoE, Engram n-grams and a DFly2.1 speculative drafter
+- [Hydra 1 Flash](./hydra-1-flash.md) — Perplexity's 321B MoE research model post-trained with asynchronous multi-agent reinforcement learning for web research
 - [IndexTTS](./index-tts.md) — An industrial-grade controllable zero-shot text-to-speech system from Bilibili, designed for efficient
 - [InternLM](./internlm-internlm.md) — Shanghai AI Laboratory's bilingual model family, shipping InternLM, InternLM2, InternLM2.5, and InternLM3 weights alongside training and RLHF code
 - [InternVideo](./internvideo.md) — Open-source family of video foundation models and datasets from OpenGVLab for video understanding, retrieval, and multimodal tasks
@@ -110,6 +114,7 @@ Before selecting a foundation model:
 - [Kokoro TTS](./kokoro.md) — 82M-parameter open TTS that punches far above its size — Apache-2.0 weights, near-instant CPU-capable synthesis, and browser/edge deployment via ONNX
 - [Llama 3.x](./llama-3.md) — Meta open-weight Llama 3 family for general, multilingual, code, and multimodal applications
 - [LLaVA-OneVision-2](./llava-onevision-2.md) — Open 8B vision-language model releasing data, encoders, training code, checkpoints and logs for image, video and spatial tasks
+- [LongCat-AudioDiT2](./longcat-audiodit2.md) — Meituan's open AR and NAR diffusion TTS family with unified DMD/NFT distillation and reinforcement-learning post-training
 - [LTX-2](./ltx-2.md) — Lightricks' DiT-based synchronized audio-and-video foundation model, released with open weights, a Python package, LoRA training, and an API
 - [LTX-Video](./ltx-video.md) — Lightricks' open DiT-based video-generation model optimized for real-time, high-resolution text-to-video and image-to-video synthesis on a single GPU
 - [Magenta RealTime 2](./magenta-realtime.md) — Google Magenta open-weight model for real-time and offline live-music generation
@@ -151,6 +156,7 @@ Before selecting a foundation model:
 - [SAM 3](./sam3.md) — Meta's unified promptable segmentation model for images and video, adding open-vocabulary text and exemplar prompts and SAM 3.1 tracking
 - [SANA](./sana.md) — NVlabs family of efficient generative models and training/inference engines for image, video, world modeling, and robotics
 - [Segment Anything (SAM)](./segment-anything.md) — Meta's promptable segmentation foundation model that produces high-quality object masks from point, box, or text-free prompts, with zero-shot generalization
+- [SenseNova-Decision 4B](./sensenova-decision-4b.md) — SenseTime's 4B multimodal decision model returning structured probabilities, scores, boxes and event spans instead of free text
 - [SenseNova-Loop-9B](./sensenova-loop.md) — SenseTime's 9B looped multimodal decoder that reuses middle layers, expands 32 layers to 56 executions, and supports 512K context
 - [SenseNova-Vision](./sensenova-vision.md) — Open multimodal model that treats vision tasks as unified text and image generation across understanding and geometry
 - [SenseVoice](./sensevoice.md) — A non-autoregressive multilingual speech-understanding model from Alibaba that jointly does ASR, spoken-language identification, emotion recognition
@@ -158,6 +164,8 @@ Before selecting a foundation model:
 - [Stability AI Generative Models](./stability-generative-models.md) — Stability AI's official repository for its generative image models including SDXL and Stable Diffusion 3, with training, sampling, and model definitions
 - [ColBERT](./stanford-futuredata-colbert.md) — Late-interaction retrieval model that embeds every token separately and scores query-document pairs with a MaxSim pass at query time
 - [StyleTTS 2](./styletts2.md) — A text-to-speech model that reaches human-level naturalness using style diffusion and adversarial training with large speech language models as discriminators
+- [Superintelligence 1](./superintelligence-1.md) — 72.9M-parameter decoder reasoning model trained on 20B tokens with Block AttnRes and budget-aware RL
+- [Theta](./theta.md) — Weight-space foundation model that encodes neural-network weights into a latent space and decodes them back into functional models
 - [TinyASR](./tinyasr.md) — Lightweight multilingual ASR library and INT4 model collection for on-device, mobile, desktop, and WebAssembly speech recognition
 - [TranslateGemma](./translategemma.md) — Open translation model family built on Gemma 3 supporting 55 languages efficiently
 - [TRELLIS.2](./trellis-2.md) — Microsoft's 4B image-to-3D generative model using a field-free sparse-voxel representation and physically based materials

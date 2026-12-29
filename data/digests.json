@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T21:39:50.010Z",
+  "generated_at": "2026-12-29T02:35:23.568Z",
   "count": 2,
   "items": [
     {
@@ -57,15 +57,13 @@
       "id": "2026-12",
       "title": "AI Arsenal Digest — 2026-12",
       "period": "2026-12",
-      "published_date": "2026-12-25",
-      "summary": "2026-12 digest: 798 new entries this month — 2 tools dated 2026-12-13 and 1 dated 2026-12-16, 295 added on 2026-12-25 (60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks), and 500 on 2026-12-26 (100 each projects, tools, papers, tips, benchmarks); trending leader 9router; enrichment 2121 done / 30 queued (30 generated hub/digest pages lack an enrichment field). Catalogue total 2151 entries.",
+      "published_date": "2026-12-29",
+      "summary": "2026-12 digest: 944 new entries (281 papers, 222 projects, 207 tools, 190 tips, 18 architectures, 14 guides, 12 people), trending leader 9router, enrichment 2121 done / 361 queued. Catalogue total 2482 entries.",
       "highlights": [
-        "798 new entries this month: 2 tools dated 2026-12-13, 1 dated 2026-12-16, 295 on 2026-12-25 and 500 on 2026-12-26",
-        "295 entries added on 2026-12-25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks",
-        "500 entries added on 2026-12-26: 100 projects, 100 tools, 100 papers, 100 tips, 100 benchmarks",
+        "944 new entries this month (281 papers, 222 projects, 207 tools, 190 tips, 18 architectures, 14 guides, 12 people)",
         "Trending leader: 9router (55/100 trending score)",
-        "Enrichment queue: 2121 entries done, 30 still need work (28 generated tools hub pages and 2 digest pages lack an enrichment_status field)",
-        "Catalogue total: 2151 entries across 13 collections"
+        "Enrichment queue: 2121 entries done, 361 still need work",
+        "Catalogue total: 2482 entries across 13 collections"
       ],
       "tags": [
         "trending",
@@ -79,8 +77,11 @@
         "agentscope"
       ],
       "top_tools": [
-        "orkas",
-        "xquik"
+        "activepieces",
+        "agency-swarm",
+        "agent-leak-scan",
+        "agentgateway",
+        "agnes-harness-posttrain"
       ],
       "added_by": "maintainer",
       "entry_type": "digest",
@@ -89,7 +90,7 @@
       "slug": "digest",
       "section_path": "content/digests/2026-12",
       "display_name": "AI Arsenal Digest — 2026-12",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-29",
       "headings": [
         "TL;DR",
         "Top Projects",
@@ -100,9 +101,9 @@
         "What to Watch Next Month"
       ],
       "reading_time_minutes": 2,
-      "word_count": 381,
-      "body_html": "<h2>TL;DR</h2>\n<p>2026-12 at a glance:</p>\n<ul>\n<li>798 new entries this month: 2 tools dated 2026-12-13, 1 dated 2026-12-16, 295 on 2026-12-25 and 500 on 2026-12-26</li>\n<li>295 entries added on 2026-12-25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks</li>\n<li>500 entries added on 2026-12-26: 100 projects, 100 tools, 100 papers, 100 tips, 100 benchmarks</li>\n<li>Trending leader: 9router (55/100 trending score)</li>\n<li>Enrichment queue: 2121 entries done, 30 still need work (28 generated tools hub pages and 2 digest pages lack an enrichment_status field)</li>\n<li>Catalogue total: 2151 entries across 13 collections</li>\n</ul>\n<h2>Top Projects</h2>\n<ol>\n<li><strong>9router</strong> — trending 55/100</li>\n<li><strong>goose</strong> — trending 55/100</li>\n<li><strong>Agent Lightning</strong> — trending 55/100</li>\n<li><strong>agent-rules-books</strong> — trending 55/100</li>\n<li><strong>AgentScope</strong> — trending 55/100</li>\n</ol>\n<h2>Top Tools</h2>\n<ul>\n<li><strong>Orkas</strong> — MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations</li>\n<li><strong>Xquik</strong> — Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors</li>\n</ul>\n<h2>Research Highlights</h2>\n<p>56 new papers were added on 2026-12-25, and 100 more were added on 2026-12-26. They cover agents and reasoning, evaluation and safety, inference and efficiency, training and alignment, retrieval and memory, architectures, and surveys. Among the earlier batch are SkillsBench, GAIA2, Terminal-Bench, AgencyBench, CATS, SABER, NARA-Bench, and MARS.</p>\n<h2>Architecture Notes</h2>\n<p>No new architecture entries added this month.</p>\n<h2>Community Signals</h2>\n<p>No new community or people entries added this month.</p>\n<h2>What to Watch Next Month</h2>\n<ul>\n<li>Whether <strong>9router</strong> holds its trending lead (55/100 at publication).</li>\n<li>All 1,231 entries previously marked draft were reviewed on 2026-12-26 in 50 review slices; 0 draft entries remain.</li>\n<li>The remaining 30 queue items are generated structural pages (28 tools hub pages and 2 digests) that have no enrichment_status field.</li>\n</ul>\n<hr />\n<p><em>Generated by <code>pnpm run digest</code> on 2026-12-13 from the data layer; updated 2026-12-25 with the 295-entry expansion and 2026-12-26 with the research/tips and projects/tools promotions, plus the Kunavo gateway entry and the 500-entry freshness expansion, and a 2026-12-26 full review that promoted all 1,231 drafts to reviewed. Numbers are computed, prose is editorial.</em></p>\n",
-      "body_text": "TL;DR 2026 12 at a glance: 798 new entries this month: 2 tools dated 2026 12 13, 1 dated 2026 12 16, 295 on 2026 12 25 and 500 on 2026 12 26 295 entries added on 2026 12 25: 60 projects, 53 tools, 56 papers, 66 tips, 60 benchmarks 500 entries added on 2026 12 26: 100 projects, 100 tools, 100 papers, 100 tips, 100 benchmarks Trending leader: 9router (55/100 trending score) Enrichment queue: 2121 entries done, 30 still need work (28 generated tools hub pages and 2 digest pages lack an enrichment status field) Catalogue total: 2151 entries across 13 collections Top Projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent rules books — trending 55/100 5. AgentScope — trending 55/100 Top Tools Orkas — MIT licensed desktop app where a Commander coordinates 16 built in specialists plus Claude Code and Codex around projects, to dos and scheduled automations Xquik — Hosted REST API, MCP server and SDKs for searching X posts, replies, profiles and followers, billed per result with webhooks for account monitors Research Highlights 56 new papers were added on 2026 12 25, and 100 more were added on 2026 12 26. They cover agents and reasoning, evaluation and safety, inference and efficiency, training and alignment, retrieval and memory, architectures, and surveys. Among the earlier batch are SkillsBench, GAIA2, Terminal Bench, AgencyBench, CATS, SABER, NARA Bench, and MARS. Architecture Notes No new architecture entries added this month. Community Signals No new community or people entries added this month. What to Watch Next Month Whether 9router holds its trending lead (55/100 at publication). All 1,231 entries previously marked draft were reviewed on 2026 12 26 in 50 review slices; 0 draft entries remain. The remaining 30 queue items are generated structural pages (28 tools hub pages and 2 digests) that have no enrichment status field. Generated by pnpm run digest on 2026 12 13 from the data layer; updated 2026 12 25 with the 295 entry expansion and 2026 12 26 with the research/tips and projects/tools promotions, plus the Kunavo gateway entry and the 500 entry freshness expansion, and a 2026 12 26 full review that promoted all 1,231 drafts to reviewed. Numbers are computed, prose is editorial.",
+      "word_count": 260,
+      "body_html": "<h2>TL;DR</h2>\n<p>2026-12 at a glance:</p>\n<ul>\n<li>944 new entries this month (281 papers, 222 projects, 207 tools, 190 tips, 18 architectures, 14 guides, 12 people)</li>\n<li>Trending leader: 9router (55/100 trending score)</li>\n<li>Enrichment queue: 2121 entries done, 361 still need work</li>\n<li>Catalogue total: 2482 entries across 13 collections</li>\n</ul>\n<h2>Top Projects</h2>\n<ol>\n<li><strong>9router</strong> — trending 55/100</li>\n<li><strong>goose</strong> — trending 55/100</li>\n<li><strong>Agent Lightning</strong> — trending 55/100</li>\n<li><strong>agent-rules-books</strong> — trending 55/100</li>\n<li><strong>AgentScope</strong> — trending 55/100</li>\n</ol>\n<h2>Top Tools</h2>\n<ul>\n<li><strong>Activepieces</strong> — Open-source workspace for AI agents, flows, tables, chat and MCP tools with 770+ app integrations</li>\n<li><strong>Agency Swarm</strong> — Open-source Python framework for multi-agent orchestration built on the OpenAI Agents SDK and Responses API</li>\n<li><strong>Agent Leak Scanner</strong> — Client-side Python CLI and browser workbench that scans Cursor, Claude Code, Codex and Windsurf transcripts for leaked secrets</li>\n<li><strong>agentgateway</strong> — Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway</li>\n<li><strong>Agnes Harness Post-Training Workbench</strong> — Open-source Agnes Harness plugin for approved SFT, CPT, DPO, GRPO and SWE-RL training, evaluation, and hosted or local deployment</li>\n</ul>\n<h2>Research Highlights</h2>\n<ul>\n<li>281 new paper entries added this month.</li>\n</ul>\n<h2>Architecture Notes</h2>\n<ul>\n<li>18 new architecture entries added this month.</li>\n</ul>\n<h2>Community Signals</h2>\n<ul>\n<li>12 new community or people entries added this month.</li>\n</ul>\n<h2>What to Watch Next Month</h2>\n<ul>\n<li>Whether <strong>9router</strong> holds its trending lead (55/100 at publication).</li>\n<li>The enrichment queue (361 entries) — close it out for fresher review stamps.</li>\n</ul>\n<hr />\n<p><em>Generated by <code>pnpm run digest</code> on 2026-12-29 from the data layer; numbers are computed, prose is editorial.</em></p>\n",
+      "body_text": "TL;DR 2026 12 at a glance: 944 new entries this month (281 papers, 222 projects, 207 tools, 190 tips, 18 architectures, 14 guides, 12 people) Trending leader: 9router (55/100 trending score) Enrichment queue: 2121 entries done, 361 still need work Catalogue total: 2482 entries across 13 collections Top Projects 1. 9router — trending 55/100 2. goose — trending 55/100 3. Agent Lightning — trending 55/100 4. agent rules books — trending 55/100 5. AgentScope — trending 55/100 Top Tools Activepieces — Open source workspace for AI agents, flows, tables, chat and MCP tools with 770+ app integrations Agency Swarm — Open source Python framework for multi agent orchestration built on the OpenAI Agents SDK and Responses API Agent Leak Scanner — Client side Python CLI and browser workbench that scans Cursor, Claude Code, Codex and Windsurf transcripts for leaked secrets agentgateway — Rust proxy that routes LLM, MCP and A2A traffic through one self hosted or Kubernetes gateway Agnes Harness Post Training Workbench — Open source Agnes Harness plugin for approved SFT, CPT, DPO, GRPO and SWE RL training, evaluation, and hosted or local deployment Research Highlights 281 new paper entries added this month. Architecture Notes 18 new architecture entries added this month. Community Signals 12 new community or people entries added this month. What to Watch Next Month Whether 9router holds its trending lead (55/100 at publication). The enrichment queue (361 entries) — close it out for fresher review stamps. Generated by pnpm run digest on 2026 12 29 from the data layer; numbers are computed, prose is editorial.",
       "quality_grade": "D",
       "quality_score": 59
     }

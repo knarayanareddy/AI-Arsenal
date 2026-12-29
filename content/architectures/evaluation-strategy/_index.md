@@ -26,6 +26,8 @@ Choosing a specific evaluation platform (Langfuse vs LangSmith vs Braintrust) is
 
 ### Recently Added
 
+- [Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks](./agent-harness-evaluation.md)
+- [Post-Training Regression Evaluation: Accuracy Re-run vs Continual Forgetting Suite vs Behavioral Canaries](./post-training-regression-evaluation.md)
 - [LLM-as-Judge vs Human Evaluation vs Reference-Based Metrics: How Should You Grade Outputs?](./llm-as-judge-vs-human-evaluation.md)
 - [Choosing an Evaluation Strategy: Golden Datasets, Model-Graded Evals, and Human Review](./choose-eval-framework.md)
 - [Choosing an Observability Approach: Integration Model First, Feature List Second](./choose-observability-tool.md)
@@ -36,6 +38,8 @@ _No star-tracked entries yet._
 
 ### Browse All
 
+- [Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks](./agent-harness-evaluation.md) — 
 - [Choosing an Evaluation Strategy: Golden Datasets, Model-Graded Evals, and Human Review](./choose-eval-framework.md) — 
 - [Choosing an Observability Approach: Integration Model First, Feature List Second](./choose-observability-tool.md) — 
 - [LLM-as-Judge vs Human Evaluation vs Reference-Based Metrics: How Should You Grade Outputs?](./llm-as-judge-vs-human-evaluation.md) — 
+- [Post-Training Regression Evaluation: Accuracy Re-run vs Continual Forgetting Suite vs Behavioral Canaries](./post-training-regression-evaluation.md) — 

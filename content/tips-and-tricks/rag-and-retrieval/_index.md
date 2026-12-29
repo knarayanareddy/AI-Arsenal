@@ -28,6 +28,9 @@ Choosing between naive RAG and agentic RAG, or designing a new retrieval archite
 
 ### Recently Added
 
+- [Increase the Candidate Pool When Memory Retrieval Underfills the Budget](./increase-candidate-pool-when-memory-retrieval-underfills-the-budget.md)
+- [Keep Edge Memory Writes LLM-Free and Resolve Dates With Rules](./keep-edge-memory-writes-llm-free.md)
+- [Store Graph Triplets in a Separate Search Index](./store-graph-triplets-in-a-separate-search-index.md)
 - [Add Recursive Summaries for Broad Questions](./add-recursive-summaries-for-broad-questions.md)
 - [Apply Embedding Model Query and Passage Prefixes](./apply-embedding-model-query-and-passage-prefixes.md)
 - [Drop HTML Boilerplate Before Chunking](./drop-html-boilerplate-before-chunking.md)
@@ -35,9 +38,6 @@ Choosing between naive RAG and agentic RAG, or designing a new retrieval archite
 - [Flag Low-Confidence OCR Pages Before Indexing](./flag-low-confidence-ocr-pages-before-indexing.md)
 - [Merge Multi-Query Results With Reciprocal Rank Fusion](./merge-multi-query-results-with-reciprocal-rank-fusion.md)
 - [Prepend LLM-Written Document Context to Chunks](./prepend-llm-written-document-context-to-chunks.md)
-- [Rank Chunks With Maximal Marginal Relevance for Diversity](./rank-chunks-with-maximal-marginal-relevance-for-diversity.md)
-- [Return Structured Citations From Retrieved Chunks](./return-structured-citations-from-retrieved-chunks.md)
-- [Use HyDE for Short Queries Without Relevance Labels](./use-hyde-for-short-queries-without-relevance-labels.md)
 
 ### Most Popular
 
@@ -62,7 +62,9 @@ _No star-tracked entries yet._
 - [Filter Chunks by Validity Date at Query Time](./filter-chunks-by-validity-date-at-query-time.md) — 
 - [Flag Low-Confidence OCR Pages Before Indexing](./flag-low-confidence-ocr-pages-before-indexing.md) — 
 - [Report Citation Precision and Coverage in RAG Evals](./include-citation-precision-and-coverage-in-rag-evals.md) — 
+- [Increase the Candidate Pool When Memory Retrieval Underfills the Budget](./increase-candidate-pool-when-memory-retrieval-underfills-the-budget.md) — 
 - [Instruct the Model to Answer Only From Retrieved Context, With a No-Answer Escape Hatch](./instruct-the-model-to-answer-only-from-retrieved-context.md) — 
+- [Keep Edge Memory Writes LLM-Free and Resolve Dates With Rules](./keep-edge-memory-writes-llm-free.md) — 
 - [Keep Instructions Outside Retrieved Context](./keep-instructions-outside-retrieved-context.md) — 
 - [Store Source Page and Section Metadata With Every Chunk](./keep-source-page-and-section-metadata.md) — 
 - [Keep Table Headers and Row Context Inside Every Table Chunk](./keep-table-headers-and-row-context-in-chunks.md) — 
@@ -77,6 +79,7 @@ _No star-tracked entries yet._
 - [Return Structured Citations From Retrieved Chunks](./return-structured-citations-from-retrieved-chunks.md) — 
 - [Start With Zero Chunk Overlap, Then Add It Where Needed](./start-with-zero-chunk-overlap.md) — 
 - [Store ACL and Tenant Metadata on Every Chunk](./store-acl-and-tenant-metadata-on-every-chunk.md) — 
+- [Store Graph Triplets in a Separate Search Index](./store-graph-triplets-in-a-separate-search-index.md) — 
 - [Store Parser and Chunker Version With Every Chunk](./store-parser-version-with-every-chunk.md) — 
 - [Test RAG Filters and Unanswerable Queries as Part of Eval](./test-rag-filters-and-unanswerable-queries-as-part-of-eval.md) — 
 - [Treat Retrieved Text as Untrusted Input](./treat-retrieved-text-as-untrusted.md) — 

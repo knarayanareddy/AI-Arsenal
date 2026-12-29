@@ -28,6 +28,8 @@ Building a full observability platform or choosing a tracing vendor is a disguis
 
 ### Recently Added
 
+- [Log the Semantic Contract Beside Numeric Answers](./log-the-semantic-contract-beside-numeric-answers.md)
+- [Track Per-Agent Model Calls and Tool Starts With Tracing Callbacks](./track-per-agent-model-calls-and-tool-starts-with-tracing-callbacks.md)
 - [Store Online Eval Scores on the Trace That Produced Them](./attach-online-eval-scores-to-traces.md)
 - [Separate Synthetic, Canary, and Eval Traffic From User-Facing Metrics](./exclude-synthetic-traffic-from-user-metrics.md)
 - [Log Cache Lookup Score, Threshold, and Outcome on Every Request](./log-cache-lookup-score-and-outcome.md)
@@ -36,8 +38,6 @@ Building a full observability platform or choosing a tracing vendor is a disguis
 - [Record Agent Loop Exit Reason and Iteration Count on Every Run](./record-agent-loop-exit-reason-and-iteration-count.md)
 - [Record the Tool List Exposed to the Model and the Tool It Chose](./record-available-tools-and-selected-tool.md)
 - [Record Provider Request IDs Alongside Your Own Trace IDs](./record-provider-request-ids-in-llm-spans.md)
-- [Record Structured Output Validation Errors and Repair Attempts](./record-structured-output-validation-errors-and-repairs.md)
-- [Trace Query Rewrites, Metadata Filters, and Reranker Scores](./trace-query-rewrites-filters-and-reranker-scores.md)
 
 ### Most Popular
 
@@ -63,6 +63,7 @@ _No star-tracked entries yet._
 - [Log Both the Raw Model Output and the Parsed Result](./log-raw-and-parsed-model-outputs.md) — 
 - [Log the Retrieved Context for Every RAG Answer](./log-retrieved-context.md) — 
 - [Log Stream Abort Reason and Partial Output on Early Termination](./log-stream-abort-reason-and-partial-output.md) — 
+- [Log the Semantic Contract Beside Numeric Answers](./log-the-semantic-contract-beside-numeric-answers.md) — 
 - [Log Token Counts and Cost Per Request](./log-token-counts-and-cost-per-request.md) — 
 - [Make Tool-Argument and Content Logging Opt-In by Default](./make-tool-argument-logging-opt-in-by-default.md) — 
 - [Pin and Log the Model Version in Every Trace](./pin-and-log-the-model-version-in-traces.md) — 
@@ -84,6 +85,7 @@ _No star-tracked entries yet._
 - [Store the Trace ID With Every User Feedback Event](./store-trace-id-with-user-feedback.md) — 
 - [Trace Query Rewrites, Metadata Filters, and Reranker Scores](./trace-query-rewrites-filters-and-reranker-scores.md) — 
 - [Trace Tool Call Arguments and Return Values, Not Just Final Answers](./trace-tool-inputs-and-outputs.md) — 
+- [Track Per-Agent Model Calls and Tool Starts With Tracing Callbacks](./track-per-agent-model-calls-and-tool-starts-with-tracing-callbacks.md) — 
 - [Track Refusal and Non-Answer Rates as a First-Class Regression Signal](./track-refusal-rates-as-a-regression-signal.md) — 
 - [Use OpenTelemetry GenAI Attribute Names for Model Spans](./use-genai-semantic-conventions-for-model-spans.md) — 
 - [Version the Judge Prompt and Rubric on Every Eval Score](./version-the-judge-prompt-and-rubric-in-scores.md) — 
