@@ -19,7 +19,7 @@ The most important rule:
 
 You need:
 
-- Node.js 20 or newer
+- Node.js 22 or newer
 - pnpm 9 or newer
 
 Check your versions:
