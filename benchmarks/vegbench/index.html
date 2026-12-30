@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VegBench · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/vegbench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="VegBench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/vegbench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="VegBench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"VegBench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/vegbench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>VegBench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>VegBench is a geospatial classification benchmark posted on 2026-12-24 and accepted to ICLR 2027. It standardises expert vegetation-classification and accuracy-assessment surveys from California so that geospatial foundation models can be tested on their ability to recover a hierarchy of ecosystem categories rather than broad land-cover labels. Its headline result is that current models capture coarse structure but lose resolution at fine vegetation alliances.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> hierarchical ecosystem classification from field-survey records, using accuracy, balanced accuracy, and hierarchical accuracy at both coarse and fine levels.</li>
+<li><strong>Does not measure:</strong> species detection, biomass or carbon estimation, segmentation quality, causal effects of climate or management, or performance outside the California vegetation and survey distribution.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<p>The released benchmark contains 43,227 expert surveys and 359 vegetation alliances with a fixed split. The authors evaluate probe-based and supervised approaches over remote-sensing imagery, time series, coordinates, and environmental covariates; the site reports scores as mean ± standard deviation across three seeds. The benchmark package is installed locally and accepts prediction files keyed by survey ID, which keeps the official split reproducible.</p>
+<ul>
+<li><strong>Dataset:</strong> VegBench: 43,227 expert vegetation surveys covering 359 vegetation alliances in California, with hierarchical labels and a fixed benchmark split.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/elenagsierra/VegBench</li>
+<li><strong>Evaluation setup:</strong> Preserve the supplied survey IDs and benchmark split. Models may use remote-sensing imagery, time series, coordinates, or environmental features; predictions are scored at the survey level with accuracy, balanced accuracy, and hierarchical accuracy across three seeds.</li>
+<li><strong>Version:</strong> VegBench benchmark release described in arXiv:2612.40122 (ICLR 2027)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>accuracy</strong> — higher is better — Share of held-out surveys assigned to the correct vegetation class.</li>
+<li><strong>balanced accuracy</strong> — higher is better — Class-balanced accuracy for vegetation categories with very different survey counts.</li>
+<li><strong>hierarchical accuracy</strong> — higher is better — Credit for predictions at coarse and fine levels of the vegetation hierarchy.</li>
+</ul>
+<p>Accuracy rewards the right fine-grained label on each survey. Balanced accuracy prevents the most common vegetation classes from dominating the headline number. Hierarchical accuracy gives credit when a prediction is correct at a coarser level of the vegetation hierarchy, which helps separate a model that knows the broad ecosystem from one that resolves local alliances.</p>
+<h2>How to Run</h2>
+<p>Clone the repository, install the package in a Python 3.12 environment, download the benchmark data from Hugging Face, and score a prediction file against the supplied split. The commands below are the inference path documented in the official README.</p>
+<pre><code class="language-bash">git clone https://github.com/elenagsierra/VegBench.git
+cd VegBench
+python3 -m pip install .
+# Download the benchmark from https://huggingface.co/datasets/elenagsierra/VegBench
+vegbench evaluate --benchmark reproducibility/a_make_benchmark/ii_split/benchmark.csv \
+  --predictions predictions.csv --target alliance
+</code></pre>
+<p>Use the <code>embeddings</code> extra and <code>vegbench embeddings</code> when the model exposes saved representations instead of class predictions. The project README documents the required prediction columns and the hierarchy target names.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Aggregate accuracy hides ecological resolution: a model can separate forest from desert while failing on fine vegetation alliances that conservation and wildfire work need.</li>
+<li>The surveys span decades of field work across California, so site and time correlation can leak across splits if the supplied split and survey IDs are changed.</li>
+<li>The project site compares 33 model and data combinations that use different imagery, features, and training budgets, so its rows are not a controlled model-only ranking.</li>
+<li>The benchmark, labels, and imagery are public; future geospatial models may train on them, so report the evaluation date and check for overlap with pretraining data.</li>
+</ul>
+<p>Two failure modes matter most in practice. First, a model can look strong on overall accuracy yet miss the fine alliances that motivate the benchmark; always read the fine and hierarchical breakdowns. Second, changing the split or dropping survey IDs creates a different benchmark, especially when nearby sites share imagery and survey crews. The public data allow contamination checks only against the model's training cutoff, not against undisclosed pretraining corpora.</p>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>A high coarse-level score with a weak fine-level score means the model captures regional climate and land-cover structure, not the local vegetation distinctions the benchmark targets.</li>
+<li>Balanced accuracy is the more honest aggregate when survey counts vary sharply across the 359 alliances; report it beside plain accuracy.</li>
+<li>Treat the project-site results as a dated snapshot of heterogeneous model and data combinations, not as a permanent ranking of model families.</li>
+<li>Compare rows only when they use the same imagery sources, feature sets, and training budget; otherwise attribute the difference to the input pipeline.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Keep the supplied survey IDs and split unchanged, and report accuracy, balanced accuracy, and hierarchical accuracy for each taxonomic level.</li>
+<li>Compare a new geospatial foundation model against the remote-sensing and environmental-covariate baselines reported on the project site.</li>
+<li>Use VegBench to test whether a model has fine ecological resolution, not as a general measure of geospatial reasoning.</li>
+<li>Record which imagery sources, dates, and feature sets were used, because those inputs explain more variance than model family in several comparisons.</li>
+</ul>
+<p>For ecological or conservation decisions, pair VegBench with a local field-validation set from the target region. The benchmark's survey records are expert-collected but still observational; a strong score does not certify that a prediction will hold for a new site or a different vegetation classification scheme.</p>
+<h2>Related Benchmarks</h2>
+<p>Existing general vision and multimodal benchmarks such as MMMU and BLINK test broad image reasoning, while this entry isolates hierarchical geospatial classification. No other benchmark in the Arsenal uses the California vegetation survey hierarchy, so it should be read beside domain-specific vision benchmarks rather than as a replacement for them.</p>
+<h2>Relation to the Arsenal</h2>
+<p>VegBench belongs in the multimodal evaluation set for remote-sensing and vision foundation models. It is useful to teams building land-cover classification, conservation screening, or geospatial question-answering pipelines because it separates coarse ecosystem recognition from the fine resolution those systems need. Combine it with dataset-provenance checks and the catalog's evaluation-design guidance on balanced accuracy and split integrity.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://vegbench.csail.mit.edu/" rel="noopener noreferrer nofollow" target="_blank">Official project site and results</a></li>
+<li><a href="https://github.com/elenagsierra/VegBench" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/elenagsierra/VegBench" rel="noopener noreferrer nofollow" target="_blank">Hugging Face dataset</a></li>
+<li><a href="https://arxiv.org/abs/2612.40122" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.40122)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Use All-Linear LoRA Targets with Dropout · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tips/use-all-linear-lora-targets/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Use All-Linear LoRA Targets with Dropout · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tips/use-all-linear-lora-targets/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Use All-Linear LoRA Targets with Dropout · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Use All-Linear LoRA Targets with Dropout · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/tips/use-all-linear-lora-targets/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Use All-Linear LoRA Targets with Dropout</h1><div class="ssg-body"><h2>What &amp; Why</h2>
+<p>PEFT's default LoRA target modules follow the model architecture and often cover only attention query and value projections. The QLoRA paper and PEFT docs describe <code>target_modules="all-linear"</code> as the way to add adapters to all linear layers like the QLoRA recipe, excluding the output layer for standard <code>PreTrainedModel</code> classes. Adding the MLP projections gives the adapter more places to represent task changes, at the cost of more trainable parameters. <code>lora_dropout</code> adds dropout to the adapter path; typical values in the TRL PEFT guide are 0.05 to 0.1.</p>
+<h2>Before / After</h2>
+<p><strong>Before:</strong> <code>LoraConfig(r=16, lora_alpha=32)</code> relies on the default target modules for the architecture, which may be only <code>q_proj</code> and <code>v_proj</code>. The adapter has fewer trainable parameters and cannot adjust the MLP blocks where much of the task-specific transformation may live.</p>
+<p><strong>After:</strong> set <code>target_modules="all-linear"</code> and an explicit dropout value. The adapter covers attention and MLP projections; inspect the printed parameter count and module names before training.</p>
+<pre><code class="language-python">from peft import LoraConfig
+
+peft_config = LoraConfig(
+    r=16,
+    lora_alpha=32,
+    lora_dropout=0.05,
+    target_modules="all-linear",
+    task_type="CAUSAL_LM",
+)
+</code></pre>
+<h2>Implementation</h2>
+<p>Use the PEFT/TRL integration for your trainer, print trainable parameters, and list the module names that received adapters. Compare one run with the default target set at the same rank and training steps. If the model needs new tokens or a changed output head, add those modules with <code>modules_to_save</code>; <code>all-linear</code> does not train newly initialised heads by itself. Save the adapter with its base revision.</p>
+<h2>Gotchas</h2>
+<ul>
+<li><code>all-linear</code> can adapt projection layers in multimodal connectors or other modules you did not intend. Inspect names and exclude modules when needed.</li>
+<li>Setting <code>lora_alpha</code> without checking the scaling (<code>alpha/r</code>) changes effective update magnitude; changing rank and alpha together alters training beyond adding capacity.</li>
+<li>A higher rank is not automatically better. Compare validation results and adapter size; task data volume can limit what extra parameters learn.</li>
+</ul>
+<h2>When NOT to Apply</h2>
+<ul>
+<li>Tight VRAM or adapter-size limits where attention-only adapters already meet the quality bar.</li>
+<li>Architectures where module names are unusual or <code>all-linear</code> errors; specify the target list manually instead.</li>
+</ul>
+<h2>Verification</h2>
+<p>Print trainable parameters for default and all-linear configurations at the same rank, and confirm the expected projection modules appear in the adapter. Evaluate both adapters on the same held-out set with matched training steps and learning rate. Keep the configuration that wins on task metrics and record trainable-parameter count and training memory.</p>
+</div></article></div>
+  </body>
+</html>

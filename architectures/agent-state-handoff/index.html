@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent State Handoff: Raw Transcript Replay vs Compact Summary vs Compiled Task State · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-state-handoff/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent State Handoff: Raw Transcript Replay vs Compact Summary vs Compiled Task State · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-state-handoff/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent State Handoff: Raw Transcript Replay vs Compact Summary vs Compiled Task State · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent State Handoff: Raw Transcript Replay vs Compact Summary vs Compiled Task State · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-state-handoff/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent State Handoff: Raw Transcript Replay vs Compact Summary vs Compiled Task State</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Agent handoffs are usually described as a context-window problem, but they are also an authority and cost problem. Four papers posted on arXiv between 2026-12-23 and 2026-12-24 offer different answers: Authorization-Preserving Context keeps authority and revocation epochs in typed fragments, ELPAC learns shorter inter-agent protocols, MAC-Nav shares a small structured trace, and State-Centric Task Compilation moves the model out of the runtime loop by compiling a specification into a frozen specialist. This decision is about what crosses the boundary, not only how many tokens it contains.</p>
+<h2>The Decision</h2>
+<p>Choose raw replay when fidelity matters more than cost and the handoff is rare. Choose a compact structured handoff when the receiver needs decisions and pointers, not full history. Choose compiled task state when the same task family runs repeatedly and a frozen specialist can replace per-step model calls. Authority-bearing content is the exception: a plain summary or transcript should not be the carrier for permissions, revocation epochs, or obligations, because lossy transformations can detach a request from its original scope.</p>
+<h2>Decision Framework</h2>
+<p>First ask whether the receiver performs a repeated, stable task. If yes and per-step reasoning is expensive, task compilation is worth evaluating; measure compile cost against runtime savings and keep a recompilation path. If the task is one-off or changes constantly, use replay or a compact handoff. Next inspect the content: exact tool evidence, user instructions, or authority constraints mean the handoff needs typed fields and identifiers, not a prose summary alone.</p>
+<p>The recent papers provide mechanisms, not a head-to-head benchmark. ELPAC reports a 64% average reduction in output tokens across five communication-intensive tasks and five model configurations, while keeping protocols human-readable. MAC-Nav reports success rising from 73.3% to 90.0% with two agents, but path efficiency fell from 0.733 to 0.282 and steps to success rose from 19.0 to 33.8, so concise handoffs are not free. SCTC reports about 70x faster per-episode runtime on Craftax with mean reward similar to a direct agent.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Raw transcript replay.</strong> Replay is transparent and easy to debug, which is why it is common in early multi-agent systems. It is also the most expensive and least secure default: the receiving agent must re-read every token, and stale plans or untrusted text can be mistaken for current instructions. Use it when the transcript is short, the handoff is rare, and the receiver must verify exact wording. Redact secrets and separate out authority fields before replay.</p>
+<p><strong>Compact summary or structured trace.</strong> ELPAC learns a communication protocol without updating model weights and jointly optimises sender output length, receiver processing effort, and architecture-specific decoding cost. MAC-Nav demonstrates a hand-written five-field trace for two navigation agents: location, explored area, object, target status, and intent. The navigation result is a warning as much as a win: success improved, but the pair explored 38.3% less overlap while taking more steps and losing path efficiency. Treat every field in the handoff schema as a cost and a possible omission; validate the schema and measure end-task quality, not only token count.</p>
+<p><strong>Compiled task state.</strong> SCTC uses a coding agent offline to compile a task specification into a state and memory module, a visual encoder, and a control policy. At runtime the model is not the controller; it runs the frozen specialist through a fixed interface. In the reported Craftax experiment, a specialist compiled by Astra matched the direct agent's mean reward while running about 70x faster per episode. In object pushing, updating only the visual encoder restored success under visual perturbations. The architecture's benefit depends on amortisation: if the task runs once, the compile cost dominates; if the environment changes continuously, the specialist may drift and need recompilation.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Summarising authority.</strong> Turning a permission or scope constraint into a sentence invites loss; keep authority, provenance, and revocation epochs in typed fields that the tool boundary can check.</li>
+<li><strong>Replaying everything.</strong> Full transcripts grow cost and can carry poisoned or stale text into the next agent; pass only what the receiver needs.</li>
+<li><strong>Assuming two agents need full chain-of-thought.</strong> MAC-Nav's concise structured messages improved coordination but hurt path efficiency; measure both success and cost.</li>
+<li><strong>Compiling once and never revalidating.</strong> A specialist's state interface isolates what changed; use localised recompilation when perception or task inputs drift instead of retraining or recompiling the whole system blindly.</li>
+<li><strong>Conflating communication protocol with memory.</strong> A learned protocol is not a durable memory store; it should not be the only place a constraint or evidence pointer survives.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This guidance is marked evolving because typed-context protocols, learned agent protocols, and task compilation are all moving targets. If tool-calling protocols standardise signed state fragments, some custom handoff schemas may become simpler. New work on scoped procedural memory and agent harnesses may also change whether compilation should target a policy, a program, or a reusable skill library. The reported gains come from specific benchmarks and models; re-measure token savings, latency, and task quality on your own handoff trace.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="./choose-context-window-management-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Managing a Growing Context Window</a> covers truncation, summarisation, and retrieval offload; this page narrows the choice to what crosses an agent boundary.</li>
+<li><a href="./single-agent-vs-multi-agent.md" rel="noopener noreferrer nofollow" target="_blank">Single Agent vs Multi-Agent</a> decides whether a handoff is needed at all.</li>
+<li><a href="./choose-structured-output-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Getting Structured Output from LLMs</a> is the mechanism for enforcing typed handoff payloads.</li>
+<li><a href="../model-selection/choose-agent-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Framework</a> determines how state and tool calls are represented.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40743" rel="noopener noreferrer nofollow" target="_blank">Authorization-Preserving Context for AI Agents</a> — arXiv:2612.40743, posted 2026-12-24; typed fragments and request-complete lifecycle.</li>
+<li><a href="https://arxiv.org/abs/2612.39676" rel="noopener noreferrer nofollow" target="_blank">Learning Efficient Linguistic Protocols for Agent Communication</a> — arXiv:2612.39676, posted 2026-12-23; ELPAC protocol learning.</li>
+<li><a href="https://arxiv.org/abs/2612.40577" rel="noopener noreferrer nofollow" target="_blank">Coding Agents as Task Compilers: From Specifications to State-Centric Visual Control Specialists</a> — arXiv:2612.40577, posted 2026-12-24; SCTC.</li>
+<li><a href="https://arxiv.org/abs/2612.40565" rel="noopener noreferrer nofollow" target="_blank">MAC-Nav: Multi-Agent Collaborative Navigation via Text-Based Reasoning Trace Sharing</a> — arXiv:2612.40565, posted 2026-12-24; structured trace sharing and its efficiency cost.</li>
+<li><a href="./choose-context-window-management-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Managing a Growing Context Window</a></li>
+<li><a href="./single-agent-vs-multi-agent.md" rel="noopener noreferrer nofollow" target="_blank">Single Agent vs Multi-Agent</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

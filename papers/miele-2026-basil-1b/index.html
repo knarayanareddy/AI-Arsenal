@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training · AI Arsenal</title>
+    <meta name="description" content="A 1B block-diffusion reasoning model trained with 89B tokens and about 1,500 H200 GPU-hours matches larger diffusion models trained with far more compute and runs at roughly 900 tokens per second on o" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/miele-2026-basil-1b/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training · AI Arsenal">
+    <meta property="og:description" content="A 1B block-diffusion reasoning model trained with 89B tokens and about 1,500 H200 GPU-hours matches larger diffusion models trained with far more compute and runs at roughly 900 tokens per second on o">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/miele-2026-basil-1b/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training · AI Arsenal">
+    <meta name="twitter:description" content="A 1B block-diffusion reasoning model trained with 89B tokens and about 1,500 H200 GPU-hours matches larger diffusion models trained with far more compute and runs at roughly 900 tokens per second on o">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training · AI Arsenal","description":"A 1B block-diffusion reasoning model trained with 89B tokens and about 1,500 H200 GPU-hours matches larger diffusion models trained with far more compute and runs at roughly 900 tokens per second on o","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/miele-2026-basil-1b/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training</h1><p class="ssg-lede">A 1B block-diffusion reasoning model trained with 89B tokens and about 1,500 H200 GPU-hours matches larger diffusion models trained with far more compute and runs at roughly 900 tokens per second on o</p><div class="ssg-body"><h2>Overview</h2>
+<p>Basil 1B is a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code, and science. Unlike autoregressive models that emit one token at a time, Basil denoises blocks of tokens jointly. The paper describes the complete recipe: pretraining and supervised fine-tuning, reinforcement-learning post-training, merging three domain experts, and a self-speculative inference engine. Its main claim is resource efficiency at the 1B scale.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is an end-to-end training report for a small diffusion language model, with token counts, GPU-hours, FLOPs, and inference throughput rather than only a model card.</li>
+<li>The looped middle layers and block-diffusion design connect architecture work with post-training and serving, bridging the training and inference shelves.</li>
+<li>The reported throughput makes this a useful reference for teams exploring diffusion language models that can commit several tokens per forward pass.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper introduces Basil 1B, a block diffusion language model that uses uniform-state diffusion inside blocks of 32 tokens, a diffusion transformer with looped middle layers, and self-conditioning between denoising passes. It contributes a complete training pipeline: pretraining on about 89B tokens, supervised fine-tuning, reinforcement-learning post-training, and training three domain experts followed by a merged update with rescaling so the sum does not break the model. It also describes self-speculative decoders and a dedicated inference engine that commit several tokens per forward pass, and reports benchmark and throughput results from that full stack.</p>
+<h2>Key Results</h2>
+<p>According to the 2026 report, pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline including reinforcement learning used about 2×10^21 FLOPs. On four reasoning benchmarks, Basil matches diffusion models of 1.7B to 8B parameters trained with 55 to 185 times more compute and outperforms autoregressive models of its size. With self-speculative decoding and its inference engine, Basil generates about 900 tokens per second on one H200 at its best accuracy and more than 1,400 tokens per second in FP8. These are author-reported results, not independent reproductions.</p>
+<h2>Methodology</h2>
+<p>Pretraining uses block diffusion with a 32-token block size and a diffusion transformer whose middle layers are looped. Self-conditioning feeds information between denoising passes. After supervised fine-tuning, the authors apply reinforcement-learning post-training, train three domain experts, and merge them with a rescaling step applied to each merged update so that summing the experts does not destabilise the model. A self-speculative decoder and a custom inference engine then commit multiple tokens per forward pass. The abstract does not list the four benchmark names, the data mixtures in detail, or the reinforcement-learning hyperparameters; it says the full recipe is in the paper.</p>
+<h2>Practical Applicability</h2>
+<p>If you are evaluating small reasoning models under a fixed compute budget, Basil is a useful reference point because it reports data, GPU-hours, FLOPs, and tokens per second together. Teams building diffusion language models can study the block size, looped layers, and expert-merging rescale as separate design choices, then test each ablation on their own hardware. The throughput numbers apply to the described H200 and FP8 setup, so reproduce them on your serving stack before using them for capacity planning. The paper does not provide code, so treat the recipe as a design guide rather than a ready-to-run training release.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The paper reports author-run results on four unnamed reasoning benchmarks, with no third-party reproduction identified as of 2026-12-28. The compute budget is large for many academic labs, and the single-node H200 setup is specific hardware; the 1,400 tokens-per-second FP8 number is a best-case serving claim that depends on the self-speculative decoder and custom engine. The abstract gives limited detail on data mixtures, benchmark contamination checks, RL hyperparameters, and expert-merging failure modes. Diffusion language models can have different failure patterns from autoregressive models, especially on long-form or tool-use tasks that are not covered by the four reasoning benchmarks. No code link appears on the arXiv page, so independent verification of the training recipe is limited.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-28, and no code repository was linked from the arXiv abstract page. A reproduction would need the model architecture, training mixtures, three expert checkpoints, the update-rescaling formula, and the self-speculative inference engine. Follow-up work should test whether the recipe transfers to other hardware, larger parameter counts, and non-reasoning tasks, and should compare against strong autoregressive baselines at the same token budget.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Basil sits with open-model training reports and efficient inference work in the Arsenal. It connects architecture decisions about looped transformers and diffusion to the training shelf by showing a full post-training pipeline around them. It is also relevant to serving entries on speculative decoding because the throughput result depends on self-speculation and a dedicated engine.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.37545" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.37545" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

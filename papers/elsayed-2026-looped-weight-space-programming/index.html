@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning · AI Arsenal</title>
+    <meta name="description" content="Asking an LLM to write one algorithm step into a looped transformer's weights solves 100% of Maze-Hard test mazes with a 20K-weight model where gradient descent solves 0%, and generalizes to 100,000x1" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/elsayed-2026-looped-weight-space-programming/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning · AI Arsenal">
+    <meta property="og:description" content="Asking an LLM to write one algorithm step into a looped transformer's weights solves 100% of Maze-Hard test mazes with a 20K-weight model where gradient descent solves 0%, and generalizes to 100,000x1">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/elsayed-2026-looped-weight-space-programming/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning · AI Arsenal">
+    <meta name="twitter:description" content="Asking an LLM to write one algorithm step into a looped transformer's weights solves 100% of Maze-Hard test mazes with a 20K-weight model where gradient descent solves 0%, and generalizes to 100,000x1">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning · AI Arsenal","description":"Asking an LLM to write one algorithm step into a looped transformer's weights solves 100% of Maze-Hard test mazes with a 20K-weight model where gradient descent solves 0%, and generalizes to 100,000x1","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/elsayed-2026-looped-weight-space-programming/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning</h1><p class="ssg-lede">Asking an LLM to write one algorithm step into a looped transformer's weights solves 100% of Maze-Hard test mazes with a 20K-weight model where gradient descent solves 0%, and generalizes to 100,000x1</p><div class="ssg-body"><h2>Overview</h2>
+<p>Looped weight-space programming asks a language model to write an algorithm into the weights of a single Transformer block instead of producing a text trace. A looped transformer then repeats that block as many times as the input requires. On Maze-Hard, a written transformer with 20K weights solves 100% of test mazes, while gradient descent on the same architecture solves 0%.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Offers a contrast to standard gradient-based training: known algorithmic solutions are written directly into weights and executed by looping.</li>
+<li>Reports strong length generalization, including a 100,000x100,000 maze, which is hard for fixed-depth models trained on smaller grids.</li>
+<li>Releases code and weights, and reports token costs for nine benchmarks, making it a concrete testbed for optimization and interpretability research.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The method uses an LLM to write the weights of a single block that implements one step of an algorithm. The same block is applied repeatedly in a looped transformer, so the number of iterations adapts to input size. On Maze-Hard, the written 20K-weight transformer solves 100% of test mazes, while gradient descent on the same architecture solves 0% even with a 16x wider variant trained with more computation than the strongest baselines. Because the loop repeats a deterministic step, the written weights generalize far beyond the sizes the LLM checked, to a 100,000x100,000 maze. The recipe reaches 100% on eight more benchmarks at $1-$37 in tokens each.</p>
+<h2>Key Results</h2>
+<ul>
+<li>On Maze-Hard (2026), a written transformer with 20K weights solves 100% of test mazes, while gradient descent on the same architecture solves 0%; a 16x wider trained variant also solves 0%.</li>
+<li>The written weights generalize to a 100,000x100,000 maze (2026), and the same recipe reaches 100% on eight more benchmarks for $1-$37 in tokens each (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>An LLM writes a single-step algorithm into the weights of a Transformer block. The resulting block executes in a loop, repeating the written step until the input is processed. The paper compares written transformers with gradient-trained baselines on Maze-Hard, including a 16x wider model trained with more compute, and tests length generalization on much larger mazes. It repeats the recipe on eight additional benchmarks and reports the token cost of generating each written transformer.</p>
+<h2>Practical Applicability</h2>
+<p>If you need exact algorithmic behavior on structured tasks such as mazes or state machines, weight-space programming is an alternative to prompting and gradient training to evaluate. It is not a general-purpose capability upgrade for open-ended language work, and it depends on an LLM that can write valid weights or code for such a block. Measure correctness under length extrapolation and include token cost when comparing with direct algorithms.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>The result is demonstrated on algorithmic benchmarks, led by Maze-Hard; the abstract does not establish transfer to open-ended reasoning, natural language tasks, or noisy real-world inputs.</li>
+<li>The $1-$37 token cost per task is non-trivial and likely depends on the LLM writer and problem size; the abstract does not report failure rates, retries, or prompt sensitivity.</li>
+<li>The comparison is mainly against gradient descent on the same looped architecture, not against classical algorithms or other program-synthesis baselines, so the practical advantage is not fully framed.</li>
+<li>No independent reproduction was identified as of 2026-12-28. The official code repository returned HTTP 200, but this entry is based on abstract and metadata and does not verify the written weights or benchmark harness.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-28. The official repository at https://github.com/mbzuai-oryx/LoopedWSP returned HTTP 200 on 2026-12-28. Replication requires the LLM writer prompt, the looped Transformer architecture, and evaluation on Maze-Hard and the eight additional benchmarks.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry sits in architectures alongside looped-transformer research such as <code>tian-2026-looptitan</code>, <code>feng-2026-recurloop-transformer</code>, and <code>lu-2026-loopmax</code>. Those entries study looped inference and architectures; this paper uses looping to execute LLM-written weights and tests length generalization. It also connects to reasoning and program-synthesis work, and to inference work on looped models.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.41432" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.41432" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-28.</li>
+<li><a href="https://github.com/mbzuai-oryx/LoopedWSP" rel="noopener noreferrer nofollow" target="_blank">Official Code</a> — repository checked 2026-12-28.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

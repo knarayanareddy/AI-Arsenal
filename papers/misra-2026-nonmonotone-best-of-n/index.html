@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nonmonotone Scaling of Best-of-N under Reward Misalignment · AI Arsenal</title>
+    <meta name="description" content="Best-of-N true reward can turn downward and then upward as N grows; tail-alignment sign changes explain these turning points, and pooling proxy scores into intervals removes the nonmonotonicity." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/misra-2026-nonmonotone-best-of-n/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Nonmonotone Scaling of Best-of-N under Reward Misalignment · AI Arsenal">
+    <meta property="og:description" content="Best-of-N true reward can turn downward and then upward as N grows; tail-alignment sign changes explain these turning points, and pooling proxy scores into intervals removes the nonmonotonicity.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/misra-2026-nonmonotone-best-of-n/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Nonmonotone Scaling of Best-of-N under Reward Misalignment · AI Arsenal">
+    <meta name="twitter:description" content="Best-of-N true reward can turn downward and then upward as N grows; tail-alignment sign changes explain these turning points, and pooling proxy scores into intervals removes the nonmonotonicity.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Nonmonotone Scaling of Best-of-N under Reward Misalignment · AI Arsenal","description":"Best-of-N true reward can turn downward and then upward as N grows; tail-alignment sign changes explain these turning points, and pooling proxy scores into intervals removes the nonmonotonicity.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/misra-2026-nonmonotone-best-of-n/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Nonmonotone Scaling of Best-of-N under Reward Misalignment</h1><p class="ssg-lede">Best-of-N true reward can turn downward and then upward as N grows; tail-alignment sign changes explain these turning points, and pooling proxy scores into intervals removes the nonmonotonicity.</p><div class="ssg-body"><h2>Overview</h2>
+<p>Optimizing an imperfect proxy reward can lead to a decline in the true reward, also known as reward hacking, or to richer nonmonotone behavior. This paper studies that phenomenon in Best-of-N selection and asks how often expected true reward can change direction as the number of candidates N increases. It characterizes turning points through tail alignment between the proxy quantile and true reward, shows how coarsening the proxy reward removes them, and evaluates Best-of-N on two open-ended tasks with LLM judges.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Test-time scaling assumes that generating more candidates and selecting with a judge improves quality. Under reward misalignment, the true-reward curve can turn downward and even have multiple turning points, so more samples may hurt. This paper explains why and gives a calibration fix for score-monotone selection rules.</p>
+<h2>Core Contribution</h2>
+<p>The paper connects the number of Best-of-N turning points to tail alignment between proxy quantiles and true reward. Sign changes in tail alignment upper-bound the number of turning points, while sustained sign changes lower-bound the number of significant turning points. It then shows that pooling proxy scores within selected intervals yields a coarsened proxy reward that removes these nonmonotonicities without sacrificing performance at any budget; a single interval choice maximizes expected true reward for all N among a broad class of score-monotone selection rules. Empirical Best-of-N runs on two open-ended tasks with LLM judges exhibit instances with two turning points.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The number of sign changes in tail alignment between proxy quantile and true reward upper-bounds the number of Best-of-N turning points, while sustained sign changes lower-bound the number of significant turning points (2026).</li>
+<li>Pooling proxy scores within selected intervals coarsens the proxy reward, eliminates nonmonotonicities, and does not sacrifice performance at any tested budget (2026).</li>
+<li>A single choice of score intervals maximizes expected true reward for all N among a broad class of score-monotone selection rules (2026).</li>
+<li>Empirical Best-of-N evaluations on two open-ended tasks with LLM judges find instances where the best-of-N curve exhibits two turning points, showing that richer nonmonotonicities than simple reward hacking emerge in practice (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors formally analyze Best-of-N selection when the proxy reward used to choose among candidates is misaligned with the true reward. They express turning points in expected true reward through tail alignment between the proxy quantile and true reward, deriving upper and lower bounds. They then construct a coarsened proxy by pooling scores in selected intervals and prove performance properties for score-monotone selection rules. Finally, they run Best-of-N on two open-ended tasks using LLM judges and inspect the resulting true-reward curves for multiple turning points.</p>
+<h2>Practical Applicability</h2>
+<p>If you use Best-of-N with an LLM judge or proxy scorer, do not assume that increasing N monotonically improves the true objective. Plot the selection outcome against N on a held-out calibration set and look for turning points; if the proxy is misaligned, coarsen scores into calibrated intervals before selection. Report the judge and interval choice alongside scores, and verify on a small true-reward sample that the pooled policy does not hide a new failure mode.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The theoretical results depend on the tail-alignment characterization and on the class of score-monotone selection rules, so they may not cover non-monotone or context-dependent selection strategies. The interval coarsening needs a calibration signal or true-reward sample to choose intervals, and the paper does not report how sensitive results are to interval granularity. The empirical evaluation covers only two open-ended tasks with LLM judges; task names, dataset sizes and judge models are not reported in the abstract, and no code or artifact link was provided. No independent reproduction was identified on 2026-12-28. The analysis also assumes the proxy and true reward are well-defined scalar random variables over candidates, which can fail for multi-dimensional rubrics or context-dependent judges; the two-task empirical check illustrates turning points but does not estimate how common they are in production, and no code link is provided.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No code or artifact link appears in the arXiv abstract checked on 2026-12-28, and no independent replication was identified. The paper was posted on 2026-12-22. A practical replication would trace Best-of-N true-reward curves with a held-out grader and compare raw versus interval-pooled proxy scores across several N budgets.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper connects to <code>schwinn-2026-coin-flip-safety</code> and <code>dev-2026-judge-reliability-harness</code> on judge reliability, and to <code>zheng-2023-llm-as-a-judge</code> on proxy scoring. It also relates to <code>chen-2026-longjudgebench</code> and <code>huang-2026-regression-accumulation</code> because proxy-selection errors can accumulate as inference-time sampling scales.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.37479" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.37479" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

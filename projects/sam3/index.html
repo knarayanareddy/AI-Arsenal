@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAM 3 · AI Arsenal</title>
+    <meta name="description" content="Meta's unified promptable segmentation model for images and video, adding open-vocabulary text and exemplar prompts and SAM 3.1 tracking" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/sam3/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SAM 3 · AI Arsenal">
+    <meta property="og:description" content="Meta's unified promptable segmentation model for images and video, adding open-vocabulary text and exemplar prompts and SAM 3.1 tracking">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/sam3/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SAM 3 · AI Arsenal">
+    <meta name="twitter:description" content="Meta's unified promptable segmentation model for images and video, adding open-vocabulary text and exemplar prompts and SAM 3.1 tracking">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SAM 3 · AI Arsenal","description":"Meta's unified promptable segmentation model for images and video, adding open-vocabulary text and exemplar prompts and SAM 3.1 tracking","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/sam3/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SAM 3</h1><p class="ssg-lede">Meta's unified promptable segmentation model for images and video, adding open-vocabulary text and exemplar prompts and SAM 3.1 tracking</p><div class="ssg-body"><h2>Overview</h2>
+<p>SAM 3 is Meta's promptable segmentation foundation model for images and video. It detects, segments, and tracks objects from text phrases, points, boxes, masks, or exemplars. The release adds open-vocabulary concept segmentation to the Segment Anything line and ships a SAM 3.1 update with shared-memory multi-object tracking.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It extends promptable segmentation from "segment this object" to "segment every instance of this concept", which covers catalogue tagging, video editing, and dataset annotation workflows that fixed-category detectors miss.</li>
+<li>The detector-tracker design and presence token are concrete architectural answers to two hard problems: telling near-duplicate concepts apart and keeping video tracks consistent.</li>
+<li>Meta publishes checkpoints, training recipes, and the SA-Co benchmark suite, so the model can be evaluated rather than only demonstrated.</li>
+</ul>
+<h2>Architecture</h2>
+<p>SAM 3 shares a vision encoder between a detector and a tracker, with 848M parameters in total. A presence token helps distinguish closely related prompts such as "a player in white" and "a player in red", and the decoupled detector-tracker arrangement reduces task interference while scaling with video data. The data engine behind the model auto-annotated more than 4 million unique concepts for training. SAM 3.1 Object Multiplex adds a shared-memory approach for tracking many objects at once.</p>
+<h2>Ecosystem Position</h2>
+<p>SAM 3 overlaps with SAM 2 and Segment Anything on promptable segmentation, but adds open-vocabulary text and exemplar prompts for exhaustive instance segmentation. Compared with Grounding DINO, which localises boxes from text, SAM 3 returns masks and tracks and handles video. It is complementary to vision encoders such as DINOv3: DINOv3 supplies dense features, while SAM 3 turns prompts into pixel-level masks.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">git clone https://github.com/facebookresearch/sam3.git
+cd sam3
+pip install torch==2.10.0 torchvision --index-url https://download.pytorch.org/whl/cu128
+pip install -e .
+pip install -e ".[notebooks]"
+</code></pre>
+<p>The repository includes example notebooks and a quick-start inference guide. Follow the checkpoint links in the README and release notes to download SAM 3 or SAM 3.1 weights before running inference.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Open-vocabulary dataset annotation</strong>: segment all instances of a rare concept from a short phrase instead of training a custom detector for each label.</li>
+<li><strong>Video object tracking</strong>: keep tracks for multiple objects across frames using SAM 3.1's shared-memory multiplex path.</li>
+<li><strong>Interactive editing and masks</strong>: refine an object with points, boxes, or mask prompts, then propagate the mask through a video.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Text, point, box, mask, and exemplar prompts share one model, reducing the number of vision tools in an annotation pipeline.</li>
+<li>The 848M-parameter model is small enough to fine-tune and serve on a single modern GPU cluster, with example notebooks and training code included.</li>
+<li>SAM 3.1 improves multi-object tracking speed without dropping accuracy, according to Meta's release note, and the update is available on Hugging Face.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The SAM License is not a permissive OSI licence; review distribution, commercial, and acceptable-use terms before embedding the model in a product.</li>
+<li>The README reports 75–80% of human performance on SA-Co; that is a benchmark against human annotators, not a guarantee of production accuracy on your domain.</li>
+<li>Concept prompting can still miss tiny, occluded, or rare instances; for pixel-accurate work on specialised imagery, validate and fine-tune rather than relying on zero-shot masks.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>SAM 3 sits beside SAM 2, Segment Anything, and Grounding DINO in the computer-vision foundation-model group. Use SAM 3 for text-prompted video segmentation; use SAM 2 for prompt-only tracking with a lighter licence review; use DINOv3 when you need self-supervised features for retrieval or depth instead of masks.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/facebookresearch/sam3" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://arxiv.org/abs/2511.16719" rel="noopener noreferrer nofollow" target="_blank">Paper on arXiv</a></li>
+<li><a href="https://ai.meta.com/research/publications/sam-3-segment-anything-with-concepts/" rel="noopener noreferrer nofollow" target="_blank">Meta research page</a></li>
+<li><a href="https://huggingface.co/facebook/sam3.1" rel="noopener noreferrer nofollow" target="_blank">SAM 3.1 checkpoints</a></li>
+<li><a href="https://github.com/facebookresearch/sam3/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">SAM License</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed</em></p>
+</div></article></div>
+  </body>
+</html>

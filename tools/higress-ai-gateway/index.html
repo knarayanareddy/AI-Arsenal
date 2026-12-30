@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Higress AI Gateway · AI Arsenal</title>
+    <meta name="description" content="Open-source Envoy-based AI gateway for LLM APIs, MCP servers and Kubernetes inference workloads" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/higress-ai-gateway/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Higress AI Gateway · AI Arsenal">
+    <meta property="og:description" content="Open-source Envoy-based AI gateway for LLM APIs, MCP servers and Kubernetes inference workloads">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/higress-ai-gateway/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Higress AI Gateway · AI Arsenal">
+    <meta name="twitter:description" content="Open-source Envoy-based AI gateway for LLM APIs, MCP servers and Kubernetes inference workloads">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Higress AI Gateway · AI Arsenal","description":"Open-source Envoy-based AI gateway for LLM APIs, MCP servers and Kubernetes inference workloads","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/higress-ai-gateway/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Higress AI Gateway</h1><p class="ssg-lede">Open-source Envoy-based AI gateway for LLM APIs, MCP servers and Kubernetes inference workloads</p><div class="ssg-body"><h2>Overview</h2>
+<p>Higress is an open-source, cloud-native API gateway with an AI Gateway mode for model APIs, MCP servers and Kubernetes inference workloads. The project is a CNCF Sandbox project, uses an Envoy-based data plane, and ships a Docker all-in-one quickstart. A commercial managed version exists on Alibaba Cloud, but the gateway itself is available under Apache-2.0.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most AI gateways either focus on hosted API routing or on Kubernetes ingress. Higress connects those jobs: it can convert and route requests for more than 100 LLM models, host MCP servers, and apply Gateway API inference extensions to self-hosted model pools. For teams already using Envoy or Kubernetes, that reduces the number of data planes to operate.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Unified protocol conversion and proxying for 100+ LLM models, with model-level fallback.</li>
+<li>MCP server hosting and an OpenAPI-to-MCP conversion path for exposing existing services as agent tools.</li>
+<li>Semantic caching, token usage tracking, token-level rate limiting and content-security checks.</li>
+<li>Gateway API conformance and support for Gateway API Inference Extension, including inference-pool and endpoint-picker routing.</li>
+<li>Wasm plugin support in Go, Rust and JavaScript, plus service discovery for Nacos, ZooKeeper, Consul and Eureka.</li>
+<li>Console, Kubernetes CRDs and Docker deployment paths.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Higress puts an Envoy-based proxy in front of model providers and internal services, with a control plane that compiles routes, plugins and policies into gateway configuration. In AI mode, provider plugins translate OpenAI-style requests to each upstream format and expose token and latency metrics. MCP plugins let the gateway register, host and govern tool servers, while Gateway API inference resources let a Kubernetes cluster route requests to local model-serving pods. Wasm filters run custom authentication, guardrails or transformations inside the request path without forking the gateway.</p>
+<h2>Getting Started</h2>
+<p>The fastest local check is the published all-in-one Docker image:</p>
+<pre><code class="language-bash">mkdir higress &amp;&amp; cd higress
+docker run -d --rm --name higress-ai -v ${PWD}:/data \
+  -p 8001:8001 -p 8080:8080 -p 8443:8443 \
+  higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/all-in-one:latest
+</code></pre>
+<p>Port 8001 serves the console, 8080 is the HTTP gateway and 8443 is HTTPS. Open the AI quickstart to connect an OpenAI, Claude or local model provider, then send requests through the gateway. Kubernetes installations use the project's Helm charts and Gateway API resources.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Route requests across several commercial and local LLM providers with one endpoint and fallback policy.</li>
+<li>Host internal MCP servers behind authentication and rate limits so agents share governed tools.</li>
+<li>Serve Kubernetes-hosted models with inference-pool-aware routing instead of plain round-robin.</li>
+<li>Add semantic caching and token quotas to an existing API gateway estate.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Combines API gateway, MCP gateway and inference routing in one Apache-2.0 data plane.</li>
+<li>Envoy and Gateway API foundation gives teams a route into existing Kubernetes networking and observability tooling.</li>
+<li>Plugin model supports Go, Rust and JavaScript, so custom policy does not require rebuilding the core proxy.</li>
+<li>CNCF Sandbox governance and active repository activity make the project suitable for a careful production pilot.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The open-source project still needs an operator to manage upgrades, CRDs, plugin configuration and gateway capacity; the paid Alibaba Cloud service is separate.</li>
+<li>Provider-specific quirks and protocol changes require tracking upstream releases and plugin compatibility.</li>
+<li>The documentation mixes Chinese and English pages, and some advanced examples are China-cloud oriented.</li>
+<li>It is infrastructure, not a model host; inference-pool routing still depends on a separate serving runtime such as vLLM or SGLang.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Put Higress in front of a multi-provider model catalog and keep provider keys in gateway secrets.</li>
+<li>Register OpenAPI specs as MCP servers so coding agents and chat agents share one tool surface.</li>
+<li>Export gateway and token metrics to Prometheus or OpenTelemetry, then alert on provider error rates and token spikes.</li>
+<li>On Kubernetes, pair Gateway API InferencePool resources with vLLM or SGLang pods for endpoint-aware load balancing.</li>
+<li>Use Wasm plugins for organization-specific auth or PII redaction when built-in policies are insufficient.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://higress.cn/en/ai-gateway" rel="noopener noreferrer nofollow" target="_blank">Higress AI Gateway product overview</a></li>
+<li><a href="https://higress.cn/en/docs/ai/quick-start" rel="noopener noreferrer nofollow" target="_blank">AI Gateway quickstart</a></li>
+<li><a href="https://github.com/higress-group/higress" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://www.cncf.io/projects/higress/" rel="noopener noreferrer nofollow" target="_blank">CNCF project page</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The project homepage lists production case studies from Ctrip, Alibaba, Junrun HR and SOFA; GatewayScore's independent comparison confirms its caching, token quotas and provider breadth. No hands-on test was run here.</p>
+</div></article></div>
+  </body>
+</html>

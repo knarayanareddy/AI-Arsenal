@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pdfctx · AI Arsenal</title>
+    <meta name="description" content="Local document retrieval for agents with section trees, table rows, page-level citations and an MCP server" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/pdfctx/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="pdfctx · AI Arsenal">
+    <meta property="og:description" content="Local document retrieval for agents with section trees, table rows, page-level citations and an MCP server">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/pdfctx/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="pdfctx · AI Arsenal">
+    <meta name="twitter:description" content="Local document retrieval for agents with section trees, table rows, page-level citations and an MCP server">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"pdfctx · AI Arsenal","description":"Local document retrieval for agents with section trees, table rows, page-level citations and an MCP server","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/pdfctx/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>pdfctx</h1><p class="ssg-lede">Local document retrieval for agents with section trees, table rows, page-level citations and an MCP server</p><div class="ssg-body"><h2>Overview</h2>
+<p>pdfctx is a local document retrieval tool built for AI agents by Stanislav Verbytskyi. It turns PDFs, Word files, presentations, HTML and Markdown into section trees of paragraphs and table rows. Every block carries its page number and, for PDFs, a bounding box, so an agent can cite the exact passage it used. The default index is one SQLite file with BM25 search; dense vectors and reranking are optional and local-first. It reached v0.4.1 on 2026-12-14 and shipped v0.2.0 and v0.4.0 in the same week.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Chunk-only RAG loses the hierarchy, table headers and page location that make business documents reviewable. pdfctx parses structure before retrieval, indexes table rows with their headers and caption, and exposes agent tools such as <code>outline</code>, <code>search</code>, <code>get_table</code> and <code>cite</code> over MCP. The author reports that an agent using pdfctx matched PageIndex on a held-out FinanceBench split without using a model at indexing time. That makes it a useful local alternative to LLM-heavy document indexes, provided its author-run results are tested on your own files.</p>
+<h2>Architecture</h2>
+<p>pypdfium2 provides character boxes; pdfctx rebuilds words, lines, columns and paragraphs, removes running headers and footers, and turns headings and bookmarks into section nodes. It detects borderless tables from text alignment, keeps header and caption context on each row, and propagates a table's header across page breaks. Ranking keeps one result per page, adds a bounded boost for pages with several matches and prefers the most specific matching unit. Word, PowerPoint, HTML and Markdown have their own parsers, and an optional Docling backend handles unusual layouts and scans. The agent surface is read-only MCP plus CLI, REST and an audit log, with SQLite FTS5 as the default index.</p>
+<h2>Ecosystem Position</h2>
+<p>pdfctx overlaps with <a href="./docling.md" rel="noopener noreferrer nofollow" target="_blank">Docling</a>, <a href="./marker.md" rel="noopener noreferrer nofollow" target="_blank">Marker</a>, <a href="./pageindex.md" rel="noopener noreferrer nofollow" target="_blank">PageIndex</a> and <a href="./llamaparse.md" rel="noopener noreferrer nofollow" target="_blank">LlamaParse</a>, but it optimises for agent navigation rather than document conversion or hosted parsing. Compared with PageIndex, which uses a model to read pages while building a tree, pdfctx parses structure deterministically and reports parity on a 67-question FinanceBench split under its own answering setup. Compared with Docling, pdfctx is lighter for born-digital PDFs and can call Docling as a fallback; compared with LlamaParse, it stays local and has no hosted API dependency. It complements higher-level RAG systems by supplying citable document context.</p>
+<h2>Getting Started</h2>
+<p>The package requires Python 3.11 or newer. Install it, index a folder, and search from the CLI:</p>
+<pre><code class="language-bash">pip install pdfctx
+pdfctx index ~/Documents/contracts
+pdfctx search "termination notice period" --db ~/Documents/contracts/.pdfctx/index.db
+</code></pre>
+<p>To connect Claude Code as an MCP client:</p>
+<pre><code class="language-bash">claude mcp add pdfctx -- uvx pdfctx serve ~/Documents/contracts
+</code></pre>
+<p>For HTTP access, run <code>pdfctx serve-http ~/Documents/contracts --port 8000 --uploads ./uploads</code>; the MCP endpoint is at <code>/mcp</code> and a REST search route is <code>/v1/search</code>. Optional local embeddings and reranking use <code>pip install "pdfctx[embed]"</code> and <code>--embed fastembed --rerank fastembed</code>. The README also provides one-click Claude Desktop bundles and a plugin with an outline-then-search-then-cite skill.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Contract and policy review</strong>: ask for termination, renewal or liability clauses and get the page, bounding box and verbatim block behind each answer.</li>
+<li><strong>Financial statement analysis</strong>: extract revenue, capital expenditure or cash-flow rows by year from filing tables with each value tied to its statement and page.</li>
+<li><strong>Long-document synthesis</strong>: split a report along its sections with <code>plan_read</code>, hand chunks to parallel sub-agents and merge their findings with stable block citations.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Page-aware parsing and table-row indexing preserve structure that plain text extraction discards.</li>
+<li>The default index uses local BM25 in SQLite with no model key, while optional embeddings and reranking remain configurable.</li>
+<li>Twelve read-only MCP tools cover document discovery, outlines, sections, tables, metrics, citation and context packing, with an audit log.</li>
+<li>Author-run FinanceBench results claim parity with PageIndex on the tested split while avoiding model calls during indexing.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The FinanceBench and LegalBench-RAG figures come from the author's own harness with a specific answering model and grader; they were not independently reproduced here. Scanned pages need the external <code>tesseract</code> binary, and pages without OCR are recorded as <code>no_text</code>. Word, HTML and Markdown blocks carry page numbers but no bounding boxes, HTTP uploads accept only PDFs up to 20 MB and 300 pages, and token counts are estimates based on <code>len / 4</code>. Table detection from alignment can split or merge rows in unusual layouts. The project is a beta package with 1,219 stars at review time, and its cloud demo and paid plans are separate from the local open-source tool.</p>
+<h2>Relation to the Arsenal</h2>
+<p>pdfctx belongs in the data-and-retrieval phase beside <a href="./docling.md" rel="noopener noreferrer nofollow" target="_blank">Docling</a>, <a href="./marker.md" rel="noopener noreferrer nofollow" target="_blank">Marker</a>, <a href="./pageindex.md" rel="noopener noreferrer nofollow" target="_blank">PageIndex</a> and <a href="./llamaparse.md" rel="noopener noreferrer nofollow" target="_blank">LlamaParse</a>. Choose pdfctx when a local agent needs page-level citations and table rows from born-digital documents; choose Docling for broader layout coverage, Marker or LlamaParse for conversion-focused pipelines, and PageIndex when model-guided tree navigation is the experiment. It can feed document context into RAG frameworks such as <a href="./ragflow.md" rel="noopener noreferrer nofollow" target="_blank">RAGFlow</a> or <a href="./graphrag.md" rel="noopener noreferrer nofollow" target="_blank">GraphRAG</a>, and its MCP server fits coding-agent workflows.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/StanislavV01/pdfctx" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://pypi.org/project/pdfctx/" rel="noopener noreferrer nofollow" target="_blank">PyPI package</a></li>
+<li><a href="https://github.com/StanislavV01/pdfctx/releases/tag/v0.4.1" rel="noopener noreferrer nofollow" target="_blank">Release v0.4.1</a></li>
+<li><a href="https://dev.to/odd_ai_player/how-i-matched-pageindex-on-financebench-without-an-llm-at-indexing-time-3c58" rel="noopener noreferrer nofollow" target="_blank">Author write-up: matching PageIndex on FinanceBench without an LLM at indexing time</a></li>
+<li><a href="https://github.com/StanislavV01/pdfctx/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">MIT license</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

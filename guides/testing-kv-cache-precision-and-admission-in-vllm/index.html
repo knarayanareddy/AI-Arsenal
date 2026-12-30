@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testing KV Cache Precision and Admission Before a vLLM Upgrade · AI Arsenal</title>
+    <meta name="description" content="Measure KV cache precision and scheduler admission together; extra cache memory can slow serving when requests are admitted without room for their outputs" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/testing-kv-cache-precision-and-admission-in-vllm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Testing KV Cache Precision and Admission Before a vLLM Upgrade · AI Arsenal">
+    <meta property="og:description" content="Measure KV cache precision and scheduler admission together; extra cache memory can slow serving when requests are admitted without room for their outputs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/testing-kv-cache-precision-and-admission-in-vllm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Testing KV Cache Precision and Admission Before a vLLM Upgrade · AI Arsenal">
+    <meta name="twitter:description" content="Measure KV cache precision and scheduler admission together; extra cache memory can slow serving when requests are admitted without room for their outputs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Testing KV Cache Precision and Admission Before a vLLM Upgrade · AI Arsenal","description":"Measure KV cache precision and scheduler admission together; extra cache memory can slow serving when requests are admitted without room for their outputs","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/testing-kv-cache-precision-and-admission-in-vllm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Testing KV Cache Precision and Admission Before a vLLM Upgrade</h1><p class="ssg-lede">Measure KV cache precision and scheduler admission together; extra cache memory can slow serving when requests are admitted without room for their outputs</p><div class="ssg-body"><h2>Overview</h2>
+<p>KV cache changes look like free capacity, but the scheduler decides whether that capacity becomes completed work. vLLM v0.36.0, published 2026-12-25, adds native FP8-KV attention on Hopper SM90 through FlashAttention 4, an NVFP4 KV cache for full-attention layers paired with FP8 for sliding-window layers, and KV cache sizing warmup writing to the null block. A separate issue opened on 2026-12-23, #77219, shows the admission side: on vLLM 0.31.0 an extra 0.4 GiB of KV cache made serving 3.68% slower on an A10G because the scheduler admitted requests whose outputs did not fit, causing 44 preemptions per run instead of 4. Pairing the memory saving with output reservation at admission turned the same memory into a 1.49% speedup with zero preemptions.</p>
+<h2>Why It's in the Arsenal</h2>
+<p><a href="../core-concepts/inference-optimization.md" rel="noopener noreferrer nofollow" target="_blank">Inference Optimization</a> explains KV cache and batching; <a href="../../architectures/serving-patterns/choose-quantization-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Quantization Strategy</a> compares precision options. This guide adds the missing operational step: test memory capacity and admission policy as one change, and measure preemptions rather than assuming more KV blocks mean higher throughput. It is relevant whenever you enable FP8 or NVFP4 KV cache, change <code>gpu_memory_utilization</code>, or turn off a memory estimate.</p>
+<h2>Key Features</h2>
+<ul>
+<li>vLLM v0.36.0 adds native FP8-KV attention on Hopper SM90 through FlashAttention 4 (PR #63139) and NVFP4 KV for full attention with FP8 for sliding-window layers (PR #69031).</li>
+<li>The release also adds the <code>--attention-backend CAKE</code> option, KV cache sizing warmup writing to the null block (#72725, #75342), and several KV offloading and connector changes.</li>
+<li>The v0.36.0 release notes warn that Hopper SM90 with FP8 KV cache (<code>head_dim</code> in <code>{64, 96, 128, 192, 256}</code>) may trigger a one-time CuTeDSL JIT compilation on the first prefix-cached prefill.</li>
+<li>Issue #77219 measured Llama-3.1-8B-Instruct in bf16 on vLLM 0.31.0, on an A10G with 156 requests of 2,048 prompt tokens and 64 output tokens, submitted at once, greedy, prefix caching off, median of nine timings.</li>
+<li>In that issue, stock vLLM ran 13 requests at once with 4 preemptions per run; turning off the CUDA graph estimate gave 30,976 tokens of KV cache, 15 running requests, 44 preemptions, and +3.68% time versus stock.</li>
+<li>Adding output reservation at admission changed the same configuration to 14 running requests, 0 preemptions, and −1.49% time; adding faster decode kernels reached −4.09%. Across L4, L40S, RTX PRO 4500, and A10G, the issue reports −4.09% to −8.14% versus stock and 48–56 preemptions per run reduced to zero.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A request is admitted when the scheduler can allocate KV blocks for the prompt and, under a reservation policy, for the output tokens it may generate. Every running request's KV grows as decoding proceeds. If memory is freed without reserving room for outputs, the scheduler can admit one more prompt, then discover that completed outputs no longer fit and preempt requests to make room. Preemption forces recomputation or swapping and can increase latency even though the cache holds more tokens. Issue #77219 describes the arithmetic: 30,976 tokens held the prompts of 15 requests (30,720 tokens) but not their outputs (31,680 tokens). Its proposed fix is to reserve <code>prompt + max_tokens</code> at admission (referencing PR #66680) and to enable that reservation together with the memory saving.</p>
+<p>The same pattern applies beyond that env variable. Any change that increases usable KV capacity — a different KV dtype, a larger <code>gpu_memory_utilization</code>, an offload connector, or a new attention backend — can raise concurrency past the point where outputs fit. Measure the scheduler outcome, not just the reported KV token count.</p>
+<h2>Getting Started</h2>
+<p>Install a candidate release in an isolated environment and keep a stock baseline:</p>
+<pre><code class="language-bash">pip install vllm
+</code></pre>
+<p>Then build a repeatable comparison rather than copying one environment variable from the issue:</p>
+<ol>
+<li>Pin model, dtype, prompt length, output length, request count, prefix caching, and sampling settings.</li>
+<li>Run the stock configuration and the candidate KV-precision or memory configuration on the same GPU with the same workload. Lock clocks when possible.</li>
+<li>Record KV tokens, maximum running requests, preemptions per run, scheduler steps, TTFT, output throughput, and p95 latency.</li>
+<li>If the candidate raises preemptions, test an admission reservation pair: admit only when the prompt and expected output fit alongside running requests' future outputs. Do not assume every workload supports the same <code>max_tokens</code> bound.</li>
+<li>Test the Hopper FP8 KV path separately for first-prefill JIT delay; warm up if needed and report cold-start latency.</li>
+<li>Compare quality on a small task set when changing KV precision; capacity and throughput results do not establish that accuracy is unchanged.</li>
+</ol>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Long-context serving:</strong> increase KV capacity without creating a preemption cliff when concurrent prompts near the limit.</li>
+<li><strong>Hopper migration:</strong> evaluate native FP8 KV with FlashAttention 4 against the existing cache format, including first-prefill warmup.</li>
+<li><strong>Mixed sliding-window models:</strong> test NVFP4 full-attention plus FP8 sliding-window KV, measuring both throughput and quality.</li>
+<li><strong>Scheduler tuning:</strong> verify that a memory-saving flag or larger KV budget actually improves completed requests per second.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The issue gives a clear, reproducible counterexample showing why capacity alone is not a throughput result. It reports preemptions, steps, and timing across four GPUs, not only one aggregate speedup. The release notes identify the exact KV cache changes and the Hopper JIT caveat, so the test plan can target the affected configurations.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Issue #77219 uses vLLM 0.31.0, an older release, and a single Llama-3.1-8B bf16 model; its numbers should not be assumed to carry to v0.36.0. The issue was open and labelled backlog when checked on 2026-12-28; it is evidence of a failure mode, not proof of a shipped v0.36 fix. The release notes are first-party vendor material and do not report neutral accuracy results for FP8 or NVFP4 KV. The issue's GPU set excludes newer Hopper and Blackwell parts, and its 2,048-token prompt is much shorter than some production contexts. If your workload is latency-sensitive rather than capacity-bound, or your model leaves output-length prediction too uncertain, a more conservative admission bound or a smaller KV dtype improvement may be safer.</p>
+<h2>Integration Patterns</h2>
+<p>Use <a href="../../architectures/serving-patterns/choose-quantization-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Quantization Strategy</a> to frame FP8 and NVFP4 tradeoffs and <a href="../core-concepts/inference-optimization.md" rel="noopener noreferrer nofollow" target="_blank">Inference Optimization</a> for KV cache basics. For a worked day-0 serving configuration with specific KV layouts, read <a href="./serving-looped-sparse-models-with-vllm.md" rel="noopener noreferrer nofollow" target="_blank">Serving Looped, Sparse Models with vLLM</a>. Pair any serving change with output-quality checks from <a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a> so a faster configuration is not accepted without an accuracy check.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0" rel="noopener noreferrer nofollow" target="_blank">vLLM v0.36.0 release</a> — published 2026-12-25.</li>
+<li><a href="https://github.com/vllm-project/vllm/issues/77219" rel="noopener noreferrer nofollow" target="_blank">vLLM issue #77219: Pair more KV cache with output reservation at admission</a> — opened 2026-12-23.</li>
+<li><a href="../core-concepts/inference-optimization.md" rel="noopener noreferrer nofollow" target="_blank">Inference Optimization</a></li>
+<li><a href="../../architectures/serving-patterns/choose-quantization-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Quantization Strategy</a></li>
+<li><a href="../core-concepts/quantization.md" rel="noopener noreferrer nofollow" target="_blank">Quantization</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>vLLM v0.36.0 was published on 2026-12-25 with 1,055 commits from 427 contributors, according to the release notes. Issue #77219 was opened on 2026-12-23. No independent verification of the issue's configuration on v0.36.0 was identified when checked on 2026-12-28.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

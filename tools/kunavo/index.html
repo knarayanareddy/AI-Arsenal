@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kunavo · AI Arsenal</title>
+    <meta name="description" content="A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/kunavo/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Kunavo · AI Arsenal">
+    <meta property="og:description" content="A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/kunavo/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Kunavo · AI Arsenal">
+    <meta name="twitter:description" content="A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kunavo · AI Arsenal","description":"A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/kunavo/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Kunavo</h1><p class="ssg-lede">A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key</p><div class="ssg-body"><h2>Overview</h2>
+<p>A chat client may load Kunavo's model list successfully and still send its
+first message to the wrong endpoint. The gateway serves several model families
+under a common API root. The application selects a protocol, a model ID and a
+key. Each choice affects a different part of the request.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Kunavo gives teams a way to separate costs while comparing clients against
+the same model. Give each client its own key, record the route it used and
+compare token counts for the same UTC interval. A desktop client may send an
+extra request to generate a conversation title.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Chat Completions with streaming, plus a separate Anthropic Messages route.</li>
+<li>A model catalog with endpoint metadata for distinguishing chat from media.</li>
+<li>Monthly limits per API key and usage totals grouped by day, hour or model.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The client sends a bearer token to the gateway. A model picker reads
+<code>GET /v1/models</code>. For a Chat Completions picker, retain the entries whose
+<code>kunavo.endpoint</code> is <code>chat</code> and pass the exact <code>id</code> to
+<code>POST /v1/chat/completions</code>. Kunavo translates the upstream event stream into
+OpenAI deltas for Claude requests. An image generation job uses a different
+request body and route even when its ID came from the same list.</p>
+<h2>Getting Started</h2>
+<p>Set <code>KUNAVO_API_KEY</code> in the environment of a trusted local process. This
+Python example reads the catalog without generating a completion.</p>
+<pre><code class="language-python">import json
+import os
+from urllib.request import Request, urlopen
+
+request = Request(
+    "https://api.kunavo.com/v1/models",
+    headers={"Authorization": "Bearer " + os.environ["KUNAVO_API_KEY"]},
+)
+with urlopen(request, timeout=15) as response:
+    models = json.load(response)["data"]
+
+for model in models:
+    if (model.get("kunavo") or {}).get("endpoint") == "chat":
+        print(model["id"])
+</code></pre>
+<p>If the list is empty, inspect the returned metadata before enabling a model.
+A live chat request sends the prompt to the service and can incur charges.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>Test a custom provider in a desktop assistant. Record the model ID and
+final POST path so a failed send can be reproduced independently of the UI.</li>
+<li>Give a batch summarizer its own monthly cap. Compare the worker's job log
+with daily model totals from the same key.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>A client can build a chat picker from endpoint metadata even when new
+image or video models appear in the catalog.</li>
+<li>A worker can query its own spend without needing access to the account
+dashboard or another application's credentials.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Requests pass through an external service. An installation that requires
+local processing needs a different deployment model.</li>
+<li><code>GET /v1/usage</code> covers only the calling key. Sharing a key between workers
+loses the per-worker breakdown. The API uses UTC day boundaries, so a
+local billing day can cross two reporting buckets.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>In DeepChat v1.1.5, add a custom provider and set the base URL to
+<code>https://api.kunavo.com/v1</code>. Choose <strong>OpenAI Completions</strong> for
+<code>/v1/chat/completions</code>. The <strong>OpenAI</strong> option selects <code>/v1/responses</code>.
+Both settings can load the same model list. To diagnose an unexpected 404,
+check the preview and compare the path with the route your selected model
+supports before changing keys.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://kunavo.com/docs/authentication" rel="noopener noreferrer nofollow" target="_blank">Authentication and spending limits</a></li>
+<li><a href="https://kunavo.com/llms.txt" rel="noopener noreferrer nofollow" target="_blank">Model discovery and endpoint metadata</a></li>
+<li><a href="https://kunavo.com/docs/chat" rel="noopener noreferrer nofollow" target="_blank">Chat request and streaming formats</a></li>
+<li><a href="https://kunavo.com/docs/usage" rel="noopener noreferrer nofollow" target="_blank">Usage query parameters</a></li>
+<li><a href="https://kunavo.com/pricing" rel="noopener noreferrer nofollow" target="_blank">Model rates and billing units</a></li>
+<li><a href="https://github.com/ThinkInAIXYZ/deepchat/blob/v1.1.5/src/renderer/settings/components/AddProviderFlow.vue" rel="noopener noreferrer nofollow" target="_blank">DeepChat v1.1.5 custom provider form</a></li>
+<li><a href="https://github.com/cooldk/kunavo-examples/blob/main/deepchat-routing/README.md" rel="noopener noreferrer nofollow" target="_blank">Operator's local route replay</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The operator tested a locally built DeepChat host against a synthetic server.
+The server accepted model discovery for both settings and deliberately
+rejected the Responses path. That exercise checks client routing only.
+Independent measurements of live reliability and billing accuracy remain open.</p>
+<hr />
+<p><em>Catalog entry prepared 2026-12-16 by @cooldk with AI assistance. Reviewed 2026-12-26 against official docs; no independent third-party review found; human review remains a separate step.</em></p>
+</div></article></div>
+  </body>
+</html>

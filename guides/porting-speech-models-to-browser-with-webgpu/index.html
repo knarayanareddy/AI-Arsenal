@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porting Speech-to-Text Models to the Browser with WebGPU · AI Arsenal</title>
+    <meta name="description" content="Run a small speech-to-text model fully in the browser by exporting to ONNX, quantizing to 4-bit, externalizing weights, and replacing the decoder with WebGPU kernels" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/porting-speech-models-to-browser-with-webgpu/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Porting Speech-to-Text Models to the Browser with WebGPU · AI Arsenal">
+    <meta property="og:description" content="Run a small speech-to-text model fully in the browser by exporting to ONNX, quantizing to 4-bit, externalizing weights, and replacing the decoder with WebGPU kernels">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/porting-speech-models-to-browser-with-webgpu/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Porting Speech-to-Text Models to the Browser with WebGPU · AI Arsenal">
+    <meta name="twitter:description" content="Run a small speech-to-text model fully in the browser by exporting to ONNX, quantizing to 4-bit, externalizing weights, and replacing the decoder with WebGPU kernels">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Porting Speech-to-Text Models to the Browser with WebGPU · AI Arsenal","description":"Run a small speech-to-text model fully in the browser by exporting to ONNX, quantizing to 4-bit, externalizing weights, and replacing the decoder with WebGPU kernels","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/porting-speech-models-to-browser-with-webgpu/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Porting Speech-to-Text Models to the Browser with WebGPU</h1><p class="ssg-lede">Run a small speech-to-text model fully in the browser by exporting to ONNX, quantizing to 4-bit, externalizing weights, and replacing the decoder with WebGPU kernels</p><div class="ssg-body"><h2>Overview</h2>
+<p>Earshot is a browser speech-to-text application built by Robert Wittams and published on 2026-12-08. It runs Cohere Transcribe 2 Nano (450M parameters, Apache 2.0) locally with ONNX Runtime Web, using WebGPU when available and WebAssembly as a fallback. Audio from the microphone, a file, or another tab does not leave the device. The project is a concrete example of shrinking a speech model from 1.75 GB in fp32 to about 290 MB through 4-bit quantization, then replacing the slow decoder with custom WebGPU kernels. The post reports WebGPU around 14× faster than WASM on an M4 Mac, and the README's default configuration reaches roughly 0.29 seconds for a 25-second clip (about 87× real time).</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most speech guides stop at an API call. This guide shows the path to a private, local transcription surface: export to ONNX, measure quality after quantization, externalize weights to avoid browser memory limits, and profile where the runtime spends time. It connects to <a href="../core-concepts/quantization.md" rel="noopener noreferrer nofollow" target="_blank">Quantization</a> and <a href="../core-concepts/inference-optimization.md" rel="noopener noreferrer nofollow" target="_blank">Inference Optimization</a> with a real browser deployment, and to <a href="../../architectures/serving-patterns/choose-quantization-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Quantization Strategy</a> for the precision tradeoff.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Cohere Transcribe 2 Nano, 450M parameters and Apache 2.0, runs through ONNX Runtime Web with WebGPU or WASM execution.</li>
+<li>The 4-bit asymmetric quantization uses block 32 for the encoder and block 64 for the rest; the default q4 variant is 286 MB, down from 1,750 MB fp32.</li>
+<li>On the model card's clips, the README reports word error rate of 17.76% for fp32 and 17.60% for q4; the post attributes the small difference to noise, with about 1.5% of words differing from fp32 output.</li>
+<li>The default q4 variant is faster than the block-64 encoder because ONNX Runtime Web's <code>MatMulNBits</code> has a faster path for block 32 on WebGPU.</li>
+<li>Speaker labels come from WeSpeaker voice prints; the app also provides word timestamps and live transcription.</li>
+<li>The README lists a mixed-block table: fp32 1,750 MB and 17.76% WER; q4 286 MB and 17.60%; q4-b32 321 MB and 17.84%; q4-b64 283 MB and 18.09%; symmetric 4-bit around 300 MB and 18.73%.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The encoder takes log-mel features shaped <code>[1, T, 128]</code>, runs a FastConformer, and returns cross-attention key/value tensors for all four decoder layers plus alignment outputs from blocks 8 and 18. The encoder weights are quantized to 4-bit; an fp16 activation variant is used where WebGPU supports <code>shader-f16</code> and falls back to fp32 otherwise. Weight files are externalized into <code>.onnx.data</code> files because ONNX Runtime data loading through the WASM heap is not freed and caused a tab crash on an iPhone 15 Pro in the author's test. For decoding, the project first fused ONNX ops, then replaced the ONNX Runtime decoder with custom WGSL WebGPU kernels to cut per-token CPU dispatch overhead. Speaker segmentation is sent to WeSpeaker rather than a classifier on early layers, which the author says had low accuracy. A manifest records sizes and SHA-256 hashes so the browser can re-download changed files.</p>
+<h2>Getting Started</h2>
+<p>The repository provides a reproducible script chain. Start with the model download and ONNX export, then quantize and build the browser artifacts. The README's main path for the Nano model is:</p>
+<pre><code class="language-bash">uv sync
+uv run hf download CohereLabs/cohere-transcribe-2.0-nano --local-dir models/nano
+PYTHONPATH=scripts uv run python scripts/export_onnx.py
+PYTHONPATH=scripts uv run python scripts/build_decoder.py onnx/fp32/decoder_fused.onnx
+uv run python scripts/quantize.py onnx/q4 4 4 32/64 asym
+uv run python scripts/fix_gather.py onnx/q4/decoder.onnx
+uv run python scripts/fuse_rmsnorm.py onnx/q4/encoder.onnx onnx/q4/encoder-fp16.onnx fp16
+uv run python scripts/export_webgpu.py onnx/q4
+uv run python scripts/externalize.py onnx/q4
+uv run python scripts/manifest.py onnx/q4
+</code></pre>
+<p>Follow the repository README for launching the local server and opening <code>http://127.0.0.1:8790/</code>. For testing from an iPad or another device on the LAN, the README documents <code>python3 scripts/serve.py 8443 app --lan</code>, which uses HTTPS with a self-signed certificate because microphone, WebGPU, and storage need a secure context.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Private transcription:</strong> transcribe meetings, interviews, or voice notes without uploading audio to a server.</li>
+<li><strong>Offline or field use:</strong> run in a browser after assets are cached, with WASM as a fallback when WebGPU is unavailable.</li>
+<li><strong>Browser PWA feature:</strong> add speech input or speaker-labelled notes to a local-first web app.</li>
+<li><strong>Quantization case study:</strong> use the size, WER, and speed tables as a template for evaluating a 4-bit export on your own clips.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The project shows the whole path from a model download to a browser artifact, including the less obvious parts: external weight files, a manifest, secure-context serving, and a custom decoder kernel. The README publishes a size/accuracy table and per-stage timings, so the tradeoffs are inspectable rather than hidden behind a demo. The model and repository are Apache-2.0, and the live Hugging Face Space provides a quick try.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The WER figures are on the model card's clips, not a broad multi-accent benchmark; roughly 17.6% WER is not suitable for every transcription product. The author's speed numbers come from an M4 Mac with Chrome and WebGPU; WASM is much slower, and mobile Safari can hit memory limits. WebGPU support varies by browser and device, and speaker diarization depends on WeSpeaker. The project was created on 2026-12-08 and had 103 commits when checked; it is a young open-source project without an independent benchmark or production case study. If you need guaranteed accuracy across languages, accents, or long recordings, or must support browsers without WebGPU/WASM memory headroom, use a hosted or server-side transcription service.</p>
+<h2>Integration Patterns</h2>
+<p>Use <a href="../core-concepts/quantization.md" rel="noopener noreferrer nofollow" target="_blank">Quantization</a> and <a href="../core-concepts/inference-optimization.md" rel="noopener noreferrer nofollow" target="_blank">Inference Optimization</a> for background, and <a href="../../architectures/serving-patterns/choose-quantization-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Quantization Strategy</a> for model-level precision decisions. Pair browser transcription with the <a href="../../architectures/reference-stacks/local-first.md" rel="noopener noreferrer nofollow" target="_blank">Local-First Stack</a> when the rest of the application also stays on-device. If transcribed audio feeds an agent, pass the resulting text through <a href="./structured-output-and-tool-use.md" rel="noopener noreferrer nofollow" target="_blank">Structured Output &amp; Tool Use</a> so timestamps and speaker labels are checked before downstream actions.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://robert.wittams.com/posts/earshot/" rel="noopener noreferrer nofollow" target="_blank">Earshot: speech to text that stays on your device</a> — Robert Wittams, 2026-12-08.</li>
+<li><a href="https://github.com/rjwittams/earshot" rel="noopener noreferrer nofollow" target="_blank">rjwittams/earshot repository</a></li>
+<li><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" rel="noopener noreferrer nofollow" target="_blank">Cohere Transcribe 2 Nano model</a></li>
+<li><a href="https://huggingface.co/spaces/rjwittams/earshot" rel="noopener noreferrer nofollow" target="_blank">Earshot Hugging Face Space demo</a></li>
+<li><a href="../core-concepts/quantization.md" rel="noopener noreferrer nofollow" target="_blank">Quantization</a></li>
+<li><a href="../core-concepts/inference-optimization.md" rel="noopener noreferrer nofollow" target="_blank">Inference Optimization</a></li>
+<li><a href="../../architectures/reference-stacks/local-first.md" rel="noopener noreferrer nofollow" target="_blank">Local-First Stack</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Robert Wittams published Earshot on 2026-12-08; Simon Willison linked it the same day in his weblog's December 8 archive. The repository was created on 2026-12-08 and had 103 commits on 2026-12-28. The posted results are the author's own measurements; no independent benchmark or production deployment report was identified.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

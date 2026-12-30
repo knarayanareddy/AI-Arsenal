@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PingAlert Agent Guard · AI Arsenal</title>
+    <meta name="description" content="Self-hosted open-source control plane that gates agent tool and MCP calls with OPA policy, approvals, kill switches and tamper-evident audit logs" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/pingalert-agent-guard/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PingAlert Agent Guard · AI Arsenal">
+    <meta property="og:description" content="Self-hosted open-source control plane that gates agent tool and MCP calls with OPA policy, approvals, kill switches and tamper-evident audit logs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/pingalert-agent-guard/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="PingAlert Agent Guard · AI Arsenal">
+    <meta name="twitter:description" content="Self-hosted open-source control plane that gates agent tool and MCP calls with OPA policy, approvals, kill switches and tamper-evident audit logs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PingAlert Agent Guard · AI Arsenal","description":"Self-hosted open-source control plane that gates agent tool and MCP calls with OPA policy, approvals, kill switches and tamper-evident audit logs","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/pingalert-agent-guard/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>PingAlert Agent Guard</h1><p class="ssg-lede">Self-hosted open-source control plane that gates agent tool and MCP calls with OPA policy, approvals, kill switches and tamper-evident audit logs</p><div class="ssg-body"><h2>Overview</h2>
+<p>PingAlert Agent Guard is a self-hosted control plane for governing what AI agents do. Agents call tools and models through a gateway, including over MCP, and the control plane checks identity, OPA policy and risk rules before allowing the call. Risky actions can wait for human approval, an operator can stop an agent with a kill switch, and every decision is written to a tamper-evident audit trail. The core is Apache-2.0 and runs as one Go binary with Python and TypeScript SDKs. PingAlert published the first beta release and introductory post on 2026-12-17 and marks the build as a local evaluation beta, not a production release or hosted service.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Guardrail libraries usually sit inside the model call: they inspect a prompt, a response or a piece of content. Agent Guard sits at the action boundary instead. Its unit is a tool or MCP call with an agent identity, arguments, risk score and approval decision. That fills a different gap for teams building agents that can deploy, delete, pay or change permissions. The design is also honest about its stage: an Apache-2.0 core, an enterprise directory and a demo web UI, with no hosted service. It is worth watching as a reference architecture for identity-aware tool gateways, but the early beta and very small community make it a prototype choice only.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Agent registry and local shadow discovery, with identity attached to each agent request.</li>
+<li>Tool gateway and MCP enforcement that checks calls before they reach the server and records the decision; a model gateway uses the same action envelope.</li>
+<li>OPA policy engine with policy templates, plus a risk engine that can allow, deny, steer or hold an action for approval.</li>
+<li>Human approvals, kill switches and separation-of-duties controls for risky changes.</li>
+<li>Tamper-evident audit log and evidence trail, with OpenTelemetry export and Python and TypeScript SDKs.</li>
+<li>Two editions in one binary: the open-source core runs without a licence, while a signed offline licence key unlocks enterprise directories and features under a separate licence.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Go services under <code>cmd/</code> provide the control API, worker and supporting binaries. A policy check happens at the tool, model and MCP gateway boundary: the caller attaches identity and action context, the control plane evaluates OPA policy and risk rules, and the gateway returns a verdict or holds the action in an approval queue. The audit archive stores decision evidence; the local stack builds a MinIO image from upstream source for that archive rather than distributing one. An entitlement check via <code>GET /v1/edition</code> reports whether the open-source or enterprise edition is running, and enterprise routes without a licence return a 403 with an <code>enterprise_licence_required</code> error. The web UI at <code>localhost:3000</code> is explicitly a demo interface with seeded personas; the control API and SDKs are the product surface.</p>
+<h2>Getting Started</h2>
+<p>The beta guide uses Docker Compose and a small Makefile workflow from the repository root:</p>
+<pre><code class="language-bash">git clone https://github.com/pingalert/agent-guard.git
+cd agent-guard
+make up          # builds the stack and writes a local deploy/local/.env
+make seed-dev    # creates one local organization, tenant and admin
+make smoke-local # runs endpoint and login-fixture checks
+</code></pre>
+<p>For the full demo with seeded agents, approvals and kills, the beta guide adds a MinIO fixture build and a separate demo startup script. The Python client is also published as a pre-release package, <code>pip install pingalert-agent-guard</code>, which wraps the Tool Gateway and Model Gateway client and exposes a <code>Guard</code> before-tool middleware. Read the beta guide before enabling any flow; the repository states that the beta is tested only on a staging setup.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Tool-call approval gate</strong>: an agent wants to run a destructive database command. Agent Guard holds the call for a human approver and records who approved it and what exact action was allowed.</li>
+<li><strong>MCP server front door</strong>: several agents call internal MCP servers with shared credentials. The gateway puts each call behind identity and OPA policy and writes the decision to the audit trail.</li>
+<li><strong>Kill switch during evaluation</strong>: a tester sees an agent loop or an unexpected side effect and stops that agent without revoking every model key the application uses.</li>
+<li><strong>Reference architecture</strong>: a platform team wants to study an identity, policy, approval and audit design for agent gateways before building its own control plane.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The boundary is concrete: identity, policy, tool and MCP gateway, approval, kill switch and audit are separate, named controls rather than one prompt-level filter.</li>
+<li>The open-source core can be evaluated locally without a vendor account, and the repository documents what is not included, including the fact that enterprise features are not on sale.</li>
+<li>One binary with an edition switch and explicit 403 responses for unlicensed enterprise routes makes the open-source versus enterprise boundary testable.</li>
+<li>Python and TypeScript SDKs plus OpenTelemetry export let an agent framework attach to the gateway without adopting a new agent runtime.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The project labels itself a local evaluation build. Its docs say there is no hosted offering and no production-scale testing, and the GitHub repository had one star and a last push on 2026-12-20 when checked on 2026-12-28. Treat it as a design reference and a lab prototype, not a control you put in front of customer actions.</li>
+<li>Installation is heavier than a library. You need Docker Compose, a self-built MinIO image for the audit archive, seeded tenant data and a demo web interface; the project says the control API and SDKs are the product surface, so plan engineering time for the operator experience.</li>
+<li>Several capabilities sit behind an enterprise directory whose licence is described as a draft pending legal review and is not yet offered commercially. Cross-cloud discovery, SIEM export, multi-tenancy and hybrid deployment should not be assumed available in the open-source build.</li>
+<li>It governs actions, not content. Prompt-injection filtering, PII redaction and model-output checks happen elsewhere. Use Guardrails AI or NeMo Guardrails for content policy and a separate observability product for traces; this control plane answers who may call which tool, under what approval and with what audit evidence.</li>
+<li>The code is recent, so there are no independent failure reports, upgrade history or compatibility matrix. Official pages, the repository and the 2026-12-17 release note are the only evidence in this entry; no hands-on run was performed.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><strong>Gateway in front of MCP</strong>: point agent MCP clients at Agent Guard's gateway instead of the upstream server. The agent keeps its tool schema; the gateway adds identity, policy evaluation, approval and audit around <code>tools/call</code>.</li>
+<li><strong>SDK middleware in an agent framework</strong>: use the Python attach client or before-tool middleware to send an action envelope with each call. The middleware fails closed before any network call when a required telemetry attribute is missing, which is the behavior to test first in a new integration.</li>
+<li><strong>Approval workflow</strong>: route high-risk actions to the approval queue and separate the requester, approver and auditor personas. The seeded demo flows demonstrate each persona and what it is refused.</li>
+<li><strong>Comparison</strong>: Guardrails AI and NeMo Guardrails validate or constrain model inputs and outputs; Agent Guard governs actions after the model has chosen a tool. In a production design, pair an action gateway like this with a content guardrail and an observability backend rather than choosing one layer to do both jobs.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://pingalert.io/agent-guard" rel="noopener noreferrer nofollow" target="_blank">PingAlert Agent Guard product page</a></li>
+<li><a href="https://github.com/pingalert/agent-guard/blob/main/docs/beta/BETA.md" rel="noopener noreferrer nofollow" target="_blank">Beta guide</a></li>
+<li><a href="https://pingalert.io/blog/pingalert-agent-guard-open-source-ai-agent-governance" rel="noopener noreferrer nofollow" target="_blank">Introducing Agent Guard, 2026-12-17</a></li>
+<li><a href="https://github.com/pingalert/agent-guard" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/pingalert/agent-guard/releases/tag/v0.1.0-beta.1" rel="noopener noreferrer nofollow" target="_blank">Beta release v0.1.0-beta.1</a></li>
+<li><a href="https://pypi.org/project/pingalert-agent-guard" rel="noopener noreferrer nofollow" target="_blank">PyPI package</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>PingAlert published the beta announcement and GitHub release v0.1.0-beta.1 on 2026-12-17. The repository was created on 2026-12-08 and had one star and a last push on 2026-12-20 when checked on 2026-12-28. The launch is recent and small; no independent review or production user report was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

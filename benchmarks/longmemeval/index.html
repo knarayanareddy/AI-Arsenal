@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LongMemEval · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/longmemeval/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LongMemEval · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/longmemeval/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LongMemEval · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LongMemEval · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/longmemeval/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LongMemEval</h1><div class="ssg-body"><h2>Overview</h2>
+<p>LongMemEval is a benchmark for testing the long-term memory of chat assistants, published at ICLR 2025. It contains 500 curated questions of seven types that test five abilities: information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention. Each question is embedded in a coherent, timestamped chat history generated through an attribute-controlled pipeline.</p>
+<p>The benchmark provides three standard settings. The oracle setting includes only the evidence sessions. LongMemEval_S concatenates histories of roughly 115k tokens (about 40 sessions), while LongMemEval_M contains roughly 500 sessions (about 1.5M tokens). The paper reported a 30% accuracy drop for commercial assistants and long-context models on sustained interactions.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures: whether a chat system can remember user and assistant facts across sessions, combine information, reason about time, update outdated facts, and admit when information is absent.</p>
+<p>Does not measure: real-world chat faithfulness, tool use, multimodal memory, or latency at scale. It also does not measure whether the memory mechanism respects privacy or access controls.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 500 questions across seven types and three history settings: oracle, S (~115k tokens), and M (~500 sessions).</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned</li>
+<li><strong>Evaluation setup:</strong> give the assistant the timestamped history and the question, save hypotheses in JSONL with <code>question_id</code> and <code>hypothesis</code>, and run the official evaluation script with a judge model. Report the setting and the accuracy by question type.</li>
+<li><strong>Version:</strong> ICLR 2025 release; cleaned oracle, S, and M files on Hugging Face.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>QA accuracy:</strong> higher is better; proportion of questions judged correct by the official LLM-based evaluator.</li>
+<li><strong>question-type score:</strong> higher is better; accuracy for each question type, including knowledge updates, temporal reasoning, and abstention.</li>
+<li><strong>retrieval recall and ranking:</strong> higher is better; evidence-session retrieval quality when evaluating a memory retriever.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The repository provides data download commands, a lite requirements file, and the evaluation script. The README example uses <code>gpt-4o</code> as the judge.</p>
+<pre><code class="language-bash">git clone https://github.com/xiaowu0162/LongMemEval
+cd LongMemEval
+pip install -r requirements-lite.txt
+# Download longmemeval_oracle.json, longmemeval_s_cleaned.json, and longmemeval_m_cleaned.json into data/.
+cd src/evaluation
+python3 evaluate_qa.py gpt-4o your_hypothesis_file ../../data/longmemeval_oracle.json
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li><strong>Synthetic history pipeline:</strong> the timestamped histories come from a controlled pipeline. A model tuned to these patterns may not transfer to real user histories.</li>
+<li><strong>Judge dependence:</strong> the QA score relies on an LLM judge and prompt. Different judge models or versions can change scores, so record the judge and normalized outputs.</li>
+<li><strong>Setting confusion:</strong> oracle, S, and M differ in context length by orders of magnitude. Comparing them as one leaderboard is invalid.</li>
+<li><strong>Small category slices:</strong> 500 questions spread across seven types means some types have small counts. Check sample sizes before drawing conclusions from a single category.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Report the setting and judge first, then overall accuracy and per-question-type results.</li>
+<li>Read abstention and knowledge-update scores separately. A system that never abstains can score well on extraction but fail memory reliability.</li>
+<li>Inspect retrieval metrics as well as answer accuracy: a good reader can hide a weak memory retriever.</li>
+<li>Treat differences within a few percentage points as noise unless they replicate across judges and settings.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use LongMemEval when evaluating long-term memory, retrieval, and update handling in chat assistants.</li>
+<li>Report setting, judge model, overall accuracy, and per-type scores.</li>
+<li>Run the same setting across compared systems and preserve raw answers for re-scoring.</li>
+<li>Pair with <a href="./locomo.md" rel="noopener noreferrer nofollow" target="_blank">LoCoMo</a> for multi-session conversations and <a href="./longbench-v2.md" rel="noopener noreferrer nofollow" target="_blank">LongBench-v2</a> for long-context reasoning.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./locomo.md" rel="noopener noreferrer nofollow" target="_blank">LoCoMo</a> — long-term conversational memory with 10 multi-session dialogues</li>
+<li><a href="./longbench-v2.md" rel="noopener noreferrer nofollow" target="_blank">LongBench-v2</a> — long-context reasoning benchmark</li>
+<li><a href="./ruler.md" rel="noopener noreferrer nofollow" target="_blank">RULER</a> — synthetic long-context evaluation</li>
+<li><a href="./multihop-rag.md" rel="noopener noreferrer nofollow" target="_blank">MultiHop-RAG</a> — multi-hop retrieval over a news corpus</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>LongMemEval is the long-term memory QA benchmark in the retrieval set. It complements conversational-memory projects and RAG architectures by testing memory across sessions rather than within one context. Use it to compare full-context, retrieval, and memory-summary designs before shipping a persistent assistant.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://xiaowu0162.github.io/long-mem-eval" rel="noopener noreferrer nofollow" target="_blank">LongMemEval project page</a></li>
+<li><a href="https://github.com/xiaowu0162/LongMemEval" rel="noopener noreferrer nofollow" target="_blank">LongMemEval GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned" rel="noopener noreferrer nofollow" target="_blank">Cleaned dataset on Hugging Face</a></li>
+<li><a href="https://arxiv.org/abs/2410.10813" rel="noopener noreferrer nofollow" target="_blank">LongMemEval paper (arXiv:2410.10813)</a></li>
+<li><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf" rel="noopener noreferrer nofollow" target="_blank">ICLR 2025 paper (PDF)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

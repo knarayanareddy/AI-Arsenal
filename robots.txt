@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://knarayanareddy.github.io/AI-Arsenal/sitemap.xml

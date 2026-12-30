@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HalluHard: A Hard Multi-Turn Hallucination Benchmark · AI Arsenal</title>
+    <meta name="description" content="HalluHard tests multi-turn hallucination with 950 seed questions in law, research, medicine and coding; even the strongest web-search configuration, Opus-4.5, still hallucinates on about 30% of claims" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/fan-2026-halluhard/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="HalluHard: A Hard Multi-Turn Hallucination Benchmark · AI Arsenal">
+    <meta property="og:description" content="HalluHard tests multi-turn hallucination with 950 seed questions in law, research, medicine and coding; even the strongest web-search configuration, Opus-4.5, still hallucinates on about 30% of claims">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/fan-2026-halluhard/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="HalluHard: A Hard Multi-Turn Hallucination Benchmark · AI Arsenal">
+    <meta name="twitter:description" content="HalluHard tests multi-turn hallucination with 950 seed questions in law, research, medicine and coding; even the strongest web-search configuration, Opus-4.5, still hallucinates on about 30% of claims">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"HalluHard: A Hard Multi-Turn Hallucination Benchmark · AI Arsenal","description":"HalluHard tests multi-turn hallucination with 950 seed questions in law, research, medicine and coding; even the strongest web-search configuration, Opus-4.5, still hallucinates on about 30% of claims","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/fan-2026-halluhard/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>HalluHard: A Hard Multi-Turn Hallucination Benchmark</h1><p class="ssg-lede">HalluHard tests multi-turn hallucination with 950 seed questions in law, research, medicine and coding; even the strongest web-search configuration, Opus-4.5, still hallucinates on about 30% of claims</p><div class="ssg-body"><h2>Overview</h2>
+<p>HalluHard is a multi-turn hallucination benchmark with 950 seed questions across four high-stakes domains: legal cases, research questions, medical guidelines and coding. It requires inline citations for factual assertions and uses a judge pipeline that retrieves evidence over the web, including full-text sources and PDFs, to check whether the cited material supports the generated content. The benchmark is designed for open-ended dialogue, where early errors can cascade over turns.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Multi-turn dialogue worsens hallucination as context grows and early errors propagate. HalluHard measures groundedness across a conversation rather than on isolated one-shot questions.</li>
+<li>It does not stop at citation format: the judging pipeline fetches and parses cited sources to check whether the cited material actually supports the factual assertion.</li>
+<li>It reports that even the strongest configuration, Opus-4.5 with web search, still hallucinates on about 30% of claims in these high-stakes domains, giving evaluation teams a demanding benchmark rather than a saturated one.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes a hard multi-turn hallucination benchmark and an automated judging pipeline for open-ended answers. The benchmark has 950 seed questions spanning legal, research, medical and coding domains. Groundedness is operationalized by requiring inline citations for factual assertions. To judge those citations reliably, the authors build a pipeline that extracts claims, plans evidence retrieval, uses web search, fetches and filters sources, parses full-text documents including PDFs, and produces structured reference-grounding and content-grounding verdicts with a fallback for difficult cases. The benchmark and judge are then used to evaluate a diverse set of frontier proprietary and open-weight models, yielding evidence about how model capacity, turn position, reasoning and knowledge type relate to hallucination.</p>
+<h2>Key Results</h2>
+<ul>
+<li>HalluHard contains 950 seed questions spanning four high-stakes domains: legal cases, research questions, medical guidelines and coding.</li>
+<li>In the 2026 evaluation, hallucinations remained substantial across frontier proprietary and open-weight models even with web search; the strongest configuration, Opus-4.5 with web search, still hallucinated on approximately 30% of claims.</li>
+<li>Content-grounding errors persisted at high rates, and hallucination behavior varied with model capacity, turn position, effective reasoning and the type of knowledge required.</li>
+<li>The conclusion reports that more capable models tend to hallucinate less, that hallucination can increase across turns due to error propagation, and that effective thinking reduces hallucinations but additional reasoning effort does not necessarily yield further gains.</li>
+</ul>
+<h2>Methodology</h2>
+<p>Each item starts from a seed question in one of four domains and runs as a multi-turn interaction. Models are asked to support factual assertions with inline citations. The judging pipeline extracts claims, plans evidence retrieval, searches the web, fetches and filters candidate sources, parses full-text content including PDFs, and judges whether the cited material supports the generated assertion. It produces separate reference-grounding and content-grounding verdicts and has a fallback for hard cases. The authors evaluate a diverse set of frontier and open-weight models, some with web search, and analyze hallucination by model capacity, turn position, reasoning mode and knowledge type. The code is released in the HalluHard repository.</p>
+<h2>Practical Applicability</h2>
+<p>If you deploy a high-stakes assistant in law, medicine, research or coding, do not treat inline citations as proof of groundedness. Check whether the cited source actually supports the claim, ideally with an evidence-retrieving verifier, and evaluate multi-turn conversations because hallucination can grow as context accumulates. Do not assume more reasoning effort always reduces fabrication: effective thinking helped in this study, but extra effort beyond that did not necessarily improve factuality. For niche-fact questions, prefer retrieval and explicit uncertainty over confident recall, and test the strongest web-search configuration on your own domain before relying on it.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The benchmark covers four high-stakes domains with 950 seed questions, so its hallucination rates are specific to those domains and question set. The judging pipeline depends on web search and source parsing; retrieval failures or inaccessible full text can create judge errors that are separate from model hallucination. The conclusion reports that niche facts remain intrinsically difficult because new niche facts continually emerge, while detailed citation-heavy claims are more tractable with stronger verification. As a reviewer note, an approximately 30% hallucination rate for the strongest configuration is a 2026 snapshot and will change as models and web-search tools are updated. The judging pipeline also needs live web access, so offline evaluation or closed corpora require a different evidence-retrieval setup. No independent reproduction was identified as of 2026-12-26; the linked code repository returned HTTP 200.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The official code is at <a href="https://github.com/epfml/halluhard" rel="noopener noreferrer nofollow" target="_blank">epfml/halluhard</a> and returned HTTP 200 on 2026-12-26. No independent reproduction was identified on that date. The paper is an arXiv preprint submitted 2026-02-01.</p>
+<h2>Relation to the Arsenal</h2>
+<p>HalluHard extends factuality evaluation into multi-turn dialogue with citation grounding. It relates to TruthfulQA and RAGAS for factuality and groundedness, to <code>zhang-2026-relgraph-judge</code> for claim and relation verification, and to <code>leung-2026-citation-verifier</code> for source attribution. It is also relevant to RAGTruth and to any RAG or research-agent evaluation that requires evidence-backed answers rather than citation-shaped text.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2602.01031" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2602.01031" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/epfml/halluhard" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

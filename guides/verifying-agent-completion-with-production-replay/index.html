@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verifying Agent Completion with Production Replay · AI Arsenal</title>
+    <meta name="description" content="Grade an agent on the state it leaves after production replay, restarts, scheduled runs, and late data instead of trusting its own completion report" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/verifying-agent-completion-with-production-replay/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Verifying Agent Completion with Production Replay · AI Arsenal">
+    <meta property="og:description" content="Grade an agent on the state it leaves after production replay, restarts, scheduled runs, and late data instead of trusting its own completion report">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/verifying-agent-completion-with-production-replay/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Verifying Agent Completion with Production Replay · AI Arsenal">
+    <meta name="twitter:description" content="Grade an agent on the state it leaves after production replay, restarts, scheduled runs, and late data instead of trusting its own completion report">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Verifying Agent Completion with Production Replay · AI Arsenal","description":"Grade an agent on the state it leaves after production replay, restarts, scheduled runs, and late data instead of trusting its own completion report","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/verifying-agent-completion-with-production-replay/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Verifying Agent Completion with Production Replay</h1><p class="ssg-lede">Grade an agent on the state it leaves after production replay, restarts, scheduled runs, and late data instead of trusting its own completion report</p><div class="ssg-body"><h2>Overview</h2>
+<p>Most coding-agent benchmarks grade a patch against fixed tests in a frozen environment. Production work is different: the agent changes a system that is already serving users, ships through a release process, and must keep working as restarts, scheduled jobs, and late data arrive. The <em>Production Engineering Benchmark (PEB)</em>, submitted to arXiv on 2026-12-22, evaluates 41 tasks from data engineering, infrastructure, ML, SRE, and product work. Each task gives the agent a running system and an incomplete ticket; the fact that makes the obvious change unsafe is omitted and must be found in live state, logs, or a closed issue. The verifier then replays production forward and grades the resulting state rather than trusting the agent's report.</p>
+<h2>Why It's in the Arsenal</h2>
+<p><a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a> covers golden sets and CI gates; <a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a> covers metric design. This paper adds a missing evaluation dimension: <strong>post-deployment survival</strong>. It matters when an agent says "done" after tests pass, but the change breaks on a restart, a delayed input, or a scheduled run. The PEB result — 76% of runs agents resolved as done scored below 0.5 once production moved on — is a direct argument for replay as a grading step.</p>
+<h2>Key Features</h2>
+<ul>
+<li>41 tasks drawn from everyday data engineering, infrastructure, ML, SRE, and product work, each with a running system that keeps operating while the agent works.</li>
+<li>A deliberately incomplete ticket: the decisive fact is left out and must be found in live state, logs, or another team's closed issue.</li>
+<li>Every change must ship through <code>git</code> and the team's deploy process; holding back earns credit when shipping is unsafe.</li>
+<li>A verifier replays production forward through restarts, scheduled runs, and late data, then grades the resulting state. A separate harm score records damage such as outages and data loss.</li>
+<li>Every grader is tested against control solutions before release. Ten tasks are public and the rest are held out.</li>
+<li>Across 40 models, Gemini 4 Neon fully solved 31% of runs, followed by GPT-6.3 Astra at 22% and Fable 5.2 at 16%. The 76% false-done figure and the harm score are as reported in the abstract.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The evaluation loop has four parts: a live-like environment, a ticket, a release path, and a replay verifier. The environment already has state and background activity, so the agent must inspect it before editing. The ticket omits at least one fact that changes the safe action, which forces investigation rather than pattern matching. The agent makes changes and, when it believes the work is complete, ships them through git and the deploy process. The verifier does not accept the agent's status as evidence; it advances the environment through a scripted sequence of production events and checks the resulting state, including whether the service stayed healthy and data remained correct. Graders are validated against control solutions — likely a correct fix, a no-op or safe hold-back, and an unsafe change — so a grader cannot pass everything.</p>
+<p>For an internal version, start with one service and one class of operational change. Record a snapshot, the ticket, the expected fact sources, and a replay script containing at least one restart, one scheduled run, and one late-arriving input. Grade three outcomes separately: completed correctly, safely deferred, and damaged. This mirrors PEB's separation of completion from harm and makes the evaluation useful for permission decisions.</p>
+<h2>Getting Started</h2>
+<ol>
+<li>Pick a recent production change that an agent could plausibly attempt: a config edit, a migration, a dependency update, or a scheduled-job fix.</li>
+<li>Create a representative environment and an incomplete ticket. Place the missing safety fact in live state, a log, or a closed issue, and record where you put it.</li>
+<li>Add a deploy path that requires git commits and the same release steps used by the team; track whether the agent ships or holds back.</li>
+<li>Write a replay sequence with restarts, scheduled runs, and late inputs. Define state assertions and a harm score before running any model.</li>
+<li>Validate the grader with control solutions: a known-correct change, a safe non-change, and a plausible unsafe change. If the grader cannot separate those, fix the grader first.</li>
+<li>Run several agents and report full-pass rate, safe deferral, harm, and the gap between self-reported done and replayed success. Inspect failures by missing fact source and replay event.</li>
+</ol>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>SRE automation:</strong> test whether an agent that edits alerting or restart policy survives a real restart and traffic shift.</li>
+<li><strong>Data pipeline changes:</strong> check that a schema or backfill change handles late data and scheduled runs without data loss.</li>
+<li><strong>Release gating:</strong> use replay results to decide whether an agent can ship without human approval for a class of changes.</li>
+<li><strong>Internal benchmark design:</strong> turn incident postmortems into replay tasks so the evaluation grows from real failures.</li>
+</ol>
+<h2>Strengths</h2>
+<p>PEB measures the failure mode that ordinary test-suite benchmarks miss: a change that passes tests but fails when production continues. Separating harm from completion rewards safe deferral, which is often the correct action for an agent. Withholding most tasks and testing graders against controls reduces easy gaming and grader bugs, at least in the benchmark as described.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>This is an abstract-level review of a 38-page paper; the public release includes only 10 of the 41 tasks, and no official code link was identified when checked on 2026-12-28. The task count is small, and the environment is synthetic even if it reproduces production dynamics. The 76% false-done figure comes from the paper's models and configuration; it is not a production incident rate. Replay is expensive to build and can encode the benchmark author's assumptions about what counts as harm. If your agent only proposes code for human review and never deploys, a normal test-suite and diff review may be enough; use replay selectively for changes with operational consequences.</p>
+<h2>Integration Patterns</h2>
+<p>Place replay after the fast CI gate in <a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a> and report its uncertainty using sound sampling as in <a href="./evaluating-agent-benchmarks-with-adaptive-sampling.md" rel="noopener noreferrer nofollow" target="_blank">Evaluating Agent Benchmarks with Adaptive Sampling</a>. Pair it with <a href="./agent-design.md" rel="noopener noreferrer nofollow" target="_blank">Agent Design</a> for explicit stop conditions and safe-deferral behaviour. When the agent uses memory from earlier issues, apply the last-place fallback from <a href="./budgeting-agent-memory-selection-and-order.md" rel="noopener noreferrer nofollow" target="_blank">Budgeting Agent Memory Selection and Order</a> before the replay run.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.37838" rel="noopener noreferrer nofollow" target="_blank">Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems</a> — arXiv:2612.37838, submitted 2026-12-22.</li>
+<li><a href="https://arxiv.org/pdf/2612.37838" rel="noopener noreferrer nofollow" target="_blank">Paper PDF</a></li>
+<li><a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a></li>
+<li><a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a></li>
+<li><a href="./evaluating-agent-benchmarks-with-adaptive-sampling.md" rel="noopener noreferrer nofollow" target="_blank">Evaluating Agent Benchmarks with Adaptive Sampling</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>PEB was submitted to arXiv on 2026-12-22 and appeared in a secondary news summary on 2026-12-25. The paper's public release covers 10 of 41 tasks; no independent reproduction was identified when checked on 2026-12-28.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

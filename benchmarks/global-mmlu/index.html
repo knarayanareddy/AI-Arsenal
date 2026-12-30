@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global-MMLU · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/global-mmlu/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Global-MMLU · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/global-mmlu/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Global-MMLU · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Global-MMLU · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/global-mmlu/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Global-MMLU</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Global-MMLU extends MMLU to 42 languages using a mix of professional translation, crowd post-editing and machine translation. The authors also annotated 2,850 questions per language for cultural sensitivity, which lets an evaluator separate translation quality from knowledge that depends on a particular culture.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures multilingual multiple-choice knowledge across 57 MMLU subjects, plus how performance changes on culturally sensitive versus culturally agnostic questions.</p>
+<p>Does not measure open-ended reasoning, instruction following, tool use, or language fluency. It also does not remove the original MMLU contamination risk, because the questions come from MMLU.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> Global-MMLU: 589,764 test rows across 42 languages and 57 MMLU subjects, plus 11,970 dev rows; 2,850 questions per language carry culturally sensitive or culturally agnostic labels</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/CohereLabs/Global-MMLU</li>
+<li><strong>Evaluation setup:</strong> Use the lm-evaluation-harness global_mmlu tasks with five same-subject dev examples per language. Score multiple-choice accuracy per language and overall, and report the CS and CA subsets separately. State whether answer letters were scored by exact match or by choice likelihood, and name any excluded malformed rows.</li>
+<li><strong>Version:</strong> Global-MMLU (ACL 2025); 42-language release with CS/CA annotations</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>accuracy</strong> — higher is better — Multiple-choice accuracy per language across the 57 MMLU subjects</li>
+<li><strong>culturally sensitive (CS) accuracy</strong> — higher is better — Accuracy on the 2,850 annotated questions per language that require cultural knowledge</li>
+<li><strong>culturally agnostic (CA) accuracy</strong> — higher is better — Accuracy on annotated questions that do not depend on local cultural knowledge</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">pip install datasets
+python -c "from datasets import load_dataset; d = load_dataset('CohereLabs/Global-MMLU', 'en'); print(d)"
+</code></pre>
+<p>For scored runs use the lm-evaluation-harness global_mmlu tasks and choose the language and CS/CA subset explicitly.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Translation quality is uneven: some languages use professional translations, some crowd-sourced post-edits, and others machine translation, so cross-language gaps mix model ability with data quality.</li>
+<li>The released data contains some rows with a missing or blank option; harnesses that drop those rows will not match harnesses that keep them.</li>
+<li>Choice-likelihood scoring and generated-letter exact match give different numbers, and LM Evaluation Harness variants can differ from the paper setup.</li>
+<li>The benchmark inherits MMLU subject coverage and contamination risk, and the 42-language set still omits many languages.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Compare languages within the same harness, shot count, and answer-scoring method; mixing letter generation with likelihood scoring makes gaps uninterpretable.</li>
+<li>A model that scores well in English but drops sharply on CS questions may rely on US- or Europe-specific facts rather than general knowledge.</li>
+<li>Low-resource languages may have weaker translations, so a low score is not automatically a model failure; report the translation tier with the number.</li>
+<li>Use per-language and CS/CA breakdowns, not just the 42-language average, which gives every language equal weight regardless of use case.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use Global-MMLU to compare the same model across languages and to check whether a high English MMLU score survives translation.</li>
+<li>Report per-language results and the CS/CA split; a single 42-language average can hide a weak low-resource language.</li>
+<li>Pair it with MMLU-ProX when you need harder reasoning questions and with MMLU-Redux when you need a cleaner English control.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./mmlu.md" rel="noopener noreferrer nofollow" target="_blank">MMLU</a> — original English MMLU baseline</li>
+<li><a href="./mmlu-pro.md" rel="noopener noreferrer nofollow" target="_blank">MMLU-Pro</a> — harder English MMLU variant</li>
+<li><a href="./mmlu-redux.md" rel="noopener noreferrer nofollow" target="_blank">MMLU-Redux</a> — cleaned MMLU subset for a lower-noise English control</li>
+<li><a href="./mmlu-prox.md" rel="noopener noreferrer nofollow" target="_blank">MMLU-ProX</a> — multilingual MMLU-Pro benchmark for harder cross-lingual questions</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Global-MMLU belongs to the multilingual knowledge group in general-LLM evaluation. It links to MMLU, MMLU-Pro and MMLU-ProX, and to multilingual evaluation tips in content/tips-and-tricks.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://huggingface.co/datasets/CohereLabs/Global-MMLU" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://aclanthology.org/2025.acl-long.919" rel="noopener noreferrer nofollow" target="_blank">ACL Anthology paper</a></li>
+<li><a href="https://arxiv.org/abs/2412.03304" rel="noopener noreferrer nofollow" target="_blank">arXiv paper</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

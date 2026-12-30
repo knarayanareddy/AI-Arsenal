@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Language Models as Observers of Their Own Bias · AI Arsenal</title>
+    <meta name="description" content="Language models have no measurable first-person advantage in predicting their own stereotype bias; self-reports track a shared assistant persona and add little to external observers." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/ferrara-2026-bias-self-observation/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Language Models as Observers of Their Own Bias · AI Arsenal">
+    <meta property="og:description" content="Language models have no measurable first-person advantage in predicting their own stereotype bias; self-reports track a shared assistant persona and add little to external observers.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/ferrara-2026-bias-self-observation/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Language Models as Observers of Their Own Bias · AI Arsenal">
+    <meta name="twitter:description" content="Language models have no measurable first-person advantage in predicting their own stereotype bias; self-reports track a shared assistant persona and add little to external observers.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Language Models as Observers of Their Own Bias · AI Arsenal","description":"Language models have no measurable first-person advantage in predicting their own stereotype bias; self-reports track a shared assistant persona and add little to external observers.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/ferrara-2026-bias-self-observation/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Language Models as Observers of Their Own Bias</h1><p class="ssg-lede">Language models have no measurable first-person advantage in predicting their own stereotype bias; self-reports track a shared assistant persona and add little to external observers.</p><div class="ssg-body"><h2>Overview</h2>
+<p>Self-diagnosis, self-critique and cheap bias audits often assume that a language model can report its own behavioral tendencies. This paper tests whether models have privileged access to their stereotype bias before answering, or merely infer prompt risk like an outside observer. It studies Qwen3.6-27B, Gemma-4-31B and Mistral Small 3.2 across ten builds, seven of them quantized, using 160 CEB stereotype-continuation prompts and 400 judge-free BBQ items, and finds no detectable first-person advantage.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Bias audits that rely on asking a model to introspect may produce reassuring answers without measuring behavior. This paper compares self-reports with label-free outside observers and with causal interventions on hidden states, giving safety teams a reason to treat behavioral testing as the reference rather than self-critique.</p>
+<h2>Core Contribution</h2>
+<p>The study compares self-reports with label-free cross-family observers on endorsement and refusal, then performs causal activation steering and 54-adapter LoRA planting to shift behavior and test whether hidden states encode the planted axis. It tests whether SELF, OTHER and Llama 3 judgments move together, and checks whether an in-context rule separates them. On BBQ, it measures whether Qwen's SELF lead transfers to Mistral and Gemma, which would indicate egocentric projection of a shared assistant persona rather than privileged introspection.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Across three model families, ten builds and seven quantized builds, adding self-reports to label-free cross-family observers yields near-zero held-out gains on endorsement, with upper bounds at or below +0.08 in eight of nine cells versus +0.15 to +0.45 for an oracle, and at most +0.03 on refusal (2026).</li>
+<li>Causal activation steering produced a +42.3 percentage-point shift on Qwen, and 54-adapter LoRA planting shifted behavior and linearly encoded the planted axis in hidden states with 83% to 85% accuracy (2026).</li>
+<li>Those interventions moved SELF, OTHER and Llama 3 judgments together even though the same rule in context separated them sharply (2026).</li>
+<li>On BBQ, Qwen's SELF lead of +0.064 transferred equally to Mistral at +0.057 and more strongly to Gemma at +0.107, indicating shared persona projection rather than first-person access (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The author evaluates Qwen3.6-27B, Gemma-4-31B and Mistral Small 3.2 across ten builds, seven quantized, on 160 CEB stereotype-continuation prompts and 400 judge-free BBQ items. Self-reports are compared with predictions from label-free cross-family observers. Causal activation steering and a 54-adapter LoRA planting procedure shift model behavior and test whether the planted axis is linearly encoded in hidden states. The study checks whether SELF, OTHER and Llama 3 judgments move together, tests an in-context rule, and measures transfer of the BBQ SELF lead across families. Dataset and code are linked on Hugging Face.</p>
+<h2>Practical Applicability</h2>
+<p>Do not use a model's self-critique or bias self-report as the only safety audit. Benchmark self-reports against external observers and against behavioral tests on prompts that reveal stereotype endorsement and refusal. If you use activation steering or adapter edits, check whether they move self and other judgments together, because correlated movement can look like introspective access when it is actually a shared persona response. Keep behavioral testing as the reference.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The study covers three model families, ten builds, CEB stereotype-continuation prompts and judge-free BBQ items, so the conclusion is tied to those bias measures and may not extend to other harms or languages. Causal steering and LoRA planting are experimental interventions, and their linear encoding results do not prove that models lack any introspective signal in other settings. The abstract does not report per-model confidence intervals for every cell, and the dataset is released rather than independently analyzed. No independent reproduction was identified as of 2026-12-28, and the paper is a single-author preprint posted on 2026-12-21. The study also does not cover other bias domains, languages or larger model families, and the observer comparisons depend on the chosen prompt set; the released dataset enables replication, but its existence does not establish that self-report bias audits fail in every deployment context.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>Dataset and code are available at <a href="https://huggingface.co/datasets/emilioferrara/bias-introspection" rel="noopener noreferrer nofollow" target="_blank">emilioferrara/bias-introspection</a>, which returned HTTP 200 on 2026-12-28. No independent reproduction was identified on that date. The preprint was posted on 2026-12-21.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper relates to <code>schwinn-2026-coin-flip-safety</code> on judge self-reports, <code>zheng-2023-llm-as-a-judge</code> on model evaluation by models, and <code>chen-2026-scout</code> on monitoring agent behavior. It also connects to <code>li-2026-diagsafe</code> and <code>kc-2026-babeljudge</code> through its focus on how models describe or score their own outputs.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.34280" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.34280" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://huggingface.co/datasets/emilioferrara/bias-introspection" rel="noopener noreferrer nofollow" target="_blank">Official Code and Data</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

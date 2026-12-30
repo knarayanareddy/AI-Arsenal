@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inferless · AI Arsenal</title>
+    <meta name="description" content="Serverless GPU platform for deploying Hugging Face, Git or Docker models as autoscaling endpoints with per-second billing" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/inferless/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Inferless · AI Arsenal">
+    <meta property="og:description" content="Serverless GPU platform for deploying Hugging Face, Git or Docker models as autoscaling endpoints with per-second billing">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/inferless/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Inferless · AI Arsenal">
+    <meta name="twitter:description" content="Serverless GPU platform for deploying Hugging Face, Git or Docker models as autoscaling endpoints with per-second billing">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Inferless · AI Arsenal","description":"Serverless GPU platform for deploying Hugging Face, Git or Docker models as autoscaling endpoints with per-second billing","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/inferless/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Inferless</h1><p class="ssg-lede">Serverless GPU platform for deploying Hugging Face, Git or Docker models as autoscaling endpoints with per-second billing</p><div class="ssg-body"><h2>Overview</h2>
+<p>Inferless is a serverless GPU platform for turning a model into a hosted API endpoint. Users import a model from Hugging Face, a Git repository, a Docker image or cloud storage, configure GPU and scaling options, and receive an HTTPS endpoint. The docs emphasize autoscaling, dynamic batching, streaming responses and simple integrations rather than cluster administration. The pricing page states that Inferless has joined Baseten.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Small teams often have a model that runs in a notebook but no serving stack for cold starts, batching and autoscaling. Inferless provides a narrower path than Modal or Baseten: point at a model repository or container, set the runtime, and get an endpoint. It is a useful comparison point for teams choosing between a dedicated model-hosting service and a broader compute platform.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Model imports from Hugging Face, GitHub, Docker images and S3 or GCS buckets.</li>
+<li>CLI and dashboard deployment paths, with private endpoints and model management APIs.</li>
+<li>Automatic scaling, dynamic batching and concurrent-request handling.</li>
+<li>SSE streaming responses and support for custom Python packages and files.</li>
+<li>Secrets management, NFS volumes, version management and alerts through AWS SNS.</li>
+<li>AWS PrivateLink support for private connectivity from a VPC.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Inferless takes a model artifact and runtime definition, builds a container image, and schedules it on GPU workers. The serving layer loads the model, starts an HTTP endpoint, batches incoming requests when configured, and scales replicas with traffic. Billing is tied to the time a model runs, rounded to the second. Because the platform manages the container build, image cache and GPU pool, the user does not maintain servers, but also does not get direct control of the node. PrivateLink and VPC connectivity exist for teams that need private network paths.</p>
+<h2>Getting Started</h2>
+<p>Create an account and open the Inferless console. Choose an import source, point to the Hugging Face model, repository or Docker image, and select the GPU and scaling configuration. Deploy the model; the console returns the endpoint and logs. The documentation also covers the CLI workflow, custom input/output handling, dynamic batching, streaming, volumes and secrets. New accounts receive 10 hours of free credit ($30), so a first deployment can be tested without upfront cost.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Hosting a Hugging Face embedding or LLM model as a private API for an internal RAG service.</li>
+<li>Serving a custom Docker model with SSE streaming for chat or media generation.</li>
+<li>Running a low-traffic model endpoint that scales down instead of paying for idle GPU servers.</li>
+<li>Connecting an enterprise VPC through PrivateLink to a managed model endpoint.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Simple path from model repository or container to autoscaling endpoint.</li>
+<li>Dynamic batching and streaming are supported without custom serving code.</li>
+<li>Per-second billing and free starting credit keep experimentation cheap.</li>
+<li>PrivateLink, secrets and volume support cover common enterprise integration needs.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Hosted only; there is no self-hosted edition, and cluster-level control is limited compared with Kubernetes-based platforms.</li>
+<li>Cold starts still depend on model size, image size and GPU availability; large models need warm capacity for low latency.</li>
+<li>Inferless has joined Baseten; customers should confirm roadmap, support and contract continuity before standardizing on the platform.</li>
+<li>Model imports and runtime behavior are controlled by the platform, so unusual dependencies or custom kernels may need a container workaround.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Pull the model endpoint into a LiteLLM or gateway configuration so apps keep one API surface across providers.</li>
+<li>Enable SSE streaming for chat UIs and dynamic batching for high-throughput embedding or classification calls.</li>
+<li>Store model weights in a private bucket or Git repository and use secrets for Hugging Face tokens.</li>
+<li>Use PrivateLink when the application runs in a VPC and the endpoint must not traverse the public internet.</li>
+<li>Keep API keys in a secret manager and rotate them independently of model deployments.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.inferless.com/" rel="noopener noreferrer nofollow" target="_blank">Inferless product page</a></li>
+<li><a href="https://docs.inferless.com/" rel="noopener noreferrer nofollow" target="_blank">Inferless documentation</a></li>
+<li><a href="https://www.inferless.com/pricing" rel="noopener noreferrer nofollow" target="_blank">Inferless pricing</a></li>
+<li><a href="https://docs.inferless.com/getting-started/deploy-ml" rel="noopener noreferrer nofollow" target="_blank">Deploy a model with Inferless</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Inferless's pricing page states that it has joined Baseten and lists first-call cold starts of 10-20s; Seedtable records the team acquihire by Baseten, announced 2026-03-09. No hands-on test was run here.</p>
+</div></article></div>
+  </body>
+</html>

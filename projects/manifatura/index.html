@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>manifatura · AI Arsenal</title>
+    <meta name="description" content="Rust library for embedding agent loops in your own programs with typed hooks, tree sessions, approvals and durable runs" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/manifatura/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="manifatura · AI Arsenal">
+    <meta property="og:description" content="Rust library for embedding agent loops in your own programs with typed hooks, tree sessions, approvals and durable runs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/manifatura/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="manifatura · AI Arsenal">
+    <meta name="twitter:description" content="Rust library for embedding agent loops in your own programs with typed hooks, tree sessions, approvals and durable runs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"manifatura · AI Arsenal","description":"Rust library for embedding agent loops in your own programs with typed hooks, tree sessions, approvals and durable runs","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/manifatura/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>manifatura</h1><p class="ssg-lede">Rust library for embedding agent loops in your own programs with typed hooks, tree sessions, approvals and durable runs</p><div class="ssg-body"><h2>Overview</h2>
+<p>manifatura is a small Rust library for embedding an agent loop in your own program. It provides a loop, typed hooks and sessions kept as a tree while the application supplies the model, user interface and policy. The repository was created on 2026-11-25, published manifatura v0.14.0 on 2026-12-25 and was shown on Hacker News on 2026-12-26.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Agent libraries often choose retry counts, step limits, compaction and approval behavior on behalf of the application, or require a server and directory format. manifatura takes the opposite approach: the loop decides nothing a hook could decide, and the kit's approvals, retries, step limits and compaction are plain functions that an application can read, copy or replace. That makes it a useful Rust option when the agent is one component inside a larger product with its own UI and authorization model.</p>
+<h2>Architecture</h2>
+<p>The core crate exposes a stateless loop with typed hooks at sixteen points, sessions stored as a tree so a caller can resume or branch from any entry, and traits for <code>Provider</code>, <code>Env</code> and <code>Store</code>. <code>manifatura-actions</code> adds authorization rules, approval requests that any client can answer, a call journal and durable execution that survives restarts; <code>manifatura-kit</code> bundles hook helpers such as compaction, retries, max steps, tool-failure handling, subagents and a deferred-tool catalog. <code>manifatura-tools</code> provides file tools, commands, <code>web_fetch</code>, and an <code>Env</code> abstraction for local, sandboxed or remote execution, while MCP server tools also act through that environment. Providers cover OpenAI-compatible endpoints, OpenAI Responses, Anthropic Messages, Gemini and Vertex; skills load <code>SKILL.md</code>, and child sessions let an agent start another agent through a <code>task</code> tool.</p>
+<h2>Ecosystem Position</h2>
+<p>In the Rust ecosystem, <a href="rig.md" rel="noopener noreferrer nofollow" target="_blank">Rig</a> covers broader LLM application building blocks such as retrieval, vector stores and embeddings, while manifatura narrows its scope to the agent loop and explicit policy hooks. <a href="langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a> is the better-known Python and TypeScript reference for graph-structured agent workflows with durable checkpoints; manifatura keeps state in Rust values and a session tree rather than a graph DSL. Compared with hand-writing a loop around provider SDKs, it adds typed hooks, journals and a durable crate, but the application must still opt into limits, retries and compaction.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">cargo add manifatura
+cargo add tokio --features rt-multi-thread,macros
+</code></pre>
+<pre><code class="language-rust">use manifatura::{Agent, Runtime, SessionId, actions, kit, providers, tools};
+
+#[tokio::main]
+async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+    let agent = Agent::new("You are a careful coding assistant.")
+        .tools(tools::file_tools())
+        .hooks(kit::max_steps(50))
+        .hooks(kit::retry())
+        .hooks(kit::tool_failures());
+
+    let rt = Runtime::builder()
+        .provider(providers::from_env()?)
+        .env(tools::Local::new(".")?)
+        .runner(
+            actions::Actions::new()
+                .authorize(actions::ask(["apply_patch", "exec_command"])),
+        )
+        .build();
+
+    let session = rt.session(&amp;agent, SessionId::new());
+    let mut turn = session.prompt("Why does the build fail?").await?;
+    turn.wait().await?;
+    Ok(())
+}
+</code></pre>
+<p>manifatura requires Rust 1.91 or newer; <code>Local</code> runs commands on Linux and macOS. Each subsystem sits behind a Cargo feature listed on docs.rs.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Embedded Rust agent</strong>: add an agent that reads files and runs commands inside an existing Rust service while keeping the service's own UI and persistence layer.</li>
+<li><strong>Approval-aware automation</strong>: route tool calls through an authorization policy and durable approval journal so a paused action can resume after a restart.</li>
+<li><strong>Branching agent sessions</strong>: fork a session tree to explore an alternative plan without destroying the original conversation, or spawn a child session for a delegated task.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The loop is small and follows Rust-style composition: applications add only the behavior they want instead of opting out of hidden defaults.</li>
+<li>Approvals, call journals, durable runs and child sessions are separate crates, so an application can adopt process control without adopting every feature.</li>
+<li>Providers, environments and stores are traits, making it possible to test with local or mock backends and swap storage.</li>
+<li>Agent Skills and <code>AGENTS.md</code> context are supported, while tools can run through local, sandboxed or remote environments.</li>
+</ul>
+<h2>Limitations</h2>
+<p>manifatura was at v0.14.0 with five stars on 2026-12-28 and explicitly ships no default step limit, retry policy or loop guard; an application that forgets those hooks gets a loop with none of them. The project requires Rust 1.91 or newer, and <code>Local</code> execution targets Linux and macOS, so Windows services need a different environment. It does not provide RAG, vector stores, a hosted UI or a no-code platform, and its crates are versioned and released separately. No production deployment or independent evaluation was found for this entry.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Choose manifatura when a Rust application needs an explicit agent loop and policy hooks; use <a href="rig.md" rel="noopener noreferrer nofollow" target="_blank">Rig</a> when the same project also needs RAG, embeddings and structured LLM pipelines. For graph-based workflows in Python or TypeScript, <a href="langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a> remains the broader reference. manifatura's separation between loop, actions and durable storage is also useful for teams comparing agent runtimes on control and auditability rather than feature count.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/manifatura/manifatura" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://manifatura.dev/docs/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://manifatura.dev/" rel="noopener noreferrer nofollow" target="_blank">Documentation site</a></li>
+<li><a href="https://docs.rs/manifatura" rel="noopener noreferrer nofollow" target="_blank">API documentation</a></li>
+<li><a href="https://news.ycombinator.com/item?id=51061996" rel="noopener noreferrer nofollow" target="_blank">Show HN thread</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

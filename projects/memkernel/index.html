@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MemKernel · AI Arsenal</title>
+    <meta name="description" content="Fixed-byte C++ memory kernel for LLM agents that replaces growing chat history with a bounded semantic store" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/memkernel/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MemKernel · AI Arsenal">
+    <meta property="og:description" content="Fixed-byte C++ memory kernel for LLM agents that replaces growing chat history with a bounded semantic store">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/memkernel/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MemKernel · AI Arsenal">
+    <meta name="twitter:description" content="Fixed-byte C++ memory kernel for LLM agents that replaces growing chat history with a bounded semantic store">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MemKernel · AI Arsenal","description":"Fixed-byte C++ memory kernel for LLM agents that replaces growing chat history with a bounded semantic store","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/memkernel/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MemKernel</h1><p class="ssg-lede">Fixed-byte C++ memory kernel for LLM agents that replaces growing chat history with a bounded semantic store</p><div class="ssg-body"><h2>Overview</h2>
+<p>MemKernel is a fixed-byte semantic memory kernel for long-running LLM agents, written in C++ by the maintainer behind flufy3d. Instead of sending a growing chat history on every turn, it extracts memories into a bounded store whose default size is 128 KB and can be configured from 32 KB to 4 MB. The kernel uses a five-zone layout, atomic transaction snapshots and a trust ring that separates user instructions from model and tool output. It shipped v1.0.0 on 2026-12-20 and v1.2.1 on 2026-12-23, with prebuilt Python wheels for Windows, Linux and macOS.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Long-context models still accumulate stale decisions, lose exact identifiers during repeated compaction and allow untrusted tool output to mix with user rules. MemKernel treats memory as an operating-system problem rather than a longer prompt: fixed capacity, explicit eviction, provenance and trust tiers. Its author-reported LongMemEval-S result gives the same 73 correct answers on a 100-question sample while reducing average input tokens from about 108K to 1.6K. Those numbers need independent replication, but the bounded-memory design is a distinct alternative to vector-first memory layers.</p>
+<h2>Architecture</h2>
+<p>The C++ core stores memories in five fixed zones verified by eight invariants, with atomic snapshot and rollback. Its Ring-0 retrieval pipeline combines incremental Log-Det coarse retrieval, query-conditioned entity diffusion, BM25 and a facility-location gate, then uses a leave-one-out leverage signal for eviction. Calendar-anchored provenance preserves resolved relative dates, while the <code>U &gt; T &gt; A</code> trust ring prevents tool output from overwriting user rules. Embedding and reranking models run in separate llama.cpp processes, and the package exposes a Python extension through nanobind, a C11 ABI and prebuilt wheels. <code>memkernel serve</code> plus the DeepSeek Harness plugin provide a local per-project memory service.</p>
+<h2>Ecosystem Position</h2>
+<p>MemKernel overlaps with <a href="./basic-memory.md" rel="noopener noreferrer nofollow" target="_blank">Basic Memory</a>, <a href="./hindsight.md" rel="noopener noreferrer nofollow" target="_blank">Hindsight</a>, <a href="./supermemory.md" rel="noopener noreferrer nofollow" target="_blank">Supermemory</a> and <a href="./claude-mem.md" rel="noopener noreferrer nofollow" target="_blank">claude-mem</a>, but it is a low-level in-process kernel rather than a knowledge-base UI or hosted service. Compared with Basic Memory, it replaces the unbounded Markdown store with a fixed byte budget and ranked paging; compared with vector-first memory APIs, it enforces capacity and trust boundaries inside the process. It is narrower than a database such as <a href="./latticedb.md" rel="noopener noreferrer nofollow" target="_blank">LatticeDB</a> because it does not offer general graph queries or multi-user storage. It complements local inference runtimes such as vLLM and llama.cpp.</p>
+<h2>Getting Started</h2>
+<p>Prebuilt v1.2.1 wheels require Python 3.12; the README lists Windows x64, Linux x86-64, Linux ARM64 and Apple silicon builds. After installing the matching wheel, run the layout and audit checks:</p>
+<pre><code class="language-bash">pip install https://github.com/flufy3d/MemKernel/releases/download/v1.2.1/memkernel-1.2.1-cp312-cp312-linux_x86_64.whl
+memkernel layout --kb 32 128 512 1024
+memkernel audit
+</code></pre>
+<p>For CUDA acceleration or a C/C++/Rust embedding, use the matching SDK archive from the release page or follow the source build, which pins a llama.cpp fork. The README also documents <code>memkernel serve</code> and the DeepSeek Harness plugin. Budget for the embedding and reranking models separately: the project reports roughly 1.71 GB of VRAM for both.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Long-running coding agents</strong>: keep project rules, file paths and prior decisions available across sessions without replaying the full chat transcript.</li>
+<li><strong>Voice and realtime assistants</strong>: keep memory inside the local process beside speech models; the author's EchoBridge project reports a small first-audio latency change after adding it.</li>
+<li><strong>Offline agents with strict trust boundaries</strong>: let user instructions outrank model and tool memory so untrusted content cannot silently replace a rule.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>A strict byte budget bounds memory and per-turn input tokens regardless of session length.</li>
+<li>The C++ core has no database or PyTorch dependency and ships prebuilt wheels for CPU, CUDA and Metal targets.</li>
+<li>The trust ring, atomic transactions and physical invariants make memory safety and authority boundaries explicit.</li>
+<li>The repository includes benchmark harnesses, a C API and DeepSeek Harness integration.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The benchmark numbers are the author's own runs: the 100-question full-context comparison used DeepSeek V4.1 Flash and a sample, while the 500-question LongMemEval-S score of 67.8% has no full-context baseline. On 19 SWE-Bench-CL tasks MemKernel solved 12, the same as no memory, so the reported gain there is token reduction rather than accuracy. The 128 KB budget excludes the embedding and reranker models, and memory writes add background model calls. The project is a single-maintainer, fast-moving v1.2.1 release with no independent reproduction identified as of 2026-12-28.</p>
+<h2>Relation to the Arsenal</h2>
+<p>MemKernel belongs in the data-and-retrieval phase beside <a href="./basic-memory.md" rel="noopener noreferrer nofollow" target="_blank">Basic Memory</a>, <a href="./hindsight.md" rel="noopener noreferrer nofollow" target="_blank">Hindsight</a>, <a href="./supermemory.md" rel="noopener noreferrer nofollow" target="_blank">Supermemory</a>, <a href="./claude-mem.md" rel="noopener noreferrer nofollow" target="_blank">claude-mem</a> and <a href="./latticedb.md" rel="noopener noreferrer nofollow" target="_blank">LatticeDB</a>. Choose it when a fixed memory budget and in-process C++ integration matter more than large-corpus recall or team storage. For a multi-user memory service or a plain Markdown workflow, use one of the alternatives. The benchmark harness is also a useful reference for evaluating memory systems under equal token budgets.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/flufy3d/MemKernel" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/flufy3d/MemKernel/releases/tag/v1.2.1" rel="noopener noreferrer nofollow" target="_blank">Release v1.2.1</a></li>
+<li><a href="https://github.com/flufy3d/MemKernel/blob/main/CHANGELOG.md" rel="noopener noreferrer nofollow" target="_blank">Change log</a></li>
+<li><a href="https://github.com/flufy3d/MemKernel/blob/main/docs/dsh.md" rel="noopener noreferrer nofollow" target="_blank">DeepSeek Harness integration notes</a></li>
+<li><a href="https://github.com/flufy3d/MemKernel/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">MIT license</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

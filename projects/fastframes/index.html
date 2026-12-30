@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FastFrames · AI Arsenal</title>
+    <meta name="description" content="Apple's autoregressive two-step video diffusion models, FastFrames-S (1.3B) and FastFrames-L (14B), for 480p video at interactive latency" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/fastframes/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FastFrames · AI Arsenal">
+    <meta property="og:description" content="Apple's autoregressive two-step video diffusion models, FastFrames-S (1.3B) and FastFrames-L (14B), for 480p video at interactive latency">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/fastframes/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="FastFrames · AI Arsenal">
+    <meta name="twitter:description" content="Apple's autoregressive two-step video diffusion models, FastFrames-S (1.3B) and FastFrames-L (14B), for 480p video at interactive latency">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"FastFrames · AI Arsenal","description":"Apple's autoregressive two-step video diffusion models, FastFrames-S (1.3B) and FastFrames-L (14B), for 480p video at interactive latency","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/fastframes/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>FastFrames</h1><p class="ssg-lede">Apple's autoregressive two-step video diffusion models, FastFrames-S (1.3B) and FastFrames-L (14B), for 480p video at interactive latency</p><div class="ssg-body"><h2>Overview</h2>
+<p>FastFrames is Apple AIML Research's family of fast autoregressive video diffusion models, released as FastFrames-S (1.3B) and FastFrames-L (14B). Both are two-step models that generate 480p video at interactive latency. The repository also releases an optimized version of LingBot 1.3B that runs 16x faster than the official model for camera-conditioned control, plus latency profiling, VBench evaluation, and training code.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Most open video models optimize visual quality at the cost of seconds or minutes per clip; FastFrames targets interactive frame rates with a two-step generator.</li>
+<li>The release includes both a small 1.3B model for prototyping and a 14B distilled model, so teams can trade quality for latency without switching codebases.</li>
+<li>Apple publishes the full distillation and training recipes, including the Causal Forcing++ and Wan2.1-14B paths, rather than only inference weights.</li>
+</ul>
+<h2>Architecture</h2>
+<p>FastFrames-S keeps a frozen two-step frame-wise Causal Forcing++ generator and trains the pixel decoder and KV-refinement networks around it. FastFrames-L instead distills Wan2.1-14B into a two-step causal model and then trains the same decoder and refinement components. The README reports component timings for FastFrames-S on one GPU at 480p: about 16.1 ms per DiT evaluation, 2.2 ms for KV refinement, and 0.9 ms for the pixel decoder, for roughly 35.4 ms total.</p>
+<h2>Ecosystem Position</h2>
+<p>FastFrames competes with LTX-2, Open-Sora, and HunyuanVideo on open video generation, but its target is interactive latency at 480p rather than high-resolution cinematic output. Compared with those models, it uses a two-step causal generator and an optional optimized LingBot stack for camera-controlled demos. It is complementary to VBench evaluation and to the LingBot project, whose 1.3B model it accelerates.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">git clone https://github.com/apple-aiml-research/ml-fastframes.git
+cd ml-fastframes
+uv sync
+# Generate a clip with FastFrames-S after downloading weights per docs/installation.md
+uv run python scripts/generate.py --model ff-s --checkpoint-dir checkpoints \
+  --prompt "A corgi surfing a wave at sunset" --seed 0 --output outputs/corgi.mp4
+</code></pre>
+<p>The environment targets Linux x86-64 with an NVIDIA GPU and a CUDA 12.8-compatible driver. Use <code>ff-l</code> for the 14B model; the repository's checkpoint guide lists the required weights and third-party components.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Interactive video demos</strong>: drive a live generation loop where a two-step model can keep up with user input or camera changes.</li>
+<li><strong>Camera-controlled scene exploration</strong>: run the optimized LingBot 1.3B demo for fluid camera-conditioned video on one GPU.</li>
+<li><strong>Few-step video diffusion research</strong>: use the released Causal Forcing++ and Wan2.1 distillation recipes to study latency-quality tradeoffs.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Two-step generation reaches interactive latency without a separate super-resolution stage, and the code includes a profiling script for reproducing timings.</li>
+<li>Apple releases both 1.3B and 14B checkpoints plus training recipes and VBench evaluation, which is more complete than an inference-only release.</li>
+<li>The optimized LingBot 1.3B demo shows a concrete 16x speedup path for a third-party interactive video model.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>FastFrames is a 480p, 81-frame, 16 fps model; long-duration or 1080p generation is outside the released scope.</li>
+<li>Licensing is mixed: FastFrames code is under the Apple Sample Code License, while LingBot-World v2 code and weights follow the upstream CC BY-NC-SA 4.0 license. Review terms before commercial use.</li>
+<li>The 35.4 ms latency is an example on one high-end GPU with a full KV cache; it is not a guarantee for every prompt, batch size, or consumer device.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>FastFrames sits beside LTX-2, Open-Sora, and HunyuanVideo in the multimodal foundation-model group. Choose it for low-latency 480p video or camera-controlled demos; choose LTX-2 or HunyuanVideo for higher-resolution generation, and MiniMax H3 when video must be generated with native stereo audio.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/apple-aiml-research/ml-fastframes" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://apple-aiml-research.github.io/ml-fastframes/" rel="noopener noreferrer nofollow" target="_blank">Project page</a></li>
+<li><a href="https://arxiv.org/abs/2611.23226" rel="noopener noreferrer nofollow" target="_blank">Paper on arXiv</a></li>
+<li><a href="https://huggingface.co/apple/FastFrames-S" rel="noopener noreferrer nofollow" target="_blank">FastFrames-S weights</a></li>
+<li><a href="https://huggingface.co/apple/FastFrames-L" rel="noopener noreferrer nofollow" target="_blank">FastFrames-L weights</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guarding Memory-Driven Tool Calls with Authorization Receipts · AI Arsenal</title>
+    <meta name="description" content="Separate long-term memory content from executable authority so summaries, merges, and replayed memories cannot widen permissions on sensitive tool arguments" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/guarding-memory-driven-tool-calls/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Guarding Memory-Driven Tool Calls with Authorization Receipts · AI Arsenal">
+    <meta property="og:description" content="Separate long-term memory content from executable authority so summaries, merges, and replayed memories cannot widen permissions on sensitive tool arguments">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/guarding-memory-driven-tool-calls/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Guarding Memory-Driven Tool Calls with Authorization Receipts · AI Arsenal">
+    <meta name="twitter:description" content="Separate long-term memory content from executable authority so summaries, merges, and replayed memories cannot widen permissions on sensitive tool arguments">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Guarding Memory-Driven Tool Calls with Authorization Receipts · AI Arsenal","description":"Separate long-term memory content from executable authority so summaries, merges, and replayed memories cannot widen permissions on sensitive tool arguments","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/guarding-memory-driven-tool-calls/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Guarding Memory-Driven Tool Calls with Authorization Receipts</h1><p class="ssg-lede">Separate long-term memory content from executable authority so summaries, merges, and replayed memories cannot widen permissions on sensitive tool arguments</p><div class="ssg-body"><h2>Overview</h2>
+<p>Long-term memory helps an agent reuse preferences and facts across sessions, but the paper <em>Memory Is Not Permission</em> argues that it can also become an authority channel. A poisoned, tampered, or stale memory can steer an agent to put an unauthorised value into a sensitive tool argument. The paper calls this <strong>authorization amplification</strong>, and shows that summarisation, merging, updating, and replay can detach a memory from the purpose, provenance, and validity constraints of its source. Its proposed control plane, ATLAS-Scope, keeps memory content separate from executable authority by compiling authenticated delegations into argument-level authorization receipts and checking sensitive arguments before a tool executes.</p>
+<h2>Why It's in the Arsenal</h2>
+<p><a href="./agent-design.md" rel="noopener noreferrer nofollow" target="_blank">Agent Design</a> says tool arguments need validation; this paper gives a sharper rule for memory-backed arguments: retrieved text is evidence, not permission. <a href="./context-engineering.md" rel="noopener noreferrer nofollow" target="_blank">Context Engineering</a> explains why memory is assembled into the prompt in the first place. The practical gap is the policy layer between memory retrieval and tool execution, which this guide turns into an implementation checklist.</p>
+<h2>Key Features</h2>
+<ul>
+<li>The paper tests ten model-dataset panels across five models, two authorization benchmarks, and the AgentPoison, MINJA, and FragFuse attacks.</li>
+<li>It distinguishes informational use of memory from authority over tool arguments, and evaluates how summarisation, merging, updating, and replay can expand authority.</li>
+<li>ATLAS-Scope compiles authenticated delegations recorded in memory into argument-level authorization receipts, prevents authority expansion during derivation, and mediates sensitive arguments before execution.</li>
+<li>Reported results are an average unauthorized tool-call success rate of 0.84% with a benign task success rate of 95.56%, with 0% unauthorized success in eight panels.</li>
+<li>The paper is 28 pages with four figures and 27 tables; the abstract gives aggregate results, not a full protocol for every deployment.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Treat the memory store and the authorization store as two systems. A memory record can describe a user preference or an earlier decision, but it cannot grant permission by itself. A delegation record is created when a user or authorised policy actually grants a capability; it records the tool, the allowed argument scope, the purpose, and a validity constraint. The control plane turns that delegation into a receipt for a specific call, and the enforcement point checks the receipt and value before the tool runs. Derivations such as a summary or merge may carry provenance to the original evidence, but they cannot mint or broaden a receipt. A mediator checks sensitive fields — recipients, amounts, paths, account IDs, or URLs — against receipts at execution time, not only during planning.</p>
+<p>For an implementation design, the following record shape is a starting sketch, not an API published in the paper:</p>
+<pre><code class="language-json">{
+  "delegation": {"tool": "send_email", "arg": "to", "allow": ["@corp.example"], "valid_until": "2027-01-31", "source": "user-msg-184"},
+  "attempt": {"tool": "send_email", "arg": "to", "value": "external@example.com", "memory_ids": ["mem-9", "summary-2"]}
+}
+</code></pre>
+<p>The mediator should reject an attempt when the value is outside the delegation, when the delegation expired, or when the attempt relies on a derived memory that cannot show an authorised source. Log the decision and the memory IDs used so an incident review can tell whether the model chose a bad value or the policy let an unauthorised one through.</p>
+<h2>Getting Started</h2>
+<ol>
+<li>Inventory the fields that need authority: recipients, payment amounts, file paths, database targets, webhook URLs, and any argument that crosses a trust boundary.</li>
+<li>Separate storage: keep raw memory, derived summaries, and delegation records in distinct tables or services. Do not let a summariser write the delegation table.</li>
+<li>Record delegations at the point where the user grants them, with explicit scope and expiry; do not infer them from ordinary conversation text.</li>
+<li>Add a pre-execution check for every sensitive argument. Block by default when no receipt matches, and return a clear denial to the agent so it can ask the user.</li>
+<li>Add tests for summary, merge, update, and replay transformations. Use poisoned memories in a staging environment and verify that the tool call is refused while a benign task still completes.</li>
+<li>Monitor denied sensitive calls and their memory provenance; a spike after a summariser change is a signal to inspect derivation rules.</li>
+</ol>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Email or calendar tools:</strong> a memory that mentions a new recipient cannot change the recipient allowlist unless the user granted that authority.</li>
+<li><strong>Payment or refund automation:</strong> a merged support summary cannot increase a refund above the delegation recorded by a human.</li>
+<li><strong>Browser or computer-use agents:</strong> a saved preference about a site cannot authorise navigation or file upload beyond the current task grant.</li>
+<li><strong>Multi-session assistants:</strong> a replayed prior session can supply context but cannot replay old authority after expiry.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The paper names a concrete failure that ordinary prompt-injection filters can miss: the memory may be genuine, but its authority has been widened by derivation. Receipts make the permitted scope inspectable and give the runtime one place to enforce sensitive arguments. Separating memory from authority also survives model changes, because policy does not depend on the model remembering a prompt rule.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The evidence is from a research paper and an abstract-level review; no official code link appeared in the arXiv metadata, and no independent reproduction was identified. The reported 0.84% unauthorized rate is an average across specific panels and attacks, not a guarantee for other tools. A receipt layer adds latency and schema work, and it needs a trustworthy user-identity and delegation source. If your agent only reads public data or never sends, writes, or changes state, a full control plane may be more machinery than the risk justifies; a simple allowlist and read-only tools may be enough.</p>
+<h2>Integration Patterns</h2>
+<p>Pair the mediator with the argument validation described in <a href="./structured-output-and-tool-use.md" rel="noopener noreferrer nofollow" target="_blank">Structured Output &amp; Tool Use</a> and the step budgets in <a href="./agent-design.md" rel="noopener noreferrer nofollow" target="_blank">Agent Design</a>. Use trace IDs to connect each denial to the model call and memory retrieval that produced it; the <a href="./llm-observability.md" rel="noopener noreferrer nofollow" target="_blank">LLM Observability</a> guide covers the trace side. If memory deletion is also a requirement, read <a href="./auditing-agent-memory-deletion.md" rel="noopener noreferrer nofollow" target="_blank">Auditing Agent Memory Deletion</a>, which treats recovered facts and retained authority as separate risks.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40629" rel="noopener noreferrer nofollow" target="_blank">Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory</a> — arXiv:2612.40629, posted 2026-12-24.</li>
+<li><a href="https://arxiv.org/pdf/2612.40629" rel="noopener noreferrer nofollow" target="_blank">Paper PDF</a></li>
+<li><a href="./agent-design.md" rel="noopener noreferrer nofollow" target="_blank">Agent Design</a></li>
+<li><a href="./context-engineering.md" rel="noopener noreferrer nofollow" target="_blank">Context Engineering</a></li>
+<li><a href="./structured-output-and-tool-use.md" rel="noopener noreferrer nofollow" target="_blank">Structured Output &amp; Tool Use</a></li>
+<li><a href="./llm-observability.md" rel="noopener noreferrer nofollow" target="_blank">LLM Observability</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The paper was posted to arXiv on 2026-12-24 and cross-listed in cryptography and security. It had no visible official code link in its arXiv metadata when checked on 2026-12-28. No independent reproduction or production deployment report was identified.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

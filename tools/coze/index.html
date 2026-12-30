@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coze · AI Arsenal</title>
+    <meta name="description" content="ByteDance no-code platform for building collaborative AI bots and workflows with daily credit-based pricing" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/coze/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Coze · AI Arsenal">
+    <meta property="og:description" content="ByteDance no-code platform for building collaborative AI bots and workflows with daily credit-based pricing">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/coze/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Coze · AI Arsenal">
+    <meta name="twitter:description" content="ByteDance no-code platform for building collaborative AI bots and workflows with daily credit-based pricing">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Coze · AI Arsenal","description":"ByteDance no-code platform for building collaborative AI bots and workflows with daily credit-based pricing","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/coze/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Coze</h1><p class="ssg-lede">ByteDance no-code platform for building collaborative AI bots and workflows with daily credit-based pricing</p><div class="ssg-body"><h2>Overview</h2>
+<p>Coze is a hosted, no-code platform from ByteDance for building AI bots and workflows in a browser. Users choose models, tools and plugins, collaborate on bots or workflows and consume daily credits as those capabilities run. The product is designed for quick creation and sharing: the Free tier allows a handful of collaborators and three collaborative bots or workflows, while paid Premium tiers raise daily credits and collaboration limits. ByteDance also open-sourced Coze Studio and Coze Loop under Apache-2.0 in July 2025, giving teams a self-hostable edition of the core builder.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The catalogue already covers developer-oriented open-source builders such as Flowise and Langflow. Coze is a useful comparison because it is fully hosted, aimed at non-engineers and priced in daily credits rather than tokens or runs. It also demonstrates a very low entry price: a free tier with 10 credits per day and paid plans starting at $9 per month. For engineers, reading how credits expire and how models and plugins consume them is a practical lesson in consumer-grade agent pricing.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Browser-based builder for collaborative AI bots and workflows.</li>
+<li>Daily credit allowance that pays for model calls and plugin use at per-call rates.</li>
+<li>Collaboration controls with tiered limits on collaborators and shared bots or workflows.</li>
+<li>Premium tiers that raise credits per day and collaboration capacity.</li>
+<li>Tools and plugin catalog exposed through the hosted builder.</li>
+<li>Self-hostable Coze Studio and Coze Loop editions under Apache-2.0 for teams that need local deployment.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A bot or workflow is configured in the Coze web app with a model, instructions and any tools or plugins. When a user or collaborator runs it, each model call and plugin invocation deducts credits from that day's allowance according to the published rate for that model or tool. The platform executes model requests and tools on its own hosted infrastructure, so there is no runtime for the user to deploy. Collaboration is scoped by plan: the Free tier supports three collaborative bots or workflows and five collaborators, while Premium Plus supports unlimited collaborative bots or workflows and up to 100 collaborators.</p>
+<h2>Getting Started</h2>
+<p>Create an account, start with a single bot that uses a low-cost model and test a prompt against a few sample inputs. Watch how quickly the 10 daily Free credits are consumed before adding plugins or more collaborators. Upgrade only when a workflow needs more daily credits or shared editing capacity; paid plans begin with a three-day trial and auto-renew monthly.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>A marketing team prototypes a brand-assistant bot and tests prompts and plugins before committing to development.</li>
+<li>A small support team shares a workflow that classifies messages and drafts replies.</li>
+<li>An individual developer experiments with agent-style bots and tool calls without setting up hosting.</li>
+<li>A business team collaborates on a few internal bots with shared editing access.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Very low barrier to entry: browser-based building and a free daily credit allowance.</li>
+<li>Pricing and credit consumption are published in model-specific terms.</li>
+<li>Collaboration features make it easy for non-engineers to share and edit bots.</li>
+<li>No infrastructure or deployment work is needed for basic use.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Free credits reset daily and expire, so heavy prototyping quickly moves to paid plans.</li>
+<li>Model and plugin rates vary widely, making cost per conversation difficult to predict.</li>
+<li>The hosted platform is closed. ByteDance open-sourced Coze Studio and Coze Loop under Apache-2.0 in July 2025, but some hosted features remain commercial-only and the open-source project is a separate edition.</li>
+<li>It lacks the code-level debugging, tracing, version control and automated testing expected for production engineering.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Use Coze for fast prototypes and internal bots, and move validated flows to a code-owned or self-hosted orchestration tool before high-volume production. Keep model choice and credit-heavy plugins to a minimum during tests. If a bot needs internal data, connect only the narrow tools it requires and review what collaborators can edit. Export the workflow requirements rather than relying on the hosted bot as the system of record.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.coze.com/" rel="noopener noreferrer nofollow" target="_blank">Coze</a></li>
+<li><a href="https://docs.coze.com/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://www.coze.com/premium" rel="noopener noreferrer nofollow" target="_blank">Premium pricing</a></li>
+<li><a href="https://github.com/coze-dev/coze-studio" rel="noopener noreferrer nofollow" target="_blank">Coze Studio (Apache-2.0)</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p><a href="https://aiagents.org.uk/coze-review" rel="noopener noreferrer nofollow" target="_blank">AI Agents UK</a> published an independent documentation review on 2026-10-16, confirming the Free and Premium plan prices and rating the hosted builder 3/5 for a thinly vetted agent store; it did not test agents hands-on. ByteDance open-sourced Coze Studio and Coze Loop under Apache-2.0 on 2025-07-26, covered by <a href="https://www.infoq.cn/news/A4iKxOQF5tFQ24IZedCL" rel="noopener noreferrer nofollow" target="_blank">InfoQ</a>.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

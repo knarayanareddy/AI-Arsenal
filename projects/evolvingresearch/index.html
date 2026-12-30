@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EvolvingResearch · AI Arsenal</title>
+    <meta name="description" content="Multi-turn deep research benchmark with 150 tasks and 543 turns that test adaptation to deepening, withdrawal, and direction changes" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/evolvingresearch/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="EvolvingResearch · AI Arsenal">
+    <meta property="og:description" content="Multi-turn deep research benchmark with 150 tasks and 543 turns that test adaptation to deepening, withdrawal, and direction changes">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/evolvingresearch/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="EvolvingResearch · AI Arsenal">
+    <meta name="twitter:description" content="Multi-turn deep research benchmark with 150 tasks and 543 turns that test adaptation to deepening, withdrawal, and direction changes">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"EvolvingResearch · AI Arsenal","description":"Multi-turn deep research benchmark with 150 tasks and 543 turns that test adaptation to deepening, withdrawal, and direction changes","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/evolvingresearch/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>EvolvingResearch</h1><p class="ssg-lede">Multi-turn deep research benchmark with 150 tasks and 543 turns that test adaptation to deepening, withdrawal, and direction changes</p><div class="ssg-body"><h2>Overview</h2>
+<p>EvolvingResearch is a multi-turn benchmark and evaluation package for deep research agents whose user requirements change during a task. The arXiv paper and repository were released on 2026-12-24, and the leaderboard was expanded with six models on 2026-12-26. It builds on DRACO research queries and rubrics to create 150 tasks with 543 annotated turns across four scenarios: deepening, requirement withdrawal, direction switching, and mixed changes.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Single-turn research benchmarks hand every agent the same fixed request and grade the final report. Real users interrupt, narrow, expand, or reverse requirements after seeing an intermediate answer, and an agent that writes a polished first report can still fail to preserve earlier constraints later. EvolvingResearch makes that adaptation measurable by giving every agent the same predefined sequence of user queries and re-scoring the complete report at each turn against the criteria currently in effect. The four scenario families turn an anecdotal failure mode into a repeatable evaluation.</p>
+<h2>Architecture</h2>
+<p>Each task is a JSON episode with an ordered sequence of user queries and annotations for requirements and scope rules. The interaction protocol requires a continuous conversation: the agent receives the initial query, then each subsequent query after it answers, and returns a complete self-contained report at every turn. The evaluation code uses an LLM judge, with DeepSeek-V4-Pro-0813 as the primary judge for reported leaderboard results, to decide whether each applicable rubric criterion is satisfied and whether canceled or paused work was respected. Scores aggregate into Q (continuing requirement satisfaction), U (newly applicable requirement satisfaction), and P (scope compliance), and the overall score is the equally weighted average of the four scenario scores. The README reports 86.66% item-level agreement between the judge and human annotators on a sample of 35 reports.</p>
+<h2>Ecosystem Position</h2>
+<p>EvolvingResearch belongs to the benchmark side of the evaluation stack rather than the execution side. <a href="./harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a> and <a href="./agentcompass.md" rel="noopener noreferrer nofollow" target="_blank">AgentCompass</a> provide runners and modular infrastructure for tasks, environments, and agents, while EvolvingResearch supplies a fixed multi-turn dataset, judge prompt, and scoring protocol that can be plugged into a team's own research-agent harness. Compared with fixed-request deep research benchmarks, its distinguishing variable is requirement change; compared with general agent benchmarks such as <a href="./terminal-bench.md" rel="noopener noreferrer nofollow" target="_blank">Terminal-Bench</a>, it measures report adaptation and scope compliance rather than command-line task completion.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">python -m pip install -r requirements.txt
+
+# After collecting model responses in the documented JSON format:
+python -m eval.cli run \
+  --dataset dataset/evolvingresearch_eval.json \
+  --rollout /path/to/model_responses.json \
+  --judge-model YOUR_JUDGE_MODEL \
+  --judge-base-url https://your-endpoint.example/v1 \
+  --num-run 5 \
+  --workers 20 \
+  --out outputs/model_name
+</code></pre>
+<p>Check <code>scores_complete: true</code> in <code>outputs/model_name/summary.json</code>, then read <code>summary.total</code>, <code>summary.Q</code>, <code>summary.U</code>, <code>summary.P</code>, and <code>scenario_scores.json</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Research-agent regression testing</strong>: run a new agent or prompt version through the 150-task set and compare Q, U, and P by scenario.</li>
+<li><strong>Scope-compliance analysis</strong>: inspect direction-switching tasks where an agent ignores withdrawn requirements or keeps working on canceled directions.</li>
+<li><strong>Turn-level failure analysis</strong>: use <code>judgments.json</code> and <code>scores.json</code> to locate the exact turn where satisfaction of continuing requirements drops.</li>
+<li><strong>Benchmark adaptation</strong>: reuse the scenario design and judge protocol when building an internal multi-turn evaluation for another professional workflow.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Adds a realistic requirement-change dimension that fixed-request benchmarks miss, with turn-level scores instead of one opaque final number.</li>
+<li>Provides the dataset, judge prompts, scoring code, and a leaderboard in one repository under MIT.</li>
+<li>Separates continuing requirements, new requirements, and scope compliance, making different adaptation failures visible.</li>
+<li>Includes a documented human-agreement check for the judge rather than treating LLM grading as ground truth.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The repository is brand new and has a very small public star count; the code and leaderboard have not yet been independently reproduced by a broad community.</li>
+<li>Tasks are adapted from the DRACO benchmark, so coverage and rubric style inherit DRACO's design choices and may not represent every research workflow.</li>
+<li>Judging depends on an external LLM endpoint and API key; scores can shift with judge model changes, and the reported human-agreement sample is only 35 reports.</li>
+<li>The benchmark evaluates report adaptation at four scenario types and does not cover tool execution, cost, latency, or long-horizon environment actions.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>EvolvingResearch sits in the benchmark-and-eval phase as a dataset and scoring harness for deep research agents. Pair it with <a href="./agentcompass.md" rel="noopener noreferrer nofollow" target="_blank">AgentCompass</a> or <a href="./harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a> when you need a runner and environment layer, and compare it with <a href="./terminal-bench.md" rel="noopener noreferrer nofollow" target="_blank">Terminal-Bench</a> when separating research-report adaptation from command-line agent execution.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/zjukg/EvolvingResearch" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/zjukg/EvolvingResearch/blob/main/dataset/evolvingresearch_eval.json" rel="noopener noreferrer nofollow" target="_blank">Dataset JSON</a></li>
+<li><a href="https://github.com/zjukg/EvolvingResearch/blob/main/docs/EVALUATION_DETAILS.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation guide</a></li>
+<li><a href="https://arxiv.org/abs/2612.41016" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.41016)</a></li>
+<li><a href="https://github.com/zjukg/EvolvingResearch#leaderboard" rel="noopener noreferrer nofollow" target="_blank">Leaderboard section</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer — draft; source documents fetched 2026-12-28.</em></p>
+</div></article></div>
+  </body>
+</html>

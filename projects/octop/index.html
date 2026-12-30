@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Octop · AI Arsenal</title>
+    <meta name="description" content="Self-hosted multi-user AI assistant that serves a web UI, CLI, chat channels and scheduled jobs from one Python control plane" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/octop/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Octop · AI Arsenal">
+    <meta property="og:description" content="Self-hosted multi-user AI assistant that serves a web UI, CLI, chat channels and scheduled jobs from one Python control plane">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/octop/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Octop · AI Arsenal">
+    <meta name="twitter:description" content="Self-hosted multi-user AI assistant that serves a web UI, CLI, chat channels and scheduled jobs from one Python control plane">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Octop · AI Arsenal","description":"Self-hosted multi-user AI assistant that serves a web UI, CLI, chat channels and scheduled jobs from one Python control plane","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/octop/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Octop</h1><p class="ssg-lede">Self-hosted multi-user AI assistant that serves a web UI, CLI, chat channels and scheduled jobs from one Python control plane</p><div class="ssg-body"><h2>Overview</h2>
+<p>Octop is a self-hosted AI assistant platform aimed at individuals, families and small teams. One Python process serves a web dashboard, a CLI, ten or more IM channels and cron automation, all sharing a control-plane database under <code>~/.octop/</code>. It is built from Tencent Cloud's Octop Harness stack and gives each user a set of specialized agents that can be switched per task.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Chat-based personal agents are easy to start and awkward to share. Octop is a concrete implementation of the shared case: multiple users, several chat surfaces, scheduled jobs, separate experts and a single on-device state store. That makes it a useful reference for how a self-hosted assistant handles identity, channel normalization, memory scope and browser tools without an external message broker.</p>
+<h2>Architecture</h2>
+<p>The core technology table in the README lists Python 3.12+, FastAPI and uvicorn for the web layer, React 18 with TypeScript and Vite for the frontend, APScheduler for time-based jobs, and SQLite in WAL mode by default with PostgreSQL as an option. The process composes four components from the Octop stack: Octop Harness for model routing, tools, skills and conversation checkpointing; Octop Gateway for normalizing messages from Feishu, DingTalk, QQ, WeChat, Telegram, Discord, Slack, WhatsApp and WeCom into one pipeline; Octop Memory for hierarchical recall with full-text search; and Octop Browser for CDP-based automation with persistent profiles.</p>
+<p>The README states that every surface, including Web UI, IM and cron, routes through the same pipeline instead of an external queue or broker. Experts, knowledge and plugins, themes and an Agent Client Protocol bridge sit on top of that pipeline. Optional extras add Playwright Chromium for browser control and a local ONNX embedding model cache, so basic operation does not require a hosted vector service.</p>
+<h2>Ecosystem Position</h2>
+<p>Octop overlaps with OpenClaw, AstrBot and LibreChat, but the boundary is different. OpenClaw is a personal agent that a single operator reaches through chat and a workspace of files; Octop builds multi-user accounts, role boundaries and a shared server around that pattern. AstrBot focuses on chat-bot channels and plugin automation; Octop adds a browser, a memory subsystem and a web dashboard for experts and knowledge. LibreChat centers on a multi-provider chat interface, while Octop centers on agent runs that can reach tools and scheduled jobs. Choose Octop when self-hosted multi-user access and channel fan-in matter more than a single polished chat UI.</p>
+<h2>Getting Started</h2>
+<p>The recommended install is the one-line shell installer, which provisions Python 3.12 under <code>~/.octop/</code> with uv; Windows has PowerShell and batch variants, and desktop builds are published in GitHub Releases. A pip install with the package name <code>octop</code> is also listed in the README's project badges. After installation, open a new shell, start the service and create users and experts in the dashboard. Configure provider keys there rather than pasting them into channel configs, and install the browser extra only on hosts that should run browser automation.</p>
+<pre><code class="language-bash">curl -fsSL https://download.octop.cloud/octop/scripts/install.sh | bash
+# Optional browser automation support:
+curl -fsSL https://download.octop.cloud/octop/scripts/install.sh | bash -s -- --extras browser
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Family or small-team assistant</strong>: create separate users and agent teams while keeping conversations and credentials on hardware the operator controls.</li>
+<li><strong>Message-channel triage</strong>: connect several chat apps and route each conversation through the same tools, memory and scheduled-task layer.</li>
+<li><strong>Scheduled browser work</strong>: run recurring prompts that inspect a site, capture a screenshot or fill a form through the bundled browser tooling.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Multi-user and multi-channel design with one SQLite database by default keeps deployment compact.</li>
+<li>Bundled harness, gateway, memory and browser components share one process instead of requiring separate services.</li>
+<li>Expert switching and per-user workspaces make many small assistants practical without separate deployments.</li>
+<li>Scheduled tasks use natural-language cron setup and share the same tools as interactive chats.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>A single long-lived process with browser profiles, bot tokens and model keys is a high-value target; operators must secure the host, database file and channel secrets.</li>
+<li>Channel connectors depend on external platform APIs and bot policies that can change outside the project's control.</li>
+<li>SQLite writes and one process are a poor fit for high-concurrency teams; PostgreSQL is available but adds an external dependency.</li>
+<li>Automated browser sessions and scheduled jobs can take actions with real side effects, so permission review and audit logging are operator responsibilities.</li>
+<li>The README roadmap marks browser-skill recording and self-evolution as planned, not shipped features; do not plan around those entries.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Octop belongs in agent-systems alongside OpenClaw, AstrBot and LibreChat. It is the multi-user, channel-heavy alternative for teams that like the personal-agent model. Pair it with model providers and local inference from the tools vertical, and with tracing or guardrail entries when a deployment touches credentials, browsers or external chat platforms.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/TencentCloud/Octop" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://pypi.org/project/octop/" rel="noopener noreferrer nofollow" target="_blank">PyPI package</a></li>
+<li><a href="https://github.com/TencentCloud/Octop/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">License</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

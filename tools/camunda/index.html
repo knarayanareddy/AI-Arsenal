@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Camunda · AI Arsenal</title>
+    <meta name="description" content="Process orchestration platform that coordinates AI agents, people and systems across end-to-end business workflows" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/camunda/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Camunda · AI Arsenal">
+    <meta property="og:description" content="Process orchestration platform that coordinates AI agents, people and systems across end-to-end business workflows">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/camunda/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Camunda · AI Arsenal">
+    <meta name="twitter:description" content="Process orchestration platform that coordinates AI agents, people and systems across end-to-end business workflows">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Camunda · AI Arsenal","description":"Process orchestration platform that coordinates AI agents, people and systems across end-to-end business workflows","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/camunda/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Camunda</h1><p class="ssg-lede">Process orchestration platform that coordinates AI agents, people and systems across end-to-end business workflows</p><div class="ssg-body"><h2>Overview</h2>
+<p>Camunda is a process orchestration platform built around BPMN process models and the Zeebe workflow engine. It is extending that foundation into agentic orchestration: AI agents become participants in a larger process alongside human tasks, deterministic service calls and business rules. The platform offers self-managed and SaaS deployment, with tools for modelling, operating and auditing processes.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The catalogue's workflow engines mostly target developers who want durable execution or task scheduling. Camunda comes from the business-process world, where the process itself is the controlled artifact and people are first-class participants. That is a useful comparison for teams that must put an agent inside a regulated loan, claim or employee-onboarding process with explicit approvals, timeouts and audit history. It also shows the enterprise pricing model: a free development edition, a 30-day SaaS trial and sales-led production licensing.</p>
+<h2>Key Features</h2>
+<ul>
+<li>BPMN process models executed by the Camunda engine, with DMN decisions for business rules.</li>
+<li>Human tasks, approvals and escalation paths inside the same process as automated steps.</li>
+<li>Agentic orchestration features that connect AI agents and tools to modelled processes.</li>
+<li>Operate, Tasklist, Identity and Optimize components for running, human work, access and analytics.</li>
+<li>Self-managed deployment for local development or production, plus a hosted SaaS option.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A process definition is deployed to the engine, which creates process instances that advance through events, service tasks, user tasks and gateways. Service tasks call workers, HTTP endpoints or connectors; user tasks appear in Tasklist for a person to complete; timers and message events handle waits and external signals. AI agents can be attached as service tasks or connectors, so their output is treated as process data that can be validated, routed or held for approval. Operate records instance state and history, while Identity controls access. Self-managed installations place the engine and supporting components in the operator's infrastructure.</p>
+<h2>Getting Started</h2>
+<p>Model one bounded process first, such as an approval that needs document extraction and a manager decision. Run it locally with the Self-Managed Development edition, which requires no licence, then test failure paths and human task handoffs. For production, choose self-managed Enterprise or SaaS and confirm licensing, identity integration and support terms before migrating real business data.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>A lender models loan intake with document extraction, risk checks, agent analysis and underwriter approval.</li>
+<li>An insurer routes claims through automated validation, an agent review step and human escalation above a threshold.</li>
+<li>An HR team orchestrates onboarding across ticket creation, equipment requests and manager tasks.</li>
+<li>A utility coordinates field-service exceptions where an agent diagnoses reports and a scheduler dispatches crews.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Explicit process models make ownership and handoffs visible across agents, people and services.</li>
+<li>Human tasks and timers are native, not add-ons to an agent loop.</li>
+<li>Self-managed development is free, so teams can validate models before buying production licences.</li>
+<li>Mature operations tooling provides instance history and audit information.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Production self-managed use requires an Enterprise licence, and SaaS pricing is sales-led.</li>
+<li>BPMN modelling and platform operations add overhead for simple short-lived agent workflows.</li>
+<li>The product is proprietary; teams wanting a permissive open-source runtime should look at other engines.</li>
+<li>Integrating agent frameworks may require custom workers or connectors rather than importing code directly.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Expose an agent as a service task behind a worker or connector, validate its structured output with process gateways and keep write actions behind explicit steps. Use user tasks for approvals and message events for asynchronous callbacks. Connect identity and audit data to enterprise systems, and keep prompts and tool definitions in a separate repository so process versions and agent versions can be traced together.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://camunda.com/" rel="noopener noreferrer nofollow" target="_blank">Camunda</a></li>
+<li><a href="https://docs.camunda.io/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://camunda.com/pricing/" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://camunda.com/" rel="noopener noreferrer nofollow" target="_blank">What is agentic orchestration</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>TechTarget's workflow-engine review (2026-06-02) covers Camunda's agentic orchestration, Zeebe and Camunda Copilot (<a href="https://www.techtarget.com/news/6-best-open-source-workflow-engines-for-2026/857102/" rel="noopener noreferrer nofollow" target="_blank">TechTarget</a>). Pricing and product facts come from Camunda's website and documentation read on 2026-12-26; the platform was not installed or benchmarked.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

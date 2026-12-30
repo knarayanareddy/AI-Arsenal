@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valyu · AI Arsenal</title>
+    <meta name="description" content="Search and research APIs that return cited passages from the web, papers, filings, and clinical sources" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/valyu/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Valyu · AI Arsenal">
+    <meta property="og:description" content="Search and research APIs that return cited passages from the web, papers, filings, and clinical sources">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/valyu/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Valyu · AI Arsenal">
+    <meta name="twitter:description" content="Search and research APIs that return cited passages from the web, papers, filings, and clinical sources">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Valyu · AI Arsenal","description":"Search and research APIs that return cited passages from the web, papers, filings, and clinical sources","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/valyu/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Valyu</h1><p class="ssg-lede">Search and research APIs that return cited passages from the web, papers, filings, and clinical sources</p><div class="ssg-body"><h2>Overview</h2>
+<p>Valyu is a search and research API for AI applications. It exposes three related capabilities: Search for ranked results with text and source metadata, Contents for extracting clean text or structured fields from URLs, and DeepResearch for longer tasks that return a cited report or files. The docs describe coverage that spans the open web and specialist collections such as papers, filings, clinical trials, patents, and market data.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>General web search APIs are a poor fit for questions that depend on a 10-K section, a clinical trial result, or a patent claim. Valyu routes those queries to specialist collections and returns source-linked passages. The DeepResearch endpoint is also a useful option when handing an agent a multi-step research brief is cheaper and easier than building a custom search-and-read loop.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Search API with selectable sources, including specialist collections and the open web.</li>
+<li>Contents endpoint for clean page text, summaries, or extracted JSON fields from URLs.</li>
+<li>DeepResearch API with <code>instant</code>, <code>fast</code>, <code>standard</code>, <code>heavy</code>, and <code>max</code> modes that return cited reports or files.</li>
+<li>Python, TypeScript, Go, and Rust SDKs, a CLI, and a hosted MCP server.</li>
+<li>Integrations for LangChain, LlamaIndex, Vercel AI SDK, and n8n.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Search requests go to <code>api.valyu.ai/v1/search</code> with a query and optional <code>included_sources</code>; the response contains ranked results with metadata and links. DeepResearch is asynchronous for longer modes: the caller submits a brief, keeps a task ID, and collects the finished report and files. Content extraction sits between raw search results and a model prompt, so an application can find URLs first and then pull clean text. Billing uses a credit balance, with each source or task consuming credits at rates listed on the pricing page.</p>
+<h2>Getting Started</h2>
+<p>The docs provide a curl search example and matching Python SDK:</p>
+<pre><code class="language-bash">export VALYU_API_KEY="your-api-key"
+curl --fail-with-body https://api.valyu.ai/v1/search \
+  -H "x-api-key: $VALYU_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "What are the main capacity constraints for data centers?",
+    "search_type": "web",
+    "max_num_results": 5
+  }'
+</code></pre>
+<p>For Python, install <code>valyu</code> and construct a <code>Valyu</code> client; the quickstart also shows a specialist-source query using <code>included_sources=["valyu/valyu-pubmed"]</code>.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Financial research</strong>: retrieve filing sections and market data, then pass cited passages to a model with source links preserved.</li>
+<li><strong>Scientific literature review</strong>: query PubMed or paper sources and extract clean content from the selected URLs.</li>
+<li><strong>Agent research handoff</strong>: submit a multi-source brief to DeepResearch when the result needs a cited report or spreadsheet rather than raw search hits.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Specialist collections cover domains that general search APIs handle poorly.</li>
+<li>The API offers both raw search results for custom reasoning loops and a managed DeepResearch task for finished reports.</li>
+<li>Source links and metadata travel with results, which supports citation checks in downstream answers.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Valyu is a hosted, credit-billed service, so queries and URLs leave your infrastructure. The docs' claims about source coverage and research quality are vendor statements; test your domain queries before relying on them. DeepResearch modes can run for minutes to tens of minutes and consume more credits than a single search, so task budgets are necessary. An empty result set is different from a failed request, and applications must handle both. Self-hosting is not offered.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use Search for application-controlled loops and DeepResearch when the model should not own the search plan.</li>
+<li>Persist result URLs and metadata alongside generated claims so a reviewer can trace each citation.</li>
+<li>Cap <code>max_num_results</code> and credit spend per request, and treat DeepResearch as an async job with polling and failure handling.</li>
+<li>For RAG, run Contents extraction on selected URLs and chunk the returned text rather than embedding raw search snippets.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.valyu.ai/" rel="noopener noreferrer nofollow" target="_blank">Valyu</a></li>
+<li><a href="https://www.valyu.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://docs.valyu.ai/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://docs.valyu.ai/quickstart.md" rel="noopener noreferrer nofollow" target="_blank">Quickstart</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>No independent third-party benchmark was verified in this pass. The official pricing page lists credits and plan prices, and the docs describe the Search, Contents, and DeepResearch endpoints. No live API call was made for this entry.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

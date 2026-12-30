@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devin · AI Arsenal</title>
+    <meta name="description" content="Cognition's autonomous software engineer with desktop editing, cloud agents, Devin Bots, DeepWiki, and an API" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/devin/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Devin · AI Arsenal">
+    <meta property="og:description" content="Cognition's autonomous software engineer with desktop editing, cloud agents, Devin Bots, DeepWiki, and an API">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/devin/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Devin · AI Arsenal">
+    <meta name="twitter:description" content="Cognition's autonomous software engineer with desktop editing, cloud agents, Devin Bots, DeepWiki, and an API">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Devin · AI Arsenal","description":"Cognition's autonomous software engineer with desktop editing, cloud agents, Devin Bots, DeepWiki, and an API","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/devin/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Devin</h1><p class="ssg-lede">Cognition's autonomous software engineer with desktop editing, cloud agents, Devin Bots, DeepWiki, and an API</p><div class="ssg-body"><h2>Overview</h2>
+<p>Devin is Cognition's autonomous software engineering product. It spans a desktop app with tab completion and inline edits, cloud agents that work on repositories in isolated machines, scheduled or triggered Devin Bots, DeepWiki codebase documentation, and an API. Plans range from a limited free desktop quota to Pro, Max, Teams, and Enterprise.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Devin represents the managed-cloud end of coding agents: instead of running a CLI on a laptop, teams hand tasks to a hosted environment and review the resulting branches or pull requests. The product also includes a desktop surface and DeepWiki, so it can fit both interactive and delegated workflows. Pricing is structured around seats and usage credits, which makes Devin a useful reference when comparing the total cost of cloud agents with local harnesses.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Devin Desktop with unlimited inline edits and tab completions, plus cloud agents on Pro and above.</li>
+<li>Asynchronous sessions with multiplayer collaboration, Slack, Microsoft Teams, Linear, Jira, and GitHub/GitLab/Bitbucket integrations on eligible plans.</li>
+<li>Devin Bots for recurring or event-triggered tasks, DeepWiki codebase documentation and Q&amp;A, and Devin API.</li>
+<li>Usage controls with three tiers on Teams, per-member quotas on Pro and Max, and shared team credits.</li>
+<li>Enterprise security and administration: SAML/OIDC SSO, SCIM, RBAC, centralized admin controls, and a dedicated deployment option.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Devin runs two execution surfaces. Devin Desktop is a local client that provides code completion and inline edits with limited model access on the free plan. Devin Cloud launches asynchronous sessions in hosted Linux machines where the agent can inspect repositories, edit branches, and run commands under configured permissions. Teams share a credit pool, while Pro and Max have allowances that refresh on daily or weekly schedules. Devin Bots attach triggers to agent workflows and expose them through Slack or other integrations. DeepWiki indexes a repository to answer questions and generate documentation; the API exposes sessions and automation for custom pipelines. The platform selects among multiple frontier model providers, which is why usage cost varies with task complexity.</p>
+<h2>Getting Started</h2>
+<p>Download the desktop app from <code>devin.ai/download</code> for the Free, Pro, and Max tiers, or sign up through the web app to start a cloud session. Connect GitHub and a chat or issue tracker, then give the agent a scoped task. Start with small bug fixes or test updates before granting write access to protected branches.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Delegating a well-scoped bug fix from a Jira ticket or Slack message and reviewing the resulting pull request.</li>
+<li>Using Devin Desktop for inline edits while reserving cloud sessions for longer asynchronous work.</li>
+<li>Asking DeepWiki how a section of an unfamiliar repository works before planning a change.</li>
+<li>Running a recurring maintenance bot for dependency updates or flaky-test triage.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>One vendor covers desktop editing, cloud sessions, Bots, documentation search, and API access.</li>
+<li>Sessions can be handed off through Slack, Teams, Jira, Linear, and git providers rather than a single chat window.</li>
+<li>Team plan caps seats at 100 with shared credits and SSO, which suits a mid-sized engineering group.</li>
+<li>Enterprise adds SCIM, RBAC, centralized administration, and a dedicated deployment option.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Devin is closed source and hosted; the free plan has a light quota and limited model availability, while useful cloud-agent work starts on Pro at $20 per month with usage allowances that can be exceeded. Cost per task depends on model, task size, complexity, and reasoning effort, so budgeting needs actual usage data. Teams start at $80 per month with shared credits, and Enterprise is required for SCIM, advanced administration, and dedicated deployment. The platform is not suitable for fully offline or air-gapped work, and agent quality varies by repository. Pricing-page claims about model providers and quotas are vendor-published.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Route incoming issue-tracker tickets to Devin sessions and require passing CI before a PR is ready for human review.</li>
+<li>Use Teams shared credits with per-user limits to prevent one heavy user from exhausting the pool.</li>
+<li>Combine Devin API with internal workflow tools for batch tasks such as dependency upgrades or test repair.</li>
+<li>Keep secrets out of prompts; grant repository and environment access through the platform's integrations.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://devin.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Devin pricing</a></li>
+<li><a href="https://docs.devin.ai/get-started/devin-intro" rel="noopener noreferrer nofollow" target="_blank">Devin documentation</a></li>
+<li><a href="https://devin.ai/" rel="noopener noreferrer nofollow" target="_blank">Devin homepage</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Devin's pricing page lists first-class support for major model providers and customer-facing plan features. These plan facts are vendor sources; SitePoint's independent analysis covers how teams use Devin in production.</p>
+</div></article></div>
+  </body>
+</html>

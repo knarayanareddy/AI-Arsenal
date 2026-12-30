@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rank-Preserving Pruning and the Limits of Aggregate SLOs in Deadline-Constrained Multi-Evidence Retrieval · AI Arsenal</title>
+    <meta name="description" content="Under a 500 ms client deadline, pruning redundant candidate transfers raised timely complete evidence by 8.25–8.53 per second in HTTP replays, but aggregate SLOs can hide cohorts that receive no compl" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/huang-2026-rank-preserving-pruning-slos/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Rank-Preserving Pruning and the Limits of Aggregate SLOs in Deadline-Constrained Multi-Evidence Retrieval · AI Arsenal">
+    <meta property="og:description" content="Under a 500 ms client deadline, pruning redundant candidate transfers raised timely complete evidence by 8.25–8.53 per second in HTTP replays, but aggregate SLOs can hide cohorts that receive no compl">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/huang-2026-rank-preserving-pruning-slos/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Rank-Preserving Pruning and the Limits of Aggregate SLOs in Deadline-Constrained Multi-Evidence Retrieval · AI Arsenal">
+    <meta name="twitter:description" content="Under a 500 ms client deadline, pruning redundant candidate transfers raised timely complete evidence by 8.25–8.53 per second in HTTP replays, but aggregate SLOs can hide cohorts that receive no compl">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Rank-Preserving Pruning and the Limits of Aggregate SLOs in Deadline-Constrained Multi-Evidence Retrieval · AI Arsenal","description":"Under a 500 ms client deadline, pruning redundant candidate transfers raised timely complete evidence by 8.25–8.53 per second in HTTP replays, but aggregate SLOs can hide cohorts that receive no compl","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/huang-2026-rank-preserving-pruning-slos/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Rank-Preserving Pruning and the Limits of Aggregate SLOs in Deadline-Constrained Multi-Evidence Retrieval</h1><p class="ssg-lede">Under a 500 ms client deadline, pruning redundant candidate transfers raised timely complete evidence by 8.25–8.53 per second in HTTP replays, but aggregate SLOs can hide cohorts that receive no compl</p><div class="ssg-body"><h2>Overview</h2>
+<p>A retrieval service can meet its average latency and rejection targets while still failing requests that arrive with very little time left before a 500 ms client deadline. This paper studies that gap in deadline-constrained, multi-evidence retrieval. It introduces rank-preserving pruning of redundant candidate transfers and bounds the support that cross-model evidence can contribute to a two-stage ranking. It then derives what aggregate service objectives imply for timely complete delivery and tests a deadline-aware controller in HTTP replays.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It separates average service-level objectives from the fraction of requests that receive complete evidence before their deadline.</li>
+<li>It supplies proofs for when candidate pruning and evidence-support bounds preserve ranking order, rather than treating pruning as a heuristic.</li>
+<li>It shows that simple deadline scheduling with adaptive capacity can match a more elaborate controller, which is useful when deciding how much machinery to add.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper models a retrieval service with a 500 ms client deadline and a two-stage ranking pipeline that combines evidence from multiple models. It proves conditions under which removing redundant candidate transfers and bounding cross-model evidence support preserve the ordered output. It then derives sharp bounds on timely complete delivery for a cohort from aggregate service objectives and audits completed windows with client receipts. Finally, it proposes a deadline-aware controller that checks whether displaced requests can still finish under a local service forecast, and compares that controller with simpler deadline scheduling.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Using a two-stage ranking baseline and a dataset of 1,200 historical automotive questions in paired HTTP replays, the pruning method increased timely complete deliveries by 8.25 and 8.53 per second in two controlled experiments (2026).</li>
+<li>Under a controlled delay affecting four percent of offers, the deadline-aware controller raised timely evidence delivery in that cohort from 37.51% to 95.36% relative to a remaining-time gate (2026).</li>
+<li>A follow-up comparison found no significant incremental benefit from the controller over simpler deadline scheduling with adaptive capacity (2026).</li>
+<li>A two-hour run showed how aligned monitoring windows can conceal tail violations even when aggregate metrics look acceptable (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The analysis starts from a two-stage ranking pipeline under a 500 ms deadline and defines rank-preserving candidate pruning plus a bound on cross-model evidence support. Proofs establish when these operations preserve the ordered output. The authors derive bounds on timely complete evidence from aggregate service objectives for a cohort, then audit completed windows using client receipts. The deadline-aware controller forecasts local service capacity and tests whether displaced requests can still finish. Evaluation uses paired HTTP replays of 1,200 historical automotive questions, controlled delay injection affecting four percent of offers, a follow-up scheduling comparison, and a two-hour monitoring run.</p>
+<h2>Practical Applicability</h2>
+<p>If your retrieval SLO is an average latency or rejection rate, add a separate metric for the fraction of requests that receive complete evidence before their deadline, grouped by how much time the request had left. Audit with client-side receipts and keep monitoring windows aligned with the client deadline. Prune redundant candidate transfers when you can prove rank preservation, and test a simple deadline-aware scheduler with adaptive capacity before building a more complex forecast controller.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The replay evaluation uses 1,200 historical automotive questions and simulated HTTP conditions, so it does not prove behaviour under live production traffic or other domains. The controller's incremental benefit over simpler deadline scheduling was not statistically significant in the follow-up comparison, which limits the case for the more elaborate design. The two-hour run demonstrates hidden tail violations but is too short to support long-term reliability claims. The abstract gives no code link, no absolute latency distributions and no details of the two ranking models; no independent reproduction was identified as of 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No code or replay harness is linked on the arXiv record, and no third-party replication was reported by 2026-12-28. A useful replication would publish the replay traces and client receipts, test multiple domains and concurrency levels, and compare the controller with standard admission control. Reporting complete-evidence delivery at several deadline cohorts would let practitioners reproduce the tail finding.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper adds a serving-reliability perspective to retrieval research. It connects to <code>vinodh-2026-e-longrag</code>, which lowers RAG prompt length and latency by filtering retrieved chunks, and to <code>butt-2026-hidden-cost-rag-own-answer</code>, which shows that a retrieval-time defence can also lower accuracy. It is closest to serving-pattern decisions about timeouts, admission and multi-provider fallback, but focuses on evidence completion rather than model uptime.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.36494" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.36494" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-28</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

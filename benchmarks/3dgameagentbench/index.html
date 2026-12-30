@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3DGameAgentBench · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/3dgameagentbench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="3DGameAgentBench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/3dgameagentbench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="3DGameAgentBench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"3DGameAgentBench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/3dgameagentbench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>3DGameAgentBench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>3DGameAgentBench tests coding agents over multi-turn game-building sessions rather than one-shot programming tasks. Posted on 2026-12-24, it follows 65 browser-based 3D games through 529 user requests and replays selected tests to see whether earlier features survive later changes. The benchmark is useful because a game can pass every test for the latest request while silently breaking a rule the user still expects.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> final-build behavior and change persistence for coding agents, using the Overall Module Score and replayed earlier-requirement tests across 65 games.</li>
+<li><strong>Does not measure:</strong> code readability, maintainability, security, asset originality, long-term maintainability after delivery, or general coding ability outside browser 3D games.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<p>Each game progresses through 5–11 turns on average, producing saved builds for 529 requests across nine genres. The evaluator launches a build in Chromium, sends player inputs, and checks resulting state and frames against request-specific expectations. The delivered build supplies the leaderboard score, while earlier builds are replayed for regression analysis. A scene criterion passes only when all required cases pass; incomplete evidence is recorded as UNKNOWN rather than a pass.</p>
+<ul>
+<li><strong>Dataset:</strong> 3DGameAgentBench 1.0 Preview: 65 browser-based 3D games spanning nine genres, 529 user requests, and 1,071 behavior tests.</li>
+<li><strong>Dataset URL:</strong> https://github.com/suyoumo/3DGameAgentBench</li>
+<li><strong>Evaluation setup:</strong> Run each saved game build in Chromium with scripted player inputs. Test expectations come from the request history, including earlier requirements still in force. Rank agents on the delivered build with Overall Module Score and replay selected earlier tests to find when a feature broke or whether a requested change persisted; unresolved checks remain UNKNOWN.</li>
+<li><strong>Version:</strong> 3DGameAgentBench 1.0 Preview (arXiv:2612.41291, posted 2026-12-24)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>Overall Module Score (%)</strong> — higher is better — Leaderboard metric fitted over module-level behavior tests on the delivered build.</li>
+<li><strong>matches final-turn behavior tests</strong> — higher is better — Share of checks for the latest request that pass on the delivered build.</li>
+<li><strong>earlier-requirement regressions</strong> — lower is better — Number of previously working behaviors that fail when earlier tests are replayed.</li>
+</ul>
+<p>The headline Overall Module Score is a fitted aggregate over module-level behavior tests, not a raw pass rate on one run. Final-turn test matches measure whether the latest request was implemented. Regression counts capture features that worked earlier and broke later; lower is better. The README notes that a single run's pass rate and the optional IRT-DW2 report measure different quantities.</p>
+<h2>How to Run</h2>
+<p>The repository uses Python 3.12 or newer and uv. From the checkout root, install Chromium for Playwright, scan the example tasks, and import a run before inspecting the scoring specification.</p>
+<pre><code class="language-bash">git clone https://github.com/suyoumo/3DGameAgentBench.git
+cd 3DGameAgentBench
+uv run playwright install chromium
+uv run arena-batch scan examples/tasks
+uv run arena-batch import examples/tasks --game T001 --harness builtin-python --concurrency 1
+</code></pre>
+<p>The repository README documents the two-round example, the preflight and scoring steps, and the optional earlier-test suite. Keep the generated results pack and its launch plan so a reported score can be traced back to the inputs and harness configuration.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Final-turn tests can miss broken earlier features: among 1,525 builds checked with both suites, 25 of the 53 builds that passed every final-turn test failed at least one earlier test.</li>
+<li>The paper notes that the top two configurations switched order when earlier requirements still in force were added, so a final-turn-only leaderboard can rank agents differently.</li>
+<li>Scores depend on the browser harness, scripted input, and game implementation; a single-run pass rate is not the same quantity as the fitted Overall Module Score.</li>
+<li>The 65 games and public test definitions may enter future coding-agent training data, so report the evaluation date and avoid treating a public leaderboard row as an uncontaminated model measurement.</li>
+</ul>
+<p>Regression detection depends on test coverage: if an earlier requirement was never converted into a behavior test, breaking it will not lower the replay score. Game bugs and browser timing can also create unresolved or flaky checks, which is why the format separates UNKNOWN from failure. Public recordings and test definitions make contamination plausible for models trained after the release; report the evaluation date and version with every score.</p>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>A high Overall Module Score on a delivered build does not prove that the agent preserved earlier requirements; read the replay results beside it.</li>
+<li>Compare configurations only on the same benchmark version, game set, and harness; the preview label signals that the test suite and ranking method may still change.</li>
+<li>Do not translate a single-run pass rate directly into a leaderboard Module Score; the fitted score and raw run metric answer different questions.</li>
+<li>Human player-preference comparisons are a separate signal: the README reports a 0.891 Spearman correlation between Module Score and human Elo across 11 configurations, not an identity.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Evaluate the delivered build with both final-turn and retained earlier-requirement suites; do not report a final-turn score as if it covered the whole request history.</li>
+<li>Record the agent harness, model version, browser, and retry budget, because the benchmark measures the full coding loop rather than a one-shot model response.</li>
+<li>Use replay results to diagnose when a regression was introduced, not only to compute a single rank.</li>
+<li>Keep a held-out set of new game requests or new games for deployment decisions; this preview release is best used as a regression suite and diagnostic.</li>
+</ul>
+<p>Use the benchmark as a regression harness for a coding-agent product, with new games and request histories held outside the public set. When selecting a model, inspect which subsystems fail most often, especially core mechanics and controls, because aggregate scores can hide a cluster of failures in one module.</p>
+<h2>Related Benchmarks</h2>
+<p>SWE-bench and SWE-bench Pro measure repository-level issue repair, while this benchmark targets multi-turn generative coding inside a running game. Terminal-Bench and OSWorld cover different computer-use environments; 3DGameAgentBench is the closer fit when requirements change during development and earlier features must remain intact.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This benchmark supports the coding-agent and agent-harness evaluation lane in the Arsenal. Use it with trace and harness tooling to connect a failed behavior test to the agent action that caused it, and with evaluation tips on regression suites and replayable test fixtures. Its multi-turn structure makes it a useful complement to one-shot code benchmarks.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://3dgameagentbench.github.io/" rel="noopener noreferrer nofollow" target="_blank">Project site</a></li>
+<li><a href="https://3dgameagentbench.github.io/#leaderboard" rel="noopener noreferrer nofollow" target="_blank">Leaderboard</a></li>
+<li><a href="https://github.com/suyoumo/3DGameAgentBench" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://arxiv.org/abs/2612.41291" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.41291)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

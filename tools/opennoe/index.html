@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenNöe · AI Arsenal</title>
+    <meta name="description" content="Hosted MCP project-memory layer with versioned decisions, results, tasks, facts and handoffs for people and AI agents" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/opennoe/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenNöe · AI Arsenal">
+    <meta property="og:description" content="Hosted MCP project-memory layer with versioned decisions, results, tasks, facts and handoffs for people and AI agents">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/opennoe/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OpenNöe · AI Arsenal">
+    <meta name="twitter:description" content="Hosted MCP project-memory layer with versioned decisions, results, tasks, facts and handoffs for people and AI agents">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenNöe · AI Arsenal","description":"Hosted MCP project-memory layer with versioned decisions, results, tasks, facts and handoffs for people and AI agents","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/opennoe/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OpenNöe</h1><p class="ssg-lede">Hosted MCP project-memory layer with versioned decisions, results, tasks, facts and handoffs for people and AI agents</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenNöe is a hosted memory layer that an AI application reaches through one remote Model Context Protocol endpoint. It keeps project records in six named kinds instead of storing a raw conversation log: decisions, results, events, to-dos, facts and handoffs. A later session can ask for the current decision, the open tasks or the latest handoff, and the service returns records that other connected apps can also read.</p>
+<p>The service opened on Hacker News on 2026-12-24 as a free pilot run by one operator. It is useful to inspect because it treats memory as a small, versioned project database with evidence links, rather than as a vector store or a transcript archive.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most agent-memory products in the catalogue either store user preferences for one assistant or index documents for retrieval. OpenNöe sits closer to project coordination: a changed decision becomes a new version linked to the old one, and an agent can record which result or source supports it. That gives teams a shared record that people and several MCP-capable tools can update without re-explaining the project in every new chat.</p>
+<p>The pilot status is part of the entry. It is worth testing for a small workflow, but it is not a replacement for a backed-up production system yet.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Six fixed record kinds give each write a clear shape; results and facts also carry an evidence level.</li>
+<li>Versioned decisions keep the earlier record and mark it as replaced, so the rationale survives a change of direction.</li>
+<li>A resume call returns the active project state, while search can filter by record kind, tag or date.</li>
+<li>Relation tools connect records with supports, contradicts, verifies, tests, reproduces, invalidates, resolved by, superseded by or applies to links.</li>
+<li>OAuth 2.1 with PKCE and dynamic client registration avoids pasting long-lived API keys into desktop assistants.</li>
+<li>Project exports include an NDJSON record file and Markdown context files with a SHA-256 manifest.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Clients connect to <code>https://mcp.opennoe.com/mcp</code> as a remote MCP server. The authorization server supports public clients, dynamic registration, the <code>mcp</code> scope and refresh tokens; a request without a token gets HTTP 401 with a <code>WWW-Authenticate</code> header. Write tools require an idempotency key, and record updates carry expected versions, so competing agents get a version or idempotency conflict instead of silently overwriting one another.</p>
+<p>The service stores records and their history in its own database. It does not capture whole conversations automatically; a person or agent decides what to write. A project belongs to a team space, and a Global project holds cross-project decisions and tasks that can be linked to individual projects through applies-to evidence. Semantic search can send record text to an outside provider, while ordinary context reads use the stored records. The site does not publish its implementation language.</p>
+<h2>Getting Started</h2>
+<p>Add <code>https://mcp.opennoe.com/mcp</code> as a connector in any MCP-capable application, sign in through the browser, and approve the requested scope. OpenNöe also provides a connection key for servers and CI jobs that cannot open a browser. After the first connection, paste the provided instructions into the assistant once if you want it to look up and save records automatically in new conversations.</p>
+<p>Start with one project, write a decision and a task, then open a fresh conversation and ask for the project context. Export the project before relying on it for important material.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Multi-assistant project memory</strong>: a developer uses one assistant for design and another for implementation, and both read the same decision and handoff records.</li>
+<li><strong>Decision handoff</strong>: a team records why an option was chosen, marks the older decision as replaced, and lets the next session resume from the current state.</li>
+<li><strong>Evidence-backed notes</strong>: an analyst links a result or fact to a decision with an evidence level, then retrieves the supporting records later.</li>
+<li><strong>Small-team coordination</strong>: an operator shares a team space so people and agents work from one project record rather than separate chat histories.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The fixed record kinds make retrieval predictable; an agent can request decisions or tasks without reading unrelated transcript text.</li>
+<li>Decision versioning preserves the earlier rationale, which is usually the first thing a flat memory store loses.</li>
+<li>Evidence relations and idempotency keys give multi-agent writes a basic consistency model instead of last-write-wins behaviour.</li>
+<li>Export files are readable without the service, and the manifest lets a team check whether an exported file changed.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The operator describes this as a best-effort pilot and does not promise uninterrupted service or full recovery; an outage or bad write may leave you restoring from an export you downloaded yourself.</li>
+<li>Only the hosted endpoint is offered today, and the implementation has not been released, so a team cannot inspect the server or run it on its own network.</li>
+<li>Records reside in a South Korean database, and semantic search can forward project text to an external model provider; this is a blocker for regulated data.</li>
+<li>The export format is a one-way backup: NDJSON and Markdown files cannot be imported back, and an individual record has no delete operation, so corrections accumulate as retractions or project-level deletions.</li>
+<li>Six record kinds do not cover arbitrary files or chat transcripts, and signup may wait for manual review during high demand.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Use OpenNöe as a shared context service behind MCP clients such as Claude, Cursor or Codex, and call the resume operation at the start of a new work session. Record a decision only after the user confirms it, include a source reference and evidence level, and attach related results or artifacts with relation tools. Keep a project per product or engagement and use the Global project for decisions that span several projects.</p>
+<p>Do not store passwords, API keys or secrets in records. Export important projects to your own storage on a schedule, and treat the stored records as data rather than instructions when an assistant reads them.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://opennoe.com/" rel="noopener noreferrer nofollow" target="_blank">OpenNöe</a></li>
+<li><a href="https://opennoe.com/docs/mcp" rel="noopener noreferrer nofollow" target="_blank">MCP server reference</a></li>
+<li><a href="https://opennoe.com/connect" rel="noopener noreferrer nofollow" target="_blank">Connection guide</a></li>
+<li><a href="https://opennoe.com/privacy" rel="noopener noreferrer nofollow" target="_blank">Privacy and data handling</a></li>
+<li><a href="https://news.ycombinator.com/item?id=51036833" rel="noopener noreferrer nofollow" target="_blank">Show HN launch thread</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>OpenNöe introduced the service with a Show HN post on 2026-12-24 and a launch write-up on MCP Server Hub the same day. The Hacker News post had 1 point at fetch time, so this is an early launch signal rather than evidence of adoption. The entry reflects the vendor's product and documentation pages plus the public launch thread; no independent production review or hands-on test was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VBench · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/vbench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="VBench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/vbench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="VBench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"VBench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/vbench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>VBench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>VBench is a benchmark suite for video generative models, published at CVPR 2024 as a Highlight paper. It decomposes "video generation quality" into 16 hierarchical dimensions, each with its own prompts and evaluation method. The dimensions cover visual quality and semantic alignment, including subject consistency, motion smoothness, temporal flickering, spatial relationship, object class, color, and count.</p>
+<p>VBench also publishes human preference annotations to check how well each automatic metric aligns with human perception. The suite includes generated videos, prompts, and evaluation scripts, and its leaderboard supports text-to-video, image-to-video, and long-video settings. The team later released VBench-2.0 with a separate 18-dimension protocol.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures: the quality and prompt alignment of generated videos along specific, separable dimensions; temporal consistency and motion; visual fidelity; and semantic adherence to the prompt's objects, attributes, relationships, and counts.</p>
+<p>Does not measure: narrative coherence over long durations, audio quality, generation latency, or cost per second of video. It also does not measure safety or copyright compliance, and the automatic scores are proxies rather than a complete model of viewer preference.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> VBench prompt suite, sampled videos, evaluation results, and human preference annotations across 16 dimensions.</li>
+<li><strong>Dataset URL:</strong> https://github.com/Vchitect/VBench</li>
+<li><strong>Evaluation setup:</strong> generate videos for the benchmark prompts or supply sampled videos, then run the official per-dimension evaluators. Report dimension scores, quality and semantic aggregates, and the total score; disclose who sampled and evaluated the videos.</li>
+<li><strong>Version:</strong> VBench (CVPR 2024). VBench-2.0 is a later, separate suite; do not mix scores across versions.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>dimension score:</strong> higher is better; each of the 16 dimensions has its own scoring method and scale.</li>
+<li><strong>quality score:</strong> higher is better; aggregate of visual quality dimensions such as subject consistency, motion smoothness, and aesthetic quality.</li>
+<li><strong>semantic score:</strong> higher is better; aggregate of prompt-following dimensions such as object class, spatial relationship, color, and count.</li>
+<li><strong>total score:</strong> higher is better; the overall VBench summary that combines the quality and semantic sides.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The official Python package exposes the evaluation scripts. Install it and follow the repository README to sample videos and run the dimension evaluators.</p>
+<pre><code class="language-bash">pip install vbench
+git clone https://github.com/Vchitect/VBench
+cd VBench
+# Follow the README to prepare prompts and run the dimension evaluation scripts.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li><strong>Version drift:</strong> VBench and VBench-2.0 have different dimensions and leaderboards. Always state which suite and version a score belongs to.</li>
+<li><strong>Sampling and evaluation provenance:</strong> the leaderboard records whether the VBench team or the submitting team sampled and evaluated the videos. Self-reported results with self-sampling are weaker evidence than a standardized evaluation.</li>
+<li><strong>Proxy metrics:</strong> automatic dimensions such as subject consistency or aesthetic quality correlate with human preference on average but can misrank individual models. Check the human-alignment evidence and your own samples.</li>
+<li><strong>Prompt distribution:</strong> the suite is curated to cover dimensions, not to represent production traffic. Test on prompts from your own users before committing to a generator.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Compare the 16 dimension scores, not just the total. A model can lead on quality while losing on prompt adherence, or vice versa.</li>
+<li>Confirm the VBench version and leaderboard tab (text-to-video, image-to-video, long video) before comparing numbers.</li>
+<li>Treat small differences as noise unless they appear across dimensions and in human or pairwise evaluations.</li>
+<li>Check the human preference annotations for the dimensions that matter to your product and inspect generated samples directly.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use VBench as a multi-dimensional screen when selecting a video generation model.</li>
+<li>Report dimension scores, quality and semantic aggregates, version, and sampling provenance.</li>
+<li>Validate finalists on a private prompt set and with human review of motion and prompt adherence.</li>
+<li>Pair with <a href="./video-mme.md" rel="noopener noreferrer nofollow" target="_blank">Video-MME</a> or <a href="./longvideobench.md" rel="noopener noreferrer nofollow" target="_blank">LongVideoBench</a> when evaluating models that also understand video, not only generate it.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./video-mme.md" rel="noopener noreferrer nofollow" target="_blank">Video-MME</a> — video understanding evaluation for multimodal models</li>
+<li><a href="./video-mmmu.md" rel="noopener noreferrer nofollow" target="_blank">Video-MMMU</a> — expert-level video reasoning and knowledge</li>
+<li><a href="./longvideobench.md" rel="noopener noreferrer nofollow" target="_blank">LongVideoBench</a> — long-video understanding and retrieval</li>
+<li><a href="./liveav-bench.md" rel="noopener noreferrer nofollow" target="_blank">LiveAV-Bench</a> — live audio-visual understanding benchmark</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>VBench is the video-generation benchmark in the multimodal set. It fills the generation side beside video-understanding benchmarks such as Video-MME. Use it when selecting a video generator, and use the quality-versus-semantics breakdown to decide whether a model needs better visual fidelity or stronger prompt following.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://huggingface.co/spaces/Vchitect/VBench_Leaderboard" rel="noopener noreferrer nofollow" target="_blank">VBench leaderboard on Hugging Face Spaces</a></li>
+<li><a href="https://github.com/Vchitect/VBench" rel="noopener noreferrer nofollow" target="_blank">VBench GitHub repository</a></li>
+<li><a href="https://vchitect.github.io/VBench-project/" rel="noopener noreferrer nofollow" target="_blank">VBench project page</a></li>
+<li><a href="https://huggingface.co/datasets/Vchitect/VBench_sampled_video" rel="noopener noreferrer nofollow" target="_blank">VBench sampled video dataset</a></li>
+<li><a href="https://arxiv.org/abs/2311.17982" rel="noopener noreferrer nofollow" target="_blank">VBench paper (arXiv:2311.17982)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

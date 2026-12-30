@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skillland Validator · AI Arsenal</title>
+    <meta name="description" content="MIT linter and library that checks SKILL.md agent skills against quoted spec, vendor and security guidance" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/skill-validator/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Skillland Validator · AI Arsenal">
+    <meta property="og:description" content="MIT linter and library that checks SKILL.md agent skills against quoted spec, vendor and security guidance">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/skill-validator/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Skillland Validator · AI Arsenal">
+    <meta name="twitter:description" content="MIT linter and library that checks SKILL.md agent skills against quoted spec, vendor and security guidance">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Skillland Validator · AI Arsenal","description":"MIT linter and library that checks SKILL.md agent skills against quoted spec, vendor and security guidance","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/skill-validator/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Skillland Validator</h1><p class="ssg-lede">MIT linter and library that checks SKILL.md agent skills against quoted spec, vendor and security guidance</p><div class="ssg-body"><h2>Overview</h2>
+<p>Skillland Validator (<code>@skillland/validator</code>) is an MIT-licensed linter for agent skills stored as <code>SKILL.md</code> folders. It targets Claude Code, Codex, Grok Build and other clients that follow the Agent Skills specification, and every rule quotes the official guidance it relies on. The project was shown on Hacker News on 2026-12-14 and released v0.11.2 the same day.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Agent skills combine instructions, references and sometimes scripts, so a weak description, broken link or risky instruction can stop a skill from loading or widen its attack surface. Skillland Validator turns scattered specification and vendor guidance into a repeatable check that can run locally, in a coding agent or on every pull request. Its rules carry citations, which makes a finding easier to review than an unexplained style warning.</p>
+<h2>Architecture</h2>
+<p>The package contains a rule set and a scorer. <code>RULES</code> stores each rule's title, severity, explanation, failing and passing examples, plus source quotes with labels and URLs. A skill starts at 100 points; each failing rule costs 25 points for an error, 8 for a warning and 2 for a suggestion, counted once per rule. Scores map to A through F, and four areas - Specification, Description, Structure and content, and Security - receive their own grades. Invalid or missing YAML frontmatter caps the overall score at 59. The CLI reads a skill folder whole, so checks for bundled links, nested references and scripts can run, and it can also scan installed skill folders. It outputs text, JSON or GitHub annotations for CI, and offers the same logic as an importable library.</p>
+<h2>Ecosystem Position</h2>
+<p>No other catalog entry focuses on static linting of agent skill folders. Runtime tools such as <a href="claude-agent-sdk.md" rel="noopener noreferrer nofollow" target="_blank">Claude Agent SDK</a> load and execute skills, while Skillland Validator checks the files before a runtime sees them; it does not execute prompts or sandbox scripts. Compared with a generic Markdown linter, its rules are tied to Agent Skills and vendor security guidance, but the scoring formula is Skillland's own rather than a published standard. It is therefore best treated as a CI and review aid, not as proof that a skill is safe.</p>
+<h2>Getting Started</h2>
+<p>Check one skill folder or every installed skill:</p>
+<pre><code class="language-bash">npx -p @skillland/validator skillland check ./my-skill
+npx -p @skillland/validator skillland check --installed
+</code></pre>
+<p>Use it as a GitHub Action:</p>
+<pre><code class="language-yaml">- uses: skillland-io/check-action@v1
+  with:
+    path: skills
+    min-score: 80
+    min-area-grade: security=A
+</code></pre>
+<p>The library API returns the score, grade, area grades and findings:</p>
+<pre><code class="language-ts">import { validateSkill } from "@skillland/validator";
+
+const report = validateSkill({
+  skillMd: mySkillMarkdown,
+  folderName: "my-skill",
+});
+console.log(report.score, report.grade, report.findings);
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Pull-request gate</strong>: annotate changed skill files with findings and fail CI below a score or security-grade threshold.</li>
+<li><strong>Installed-skill audit</strong>: scan <code>~/.claude/skills</code>, <code>~/.agents/skills</code>, <code>~/.codex/skills</code>, <code>~/.cursor/skills</code> and <code>~/.grok/skills</code> for duplicates and structural problems.</li>
+<li><strong>Skill authoring loop</strong>: let a coding agent run the CLI, fix findings and re-run until a skill reaches the chosen grade.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Each rule displays the exact official sentence and URL it depends on, so reviewers can check whether the rule still applies.</li>
+<li>Separate area grades make security and description quality visible instead of hiding them in one aggregate number.</li>
+<li>The CLI reads whole folders, follows symlinks once and compares skills in one run for duplicate names.</li>
+<li>The library runs in Node and the browser, and the GitHub annotation format fits existing pull-request checks.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The validator is a static linter: it does not run a skill, test prompt-injection resistance or enforce runtime permissions. The score formula is Skillland's own and may change between minor versions; an error caps its area at 59, which is a policy choice rather than a measured risk. Rules rely on vendor docs and the Agent Skills specification, so changes there require rule updates, and installed-skill scans intentionally skip plugin skills. The project was at v0.11.2 with 71 stars on 2026-12-28, and no independent evaluation of its precision or false-positive rate was found.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Pair Skillland Validator with agent runtimes such as <a href="claude-agent-sdk.md" rel="noopener noreferrer nofollow" target="_blank">Claude Agent SDK</a>: validate the skill folder in CI, then let the runtime load it. It complements evaluation harnesses that test model behaviour because it checks the skill artifact itself rather than the model's outputs, and it gives teams a concrete gate before adding new <code>SKILL.md</code> files to shared repositories.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/skillland-io/skill-validator" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://www.npmjs.com/package/@skillland/validator" rel="noopener noreferrer nofollow" target="_blank">npm package</a></li>
+<li><a href="https://skillland.io/" rel="noopener noreferrer nofollow" target="_blank">Skillland website</a></li>
+<li><a href="https://github.com/skillland-io/check-action" rel="noopener noreferrer nofollow" target="_blank">GitHub Action</a></li>
+<li><a href="https://news.ycombinator.com/item?id=50889337" rel="noopener noreferrer nofollow" target="_blank">Show HN thread</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search Evidence Aggregation: First-Hit Acceptance vs Cross-Result Frequency vs Refusal Calibration · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/search-evidence-aggregation/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Search Evidence Aggregation: First-Hit Acceptance vs Cross-Result Frequency vs Refusal Calibration · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/search-evidence-aggregation/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Search Evidence Aggregation: First-Hit Acceptance vs Cross-Result Frequency vs Refusal Calibration · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Search Evidence Aggregation: First-Hit Acceptance vs Cross-Result Frequency vs Refusal Calibration · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/search-evidence-aggregation/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Search Evidence Aggregation: First-Hit Acceptance vs Cross-Result Frequency vs Refusal Calibration</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Search agents are assumed to retrieve unknown facts, but a paper posted on 2026-12-23 shows that they often bring a candidate answer to the query. "A Good Hunch" analyzes 1,499 recorded sessions across four models: first queries contain a gold-answer number in 34% to 61% of sessions, and search results return the candidate whether or not it is correct. Two other papers posted on 2026-12-23 and 2026-12-24 add complementary controls: budgeted reranking decides which evidence reaches the prompt, and calibrated refusal decides when the agent should abstain. This page turns those findings into an evidence-aggregation decision.</p>
+<h2>The Decision</h2>
+<p>Do not accept the first matching result as proof. If the agent has a candidate before seeing results, treat that candidate as a hypothesis and score support across independent retrieved pages. If the evidence packet is too large for the context budget, rerank a bounded pool and pack only the best-supported evidence. If support is weak or the question is unanswerable, abstain with a reason instead of forcing an answer. First-hit acceptance remains acceptable only for low-stakes exploration where a human verifies the result.</p>
+<h2>Decision Framework</h2>
+<p>The first question is whether the agent could have generated the candidate without search. A pre-search hunch turns search into a confirmation loop: Selvam reports that first queries contain the gold number in 34% to 61% of sessions versus 5% to 10% by chance, and that 92% of non-gold numbers in agents' queries still appear in first results. When that risk exists, require support from multiple independent results and evaluate the search process separately from the final answer. Next apply the delivery budget: if many pages are retrieved, rerank and pack evidence. Finally decide the abstain threshold: if support is weak or missing, calibrated refusal is safer than a best guess.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>First-hit acceptance.</strong> The shortcut is fast and often right on easy questions, which is why it survives. The evidence problem is severe: in the reported sessions, of the agents' numbers that were in the gold answer, 99% appeared in the first results; of those not in the gold answer, 92% also appeared. Search results therefore do not distinguish right from wrong hunches. A first-hit policy is only defensible when the retrieved source is authoritative and the query did not encode the answer.</p>
+<p><strong>Cross-result frequency.</strong> Counting how many independent pages contain a candidate is a better signal. In the study, a number on more than half of the shown pages was in the gold answer 88% of the time, versus 51% when it appeared on a quarter or fewer. Two cautions apply: deduplicate mirrors and syndicated copies, and treat a single authoritative source as a valid exception rather than forcing a majority vote. Store the count and the source list so a reviewer can inspect the support.</p>
+<p><strong>Reranked evidence under a token budget.</strong> Koneru's study is about conversational memory, but the delivery problem is the same for search: candidates can be available without fit into the prompt. At a 512-token budget, cross-encoder reranking of a hybrid top-50 pool beat full hybrid ranking by 22.6 points on LongMemEval and 11.0 on LoCoMo, and zero-shot reranking matched fine-tuned reranking. For a search agent, build a bounded candidate set, rerank it, and log the exact evidence passages delivered to the model so a support count is not computed over pages the model never saw.</p>
+<p><strong>Calibrated refusal.</strong> Rotus addresses refusal collapse in multimodal tool-use agents: agentic fine-tuning can make models worse at recognizing unanswerable questions. Its post-training stage rewards valid refusals that name missing evidence and shortest-success tool use, evaluated on HARD-X, MoHoBench, VizWiz, POPE, and MM-SafetyBench in zero-shot settings. The abstract reports improved refusal reliability and accuracy but gives no numeric margins. Use calibrated refusal when abstention is a first-class outcome; do not rely on a single prompt instruction if the agent must frequently decline.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Confusing echo with evidence.</strong> A search result that repeats the number from the query is not independent confirmation; Selvam shows non-gold candidates appear in results most of the time.</li>
+<li><strong>Counting links instead of sources.</strong> Mirrors, snippets, and syndicated copies inflate apparent frequency; deduplicate by source.</li>
+<li><strong>Measuring candidate recall only.</strong> Evidence that is retrieved but never delivered cannot support the answer; measure what the model sees.</li>
+<li><strong>Refusing without calibration.</strong> Rotus identifies refusal collapse after agentic fine-tuning; a generic instruction may not survive task tuning, and the refusal should name the missing evidence.</li>
+<li><strong>Ignoring unanswerable cases.</strong> A frequency threshold alone can still produce confident guesses when the web contains a popular wrong number; pair frequency with an abstain path and evaluation on unanswerable questions.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This page is evolving because the key papers are new and narrow. The hunch findings come from 1,499 recorded sessions on everyday questions and four models, not every search workload. Rotus reports zero-shot gains without numeric scores, and the reranking numbers come from memory benchmarks rather than open-web search. New search agents that clean the query, use retrieval-only baselines, or train refusal behavior may shift the thresholds. Re-run the hunch and frequency analysis on your own query logs before fixing a policy.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="./choose-retrieval-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Dense vs Sparse vs Hybrid Retrieval</a> chooses the first-stage retriever.</li>
+<li><a href="./choose-reranking-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Reranking Strategy</a> decides whether to add a cross-encoder or LLM reranker.</li>
+<li><a href="../system-design/choose-guardrails-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Layering LLM Guardrails</a> covers runtime checks; calibrated refusal is a model-behavior complement.</li>
+<li><a href="../evaluation-strategy/llm-as-judge-vs-human-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">LLM-as-Judge vs Human Evaluation</a> matters when grading whether evidence supports an answer.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40000" rel="noopener noreferrer nofollow" target="_blank">A Good Hunch: Search Agents Write Part of the Answer Before They See a Result</a> — arXiv:2612.40000, posted 2026-12-23; pre-search hunches and cross-result frequency.</li>
+<li><a href="https://arxiv.org/abs/2612.40094" rel="noopener noreferrer nofollow" target="_blank">What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval</a> — arXiv:2612.40094, posted 2026-12-24; budgeted reranking and delivered evidence.</li>
+<li><a href="https://arxiv.org/abs/2612.40753" rel="noopener noreferrer nofollow" target="_blank">Calibrated Refusal Optimization for Multimodal Tool-Use Agents</a> — arXiv:2612.40753, posted 2026-12-24; refusal calibration.</li>
+<li><a href="./choose-reranking-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Reranking Strategy</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

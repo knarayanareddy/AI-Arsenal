@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude Agent SDK for Python · AI Arsenal</title>
+    <meta name="description" content="Anthropic's Python SDK that drives the Claude Code agent runtime with async queries, in-process MCP tools and hooks" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/claude-agent-sdk/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Claude Agent SDK for Python · AI Arsenal">
+    <meta property="og:description" content="Anthropic's Python SDK that drives the Claude Code agent runtime with async queries, in-process MCP tools and hooks">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/claude-agent-sdk/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Claude Agent SDK for Python · AI Arsenal">
+    <meta name="twitter:description" content="Anthropic's Python SDK that drives the Claude Code agent runtime with async queries, in-process MCP tools and hooks">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Claude Agent SDK for Python · AI Arsenal","description":"Anthropic's Python SDK that drives the Claude Code agent runtime with async queries, in-process MCP tools and hooks","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/claude-agent-sdk/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Claude Agent SDK for Python</h1><p class="ssg-lede">Anthropic's Python SDK that drives the Claude Code agent runtime with async queries, in-process MCP tools and hooks</p><div class="ssg-body"><h2>Overview</h2>
+<p>Claude Agent SDK for Python is Anthropic's package for calling the Claude Code agent from Python code. The distribution bundles the Claude Code CLI and exposes both a one-shot async iterator (<code>query()</code>) and a bidirectional client (<code>ClaudeSDKClient</code>). Applications can configure working directories, system prompts, allowed tools and custom tool servers while the underlying CLI performs file edits and command execution.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Teams that already trust Claude Code for repository work often want the same tool loop inside a batch job or internal service instead of an interactive terminal. This SDK packages that runtime with Python-level control. It also makes custom tools and hooks first-class, which matters when an agent action must pass through an application's own audit or approval logic.</p>
+<h2>Architecture</h2>
+<p><code>query()</code> launches a session, sends one prompt and yields typed message objects as an async iterator. <code>ClaudeSDKClient</code> keeps a session open for multiple turns and adds two extension points. Custom tools are Python functions decorated with <code>@tool</code>, collected by <code>create_sdk_mcp_server()</code> and exposed to Claude as an in-process MCP server, avoiding a separate subprocess and IPC hop. Hooks are Python callbacks that run at lifecycle points and can observe or constrain agent actions. <code>ClaudeAgentOptions</code> lets callers set the working directory, system prompt, CLI path and pre-approved tools; README notes that <code>allowed_tools</code> pre-approves a tool for execution but does not control whether it is available.</p>
+<h2>Ecosystem Position</h2>
+<p>This SDK sits at the agent-runtime layer, beneath application code and above Anthropic's model API. It differs from OpenAI Agents SDK, Google ADK and Pydantic AI because those frameworks expose provider abstractions that can target multiple models, while this package is explicitly tied to the Claude Code CLI and Claude models. It complements MCP servers and FastMCP: external MCP servers remain usable, and in-process SDK MCP servers remove process management for tools that live inside the same Python service.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install claude-agent-sdk
+</code></pre>
+<pre><code class="language-python">import anyio
+from claude_agent_sdk import query, AssistantMessage, TextBlock
+
+async def main():
+    async for message in query(prompt="Summarise this repository"):
+        if isinstance(message, AssistantMessage):
+            for block in message.content:
+                if isinstance(block, TextBlock):
+                    print(block.text)
+
+anyio.run(main)
+</code></pre>
+<p>For multi-turn work, use <code>ClaudeSDKClient</code> and define hooks or in-process tools before opening the session.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Repository maintenance jobs</strong>: run a scheduled Python worker that inspects a checkout, edits files and runs tests through the bundled agent runtime.</li>
+<li><strong>Domain tools in one process</strong>: expose internal Python functions with <code>@tool</code> and an SDK MCP server so tool calls do not require deploying another service.</li>
+<li><strong>Audited interactive sessions</strong>: keep a <code>ClaudeSDKClient</code> open and attach hooks that log tool requests or block actions outside an allowlist.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>In-process MCP tools avoid subprocess management, IPC overhead and a second deployment unit for Python-only tools.</li>
+<li>The bundled CLI reduces setup work, while <code>cli_path</code> still lets operators use a separately managed Claude Code version.</li>
+<li>Two session shapes cover both short queries and stateful, interactive workflows.</li>
+<li>Documentation and release management come from the same vendor that maintains the model and CLI.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The package is bound to Claude Code and Anthropic's models; switching to another provider means adopting a different agent framework or rewriting the integration.</li>
+<li>Custom tools and hooks are available through <code>ClaudeSDKClient</code>, not the simpler <code>query()</code> helper, so the richer features require managing a session lifecycle.</li>
+<li>Running the CLI inside a service adds OS, filesystem and permission requirements that a pure HTTP client would not have.</li>
+<li>The SDK is recorded as beta here; method signatures and option names can change between releases, and this review did not execute an agent session.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Claude Agent SDK is a framework-phase peer of OpenAI Agents SDK, Google ADK and Pydantic AI. Prefer one of those when provider portability is the main requirement; prefer this SDK when Claude Code's filesystem agent loop is the product you intend to embed. For protocol-level tool servers, see the MCP Python SDK and FastMCP entries in this folder.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-python" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://platform.claude.com/docs/en/agent-sdk/python" rel="noopener noreferrer nofollow" target="_blank">Claude Agent SDK Python documentation</a></li>
+<li><a href="https://github.com/anthropics/claude-agent-sdk-python/blob/main/README.md" rel="noopener noreferrer nofollow" target="_blank">Repository README</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

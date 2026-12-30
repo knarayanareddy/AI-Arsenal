@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subspace Geometry Governs Catastrophic Forgetting in Low-Rank Adaptation · AI Arsenal</title>
+    <meta name="description" content="A geometric analysis finds LoRA forgetting follows a simple law driven by the minimum principal angle between task gradient subspaces, implying rank matters little once task subspaces are already high" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/steele-2026-lora-subspace/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Subspace Geometry Governs Catastrophic Forgetting in Low-Rank Adaptation · AI Arsenal">
+    <meta property="og:description" content="A geometric analysis finds LoRA forgetting follows a simple law driven by the minimum principal angle between task gradient subspaces, implying rank matters little once task subspaces are already high">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/steele-2026-lora-subspace/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Subspace Geometry Governs Catastrophic Forgetting in Low-Rank Adaptation · AI Arsenal">
+    <meta name="twitter:description" content="A geometric analysis finds LoRA forgetting follows a simple law driven by the minimum principal angle between task gradient subspaces, implying rank matters little once task subspaces are already high">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Subspace Geometry Governs Catastrophic Forgetting in Low-Rank Adaptation · AI Arsenal","description":"A geometric analysis finds LoRA forgetting follows a simple law driven by the minimum principal angle between task gradient subspaces, implying rank matters little once task subspaces are already high","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/steele-2026-lora-subspace/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Subspace Geometry Governs Catastrophic Forgetting in Low-Rank Adaptation</h1><p class="ssg-lede">A geometric analysis finds LoRA forgetting follows a simple law driven by the minimum principal angle between task gradient subspaces, implying rank matters little once task subspaces are already high</p><div class="ssg-body"><h2>Overview</h2>
+<p>LoRA is widely used for parameter-efficient adaptation, but why it forgets previous tasks during continual learning is poorly understood. This paper models forgetting through gradient-subspace interactions and proposes a simple geometric law: forgetting depends on the minimum principal angle between task gradient subspaces. The relationship implies approximate rank invariance at high subspace angles, meaning increasing or shrinking adapter rank has little effect when task subspaces are already far apart, while rank matters when tasks are similar.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It gives LoRA continual-learning practitioners a diagnostic for when rank changes or orthogonality methods such as O-LoRA are likely to help.</li>
+<li>The subspace-angle view reconciles contradictory findings about LoRA rank and forgetting in prior work.</li>
+<li>It connects adapter geometry to forgetting with validation across synthetic data, vision and NLP tasks, rather than only a theoretical argument.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper's contribution is a geometric theory of catastrophic forgetting in LoRA. It defines forgetting as a function of the minimum principal angle between the gradient subspaces of successive tasks and derives an approximate formula with a rank-dependent coefficient. At high angles the rank term shrinks, giving approximate rank invariance; at low angles — tasks with similar gradient subspaces — rank does affect forgetting. The analysis explains why orthogonalization methods provide little benefit when natural task orthogonality is already high, and it validates the law on synthetic and real benchmarks.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The proposed law relates LoRA forgetting to the minimum principal angle between task gradient subspaces; synthetic tasks show a 0.994 correlation with the predicted relationship (2026).</li>
+<li>At high subspace angles, forgetting becomes largely independent of adapter rank; the coefficient of variation is about 0.8% in controlled synthetic settings and about 10%–19% on real benchmarks, which the author interprets as regime-dependent rather than absolute (2026).</li>
+<li>Validation covers Split-CIFAR100 with ViT-LoRA and sequential GLUE with RoBERTa-LoRA; rank affects forgetting mainly when task subspaces are similar, while orthogonal methods like O-LoRA provide minimal benefit when natural orthogonality is already high (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The analysis examines how LoRA gradient updates for a new task intersect the subspace used by earlier tasks. It defines the minimum principal angle between those task gradient subspaces and fits a formula relating forgetting to that angle and adapter rank. Experiments validate the relation on synthetic tasks where subspace angles can be controlled, on Split-CIFAR100 with ViT-LoRA, and on sequential GLUE with RoBERTa-LoRA. The paper then uses the fitted relationship to reinterpret rank sweeps and orthogonal-LoRA interventions.</p>
+<h2>Practical Applicability</h2>
+<p>Before increasing LoRA rank or adding an orthogonalization method to reduce forgetting, estimate how similar consecutive tasks are in gradient space; if the subspaces are already nearly orthogonal, extra rank or O-LoRA may buy little and add cost. When tasks are closely related, rank selection and subspace regularization matter more, so tune them together. Use per-layer subspace diagnostics rather than ranking tasks by surface similarity alone, and validate on your own sequential tasks because the real-benchmark variability in the paper is substantial.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>This entry checked only the abstract, and the paper has a single author; its real-benchmark coefficients of variation of roughly 10%–19% show the law is regime-dependent rather than exact. Experiments use ViT-LoRA on Split-CIFAR100 and RoBERTa-LoRA on sequential GLUE, which are far smaller than frontier LLMs; transfer to large-model instruction tuning or multimodal adapters is unverified. The abstract does not report absolute forgetting scores or describe how the gradient subspaces are estimated in practice. No code repository was linked on arXiv and no independent reproduction was identified as of 2026-12-26.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-26. The arXiv page listed no code repository, so applying the law requires implementing gradient-subspace estimation and the forgetting fit from the paper. Follow-up work may test the analysis on LLM-scale LoRA and multimodal continual learning; no such results are recorded here.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper pairs with LoRA, QLoRA and continual-learning entries such as RFT for forgetting and SDFT. It is useful when choosing adapter rank or regularization for sequential fine-tuning and when interpreting why orthogonal LoRA variants help in some settings but not others.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2603.02224" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2603.02224" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Partite Mesh · AI Arsenal</title>
+    <meta name="description" content="Open-source Go engine and managed platform that run multi-agent graphs behind an API with memory, MCP tools, versioning and traces" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/partite-mesh/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Partite Mesh · AI Arsenal">
+    <meta property="og:description" content="Open-source Go engine and managed platform that run multi-agent graphs behind an API with memory, MCP tools, versioning and traces">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/partite-mesh/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Partite Mesh · AI Arsenal">
+    <meta name="twitter:description" content="Open-source Go engine and managed platform that run multi-agent graphs behind an API with memory, MCP tools, versioning and traces">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Partite Mesh · AI Arsenal","description":"Open-source Go engine and managed platform that run multi-agent graphs behind an API with memory, MCP tools, versioning and traces","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/partite-mesh/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Partite Mesh</h1><p class="ssg-lede">Open-source Go engine and managed platform that run multi-agent graphs behind an API with memory, MCP tools, versioning and traces</p><div class="ssg-body"><h2>Overview</h2>
+<p>Partite Mesh is an open-source engine for running AI agents as a service that an application calls over an API. A developer defines a graph of agents, the tools each agent may use and how agents pass typed messages to one another. The app sends a request through the Conversation API, AG-UI, MCP or a webhook; the mesh coordinates models, tools, memory, human tasks and traces.</p>
+<p>The project appeared on Hacker News as a Show HN on 2026-12-09. Its GitHub repository was created on 2026-12-02, is Apache-2.0 licensed and written in Go, and was pushed on 2026-12-24. The company also offers a hosted service that adds governance, evaluation and debugging on top of the same engine.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most agent frameworks ask developers to embed orchestration code inside the product. Partite takes the service-mesh approach: small agents with narrow prompts and tools exchange typed messages, while the engine handles durable requests, model routing, memory, MCP tools and versioned traffic. That separation matches teams that want the application to own the product experience while a runtime owns agent execution.</p>
+<p>The self-hosting option and configuration-as-code path make it worth watching beside LangGraph and Mastra, even though the project is early.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Agent graphs with typed messages and JSON Schema inputs and outputs; each agent has its own tools and model routing.</li>
+<li>Durable background requests, polling, streaming events and a notification channel for long-running work.</li>
+<li>Model routing across Anthropic, OpenAI, Gemini, Bedrock, Fireworks, Cerebras and OpenAI-compatible endpoints.</li>
+<li>A memory store that saves conversation turns, extracts facts and merges them into long-term observations scoped by user or tag.</li>
+<li>MCP tools, an MCP tunnel for private servers, WebAssembly "particles" for sandboxed tools and reusable skills.</li>
+<li>Human-in-the-loop questions and forms, plus grounding checks that require an agent to cite a tool result for marked fields.</li>
+<li>Versioned agent configurations, canary traffic routes, traces and hosted evaluations; configuration as code through Terraform, CLI or GraphQL.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>An application calls a mesh through the Conversation API, AG-UI, MCP, a webhook or a schedule. The engine routes the request to a graph of agents. Each agent has a prompt, a tool set, a model from a model set and a message schema; handoffs carry typed messages, so a change to one agent does not silently break the others. Background requests run durably and can stream or wait for completion. Memory writes store turns and extracted facts, then recall them by user or tag with separate token budgets for history and memory.</p>
+<p>The engine can run self-hosted as a Go server on port 8080, with data in SQLite databases under <code>~/.partite</code>. In cloud-configured mode it reads mesh definitions from the hosted UI but keeps conversations and runtime data on the operator's server; in local mode it uses the CLI, Terraform or GraphQL and has no UI. MCP servers can be reached directly or through a tunnel relay for private services. Traces stay on the server unless trace upload is explicitly enabled. The hosted service layers on governance, evaluation, debugging and multi-tenant operations that are not part of the open-source engine.</p>
+<h2>Getting Started</h2>
+<p>The repository requires Go 1.27 or later, Homebrew, or Docker. For a local self-hosted server with no cloud connection:</p>
+<pre><code class="language-bash">CONFIGURATION_MODE=local go run ./cmd/server
+# or, after installing with Homebrew:
+brew install partite-ai/tap/mesh
+CONFIGURATION_MODE=local partite-mesh
+</code></pre>
+<p>A Docker image is published at <code>ghcr.io/partite-ai/mesh:beta</code>. The server listens on port 8080 and keeps data in SQLite under <code>~/.partite</code>. Authentication is disabled unless <code>REQUIRE_AUTH=true</code>; set it before exposing the server to another machine. Start with the getting-started guide on <code>docs.partite.ai</code>, define one agent and one typed tool, then add a second agent and a canary route.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Embedded support agent</strong>: a SaaS product calls a mesh from its backend and streams answers while the engine handles model routing and memory for each user.</li>
+<li><strong>Private tool access</strong>: an agent reaches an internal MCP server through the MCP tunnel without opening inbound ports.</li>
+<li><strong>Canary rollout</strong>: a team versions an agent configuration, sends a small share of conversations to a candidate model and compares traces and eval scores before promotion.</li>
+<li><strong>Human approval step</strong>: an agent asks a question or shows a form through the application UI and waits for the answer before continuing.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The service boundary keeps agent logic out of product code and lets the application call the mesh over HTTP regardless of its language.</li>
+<li>Typed messages, grounding checks and isolated agent tools make failure modes more local than in a single large agent prompt.</li>
+<li>Apache-2.0 licensing and a real self-hosting path avoid lock-in; the hosted UI can still build meshes for a self-hosted engine.</li>
+<li>Versioning, canary routes, traces and configuration as code treat agent changes as deployable software changes.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The project is very new: 21 stars, created on 2026-12-02, and in beta. Independent production evidence is not available yet.</li>
+<li>Hosted pricing is not published on the site, and the hosted evaluation, governance and debugging features are proprietary; the open-source engine does not include the full hosted feature set.</li>
+<li>Local self-hosted mode has no UI, so operators must use the CLI, Terraform or GraphQL; exposing the server requires enabling <code>REQUIRE_AUTH</code> manually.</li>
+<li>Self-hosting brings SQLite state, model credentials, MCP tunnels and upgrades under the operator's responsibility.</li>
+<li>It asks for Go 1.27 or later, which may be ahead of some production build images.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Call the mesh from the application through the Conversation API or AG-UI, and keep business logic in the application while tools expose the needed data and actions. Use narrow agents with typed messages and JSON Schema outputs, and connect private internal services through the MCP tunnel rather than opening firewall ports. Version every agent change, test it against recorded conversations and eval suites in the hosted service, then canary a small share of traffic before promotion.</p>
+<p>Run the self-hosted engine close to its SQLite volume, enable authentication before external exposure, and decide deliberately whether traces are uploaded to the hosted viewer. For sensitive data, use grounding checks and per-user memory scopes rather than a shared tag.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.partite.ai/" rel="noopener noreferrer nofollow" target="_blank">Partite</a></li>
+<li><a href="https://docs.partite.ai/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/partite-ai/mesh" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://docs.partite.ai/self-hosting/" rel="noopener noreferrer nofollow" target="_blank">Self-hosting guide</a></li>
+<li><a href="https://docs.partite.ai/getting-started/" rel="noopener noreferrer nofollow" target="_blank">Getting started</a></li>
+<li><a href="https://news.ycombinator.com/item?id=50824680" rel="noopener noreferrer nofollow" target="_blank">Show HN thread, 2026-12-09</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Partite Mesh received a Show HN post on 2026-12-09 with 3 points at fetch time. The repository showed 21 stars, Go as the primary language, and a last push on 2026-12-24 when checked on 2026-12-28. The entry uses the product site, documentation, repository and launch thread; no independent production review or hands-on run was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

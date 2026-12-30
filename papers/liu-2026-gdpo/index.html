@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GDPO: Group reward-Decoupled Normalization Policy Optimization for Multi-reward RL Optimization · AI Arsenal</title>
+    <meta name="description" content="GDPO decouples normalization of each reward in multi-reward group-relative policy optimization; simply applying GRPO collapses distinct reward combinations into identical advantages, while GDPO improv" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2026-gdpo/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="GDPO: Group reward-Decoupled Normalization Policy Optimization for Multi-reward RL Optimization · AI Arsenal">
+    <meta property="og:description" content="GDPO decouples normalization of each reward in multi-reward group-relative policy optimization; simply applying GRPO collapses distinct reward combinations into identical advantages, while GDPO improv">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2026-gdpo/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="GDPO: Group reward-Decoupled Normalization Policy Optimization for Multi-reward RL Optimization · AI Arsenal">
+    <meta name="twitter:description" content="GDPO decouples normalization of each reward in multi-reward group-relative policy optimization; simply applying GRPO collapses distinct reward combinations into identical advantages, while GDPO improv">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GDPO: Group reward-Decoupled Normalization Policy Optimization for Multi-reward RL Optimization · AI Arsenal","description":"GDPO decouples normalization of each reward in multi-reward group-relative policy optimization; simply applying GRPO collapses distinct reward combinations into identical advantages, while GDPO improv","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2026-gdpo/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>GDPO: Group reward-Decoupled Normalization Policy Optimization for Multi-reward RL Optimization</h1><p class="ssg-lede">GDPO decouples normalization of each reward in multi-reward group-relative policy optimization; simply applying GRPO collapses distinct reward combinations into identical advantages, while GDPO improv</p><div class="ssg-body"><h2>Overview</h2>
+<p>Multi-reward RL trains a language model against several signals at once, such as correctness plus format or length constraints. Recent pipelines often reuse Group Relative Policy Optimization (GRPO) by combining the rewards before group normalization. This paper shows that doing so can collapse different reward combinations into the same advantage value, reducing training-signal resolution and causing slow convergence or early failure. GDPO instead normalizes each reward independently before combining them.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It flags a concrete failure mode in multi-objective RLHF pipelines that reuse GRPO without checking how rewards are normalized.</li>
+<li>The fix is a targeted change to advantage computation, so teams can adopt it without replacing their RL stack or reward models.</li>
+<li>The evaluation spans tool calling, math reasoning and coding reasoning, covering both correctness and constraint adherence rather than one benchmark.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes a diagnosis and a normalizer. The diagnosis is that group-relative normalization applied after summing or weighting multiple rewards can map distinct reward combinations to identical advantages, erasing the differences the optimizer needs. GDPO changes the order of operations: each reward is normalized separately within its group, and the normalized signals are then aggregated. The authors argue this preserves relative differences between reward components and stabilizes multi-reward training. They compare the method against a GRPO baseline on tool-calling, math and coding benchmark tasks, reporting better accuracy and constraint adherence.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Applying GRPO directly in a multi-reward setting can collapse distinct rollout reward combinations into identical advantage values, reducing the training signal and in some cases causing early training failure (2026).</li>
+<li>GDPO decouples normalization of individual rewards so their relative differences are preserved, improving optimization accuracy and training stability compared with GRPO in the reported experiments (2026).</li>
+<li>Across tool calling, math reasoning and coding reasoning tasks, GDPO consistently outperformed GRPO on both correctness metrics and constraint-adherence metrics such as format and length (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>For each prompt, the method samples a group of rollouts and evaluates every reward separately. Instead of combining rewards first and normalizing the scalar total against the group, GDPO computes group-relative normalization per reward, then combines the normalized components into the final advantage. That preserves differences between rollouts with distinct reward profiles. Experiments compare GDPO and GRPO on three task families — tool calling, math reasoning and coding reasoning — and report accuracy or bug-ratio correctness metrics alongside format and length adherence.</p>
+<h2>Practical Applicability</h2>
+<p>If you train with GRPO and more than one reward, inspect your advantage values for duplicate values across rollouts with different reward profiles; if they collapse, normalize per reward before aggregation. Keep reward scales interpretable and log each component separately so a drop in one objective is visible. Re-run your ablations after changing normalization: a setting tuned under combined-reward GRPO may need different weights when the normalization order changes.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports consistent improvements but no numeric scores, model sizes, reward weights or training budgets, so effect size is not verifiable from this entry. The study covers three task families; other multi-reward settings such as safety plus helpfulness or vision may behave differently. GDPO adds per-reward normalization and logging, and its behaviour when rewards are highly correlated or sparse is not described in the abstract. The paper is an NVIDIA technical report, and no code repository was linked on the arXiv page checked on 2026-12-26; no independent reproduction was identified. The ICML 2026 venue comes from an OpenAlex record.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-26. The arXiv page listed no code or dataset repository, so reproducing GDPO requires implementing the decoupled normalization inside an existing GRPO trainer from the paper's equations. Follow-up work may compare other multi-reward aggregation schemes; no such results are recorded here.</p>
+<h2>Relation to the Arsenal</h2>
+<p>GDPO sits beside DeepSeekMath and GRPO, RLHF, PPO and related alignment training entries. It is directly relevant to teams combining verifiable-reward RL with style or constraint rewards, and pairs with RLVR research on what reward signals incentivize.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2601.05242" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2601.05242" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

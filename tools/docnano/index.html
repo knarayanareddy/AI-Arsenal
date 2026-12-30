@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocNano · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 local document workbench, CLI, and MCP server that parses PDFs, images, and Office files on CPU with OCRia-nano" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/docnano/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DocNano · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 local document workbench, CLI, and MCP server that parses PDFs, images, and Office files on CPU with OCRia-nano">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/docnano/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DocNano · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 local document workbench, CLI, and MCP server that parses PDFs, images, and Office files on CPU with OCRia-nano">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DocNano · AI Arsenal","description":"Apache-2.0 local document workbench, CLI, and MCP server that parses PDFs, images, and Office files on CPU with OCRia-nano","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/docnano/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DocNano</h1><p class="ssg-lede">Apache-2.0 local document workbench, CLI, and MCP server that parses PDFs, images, and Office files on CPU with OCRia-nano</p><div class="ssg-body"><h2>Overview</h2>
+<p>DocNano is a local document intelligence workbench from developer Afiz that parses PDFs, images, and Office files into Markdown, JSON, or plain text entirely on CPU. It wraps LiteParse for document layout and tables and OCRia-nano-1.5 for OCR, and exposes the engine through a Python API, a command line, a Next.js web UI, and an MCP server with a single <code>read_document</code> tool. The repository was created on 2026-12-12 and the MCP server was merged on 2026-12-25.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Local document parsing usually means stitching together a layout model, an OCR model, a cache, and an agent interface. DocNano packages those parts with a privacy-first default: no GPU, no API key, and no cloud upload. It fits the data-ingestion phase next to LiteParse, Docling, and MinerU, and gives agent users a read-only MCP tool that checks a local parse cache before running the parser again.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Parses PDFs, images, and Office files into Markdown, JSON, or plain text with the Python API, CLI, or local web UI.</li>
+<li>A single MCP tool, <code>read_document</code>, with content, overview, and tables modes; page slicing, query ranking, format selection, and character limits.</li>
+<li>A cache-first path keyed by file content SHA-256 in <code>~/.docnano/docnano.sqlite</code>, so repeated agent reads reuse stored parses.</li>
+<li>Micro-batched folder parsing with a worker count that defaults to the CPU count.</li>
+<li>A web studio with side-by-side original preview, table extraction, a drag-and-drop inbox, watch folders, local library search, and duplicate detection.</li>
+<li>Safety limits in the MCP server: a root directory sandbox, extension allowlist, file-size limit, and a bounded parser pool.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The core <code>DocNano</code> class and <code>parse_document</code> helper feed files through LiteParse, with OCRia-nano loaded as the OCR backend. A local Starlette server serves the static Next.js studio and a <code>/api/parse</code> endpoint, writing finished parses to SQLite. The MCP server runs over stdio or Streamable HTTP; on a cache miss it calls LiteParse and OCRia-nano, stores a full parse with <code>source="mcp"</code>, and returns a bounded view. Partial parses from page filters stay in an in-process LRU rather than entering SQLite. The first run pulls the OCRia-nano model, then later runs use the local copy. The project targets Python 3.12 and uses <code>uv</code> for dependency management.</p>
+<h2>Getting Started</h2>
+<p>The repository uses <code>uv</code>. Install dependencies, parse a sample from the CLI, and optionally build the local UI:</p>
+<pre><code class="language-bash">uv sync
+uv run docnano samples/sample_invoice.pdf
+(cd ui &amp;&amp; pnpm install &amp;&amp; pnpm build)
+uv run docnano-ui   # http://127.0.0.1:8501/parser/
+</code></pre>
+<p>The stdio MCP server runs with <code>uv run docnano-mcp --root .</code>. For Claude Code, Cursor, or another MCP client, point the client at that command; the embedded UI mounts MCP at <code>http://127.0.0.1:8501/mcp</code> unless disabled.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Private local document library</strong>: drop a folder of PDFs or Office files into DocNano, review parsed tables and text, and search the local library without uploading files.</li>
+<li><strong>Coding agent document reading</strong>: give an agent the <code>read_document</code> MCP tool so it can inspect local PDFs or Office files and reuse cached parses on later questions.</li>
+<li><strong>Invoice and table extraction</strong>: use the <code>tables</code> mode to return structured rows from invoices or reports, then validate them in the web studio.</li>
+</ol>
+<h2>Strengths</h2>
+<p>DocNano's cache-first MCP design avoids repeating expensive parses when an agent asks several questions about the same file. The studio adds a review step that CLI-only parsers lack: side-by-side source preview, duplicate detection, and a watch folder. Everything runs on CPU with no API keys, and the MCP server includes root sandboxing, an extension allowlist, and file-size limits. The Apache-2.0 license and reuse of LiteParse and OCRia-nano make the stack inspectable.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>DocNano is a v0.3.0 project with nine commits, 70 stars, and no GitHub releases on 2026-12-28. Its first run needs network access to download the OCRia-nano model, and the UI requires Node and pnpm. It is a local single-user tool, not a multi-tenant service with authentication or quotas. OCR quality depends on OCRia-nano's language coverage, and there is no independent benchmark of DocNano's table recovery or accuracy. The MCP server is read-only for documents, which is safer for agents but does not cover editing.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Connect the stdio MCP server to a coding agent with <code>--root</code> set to the project directory, so file access stays inside that root.</li>
+<li>Run folder parses from a scheduler or watch folder and index the output into a local search tool or vector store.</li>
+<li>Use <code>tables</code> mode for structured rows and fall back to <code>content</code> or <code>overview</code> when the agent needs broader context.</li>
+<li>Keep the DocNano cache on local disk and back it up separately from the source documents; deleting the database forces reprocessing.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/afizs/docnano" rel="noopener noreferrer nofollow" target="_blank">DocNano GitHub repository</a></li>
+<li><a href="https://github.com/afizs/docnano/blob/main/DOCUMENTATION.md" rel="noopener noreferrer nofollow" target="_blank">DocNano project documentation</a></li>
+<li><a href="https://github.com/afizs/docnano/pull/6" rel="noopener noreferrer nofollow" target="_blank">DocNano MCP server pull request</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>DocNano was created on 2026-12-12, had 70 stars on 2026-12-28, and merged its MCP server on 2026-12-25. The repository has nine commits and no GitHub release tags. No Hacker News launch, independent benchmark, or third-party review was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

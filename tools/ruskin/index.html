@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruskin · AI Arsenal</title>
+    <meta name="description" content="QLoRA trainer that streams 35B–397B mixture-of-experts models from GGUF on a 6–8 GB GPU using GPU, RAM, page cache and NVMe tiers" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/ruskin/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Ruskin · AI Arsenal">
+    <meta property="og:description" content="QLoRA trainer that streams 35B–397B mixture-of-experts models from GGUF on a 6–8 GB GPU using GPU, RAM, page cache and NVMe tiers">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/ruskin/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Ruskin · AI Arsenal">
+    <meta name="twitter:description" content="QLoRA trainer that streams 35B–397B mixture-of-experts models from GGUF on a 6–8 GB GPU using GPU, RAM, page cache and NVMe tiers">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Ruskin · AI Arsenal","description":"QLoRA trainer that streams 35B–397B mixture-of-experts models from GGUF on a 6–8 GB GPU using GPU, RAM, page cache and NVMe tiers","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/ruskin/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Ruskin</h1><p class="ssg-lede">QLoRA trainer that streams 35B–397B mixture-of-experts models from GGUF on a 6–8 GB GPU using GPU, RAM, page cache and NVMe tiers</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> Ruskin trades speed for reach: it dequantizes GGUF experts on demand and moves cold ones to system RAM or disk so a single small GPU can train adapters on very large MoE models. Expect research-grade tooling and unverified maker benchmarks.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Ruskin is a direct-GGUF QLoRA trainer for mixture-of-experts language models. The README lists Qwen4-35B-A3B, Inkling 2 Mini, Qwen3.8-Flash-Next and Qwen3.5-397B-A17B as targets. The frozen base weights remain in their GGUF quantization, such as 3-bit or 4-bit formats, and dequantize on the GPU on demand for BF16 matrix multiplications while only the LoRA adapters are trained.</p>
+<p>The repository was created on 2026-12-05 and was shared as a Show HN on 2026-12-23, where the author described fine-tuning a 397B mixture-of-experts model on an 8 GB laptop GPU with tiered expert streaming. The project is MIT-licensed and at an early stage, with 18 stars on 2026-12-28. It profiles hardware before planning a run and exports both <code>adapter.safetensors</code> and GGUF LoRA adapters.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Fine-tuning large mixture-of-experts models usually assumes enough VRAM to hold the active weights and optimizer state. Ruskin explores a different memory hierarchy: keep most of the model quantized, dequantize tiles on demand, and stream cold experts from cheaper RAM, page cache or NVMe storage. That makes it relevant to the consumer-GPU and local-first part of the model layer.</p>
+<p>The tool is also a concrete example of the IO plumbing needed for tiered training. It uses <code>io_uring</code> and <code>O_DIRECT</code>, benchmarks PCIe and disk speed, reads Linux cgroup memory limits, and tunes a plan before training. Readers comparing it with Unsloth, Axolotl or MLX-LM should treat those as different trade-offs: Ruskin focuses on extreme model-to-VRAM ratios through streaming, while the others focus on kernel speed, configuration breadth or Apple silicon integration.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Direct-GGUF QLoRA training for mixture-of-experts models without first converting the base weights to BF16.</li>
+<li>Frozen base weights stay quantized and dequantize on demand for matmuls; only LoRA adapters are trained.</li>
+<li>Automatic hardware profiling for GPU, memory, cgroup limits, PCIe bandwidth and disk speed.</li>
+<li>Expert streaming across GPU VRAM, pinned RAM, page cache and NVMe using <code>io_uring</code> and <code>O_DIRECT</code>, with Python fallbacks when native helpers are absent.</li>
+<li>Saves <code>adapter.safetensors</code> and exports standard GGUF LoRA adapters for RuskInfer and upstream <code>llama.cpp</code>.</li>
+<li>Optional extras for serving, Hugging Face dataset loading and Weights &amp; Biases logging.</li>
+<li>Colab notebooks for a free T4 or an L4, plus a Docker Compose setup and a doctor command.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Ruskin starts from a GGUF checkpoint and a data file. The planner measures GPU memory, available system memory including cgroup limits, PCIe bandwidth and disk speed, then chooses a plan that keeps hot expert weights in VRAM while streaming other experts from pinned RAM, the page cache or NVMe. The base weights remain quantized and are dequantized on the GPU only for the active matmul; LoRA adapters sit in the normal training path.</p>
+<p>The README recommends starting with <code>ruskin doctor</code> to verify the GPU, driver, compiler, <code>io_uring</code>, <code>O_DIRECT</code>, cgroup RAM and disk, then <code>ruskin bench</code> to measure hardware and <code>ruskin plan</code> to inspect a standard or fast plan for a model. Training data can be JSONL, Parquet or a Hugging Face dataset reference. Trained adapters can be loaded by RuskInfer or converted for <code>llama.cpp</code> with <code>llama-server --lora</code>. The README notes that CUDA 12.x drivers may need a specific PyTorch wheel, and that WSL2 users should raise the default memory cap and keep model files on the Linux filesystem for full NVMe throughput.</p>
+<h2>Getting Started</h2>
+<p>Ruskin requires Linux or WSL2, Python 3.11 or newer, an NVIDIA GPU from Turing through Blackwell with at least 6–8 GB of VRAM, and recent PyTorch, Triton and Transformers versions. Install from PyPI with <code>pip install ruskin</code>, or clone the repository and install in editable mode. Check the machine and inspect a plan before launching a real job:</p>
+<pre><code class="language-bash">ruskin doctor
+ruskin bench
+ruskin plan unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS
+</code></pre>
+<p>For a Docker or cloud GPU run, the repository includes a <code>compose.yaml</code> and a sample training command with <code>ruskin train --model ... --data ... --preset fast --out ...</code>. Start with a small JSONL file and a short run, confirm loss and adapter export, and then move to the full dataset.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Single-GPU MoE experiments</strong>: test whether a large mixture-of-experts model can be fine-tuned on one consumer GPU with NVMe-backed expert streaming.</li>
+<li><strong>Local adapter training</strong>: train a LoRA adapter on private data and export it for <code>llama.cpp</code> serving on the same or another machine.</li>
+<li><strong>Research reproduction</strong>: compare streaming plans, quantizations and presets on hardware such as a free Colab T4 or an 8 GB laptop GPU.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Addresses a real constraint: training adapters on models much larger than the available VRAM.</li>
+<li>Uses standard GGUF base files and exports GGUF LoRA adapters that work with <code>llama.cpp</code>.</li>
+<li>Hardware checks and pre-run planning expose memory and IO assumptions instead of failing midway through a run.</li>
+<li>MIT license and local execution make it easy to inspect and experiment with.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The repository is new and at a research-tool stage, with 18 stars on 2026-12-28; APIs, presets and supported model paths may change.</li>
+<li>The headline 121 tokens-per-second figure on a 397B MoE with an 8 GB GPU is the author's run. This entry found no independent benchmark or reproduction on 2026-12-28.</li>
+<li>It is Linux or WSL2 only and depends on NVIDIA CUDA, specific PyTorch wheels and optional native helpers. Older drivers, unusual filesystems and missing kernel headers need the documented fallbacks.</li>
+<li>Streaming from NVMe makes disk speed central to throughput. A fast GPU with a slow disk or insufficient RAM may not see the claimed gains.</li>
+<li>It is a trainer, not a serving stack; the companion RuskInfer and <code>llama.cpp</code> are separate steps, and production monitoring, checkpoint management and multi-node scheduling are not included.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use Ruskin to train adapters when VRAM is the binding constraint, then evaluate the exported adapter in <code>llama.cpp</code> on the same held-out task before deploying.</li>
+<li>Keep base GGUF files on local NVMe and data on fast storage; verify the plan with <code>ruskin doctor</code> and <code>ruskin bench</code> after any hardware or driver change.</li>
+<li>Combine it with Weights &amp; Biases through its optional extra for experiment tracking, and with a separate evaluation harness to check that a lower memory footprint has not degraded the task.</li>
+<li>Choose Unsloth or Axolotl when the model fits in VRAM and you want a mature ecosystem; choose MLX-LM for Apple silicon.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/williamkgmartin/ruskin" rel="noopener noreferrer nofollow" target="_blank">Ruskin repository</a></li>
+<li><a href="https://github.com/williamkgmartin/ruskin#quickstart" rel="noopener noreferrer nofollow" target="_blank">Ruskin README and commands</a></li>
+<li><a href="https://colab.research.google.com/github/williamkgmartin/ruskin/blob/main/notebooks/colab_t4_train.ipynb" rel="noopener noreferrer nofollow" target="_blank">Free T4 Colab notebook</a></li>
+<li><a href="https://news.ycombinator.com/item?id=51023925" rel="noopener noreferrer nofollow" target="_blank">Show HN discussion</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The Show HN post on 2026-12-23 had 4 points and one comment. Independent HN Showcase coverage highlighted the tiered expert streaming and the export of GGUF LoRA adapters, while flagging that headline benchmarks such as 121 tokens per second on 8 GB are unverified in the README and that model names are hard to confirm. The repository had 18 stars on 2026-12-28. No independent reproduction was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

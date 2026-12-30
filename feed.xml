@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI Arsenal</title>
+    <link>https://knarayanareddy.github.io/AI-Arsenal</link>
+    <description>Curated AI tools, projects, papers and architectures — new entries, digests and weekly trends.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 29 Dec 2026 02:35:43 GMT</lastBuildDate>
+    <atom:link href="https://knarayanareddy.github.io/AI-Arsenal/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>AI Arsenal Digest — 2026-12</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/digests/2026-12/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/digests/2026-12/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>2026-12 digest: 944 new entries (281 papers, 222 projects, 207 tools, 190 tips, 18 architectures, 14 guides, 12 people), trending leader 9router, enrichment 2121 done / 361 queued. Catalogue total 2482 entries.</description>
+    </item>
+    <item>
+      <title>Agent Execution Isolation: In-Process Tools vs Per-Task Container vs Disposable VM or External KVM Machine</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-execution-isolation/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-execution-isolation/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-harness-evaluation/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-harness-evaluation/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Memory Deletion: Append-Only Log vs Dependency-Scoped Store vs Source Rebuild</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-memory-deletion-policy/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-memory-deletion-policy/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Performance Investment: Bigger Base Model vs Harness Engineering vs Domain Post-Training</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-performance-investment/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-performance-investment/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Refusal: Prompt Rules vs Calibrated Refusal Training vs Policy-Lease Abstention</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-refusal-calibration/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-refusal-calibration/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Skill Storage: Prompt Libraries vs Scoped Procedural Memory vs Weight Distillation</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-skill-storage/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-skill-storage/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent State Handoff: Raw Transcript Replay vs Compact Summary vs Compiled Task State</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-state-handoff/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-state-handoff/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Where to Enforce Agent Tool Permissions: Prompt Rules vs Runtime Control vs Time-Bounded Leases</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-tool-authorization/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-tool-authorization/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Speculative Decoding Strategy: Separate Draft Model vs Looped-Model Block Speculation vs Quantized MoE Self-Speculation</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-speculative-decoding-strategy/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-speculative-decoding-strategy/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Computer-Use Agents: API and CLI Tools vs GUI Control vs External KVM vs Full-Duplex Policy</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/computer-use-control-interface/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/computer-use-control-interface/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Memory Indexing: Raw Event Search vs Compiled Wiki vs Dual-Index Graph Triplets vs Executable Procedures</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/graph-memory-indexing/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/graph-memory-indexing/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>KV Cache Precision: Uniform Low-Bit vs Functional-Feedback Mixed Precision vs Critical-Layer Protection</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/architectures/kv-cache-precision/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/architectures/kv-cache-precision/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description></description>
+    </item>
+    <item>
+      <title>AI Arsenal Digest — 2026-07</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/digests/2026-07/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/digests/2026-07/</guid>
+      <pubDate>Tue, 07 Jul 2026 00:00:00 GMT</pubDate>
+      <description>July 2026 digest: 15 new benchmark entries across all 7 categories, a formal Trending vertical (5 commits), and a rounded-out Skills curriculum with 4 learning paths and 8 guides.</description>
+    </item>
+    <item>
+      <title>This Week in AI Arsenal</title>
+      <link>https://knarayanareddy.github.io/AI-Arsenal/trending/this-week/</link>
+      <guid isPermaLink="true">https://knarayanareddy.github.io/AI-Arsenal/trending/this-week/</guid>
+      <pubDate>Mon, 06 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Weekly trending snapshot from the catalogue.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Checkpoint Study, Beyond the Reward: How RLVR Drives Extreme Ratings and Longer Reasoning in Olmo 3 · AI Arsenal</title>
+    <meta name="description" content="A checkpoint study of Olmo 3 7B Think finds RLVR pushes rating answers to scale endpoints and lengthens open-ended reasoning, even when average scores barely move." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/chadha-2026-rlvr-extreme-ratings-olmo3/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A Checkpoint Study, Beyond the Reward: How RLVR Drives Extreme Ratings and Longer Reasoning in Olmo 3 · AI Arsenal">
+    <meta property="og:description" content="A checkpoint study of Olmo 3 7B Think finds RLVR pushes rating answers to scale endpoints and lengthens open-ended reasoning, even when average scores barely move.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/chadha-2026-rlvr-extreme-ratings-olmo3/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="A Checkpoint Study, Beyond the Reward: How RLVR Drives Extreme Ratings and Longer Reasoning in Olmo 3 · AI Arsenal">
+    <meta name="twitter:description" content="A checkpoint study of Olmo 3 7B Think finds RLVR pushes rating answers to scale endpoints and lengthens open-ended reasoning, even when average scores barely move.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"A Checkpoint Study, Beyond the Reward: How RLVR Drives Extreme Ratings and Longer Reasoning in Olmo 3 · AI Arsenal","description":"A checkpoint study of Olmo 3 7B Think finds RLVR pushes rating answers to scale endpoints and lengthens open-ended reasoning, even when average scores barely move.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/chadha-2026-rlvr-extreme-ratings-olmo3/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>A Checkpoint Study, Beyond the Reward: How RLVR Drives Extreme Ratings and Longer Reasoning in Olmo 3</h1><p class="ssg-lede">A checkpoint study of Olmo 3 7B Think finds RLVR pushes rating answers to scale endpoints and lengthens open-ended reasoning, even when average scores barely move.</p><div class="ssg-body"><h2>Overview</h2>
+<p>Reinforcement learning with verifiable rewards is usually judged on math and coding accuracy, while its effect on open-ended prompts is less clear. This checkpoint study compares Olmo 3 7B Think after a mixed RL stage, using verifiable rewards plus an LM-judge reward, against its DPO parent. It asks whether safety and personality scales measure a shift in self-concept or a change in response style, and whether RLVR changes how long the model reasons when there is no fixed answer.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It shows why average Likert scores can hide a large change in how a model uses rating endpoints.</li>
+<li>It separates response-style extremity from reasoning length using prefix swaps and a backtracking-direction ablation.</li>
+<li>It is a useful evaluation checklist for teams that ship RLVR-trained models into open-ended chat or self-report workloads.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The study analyzes 48 self-report items with 1-to-5 rating scales and replicates on IPIP-NEO-120. RLVR selects the scale endpoints nearly twice as often as DPO, 40% versus 22%, while mean scores move only -0.14. The shift appears on third-person items and grows late in RL training, which the author argues indicates a rating response style rather than a change in self-concept. RLVR also reasons 600 to 800 tokens longer on questions without fixed answers; prefix swaps show the continuing model, not the preceding text, sets this length. Ablating a backtracking direction cuts about two-thirds of the reasoning without removing the extremity shift. At full budget, RLVR gains strongly on instruction following but little on maths, whereas Olmo 3 7B Instruct gains more capability with neither side effect.</p>
+<h2>Key Results</h2>
+<p>RLVR endpoints rise from 22% under DPO to 40% under RLVR, a +0.18 change with interval [+0.13, +0.23] (2026). Mean rating changes only -0.14. The pattern replicates on IPIP-NEO-120 and on third-person rating items (+0.16), and grows late in RL. On questions without fixed answers, RLVR reasons 600 to 800 tokens longer. Instruction-following gains at full budget are +11 and +16 points, with little math gain; the abstract compares these effects with the Instruct model.</p>
+<h2>Methodology</h2>
+<p>The author compares checkpoints of Olmo 3 7B Think after RLVR with its DPO parent on 48 self-report items and IPIP-NEO-120, including third-person phrasing. Prefix swaps test whether the generated text or the continuing model determines answer length. Extremity is tracked across reasoning steps, and an ablation removes a backtracking direction to test whether shorter reasoning erases the shift. Instruction-following and math evaluations compare the RLVR choice with the Instruct variant at full thinking budget.</p>
+<h2>Practical Applicability</h2>
+<p>If you deploy an RLVR-trained reasoning model for open-ended questions, track rating-endpoint usage, response length, and instruction-following separately from average scores. Do not read a Likert average as direct evidence about personality or self-concept; inspect the distribution and test third-person phrasing. The backtracking ablation is a useful diagnostic, but it should not be turned into a production intervention without validating quality and safety on your own tasks.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The study covers one 7B model family and one author, so its effect sizes may not transfer to other architectures, RL recipes, or scale. Self-report items are a narrow and stylised behavioral probe, and 1-to-5 ratings can be sensitive to prompt wording. The abstract does not report sample sizes for the replication sets, judge reliability, or full evaluation details, and the LM-judge reward is not decomposed. No code was linked and no independent reproduction was identified as of 2026-12-28; treat the causal ablations as single-study evidence rather than settled mechanism.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-28 and the arXiv page did not list code. Repeating the study requires access to the relevant Olmo 3 checkpoints, the self-report and IPIP-NEO-120 protocols, and a reimplementation of the prefix-swap and backtracking ablations.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper adds an evaluation caution to the RLVR entries in the Arsenal. It connects alignment evaluation work with reasoning-training research by showing that verifiable-reward training can alter open-ended response style and length.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.33300" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.33300" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

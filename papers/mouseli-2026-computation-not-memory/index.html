@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Computation, Not Memory: Chain-of-Thought and State Tracking in LLM Agents · AI Arsenal</title>
+    <meta name="description" content="In a lock-toggling file task, current per-step reasoning prevented most rule violations; retaining earlier reasoning helped less and failed when a later event made the earlier note wrong, so agents sh" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/mouseli-2026-computation-not-memory/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Computation, Not Memory: Chain-of-Thought and State Tracking in LLM Agents · AI Arsenal">
+    <meta property="og:description" content="In a lock-toggling file task, current per-step reasoning prevented most rule violations; retaining earlier reasoning helped less and failed when a later event made the earlier note wrong, so agents sh">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/mouseli-2026-computation-not-memory/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Computation, Not Memory: Chain-of-Thought and State Tracking in LLM Agents · AI Arsenal">
+    <meta name="twitter:description" content="In a lock-toggling file task, current per-step reasoning prevented most rule violations; retaining earlier reasoning helped less and failed when a later event made the earlier note wrong, so agents sh">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Computation, Not Memory: Chain-of-Thought and State Tracking in LLM Agents · AI Arsenal","description":"In a lock-toggling file task, current per-step reasoning prevented most rule violations; retaining earlier reasoning helped less and failed when a later event made the earlier note wrong, so agents sh","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/mouseli-2026-computation-not-memory/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Computation, Not Memory: Chain-of-Thought and State Tracking in LLM Agents</h1><p class="ssg-lede">In a lock-toggling file task, current per-step reasoning prevented most rule violations; retaining earlier reasoning helped less and failed when a later event made the earlier note wrong, so agents sh</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper asks a narrow but important question about agent memory: when reasoning helps an agent follow rules under a changing state, is the benefit from computing reasoning at the moment of action or from keeping earlier reasoning in the prompt? The testbed is a file-system task where background events toggle file locks without announcing the new value, so the agent must reconstruct the current lock state from history before moving files. Across Qwen3-8B and Qwen3.5-9B runs, the authors compare current reasoning, retained prior reasoning, both, and neither.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It challenges a common assumption behind long-context agent memory: storing prior rationales is not the same as maintaining state, because a note can become wrong after a later event.</li>
+<li>The counterfactual variants are unusually mechanical, including stale notes, filler text, reasoning from another history, and a correct state table, which makes the failure conditions concrete.</li>
+<li>It directly informs designs for agents that act on mutable external state, such as infrastructure, file systems, and workflow tools.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The contribution is a separation of two roles that are often conflated in chain-of-thought and memory work. Reasoning written before an action is computation that can update the agent's action in response to the latest event; reasoning retained from earlier turns is memory that can inform later actions only if it remains valid. Using file-lock toggles, the paper shows that most of the reduction in lock-violating commands comes from reasoning produced at the moment of action. Retaining earlier reasoning helps an agent that does not reason at each step and helps in longer episodes, but a retained note becomes hazardous when a later event invalidates it and the agent has no current reasoning to overwrite it.</p>
+<h2>Key Results</h2>
+<ul>
+<li>With Qwen3-8B and Qwen3.5-9B, most of the reduction in lock-violating commands came from reasoning generated at the moment of action, rather than from retaining earlier reasoning in the prompt (2026).</li>
+<li>Retaining earlier reasoning added little when the agent also reasoned at each step, but it helped an agent that did not reason and helped in longer episodes (2026).</li>
+<li>When a later event made a retained note wrong, an agent without current reasoning responded little, while an agent that reasoned at that step made its action follow the event (2026).</li>
+<li>Filler text, reasoning written for another history, and an accurate table of the state did not reproduce the rule-following benefit; giving the agent reasoning from a history that differed in one lock value made it act on that reasoning even against its own history, including after that value had been toggled for Qwen3-8B.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The environment consists of files whose lock states change when background events announce that a lock has been toggled, without giving the new value. To move files safely, the agent must reconstruct the current lock state from the event history. The authors vary what appears in the prompt: reasoning generated before the current action, earlier reasoning retained in context, or both, alongside controls such as filler text, reasoning from a different history, and an explicit state table. The v2 record adds longer episodes, retention without current reasoning, tests of retained notes and current reasoning after a state change, counterfactual pairs with a toggled lock, and readouts on outdated values. Comparing action errors and state readouts across these variants isolates whether current computation or stored text controls behavior.</p>
+<h2>Practical Applicability</h2>
+<p>If your agent acts on mutable resources such as files, tickets, or cloud permissions, this paper means you should not rely on a stored reasoning note as the source of truth after a state-changing event. Recompute or verify the current state at the turn where the action occurs, and treat earlier rationales as untrusted context that may be stale. For incidents, log current reasoning separately from retained memory so a reviewer can tell whether a bad action came from an outdated note or from a wrong computation on current input.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The testbed is a small synthetic file-system task with two Qwen model checkpoints, not production agents or a broad benchmark suite; behavior may differ with tool-use fine-tuning, larger models, or natural-language events that are more ambiguous than explicit lock toggles. The paper measures rule-following and state readouts in a controlled setting, so it does not establish how much current reasoning costs at scale or how long an episode can grow before recomputation becomes too expensive. The authors note that the state answer and the action depend on different parts of the prompt for Qwen3-8B, which complicates using a simple state readout as a proxy for safe action. No independent reproduction was identified as of 2026-12-26; the record is a preprint with a v2 revision.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction or third-party evaluation was identified as of 2026-12-26. This is a recent preprint; OpenAlex lists 2 citing works as of 2026-12-26, but no independent reproduction was verified. The paper should be read alongside the adaptive-reasoning entries in this catalog, which focus on when to generate reasoning for cost reasons, while this work focuses on why current reasoning changes action under state updates.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry belongs in <code>agents-and-reasoning</code> with the current-vs-retained reasoning cluster, including <code>cheng-2026-race-adaptive-reasoning</code>, <code>yang-2026-ares-adaptive-reasoning</code>, and <code>jung-2026-alar-latent-agentic-reasoning</code>. It also connects to memory-focused entries in <code>retrieval-and-memory</code> and to tips about not trusting stale agent notes. No official code was verified, so <code>implemented_in</code> is empty.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2610.25760" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2610.25760" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record, v2 comment, and abstract checked 2026-12-26</li>
+<li><a href="https://openalex.org/W7223018586" rel="noopener noreferrer nofollow" target="_blank">OpenAlex record</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

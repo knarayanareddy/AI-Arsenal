@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>traceroot · AI Arsenal</title>
+    <meta name="description" content="Open-source AI agent improvement platform that traces runs, groups LLM-judge findings into signals and verifies fixes with evals" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/traceroot/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="traceroot · AI Arsenal">
+    <meta property="og:description" content="Open-source AI agent improvement platform that traces runs, groups LLM-judge findings into signals and verifies fixes with evals">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/traceroot/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="traceroot · AI Arsenal">
+    <meta name="twitter:description" content="Open-source AI agent improvement platform that traces runs, groups LLM-judge findings into signals and verifies fixes with evals">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"traceroot · AI Arsenal","description":"Open-source AI agent improvement platform that traces runs, groups LLM-judge findings into signals and verifies fixes with evals","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/traceroot/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>traceroot</h1><p class="ssg-lede">Open-source AI agent improvement platform that traces runs, groups LLM-judge findings into signals and verifies fixes with evals</p><div class="ssg-body"><h2>Overview</h2>
+<p>traceroot is an open-source platform for finding and fixing production agent failures. Its Python and TypeScript SDKs record model calls, tool calls, token cost and latency as OpenTelemetry spans. LLM-judge detectors then flag traces that failed, Loops review recent traces on a schedule for recurring problems without a predefined rule, and findings for the same problem are grouped into Signals. A built-in agent can read the trace and repository to propose a root cause, while offline evaluation runs compare a fix against a baseline before release. The cloud service and the Docker Compose or Helm self-host path share the same trace, detect, signal and verify workflow.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most LLM tracing tools stop at storing spans. traceroot connects detection to repair: a detector finding becomes a signal with affected traces, the agent can inspect repository code, and an evaluation run checks whether the change helped. That is a different job from a general-purpose observability backend. The open-source core and bring-your-own-key model also matter for teams that cannot send every trace through a vendor-hosted judge. The tradeoff is a larger surface than tracing alone: detectors, Loops, root-cause runs and evaluations all consume model calls and need calibration before their output is trusted.</p>
+<h2>Key Features</h2>
+<ul>
+<li>OpenTelemetry-based tracing for LLM calls, tool calls and agent steps through Python and TypeScript SDKs, with OTLP ingestion and automatic provider and framework instrumentation.</li>
+<li>Detectors that judge a sample of production traces with an LLM and flag failed runs, including a 200 OK response that is substantively wrong.</li>
+<li>Loops that review recent traces on a schedule and surface recurring problems no detector covers.</li>
+<li>Signals that group related findings, with counts over time and example traces, plus root-cause analysis that can read the connected repository.</li>
+<li>Versioned datasets and evaluation runs for comparing an agent change with a baseline.</li>
+<li>CLI and hosted MCP server access so coding agents can read traces, findings, datasets and read-only SQL while working on a fix.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The SDKs create OpenTelemetry spans and send them to traceroot over OTLP. A trace contains each model call, tool call and agent step as child spans, with token counts and latency attached. Detectors select matching traces, sample them and send each sampled trace to a judge model; the returned finding records which rule failed. A Loop runs on a schedule with a lookback window and writes signals for patterns it finds in the sampled traces. Signals aggregate findings and expose a root-cause action that can combine trace evidence with repository context. Evaluations move in the other direction: a dataset holds versioned test cases, an evaluation run executes the agent or judge against that dataset, and the platform stores scores for run-to-run comparison. Cloud and self-hosted deployments use the same core, with project and workspace access controlled through API keys and roles.</p>
+<h2>Getting Started</h2>
+<p>The documented setup path lets a coding agent install the SDK and wait for a first trace:</p>
+<pre><code class="language-bash">npx -y traceroot-cli@latest setup
+# Then inspect a signal from the CLI once a detector has run:
+traceroot signals get &lt;signal-id&gt;
+</code></pre>
+<p>Sign in at <code>app.traceroot.ai</code> for the cloud plan, or follow the self-hosting guide for Docker Compose or Helm. Add a detector after traces arrive, let it run on a sample, then open the Signals page and start a root-cause analysis on a finding. Evaluation runs belong on a small versioned dataset first; do not treat a judge score as a release gate until the detector and dataset have been reviewed against known cases.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Production regression triage</strong>: an agent starts producing plausible but wrong answers. A detector flags the failing traces, a Signal groups them by failure pattern, and root-cause analysis points to the tool call or prompt path that changed.</li>
+<li><strong>Fix verification</strong>: after a coding agent edits the prompt, tool adapter or retrieval step, an evaluation run compares the new version with a baseline on the same dataset before deployment.</li>
+<li><strong>OpenTelemetry consolidation</strong>: a team already exporting model and tool spans wants judge-based detection, trace grouping and evaluation on top of OTLP data instead of a separate instrumentation format.</li>
+<li><strong>Bring-your-own-key governance</strong>: a team keeps model keys with its own provider or points detectors and root-cause analysis at an approved model while using traceroot for trace storage and workflow.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The trace-to-signal-to-fix path is specific: detectors and Loops create findings, Signals group them, and the built-in agent can investigate with repository context rather than leaving an engineer to search spans by hand.</li>
+<li>The core platform is Apache-2.0 and can run in Docker Compose or Helm, while the cloud plans support bring-your-own-key judges on every tier.</li>
+<li>OpenTelemetry and OTLP are first-class inputs, so existing Python or TypeScript instrumentation can be reused instead of adopting another proprietary span format.</li>
+<li>The CLI and hosted MCP server give coding agents structured access to traces, datasets and read-only SQL; that makes the observability data usable inside the same repair loop.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The open-source boundary is split: the core platform is Apache-2.0, but enterprise directories for Signals, billing and the built-in agent use a separate enterprise licence. Teams that need those pieces under a single permissive licence must check the self-host terms first.</li>
+<li>Detectors, Loops, root-cause runs and chat runs call LLM judges. Those model calls add cost and can be wrong; a false finding or a missed failure is a calibration problem, not a storage problem. Start with sampled traces and compare judge output with human review.</li>
+<li>Self-hosting is real operational work: Docker Compose or Helm, database and object storage, and upgrades are yours to run. The cloud free plan is finite (50k events over the workspace lifetime), and paid tiers meter events, chat runs and root-cause runs.</li>
+<li>Trace payloads include prompts, tool outputs and retrieved content. Credential redaction at ingest helps, but it is not a substitute for deciding what may leave your network. The 15-day free retention and event-count overages also require planning for production volume.</li>
+<li>The product is young and competes with more established observability platforms. This entry is based on official docs, pricing and changelog material fetched on 2026-12-28; no independent benchmark or hands-on run was available.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><strong>Instrumentation</strong>: keep existing OpenTelemetry instrumentation and export spans over OTLP, or let the Python/TypeScript SDK auto-instrument supported providers and agent frameworks. An agent whose trace has 21 spans counts as 21 events, so sampling and retention policy should be set before a busy test.</li>
+<li><strong>Coding-agent loop</strong>: expose traceroot over its hosted MCP endpoint or CLI, let a coding agent read a Signal and its traces, and require an evaluation run against a versioned dataset before accepting the patch.</li>
+<li><strong>Self-host or cloud</strong>: use the cloud plan for a small pilot, then move to Docker Compose or Helm if trace data must stay in-network or enterprise features are needed. Confirm the enterprise licence boundary before designing around Signals or the built-in agent.</li>
+<li><strong>Adjacent tools</strong>: compare with LangSmith for LangChain-centred tracing and evals, LangWatch for an open-source evaluation and guardrail stack, and AgentOps for session replay and framework integrations. traceroot's differentiator is the combined detector, signal and repository-aware repair workflow rather than broader APM coverage.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://traceroot.ai/" rel="noopener noreferrer nofollow" target="_blank">Official site</a></li>
+<li><a href="https://traceroot.ai/docs/getting-started/introduction" rel="noopener noreferrer nofollow" target="_blank">Documentation and introduction</a></li>
+<li><a href="https://traceroot.ai/docs/getting-started/pricing-and-limits" rel="noopener noreferrer nofollow" target="_blank">Pricing and limits</a></li>
+<li><a href="https://traceroot.ai/changelog" rel="noopener noreferrer nofollow" target="_blank">Changelog</a></li>
+<li><a href="https://github.com/traceroot-ai/traceroot" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://traceroot.ai/docs/developer/self-hosting.md" rel="noopener noreferrer nofollow" target="_blank">Self-hosting guide</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>traceroot's public changelog lists multiple releases inside the 2026-12-08 to 2026-12-28 window, including read-only API keys, trace-label export, credential redaction and root-cause analysis for Loop Signals on 2026-12-18, and comparison of evaluation runs on 2026-12-25. The GitHub repository had 1,743 stars and a last push on 2026-12-28 (ungh.cc metadata). These are source and release-activity signals; no independent benchmark or user report was found, and the entry was not hands-on tested.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

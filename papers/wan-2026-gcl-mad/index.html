@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GCL-MAD: Graph-Guided Conflict Localization for LLM Multi-Agent Debate · AI Arsenal</title>
+    <meta name="description" content="GCL-MAD replaces full-trajectory multi-agent debate with an epistemic conflict graph over structured claims, so agents verify only conflict-linked components; it reports gains on six reasoning benchma" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/wan-2026-gcl-mad/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="GCL-MAD: Graph-Guided Conflict Localization for LLM Multi-Agent Debate · AI Arsenal">
+    <meta property="og:description" content="GCL-MAD replaces full-trajectory multi-agent debate with an epistemic conflict graph over structured claims, so agents verify only conflict-linked components; it reports gains on six reasoning benchma">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/wan-2026-gcl-mad/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="GCL-MAD: Graph-Guided Conflict Localization for LLM Multi-Agent Debate · AI Arsenal">
+    <meta name="twitter:description" content="GCL-MAD replaces full-trajectory multi-agent debate with an epistemic conflict graph over structured claims, so agents verify only conflict-linked components; it reports gains on six reasoning benchma">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"GCL-MAD: Graph-Guided Conflict Localization for LLM Multi-Agent Debate · AI Arsenal","description":"GCL-MAD replaces full-trajectory multi-agent debate with an epistemic conflict graph over structured claims, so agents verify only conflict-linked components; it reports gains on six reasoning benchma","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/wan-2026-gcl-mad/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>GCL-MAD: Graph-Guided Conflict Localization for LLM Multi-Agent Debate</h1><p class="ssg-lede">GCL-MAD replaces full-trajectory multi-agent debate with an epistemic conflict graph over structured claims, so agents verify only conflict-linked components; it reports gains on six reasoning benchma</p><div class="ssg-body"><h2>Overview</h2>
+<p>GCL-MAD is a multi-agent debate framework for reasoning tasks. The authors argue that standard debate can reward fluent or confident arguments and makes it hard to tell which intermediate step caused a wrong answer. Instead of exchanging whole reasoning trajectories, GCL-MAD breaks agent outputs into structured epistemic components, builds a graph of conflicts among them, and targets verification at conflict-linked regions. The paper evaluates the method on six reasoning benchmarks with two backbone models.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It addresses a concrete weakness of debate-based agents: full reasoning traces are hard to audit and can obscure the specific step that is wrong.</li>
+<li>The method changes the unit of debate from a narrative trajectory to typed claims and conflict edges with rationales, which is a useful design pattern for multi-agent verification.</li>
+<li>It reports results across six reasoning benchmarks and two backbone models, so the claim is framed as a general reasoning improvement rather than a single-task demo.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes a structured representation and a localization procedure for multi-agent debate. Agents with complementary roles produce structured fields such as an answer, assumptions, skeptical points, and boundary conditions. Each populated field becomes an epistemic component node. A graph-construction agent then links nodes through an Epistemic Conflict Graph, attaching a rationale to each conflict edge. With that graph, GCL-MAD identifies conflict-related edges and their components and performs targeted verification only in those regions. The key shift is from re-verifying whole trajectories to reasoning about where the agents actually disagree and why.</p>
+<h2>Key Results</h2>
+<p>Across six reasoning benchmarks and two backbone models, the authors report that GCL-MAD consistently improves reasoning performance and supports more reliable answer correction through localized verification. The abstract does not give benchmark names, numeric scores, or the size of the improvement over the debate baselines, so the effect size cannot be checked from the arXiv record alone. It does state that verification is restricted to conflict-related regions rather than full trajectories, which is the mechanism offered for the gain. The work is a 25-page preprint with no code link on its abs page.</p>
+<h2>Methodology</h2>
+<p>Outputs from role-specialized agents are divided into structured fields, with each populated field represented as a node. A graph-construction agent proposes relationships among nodes and labels conflict edges with explicit rationales. GCL-MAD then locates conflict-related edges and their associated components, and directs verification to those localized regions instead of asking agents to re-check every reasoning step. Evaluation spans six reasoning benchmarks and two backbone models. The abstract leaves the role prompts, graph-construction model, verification procedure, and token budget unspecified; those details are required to reproduce the method.</p>
+<h2>Practical Applicability</h2>
+<p>If you already run multi-agent debate or critique pipelines, this paper suggests making disagreement explicit: require agents to state answers, assumptions, skeptical points, and boundary conditions as separate fields, then verify only the claims that conflict. That can cut the amount of text a verifier must inspect compared with replaying full traces. It is not a drop-in prompt, because it adds a graph-construction agent and structured parsing. Prototype it on a task set where you can attribute wrong answers to specific claims, and measure both accuracy and the extra model calls introduced by conflict localization.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports no numeric scores, benchmark names, or baseline details, so the consistency claim cannot be quantified from the record. Graph construction introduces another model call whose errors can create false conflicts or miss real ones, and the paper does not report how sensitive results are to node extraction or edge rationales. Six reasoning benchmarks and two backbones may not cover long-horizon tool use, coding, or open-ended research. A 25-page preprint without a linked repository is harder to reproduce, and no independent evaluation was identified. The method still relies on LLM judges for verification, so the same model biases that affect debate can affect conflict resolution. No independent reproduction was identified as of 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The GCL-MAD debate prompts, conflict-graph builder, and evaluation code are absent from the paper page. No independent reproduction of its six-benchmark results was identified as of 2026-12-28.</p>
+<h2>Relation to the Arsenal</h2>
+<p>GCL-MAD sits with multi-agent reasoning and debate work in agents-and-reasoning. It shares the goal of making agent disagreement useful rather than noisy, and it complements The Harness and MAC-Nav by focusing on the structure of inter-agent messages rather than on action execution or navigation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.41017" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.41017" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-28</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

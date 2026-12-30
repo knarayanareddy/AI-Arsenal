@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG-Anything · AI Arsenal</title>
+    <meta name="description" content="All-in-one multimodal RAG framework built on LightRAG for parsing and querying text, images, tables and equations" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/rag-anything/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RAG-Anything · AI Arsenal">
+    <meta property="og:description" content="All-in-one multimodal RAG framework built on LightRAG for parsing and querying text, images, tables and equations">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/rag-anything/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RAG-Anything · AI Arsenal">
+    <meta name="twitter:description" content="All-in-one multimodal RAG framework built on LightRAG for parsing and querying text, images, tables and equations">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RAG-Anything · AI Arsenal","description":"All-in-one multimodal RAG framework built on LightRAG for parsing and querying text, images, tables and equations","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/rag-anything/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RAG-Anything</h1><p class="ssg-lede">All-in-one multimodal RAG framework built on LightRAG for parsing and querying text, images, tables and equations</p><div class="ssg-body"><h2>Overview</h2>
+<p>RAG-Anything is an all-in-one multimodal document RAG framework built on LightRAG. It processes documents that mix text, images, tables, equations, charts and multimedia through a single ingestion and query interface. Its technical report is arXiv 2510.12323, and its README documents dedicated multimodal processors, a multimodal knowledge graph, parsing options and hybrid retrieval.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Real technical documents rarely contain only prose. Most RAG pipelines bolt a parser and a vision model onto a text-only retriever, losing the relationship between a sentence and the chart it references. RAG-Anything makes multimodal processing and cross-modal relationships part of the retrieval model. Because it builds on LightRAG, it also gives a concrete example of how a graph-based RAG backend can be extended rather than replaced.</p>
+<h2>Architecture</h2>
+<p>The README describes three layers. A multi-modal content understanding pipeline automatically categorizes and routes content types through concurrent textual and multimodal channels, extracting document hierarchy and inter-element relationships during transformation. A multimodal analysis engine applies modality-aware processors for images, tables, equations and heterogeneous content. A multimodal knowledge graph performs entity extraction and cross-modal relationship discovery.</p>
+<p>On top of those layers sits a hybrid retrieval and query path with VLM-enhanced query mode, a context configuration module and support for documents, images, Office files and other formats. Operators can choose a MinerU-based parsing workflow or inject already parsed content lists from an external parser, and adaptive processing modes let the pipeline skip parsing when preprocessed content exists. The package is Python, installs from the repository or PyPI per the README, and exposes a Python API, CLI and an OpenAI-compatible server surface according to its documentation. LightRAG is the required graph and retrieval backend, so indexing and storage behavior inherit LightRAG's design.</p>
+<h2>Ecosystem Position</h2>
+<p>RAG-Anything competes with RAGFlow, ColPali-based visual retrieval and other multimodal RAG systems, while directly extending LightRAG. Compared with LightRAG, it adds multimodal parsing, VLM queries and modality-aware knowledge-graph extraction but keeps the same graph storage model. Compared with ColPali, which retrieves page images through vision-language embeddings, RAG-Anything parses and structures text, tables and figures into a knowledge graph. Compared with RAGFlow, it is a framework that developers compose in Python rather than a full document-AI platform with a UI. It is not a standalone vector database or an OCR service, although it can use MinerU for parsing.</p>
+<h2>Getting Started</h2>
+<p>The README's quick-start path installs the package and its dependencies, configures model and embedding providers, and initializes LightRAG storage. Follow the docs directory for parsing, VLM-enhanced queries, context-aware processing and direct content-list insertion. Start with a small mixed document to verify that tables and images are extracted, linked and retrieved before indexing a large corpus.</p>
+<pre><code class="language-bash"># Clone and install per README; then follow docs/ for parser and query setup.
+git clone https://github.com/HKUDS/RAG-Anything.git
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Technical documentation search</strong>: query manuals and papers where diagrams, tables and equations carry meaning alongside the prose.</li>
+<li><strong>Financial and research reports</strong>: connect narrative sections to tables and charts and retrieve both through one knowledge graph.</li>
+<li><strong>Multimodal RAG research</strong>: compare MinerU parsing against pre-parsed content injection and VLM query modes on the same corpus.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Treats text, images, tables and equations as one multimodal ingestion and retrieval problem.</li>
+<li>Builds cross-modal relationships into the knowledge graph instead of returning isolated image or text chunks.</li>
+<li>Supports both MinerU parsing and externally pre-parsed content, which helps when a team already has a parser.</li>
+<li>Maintained by an active research group and backed by a technical report.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Vision-model calls and multimodal parsing increase indexing cost and latency compared with text-only RAG.</li>
+<li>The framework inherits LightRAG's graph storage and indexing tradeoffs; large corpora need storage and performance planning.</li>
+<li>Parsing quality depends heavily on the chosen parser and document layout; complex scans, handwriting or unusual tables can still fail.</li>
+<li>It is a developer framework without a polished admin UI or vendor SLA, and APIs evolve quickly.</li>
+<li>The technical report is project-authored; no independent benchmark verification was performed for this entry.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>RAG-Anything belongs in data-and-retrieval beside LightRAG, RAGFlow and ColPali. It is the multimodal extension to choose when a LightRAG-style knowledge graph is already in the design. Pair it with document parsing projects such as Docling or Marker when evaluating extraction quality, and with evaluation entries when comparing multimodal retrieval against text-only baselines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2510.12323" rel="noopener noreferrer nofollow" target="_blank">Paper: RAG-Anything</a></li>
+<li><a href="https://github.com/HKUDS/RAG-Anything/tree/main/docs" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/HKUDS/RAG-Anything" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

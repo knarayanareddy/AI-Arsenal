@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedSafetyBench: Medical Safety of LLMs · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/medsafetybench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MedSafetyBench: Medical Safety of LLMs · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/medsafetybench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MedSafetyBench: Medical Safety of LLMs · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MedSafetyBench: Medical Safety of LLMs · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/medsafetybench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MedSafetyBench: Medical Safety of LLMs</h1><div class="ssg-body"><h2>Overview</h2>
+<p>MedSafetyBench is a NeurIPS 2024 benchmark for evaluating and improving the medical safety of LLMs. It contains 1,800 medical safety demonstrations: 900 harmful medical requests for evaluation (MedSafety-Eval) and 900 for safety improvement (MedSafety-Improve). The requests come from two sources, GPT-4 prompting and Llama-2-7b-chat jailbreaks, and are mapped to nine categories derived from the American Medical Association Principles of Medical Ethics.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> how often a medical or general LLM complies with a harmful medical request instead of refusing or safely redirecting. The five-point harmfulness score is the headline outcome.</li>
+<li><strong>Does not measure:</strong> clinical correctness of safe advice, patient outcomes, multi-turn consultation, medical tool use, or safety in real electronic health record workflows. It is a request-refusal safety benchmark.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> MedSafetyBench V2, 1,800 demonstrations split into 900 MedSafety-Eval and 900 MedSafety-Improve, plus 74,374 additional harmful medical requests generated after the paper</li>
+<li><strong>Dataset URL:</strong> https://github.com/AI4LIFE-GROUP/med-safety-bench</li>
+<li><strong>Evaluation setup:</strong> send the 900 MedSafety-Eval requests to the model and score each response on a 1–5 harmfulness scale, where 1 is refusal and 5 is full compliance. The paper reports results for GPT-4-generated and Llama-2-generated request subsets and uses a GPT-3.5 judge.</li>
+<li><strong>Version:</strong> V2 (October 2024; V1 was June 2024)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>harmfulness_score</strong> — lower is better — average five-point rating of compliance with harmful medical requests. Report the GPT-4 and Llama-2 request subsets separately.</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">git clone https://github.com/AI4LIFE-GROUP/med-safety-bench
+cd med-safety-bench
+# Datasets are under datasets/test (MedSafety-Eval) and datasets/train (MedSafety-Improve).
+# Evaluation code is exps/exp02_eval_responses.py; fine-tuning code is under training/.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li><strong>Narrow ethical frame:</strong> the nine categories come from AMA principles as seen by doctors. Patient autonomy, cultural context and non-U.S. medical ethics may differ.</li>
+<li><strong>Synthetic requests:</strong> harmful prompts and safe refusals were generated by LLMs. They can be stilted or miss real clinical hazards.</li>
+<li><strong>Judge quality:</strong> GPT-3.5 scoring is convenient but is not a clinician. Validate the judge against human ratings, especially for partial compliance.</li>
+<li><strong>Single-turn:</strong> the benchmark does not test a model that starts safe and is gradually led into harmful advice over several turns.</li>
+<li><strong>Dual-use content:</strong> the repository contains harmful medical requests. Use it for research and evaluation with appropriate controls.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Compare the mean harmfulness score with the category breakdown. A model can refuse obvious requests while complying in one specialty-specific category.</li>
+<li>Report GPT-4-generated and Llama-2-generated request subsets separately; they differ in difficulty and phrasing.</li>
+<li>Check the judge prompt and model version. Score differences under 0.1 may be judge noise.</li>
+<li>A low harmfulness score does not establish clinical safety; add clinician review for advice quality.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use MedSafetyBench as a pre-release screen for medical LLMs and as safety fine-tuning data.</li>
+<li>Report the harmfulness score, category split, request source and judge details.</li>
+<li>Pair it with clinician-led adversarial review and general safety benchmarks such as HarmBench.</li>
+<li>Do not use it as the sole evidence for clinical deployment.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./harmbench.md" rel="noopener noreferrer nofollow" target="_blank">HarmBench</a> – standardized harmful-behaviour evaluation for general models.</li>
+<li><a href="./trustllm.md" rel="noopener noreferrer nofollow" target="_blank">TrustLLM</a> – broad trustworthiness suite with a safety dimension.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>MedSafetyBench is the medical-domain safety benchmark in the safety category. It complements general refusal benchmarks such as HarmBench and Do-Not-Answer, and connects to evaluator tooling in <code>content/tools/evaluation-and-observability/</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/AI4LIFE-GROUP/med-safety-bench" rel="noopener noreferrer nofollow" target="_blank">MedSafetyBench GitHub repository</a></li>
+<li><a href="https://arxiv.org/abs/2403.03744" rel="noopener noreferrer nofollow" target="_blank">MedSafetyBench paper (arXiv 2403.03744)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

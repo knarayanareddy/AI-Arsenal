@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ferro Labs Model Catalog · AI Arsenal</title>
+    <meta name="description" content="Open-source, auditable catalog of LLM pricing, capabilities, lifecycle and provider metadata for gateways, cost tracking and governance" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/ferro-model-catalog/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Ferro Labs Model Catalog · AI Arsenal">
+    <meta property="og:description" content="Open-source, auditable catalog of LLM pricing, capabilities, lifecycle and provider metadata for gateways, cost tracking and governance">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/ferro-model-catalog/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Ferro Labs Model Catalog · AI Arsenal">
+    <meta name="twitter:description" content="Open-source, auditable catalog of LLM pricing, capabilities, lifecycle and provider metadata for gateways, cost tracking and governance">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Ferro Labs Model Catalog · AI Arsenal","description":"Open-source, auditable catalog of LLM pricing, capabilities, lifecycle and provider metadata for gateways, cost tracking and governance","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/ferro-model-catalog/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Ferro Labs Model Catalog</h1><p class="ssg-lede">Open-source, auditable catalog of LLM pricing, capabilities, lifecycle and provider metadata for gateways, cost tracking and governance</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> Ferro Labs Model Catalog is an Apache-2.0 dataset and Go build pipeline that turns one YAML file per model into JSON artifacts with pricing, capabilities and lifecycle metadata. It is for gateways and cost tools that need auditable model records, not a hosted gateway itself.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>The Ferro Labs Model Catalog is an open-source database of AI model records maintained by Ferro Labs AI. Each model has a YAML file under a provider folder; a Go pipeline validates those files and compiles them into a catalog JSON artifact and per-provider JSON files. The catalog feeds the Ferro Labs AI Gateway and is also published as a hosted browser at ferrolabs.ai/models.</p>
+<p>The project was created on 2026-04-28 and published its weekly CalVer release v2026.12.21 on 2026-12-22. That release reports 3,018 models across 83 providers. The hosted browser showed 2,973 models on 2026-12-28, while the README top line said 2,551, so users should treat counts as moving snapshots rather than a fixed inventory. The repository had 4 stars and had been pushed on 2026-12-28.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Model routing, cost tracking and model-selection tools all need the same facts: which models exist, what they cost, what modes and capabilities they support, and whether they are in preview, generally available or deprecated. Maintaining that data separately in every gateway is expensive and drifts quickly. A schema-validated, versioned catalog with a public release artifact is a practical alternative.</p>
+<p>What makes this entry interesting is the audit trail. Every record has a source URL and an update date, pricing fields are explicit about null versus zero, and the build pipeline runs validation and build checks before a release. The catalog also includes provider-specific wrappers for gateways such as OpenRouter, Bedrock, Azure and Vertex, which is useful when one model ID appears under several providers.</p>
+<h2>Key Features</h2>
+<ul>
+<li>One YAML source file per model, grouped by provider, with schema validation and git history.</li>
+<li>Go build pipeline that emits <code>dist/catalog.json</code>, per-provider JSON and a manifest.</li>
+<li>Pricing fields for input, output, cache read/write, reasoning, image, audio, embedding, fine-tuning and other modes.</li>
+<li>Capability flags such as vision, function calling, parallel tool calls, JSON mode, response schema, prompt caching, reasoning, streaming and fine-tuning.</li>
+<li>Lifecycle status values for preview, GA, deprecated, sunset and legacy, plus tier and successor metadata.</li>
+<li>Provider wrapper records for gateways and clouds, including OpenRouter, Bedrock, Azure, Vertex AI and others.</li>
+<li>Weekly CalVer releases with a hosted searchable browser and a machine-readable latest release artifact.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The architecture has three layers. The source of truth is YAML files at <code>providers/&lt;provider&gt;/models/&lt;model-id&gt;.yaml</code>, edited by contributors and checked by a validation workflow. A Go build pipeline compiles those files into JSON distributions: one combined catalog, one file per provider and a manifest. A weekly scraper pulls from external oracles such as the OpenRouter API and models.dev, then opens pull requests so humans review changes before they merge.</p>
+<p>Each model record captures pricing, capabilities, lifecycle, mode, context window, maximum output tokens, source URL and last update date. <code>mode</code> is defined as the provider's invocation contract, not a capability label, which prevents a model's feature list from being confused with how it is called. Pricing is expressed in US dollars per one million tokens; a null rate means the field does not apply to that mode, while zero means free. The hosted browser and the JSON release artifact are two views of the same data, and the CI workflows run validation and build checks on every pull request.</p>
+<h2>Getting Started</h2>
+<p>Consumers can fetch the latest catalog JSON directly from the release and inspect a model record:</p>
+<pre><code class="language-bash">curl -sL https://github.com/ferro-labs/model-catalog/releases/latest/download/catalog.json | \
+  python3 -c "import json,sys; m=json.load(sys.stdin)['openai/gpt-4o']; print(m['pricing']['input_per_m_tokens'], m['pricing']['output_per_m_tokens'], m['context_window'])"
+</code></pre>
+<p>To contribute or self-host, clone the repository, edit the relevant YAML model file under <code>providers/</code>, and run the validation and build workflows. Readers can also browse the same records at ferrolabs.ai/models. Pin a specific CalVer tag for production use rather than pulling <code>latest</code> on every request, so a catalog refresh does not change prices or capabilities without a reviewed change in your own system.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Gateway cost calculation</strong>: load the catalog into an OpenAI-compatible proxy to compute per-request cost and route by price, context window or capabilities.</li>
+<li><strong>Model selection UI</strong>: show models and prices across 80-plus providers without maintaining a separate database.</li>
+<li><strong>Governance and deprecation tracking</strong>: flag models in preview, legacy, deprecated or sunset status and map successor IDs before a provider removes an endpoint.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Open YAML source and git history make pricing and capability changes reviewable.</li>
+<li>The Go pipeline produces machine-readable artifacts for gateways, billing systems and coding agents.</li>
+<li>Explicit null-versus-zero pricing semantics avoid treating missing rates as free.</li>
+<li>Provider wrapper records handle models offered through multiple gateways and clouds.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The project is small: 4 stars and a single maintainer/org repository on 2026-12-28. It does not offer a support SLA or guaranteed coverage for new models on launch day.</li>
+<li>Catalog accuracy depends on upstream provider APIs and weekly scraping. Prices and lifecycle states can lag a provider's live console, and the release, README and hosted site already showed different model counts on the same day.</li>
+<li>It is a catalog, not a gateway or model-serving runtime. Teams that need routing, budgets and fallbacks must use the separate Ferro AI Gateway or another gateway and load this data into it.</li>
+<li>The data adopts the upstream provider's terms and source URLs. Review licensing and attribution requirements before redistributing a derived catalog commercially.</li>
+<li>No independent audit of the catalog's price accuracy was found on 2026-12-28.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Pin a release artifact for production cost calculations and run a scheduled diff against the next weekly release so changes are reviewed before rollout.</li>
+<li>Pair the catalog with OpenRouter, LiteLLM or a self-hosted gateway to turn model metadata into routing and budget decisions.</li>
+<li>Use the lifecycle and successor fields in a deprecation job that opens issues or alerts when a model your service depends on moves to legacy or sunset.</li>
+<li>For a simpler registry, compare with Hugging Face Hub for model weights and cards; the Ferro catalog covers provider pricing and capabilities rather than hosting model files.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.ferrolabs.ai/models" rel="noopener noreferrer nofollow" target="_blank">Ferro Labs Model Catalog browser</a></li>
+<li><a href="https://github.com/ferro-labs/model-catalog" rel="noopener noreferrer nofollow" target="_blank">Ferro Labs Model Catalog repository</a></li>
+<li><a href="https://github.com/ferro-labs/model-catalog/releases/latest" rel="noopener noreferrer nofollow" target="_blank">Latest release</a></li>
+<li><a href="https://github.com/ferro-labs/model-catalog/blob/main/docs/architecture.md" rel="noopener noreferrer nofollow" target="_blank">Catalog architecture</a></li>
+<li><a href="https://docs.ferrolabs.ai/guides/cost-tracking" rel="noopener noreferrer nofollow" target="_blank">Ferro AI Gateway cost-tracking docs</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The v2026.12.21 release was published on 2026-12-22 and summarized 3,018 models and 83 providers. The repository had 4 stars on 2026-12-28. No independent review or benchmark was found; the documentation and release notes are the primary evidence for its data model and workflow.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

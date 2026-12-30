@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Evaluation Discrepancies and How to Prevent Them · AI Arsenal</title>
+    <meta name="description" content="An audit of 46,559 evaluation records finds scoring mode and harness are usually undocumented, scores disagree across sources, and prompt format alone explains 27% of GSM8K score variance; the authors" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/psychias-2026-eval-discrepancies/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LLM Evaluation Discrepancies and How to Prevent Them · AI Arsenal">
+    <meta property="og:description" content="An audit of 46,559 evaluation records finds scoring mode and harness are usually undocumented, scores disagree across sources, and prompt format alone explains 27% of GSM8K score variance; the authors">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/psychias-2026-eval-discrepancies/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LLM Evaluation Discrepancies and How to Prevent Them · AI Arsenal">
+    <meta name="twitter:description" content="An audit of 46,559 evaluation records finds scoring mode and harness are usually undocumented, scores disagree across sources, and prompt format alone explains 27% of GSM8K score variance; the authors">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LLM Evaluation Discrepancies and How to Prevent Them · AI Arsenal","description":"An audit of 46,559 evaluation records finds scoring mode and harness are usually undocumented, scores disagree across sources, and prompt format alone explains 27% of GSM8K score variance; the authors","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/psychias-2026-eval-discrepancies/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LLM Evaluation Discrepancies and How to Prevent Them</h1><p class="ssg-lede">An audit of 46,559 evaluation records finds scoring mode and harness are usually undocumented, scores disagree across sources, and prompt format alone explains 27% of GSM8K score variance; the authors</p><div class="ssg-body"><h2>Overview</h2>
+<p>A benchmark score is only comparable to another score when both were produced with a similar procedure. This paper audits 46,559 public LLM evaluation records and asks whether that procedure can be recovered from the record. It finds that key fields such as scoring mode and evaluation harness are usually missing, that the same benchmark name can cover incompatible protocols and that some reports reuse scores in ways that look like independent measurements. The authors respond with EvalSpec, a minimum reporting specification.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It gives a quantitative picture of a broad evaluation-data problem: 46,559 records, 12 sources, 7,398 models and 1,954 benchmarks, with procedural fields missing across the corpus.</li>
+<li>It shows how much a protocol choice can change a score. On GSM8K, prompt format alone explained 27% of score variance, while sampling temperature accounted for less than 1%.</li>
+<li>EvalSpec is a concrete checklist that benchmark authors and model-card writers can adopt immediately, and a companion repository is available.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper's first contribution is a harmonized audit of public evaluation records across 12 sources. The authors check which procedural fields survive in those records and show that the most consequential fields, including scoring mode and harness, are rarely captured; none of the ten leaderboard interfaces they examined identifies the evaluation harness. They then use controlled experiments and recovered documentation to show that differences in prompt format, scoring mode and protocol can produce large score gaps under the same benchmark name. The second contribution is EvalSpec, a minimum reporting specification that lists the fields needed to interpret and compare a result. The specification is a reporting convention rather than a new metric or harness, which makes its adoption independent of any evaluation framework.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The audit harmonizes 46,559 records from 12 public sources, covering 7,398 models and 1,954 benchmarks.</li>
+<li>No source records scoring mode as a field, and none of the ten leaderboard interfaces identifies the evaluation harness. Only 0.69% of model-benchmark pairs are reported by more than one source, and most of those disagree, sometimes by more than 30 percentage points.</li>
+<li>In one recovered case, a leaderboard ranks fixed answer choices while a model report scores answers generated with step-by-step reasoning; both are reproducible, but they do not measure the same thing.</li>
+<li>Controlled experiments on GSM8K found that prompt format alone explained 27% of score variance, while sampling temperature accounted for less than 1%. A prompt-format mismatch lowered one model's GSM8K score by 56 percentage points because the output no longer matched the answer parser.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors collect evaluation records from public leaderboards, model reports and evaluation repositories, then map them into a common schema and count which procedural fields are present. They recover missing protocols from external documentation where possible, and they compare repeated reports of the same model-benchmark pair. Controlled experiments vary prompt format and sampling temperature on GSM8K to measure how much each choice changes the score. From the gaps found in the audit, they derive EvalSpec, a set of required fields for reporting an evaluation result. The released repository at <a href="https://github.com/psychias/EvalSpec" rel="noopener noreferrer nofollow" target="_blank">psychias/EvalSpec</a> packages the specification and associated data.</p>
+<h2>Practical Applicability</h2>
+<p>If you publish or cite a benchmark score, include the EvalSpec fields: model identity, benchmark version, prompt format, scoring mode, evaluation harness, sampling settings and the source of the number. Do not compare two scores that share only a benchmark name if one uses fixed answer choices and the other uses chain-of-thought generation. When you rerun a result, record the full procedure so that another team can reproduce and compare it, and treat reused scores as secondary reports rather than independent measurements. For model selection, ask for harness-level variance before attributing small score differences to model capability.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The audit covers public records and therefore misses private evaluations, and the fields it can analyse are limited to what those sources publish. Recovering protocols from leaderboard documentation or paper methods sections is manual work and does not scale to the full corpus. EvalSpec is a reporting proposal, not an enforced schema, so its effect depends on adoption by benchmark maintainers and model-card authors. The corpus also reflects the sources available when it was collected, so newer leaderboards and private results are not represented, and the manual recovery of missing protocols has no reported inter-rater reliability. The HTML version checked on 2026-12-26 had an empty Limitations heading, so the critical points here are reviewer analysis rather than author-stated limits. No independent reproduction was identified on 2026-12-26; the linked EvalSpec repository returned HTTP 200.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The EvalSpec repository is at <a href="https://github.com/psychias/EvalSpec" rel="noopener noreferrer nofollow" target="_blank">psychias/EvalSpec</a> and returned HTTP 200 on 2026-12-26. No independent reproduction or follow-up publication was identified on that date. The paper is an arXiv preprint submitted 2026-12-07.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper is a broad reporting-audit counterpart to <code>bhat-2026-tool-calling-validity-audit</code>, which audits evaluator validity in four tool-calling benchmark families. It relates to HELM, MTEB and Chatbot Arena because those are exactly the kinds of leaderboards and benchmark reports whose protocols it seeks to make comparable. It also supports <code>rizzuto-2026-judge-assurance</code> by showing why score provenance and judge configuration need to be reported, and it is relevant to any benchmark entry in the Arsenal that lists a leaderboard score.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.11906" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.11906" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/psychias/EvalSpec" rel="noopener noreferrer nofollow" target="_blank">Official Code and Specification</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

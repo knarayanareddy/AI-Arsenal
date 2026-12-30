@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI21 Platform · AI Arsenal</title>
+    <meta name="description" content="Post-training platform where AI21 researchers and customer engineers build evals, tune weights and harness, then hand off the recipe" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/ai21-platform/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AI21 Platform · AI Arsenal">
+    <meta property="og:description" content="Post-training platform where AI21 researchers and customer engineers build evals, tune weights and harness, then hand off the recipe">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/ai21-platform/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AI21 Platform · AI Arsenal">
+    <meta name="twitter:description" content="Post-training platform where AI21 researchers and customer engineers build evals, tune weights and harness, then hand off the recipe">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI21 Platform · AI Arsenal","description":"Post-training platform where AI21 researchers and customer engineers build evals, tune weights and harness, then hand off the recipe","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/ai21-platform/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AI21 Platform</h1><p class="ssg-lede">Post-training platform where AI21 researchers and customer engineers build evals, tune weights and harness, then hand off the recipe</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> AI21 Platform is a sales-led post-training service where AI21 researchers and your engineers build evaluations, tune the model and agent harness together, and hand over the full recipe. It is a fit for enterprise teams buying expertise, not a self-serve fine-tuning endpoint.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>AI21 opened its post-training platform to customer engineering teams on 2026-12-16. The platform is the stack AI21's Forward-Deployed Researchers use to build specialized models for customers, and it lets customer engineers work in the same workspace with shared visibility into evaluations, training runs and decisions. The handoff is a production bundle: final model weights, an optimized harness config, the evaluation suite and results, and the training recipe.</p>
+<p>The offer is aimed at organizations that need domain-specific models and have experts who can define quality, but do not want to assemble evaluation, post-training and harness-tuning work from scratch. Access starts by booking time with an AI21 training expert; the announcement lists no self-serve plan or price.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most fine-tuning entries in this folder expose an API or a training framework. AI21 Platform is a different buying model: a managed, researcher-led engagement that treats evaluations and agent-harness tuning as part of post-training rather than as separate projects. That makes it a useful comparison point for enterprise teams weighing build versus buy.</p>
+<p>Its evaluation-first sequence is the specific detail worth studying. Training starts only after the customer team signs off on an evaluation suite built from its own tasks and data, and LLM judges must clear a quality threshold against domain-expert labels before their scores count. The platform then reports pass@k, failure reasons and per-checkpoint regressions. This is a stronger commitment to pre-training acceptance than a generic fine-tuning API that accepts a JSONL file and returns a checkpoint.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Evaluation suite built from the customer's tasks and data, with deterministic code evaluators and LLM judges checked against expert labels.</li>
+<li>Training methods selected by AI21 researchers: continued pretraining, supervised fine-tuning, DPO, and reinforcement learning with GRPO or OPD.</li>
+<li>Joint harness and weight tuning, with the optimized harness configuration included in the handoff.</li>
+<li>Versioned registries for datasets, evaluations, harness configurations, checkpoints and training runs.</li>
+<li>Live training curves, checkpoint scores, pass@k, failure reasons and regression reporting.</li>
+<li>Spend, GPU hours and run counts tracked per training round, plus reward-hacking checks when training reward rises while real quality falls.</li>
+<li>Production traffic turned into new evaluation tasks after launch, with platform agents proposing later training rounds for approval.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The workflow is evaluation-gated from the start. AI21 and the customer agree on quality, cost and speed targets, then build a suite that combines deterministic checks for things such as syntax or required schemas with LLM judges for judgment calls. Expert labels calibrate those judges before training begins. Each training run logs its curves and scores every checkpoint against that same suite, so a regression is visible without waiting for a release.</p>
+<p>The platform keeps research assets versioned in registries. A training round can draw on datasets, a chosen harness configuration and one or more methods, and each run reports what produced its result. The harness is tuned alongside the weights because the pairing changes quality and serving cost; the final bundle lets the customer serve the model with AI21 or in their own environment. After launch, production requests become candidate evaluation tasks, and agents can propose the next round for human approval.</p>
+<h2>Getting Started</h2>
+<p>There is no public self-serve console for the post-training platform. The announced entry point is a conversation with an AI21 training expert through the contact-sales page. Before that call, assemble a representative task sample, the experts who can label pass/fail cases, and the quality, latency and cost thresholds that define success for the first model.</p>
+<p>The API documentation at docs.ai21.com covers the general AI21 platform and model access, including REST and Python SDK paths, but it is not a substitute for the post-training engagement. Ask for a written scope covering data handling, deployment location, the handoff bundle, and how production traffic is used after launch.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Enterprise specialization with expert-defined quality</strong>: a team has domain experts and a task where generic models miss terminology or policy, and wants an evaluation suite plus a tuned model built around those experts' labels.</li>
+<li><strong>Agent harness and model tuning together</strong>: an organization runs a production agent and wants the harness configuration and model weights optimized as one system rather than tuning prompts and fine-tuning separately.</li>
+<li><strong>Regulated handoff</strong>: a customer needs the final weights, evaluation suite, recipe and harness config to remain in its control so it can run later training rounds or deploy in its own environment.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Evaluation quality is a first-class gate: judges are calibrated against expert labels and training waits for customer sign-off.</li>
+<li>The handoff includes the recipe and harness configuration, not just an opaque endpoint, which reduces lock-in after the first model ships.</li>
+<li>Per-round visibility into spend, GPU hours and runs makes the engagement easier to govern than a fixed-price training project with status calls.</li>
+<li>Versioned registries and production-traffic feedback support a repeated training loop after the first delivery.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Access is sales-led and AI21 publishes no price for the platform, so budgeting requires a commercial conversation and the cost cannot be compared directly with self-serve APIs.</li>
+<li>The platform is hosted by AI21; customer teams cannot take the training platform itself and run it on their own infrastructure, even though the delivered model can be deployed elsewhere.</li>
+<li>AI21's claims about frontier-level outcomes and delivery in weeks are vendor statements from named customer projects; this entry found no independent benchmark comparing the platform with other post-training services.</li>
+<li>A team that lacks expert reviewers, representative task data or a clear quality threshold will not get the main benefit, because the process depends on those inputs before training can start.</li>
+<li>The engagement pairs customers with AI21 researchers, which is valuable for a first model but may be more process than a team with mature ML engineers wants for routine fine-tuning.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use AI21 Platform for a strategic first specialized model where the evaluation suite and handoff artifacts matter; keep later iterations in your own repositories if you want portability.</li>
+<li>Pair the platform with your existing observability stack by exporting evaluation results and production traces; AI21's post-launch loop turns new traffic into candidate eval tasks, which you should review before they become acceptance criteria.</li>
+<li>Compare the proposal with managed alternatives such as Tinker for token-billed LoRA experiments, Prime Intellect for an integrated RL and deployment platform, or Together AI for self-serve fine-tuning and serving. Those alternatives trade researcher involvement for self-service access and published rates.</li>
+<li>Require the contract to state data-retention, model-license, deployment and exit terms before feeding proprietary production traffic into the platform.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.ai21.com/blog/ai21-post-training-platform" rel="noopener noreferrer nofollow" target="_blank">AI21 Platform announcement</a></li>
+<li><a href="https://docs.ai21.com/docs/overview" rel="noopener noreferrer nofollow" target="_blank">AI21 documentation overview</a></li>
+<li><a href="https://docs.ai21.com/docs/usage-cost" rel="noopener noreferrer nofollow" target="_blank">AI21 pricing and usage documentation</a></li>
+<li><a href="https://www.ai21.com/contact-sales/" rel="noopener noreferrer nofollow" target="_blank">Contact AI21 sales</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>AI21 published the platform announcement on 2026-12-16, and independent trade coverage on the same day repeated the core offer: expert-gated evaluation, model and harness tuning together, and a handoff bundle, with access through sales and no published price. AI21's own post names Alice, Deel, Gong and NVIDIA as prior customer projects. No independent benchmark or third-party hands-on review of the platform was found on 2026-12-28, so the performance and delivery claims remain vendor-reported.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

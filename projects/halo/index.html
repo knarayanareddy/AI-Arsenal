@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halo · AI Arsenal</title>
+    <meta name="description" content="White Circle's training framework for LLMs and multimodal models with SFT, preference optimization, distillation, and async GRPO at multi-node scale" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/halo/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Halo · AI Arsenal">
+    <meta property="og:description" content="White Circle's training framework for LLMs and multimodal models with SFT, preference optimization, distillation, and async GRPO at multi-node scale">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/halo/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Halo · AI Arsenal">
+    <meta name="twitter:description" content="White Circle's training framework for LLMs and multimodal models with SFT, preference optimization, distillation, and async GRPO at multi-node scale">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Halo · AI Arsenal","description":"White Circle's training framework for LLMs and multimodal models with SFT, preference optimization, distillation, and async GRPO at multi-node scale","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/halo/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Halo</h1><p class="ssg-lede">White Circle's training framework for LLMs and multimodal models with SFT, preference optimization, distillation, and async GRPO at multi-node scale</p><div class="ssg-body"><h2>Overview</h2>
+<p>Halo is White Circle's open-source framework for training large language and multimodal models. Its releases 1.3.1 on 2026-12-09 and 1.3.2 on 2026-12-27 added new model families, LoRA under tensor parallelism, Daytona sandboxes for environment RL, and audio-row SFT for Gemma 4. The framework covers pre-training, SFT, preference optimisation, distillation, reward and classification models, embeddings, and asynchronous multi-turn reinforcement learning. It trains Hugging Face models directly and leaves checkpoints in standard SafeTensors format that still load with <code>from_pretrained</code>.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Teams that want distributed training and environment-based RL often face a choice between a separate distributed model implementation and a collection of single-purpose trainers. Halo adds parallelism to the model a team already loads from Hugging Face: expert parallelism wraps MoE blocks, context parallelism wraps attention, and tensor and expert-tensor parallelism shard weights in place. That design keeps the training and rollout stack close to standard Transformers while adding FSDP2, DeepEP, fused kernels, and async RL. The 2026-12-27 release is a relevant recent event because it extends the same stack to audio SFT and LoRA under tensor parallelism, showing active development inside the catalog window.</p>
+<h2>Architecture</h2>
+<p>Halo uses PyTorch FSDP2, DTensor, and DeviceMesh as distributed primitives, with DeepEP for expert-parallel all-to-all communication and FlashAttention, Liger, and grouped GEMM kernels for compute-heavy layers. Parallelism settings for EP, CP, TP, ETP, and PP are independent, and unsupported combinations are rejected at configuration time. Training and rollout serving run in separate processes during asynchronous RL; multi-turn environment rollouts run as Ray actors against vLLM or SGLang servers, and the trainer pushes updated weights over native NCCL. Halo ships architecture-specific Docker images for Blackwell and Hopper with pinned release tags and a <code>whitehalo</code> Python launcher that checks the host, pulls the matching image, and launches a YAML training job. Release 1.3.1 moved the trainer to Transformers 5.26.0 and added Qwen4-35B-A3B, Muse Glimmer, and Muse Spark support; 1.3.2 adds Gemma 4 12B audio training, LoRA under tensor parallelism, cached teachers, and calibrated nvfp4 input scales.</p>
+<h2>Ecosystem Position</h2>
+<p>Halo overlaps with <a href="./verl.md" rel="noopener noreferrer nofollow" target="_blank">verl</a> and <a href="./openrlhf.md" rel="noopener noreferrer nofollow" target="_blank">OpenRLHF</a> on RL post-training, with <a href="./torchtitan.md" rel="noopener noreferrer nofollow" target="_blank">TorchTitan</a> on PyTorch-native large-scale training, and with <a href="./hiyouga-llamafactory.md" rel="noopener noreferrer nofollow" target="_blank">LLaMA-Factory</a> on supervised fine-tuning. Its boundary is implementation strategy: unlike verl-style stacks that orchestrate multiple engines, Halo keeps training in plain Hugging Face Transformers and adds distributed wrappers around the existing model; unlike a single-GPU fine-tuning UI, it targets multi-node MoE and multimodal runs. It is complementary to inference servers such as vLLM and SGLang, which Halo uses for async rollouts rather than replacing.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install whitehalo
+whitehalo doctor    # checks Docker or Podman, NVIDIA driver, GPU architecture, and disk
+whitehalo setup     # pulls and retags the Blackwell or Hopper image
+
+# Launch a provided SFT example
+whitehalo launch sft examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml
+</code></pre>
+<p>For image-based workflows, pull <code>public.ecr.aws/whitecircle/halo:blackwell</code> or <code>public.ecr.aws/whitecircle/halo:hopper</code> and pin the versioned tag such as <code>:blackwell-1.3.2</code>. Halo publishes no <code>latest</code> tag because images are architecture-specific.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Multi-node MoE post-training</strong>: run SFT, preference optimisation, or GRPO on Qwen, DeepSeek, GLM, or Muse MoE families with a single parallelism configuration.</li>
+<li><strong>Environment-based agent RL</strong>: serve rollouts through vLLM or SGLang, execute tasks in Daytona sandboxes, and push updated weights back to rollout workers.</li>
+<li><strong>Multimodal and audio SFT</strong>: train vision-language or audio-capable models using the same checkpoint and launch workflow as text-only runs.</li>
+<li><strong>Hugging Face-native prototyping before scale-out</strong>: start from a standard <code>from_pretrained</code> model and move to multi-node execution without converting weights to a proprietary format.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Keeps standard Hugging Face checkpoints and trainer patterns rather than maintaining a second distributed model implementation.</li>
+<li>Covers pre-training, SFT, preference optimisation, distillation, and async RL in one codebase with shared parallelism and checkpointing.</li>
+<li>Provides architecture-specific PyTorch, FlashAttention, and DeepEP images plus a host launcher that checks the environment before launch.</li>
+<li>Active release cadence in the window, with 1.3.1 and 1.3.2 adding several model families and training features.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The license is Apache-2.0 with supplemental terms: Training as a Service above a USD 20 million revenue threshold needs a separate commercial agreement, and large-revenue deployers must include attribution on model cards.</li>
+<li>Docker images are architecture-specific and have no <code>latest</code> tag; using <code>main</code> requires building an image from the checkout, and unsupported GPU families need custom work.</li>
+<li>Multi-node training requires tuned parallelism, pinned image tags, and substantial GPU memory; the published benchmark rows are self-reported on 8× B300 and were not reproduced here.</li>
+<li>The framework is younger than the largest training ecosystems, and its API or configuration may change between releases; teams should pin versions and validate checkpoint loading before long runs.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Halo is a training-and-alignment phase entry beside <a href="./verl.md" rel="noopener noreferrer nofollow" target="_blank">verl</a>, <a href="./openrlhf.md" rel="noopener noreferrer nofollow" target="_blank">OpenRLHF</a>, <a href="./torchtitan.md" rel="noopener noreferrer nofollow" target="_blank">TorchTitan</a>, and <a href="./hiyouga-llamafactory.md" rel="noopener noreferrer nofollow" target="_blank">LLaMA-Factory</a>. Read it when the requirement is Hugging Face-native training with distributed MoE and async environment RL; use <a href="./openrlhf.md" rel="noopener noreferrer nofollow" target="_blank">OpenRLHF</a> or <a href="./verl.md" rel="noopener noreferrer nofollow" target="_blank">verl</a> when comparing alternative RL post-training stacks, and check the Halo License before designing a hosted training service.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/whitecircle/halo" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://whitecircle.com/halo/docs" rel="noopener noreferrer nofollow" target="_blank">Halo documentation</a></li>
+<li><a href="https://github.com/whitecircle/halo/releases/tag/v1.3.2" rel="noopener noreferrer nofollow" target="_blank">Halo 1.3.2 release</a></li>
+<li><a href="https://pypi.org/project/whitehalo/" rel="noopener noreferrer nofollow" target="_blank">PyPI launcher (whitehalo)</a></li>
+<li><a href="https://github.com/whitecircle/halo/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">Halo License</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer — draft; source documents fetched 2026-12-28.</em></p>
+</div></article></div>
+  </body>
+</html>

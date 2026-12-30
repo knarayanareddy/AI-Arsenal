@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Client Protocol (ACP) · AI Arsenal</title>
+    <meta name="description" content="Open JSON-RPC protocol with Rust schema and runtime crates that connects code editors to coding agents" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/agent-client-protocol/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent Client Protocol (ACP) · AI Arsenal">
+    <meta property="og:description" content="Open JSON-RPC protocol with Rust schema and runtime crates that connects code editors to coding agents">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/agent-client-protocol/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent Client Protocol (ACP) · AI Arsenal">
+    <meta name="twitter:description" content="Open JSON-RPC protocol with Rust schema and runtime crates that connects code editors to coding agents">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Client Protocol (ACP) · AI Arsenal","description":"Open JSON-RPC protocol with Rust schema and runtime crates that connects code editors to coding agents","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/agent-client-protocol/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent Client Protocol (ACP)</h1><p class="ssg-lede">Open JSON-RPC protocol with Rust schema and runtime crates that connects code editors to coding agents</p><div class="ssg-body"><h2>Overview</h2>
+<p>The Agent Client Protocol (ACP) standardises the conversation between a code editor and an AI coding agent. The project publishes a Rust schema crate for wire types, a higher-level Rust client/agent runtime crate, and versioned JSON Schema artifacts. It targets editors that want to host several coding agents behind one contract, and agent authors that want their tool to work in any ACP-capable editor.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Coding agents are increasingly separate processes invoked by editors, not libraries linked into them. Without a shared contract, every editor-agent pair needs a custom plugin. ACP gives that boundary a versioned JSON-RPC schema, which makes it comparable to MCP on the tools side and A2A on the delegation side. It is a useful reference for developers building editor extensions or selling coding agents into multiple IDE ecosystems.</p>
+<h2>Architecture</h2>
+<p>The repository's root Rust crate, <code>agent-client-protocol-schema</code>, defines the data model for ACP wire messages: requests, responses, notifications, the JSON-RPC envelope and protocol-version types. The companion <code>agent-client-protocol</code> crate provides client and agent runtime APIs for Rust integrations. Generated JSON Schema files are checked into <code>schema/v1</code> and <code>schema/v2</code> and attached to <code>schema-v*</code> releases for external SDK generators. README separates three version numbers: the Rust crate version, the JSON Schema release version and the wire protocol version. The current stable protocol version is stated as <code>1</code>, and compatibility is negotiated in the protocol version exchanged during setup.</p>
+<h2>Ecosystem Position</h2>
+<p>ACP overlaps with A2A and AG-UI only at a high level; each owns a different edge. A2A connects agents to other agents, AG-UI connects an agent to an application's user interface, and ACP connects an editor to a coding agent. MCP is complementary: an ACP agent can still call MCP servers for tools. The closest non-catalog comparison is an editor-specific plugin API, which ACP replaces with an open schema and published release artefacts. It is not a model API and does not compete with LangGraph or Google ADK as an agent building framework.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Rust runtime for an ACP client or agent
+cargo add agent-client-protocol
+# Lower-level wire types and schema helpers
+cargo add agent-client-protocol-schema
+</code></pre>
+<p>Use the documentation at agentclientprotocol.com to choose the client or agent side, and generate bindings from the versioned JSON Schema release if you are not implementing in Rust. Test the initialise/version handshake first, then add session and file-edit flows.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Multi-agent editor</strong>: let one IDE host several coding agents through a single session lifecycle and permission model instead of integrating each agent separately.</li>
+<li><strong>Coding-agent distribution</strong>: expose a terminal or hosted coding agent through an ACP server so editors can discover and run it without a proprietary extension.</li>
+<li><strong>SDK and tooling generation</strong>: consume the versioned JSON Schema artefacts to generate clients, validators or test fixtures in another language.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Rust crates provide both a low-level schema model and a higher-level client/agent runtime.</li>
+<li>Versioned JSON Schema files are attached to releases, giving SDK authors a stable generation input.</li>
+<li>The protocol keeps editor UI and agent implementation separate, so either side can be replaced independently.</li>
+<li>Wire compatibility is versioned separately from Rust API releases, which clarifies what needs to match across implementations.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The published crates are Rust-specific; other language bindings depend on separate projects or code generation from the schema.</li>
+<li>The distinction between crate version, schema release and protocol version is powerful but easy to misread during upgrades, so pin all three in integration tests.</li>
+<li>ACP covers editor-agent messages, not agent planning, model routing or durable task storage; those remain the agent's responsibility.</li>
+<li>This entry did not run an ACP client or agent, and the project and wider integration ecosystem are still maturing.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>ACP is a framework-phase peer of A2A Protocol and AG-UI in the interoperability layer. Use ACP for editor-to-coding-agent sessions, A2A for delegation across agent systems, and AG-UI for app-facing event streams. For tools, an ACP agent can combine ACP with MCP Python, TypeScript or Go SDK entries rather than replacing them.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/agentclientprotocol/agent-client-protocol" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://agentclientprotocol.com" rel="noopener noreferrer nofollow" target="_blank">Agent Client Protocol documentation</a></li>
+<li><a href="https://github.com/agentclientprotocol/agent-client-protocol/tree/main/schema" rel="noopener noreferrer nofollow" target="_blank">Versioned JSON Schema directory</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

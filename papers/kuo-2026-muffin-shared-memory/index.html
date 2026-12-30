@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muffin - A Shared Memory Buffer for Asynchronous AI Agents · AI Arsenal</title>
+    <meta name="description" content="Muffin replaces synchronous multi-agent debate with an asynchronous shared memory buffer and an orchestrator that routes only demanding queries to multiple agents, gaining 19.2 accuracy points while u" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/kuo-2026-muffin-shared-memory/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Muffin - A Shared Memory Buffer for Asynchronous AI Agents · AI Arsenal">
+    <meta property="og:description" content="Muffin replaces synchronous multi-agent debate with an asynchronous shared memory buffer and an orchestrator that routes only demanding queries to multiple agents, gaining 19.2 accuracy points while u">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/kuo-2026-muffin-shared-memory/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Muffin - A Shared Memory Buffer for Asynchronous AI Agents · AI Arsenal">
+    <meta name="twitter:description" content="Muffin replaces synchronous multi-agent debate with an asynchronous shared memory buffer and an orchestrator that routes only demanding queries to multiple agents, gaining 19.2 accuracy points while u">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Muffin - A Shared Memory Buffer for Asynchronous AI Agents · AI Arsenal","description":"Muffin replaces synchronous multi-agent debate with an asynchronous shared memory buffer and an orchestrator that routes only demanding queries to multiple agents, gaining 19.2 accuracy points while u","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/kuo-2026-muffin-shared-memory/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Muffin - A Shared Memory Buffer for Asynchronous AI Agents</h1><p class="ssg-lede">Muffin replaces synchronous multi-agent debate with an asynchronous shared memory buffer and an orchestrator that routes only demanding queries to multiple agents, gaining 19.2 accuracy points while u</p><div class="ssg-body"><h2>Overview</h2>
+<p>Muffin addresses a coordination problem in multi-agent reasoning. The paper observes that single- and multi-agent systems are often on par on target-driven tasks, and that failures frequently come from ineffective exchange of critical information rather than from a lack of agents. Its alternative to synchronous multi-agent debate is an asynchronous protocol built around a shared memory buffer: an orchestrator routes queries by reasoning demand, demanding queries go to multiple agents, and those agents exchange intermediate findings through the buffer while their private reasoning stays local. The paper reports accuracy and cost results across 20 benchmark settings.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It removes the lockstep turn-taking of debate and replaces full-trace sharing with selective intermediate findings, which is a practical design for latency and context control.</li>
+<li>The orchestrator routes only demanding queries to multi-agent execution, so simple requests do not pay multi-agent overhead.</li>
+<li>The reported comparison against multi-agent debate includes both accuracy and token cost, which is more useful than accuracy alone for serving decisions.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The core contribution is an inter-agent protocol called Muffin, short for shared Memory bUFFer INference, used inside an asynchronous agent framework. An orchestrator first evaluates a query's reasoning demands and either handles it with a single agent or delegates it to a multi-agent setting. In the multi-agent path, agents read and write intermediate findings in a shared memory buffer asynchronously, while their private chain-of-thought remains local. This differs from debate paradigms that require synchronized turns and share full traces between agents. The buffer is a coordination substrate rather than a shared scratchpad for every token: agents publish findings and consume what they need, which reduces token exchange and lets work proceed without waiting for round boundaries.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Muffin achieved the best accuracy in 17 of 20 benchmark settings in the 2026 evaluation, according to the abstract.</li>
+<li>Against multi-agent debate, the abstract reports an improvement of 19.2 accuracy points while using 77.4% fewer tokens, without requiring full-trace sharing.</li>
+<li>The abstract does not name the benchmarks, base models, or baseline configurations, and the 17-of-20 count does not state the margins or variance.</li>
+</ul>
+<h2>Methodology</h2>
+<p>Muffin has two layers. The orchestration layer routes a query based on its estimated reasoning demand: simple queries stay on a single-agent path, while demanding queries are delegated to multiple agents. The coordination layer is a shared memory buffer that supports asynchronous exchange of intermediate findings. Each agent keeps its private reasoning local and publishes selected findings to the buffer; other agents can read those findings without receiving the full reasoning trace. This is intended to avoid the synchronization cost and context bloat of full-trace debate while still letting agents correct or build on one another's partial results. The paper compares this setup with established competitors across 20 benchmark settings. The full paper is needed for routing heuristics, buffer access semantics, and how conflicting findings are resolved.</p>
+<h2>Practical Applicability</h2>
+<p>If you have a multi-agent debate prototype that is expensive because every agent reads every trace, this paper suggests a smaller coordination surface: route simple queries to one agent, and for hard queries exchange only intermediate findings through an asynchronous buffer. Keep private reasoning local unless a finding needs review, and log buffer writes with agent and timestamp so failures can be traced to stale or conflicting entries. Measure accuracy and total tokens against a single-agent baseline; the paper's claim is a better quality-cost trade-off than debate, not that multi-agent always beats a strong single agent.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract does not identify the 20 benchmark settings, base models, or routing thresholds, so the reported 19.2-point and 77.4% figures cannot be reproduced from the record alone. An orchestrator that decides which queries are demanding adds a classification step whose errors can send hard tasks to a single agent or easy tasks to an expensive multi-agent path. Shared buffers can hold stale or conflicting findings, and the abstract does not describe conflict resolution, provenance, or write permissions. Keeping private reasoning local may limit auditability when an action depends on an unpublished rationale. No code repository or independent reproduction was identified as of 2026-12-26.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction or third-party evaluation was identified as of 2026-12-26. The paper is a 2026 preprint. It is related to other collective-agent work in this catalog, such as AgentFugue and ReM-MoA, but uses an asynchronous buffer rather than a shared reasoning hub or rated trace memory.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry belongs in <code>agents-and-reasoning</code> with <code>hu-2026-agentfugue</code> and <code>ping-2026-rem-moa</code> on shared reasoning and memory in multi-agent systems. It also relates to asynchronous orchestration patterns and workflow tools in the catalog. No verified implementation is named.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2610.31355" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2610.31355" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-26</li>
+<li><a href="https://openalex.org/W7223310535" rel="noopener noreferrer nofollow" target="_blank">OpenAlex record</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

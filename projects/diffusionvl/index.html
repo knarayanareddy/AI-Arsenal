@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DiffusionVL · AI Arsenal</title>
+    <meta name="description" content="ECCV 2026 framework that translates pretrained autoregressive language and vision-language models into diffusion VLMs" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/diffusionvl/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DiffusionVL · AI Arsenal">
+    <meta property="og:description" content="ECCV 2026 framework that translates pretrained autoregressive language and vision-language models into diffusion VLMs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/diffusionvl/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DiffusionVL · AI Arsenal">
+    <meta name="twitter:description" content="ECCV 2026 framework that translates pretrained autoregressive language and vision-language models into diffusion VLMs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DiffusionVL · AI Arsenal","description":"ECCV 2026 framework that translates pretrained autoregressive language and vision-language models into diffusion VLMs","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/diffusionvl/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DiffusionVL</h1><p class="ssg-lede">ECCV 2026 framework that translates pretrained autoregressive language and vision-language models into diffusion VLMs</p><div class="ssg-body"><h2>Overview</h2>
+<p>DiffusionVL is the official implementation of a method that turns pretrained autoregressive language and vision-language models into diffusion VLMs. It introduces a diffusion fine-tuning framework plus a block-decoding strategy for arbitrary-length generation with KV-cache reuse. The repository was fully open-sourced in December 2025 and accepted at ECCV 2026.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It tests a different multimodal decoding path without requiring a diffusion VLM to be trained from scratch; the method reuses an existing autoregressive backbone.</li>
+<li>The block-decoding design addresses two weaknesses of earlier diffusion VLMs: fixed generation length and poor inference efficiency.</li>
+<li>The small training-data requirement makes the recipe feasible for academic and small-lab reproduction, not only large compute budgets.</li>
+</ul>
+<h2>Architecture</h2>
+<p>The method performs a simple paradigm shift and modality shift on a pretrained autoregressive model, then diffusion fine-tunes it into a vision-language generator. Block decoding splits output generation into blocks, enabling arbitrary-length responses and reuse of the key-value cache across blocks. The README reports that the translated models use 738K samples versus 16.5M for previous methods, less than 5% of the training data, and deliver a 2.0x inference speedup over earlier diffusion VLMs.</p>
+<h2>Ecosystem Position</h2>
+<p>DiffusionVL overlaps with Qwen3-VL, DeepSeek-VL, and LLaVA-OneVision-2 in multimodal understanding, but it competes on decoding method rather than being a new general-purpose VLM family. Compared with those autoregressive models, it explores diffusion-style parallel decoding; compared with earlier diffusion VLMs such as LLaDA-V, it starts from stronger autoregressive weights. It builds on Qwen2.5-VL, LLaDA-V, BD3LMs, and SDAR components.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">git clone https://github.com/hustvl/DiffusionVL.git
+cd DiffusionVL
+# Follow docs/INSTALLATION.md for environment, data, and model preparation.
+# Then use docs/TRAINING_EVALUATION.md and docs/INFERENCE.md.
+</code></pre>
+<p>The repository separates installation, training/evaluation, and inference into three documents, and the released translated weights are collected on Hugging Face. Use the inference document to load a translated checkpoint rather than trying to run a base autoregressive model with the script defaults.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Diffusion VLM research</strong>: extend or ablate block decoding, modality shift, and diffusion fine-tuning on public checkpoints.</li>
+<li><strong>Latency experiments</strong>: compare block-wise diffusion decoding with autoregressive decoding under matched model weights and hardware.</li>
+<li><strong>Low-data adaptation</strong>: test whether an existing autoregressive VLM can be converted with a small fine-tuning set.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Reuses pretrained autoregressive models instead of training a multimodal diffusion model from random initialization.</li>
+<li>Block decoding allows variable-length output and KV-cache reuse, which are the two prerequisites for practical diffusion VLM inference.</li>
+<li>The repository releases model weights translated from Qwen2.5-VL and from autoregressive language models, plus installation and evaluation docs.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The 2.0x speedup and training-data reduction are paper-reported claims; no independent reproduction was identified as of 2026-12-26.</li>
+<li>The code is organized as a research pipeline, so data preparation, environment setup, and evaluation need more manual work than a packaged inference server.</li>
+<li>Only the specific base models translated by the authors are released; applying the method to a different architecture requires following the training recipe rather than swapping a checkpoint.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>DiffusionVL belongs beside Qwen3-VL, DeepSeek-VL, and LLaVA-OneVision-2 in the foundation-model phase as a method-focused alternative. Use those models when you need a supported multimodal endpoint; use DiffusionVL when the research question is diffusion-style decoding or weight reuse. Its training code can feed architecture and evaluation research in the research vertical.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/hustvl/DiffusionVL" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://arxiv.org/abs/2512.15713" rel="noopener noreferrer nofollow" target="_blank">Paper on arXiv</a></li>
+<li><a href="https://huggingface.co/collections/hustvl/diffusionvl" rel="noopener noreferrer nofollow" target="_blank">Released model collection</a></li>
+<li><a href="https://github.com/hustvl/DiffusionVL/blob/main/docs/INSTALLATION.md" rel="noopener noreferrer nofollow" target="_blank">Installation guide</a></li>
+<li><a href="https://github.com/hustvl/DiffusionVL/blob/main/docs/INFERENCE.md" rel="noopener noreferrer nofollow" target="_blank">Inference guide</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed</em></p>
+</div></article></div>
+  </body>
+</html>

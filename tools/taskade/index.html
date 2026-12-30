@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taskade · AI Arsenal</title>
+    <meta name="description" content="AI app builder and automation workspace whose hosted MCP server lets assistants create apps, agents and branching workflows" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/taskade/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Taskade · AI Arsenal">
+    <meta property="og:description" content="AI app builder and automation workspace whose hosted MCP server lets assistants create apps, agents and branching workflows">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/taskade/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Taskade · AI Arsenal">
+    <meta name="twitter:description" content="AI app builder and automation workspace whose hosted MCP server lets assistants create apps, agents and branching workflows">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Taskade · AI Arsenal","description":"AI app builder and automation workspace whose hosted MCP server lets assistants create apps, agents and branching workflows","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/taskade/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Taskade</h1><p class="ssg-lede">AI app builder and automation workspace whose hosted MCP server lets assistants create apps, agents and branching workflows</p><div class="ssg-body"><h2>Overview</h2>
+<p>Taskade combines a project workspace, an AI app builder, agents and workflow automation in one hosted product. Taskade Genesis turns a prompt into a live app with projects for data, agents, automations and a generated interface; EVE is the assistant that builds those apps and workflows. A hosted MCP server lets an external AI tool inspect apps, create automations and manage versions from a chat client.</p>
+<p>The window event is version 6.329.0, published on 2026-12-08. It added branching automations from AI tools, app health checks, backup links and version restore previews through the hosted MCP surface.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Taskade is not a pure agent workflow engine. It is a collaboration workspace that has absorbed agents and generated apps, which makes it a useful example of how orchestration reaches non-engineering teams. An automation can start from a form or a webhook, branch on conditions, wait for approval, call an agent and update project data without leaving the workspace.</p>
+<p>The MCP changes are the reason to add it now: an assistant can build and repair an automation or app through a chat client, while the workspace keeps the approval and publishing controls.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Taskade Genesis apps, AI agents, automation flows and project views live in one workspace.</li>
+<li>Hosted MCP lets AI tools build automations with filters, branches, loops, waits and "Wait for approval" steps.</li>
+<li>Automation triggers include forms and webhooks; a webhook address can be shared without exposing the secret token.</li>
+<li>AI tools can list apps with live link, publish state and health, list app versions, restore a version after preview and approval, and request a short-lived backup link.</li>
+<li>Automations connect to 100+ apps; Vercel Connect and Google Antigravity can connect to a Taskade workspace.</li>
+<li>Free and paid plans meter AI work through credits; manual app visitors and non-AI automations do not consume credits.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A workspace holds projects, docs and app data. An agent has instructions, model access and tools, and an automation is a trigger plus a sequence of steps that can call agents, app connections or generated app actions. Taskade Genesis compiles the app definition into a hosted app with its own pages, data projects, agents and automations.</p>
+<p>The hosted MCP server sits in front of that workspace. When an AI tool asks to build an automation, the request is applied to an automation that is off by default until a person turns it on. Webhook creation returns the URL to the tool but keeps the secret in Taskade. Version restore and backup operations go through preview and approval steps, and a restore creates a new version so it can be undone. Credits pay for AI app builds, agent steps and AI automation steps; automation run allowances are separate from credits.</p>
+<h2>Getting Started</h2>
+<p>Create a free workspace, build one small app or project, and test one agent task before connecting external tools. To use the hosted MCP from Claude or another MCP-capable assistant, follow the hosted MCP connection guide and connect the workspace. Start with a low-risk automation that stays off, ask the assistant to add one branch or approval step, then review the generated flow and enable it manually.</p>
+<p>For teams, compare the Pro and Business plans against the number of members, automation runs and monthly AI credits you expect. The Free plan is an evaluation tier: three apps, one agent, two members and ten automation runs per month.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Internal app prototype</strong>: a team turns a prompt into an app with a data project, an agent and a workflow, then shares it with a small group.</li>
+<li><strong>Approval-gated automation</strong>: an intake form triggers an agent that prepares a response and waits for human approval before sending or publishing.</li>
+<li><strong>Assistant-driven repair</strong>: a workspace owner asks an external AI tool to check which apps are healthy and restore a previous version after reviewing the preview.</li>
+<li><strong>Cross-tool workflow</strong>: an automation connects Taskade projects with services such as Slack, Google Workspace or Vercel Connect.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The same workspace covers apps, data, agents and automations, which reduces the number of separate tools a small team needs to learn.</li>
+<li>Hosted MCP exposes practical maintenance actions such as app health checks, backup links and version restore with an approval preview.</li>
+<li>Automation branches and approval waits are created with the automation off until a person enables them, which limits accidental live changes.</li>
+<li>The Free tier is permanent and usable for a small prototype, and paid tiers publish starting prices and credit allowances.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>AI work is credit-metered, and the Free plan starts with zero AI credits; heavy app-building, agent or automation use requires a paid plan and can still need credit packs.</li>
+<li>The Free tier caps apps at three, agents at one, members at two and automation runs at ten per month, which is too small for a real team.</li>
+<li>Taskade is a broad collaborative workspace, not a focused code-first orchestration runtime; teams that need typed agents, self-hosting or repository-driven workflows will prefer a different tool in this folder.</li>
+<li>The platform is hosted and closed source, with no self-hosted deployment option on the pricing page.</li>
+<li>The 6.329.0 release note is a vendor changelog; no independent verification of the branching automation behaviour was found.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Use Taskade as the front end for form- or webhook-driven workflows that involve a small team and a few connected apps. Keep an automation off while an assistant edits it, review branches and approval steps in the editor, then enable it only after testing a sample input. Store business logic in short, single-purpose agents and flows rather than one large automation, and use the hosted MCP for maintenance actions rather than for bulk data migration.</p>
+<p>When an automation writes outside Taskade, keep credentials in Taskade's connections and use approval steps for actions that change customer records, publish apps or send messages. If cost is a concern, estimate credits per build and run before moving to a paid tier, and keep non-AI work out of AI steps.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.taskade.com/" rel="noopener noreferrer nofollow" target="_blank">Taskade</a></li>
+<li><a href="https://www.taskade.com/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://www.taskade.com/docs" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://www.taskade.com/docs/mcp/hosted-mcp" rel="noopener noreferrer nofollow" target="_blank">Hosted Taskade MCP documentation</a></li>
+<li><a href="https://www.taskade.com/changelog/v6.329.0" rel="noopener noreferrer nofollow" target="_blank">v6.329.0 changelog, 2026-12-08</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Taskade published v6.329.0 on 2026-12-08 and repeated the changes in a GitHub release note dated 2026-12-20. The entry uses the vendor's changelog, pricing page, documentation and hosted MCP guide. No independent review or hands-on test of the new branching MCP controls was found, and the vendor's badges and customer counts were not independently verified.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReMe · AI Arsenal</title>
+    <meta name="description" content="Local-first memory kit for AI agents that stores evolving knowledge as Markdown with rebuildable indexes and a proactive runtime" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/reme/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ReMe · AI Arsenal">
+    <meta property="og:description" content="Local-first memory kit for AI agents that stores evolving knowledge as Markdown with rebuildable indexes and a proactive runtime">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/reme/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ReMe · AI Arsenal">
+    <meta name="twitter:description" content="Local-first memory kit for AI agents that stores evolving knowledge as Markdown with rebuildable indexes and a proactive runtime">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ReMe · AI Arsenal","description":"Local-first memory kit for AI agents that stores evolving knowledge as Markdown with rebuildable indexes and a proactive runtime","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/reme/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ReMe</h1><p class="ssg-lede">Local-first memory kit for AI agents that stores evolving knowledge as Markdown with rebuildable indexes and a proactive runtime</p><div class="ssg-body"><h2>Overview</h2>
+<p>ReMe is a local-first, self-evolving personal knowledge base and memory kit for AI agents. It turns conversations and resources into readable Markdown with frontmatter and wikilinks; agents such as QwenPaw and DeepSeek Harness can share the same workspace to retrieve, maintain and evolve knowledge. A Proactive Runtime schedules work from events or cron expressions, delegates execution to an agent runtime such as Codex, and records results and reminders.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>ReMe combines three things that are often separate products: file-native memory, hybrid retrieval and scheduled memory maintenance. Its explicit "memory as file, file as memory" stance makes the durable state inspectable, while the proactive runtime shows how an agent can do background work on that memory. It is a useful reference for teams that want long-term agent memory without making a proprietary database the only copy.</p>
+<h2>Architecture</h2>
+<p>Durable memory is stored as Markdown with frontmatter and wikilinks. Users and agents can inspect, edit, move, sync and back up the files, while indexes and generated metadata remain rebuildable. Recall combines BM25 with optional embeddings and wikilink expansion, giving keyword, vector and entity-tag paths over the same content. The project organizes memory into daily notes and longer-term knowledge so sources remain linked while facts, preferences, procedures and relationships are refined over time.</p>
+<p>The README exposes memory through native agent integrations, <code>SKILL.md</code>, a CLI, HTTP, MCP and Python APIs. One workspace can be shared across personal assistants, coding agents and other runtimes; Hermes and OpenClaw have dedicated integration plugins. A Docker path and a local service path are documented, with a service HTTP port such as 8181 in the example. The Proactive Runtime adds event- or cron-triggered tasks, delegation to an execution runtime and write-back of results and reminders. Optional embedding components are configured separately from the base memory store.</p>
+<h2>Ecosystem Position</h2>
+<p>ReMe competes with memory projects such as OpenViking, MemOS and Hindsight. Compared with OpenViking, which stores resources and summaries in a virtual filesystem plus index, ReMe keeps ordinary Markdown as durable memory and adds wikilink structure and a scheduled runtime. Compared with MemOS, which emphasizes a self-evolving memory operating system and cross-task skill reuse, ReMe presents a lighter memory kit with explicit file semantics and integrations. Compared with Hindsight's database-backed observations, ReMe's primary artifact is editable text. It is not an agent harness itself; it provides memory and scheduled maintenance to agents.</p>
+<h2>Getting Started</h2>
+<p>Follow the project documentation for installation with Docker or a local service. In the example in the README, the service starts with a workspace directory and port; configure LLM credentials and optional embedding components only when auto-memory, auto-resource or proactive refresh are enabled. Connect one agent first and inspect the Markdown files it produces before sharing the workspace.</p>
+<pre><code class="language-bash"># Example from the README:
+reme start workspace_dir=/tmp/reme-demo service.port=8181
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Shared agent memory</strong>: let a coding agent and a personal assistant recall the same project facts through one Markdown workspace.</li>
+<li><strong>Scheduled memory consolidation</strong>: run auto-memory or proactive refresh on a timer so daily notes are distilled into longer-term knowledge.</li>
+<li><strong>Delegated background work</strong>: trigger a task from an event or cron schedule, have an agent runtime execute it and record the result in the workspace.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Durable memory is plain Markdown with wikilinks, making it portable and editable.</li>
+<li>Combines BM25, optional embeddings and wikilink/tag paths in one hybrid recall layer.</li>
+<li>Multiple integration surfaces, including MCP, CLI and HTTP, fit different agent runtimes.</li>
+<li>Proactive Runtime extends memory from passive storage to scheduled maintenance and delegation.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>LLM credentials are required for auto-memory, auto-resource, auto-dream and proactive refresh; without them, the system is mostly storage and search.</li>
+<li>Index and metadata consistency must be managed when files are edited outside ReMe, and embedding components add configuration.</li>
+<li>Scheduled tasks can take actions or call agent runtimes; operators need to review permissions, limits and logs.</li>
+<li>The project is fast-moving, with multiple memory generations and recent research changes; older guides may refer to earlier APIs.</li>
+<li>No independent reproduction of its benchmark or research claims was verified for this entry.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>ReMe belongs in data-and-retrieval near OpenViking, MemOS and Hindsight. It is a memory layer for agent systems such as QwenPaw and DeepSeek Harness, and a useful study in proactive, file-native memory maintenance. Pair it with observability entries when scheduled memory work calls external agent runtimes.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://reme.agentscope.io" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/agentscope-ai/ReMe" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

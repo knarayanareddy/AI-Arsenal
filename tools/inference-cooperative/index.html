@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inference Cooperative · AI Arsenal</title>
+    <meta name="description" content="Member-governed inference co-op with an OpenAI-compatible API, a shared monthly usage credit and privacy-focused routing" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/inference-cooperative/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Inference Cooperative · AI Arsenal">
+    <meta property="og:description" content="Member-governed inference co-op with an OpenAI-compatible API, a shared monthly usage credit and privacy-focused routing">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/inference-cooperative/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Inference Cooperative · AI Arsenal">
+    <meta name="twitter:description" content="Member-governed inference co-op with an OpenAI-compatible API, a shared monthly usage credit and privacy-focused routing">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Inference Cooperative · AI Arsenal","description":"Member-governed inference co-op with an OpenAI-compatible API, a shared monthly usage credit and privacy-focused routing","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/inference-cooperative/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Inference Cooperative</h1><p class="ssg-lede">Member-governed inference co-op with an OpenAI-compatible API, a shared monthly usage credit and privacy-focused routing</p><div class="ssg-body"><h2>Overview</h2>
+<p>Inference Cooperative is a member-governed service that bundles an AI chat interface and an API gateway for its members. It is fiscally sponsored by Metagov and funded through Open Collective. Members pay dues on a sliding scale starting at $5 per month and receive $15 of usage credit each month, which they can spend on chat or API calls through shared provider accounts. The service surfaced publicly on 2026-12-25 with a 430-point Hacker News discussion.</p>
+<p>The gateway is aimed at people who want model access without operating their own inference cluster or accepting a closed marketplace's markup. Its docs distinguish two privacy routes: renewable-energy providers with policy-based retention, and confidential-computing providers that serve the same model families inside attested hardware.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most gateway entries in the catalogue are software you install or commercial routers that mark up model tokens. Inference Cooperative adds a different ownership and pricing model: a member-owned intermediary with pass-through usage credits, published provider data-handling distinctions and cooperative governance. That makes it a useful comparison point for teams weighing OpenRouter or Requesty against a smaller, mission-driven provider.</p>
+<p>It also fills a practical gap for small teams and independent developers: a $5 entry point with a predictable $15 monthly credit gives a low-cost way to test an OpenAI-compatible endpoint without committing to a large prepaid balance. The tradeoff is scale and model breadth, not technical compatibility.</p>
+<h2>Key Features</h2>
+<ul>
+<li>OpenAI-compatible <code>POST /v1/chat/completions</code> endpoint at <code>https://gateway.inference.coop/v1</code>.</li>
+<li>Two model routes: <code>-green</code> aliases for renewable-energy, policy-based privacy providers, and <code>-tee</code> aliases for confidential-computing providers.</li>
+<li>Stable model aliases that the co-op can repoint when an upstream provider retires a model.</li>
+<li>Two System One decision endpoints for Metis and Clef-Flash, billed on input tokens only.</li>
+<li>Member dashboard for API keys and usage; API keys use bearer authentication.</li>
+<li>Monthly $15 usage allowance shared across chat and API, with optional credit packs.</li>
+<li>Guest access: members can give a friend $2 of credit and 60 days of access.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Requests hit <code>gateway.inference.coop</code>, which authenticates the member's <code>sk-…</code> bearer key and forwards OpenAI chat-completions traffic to a selected provider. A model ID either names a provider directly, such as <code>tinfoil/deepseek-v4-1-flash</code>, or uses a stable alias such as <code>deepseek-flash-green</code> or <code>deepseek-flash-tee</code>. The co-op documents that API usage records contain only model, token counts, cost and key identity; prompts and responses are not stored by the co-op gateway. The upstream provider's retention policy still applies, which is why the docs separate policy-based zero retention from enclave-based protection.</p>
+<p>Decision models use a different path and request shape: <code>POST /v1/systemone</code> for Metis on GreenPT and <code>POST /v1/systemone/regolo</code> for Clef-Flash on Regolo. Those calls return probabilities rather than prose and do not fit an OpenAI SDK's <code>chat.completions</code> interface. Metering uses the provider's token count, converts EUR prices at the ECB daily rate and deducts from the same monthly allowance.</p>
+<h2>Getting Started</h2>
+<p>Create a membership through Open Collective, then create an API key in the Member Dashboard. Send a first request with <code>curl</code>:</p>
+<pre><code class="language-bash">export COOP_API_KEY="sk-your-key"
+
+curl https://gateway.inference.coop/v1/chat/completions \
+  -H "Authorization: Bearer $COOP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"deepseek-flash-green","messages":[{"role":"user","content":"Hello"}]}'
+</code></pre>
+<p>For an OpenAI Python client, set <code>base_url="https://gateway.inference.coop/v1"</code> and pass the member key as <code>api_key</code>. Use the docs' model list to choose a provider-prefixed ID when you need to pin a particular model version.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Low-cost evaluation of open models</strong>: a solo developer can compare DeepSeek and GLM routes across the green and TEE options without opening accounts with multiple inference providers.</li>
+<li><strong>Privacy-sensitive prototypes</strong>: a small team can point an OpenAI-compatible client at the TEE aliases when it wants confidential-computing hosts without negotiating a separate contract with each provider.</li>
+<li><strong>Cooperative or public-interest deployments</strong>: an organisation that values member governance can buy capacity through the co-op and keep the billing relationship in one place.</li>
+<li><strong>Decision-model experiments</strong>: applications that need probability outputs for routing or classification can call the System One endpoints alongside chat models using the same key.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The membership model is transparent: dues, the monthly allowance, provider-cost billing and credit-pack handling are all documented, including what happens during a seven-day grace period when dues stop. The gateway stays compatible with standard OpenAI clients while exposing a second set of aliases for confidential computing, which lets an application switch privacy routes by changing a model name rather than rewriting its client. The docs are also unusually specific about data boundaries: they separate what the co-op gateway stores from what each upstream provider retains.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Operationally, this is a new member organisation, not a long-established infrastructure vendor. It publishes no uptime history, capacity guarantee or named support tier that a procurement review can point to. Its API surface is narrow: chat completions plus two System One decision routes. The privacy split means the co-op's own logging policy is only half the story; source provider terms can change, and confidential-computing hosts must be chosen by alias. Membership and credit-pack billing run through Open Collective, so accounting teams should expect a community payment flow rather than a cloud invoice. International card and organisation billing rules are not documented. The gateway returns OpenAI-style errors for chat, but System One needs custom client code. Upstream provider retirements are absorbed by repointing aliases, which can change behaviour between releases; pin provider-prefixed IDs where reproducibility matters. No load test or capacity check was run here.</p>
+<h2>Integration Patterns</h2>
+<p>For existing OpenAI SDK code, change <code>base_url</code> to <code>https://gateway.inference.coop/v1</code> and use a member key; no translation proxy is needed for chat completions. For coding agents or OpenAI-compatible tools that ask for a provider type, choose "OpenAI compatible" and a stable alias such as <code>deepseek-flash-green</code>. Keep the System One decision calls on a separate HTTP client because they take <code>state</code> and typed <code>questions</code>, not chat messages. Applications migrating between providers can store the alias rather than the provider-prefixed model ID, then read the current alias table before a deployment; this matches the co-op's documented repointing policy. Combine the API with application-side usage checks because the monthly allowance is shared with chat.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://inference.coop/" rel="noopener noreferrer nofollow" target="_blank">Inference Cooperative</a></li>
+<li><a href="https://docs.inference.coop/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://docs.inference.coop/guides/pricing/" rel="noopener noreferrer nofollow" target="_blank">Pricing and economics</a></li>
+<li><a href="https://docs.inference.coop/guides/api-access/" rel="noopener noreferrer nofollow" target="_blank">API access guide</a></li>
+<li><a href="https://docs.inference.coop/models/" rel="noopener noreferrer nofollow" target="_blank">Model list</a></li>
+<li><a href="https://news.ycombinator.com/item?id=51050669" rel="noopener noreferrer nofollow" target="_blank">Hacker News launch discussion</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>A Hacker News story linking the documentation drew 430 points and 146 comments on 2026-12-25. The entry is based on the co-op's documentation and public pricing; no API call or membership signup was completed for this review.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

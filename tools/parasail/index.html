@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parasail · AI Arsenal</title>
+    <meta name="description" content="GPU inference cloud for open-weight models with serverless, priority Elastic Endpoints and dedicated GPU instances" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/parasail/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Parasail · AI Arsenal">
+    <meta property="og:description" content="GPU inference cloud for open-weight models with serverless, priority Elastic Endpoints and dedicated GPU instances">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/parasail/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Parasail · AI Arsenal">
+    <meta name="twitter:description" content="GPU inference cloud for open-weight models with serverless, priority Elastic Endpoints and dedicated GPU instances">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Parasail · AI Arsenal","description":"GPU inference cloud for open-weight models with serverless, priority Elastic Endpoints and dedicated GPU instances","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/parasail/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Parasail</h1><p class="ssg-lede">GPU inference cloud for open-weight models with serverless, priority Elastic Endpoints and dedicated GPU instances</p><div class="ssg-body"><h2>Overview</h2>
+<p>Parasail is a GPU inference cloud focused on open-weight models. It offers three levels of service: shared Serverless with per-token billing, Elastic Endpoints with priority scheduling on shared capacity, and Dedicated Instances on private GPUs. All three expose an OpenAI-compatible API, so an application can move from prototyping to production without changing its client.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Teams serving open-weight models often start with a per-token API and later need latency or uptime guarantees. Parasail makes the tradeoff explicit: best-effort shared capacity at the lowest cost, priority endpoints in the middle, and dedicated GPUs with an SLA at the top. That tiering is a useful reference when comparing Groq, Together AI, Fireworks and OpenRouter for open-model inference.</p>
+<h2>Key Features</h2>
+<ul>
+<li>OpenAI-compatible chat completions through <code>https://api.parasail.io/v1</code>.</li>
+<li>Shared serverless access to open models with per-token input, output and cache-read pricing.</li>
+<li>Elastic Endpoints for priority on shared capacity, with Standard self-serve and Custom paid tiers.</li>
+<li>Dedicated Instances with private GPUs, custom or fine-tuned weights, and workload-specific scaling.</li>
+<li>Support for embeddings, including BGE-M3, alongside chat models.</li>
+<li>SOC 2 Type II managed serving for dedicated enterprise deployments.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Parasail aggregates GPU capacity and operates a managed serving layer over it. Serverless requests share that capacity and are billed by token, with no idle GPU charge. Elastic Endpoints route requests to a priority lane on shared capacity; the custom tier adds negotiated performance targets, higher throughput and a 99.9% uptime SLA. Dedicated Instances allocate private GPUs, so billing shifts to GPU-hours including idle time and the customer gets control over model, hardware and scaling. The API layer normalizes model IDs and request formats across all three modes.</p>
+<h2>Getting Started</h2>
+<p>Create an account, generate an API key and choose a model from the catalog. Point the OpenAI SDK at the Parasail base URL:</p>
+<pre><code class="language-python">import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["PARASAIL_API_KEY"],
+    base_url="https://api.parasail.io/v1",
+)
+</code></pre>
+<p>Send a chat-completions request with a model ID from the model catalog. For production, create an Elastic Endpoint for priority traffic or contact Parasail about dedicated GPU capacity and custom weights.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>A prototype calls open-weight chat models through one OpenAI-compatible API and measures cost per request.</li>
+<li>A production team needs priority routing for customer-facing chat and an SLA-backed endpoint for peak traffic.</li>
+<li>A company fine-tunes an open model and serves it on dedicated GPUs with private capacity.</li>
+<li>A RAG service uses hosted embedding models and chat models from the same provider.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Three clear capacity tiers map to prototyping, priority serving and dedicated production.</li>
+<li>Same OpenAI-compatible API across serverless, Elastic and Dedicated products.</li>
+<li>Per-token billing on serverless removes idle GPU charges for spiky workloads.</li>
+<li>Custom Elastic endpoints offer a contractual uptime SLA and throughput target for production.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The cheapest shared pool offers no availability commitment and can slow under load, so customer-facing endpoints need the priority or dedicated tier.</li>
+<li>Its catalogue covers community weights rather than closed frontier systems, which means a second vendor for those models.</li>
+<li>Reserved GPU and custom-priority agreements go through a sales contract, adding lead time before capacity is available.</li>
+<li>Prices, free capacity and model inventory change; benchmark the exact endpoint and rate limits before sizing production traffic.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use the shared serverless endpoint for development and evaluation, then move the same model ID to an Elastic Endpoint for production.</li>
+<li>Route through a gateway such as LiteLLM to keep fallback providers when a Parasail model is at capacity.</li>
+<li>Use cache-read pricing where prompt prefixes repeat, and measure hit rate before assuming savings.</li>
+<li>Keep API keys server-side and issue per-application keys if the workload needs separate chargeback.</li>
+<li>For dedicated deployments, pin model revisions and validate custom weights against an evaluation set before cutover.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.parasail.io/" rel="noopener noreferrer nofollow" target="_blank">Parasail product page</a></li>
+<li><a href="https://docs.parasail.io/" rel="noopener noreferrer nofollow" target="_blank">Parasail documentation</a></li>
+<li><a href="https://www.parasail.io/pricing" rel="noopener noreferrer nofollow" target="_blank">Parasail pricing</a></li>
+<li><a href="https://www.parasail.io/models" rel="noopener noreferrer nofollow" target="_blank">Parasail model list</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Artificial Analysis lists 32 Parasail models with measured latency and throughput. The shared serverless tier remains best-effort; production endpoints need priority or dedicated capacity.</p>
+</div></article></div>
+  </body>
+</html>

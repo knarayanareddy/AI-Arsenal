@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenETA-RL (η₀-RL) · AI Arsenal</title>
+    <meta name="description" content="OpenMOSS framework and RLVR stack for training embodied robot-use agents in simulation with MCP tools and real-robot runtimes" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/openeta-rl/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenETA-RL (η₀-RL) · AI Arsenal">
+    <meta property="og:description" content="OpenMOSS framework and RLVR stack for training embodied robot-use agents in simulation with MCP tools and real-robot runtimes">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/openeta-rl/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OpenETA-RL (η₀-RL) · AI Arsenal">
+    <meta name="twitter:description" content="OpenMOSS framework and RLVR stack for training embodied robot-use agents in simulation with MCP tools and real-robot runtimes">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenETA-RL (η₀-RL) · AI Arsenal","description":"OpenMOSS framework and RLVR stack for training embodied robot-use agents in simulation with MCP tools and real-robot runtimes","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/openeta-rl/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OpenETA-RL (η₀-RL)</h1><p class="ssg-lede">OpenMOSS framework and RLVR stack for training embodied robot-use agents in simulation with MCP tools and real-robot runtimes</p><div class="ssg-body"><h2>Overview</h2>
+<p>OpenETA-RL, branded η₀-RL and published by OpenMOSS, is an open framework and training stack for general robot-use agents. The repository was created on 2026-12-25, and the ETA-RL-27B model was released on 2026-12-26. OpenETA-RL trains a multimodal agent from Qwen3.8-27B using simulation reinforcement learning with verifiable rewards and zero human demonstrations. It combines a transparent robotics environment, a Clean MCP interface, five open-source coding-agent harnesses, trajectory auditing, and a real-robot control runtime.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most embodied-agent work trains specialist policies on robot demonstrations, while most LLM agent work trains on text or software tools. OpenETA-RL is a recent, open attempt to connect those worlds: the agent writes code, calls simulated robot tools through MCP, observes multimodal results, and receives deterministic verification signals from the environment. The same repository includes evaluation across unseen simulation benchmarks and a runtime for zero-shot transfer to a Franka Research 3 arm and a dual-arm PiPER platform, giving the catalog a concrete reference for embodied RLVR rather than a text-only training recipe.</p>
+<h2>Architecture</h2>
+<p>Each episode runs in a kernel-isolated workspace using Landlock LSM and <code>setpriv</code> UID isolation, connected to a lightweight Clean MCP interface with <code>observe</code>, <code>set_controller</code>, <code>execute</code>, and <code>submit</code> tools. The simulation stack exposes robot specifications, URDF and MJCF models, sensor logs, a <code>robot_sdk</code>, and switchable low-level controllers including OSC, <code>joint_pd</code>, Cartesian impedance, and custom high-rate control laws. Privileged simulator ground truth stays hidden while five coding harnesses (<code>pi</code>, <code>codex</code>, <code>kimi_code</code>, <code>opencode</code>, and <code>deepseek_harness</code>) operate the agent loop. The RLVR core is implemented in pure PyTorch with FSDP2 and safetensors and is published as installable extras for evaluation, simulation, and training. The real-robot stack mirrors the same MCP and SDK contract on a Franka Research 3 with a Robotiq 2F-85 gripper and three ZED RGB-D cameras at 1 kHz control, plus a PC2 MCP server and runner for another host.</p>
+<h2>Ecosystem Position</h2>
+<p>OpenETA-RL overlaps with <a href="./verl.md" rel="noopener noreferrer nofollow" target="_blank">verl</a>, <a href="./openrlhf.md" rel="noopener noreferrer nofollow" target="_blank">OpenRLHF</a>, and <a href="./rllm.md" rel="noopener noreferrer nofollow" target="_blank">rLLM</a> on RL post-training infrastructure, but its boundary is embodied evaluation and a robotics runtime rather than general text RL. Compared with <a href="./openenv.md" rel="noopener noreferrer nofollow" target="_blank">OpenEnv</a>, which provides a Gymnasium-style interface for isolated agent environments, OpenETA-RL supplies a complete multi-simulator robotics task suite, MCP control surface, RLVR training core, and physical-robot deployment stack. It is complementary to <a href="../benchmarks-and-evals/harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a> and other task runners: those organise general task execution, while OpenETA-RL handles multimodal robot observations and physical control.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">uv venv --python 3.10
+source .venv/bin/activate
+uv pip install -e ".[eval,sim]"
+uv pip install -e ".[train]"
+
+# Check evaluation manifests and installed harnesses
+uv run python scripts/eval_control_v1.py preflight
+
+# Evaluate an OpenAI-compatible multimodal endpoint on OOD-72
+uv run python scripts/eval_control_v1.py run \
+  --suite ood72 --preset default \
+  --base-url http://127.0.0.1:8000/v1 --model OpenMOSS-Team/ETA-RL-27B \
+  --max-concurrency 4 --output-dir /tmp/eval_ood72
+</code></pre>
+<p>For real-robot use, install the <code>real-nuc</code> or <code>real-pc2</code> extras, copy <code>configs/pc2.example.json</code> to <code>configs/pc2.json</code>, and follow the hardware-in-the-loop steps in the README.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Embodied RLVR training</strong>: train a multimodal robot-use agent in simulation using deterministic task verifiers and no human demonstration trajectories.</li>
+<li><strong>Simulation and real-robot evaluation</strong>: run the same agent across five coding harnesses, then test zero-shot transfer on a physical Franka arm or dual-arm PiPER platform.</li>
+<li><strong>MCP tool-interface study</strong>: inspect how <code>observe</code>, <code>set_controller</code>, <code>execute</code>, and <code>submit</code> shape agent behaviour in a physical-control domain.</li>
+<li><strong>Embodied infrastructure research</strong>: reuse the sandbox, trajectory-auditing, and controller-switching stack when building a custom robot-agent benchmark.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Connects simulation RLVR, a clean MCP tool layer, multiple coding-agent harnesses, and a real-robot runtime in one open repository.</li>
+<li>Provides a demonstration-free training path and reports results across 438 multi-simulator tasks, unseen simulation benchmarks, and physical robot deployments.</li>
+<li>Uses kernel-level workspace isolation and hides simulator ground truth, which reduces shortcut access during agent training and evaluation.</li>
+<li>Open-source Apache-2.0 code, a technical report, and public model weights make the method inspectable and reusable.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The repository was created in the final week of December 2026 and has a small public star count; APIs, simulation manifests, and hardware scripts are likely to evolve quickly.</li>
+<li>The reported training and transfer numbers are author-reported; this review did not run simulation training, evaluations, or physical robot tests, and no independent reproduction was identified.</li>
+<li>Real-robot use requires specific hardware and calibration, including a Franka Research 3, Robotiq gripper, multiple ZED cameras, and a separate control PC; simulation runs still require GPU and robotics dependencies.</li>
+<li>Results are tied to the tested Qwen3.8-27B base model, simulation task set, and robot embodiments, and should not be read as general evidence of embodied capability across arbitrary tasks.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>OpenETA-RL sits in the training-and-alignment phase beside <a href="./verl.md" rel="noopener noreferrer nofollow" target="_blank">verl</a>, <a href="./openrlhf.md" rel="noopener noreferrer nofollow" target="_blank">OpenRLHF</a>, and <a href="./rllm.md" rel="noopener noreferrer nofollow" target="_blank">rLLM</a> for RL post-training, and beside <a href="./openenv.md" rel="noopener noreferrer nofollow" target="_blank">OpenEnv</a> for agent-environment interfaces. Use the <a href="../benchmarks-and-evals/harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a> execution harness for general software tasks, and use OpenETA-RL when the evaluation or training loop must include multimodal robot observations and physical or simulated control.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/OpenMOSS/OpenETA-RL" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://openmoss.ai/OpenETA-RL/" rel="noopener noreferrer nofollow" target="_blank">Project page and technical report</a></li>
+<li><a href="https://huggingface.co/OpenMOSS-Team/ETA-RL-27B" rel="noopener noreferrer nofollow" target="_blank">Model weights: ETA-RL-27B</a></li>
+<li><a href="https://huggingface.co/OpenMOSS-Team/ETA-RL-27B-DSpine" rel="noopener noreferrer nofollow" target="_blank">DSpine drafter</a></li>
+<li><a href="https://github.com/OpenMOSS/OpenETA-RL/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">License</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer — draft; source documents fetched 2026-12-28.</em></p>
+</div></article></div>
+  </body>
+</html>

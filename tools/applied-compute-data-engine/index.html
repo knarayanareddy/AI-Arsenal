@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Applied Compute Data Engine · AI Arsenal</title>
+    <meta name="description" content="Early-access AC2 tool that uses isolated agent swarms to turn enterprise data and traces into graded RL training tasks and graders" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/applied-compute-data-engine/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Applied Compute Data Engine · AI Arsenal">
+    <meta property="og:description" content="Early-access AC2 tool that uses isolated agent swarms to turn enterprise data and traces into graded RL training tasks and graders">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/applied-compute-data-engine/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Applied Compute Data Engine · AI Arsenal">
+    <meta name="twitter:description" content="Early-access AC2 tool that uses isolated agent swarms to turn enterprise data and traces into graded RL training tasks and graders">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Applied Compute Data Engine · AI Arsenal","description":"Early-access AC2 tool that uses isolated agent swarms to turn enterprise data and traces into graded RL training tasks and graders","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/applied-compute-data-engine/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Applied Compute Data Engine</h1><p class="ssg-lede">Early-access AC2 tool that uses isolated agent swarms to turn enterprise data and traces into graded RL training tasks and graders</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> Data Engine is an early-access AC2 interface where isolated agent swarms turn enterprise data and traces into graded RL tasks, environments and graders. It is for teams buying Applied Compute's post-training engagement, not a self-serve synthetic-data product.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Applied Compute announced Data Engine on 2026-12-22 as the interface for creating reinforcement-learning data directly inside AC2, its Agent Cloud platform for training and serving open-weight models. The user specifies the types of tasks wanted and a target difficulty; agent swarms then build the harness, realistic environments, tasks and calibrated graders. The company says it has used the process internally for coding, enterprise knowledge work and medical applications, and is opening it to early design partners.</p>
+<p>The work is aimed at the data bottleneck in RL post-training. Applied Compute says high-quality tasks accounted for an average of 54.8% of the performance gains in its delivered models, and that creating those tasks by hand is laborious. Data Engine automates that process behind a network-isolated environment with monitoring agents.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most training-data tools in the catalog handle collection, labeling or synthetic generation. Data Engine focuses on a narrower and more difficult artifact: a graded reinforcement-learning task that is challenging enough to train a model, fair enough to be learnable, and resistant to reward hacking. It sits in the same phase as managed post-training platforms because its output feeds GRPO training rather than a static instruction dataset.</p>
+<p>The security architecture is the other reason to track it. Agents generating tasks from sensitive enterprise records can accidentally leak data through a search query or tool call. Applied Compute runs the swarm in a separate VPC with internet access closed, and uses probes, judges, agentic judges and human Slack alerts to monitor behavior. Even if the product remains enterprise-only, that four-level monitoring design is a useful reference for teams building synthetic-data pipelines on private data.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Agent swarms build the agent harness, environments, user tasks and graders from a task description and difficulty target.</li>
+<li>Starts from production traces or from descriptive seeds, so teams can target observed failure modes rather than generic tasks.</li>
+<li>Network-isolated VPC blocks internet access for the generating agents and keeps sensitive data inside the customer's boundary.</li>
+<li>Monitor agents and four oversight layers: AC2 probes on responses, judges reviewing traces, sidecar agentic judges reading the sandbox, and human alerts.</li>
+<li>Generates calibrated state-check graders and can target a pass-rate band between a target model and a reference model.</li>
+<li>Runs inside AC2, which also provides training, serving and evaluation workflows for the resulting data.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>In the published experiments, a small set of production rollouts without grades seeds the Data Engine. The swarm then constructs the tools or harness, seeds environments, defines user tasks and writes state-check graders. The user sets difficulty by describing how often a target model should pass out of several trials and how often a reference model should pass, which acts as a fairness check. The generated tasks and graders are then used in ordinary GRPO runs and evaluated on held-out benchmark tasks.</p>
+<p>For security, the generation agents run in a separate VPC with DNS and internet channels closed. Traces are mirrored to AC2 for audit, and four monitoring levels review actions. The company says fully network-isolated agents currently rely on judges and human monitoring because most unwanted actions require internet access, and that it plans to allow limited allowlisted web access later with the ability to freeze sandboxes when an action is flagged. The product remains an interface inside AC2, so it inherits AC2's project, harness and cluster access model.</p>
+<h2>Getting Started</h2>
+<p>Data Engine is in early access inside AC2. The published route is to contact Applied Compute through its demo form; the AC2 docs require cluster access from an Applied Compute contact before the CLI and private SDK can be used. The AC2 quickstart installs the CLI with a shell installer, signs in through a browser, and sets up a first project, but Data Engine itself is not a self-serve feature.</p>
+<p>If accepted into the early-access program, prepare a focused data slice, a description of the task behavior you want, and a held-out evaluation set that the generated tasks must not touch. Agree on how generated tasks, traces and any fine-tuned weights are handled after the engagement, and run a small trial before committing to a large synthetic-data budget.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Enterprise trace improvement</strong>: turn a small sample of production rollouts into targeted RL tasks for tasks such as support operations or knowledge work where generic benchmarks do not reflect the business.</li>
+<li><strong>Security-sensitive RL data</strong>: generate tasks from proprietary records inside a network-isolated environment when sending raw data to external annotation or synthetic-data services is not allowed.</li>
+<li><strong>Coding failure targeting</strong>: seed the swarm with observed failures, such as React anti-patterns, and generate tasks that exercise those patterns on held-out evaluations.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Targets a real bottleneck: producing tasks that are hard, fair and gradeable, not just generating more text.</li>
+<li>The network-isolated VPC and multi-layer monitoring are stronger data controls than a typical annotation vendor or local laptop script offers.</li>
+<li>The difficulty specification gives a concrete way to steer generated tasks toward a useful pass-rate band.</li>
+<li>Fits directly into AC2's training and serving loop, reducing the transfer work between data creation and RL runs.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The launch post supplies only company-run evidence: it reports pass-rate gains on EnterpriseOps Gym, tau2-bench retail and ReactBench, but there is no independent replication, ablation or blinded human audit as of 2026-12-28.</li>
+<li>Onboarding runs through Applied Compute's design-partner process and a cluster allocation, so procurement and legal review are part of adoption; the post does not publish unit costs, turnaround time or a standard contract.</li>
+<li>The generated tasks inherit the limits of the swarm's graders and monitors. A task can pass an automated state check yet still be unfair, trivial or gameable, so teams need a human sampling and review queue before using the output in a training run.</li>
+<li>Data Engine's network isolation prevents live web use during generation. That is a benefit for sensitive data but blocks task families that require current web pages, third-party APIs or credentials; the company says allowlisted access is future work.</li>
+<li>Because generation and training both sit inside AC2, moving a dataset out later depends on exporting task definitions and grader code in a usable format. Verify the export terms before building a pipeline around it.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use Data Engine as the RL-data stage of an AC2 workflow, then train with GRPO and evaluate on a held-out set that was never shown to the generating swarm.</li>
+<li>Keep the source data, generated task definitions and grader code in a versioned store you control so the dataset can be audited after the engagement.</li>
+<li>Pair the product with your own failure taxonomy and human review queue; do not let a generated task enter training just because it passes an automated monitor.</li>
+<li>Compare with Prime Intellect for open-source RL environments, Tinker for token-billed post-training experiments, or Scale AI for managed human annotation when the task needs expert labels rather than synthetic environments.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://appliedcompute.com/research/data-engine" rel="noopener noreferrer nofollow" target="_blank">Data Engine announcement</a></li>
+<li><a href="https://docs.appliedcompute.com/" rel="noopener noreferrer nofollow" target="_blank">AC2 documentation</a></li>
+<li><a href="https://docs.appliedcompute.com/quickstart" rel="noopener noreferrer nofollow" target="_blank">AC2 quickstart</a></li>
+<li><a href="https://appliedcompute.com/book-a-demo" rel="noopener noreferrer nofollow" target="_blank">Book a demo</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The launch post is dated 2026-12-22 and was covered the same day by Data Licensing News, which summarized the early-access status and the network-isolated swarm architecture. Industry aggregators repeated the 54.8% quality-task figure, the EnterpriseOps Gym, tau2-bench retail and ReactBench numbers, and the early-access status. These are Applied Compute's own measurements; no third-party hands-on review or independent benchmark was found on 2026-12-28.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

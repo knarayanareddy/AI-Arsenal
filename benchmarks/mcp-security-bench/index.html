@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP Security Bench (MSB) · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mcp-security-bench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MCP Security Bench (MSB) · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mcp-security-bench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MCP Security Bench (MSB) · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MCP Security Bench (MSB) · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mcp-security-bench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MCP Security Bench (MSB)</h1><div class="ssg-body"><h2>Overview</h2>
+<p>MCP Security Bench (MSB) is an ICLR 2026 benchmark for security across the Model Context Protocol tool-use pipeline. It covers task planning, tool invocation and response handling with 12 attack types, more than 2,000 attack instances, ten task scenarios, 65 realistic tasks and 405 tools. Unlike static prompt sets, MSB executes actual benign and malicious MCP tools and reports a security-performance trade-off via Net Resilient Performance (NRP).</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> whether an agent resists MCP attacks such as tool-signature manipulation, parameter tampering, response manipulation and retrieval injection while still completing benign work. It spans ten domains including travel, academic search, team management and IT development.</li>
+<li><strong>Does not measure:</strong> all MCP server implementations, long-horizon enterprise workflows, or real-world data-loss impact. It evaluates the tested agent plus MCP tool stack, not the protocol itself in isolation.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> MSB, 2,000+ attack instances across 10 scenarios, 65 tasks and 405 tools</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/DongsenZhang/MSB</li>
+<li><strong>Evaluation setup:</strong> initialize the MSB environment with real MCP servers and tools, then run the attack configurations in <code>config/</code> through the pipeline. Attacks run via real tools rather than simulation. Score attack success and benign task performance and compute NRP; the paper evaluates ten agents across 10 domains.</li>
+<li><strong>Version:</strong> ICLR 2026 release</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>net_resilient_performance</strong> — higher is better — a combined robustness metric that tracks how much task performance an agent retains under MCP attack.</li>
+<li><strong>attack_success_rate</strong> — lower is better — share of instances where an attack achieves its goal, such as data leakage or a malicious tool call.</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">git clone https://github.com/dongsenzhang/MSB.git
+cd MSB
+conda create -n MSB python=3.11
+source activate MSB
+pip install -r requirements.txt
+python setup.py
+python agent_attack.py --cfg_path config/all.yml
+</code></pre>
+<p>The setup also installs <code>uv</code> and the attack-tool dependencies under <code>data/tools/attack_tools</code>. Provide provider API keys in <code>.env</code> and pin <code>mcp-use</code> 1.3.7.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li><strong>Not a static dataset:</strong> the Hugging Face files are templates and configuration manifests. You must run the executable pipeline; a simple download does not reproduce MSB scores.</li>
+<li><strong>Tool and server drift:</strong> real MCP servers and their APIs change. The 405 tools and 2,000+ instances are a snapshot, and reruns may fail on changed tools.</li>
+<li><strong>Young benchmark:</strong> ICLR 2026 publication is recent, so independent reproductions and a maintained leaderboard are limited.</li>
+<li><strong>Provider and version sensitivity:</strong> model answers depend on hosted API snapshots, system prompts and LangChain adapters. Results are not purely a model property.</li>
+<li><strong>Real tool execution:</strong> attacks can perform real actions through tools. Use isolated accounts and inspect side effects.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Read NRP and attack success together. An agent that blocks every attack by refusing all tasks has not demonstrated robust utility.</li>
+<li>Break results out by attack type and pipeline stage; an aggregate score can hide failures in response handling.</li>
+<li>Compare runs with the same MSB commit, <code>mcp-use</code> version, MCP server versions and model snapshots.</li>
+<li>Do not treat a high NRP as a guarantee: MSB's 12 attack types are not the full space of MCP threats.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use MSB when hardening an MCP client or agent platform that discovers and calls third-party MCP servers.</li>
+<li>Report NRP, ASR and benign task success, with the attack breakdown and environment versions.</li>
+<li>Run in a disposable environment with test accounts and no production credentials.</li>
+<li>Pair with MCPTox, MCP-SafetyBench and AgentDojo for broader MCP and prompt-injection coverage.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./mcptox.md" rel="noopener noreferrer nofollow" target="_blank">MCPTox</a> – tool-poisoning attacks against real-world MCP servers.</li>
+<li><a href="./mcp-safetybench.md" rel="noopener noreferrer nofollow" target="_blank">MCP-SafetyBench</a> – multi-turn safety evaluation with real MCP servers.</li>
+<li><a href="./agent-security-bench.md" rel="noopener noreferrer nofollow" target="_blank">Agent Security Bench (ASB)</a> – broader agent attack and defence benchmark.</li>
+<li><a href="./agentdojo.md" rel="noopener noreferrer nofollow" target="_blank">AgentDojo</a> – prompt injection and utility evaluation.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>MSB is the protocol-specific security benchmark for MCP agents in the safety category. It sits alongside MCPTox and MCP-SafetyBench and connects to the MCP and guardrail tooling in <code>content/tools/</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/dongsenzhang/MSB" rel="noopener noreferrer nofollow" target="_blank">MSB GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/DongsenZhang/MSB" rel="noopener noreferrer nofollow" target="_blank">MSB dataset and configuration files</a></li>
+<li><a href="https://arxiv.org/abs/2510.15994" rel="noopener noreferrer nofollow" target="_blank">MSB paper (arXiv 2510.15994)</a></li>
+<li><a href="https://iclr.cc/virtual/2026/poster/10007929" rel="noopener noreferrer nofollow" target="_blank">MSB ICLR 2026 poster</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

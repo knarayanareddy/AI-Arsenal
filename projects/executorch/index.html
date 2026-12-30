@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExecuTorch · AI Arsenal</title>
+    <meta name="description" content="PyTorch-native export path and runtime for on-device AI across phones, laptops, embedded devices, and microcontrollers" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/executorch/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ExecuTorch · AI Arsenal">
+    <meta property="og:description" content="PyTorch-native export path and runtime for on-device AI across phones, laptops, embedded devices, and microcontrollers">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/executorch/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ExecuTorch · AI Arsenal">
+    <meta name="twitter:description" content="PyTorch-native export path and runtime for on-device AI across phones, laptops, embedded devices, and microcontrollers">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ExecuTorch · AI Arsenal","description":"PyTorch-native export path and runtime for on-device AI across phones, laptops, embedded devices, and microcontrollers","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/executorch/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ExecuTorch</h1><p class="ssg-lede">PyTorch-native export path and runtime for on-device AI across phones, laptops, embedded devices, and microcontrollers</p><div class="ssg-body"><h2>Overview</h2>
+<p>ExecuTorch is PyTorch's on-device inference framework. It captures a PyTorch model through <code>torch.export</code>, lowers it to a backend-specific <code>.pte</code> file, and runs it through a C++ runtime designed for phones, laptops, embedded boards, and microcontrollers. The README positions it as PyTorch-native AI inference spanning mobile, edge, and embedded targets, with export, delegate, runtime, and debugging tools in one workflow.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Edge inference has usually required exporting PyTorch models into a separate format or vendor SDK. ExecuTorch keeps the source model and training workflow in PyTorch while exposing an explicit partitioning step: supported graph regions go to CPU, GPU, NPU, or DSP delegates, and unsupported regions fall back to portable CPU kernels. That makes it the natural comparison for LiteRT and ONNX Runtime on mobile and embedded devices, and it is the runtime side of the PyTorch deployment story rather than a server engine.</p>
+<h2>Architecture</h2>
+<p>The flow has three stages. <code>torch.export</code> captures the model graph and metadata; export tooling partitions the graph and emits a <code>.pte</code> file per target; the ExecuTorch runtime executes that file using the kernels and delegates linked into the build. Selective build lets the developer include only the operator kernels a deployment needs, which matters on memory-constrained devices. The runtime offers ETDump and ETRecord for profiling and inspection, numeric debugging hooks, and a versioned deployment contract: a <code>.pte</code> built with stable APIs is documented to load and execute for at least one following non-patch runtime release. Supported targets include mobile GPUs and NPUs, Arm Cortex-M, Ethos-U, Cadence DSPs, and Espressif MCUs, though the README says model examples are starting points rather than a compatibility promise.</p>
+<h2>Ecosystem Position</h2>
+<p>ExecuTorch overlaps with <a href="./litert.md" rel="noopener noreferrer nofollow" target="_blank">LiteRT</a>, Google's on-device runtime and TensorFlow Lite successor, and with <a href="./onnxruntime.md" rel="noopener noreferrer nofollow" target="_blank">ONNX Runtime</a>, which serves ONNX graphs across edge and server targets. Its differentiator is direct capture of PyTorch models through <code>torch.export</code> with program metadata, rather than conversion from a neutral model interchange format. That keeps one export API and one model source across mobile targets. It compares with <a href="./iree.md" rel="noopener noreferrer nofollow" target="_blank">IREE</a>, which uses MLIR and a compiler-first flow, and with vendor NPU SDKs that may offer deeper tuning for one chip but less portable fallback. For server deployments, it complements rather than competes with vLLM or TensorRT-LLM.</p>
+<h2>Getting Started</h2>
+<p>Install the Python package in a Python 3.11 to 3.15 environment, then follow the export tutorial for your target. The README notes that the Linux package is a CUDA build and macOS and Windows packages are CPU builds:</p>
+<pre><code class="language-bash">pip install executorch
+</code></pre>
+<p>Use the official export guide to produce a <code>.pte</code>, then run it with the ExecuTorch runtime or one of the model examples. Before shipping, verify numerical accuracy, memory use, and latency on the actual device.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Mobile LLM deployment</strong>: export a small quantized language model to a <code>.pte</code> and run it through the iOS or Android runtime with a mobile GPU or NPU delegate.</li>
+<li><strong>Embedded vision or audio</strong>: ship a compact model to a Cortex-M MCU, Ethos-U NPU, or DSP where a Python runtime cannot run.</li>
+<li><strong>Selective runtime builds</strong>: include only the operators and delegates a product needs to reduce binary size and boot time.</li>
+<li><strong>On-device profiling</strong>: use ETDump and numeric debugging to find where a model's latency or accuracy diverges after export.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Keeps the source workflow in PyTorch and exposes export, partitioning, runtime, and debug tooling in one chain.</li>
+<li>Supports CPU, GPU, NPU, and DSP delegates while retaining portable CPU fallback kernels for unsupported regions.</li>
+<li>Selective build and a minimal C++ runtime target devices from phones down to microcontrollers.</li>
+<li>Provides an explicit runtime compatibility policy for <code>.pte</code> files built against stable APIs.</li>
+<li>Active, PyTorch-governed project with official documentation and model examples.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Deployment still depends on operator, runtime, and backend coverage for the chosen model; a supported example does not guarantee a custom architecture will export and run correctly.</li>
+<li>Accelerator performance varies by chip and delegate, and unsupported graph regions fall back to CPU, which can erase the expected speedup.</li>
+<li>The toolchain has more concepts than a single-platform SDK: export, partitioning, delegate selection, selective build, and runtime linking all affect the result.</li>
+<li><code>.pte</code> files are target-specific, so a product supporting several device families must build and test multiple artifacts.</li>
+<li>Large server-class models are outside its intended envelope; use a server engine for GPU-serving workloads.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>ExecuTorch is the PyTorch-native edge runtime beside <a href="./litert.md" rel="noopener noreferrer nofollow" target="_blank">LiteRT</a>, <a href="./onnxruntime.md" rel="noopener noreferrer nofollow" target="_blank">ONNX Runtime</a>, and <a href="./iree.md" rel="noopener noreferrer nofollow" target="_blank">IREE</a>. Use it when a model originates in PyTorch and must reach mobile or embedded hardware; use <a href="./vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> or <a href="./tensorrt-llm.md" rel="noopener noreferrer nofollow" target="_blank">TensorRT-LLM</a> for server GPU serving.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/pytorch/executorch" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://docs.pytorch.org/executorch/stable/" rel="noopener noreferrer nofollow" target="_blank">ExecuTorch documentation</a></li>
+<li><a href="https://docs.pytorch.org/executorch/main/using-executorch-export.html" rel="noopener noreferrer nofollow" target="_blank">Export guide</a></li>
+<li><a href="https://docs.pytorch.org/executorch/main/getting-started.html" rel="noopener noreferrer nofollow" target="_blank">Getting started</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed</em></p>
+</div></article></div>
+  </body>
+</html>

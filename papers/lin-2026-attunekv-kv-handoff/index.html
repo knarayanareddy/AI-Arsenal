@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference · AI Arsenal</title>
+    <meta name="description" content="AttuneKV ranks message tokens for receiver-side recomputation and retention from one receiver token's attention; at 12K incoming tokens it gives 2.92x faster TTFT than dense prefill and halves KV-hand" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/lin-2026-attunekv-kv-handoff/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference · AI Arsenal">
+    <meta property="og:description" content="AttuneKV ranks message tokens for receiver-side recomputation and retention from one receiver token's attention; at 12K incoming tokens it gives 2.92x faster TTFT than dense prefill and halves KV-hand">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/lin-2026-attunekv-kv-handoff/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference · AI Arsenal">
+    <meta name="twitter:description" content="AttuneKV ranks message tokens for receiver-side recomputation and retention from one receiver token's attention; at 12K incoming tokens it gives 2.92x faster TTFT than dense prefill and halves KV-hand">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference · AI Arsenal","description":"AttuneKV ranks message tokens for receiver-side recomputation and retention from one receiver token's attention; at 12K incoming tokens it gives 2.92x faster TTFT than dense prefill and halves KV-hand","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/lin-2026-attunekv-kv-handoff/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference</h1><p class="ssg-lede">AttuneKV ranks message tokens for receiver-side recomputation and retention from one receiver token's attention; at 12K incoming tokens it gives 2.92x faster TTFT than dense prefill and halves KV-hand</p><div class="ssg-body"><h2>Overview</h2>
+<p>AttuneKV targets multi-agent LLM systems in which agents share a model and process messages generated by other agents. Transferring the sender's KV cache can avoid redundant prefilling, but the imported cache is context-dependent and may not match the receiver's context; the receiver may also need only part of the message during decoding. The paper frames KV handoff as two receiver-side decisions: where to spend recomputation and which transferred entries to keep.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Handles both receiver time-to-first-token and handoff memory instead of optimizing only prefill reuse.</li>
+<li>Uses a single receiver-side forward token to rank message positions for recomputation and retention, avoiding a persistent reference pool.</li>
+<li>The arXiv comment records ICLR 2027 acceptance, and an official code repository is linked in the abstract.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>AttuneKV forwards only the first receiver-side token after the incoming message, before any recomputation. Layerwise attention ranks message positions for recomputation, while the attention-output change caused by removing each entry ranks positions for retention. The same observation supports both decisions without forwarding the incoming message positions for selection or maintaining a persistent KV reference pool. The method is evaluated against dense prefill, CacheBlend, RelayCaching, and KVCOMM, which keeps a persistent anchor pool of about 24 GiB.</p>
+<h2>Key Results</h2>
+<ul>
+<li>At 12,288 incoming tokens (2026), AttuneKV achieves a 2.92x TTFT speedup over dense prefill, 1.45x over RelayCaching, and 1.12x over CacheBlend; it reduces KV-handoff memory by 2.0x relative to dense prefill, CacheBlend, and RelayCaching (0.75 vs 1.50 GiB of message KV) and avoids KVCOMM's persistent anchor pool of about 24 GiB.</li>
+<li>On a long-message workload of about 10K input tokens (2026), it reaches 76.95% accuracy against 77.10% for dense prefill; across math problem solving, broad-domain knowledge evaluation, and code generation, the largest drop relative to dense prefill is 3.56 percentage points.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The receiver processes one token after the incoming message. Layerwise attention over the transferred message ranks which positions should be recomputed, and the change in attention output when an entry is removed ranks which positions to retain. These rankings drive selective recomputation and KV retention without a persistent reference pool. The paper measures TTFT, message KV memory, and downstream accuracy on long-message workloads, and compares against dense prefill, CacheBlend, RelayCaching, and KVCOMM.</p>
+<h2>Practical Applicability</h2>
+<p>If you run multiple agents on a shared model and pass long messages between them, AttuneKV is a candidate to reduce prefill latency and KV memory during handoff. It requires access to layerwise attention and a serving integration that can selectively recompute and retain transferred entries. Verify the small accuracy drop on your own math, knowledge, and code workloads, and measure the benefit at your typical message length rather than only at 12K tokens.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>No independent reproduction was identified as of 2026-12-28. The official repository at https://github.com/hungchun0201/attunekv-release returned HTTP 200, but this entry is based on abstract and metadata and does not run it.</li>
+<li>The abstract does not name the model or serving engine used for the 2.92x TTFT result; gains depend on message length, cache compatibility, and implementation of the baselines.</li>
+<li>Accuracy evidence covers a long-message workload around 10K tokens, math, knowledge, and code generation; other agentic tasks and multi-sender concurrency are not covered in the abstract.</li>
+<li>The method relies on transferred KV entries being usable under the receiver's attention; distribution shift, privacy or isolation between agents, and failure modes when messages are edited are not analysed in the abstract.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-28. The official repository at https://github.com/hungchun0201/attunekv-release returned HTTP 200 on 2026-12-28. Replication requires a multi-agent inference setup, a model exposing layerwise attention, and the selective recomputation and retention logic.</p>
+<h2>Relation to the Arsenal</h2>
+<p>AttuneKV sits in inference-and-efficiency beside KV-cache reuse and compression entries such as <code>kwon-2023-pagedattention</code>, <code>feng-2025-evicpress</code>, and <code>cai-2025-r-kv</code>, and beside agent-serving work such as <code>chung-2026-kv-capacity-metastability</code>. Those entries cover paged caches, tiered eviction, compression, and capacity instability; AttuneKV focuses specifically on receiver-aware KV transfer between agents that share a model.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.37607" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.37607" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-28.</li>
+<li><a href="https://github.com/hungchun0201/attunekv-release" rel="noopener noreferrer nofollow" target="_blank">Official Code</a> — repository checked 2026-12-28.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

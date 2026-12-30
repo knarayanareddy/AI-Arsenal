@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss · AI Arsenal</title>
+    <meta name="description" content="A last-place memory rule runs the coding agent without memory first, tries one stored record only after failure, and charges a shared prepaid loss budget to cap the harm of bad records while adding so" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/iscan-2026-memory-last-place/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss · AI Arsenal">
+    <meta property="og:description" content="A last-place memory rule runs the coding agent without memory first, tries one stored record only after failure, and charges a shared prepaid loss budget to cap the harm of bad records while adding so">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/iscan-2026-memory-last-place/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss · AI Arsenal">
+    <meta name="twitter:description" content="A last-place memory rule runs the coding agent without memory first, tries one stored record only after failure, and charges a shared prepaid loss budget to cap the harm of bad records while adding so">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss · AI Arsenal","description":"A last-place memory rule runs the coding agent without memory first, tries one stored record only after failure, and charges a shared prepaid loss budget to cap the harm of bad records while adding so","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/iscan-2026-memory-last-place/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss</h1><p class="ssg-lede">A last-place memory rule runs the coding agent without memory first, tries one stored record only after failure, and charges a shared prepaid loss budget to cap the harm of bad records while adding so</p><div class="ssg-body"><h2>Overview</h2>
+<p>Coding agents often retrieve records of earlier issues as memory, but a stored record can push an agent into a failure it would avoid without memory. Iscan develops a last-place rule that gives the model a clean attempt first and admits one record only after all attempts fail the tests. The paper evaluates that rule offline on generated outputs from two Qwen models and adds a shared budget intended to cap the net harm of both wrong and useful records.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It treats retrieved memory as an intervention with a cost and a possible loss, not as context that is always safe to add.</li>
+<li>The policy is easy to gate in a coding-agent harness: keep the normal attempt, then make one memory-assisted attempt under a bounded budget.</li>
+<li>It gives an explicit accounting rule for records that help on one task and hurt on another, which most memory write and retrieval heuristics do not provide.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The core proposal is a last-place memory rule coupled to a prepaid loss account. The LLM first works without memory. If every attempt fails the tests, the system places exactly one retrieved record in a clean context for a final attempt, and keeps a solution only when it passes. The loss account is shared across last attempts and is meant to cover the cost and worst-case harm of each record until a person or hidden tests judge it. The paper also proves three properties under stated assumptions about assessments, cost bounds and issue independence, including a per-run bound on the net loss of last attempts.</p>
+<h2>Key Results</h2>
+<ul>
+<li>On 274 faulty MBPP+ functions and 108 HumanEvalFix functions using outputs from Qwen3.5-4B and Qwen2.5-1.5B, the last attempt gained a net 0.461 solved functions per failed function over another retry (95% CI 0.346 to 0.576), as reported in 2026.</li>
+<li>When the larger model received incorrect patches that tests mostly rejected, any loss against stopping was below 0.05 functions, while the loss against another retry was 0.082 (2026).</li>
+<li>Across 400 streams replayed from 16 HumanEvalFix functions with incorrect patches that pass the tests, a budget of 5 limited the larger model's maximum net loss to 4.0 functions, compared with 30.8 without a budget (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The evaluated protocol separates the first clean attempt from the single last-place attempt. The model attempts the task without any retrieved record; only a complete failure opens the last place. One record is then inserted into a clean context, and its output is retained only if it passes. The account is charged across last attempts, and the analysis studies both constructive records that contain a repair and harmful records with incorrect patches. Three proofs address what happens for an arbitrary record when assessments are accurate, cost and harm are bounded, and one issue cannot affect another; a solution that passed the tests is never overwritten.</p>
+<h2>Practical Applicability</h2>
+<p>If you ship a coding agent with an issue or repair memory, do not inject a remembered record into the first attempt by default. Keep an unassisted baseline attempt, expose at most one record after test failure, and cap the total added cost and expected harm per task or team. Measure the policy against both a plain retry and a no-memory stop, because the paper shows those two baselines have different loss profiles.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The evaluation is offline and uses outputs from two relatively small Qwen models, so the reported gain does not establish behaviour for frontier coding agents or live repositories. The positive MBPP+ gain came from constructed records that included the repair, while fault-description-only records gave the smaller model no significant gain; real issue memory may contain neither a clean repair nor a verified description. The formal bounds depend on accurate assessments, bounded cost and harm, and independence between issues, conditions that a noisy test suite or cross-cutting dependency can violate. Tests can also accept incorrect patches, which the paper models as a separate harm case. No independent reproduction was identified as of 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-28, and the arXiv record lists no code repository. The author notes that the paper addresses the same question as three earlier preprints with a different method and evaluation, so the literature already contains competing memory-gating proposals. A useful follow-up would test the budget on real issue histories, multiple test reruns and frontier coding agents, and report how often the single record actually changes the outcome.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper belongs with the agent-memory and coding-agent reliability entries rather than with retrieval-quality papers. It complements MemGPT-style memory management by adding an admission rule after diagnosis, and it gives a counterweight to memory systems such as AdaMem that assume retrieved experience should be presented more often. The budget idea is closest to evaluation-gated release practices: a memory feature must show gain against both no-memory and retry baselines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.41406" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.41406" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cekura · AI Arsenal</title>
+    <meta name="description" content="Voice AI evaluation and monitoring platform with simulated call testing, benchmarks, and production call scoring" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/cekura/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Cekura · AI Arsenal">
+    <meta property="og:description" content="Voice AI evaluation and monitoring platform with simulated call testing, benchmarks, and production call scoring">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/cekura/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Cekura · AI Arsenal">
+    <meta name="twitter:description" content="Voice AI evaluation and monitoring platform with simulated call testing, benchmarks, and production call scoring">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cekura · AI Arsenal","description":"Voice AI evaluation and monitoring platform with simulated call testing, benchmarks, and production call scoring","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/cekura/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Cekura</h1><p class="ssg-lede">Voice AI evaluation and monitoring platform with simulated call testing, benchmarks, and production call scoring</p><div class="ssg-body"><h2>Overview</h2>
+<p>Cekura is an evaluation and monitoring platform for voice AI agents. It combines simulated call testing, production call monitoring, vendor bake-offs, red teaming, workflow regression suites, infrastructure checks, and load testing. Pricing is metered by voice testing minutes and monitored calls rather than by user seat.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Voice agents need tests that exercise telephony, turn-taking, and spoken content, not just text completion. Cekura exposes a per-minute testing model and a separate per-call monitoring charge, which lets a team start with a narrow simulation suite and add live-call oversight later. Its enterprise tier adds the controls regulated teams usually ask for, including VPC or on-prem deployment, SSO, SCIM, audit logs, and custom data residency.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Synthetic voice tests billed at $0.25 per minute and production call monitoring at $0.05 per monitored call.</li>
+<li>Workflow regression suites, vendor benchmarking and bake-offs, red teaming, infrastructure testing, and load testing on higher plans.</li>
+<li>A self-improvement loop that can use synthetic tests and production monitoring together.</li>
+<li>One free seat on pay-as-you-go, with additional seats at $30 per month; concurrency of 10 calls on PAYG and 50 on Startup.</li>
+<li>Python SDK, API, and dashboard access; Startup plan includes 10,000 monthly credits.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Cekura sits between a voice agent and its telephony or orchestration stack. Test scenarios drive simulated conversations and collect transcripts and audio outcomes; production monitoring ingests live call events and scores them against the same metrics. Credits are consumed by voice testing minutes, replies, and monitored calls. The Startup plan includes 10,000 credits per month, which the pricing page equates to roughly 2,000 testing minutes or up to 10,000 monitored calls depending on the mix. Enterprise deployments can run in a customer VPC or on-premises environment with SSO, SCIM, and custom retention.</p>
+<h2>Getting Started</h2>
+<p>Create a project in the Cekura dashboard and install the Python SDK for scripted tests:</p>
+<pre><code class="language-bash">pip install cekura
+</code></pre>
+<p>Connect the test environment to your voice agent, start with a small regression suite covering the highest-risk flows, and compare a pay-as-you-go run before choosing a monthly plan.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Running a pre-launch suite of voice scenarios for appointment booking, cancellations, and identity checks.</li>
+<li>Monitoring live production calls for failed task completion or policy violations after a prompt change.</li>
+<li>Comparing two voice-agent vendors on the same scenario set before a contract decision.</li>
+<li>Load-testing concurrent calls to find concurrency or latency limits before a peak season.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Per-minute pricing makes small or intermittent test suites inexpensive to start.</li>
+<li>Monitoring, simulation, red teaming, and load testing live under one product rather than requiring separate vendors.</li>
+<li>Startup and Enterprise plans raise concurrency, seats, retention, and deployment controls without a separate product.</li>
+<li>Both synthetic tests and production calls feed the same improvement loop, which reduces drift between test and live metrics.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>The free start is limited: one free seat and 300 credits (about 60 minutes); after that, every testing minute and monitored call is billed, so a large voice suite needs budgeting. Pay-as-you-go keeps only 30 days of logs, one project, and 10 concurrent calls, which is tight for a heavy QA team. Red teaming, vendor bake-offs, workflow regression suites, and load testing are marked as Startup or Enterprise features. The platform is hosted on self-serve plans and requires Enterprise for VPC or on-prem, and the pricing page does not expose the quality thresholds used by its automated scoring.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Put a smoke regression suite in CI and run the broader load and red-team suites on a schedule.</li>
+<li>Send production call events to Cekura so failures can be replayed as synthetic regression cases.</li>
+<li>Track testing-minute spend separately from monitoring spend; the two meters scale with different traffic patterns.</li>
+<li>Use the Python SDK for generated scenarios and keep scenario definitions in version control.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.cekura.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Cekura pricing</a></li>
+<li><a href="https://docs.cekura.ai/" rel="noopener noreferrer nofollow" target="_blank">Cekura documentation</a></li>
+<li><a href="https://www.cekura.ai/" rel="noopener noreferrer nofollow" target="_blank">Cekura homepage</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Cekura publishes its pricing, concurrency limits, and plan features directly on its site; the Cozzo pricing review checked the plans on 2026-12-17. No hands-on test was run, and the platform is newer than established evaluation suites.</p>
+</div></article></div>
+  </body>
+</html>

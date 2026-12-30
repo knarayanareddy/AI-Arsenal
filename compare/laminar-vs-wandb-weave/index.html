@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+  <meta charset="UTF-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+  <title>Laminar vs Weights &amp; Biases Weave · AI Arsenal</title>
+  <meta name="description" content="Compare Laminar and Weights &amp; Biases Weave: stars, licence, cost model, maturity and verdict side by side.">
+  <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/compare/laminar-vs-wandb-weave/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Laminar vs Weights &amp; Biases Weave · AI Arsenal">
+  <meta property="og:description" content="Compare Laminar and Weights &amp; Biases Weave: stars, licence, cost model, maturity and verdict side by side.">
+  <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/compare/laminar-vs-wandb-weave/">
+  <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+  <style>
+    :root { --page:#ffffff; --surface:#ffffff; --field:#f4f5f7; --line:rgba(0,0,0,.08);
+      --ink:#111827; --ink-2:#4b5563; --ink-3:#71717a; --accent:#0369a1; --accent-solid:#00bbff; }
+    .dark { --page:#08080a; --surface:#0e0f14; --field:#15161d; --line:rgba(255,255,255,.1);
+      --ink:#e5e7eb; --ink-2:#9ca3af; --ink-3:#8b98ae; --accent:#38bdf8; }
+    @media (prefers-color-scheme: dark) {
+      html:not(.light) { --page:#08080a; --surface:#0e0f14; --field:#15161d; --line:rgba(255,255,255,.1);
+        --ink:#e5e7eb; --ink-2:#9ca3af; --ink-3:#8b98ae; --accent:#38bdf8; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--page); color:var(--ink);
+      font-family:'Funnel Sans',Inter,system-ui,sans-serif; font-size:15px; line-height:1.65; }
+    .ap-header { border-bottom:1px solid var(--line); padding:.8rem 1.25rem;
+      display:flex; align-items:center; gap:.75rem; background:var(--surface); }
+    .ap-home { font-weight:700; font-family:'Funnel Display','Funnel Sans',sans-serif;
+      color:var(--ink); text-decoration:none; letter-spacing:-.01em; }
+    .ap-home:hover { color:var(--accent); }
+    .ap-header .ap-tag { font-size:12px; font-family:'JetBrains Mono',ui-monospace,monospace;
+      color:var(--ink-3); }
+    main { max-width:56rem; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    .ap-crumb { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12px;
+      text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3); margin:0 0 .4rem; }
+    h1 { font-family:'Funnel Display','Funnel Sans',sans-serif; font-size:1.9rem;
+      font-weight:700; line-height:1.2; margin:0 0 .6rem; }
+    .ap-lede { color:var(--ink-2); margin:0 0 .6rem; max-width:44rem; }
+    .ap-self-note { font-size:13px; color:var(--ink-3); margin:0 0 1.5rem; }
+    .ap-self-note a { color:var(--accent); }
+    table { border-collapse:collapse; width:100%; font-size:14px; background:var(--surface);
+      border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    th, td { border-bottom:1px solid var(--line); padding:.55rem .75rem; text-align:left; }
+    th { background:var(--field); font-size:12px; text-transform:uppercase;
+      letter-spacing:.05em; color:var(--ink-2); font-family:'JetBrains Mono',ui-monospace,monospace; }
+    tr.ap-self td { background:color-mix(in srgb, var(--accent-solid) 8%, transparent); }
+    td a, .ap-card a { color:var(--accent); text-decoration:none; font-weight:600; }
+    td a:hover, .ap-card a:hover { text-decoration:underline; }
+    .ap-badge { font-size:11px; font-family:'JetBrains Mono',ui-monospace,monospace;
+      background:var(--field); color:var(--ink-2); border:1px solid var(--line);
+      border-radius:99px; padding:.1rem .45rem; font-weight:600; margin-left:.35rem; }
+    .ap-cards { display:grid; gap:1rem; margin-top:2rem; }
+    .ap-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1rem 1.15rem; }
+    .ap-card h2 { font-size:1rem; margin:0 0 .35rem; font-family:'Funnel Sans',sans-serif; }
+    .ap-card p { margin:0; color:var(--ink-2); font-size:14px; }
+    footer { max-width:56rem; margin:0 auto; padding:0 1.25rem 2.5rem; color:var(--ink-3);
+      font-size:12px; font-family:'JetBrains Mono',ui-monospace,monospace; }
+    footer a { color:var(--ink-3); }
+    table { display:block; overflow-x:auto; }
+
+    .ap-compare-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); margin-top: 1.25rem; }
+    .ap-mini { width: 100%; font-size: 13.5px; margin-top: .6rem; }
+    .ap-mini th { text-transform: none; letter-spacing: 0; }
+    .ap-card-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 13px; margin-top: .75rem; }
+</style>
+</head>
+<body>
+  <header class="ap-header">
+    <a class="ap-home" href="./">AI Arsenal</a>
+    <span class="ap-tag">/compare/laminar-vs-wandb-weave/</span>
+  </header>
+  <main>
+
+    <p class="ap-crumb">Compare</p>
+    <h1>Laminar vs Weights &amp; Biases Weave</h1>
+    <p class="ap-lede">Compare Laminar and Weights &amp; Biases Weave: stars, licence, cost model, maturity and verdict side by side.</p>
+    <p class="ap-self-note">Both columns are catalogue frontmatter — stars and verdicts carry their own
+      <a href="./status/">data-freshness stamps</a>.</p>
+    <section class="ap-compare-grid">
+      
+      <article class="ap-card">
+        <h2><a href="tools/laminar/">Laminar</a></h2>
+        <p>OpenTelemetry-based tracing, evaluation, datasets, and monitoring for LLM and agent applications</p>
+        <table class="ap-mini">
+          <tbody>
+            <tr><th>Stars</th><td>—</td></tr>
+            <tr><th>License</th><td>—</td></tr>
+            <tr><th>Cost</th><td>open-source</td></tr>
+            <tr><th>Maturity</th><td>beta</td></tr>
+            <tr><th>Verdict</th><td>solid-choice</td></tr>
+            <tr><th>Phase</th><td>evaluation-and-observability</td></tr>
+          </tbody>
+        </table>
+        <p class="ap-card-links">
+          <a href="tools/laminar/">Full entry →</a>
+          <a href="alternatives/laminar/">Alternatives to Laminar →</a>
+        </p>
+      </article>
+      
+      <article class="ap-card">
+        <h2><a href="tools/wandb-weave/">Weights &amp; Biases Weave</a></h2>
+        <p>An observability and evaluation toolkit for AI applications from Weights &amp; Biases</p>
+        <table class="ap-mini">
+          <tbody>
+            <tr><th>Stars</th><td>—</td></tr>
+            <tr><th>License</th><td>—</td></tr>
+            <tr><th>Cost</th><td>freemium</td></tr>
+            <tr><th>Maturity</th><td>production</td></tr>
+            <tr><th>Verdict</th><td>solid-choice</td></tr>
+            <tr><th>Phase</th><td>evaluation-and-observability</td></tr>
+          </tbody>
+        </table>
+        <p class="ap-card-links">
+          <a href="tools/wandb-weave/">Full entry →</a>
+          <a href="alternatives/wandb-weave/">Alternatives to Weights &amp; Biases Weave →</a>
+        </p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    Generated from catalogue frontmatter · <a href="./">AI Arsenal</a> ·
+    <a href="./status/">status</a> · <a href="./radar/">radar</a> · <a href="./stack/">stack builder</a>
+  </footer>
+</body>
+</html>

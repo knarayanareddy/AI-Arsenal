@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memori · AI Arsenal</title>
+    <meta name="description" content="Open-source, agent-native memory layer that turns execution traces into reusable state and offers managed production tiers" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/memori/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Memori · AI Arsenal">
+    <meta property="og:description" content="Open-source, agent-native memory layer that turns execution traces into reusable state and offers managed production tiers">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/memori/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Memori · AI Arsenal">
+    <meta name="twitter:description" content="Open-source, agent-native memory layer that turns execution traces into reusable state and offers managed production tiers">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Memori · AI Arsenal","description":"Open-source, agent-native memory layer that turns execution traces into reusable state and offers managed production tiers","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/memori/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Memori</h1><p class="ssg-lede">Open-source, agent-native memory layer that turns execution traces into reusable state and offers managed production tiers</p><div class="ssg-body"><h2>Overview</h2>
+<p>Memori is memory infrastructure for agents that derives reusable state from execution traces, not only from chat messages passed to an SDK. The project describes itself as an LLM-agnostic layer that turns agent execution and conversation into structured, persistent state. It offers an Apache-2.0 open-source library that runs with your own database, plus managed and single-tenant production deployments for enterprises. The company's pitch is that tool failures, fixes and wasted tokens should become memory so agents stop repeating the same errors.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most memory libraries in the catalogue focus on extracting facts from conversations. Memori is worth adding because it focuses on what the agent did: tool calls, failures and successful recoveries. That is a distinct and practical angle for long-running, tool-heavy agents. It also adds an enterprise deployment comparison: the open-source core is free, but managed production starts at $60,000 per year, so readers should separate the library from the commercial platform.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Agent-native memory derived from execution traces and conversation.</li>
+<li>LLM-agnostic layer that works with an existing database and model provider.</li>
+<li>Memory pooling and agent access control through relationship-based pools.</li>
+<li>Drop-in proxy and trace-native integrations, plus operational dashboards.</li>
+<li>Immutable audit logging, SSO/SCIM and optional evaluation and holdout attribution on enterprise plans.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Memori sits between the agent and its model or trace stream. It captures execution events and conversation content, extracts structured memories, and stores them in the operator's database or a managed store. On the next run, relevant memories are retrieved and injected into the agent's context so the model can avoid prior failures and reuse successful paths. Access control pools and memory pooling scope which agents or users can read a given memory. The enterprise managed options add tenant isolation, audit logs and observability over this pipeline.</p>
+<h2>Getting Started</h2>
+<p>Begin with the open-source library and a dedicated test database. Run a small agent with one flaky tool, let Memori capture the failure and recovery, then verify that a later run retrieves the lesson rather than repeating the same error. Review what is stored before enabling it on user data, and define retention and access policies. Teams evaluating managed deployment should request pricing directly; there is no self-serve production tier.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>A coding or ops agent remembers which workaround fixed a recurring API failure and applies it next time.</li>
+<li>A support agent records successful escalation paths and avoids repeating dead-end tool calls.</li>
+<li>An enterprise runs multiple agents with separate memory pools and role-based access to shared memories.</li>
+<li>A research agent accumulates verified findings across long sessions and uses them to guide later steps.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Execution-trace memory targets repeated tool errors, not only stated user preferences.</li>
+<li>Apache-2.0 licensing and bring-your-own-database deployment keep the core library portable.</li>
+<li>Access-control pools and audit logging address enterprise governance needs.</li>
+<li>The same memory concept spans managed cloud, single-tenant cloud, VPC and on-premise deployment.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Managed production pricing starts at $60,000 per year, putting it out of reach for small teams.</li>
+<li>The open-source project is a library, not a complete managed memory service with dashboards and tenant controls.</li>
+<li>The GitHub repository had its latest push in October 2026, so changes are slower than daily-moving projects.</li>
+<li>No independent memory-quality benchmark was identified; vendor performance claims were not reproduced.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Attach Memori to agents through its proxy or trace hooks so tool calls and outcomes are captured automatically. Keep one memory pool per tenant or product, and assign agent identities to restrict reads. Pair it with a durable execution runtime so failed steps are retried with the stored memory available. Export audit logs to your security information and event management system and set retention rules before production use.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.memorilabs.ai/" rel="noopener noreferrer nofollow" target="_blank">Memori</a></li>
+<li><a href="https://www.memorilabs.ai/docs" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://www.memorilabs.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://github.com/MemoriLabs/Memori" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Independent evaluation: <a href="https://rajajeevan.com/ai-agent-memory-platforms" rel="noopener noreferrer nofollow" target="_blank">Raja Jeevan</a>. Pricing, deployment and feature claims come from Memori's website, documentation and repository read on that date; memory behaviour and ROI claims were not tested here.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

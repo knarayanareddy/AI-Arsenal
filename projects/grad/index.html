@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grad · AI Arsenal</title>
+    <meta name="description" content="Open-source post-training stack with CLI and SDKs that turns traces and datasets into small task-specific models and deployable endpoints" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/grad/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Grad · AI Arsenal">
+    <meta property="og:description" content="Open-source post-training stack with CLI and SDKs that turns traces and datasets into small task-specific models and deployable endpoints">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/grad/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Grad · AI Arsenal">
+    <meta name="twitter:description" content="Open-source post-training stack with CLI and SDKs that turns traces and datasets into small task-specific models and deployable endpoints">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Grad · AI Arsenal","description":"Open-source post-training stack with CLI and SDKs that turns traces and datasets into small task-specific models and deployable endpoints","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/grad/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Grad</h1><p class="ssg-lede">Open-source post-training stack with CLI and SDKs that turns traces and datasets into small task-specific models and deployable endpoints</p><div class="ssg-body"><h2>Overview</h2>
+<p>Grad is an open-source post-training stack from Gradiated for turning datasets and production traces into small task-specific models. The repository was created on 2026-11-26, gained attention through a Show HN post on 2026-12-14 with 234 points, and shipped releases v0.12.0 on 2026-12-27 and v0.12.1 on 2026-12-28. It provides a CLI, SDKs for Python, TypeScript, Go, and Rust, and a workflow for importing data, planning cost, training a model, reviewing an evaluation report, and deploying or downloading weights.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Many teams want a small model for a narrow job such as routing prompts, classifying support tickets, extracting decisions, or embedding a domain corpus, but the path from production traces to a deployed checkpoint crosses dataset formatting, training configuration, cost estimation, evaluation, and serving. Grad puts those steps behind one CLI and API while keeping a self-hosted path. The recent Show HN discussion and fast release cadence make it a useful 2026 example of trace-to-model tooling that sits between low-level trainers and managed fine-tuning services.</p>
+<h2>Architecture</h2>
+<p>The <code>grad</code> CLI manages datasets, runs, trainers, integrations, and artifacts. Datasets can be imported from JSONL or Parquet, Hugging Face, or trace sources such as Langfuse, LangSmith, Braintrust, and PostHog. Recipes define preconfigured training jobs: <code>SFTRecipe</code> for supervised LoRA fine-tuning, <code>RouterRecipe</code> for selecting the cheapest model that meets a quality bar, <code>DecisionModelRecipe</code> for calibrated structured decisions, and <code>EmbeddingRecipe</code> for dense retrieval encoders. The README lists DPO, GRPO, Cartridge, and Distill recipes as coming soon. A plan call returns configuration and estimated cost before submission, and <code>grad train</code> accepts a maximum cost cap and can wait for completion. Runs expose evaluation reports, and trained models can be deployed through Gradiated Cloud or downloaded for vLLM and SGLang. The platform can run locally through <code>grad ui</code>, self-hosted on Kubernetes with Helm and Postgres plus S3 storage, or on the hosted service; all commands support <code>--json</code> for agent and CI use.</p>
+<h2>Ecosystem Position</h2>
+<p>Grad overlaps with <a href="./oumi.md" rel="noopener noreferrer nofollow" target="_blank">Oumi</a>, <a href="./hiyouga-llamafactory.md" rel="noopener noreferrer nofollow" target="_blank">LLaMA-Factory</a>, and <a href="./openrlhf.md" rel="noopener noreferrer nofollow" target="_blank">OpenRLHF</a> in post-training, but its boundary is workflow integration rather than the size of its algorithm library. LLaMA-Factory and OpenRLHF expose broad training methods and cluster configurations; Grad emphasises trace import, cost planning, recipes, and deployment for small models. It is closer to an end-to-end platform than a research trainer and is complementary to low-level libraries such as Unsloth or Axolotl when a team needs a hosted or self-hosted job layer rather than direct script control.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">brew install gradiated/tap/grad
+grad login
+
+# Import a sample dataset, inspect the plan and cost, then train
+grad datasets import hf gradiated/yoda --split train
+grad train --plan
+grad train --max-cost-usd 1 --wait
+
+# Deploy the latest model or pull weights for your own serving stack
+grad deploy yoda@latest
+</code></pre>
+<p>SDKs are available as <code>grad-sdk</code> on PyPI, <code>@gradiated/grad</code> on npm, <code>grad-sdk</code> on crates.io, and the Go module from <code>github.com/Gradiated/grad/sdks/go</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Trace-to-router training</strong>: import prompts with quality scores or a judge result, train a router that selects the cheapest adequate model, and inspect the evaluation report before deployment.</li>
+<li><strong>Task-specific decision models</strong>: train compact classifiers or structured decision models from state, question, and expected-output records.</li>
+<li><strong>Supervised fine-tuning from chat logs</strong>: convert curated messages or prompt-completion pairs into a LoRA adapter and deploy it or download weights.</li>
+<li><strong>Self-hosted training platform</strong>: run the CLI against a local UI or a Kubernetes deployment with Postgres and S3 when data cannot leave the organisation's infrastructure.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Connects trace sources, datasets, cost planning, training recipes, evaluation, and deployment in one workflow instead of requiring a custom glue layer.</li>
+<li>Offers Python, TypeScript, Go, and Rust SDKs plus a JSON-friendly CLI, which suits automation and mixed-language teams.</li>
+<li>Keeps data and model ownership options open with local execution, self-hosted Kubernetes, and hosted service paths.</li>
+<li>The README documents explicit cost caps, recipe inputs, and a trainer API for custom sampling, RL losses, distillation, and checkpoints.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The project is in beta; APIs, CLI flags, and recipes may change between releases, and the newest 0.12.x releases landed at the end of the review window.</li>
+<li>GRPO, DPO, Cartridge, and Distill recipes are labelled coming soon, so today's open-source workflow is narrower than the long-term roadmap.</li>
+<li>The hosted quickstart relies on <code>grad login</code>, and self-hosting requires Postgres, S3, and Kubernetes operations; neither path was exercised during this review.</li>
+<li>No independent benchmark compares Grad's cost, model quality, or training throughput with established trainers, and the README's cost claims are product examples rather than reproduced measurements.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Grad sits in the training-and-alignment phase beside <a href="./oumi.md" rel="noopener noreferrer nofollow" target="_blank">Oumi</a>, <a href="./hiyouga-llamafactory.md" rel="noopener noreferrer nofollow" target="_blank">LLaMA-Factory</a>, and <a href="./openrlhf.md" rel="noopener noreferrer nofollow" target="_blank">OpenRLHF</a>. Use it when the missing layer is an opinionated trace-to-model workflow with cost planning and deployment; use <a href="./verl.md" rel="noopener noreferrer nofollow" target="_blank">verl</a> or <a href="./openrlhf.md" rel="noopener noreferrer nofollow" target="_blank">OpenRLHF</a> when you need advanced RL algorithms and multi-node control, and use a dedicated evaluation project when the question is model quality rather than workflow integration.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Gradiated/grad" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://gradiated.com/docs/training/" rel="noopener noreferrer nofollow" target="_blank">Grad training documentation</a></li>
+<li><a href="https://github.com/Gradiated/grad/releases/tag/v0.12.1" rel="noopener noreferrer nofollow" target="_blank">v0.12.1 release</a></li>
+<li><a href="https://gradiated.com/docs/training/trainer-api/" rel="noopener noreferrer nofollow" target="_blank">Trainer API</a></li>
+<li><a href="https://gradiated.com/docs/training/self-hosting/" rel="noopener noreferrer nofollow" target="_blank">Self-hosting guide</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer — draft; source documents fetched 2026-12-28.</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents · AI Arsenal</title>
+    <meta name="description" content="A systematic review of 40 agent-safety benchmarks finds inconsistent threat models and no ranking concordance (Kendall's W = 0.10, p = 0.94); it proposes a six-axis taxonomy and minimum reporting stan" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-agent-safety-benchmark-taxonomy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents · AI Arsenal">
+    <meta property="og:description" content="A systematic review of 40 agent-safety benchmarks finds inconsistent threat models and no ranking concordance (Kendall's W = 0.10, p = 0.94); it proposes a six-axis taxonomy and minimum reporting stan">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-agent-safety-benchmark-taxonomy/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents · AI Arsenal">
+    <meta name="twitter:description" content="A systematic review of 40 agent-safety benchmarks finds inconsistent threat models and no ranking concordance (Kendall's W = 0.10, p = 0.94); it proposes a six-axis taxonomy and minimum reporting stan">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents · AI Arsenal","description":"A systematic review of 40 agent-safety benchmarks finds inconsistent threat models and no ranking concordance (Kendall's W = 0.10, p = 0.94); it proposes a six-axis taxonomy and minimum reporting stan","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-agent-safety-benchmark-taxonomy/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents</h1><p class="ssg-lede">A systematic review of 40 agent-safety benchmarks finds inconsistent threat models and no ranking concordance (Kendall's W = 0.10, p = 0.94); it proposes a six-axis taxonomy and minimum reporting stan</p><div class="ssg-body"><h2>Overview</h2>
+<p>Agent-safety benchmarks have proliferated since late 2023, but they use different threat models, metrics and environments. This paper treats those benchmarks as evaluation instruments and audits them systematically. It catalogs 40 behavioral agent-safety benchmarks plus five adjacent evaluator, defense and dataset artifacts, codes their methodology across six axes and tests whether different benchmarks rank the same models consistently.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is a map of the agent-safety benchmark landscape rather than another single benchmark, useful when choosing which evaluation to run or interpreting a result.</li>
+<li>The consistency check is a direct warning: across 12 models and four benchmarks, the paper reports no evidence of ranking concordance (Kendall's W = 0.10, p = 0.94).</li>
+<li>The six-axis taxonomy and proposed minimum reporting standards give benchmark authors and reviewers concrete gaps to close, especially robustness and longitudinal safety evaluation.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper's first contribution is a structured catalog of 40 behavioral agent-safety benchmarks from 2023 to 2026, plus five adjacent artifacts, with a six-axis taxonomy of benchmark methodology. The authors use that taxonomy to compare threat models, environments, scoring rules and coverage across the corpus. The second contribution is an empirical consistency test: they run multiple models across four benchmarks and compute Kendall's W to see whether the rankings agree. The third is a gap analysis with recommendations for future benchmarks, including robustness testing under equivalent paraphrases, longitudinal evaluation over many sessions, capability-controlled safety reporting and non-adversarial memory evaluation. Together these pieces shift the question from "which benchmark is best?" to "what does this benchmark's methodology let us conclude?"</p>
+<h2>Key Results</h2>
+<ul>
+<li>The review catalogs 40 behavioral agent-safety benchmarks (2023-2026) and five adjacent evaluator, defense or dataset artifacts.</li>
+<li>A cross-benchmark consistency check over 12 models and four benchmarks finds no evidence of ranking concordance: Kendall's W = 0.10 with p = 0.94.</li>
+<li>Methodological concentration is high: 34 of 40 benchmarks are sandboxed, 26 of 40 grant only constrained tools, 28 of 40 use rule-based scoring, 16 of 40 evaluate action-level failures and 24 of 40 are safety-only.</li>
+<li>The coverage matrix shows broad risk coverage but limited methodological convergence. Robustness has zero primary coverage, and the field disproportionately tests externally imposed rather than agent-internal risks.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors collect agent-safety benchmarks and code each one against a six-axis taxonomy of evaluation methodology they propose. They build a coverage matrix across risk categories and compare the threat models, environment fidelity, scoring rules and coverage of the 40 behavioral benchmarks. To test whether benchmark choice changes conclusions, they evaluate 12 models on four benchmarks and compute Kendall's W with 95% confidence intervals; the reported concordance is near zero. They then use the taxonomy and coverage gaps to derive recommendations for future benchmark design. The work is a survey and meta-analysis; it does not introduce a new safety benchmark or defense.</p>
+<h2>Practical Applicability</h2>
+<p>If you select an agent-safety benchmark for a release decision, report which risk categories, environment fidelity and scoring rules it covers, and do not treat its ranking as interchangeable with another benchmark's ranking. Run at least two benchmarks when comparing models; the paper finds that benchmark choice can produce contradictory safety conclusions. When building an internal benchmark, report safety at a matched benign-utility level so that over-refusal does not look like safety, and add perturbation-based robustness checks rather than testing only one fixed task set. Use the taxonomy as a design checklist for threat models and metrics before collecting data.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>As a survey, the findings depend on the benchmark sample and on the authors' coding decisions, and the review stops at the 2023-2026 corpus it assembled. The cross-benchmark consistency test covers 12 models and four benchmarks, so the near-zero concordance is evidence about those instruments rather than a universal law for every agent-safety benchmark. The coverage counts measure whether a category is represented, not how deep any benchmark's evaluation of that category is. The paper does not introduce a new primary benchmark or defense, and no public code repository for its metadata and codings was linked in the arXiv HTML checked on 2026-12-26. No independent reproduction was identified on that date.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The arXiv HTML checked on 2026-12-26 states that structured metadata, taxonomy codings, risk annotations and experimental artifacts are released, but it did not link a public code or data repository. No independent reproduction was identified on that date. The paper is an arXiv preprint submitted 2026-04-11.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This survey provides the landscape context for newer agent-safety benchmarks in the catalog, including <code>chen-2026-redagentbench</code>, <code>li-2026-atbench</code>, <code>tian-2026-safeclawbench</code>, <code>li-2026-mt-agentrisk-toolshield</code> and <code>yang-2026-agentboundary</code>. It is also a meta-level companion to benchmark entries such as AgentDojo, AgentHarm, InjecAgent, AgentBench and SABER, and to the taxonomy-based evaluation recommendations in <code>bhat-2026-tool-calling-validity-audit</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2605.16282" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2605.16282" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

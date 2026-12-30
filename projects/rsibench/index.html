@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RSIBench · AI Arsenal</title>
+    <meta name="description" content="Benchmark that tests whether coding agents can rewrite their own harness from task trajectories and generalize gains to held-out tasks" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/rsibench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RSIBench · AI Arsenal">
+    <meta property="og:description" content="Benchmark that tests whether coding agents can rewrite their own harness from task trajectories and generalize gains to held-out tasks">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/rsibench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RSIBench · AI Arsenal">
+    <meta name="twitter:description" content="Benchmark that tests whether coding agents can rewrite their own harness from task trajectories and generalize gains to held-out tasks">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RSIBench · AI Arsenal","description":"Benchmark that tests whether coding agents can rewrite their own harness from task trajectories and generalize gains to held-out tasks","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/rsibench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RSIBench</h1><p class="ssg-lede">Benchmark that tests whether coding agents can rewrite their own harness from task trajectories and generalize gains to held-out tasks</p><div class="ssg-body"><h2>Overview</h2>
+<p>RSIBench is a benchmark and CLI from the AgentExams project for testing whether a coding agent can inspect its own trajectories, revise the harness that controls future rounds, and carry those revisions to held-out tasks while the model weights stay frozen. The repository was created on 2026-12-25, one day after the arXiv paper, and ships 168 curated tasks across six container-isolated domains with frozen train and test splits. The default protocol evaluates 154 tasks across Terminal-Bench 2.1, DeepSWE, Frontier-Bench, ScienceAgentBench, EdgeBench, and ProgramBench sources.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most agent evaluations hold both the model and the harness fixed, then compare model scores. That misses a practical question for 2026 agent engineering: how much of an agent's result comes from its scaffold, and can an agent improve that scaffold without changing its weights? RSIBench adds a measurement layer for harness edits, with editable-surface guards, a greedy selection rule on the training split, and a sealed test split. It is useful both as a benchmark for recursive self-improvement claims and as a template for teams that want to evaluate harness changes without leaking test tasks into the selection loop.</p>
+<h2>Architecture</h2>
+<p>The harness separates six editable resource modules shared across agents (<code>Shared-6</code>: prompt, rules, skills, hooks, mcp, and workflow) from twelve path-owned TypeScript core modules exposed by the Pi agent (<code>Pi Source-12</code>). Static guards reject edits outside those surfaces. In the default <code>direct</code> selection loop, each candidate harness is evaluated on the full train split with <code>avg@3</code>; a revision is accepted only when mean reward strictly increases, at least two distinct tasks strictly improve, and no task falls from 3/3 to 1/3 or lower. The sealed test split never enters the meta-agent workspace or selection ledger: initial and final harnesses are scored once after search, and infrastructure failures are tracked separately instead of being recorded as zero. The CLI exposes <code>preflight</code>, <code>run</code>, <code>resume</code>, <code>results</code>, <code>report</code>, and <code>ood</code>, with Docker and E2B backends.</p>
+<h2>Ecosystem Position</h2>
+<p>RSIBench overlaps with <a href="./terminal-bench.md" rel="noopener noreferrer nofollow" target="_blank">Terminal-Bench</a> and <a href="./harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a> because it runs real coding-agent tasks in isolated containers and materialises Harbor task packages from pinned upstream commits. Its boundary is different: those projects compare agents on fixed tasks, while RSIBench treats the harness as the object under modification and requires a train/test separation for selection. Compared with <a href="./agentcompass.md" rel="noopener noreferrer nofollow" target="_blank">AgentCompass</a>, which focuses on modular evaluation infrastructure across tasks, environments, and harnesses, RSIBench fixes a narrower protocol for harness self-improvement. It is best used alongside those projects rather than as a substitute for general capability evaluation.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Install Python dependencies and verify the offline CLI
+uv sync --extra dev
+uv run --extra dev pytest tests/ -q
+
+# Materialise the pinned benchmark tasks and check the frozen splits
+uv run python scripts/materialize_benchmarks.py --bench all --check
+
+# Dry-run a Docker evaluation before supplying model credentials
+uv run --extra dev rsibench preflight --agent pi --model gpt-5 --backend docker --dry-run --json
+</code></pre>
+<p>For live runs, install <code>uv sync --extra full</code>, prefetch the agent toolchains with <code>rsibench toolchain install --agent all</code>, export the model API variables, and run <code>rsibench run --bench terminal --agent pi --model gpt-5 --backend docker --pi-evolution-mode source</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Self-improvement research</strong>: test whether a frozen-weight model can revise prompts, skills, hooks, MCP configuration, or core execution modules and keep gains on unseen tasks.</li>
+<li><strong>Harness engineering ablation</strong>: compare prompt-only edits against structural changes to the agent loop or tool runtime under the same train/test protocol.</li>
+<li><strong>Cross-agent scaffold comparison</strong>: run Pi, Claude Code, or Codex through one benchmark interface to separate agent scaffold effects from base-model capability.</li>
+<li><strong>Evaluation design reference</strong>: reuse the sealed held-out split and greedy acceptance rule when building an internal benchmark for agent-harness changes.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Holds model weights fixed and measures harness changes directly, which makes it one of the clearer protocols for recursive self-improvement claims.</li>
+<li>Uses frozen train/test splits, container-isolated verifiers, and a final one-shot test evaluation to limit overfitting during harness search.</li>
+<li>Supports multiple agent surfaces and exposes a dry-run preflight plus resumable runs, which lowers the cost of debugging evaluation infrastructure.</li>
+<li>Apache-2.0 licensed and backed by a paper, a project page, and published task packages.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The benchmark is new, with a small star count and an early CLI; backend interfaces, task manifests, and scoring details may change.</li>
+<li>Live runs require Docker or E2B, pinned agent toolchains, and model API credentials, so setup cost is higher than a static question-answering evaluation.</li>
+<li>Coverage is limited to six selected coding and reasoning environments; results do not establish general agent capability or transfer to arbitrary production harnesses.</li>
+<li>The selection rule and held-out protocol are research choices, not independently validated standards, and gains may depend on the specific agent adapter and baseline harness.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>RSIBench sits in the benchmark-and-eval phase beside <a href="./harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a>, the runner it uses for several task suites, and <a href="./terminal-bench.md" rel="noopener noreferrer nofollow" target="_blank">Terminal-Bench</a>, the source of its terminal tasks. Use <a href="./agentcompass.md" rel="noopener noreferrer nofollow" target="_blank">AgentCompass</a> or <a href="./inspect-evals.md" rel="noopener noreferrer nofollow" target="_blank">Inspect Evals</a> for broader task libraries and fixed-harness evaluation, and use RSIBench when the harness itself is the variable being tested.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/AgentExams/RSIBench" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://rsigym.org/" rel="noopener noreferrer nofollow" target="_blank">Project page and leaderboard</a></li>
+<li><a href="https://arxiv.org/abs/2612.41450" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.41450)</a></li>
+<li><a href="https://huggingface.co/papers/2612.41450" rel="noopener noreferrer nofollow" target="_blank">Hugging Face paper page</a></li>
+<li><a href="https://rsigym.org/tasks/" rel="noopener noreferrer nofollow" target="_blank">Task browser</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer — draft; source documents fetched 2026-12-28.</em></p>
+</div></article></div>
+  </body>
+</html>

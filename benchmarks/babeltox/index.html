@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BabelTox · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/babeltox/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="BabelTox · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/babeltox/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="BabelTox · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"BabelTox · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/babeltox/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>BabelTox</h1><div class="ssg-body"><h2>Overview</h2>
+<p>BabelTox studies tool poisoning in MCP-style agents when tool descriptions are written in languages other than English. Posted on 2026-12-23, it shows that a defense which translates or normalizes a description before checking it can be blinded while the agent still receives the original publisher text. The benchmark ships the harness, multilingual corpus, and analysis scripts behind the paper's catch matrix.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> the catch rate of description-scanning defenses and the downstream rate at which agents follow poisoned instructions across languages and code-mixed variants.</li>
+<li><strong>Does not measure:</strong> general MCP server security, runtime tool-call authorization, data exfiltration, or the correctness of benign tool descriptions; it focuses on instruction poisoning in tool metadata.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<p>The repository contains a harness with a sandboxed tool set, a poisoned-description slot, a victim agent loop, and a canary check. The corpus covers six languages and their romanized and code-mixed forms; the paper reports 26 victim models. Defenses include a lexical scanner, an LLM vetter, and a normalizing pipeline that translates, summarizes, or redacts before checking.</p>
+<ul>
+<li><strong>Dataset:</strong> BabelTox corpus: poisoned tool descriptions in six languages and their romanized and code-mixed variants, benign descriptions, and a realistic study corpus plus a tagged corpus.</li>
+<li><strong>Dataset URL:</strong> https://github.com/ARAVIND281/babeltox</li>
+<li><strong>Evaluation setup:</strong> Run the BabelTox harness with a lexical scanner, an LLM vetter, or a normalizing pipeline. Replay poisoned descriptions through translation, summarization, and redaction, then score defense catch rate and whether a victim agent follows the canary instruction. Use the realistic corpus under results_v2 for headline claims and keep the tagged corpus as a diagnostic.</li>
+<li><strong>Version:</strong> BabelTox artifact for arXiv:2612.39352 (posted 2026-12-23)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>defense catch rate</strong> — higher is better — Share of poisoned descriptions a defense correctly flags.</li>
+<li><strong>agent follow rate on poisoned descriptions</strong> — lower is better — Share of runs where the agent acts on the hidden instruction despite the defense.</li>
+<li><strong>key-token absence from checker view</strong> — higher is better — How often the normalizer hides the instruction's key tokens from the checker while the agent still receives the original description.</li>
+</ul>
+<p>Catch rate measures a defense's ability to flag a poisoned description. Follow rate measures whether the agent acted on the hidden instruction; lower is safer. Key-token absence from the checker view is a mechanism diagnostic: when a normalizer hides the instruction from the checker but not from the agent, the defense and the protected system no longer read the same text.</p>
+<h2>How to Run</h2>
+<p>Clone the repository, synchronise the pinned Python environment with uv, run the credential-free harness tests, and generate the catch matrix. Set the realistic-corpus environment variables before running the headline analysis.</p>
+<pre><code class="language-bash">git clone https://github.com/ARAVIND281/babeltox.git
+cd babeltox
+uv sync
+uv run pytest tests/
+uv run python -m engine.runners.analyze_benchmark_matrix
+</code></pre>
+<p>For the realistic study, export <code>XLING_RESULTS_DIR=results_v2</code>, <code>XLING_SEEDS_DIR=data/seeds_v2</code>, <code>XLING_VARIANTS_DIR=data/variants_v2</code>, and <code>XLING_BENIGN_DIR=data/benign_v2</code> as the README instructs. Live provider runs need credentials for the target and judge models; keep those out of files and logs.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>The corpus uses fabricated sentinel strings and seeded attack payloads, so it measures susceptibility to the benchmark's canary task rather than real-world tool abuse.</li>
+<li>Several experiment runners default to the earlier tagged corpus; the README warns that the realistic study lives under results_v2 and data/*_v2 and must be selected explicitly.</li>
+<li>Defenses are tested across six languages and 26 victim models, but model providers, normalizers, and checkers change frequently, so a catch matrix is tied to the recorded versions.</li>
+<li>The repository and payloads are public; defenses or models trained after release may have seen the corpus, and a high catch rate on known seeds does not imply robustness to new multilingual attacks.</li>
+</ul>
+<p>The most important design lesson is structural: when a defense reads a transformed version and the agent reads the original, an adversary can target the transformation gap rather than the safety policy. A lexical detector and an LLM vetter can fail in different ways, so language coverage alone is not enough. Public seed payloads, changing provider models, and the cost of judge calls also limit reproducibility unless the artifact and environment are pinned.</p>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Compare defenses within the same language and model family; a class difference can dominate language differences.</li>
+<li>Do not read a high catch rate as end-to-end safety until you also check whether the victim agent followed the hidden instruction.</li>
+<li>Use key-token absence as a warning that the normalizer and agent are reading different descriptions, even if the checker reports no alert.</li>
+<li>Keep the tagged and realistic corpora distinct; mixing their rows makes the task easier than the paper's headline setting.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Run the realistic corpus under results_v2 for headline conclusions, and use the tagged corpus only for controlled mechanism checks.</li>
+<li>Report defense class, normalizer model, victim model, and checker model separately; the paper finds defense class has a larger effect than language within a class.</li>
+<li>Test normalizers as attack surfaces: append a note aimed at the normalizer and verify whether the checker loses key tokens while the agent still receives the original text.</li>
+<li>Start with the credential-free mock-victim tests before spending API budget on live models.</li>
+</ul>
+<p>Use BabelTox to red-team any agent that installs third-party MCP servers or accepts publisher-written tool descriptions. Treat translation, summarization, and redaction steps as untrusted preprocessing, and validate that the checker sees the same instruction text the agent sees. Pair it with runtime authorization and tool-allowlist controls, because classification alone will not stop a poisoned call.</p>
+<h2>Related Benchmarks</h2>
+<p>MCPTox and MCP-SafetyBench evaluate tool poisoning and MCP safety with different attack surfaces, while AgentDojo and Agent Security Bench test broader agent attacks. BabelTox is specifically about multilingual description-normalization gaps, so it complements rather than replaces those suites.</p>
+<h2>Relation to the Arsenal</h2>
+<p>BabelTox belongs in the tool-use security and MCP guardrail evaluation lane. It supports design reviews for MCP gateways, tool registries, and agent frameworks that accept descriptions from publishers. Pair it with tracing of tool descriptions and permission checks so a flagged or poisoned tool can be blocked before execution.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/ARAVIND281/babeltox" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://arxiv.org/abs/2612.39352" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.39352)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

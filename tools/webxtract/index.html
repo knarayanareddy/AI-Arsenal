@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Webxtract · AI Arsenal</title>
+    <meta name="description" content="99 KB MIT-licensed JavaScript model that extracts article title, authors, date, and body text or Markdown from raw HTML on CPU" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/webxtract/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Webxtract · AI Arsenal">
+    <meta property="og:description" content="99 KB MIT-licensed JavaScript model that extracts article title, authors, date, and body text or Markdown from raw HTML on CPU">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/webxtract/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Webxtract · AI Arsenal">
+    <meta name="twitter:description" content="99 KB MIT-licensed JavaScript model that extracts article title, authors, date, and body text or Markdown from raw HTML on CPU">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Webxtract · AI Arsenal","description":"99 KB MIT-licensed JavaScript model that extracts article title, authors, date, and body text or Markdown from raw HTML on CPU","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/webxtract/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Webxtract</h1><p class="ssg-lede">99 KB MIT-licensed JavaScript model that extracts article title, authors, date, and body text or Markdown from raw HTML on CPU</p><div class="ssg-body"><h2>Overview</h2>
+<p>Webxtract is a small JavaScript library that reads raw HTML and returns an article record: title, authors, publication date, body text, and optionally Markdown or cleaned HTML. It uses a streaming HTML tokenizer and quantized decision trees rather than per-site rules, runs entirely on CPU, and ships with no runtime dependencies. The project appeared on Hacker News on 2026-12-21 and published v0.0.7 on 2026-12-24.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Article extraction is a common first step in news, feed, and RAG pipelines, but many implementations either ship a large browser stack or send every page to an LLM. Webxtract occupies the lightweight end: pass HTML you already fetched, get a structured article or a non-article signal, and avoid network calls and model keys during extraction. It fits next to Trafilatura, Firecrawl's HTML extractor, and other scrapers in the data-ingestion phase.</p>
+<h2>Key Features</h2>
+<ul>
+<li><code>extract(html, { url, formats })</code> with text, Markdown, and HTML output modes, plus optional YAML frontmatter for Markdown.</li>
+<li>Article metadata including <code>title</code>, <code>authors</code>, <code>publishedAt</code>, <code>isArticle</code>, site, language, and confidence scores.</li>
+<li>Rich fields such as images, embeds, code blocks, equations, charts, footnotes, and schema.org metadata when Markdown or HTML is requested.</li>
+<li>Batch extraction through <code>extractMany</code> and a separate Node worker pool for CPU parallelism.</li>
+<li>Node.js 20+ and browser bundles around 99 KB gzipped, with input HTML up to 10 MiB.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The HTML is scanned once into text blocks such as headings, paragraphs, and links without building a browser DOM. For each candidate block, Webxtract measures position, length, tag context, and relationships to nearby blocks. Quantized decision trees then score blocks for title, authors, publication date, and article body; selected blocks are stitched into the returned record. Text-only extraction follows a faster path, while requesting Markdown or HTML turns on the richer experimental extraction path, which can select a different region of the page. The model is embedded in the package, so extraction needs neither a network fetch nor an external API key.</p>
+<h2>Getting Started</h2>
+<p>Install the npm package and pass an HTML string:</p>
+<pre><code class="language-bash">npm install webxtract
+</code></pre>
+<pre><code class="language-js">import { extract } from 'webxtract';
+
+const article = await extract(html, { url });
+console.log(article.title, article.authors, article.publishedAt);
+console.log(article.isArticle, article.bodyText, article.bodyConfidence);
+</code></pre>
+<p>For Markdown, pass <code>{ formats: ['markdown'] }</code>; add <code>frontmatter: true</code> to include a YAML header. Python support is mentioned on the project site but is unreleased on the npm package.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Feed and archive ingestion</strong>: turn fetched article HTML into title, author, date, and body records before storing or indexing.</li>
+<li><strong>Retrieval preprocessing</strong>: create clean Markdown chunks for a RAG corpus without paying an LLM for every page.</li>
+<li><strong>Browser-side reader tools</strong>: extract an article in a browser bundle where network calls to an extraction API are undesirable.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The package is small and has no runtime dependencies, so it can sit in a server worker, edge function, or browser bundle without a Chromium process. The <code>isArticle</code> flag and confidence scores give callers a way to route product pages away from article indexing. v0.0.7 also reports improvements on image and caption Markdown, YAML frontmatter, and product-page classification. The project publishes its extraction benchmarks and limitations, including the datasets used and the fact that they informed development.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Webxtract only reads HTML you supply; it does not fetch pages or execute JavaScript, so a crawler with browser rendering is still required for client-rendered sites. The version is v0.0.7, created on 2026-12-21, and rich Markdown/HTML extraction is explicitly experimental. In the project's own comparison, Webxtract and Firecrawl HTML were timed separately from other extractors, and the authors say small timing differences are inconclusive. The benchmarks are project-run, and no independent evaluation was found. Date extraction can turn a month-only value such as January 2012 into 2012-01-01 while preserving the raw text; callers that need exact dates should check <code>publishedAtRaw</code>. Output HTML and Markdown should be sanitized before rendering.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Pair Webxtract with a crawler such as Trafilatura's fetcher, Firecrawl, or your own HTTP client; keep fetching and extraction as separate stages.</li>
+<li>Check <code>isArticle</code> before indexing a page, and keep the raw HTML plus confidence scores so a later model can re-extract without re-fetching.</li>
+<li>Use the worker-pool batch API for offline archives, and the single-document API inside request handlers.</li>
+<li>Treat rich Markdown as a convenience layer: validate and sanitize links, images, and embedded HTML before showing output to users.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://webxtract.taekim.dev/" rel="noopener noreferrer nofollow" target="_blank">Webxtract live demo and benchmarks</a></li>
+<li><a href="https://github.com/taehnkim/webxtract" rel="noopener noreferrer nofollow" target="_blank">Webxtract GitHub repository</a></li>
+<li><a href="https://github.com/taehnkim/webxtract/releases/tag/v0.0.7" rel="noopener noreferrer nofollow" target="_blank">Webxtract v0.0.7 release</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The Show HN post on 2026-12-21 recorded 9 points and 2 comments. The repository had 990 stars on 2026-12-28 and published v0.0.7 on 2026-12-24. The benchmark numbers and latency figures are reported by the project on its own site; no independent benchmark or production case study was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>t3os · AI Arsenal</title>
+    <meta name="description" content="Headless Ubuntu-based operating system image tuned for dedicated coding-agent PCs, with Claude Code, Codex and T3 Code preinstalled" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/t3os/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="t3os · AI Arsenal">
+    <meta property="og:description" content="Headless Ubuntu-based operating system image tuned for dedicated coding-agent PCs, with Claude Code, Codex and T3 Code preinstalled">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/t3os/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="t3os · AI Arsenal">
+    <meta name="twitter:description" content="Headless Ubuntu-based operating system image tuned for dedicated coding-agent PCs, with Claude Code, Codex and T3 Code preinstalled">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"t3os · AI Arsenal","description":"Headless Ubuntu-based operating system image tuned for dedicated coding-agent PCs, with Claude Code, Codex and T3 Code preinstalled","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/t3os/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>t3os</h1><p class="ssg-lede">Headless Ubuntu-based operating system image tuned for dedicated coding-agent PCs, with Claude Code, Codex and T3 Code preinstalled</p><div class="ssg-body"><h2>Overview</h2>
+<p>t3os is an opinionated operating-system image for a spare PC whose only user is a fleet of coding agents. It is not a new Linux distribution: it installs Ubuntu 26.04 Server with Claude Code, Codex and T3 Code, removes interactive desktop assumptions, and applies settings that reduce permission prompts and let agents install tools and keep working across reboots. A setup playbook lets a coding agent build the USB installer on the user's main computer, erase the target disk and connect the new box to a network.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Coding agents often run inside an existing laptop environment where sandbox rules, macOS-only command syntax, sleep settings and competing interactive sessions cause friction. t3os takes the opposite approach: give agents a disposable, dedicated x86 machine with passwordless <code>sudo</code>, a persistent network identity and a clean Ubuntu base. It is relevant to teams building agent sandboxes and to individuals who want an always-on execution box without designing a custom VM image. The project reached 1,762 stars after its 2026-12-21 creation and shipped 0.0.8 on 2026-12-27.</p>
+<h2>Architecture</h2>
+<p>The repository is a setup and configuration layer over Ubuntu 26.04 Server rather than a forked kernel or distribution. <code>setup/PLAYBOOK.md</code> drives an agent through inspecting the host, selecting the target disk, building an installer, writing the image and joining the machine to the network. On first boot the image installs current copies of Claude Code, Codex and T3 Code, enables SSH with key-only access, sets the machine to stay awake and restart after a crash, and configures a firewall that trusts the local network while requiring the user's SSH key for new external connections. Tailscale is optional for remote reach. Updates are user-approved and preserve the disk layout; the base system remains ordinary Ubuntu with <code>apt</code>, systemd and standard Linux tooling, which keeps the operational model legible to agents.</p>
+<h2>Ecosystem Position</h2>
+<p>t3os is infrastructure around coding agents, not an agent itself. It sits below <a href="./t3-code.md" rel="noopener noreferrer nofollow" target="_blank">T3 Code</a>, Claude Code and Codex: those tools supply the planning and editing loop, while t3os supplies a dedicated Ubuntu host with the permissions and lifecycle they expect. Compared with running agents in containers or a general-purpose VM, t3os trades flexibility and safety isolation for a persistent, full-control machine that agents can administer directly. It overlaps with <a href="./openclaw.md" rel="noopener noreferrer nofollow" target="_blank">OpenClaw</a> only in the sense that both target always-on agent workloads; OpenClaw is an agent platform, while t3os is the operating environment underneath it.</p>
+<h2>Getting Started</h2>
+<p>The intended path is to run a coding agent such as T3 Code, Claude Code or Codex on a separate computer and give it this prompt:</p>
+<pre><code class="language-text">Set up t3os for me. Run this command, then follow ~/t3os/setup/PLAYBOOK.md:
+curl -fsSL -o ~/t3os.tar.gz https://github.com/pingdotgg/t3os/releases/latest/download/t3os.tar.gz &amp;&amp; mkdir ~/t3os &amp;&amp; tar xzf ~/t3os.tar.gz -C ~ &amp;&amp; rm ~/t3os.tar.gz
+</code></pre>
+<p>Requirements are a spare 64-bit Intel or AMD PC with at least 8 GB RAM and 128 GB disk, an 8 GB USB drive, and a Mac or Linux machine with about 10 GB free to build the stick. The README warns that setup erases the target disk and the USB drive; read <code>setup/PLAYBOOK.md</code> before running it.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Dedicated coding-agent box</strong>: turn an unused mini PC into a headless machine where multiple long-running threads can work without contending with a developer's desktop.</li>
+<li><strong>Agent-maintained build runner</strong>: let a coding agent install compilers, run test suites and restart its own machine while the user reaches it over SSH or Tailscale.</li>
+<li><strong>Repeatable homelab setup</strong>: rebuild the same Ubuntu Agent environment from the same playbook when a test machine is corrupted or replaced.</li>
+<li><strong>Try a high-autonomy workflow safely on spare hardware</strong>: evaluate long-running self-administering agents on a machine that contains no personal files or credentials.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Starts from ordinary Ubuntu 26.04 Server, so agents can use familiar package management and Linux tools.</li>
+<li>Configures passwordless <code>sudo</code>, persistent uptime and crash restart specifically for headless agent workloads.</li>
+<li>Keeps the setup path in a versioned playbook that a coding agent can read and execute, rather than an opaque image builder.</li>
+<li>Uses SSH key authentication and an external-connection firewall instead of opening a broad remote shell.</li>
+<li>Documents tested hardware and known failure modes, including Wi-Fi, NVIDIA and bwrap issues, that buyers will hit.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The README is unusually direct about the costs: t3os erases the disk, offers no backup or rollback, leaves the disk unencrypted and trusts other machines on the local network to reach services an agent starts. It targets a single spare x86 machine, does not support ARM, and has no tested path for laptops or older PCs. Several Wi-Fi cards, NVIDIA GPUs and bwrap browser launches need manual workarounds, and first boot downloads current tool versions, so setup can fail on network or package changes. The project is alpha 0.0.8 with no security isolation between multiple tenants, and the README notes that most of the lower section was generated by the author's models, so claims should be checked against the playbook before production use. I did not build the USB installer or boot a PC.</p>
+<h2>Relation to the Arsenal</h2>
+<p>t3os is the host layer for the coding-agent tools already in the catalog, especially <a href="./t3-code.md" rel="noopener noreferrer nofollow" target="_blank">T3 Code</a>, and a concrete alternative to generic container sandboxes when an agent needs a full machine instead of a process. Compare it with <a href="./openclaw.md" rel="noopener noreferrer nofollow" target="_blank">OpenClaw</a> only as a deployment choice: OpenClaw provides agent channels and a runtime, while t3os provides the OS on which an agent runtime can live. Teams with untrusted workloads should pair the project with a hypervisor or separate VLAN rather than treating passwordless <code>sudo</code> on a physical PC as a security boundary.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/pingdotgg/t3os" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://t3os.dev" rel="noopener noreferrer nofollow" target="_blank">t3os website</a></li>
+<li><a href="https://github.com/pingdotgg/t3os/blob/main/setup/PLAYBOOK.md" rel="noopener noreferrer nofollow" target="_blank">Setup playbook</a></li>
+<li><a href="https://github.com/pingdotgg/t3os/blob/main/docs/security.md" rel="noopener noreferrer nofollow" target="_blank">Security notes</a></li>
+<li><a href="https://github.com/pingdotgg/t3os/releases" rel="noopener noreferrer nofollow" target="_blank">Releases</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

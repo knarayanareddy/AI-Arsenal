@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mutation Testing for Assessing RAG Pipeline Reliability: The System Prompt as the Primary Grounding Mechanism · AI Arsenal</title>
+    <meta name="description" content="Mutation testing across RAG retrieval, context assembly, generation configuration, and query formulation shows grounding-instruction removal causes the largest hallucination jump, while retrieval and " />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/momtaz-2026-mutation-testing-rag/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Mutation Testing for Assessing RAG Pipeline Reliability: The System Prompt as the Primary Grounding Mechanism · AI Arsenal">
+    <meta property="og:description" content="Mutation testing across RAG retrieval, context assembly, generation configuration, and query formulation shows grounding-instruction removal causes the largest hallucination jump, while retrieval and ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/momtaz-2026-mutation-testing-rag/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Mutation Testing for Assessing RAG Pipeline Reliability: The System Prompt as the Primary Grounding Mechanism · AI Arsenal">
+    <meta name="twitter:description" content="Mutation testing across RAG retrieval, context assembly, generation configuration, and query formulation shows grounding-instruction removal causes the largest hallucination jump, while retrieval and ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mutation Testing for Assessing RAG Pipeline Reliability: The System Prompt as the Primary Grounding Mechanism · AI Arsenal","description":"Mutation testing across RAG retrieval, context assembly, generation configuration, and query formulation shows grounding-instruction removal causes the largest hallucination jump, while retrieval and ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/momtaz-2026-mutation-testing-rag/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Mutation Testing for Assessing RAG Pipeline Reliability: The System Prompt as the Primary Grounding Mechanism</h1><p class="ssg-lede">Mutation testing across RAG retrieval, context assembly, generation configuration, and query formulation shows grounding-instruction removal causes the largest hallucination jump, while retrieval and </p><div class="ssg-body"><h2>Overview</h2>
+<p>RAG teams often check answer quality with a fixed test set, but they rarely test whether the pipeline fails gracefully when a component changes or breaks. This paper adapts mutation testing to RAG by defining operators across four stages: retrieval, context assembly, generation configuration and query formulation. It evaluates those mutations on a deployed multilingual heritage RAG system with multiple LLM judges and two generator models. The headline finding is that removing the grounding instruction in the system prompt causes much more hallucination than the retrieval mutations studied.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It offers a structured reliability test across the whole RAG pipeline instead of only end-to-end answer accuracy on clean inputs.</li>
+<li>It identifies the system prompt's grounding instruction as the primary mechanism keeping answers tied to retrieved context in the tested domain.</li>
+<li>It distinguishes relevance failures from faithfulness failures and reports where the two diverge, which helps teams target their validation checks.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper defines a set of mutation operators for four RAG stages: retrieval, context assembly, generation configuration and query formulation. It applies them to a deployed heritage RAG system built over a multilingual collection of 15th-century incunabula, using multiple independent LLM judges and two generator models. It also introduces an adversarial context operator to probe whether the model relies on retrieved context or parametric knowledge. Statistical tests compare mutation effects, and the authors argue the operators are system-agnostic and reusable across RAG pipelines.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Retrieval and context mutations mainly reduced relevance while preserving faithfulness, whereas removing the grounding instruction caused substantial hallucination (2026).</li>
+<li>The stronger generator exhibited more hallucination when the grounding instruction was removed, according to the paper (2026).</li>
+<li>The adversarial context operator showed that the model relied on retrieved context rather than parametric knowledge in this specialized heritage domain (2026).</li>
+<li>Statistical tests found significant effects for generation mutations and non-significant results for all retrieval mutations in this evaluation (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>Mutation operators are defined across retrieval, context assembly, generation configuration and query formulation, then injected into a deployed multilingual heritage RAG system. Multiple independent LLM judges score outputs, and the experiment repeats with two generator models. An adversarial context operator tests dependence on retrieved material. Statistical significance is checked for generation and retrieval mutations. Because the operators are described as system-agnostic, the method is intended to be ported to other RAG pipelines, though this paper evaluates one deployed system and domain.</p>
+<h2>Practical Applicability</h2>
+<p>If you operate a RAG system, add mutation cases to your release tests: remove or weaken the grounding instruction, inject contradictory context, and perturb retrieval and query construction. Track faithfulness and relevance separately, because retrieval failures may lower relevance without triggering a faithfulness alarm. Include a test with your strongest generator, since this paper found it hallucinated more when grounding was removed. Do not assume that passing clean-input evaluations covers prompt or configuration regressions.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The evaluation covers one deployed heritage corpus of 15th-century incunabula, so the dominant role of the grounding instruction may differ in domains with stronger parametric knowledge or more structured data. The abstract does not name the LLM judges, report inter-judge agreement or give effect sizes, and all retrieval mutations were statistically non-significant in this setup. The adversarial context operator is novel here, but its construction is not detailed in the abstract. No code or mutation harness is listed on the arXiv record, no independent replication was identified as of 2026-12-28, and this review examined only the abstract and metadata.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The arXiv record lists no code repository and no third-party replication was identified by 2026-12-28. A follow-up should release the mutation operator library and judge prompts, then test the same operators on general web QA and enterprise corpora. Comparing LLM judge scores against human ratings would help show whether the relevance-versus-faithfulness split is a property of the pipeline or of the judges.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper belongs with evaluation research and RAG reliability work. It complements <code>butt-2026-hidden-cost-rag-own-answer</code>, which studies a prompt-level defence against poisoned passages, and <code>li-2026-rank-r1-reproducibility</code>, which shows how sensitive retrieval evaluations can be to protocol details. It also connects to <code>switzer-2026-llm-wiki-vs-raw-documents</code>, where a compiled knowledge representation changes where RAG stages fail.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.37218" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.37218" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-28</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

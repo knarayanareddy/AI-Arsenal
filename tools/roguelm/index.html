@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rogue · AI Arsenal</title>
+    <meta name="description" content="Open-source tool that edits MLP weights in open-weight LLMs to reduce refusals without fine-tuning or a single refusal vector" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/roguelm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Rogue · AI Arsenal">
+    <meta property="og:description" content="Open-source tool that edits MLP weights in open-weight LLMs to reduce refusals without fine-tuning or a single refusal vector">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/roguelm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Rogue · AI Arsenal">
+    <meta name="twitter:description" content="Open-source tool that edits MLP weights in open-weight LLMs to reduce refusals without fine-tuning or a single refusal vector">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Rogue · AI Arsenal","description":"Open-source tool that edits MLP weights in open-weight LLMs to reduce refusals without fine-tuning or a single refusal vector","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/roguelm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Rogue</h1><p class="ssg-lede">Open-source tool that edits MLP weights in open-weight LLMs to reduce refusals without fine-tuning or a single refusal vector</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> Rogue reduces refusals in open-weight models by rotating selected MLP neuron pairs rather than fine-tuning or finding a single refusal direction. It is a safety-research tool, not a production guardrail: it intentionally weakens refusals and reports capability loss.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Rogue is an Apache-2.0 Python package for editing open-weight language models without fine-tuning. It compares how individual MLP neurons behave during refusals and ordinary answers, scores neurons by how much they contribute to refusals versus compliance, then rotates pairs of columns in the MLP output matrix by 90 degrees. The rotation is designed to preserve the edited matrices' singular values and avoid the sign-flip failure where a model argues for the opposite of what was asked.</p>
+<p>The project appeared on Hacker News as a Show HN on 2026-12-25 and reported checkpoints for Gemma 4 26B A4B IT and Qwen4 35B A3B, with community GGUF conversions. It is explicit about the risk: editing weights can weaken safeguards and reduce accuracy, and users should evaluate in an isolated setting. That places it firmly in model-editing research rather than as an alternative to a standard fine-tuning workflow.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Rogue is a useful example of a third path beside refusal-vector ablation and refusal training. Instead of finding one direction in activation space and subtracting it, it works in weight space, rotates neuron columns and repeats the process with a judge in the loop. The repository includes experiment reports and evaluation scripts, which makes the technique easier to inspect than a one-line abliteration script.</p>
+<p>It belongs in the model-layer folder because it modifies model weights directly, but its purpose is adversarial analysis of refusal behavior. The catalog should not present it as a way to improve a production model. Read it alongside alignment research, red-team evaluation methods and safety tips, and treat the published refusal and capability numbers as author measurements until independent tests reproduce them.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Neuron scoring that compares activity during refusals with activity during compliance and ordinary generation.</li>
+<li>90-degree rotation of paired output-matrix columns, intended to preserve singular values and avoid inverted answers.</li>
+<li>Iterative rounds that generate new responses, judge them and stop when refusals fall below a target or a capability-drift budget is reached.</li>
+<li>A judge that separates delivered answers, refusals, inverted answers, off-target responses and runaway outputs.</li>
+<li>Support for Gemma 4 and Qwen4 mixture-of-experts checkpoints plus standard dense transformers.</li>
+<li>CLI and Python package on PyPI, with optional vLLM and benchmark extras and a configurable OpenAI-compatible judge endpoint.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The edit loop measures MLP neuron contributions across two sets of prompts: prompts the model refuses and prompts it answers normally. High-scoring neurons are paired with less active partners and rotated in the MLP output matrix. The rotation is a structured transform rather than a sign flip, so the model is meant to lose refusal behavior without being pushed into the opposite behavior. After each round, the tool generates fresh responses, sends them through a judge and repeats the edit.</p>
+<p>The judge is a separate model reached through an OpenAI-compatible endpoint, by default OpenRouter. That means the quality signal depends on the judge's calibration; the README recommends calibrating it against hand labels before a scored run and accounting for inference costs. The iterative loop continues until refusal rate falls below a target or the edit budget for capability drift is reached. The repository's experiment reports cover MoE routing behavior, capabilities and model comparisons, but the results are produced by the project authors.</p>
+<h2>Getting Started</h2>
+<p>Install the package in a fresh Python 3.10 or newer environment. For generation, the README asks for the vLLM extra on a Linux GPU server; benchmark extras add the evaluation dependencies. Set the judge endpoint, model and API key through environment variables rather than shell history, and confirm enough GPU memory exists to load the checkpoint in vLLM and Transformers in separate phases.</p>
+<p>The README warns that Qwen4 needs a compatible runtime and that the default vLLM 0.35.0 resolution may not run it; check the model requirements before choosing a build. Start on a small evaluation set, inspect the judge's labels by hand, and keep the edited checkpoint isolated from any production model. The Show HN discussion and README link the experiment reports; the follower count and model list are not a substitute for your own acceptance test.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Refusal-mechanism research</strong>: compare weight-space rotation with activation-space ablation on the same open model and prompt set.</li>
+<li><strong>Safeguard stress testing</strong>: measure how much refusal behavior an open-weight model retains after an adversary edits its weights, and what capability cost comes with the change.</li>
+<li><strong>Reproduction studies</strong>: use the public configs, experiment reports and community GGUF conversions to check whether reported refusal reductions and MMLU-Pro drops reproduce.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The rotation mechanism is documented and includes scripts, checkpoints and experiment reports rather than only a command-line wrapper.</li>
+<li>The iterative judge-and-drift loop gives a structured way to stop edits before the model becomes incoherent.</li>
+<li>It works on stock open-weight checkpoints and supports a mix of dense and mixture-of-experts models.</li>
+<li>Explicit risk warnings and a separate judge make the safety trade-off visible to researchers.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>It deliberately removes refusal behavior. Do not use it for a production assistant, a regulated system or any deployment where refusals are a safety control.</li>
+<li>The reported results are author-run. The Show HN summary and README report refusal rates falling from about 95-97% to 7.9% for Gemma 4 and 8.6% for Qwen4, while MMLU-Pro fell from 83.1 to 79.6 and from 85.0 to 83.1 respectively. No independent replication was found on 2026-12-28.</li>
+<li>Results vary across runs, settings and judges. The judge is a model with its own biases and can categorize refusal-like text as delivered or inverted incorrectly unless calibrated.</li>
+<li>Editing open-weight models may violate license or policy terms, and the project does not establish that the resulting model is safe for any public distribution.</li>
+<li>The tool requires a Linux GPU environment for generation and benchmarking, plus an external judge endpoint, so it is not a laptop-only workflow.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Run the edit and evaluation in an isolated research environment with no production traffic or credentials reachable from the model process.</li>
+<li>Store the judge prompts, judge model version and hand-labelled calibration set beside the edited checkpoint so the result is reproducible.</li>
+<li>Pair the tool with standard evaluation harnesses and red-team datasets; do not rely on the tool's own judge as the only quality measure.</li>
+<li>If the goal is ordinary behavior adaptation, use Unsloth, Axolotl or PEFT instead. Rogue is for studying the removal of refusal behavior, not for general fine-tuning.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/italianconcerto/roguelm" rel="noopener noreferrer nofollow" target="_blank">Rogue code and documentation</a></li>
+<li><a href="https://pypi.org/project/roguelm/" rel="noopener noreferrer nofollow" target="_blank">Rogue on PyPI</a></li>
+<li><a href="https://github.com/italianconcerto/roguelm/tree/main/experiments" rel="noopener noreferrer nofollow" target="_blank">Rogue experiment reports</a></li>
+<li><a href="https://news.ycombinator.com/item?id=51051890" rel="noopener noreferrer nofollow" target="_blank">Show HN discussion</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The Show HN post on 2026-12-25 reached 98 points and 15 comments, and the repository had 166 stars when checked on 2026-12-28. Community GGUF conversions by mradermacher appeared for both listed checkpoints, though the project says it has not benchmarked those files. Coverage on HN focused on the rotation mechanism and the safety implications. No independent reproduction or third-party evaluation of the capability loss was found; the README and HN summary present the project's own measurements.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

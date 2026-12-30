@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sandboxed Computer-Use Agent Stack: Isolated Target, Policy Gate, Evidence Store, and Evaluator · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/sandboxed-computer-use-stack/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Sandboxed Computer-Use Agent Stack: Isolated Target, Policy Gate, Evidence Store, and Evaluator · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/sandboxed-computer-use-stack/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Sandboxed Computer-Use Agent Stack: Isolated Target, Policy Gate, Evidence Store, and Evaluator · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Sandboxed Computer-Use Agent Stack: Isolated Target, Policy Gate, Evidence Store, and Evaluator · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/sandboxed-computer-use-stack/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Sandboxed Computer-Use Agent Stack: Isolated Target, Policy Gate, Evidence Store, and Evaluator</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Computer-use agents can operate software that has no API, but the stack around the model decides whether that is safe and measurable. Five papers posted on arXiv between 2026-12-21 and 2026-12-24 supply the pieces: a KVM-based study controls offline lab instruments from outside, DuplexOne trains a real-time full-duplex policy for live speech and desktop control, TRIPWIRE calibrates commitment by consequence, budgeted policy leases define authority when state is stale, and DiffScope tests harness effects at the container and system-call boundary. This reference stack combines an isolated target, a policy gate, an evidence store, and an evaluator.</p>
+<h2>The Decision</h2>
+<p>Choose the stack by target access and interaction mode. When the target must stay offline or cannot accept software, use the external IP-KVM stack with a strict action shield and recorded evidence. When software can run in a sandbox but no API exists, use a disposable desktop VM or container and gate irreversible actions. When a human speaks and interrupts during the task, add a full-duplex policy and evaluate interruption retention. Do not move a locked-down target into the sandbox to make integration easier; that removes the isolation boundary the stack exists to preserve.</p>
+<h2>Decision Framework</h2>
+<p>The first branch is the control boundary: can you add an integration or helper process to the target? If yes, API and CLI tools inside a sandbox are the cheaper base. If no, choose external KVM for offline or vendor-locked machines and a disposable virtual desktop for general software. The second branch is consequence: for any action that changes physical state, spends money, deletes data, or alters an external account, require a policy gate that estimates avoidable commitment risk from failure likelihood, irreversibility, and severity. The third branch is interaction: turn-based control is adequate for asynchronous work, while live speech and mid-task interruptions call for a full-duplex policy or a carefully stateful cascade.</p>
+<p>Scope the evidence. The KVM study evaluates 459 basic single-operation tasks in three applications; it reports that basic operation is accurate while high-level tasks, run cost, safety, and live real-time operation remain open. DuplexOne's 96.7% retention is measured on its new 834-episode DuplexCUA-Ubuntu benchmark. These are early results, not universal thresholds.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Isolated instrument stack.</strong> The agent observes HDMI output and sends USB events; nothing runs on the instrument PC. KVM basic task accuracy was 94.2-96.8% for Claude Opus 5.5 and 64.6-84.9% for GLM-5.3-Flash in the study, with tasks generated from software manuals and an LLM judge reviewing recorded actions and screens. Treat that judge as an evaluated component of the stack: calibrate it against human review, and add an independent action shield because a 94% basic-task score leaves a meaningful error rate on physical equipment.</p>
+<p><strong>Sandboxed desktop stack.</strong> Run each session in a disposable VM or container, inject only scoped credentials, and record the container and system-call boundary. DiffScope shows why text matching is weak for overeager behavior: it agreed with manual verification on all 9,974 determinate outcomes at the effect boundary, while pattern matching stayed at or below 0.08 F1. Pair the sandbox with a policy gate: TRIPWIRE combines predicted failure likelihood with irreversibility and severity to estimate avoidable commitment risk, and policy leases bound authority by time and scope rather than caching a verdict forever.</p>
+<p><strong>Full-duplex assisted workstation.</strong> For a live human collaborator, a turn-based agent may not halt or redirect mid-action. DuplexOne trains a 9.5B model on reasoning-augmented agentic SFT, full-duplex SFT, and online RL on live Ubuntu desktops. It reports 56.1% overall success and 96.7% retention across interruptions on DuplexCUA-Ubuntu, with 2.3-3.9x lower completion latency than larger cascade and foreground-background baselines in its setting. Keep the policy gate outside the model: a fast full-duplex policy still needs an action shield and evidence log.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Removing the isolation boundary to simplify integration.</strong> An agent installed on a locked-down instrument PC breaks the external control assumption.</li>
+<li><strong>Trusting basic-task accuracy for high-level work.</strong> The KVM study explicitly leaves multi-step tasks, safety, and real-time operation open.</li>
+<li><strong>Using uncertainty as a risk score.</strong> Low model uncertainty does not mean an action is safe; consequence and irreversibility are separate inputs.</li>
+<li><strong>Caching policy decisions for disconnected agents.</strong> Authority expires; a lease with a time bound and scope is different from a remembered ALLOW.</li>
+<li><strong>Skipping evidence capture.</strong> A judge or reviewer needs recorded screens, actions, and side effects to find the first failing step.</li>
+<li><strong>Letting the model self-approve irreversible actions.</strong> Keep approval outside the policy that proposes the action.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This page is marked evolving because the supporting work is preliminary. The KVM study is a first look at 459 basic operations; DuplexOne's full-duplex desktop benchmark and policy-lease theory are new. Hardware latency, KVM devices, sandbox costs, and trained computer-use policies can change the crossover points. If vendor software adds APIs or official automation interfaces, the external KVM branch becomes smaller. If safety standards begin requiring effect-level logs and action shields, the evidence and gate layers may become standard platform features.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="../system-design/computer-use-control-interface.md" rel="noopener noreferrer nofollow" target="_blank">Computer-Use Agents: API and CLI Tools vs GUI Control vs External KVM vs Full-Duplex Policy</a> compares the control interfaces used by this stack.</li>
+<li><a href="../system-design/agent-tool-authorization.md" rel="noopener noreferrer nofollow" target="_blank">Agent Tool Authorization</a> covers permission checks across tools; this stack adds the isolated execution target and evidence loop.</li>
+<li><a href="../evaluation-strategy/agent-harness-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks</a> explains how to test the harness and its effects.</li>
+<li><a href="../system-design/multi-agent-coordination-topology.md" rel="noopener noreferrer nofollow" target="_blank">Multi-Agent Coordination Topology</a> applies if several agents share one target or evidence store.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40874" rel="noopener noreferrer nofollow" target="_blank">How Can Existing Lab Instruments Become Self-Driving? A First Look at KVM-Based Computer-Use Agents</a> — arXiv:2612.40874, posted 2026-12-24; KVM control and recorded-evidence evaluation.</li>
+<li><a href="https://arxiv.org/abs/2612.40869" rel="noopener noreferrer nofollow" target="_blank">DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy</a> — arXiv:2612.40869, posted 2026-12-24; full-duplex desktop control and interruption benchmarks.</li>
+<li><a href="https://arxiv.org/abs/2612.41317" rel="noopener noreferrer nofollow" target="_blank">When Can a Disconnected Agent Act? Budgeted Policy Leases and Safe Abstention Under Stale State</a> — arXiv:2612.41317, posted 2026-12-24; time-bounded authority and safe abstention.</li>
+<li><a href="https://arxiv.org/abs/2612.33776" rel="noopener noreferrer nofollow" target="_blank">TRIPWIRE: Risk-Calibrated Commitment for Tool-Using Agents</a> — arXiv:2612.33776, posted 2026-12-21; consequence-aware commitment risk.</li>
+<li><a href="https://arxiv.org/abs/2612.39844" rel="noopener noreferrer nofollow" target="_blank">DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses</a> — arXiv:2612.39844, posted 2026-12-23; effect-level testing at container and system-call boundaries.</li>
+<li><a href="../system-design/computer-use-control-interface.md" rel="noopener noreferrer nofollow" target="_blank">Computer-Use Agents: API and CLI Tools vs GUI Control vs External KVM vs Full-Duplex Policy</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>McEval · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mceval/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="McEval · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mceval/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="McEval · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"McEval · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mceval/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>McEval</h1><div class="ssg-body"><h2>Overview</h2>
+<p>McEval is a multilingual code benchmark covering 40 programming languages and 16,031 human-written samples. It evaluates three capabilities: code generation (2,007 samples), code explanation (2,007 samples) and code completion (12,017 samples across single-line, multi-line, span and light-span splits). The collection was annotated by human contributors following a structured protocol rather than translated from Python tasks.</p>
+<p>The benchmark's value is breadth. Many code models are tuned heavily on Python and perform unevenly in languages such as Lisp, AWK, Fortran or COBOL. McEval exposes those gaps and includes a separate McEval-Instruct corpus for training. Its leaderboard reports an average score and per-language columns across the task tabs.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> code generation, explanation and completion ability across 40 programming languages, including low-resource ones.</li>
+<li><strong>Does not measure:</strong> repository-level software engineering, tool use, runtime efficiency or code-review quality.</li>
+<li>It does not measure current model rankings reliably: the public leaderboard has not kept pace with model releases and still shows 2024-era entries when checked in December 2026.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 16,031 samples across 40 languages: generation 2,007, explanation 2,007 and completion 12,017 (single-line 2,998, multi-line 2,998, span 4,014, span-light 2,007). The evaluation dataset is on Hugging Face; McEval-Instruct is a separate training corpus.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/Multilingual-Multimodal-NLP/McEval</li>
+<li><strong>Evaluation setup:</strong> for generation, run generated code with the provided tests and compute pass@1 per language. For explanation and completion, use the benchmark's task-specific evaluators; markup languages use exact match. Report the current subtask, macro average and per-language scores, with prompt and decoding settings.</li>
+<li><strong>Version:</strong> McEval (2024; ICLR 2025 paper; arXiv:2406.07436). The leaderboard has tabs for generation, explanation and four completion subtasks; the visible entries when checked on 2026-12-26 are from 2024-era models.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>average pass@1:</strong> higher is better; the leaderboard's macro average across languages for the selected subtask.</li>
+<li><strong>per-language score:</strong> higher is better; pass@1 for generation or task-specific accuracy for explanation and completion.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The repository ships a Docker image with the sandbox environment and scripts for vLLM generation and evaluation. Pull the image, start a container, then run the example inference and evaluation scripts inside it.</p>
+<pre><code class="language-bash">docker pull multilingualnlp/mceval
+docker run -it -d --restart=always --name mceval_dev --workdir / multilingualnlp/mceval /bin/bash
+docker attach mceval_dev
+# Inside the container:
+bash scripts/run_generation_vllm.sh
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>The official leaderboard is stale. As of 2026-12-26 the visible ranking lists GPT-4o-240513 and other 2024 models, so it should not be used to compare 2025–2026 systems.</li>
+<li>McEval reports generation, explanation and completion on separate tabs. Combining them into one score or comparing across tabs is invalid.</li>
+<li>Several languages have small test sets. Per-language scores can swing on a few samples, and the macro average gives each language equal weight.</li>
+<li>Execution-based scoring depends on a working per-language sandbox; the Docker image and environment version matter.</li>
+<li>The dataset is public and human-written; newer models may have seen examples during pretraining.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Read per-language scores and the macro average together. Strong Python-family results can mask failures in low-resource languages.</li>
+<li>State the subtask and prompt format. Generation, explanation and completion are different abilities.</li>
+<li>Do not treat the official leaderboard as a live ranking; use it as a historical reference and label the date.</li>
+<li>Inspect low-language outliers for tokenisation, syntax or runtime-support problems rather than assuming a general model weakness.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use McEval to assess multilingual breadth and low-resource language performance, not to rank 2026 models against each other through the stale board.</li>
+<li>Report subtask, prompt, decoding settings, sandbox version and per-language scores; run your own comparison if you need current models.</li>
+<li>Pair it with AutoCodeBench for a balanced synthetic 20-language suite and HumanEval or BigCodeBench for Python-focused evaluation.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./autocodebench.md" rel="noopener noreferrer nofollow" target="_blank">AutoCodeBench</a> — balanced 20-language synthetic code-generation benchmark</li>
+<li><a href="./humaneval.md" rel="noopener noreferrer nofollow" target="_blank">HumanEval</a> — original Python function-level code-generation benchmark</li>
+<li><a href="./mbpp.md" rel="noopener noreferrer nofollow" target="_blank">MBPP</a> — short Python programming problems</li>
+<li><a href="./bigcodebench-eval.md" rel="noopener noreferrer nofollow" target="_blank">BigCodeBench</a> — practical Python tasks combining multiple library calls</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>McEval belongs with the multilingual code benchmarks. It complements AutoCodeBench and connects to catalog entries for code models, multilingual evaluation and sandboxed execution.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://mceval.github.io/" rel="noopener noreferrer nofollow" target="_blank">Official site</a></li>
+<li><a href="https://mceval.github.io/leaderboard.html" rel="noopener noreferrer nofollow" target="_blank">Leaderboard</a></li>
+<li><a href="https://github.com/McEval/McEval" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/Multilingual-Multimodal-NLP/McEval" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://huggingface.co/datasets/Multilingual-Multimodal-NLP/McEval-Instruct" rel="noopener noreferrer nofollow" target="_blank">McEval-Instruct (Hugging Face)</a></li>
+<li><a href="https://arxiv.org/abs/2406.07436" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2406.07436)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

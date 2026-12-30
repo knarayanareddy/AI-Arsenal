@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning to Surpass: Training Tool-Using Agents with Anchored Feedback · AI Arsenal</title>
+    <meta name="description" content="Anchored comparative feedback trains tool-using planners to surpass a reference plan under an LLM judge, reaching 80.1% success on TripTailor versus 43.7% for imitation on imputed traces." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/gkountouras-2026-anchored-feedback/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Learning to Surpass: Training Tool-Using Agents with Anchored Feedback · AI Arsenal">
+    <meta property="og:description" content="Anchored comparative feedback trains tool-using planners to surpass a reference plan under an LLM judge, reaching 80.1% success on TripTailor versus 43.7% for imitation on imputed traces.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/gkountouras-2026-anchored-feedback/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Learning to Surpass: Training Tool-Using Agents with Anchored Feedback · AI Arsenal">
+    <meta name="twitter:description" content="Anchored comparative feedback trains tool-using planners to surpass a reference plan under an LLM judge, reaching 80.1% success on TripTailor versus 43.7% for imitation on imputed traces.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Learning to Surpass: Training Tool-Using Agents with Anchored Feedback · AI Arsenal","description":"Anchored comparative feedback trains tool-using planners to surpass a reference plan under an LLM judge, reaching 80.1% success on TripTailor versus 43.7% for imitation on imputed traces.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/gkountouras-2026-anchored-feedback/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Learning to Surpass: Training Tool-Using Agents with Anchored Feedback</h1><p class="ssg-lede">Anchored comparative feedback trains tool-using planners to surpass a reference plan under an LLM judge, reaching 80.1% success on TripTailor versus 43.7% for imitation on imputed traces.</p><div class="ssg-body"><h2>Overview</h2>
+<p>Training tool-using agents to plan is difficult when only final outcomes are available and the intermediate tool traces that produced them are missing. A common workaround imputes traces and applies imitation learning, which bounds the student by the reference and adds an indirect step. This paper proposes anchored comparative feedback: provide the reference plan as an anchor, then train the agent with GRPO to produce plans that a comparative LLM judge prefers while still satisfying hard constraints.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It turns outcome-only supervision into a comparative signal that can surpass, not merely copy, a reference plan.</li>
+<li>Rendering the candidate and anchor identically reduces superficial judge biases such as presentation or length.</li>
+<li>The reported gains hold across judge families, rubrics, and a held-out reward model, and transfer to a second planning benchmark.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Anchored comparative feedback uses a reference plan as a stable optimization anchor rather than an imitation target. A candidate plan and the anchor are rendered identically and shown to an LLM judge, which compares them; GRPO optimizes the resulting preference while hard constraints are checked separately. The authors argue that comparative judging with neutral rendering cancels surface-level judge biases and provides a stable direction to improve beyond the anchor, whereas imitating imputed traces is structurally limited to matching the reference.</p>
+<h2>Key Results</h2>
+<p>On TripTailor, a tool-augmented travel planning benchmark, anchored GRPO reaches an 80.1% final success rate compared with 43.7% for imitation learning on imputed traces (2026). Gains appear in both hard-constraint satisfaction and LLM-judged preference and persist across judge families, rubrics, and a held-out reward model. The method also reports a fivefold improvement on the held-out TravelPlanner benchmark. The abstract does not report model sizes, training cost, or error bars.</p>
+<h2>Methodology</h2>
+<p>A reference plan serves as an anchor. For each candidate, the policy generates a plan; the candidate and anchor are rendered in the same format and passed to a comparative LLM judge. The judge preference contributes feedback for GRPO, while hard planning constraints are enforced or scored separately. Experiments compare against imitation learning on imputed traces on TripTailor and test transfer to TravelPlanner, with changes of judge family, rubric, and a held-out reward model.</p>
+<h2>Practical Applicability</h2>
+<p>If you have final plans or outcomes but no trustworthy intermediate tool traces, try comparative feedback against a reference plan instead of synthesising traces and imitating them. Render both plans identically and pair the judge reward with an executable constraint checker, because preference alone can miss hard requirements. Test across multiple judges before trusting the signal, and keep a held-out reward model or human review to detect judge overfitting.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract relies on LLM-judge preferences for part of the reward; identical rendering reduces one class of bias but does not eliminate judge errors or reward hacking. Only two travel-planning benchmarks are reported, and the fivefold TravelPlanner gain is measured on held-out data from the same broad domain. The method assumes a reasonable reference plan exists and that hard constraints can be checked; poorly specified constraints could be gamed. The abstract omits model size, data volume, and compute, and the arXiv comment names NeurIPS 2026 without a verified proceedings page. No code was linked, and no independent reproduction was identified as of 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-28. The arXiv page listed no code. Reproducing the result requires a tool-augmented planning environment, a reference-plan generator, a comparative judge harness, and the ability to check hard constraints and held-out TravelPlanner transfer.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper connects to RLHF and alignment entries through its comparative judge, and to tool-use planning and agent RL entries through its TripTailor setup. It is a useful alternative to imitating synthetic traces when only outcome supervision is available.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.36912" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.36912" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

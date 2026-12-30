@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuTTS · AI Arsenal</title>
+    <meta name="description" content="Neuphonic's on-device TTS model family: the ~37M-parameter NeuTTS Mini 1 for nine languages, voice cloning, and Python, Swift, Android, and C runtimes" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/neutts/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="NeuTTS · AI Arsenal">
+    <meta property="og:description" content="Neuphonic's on-device TTS model family: the ~37M-parameter NeuTTS Mini 1 for nine languages, voice cloning, and Python, Swift, Android, and C runtimes">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/neutts/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="NeuTTS · AI Arsenal">
+    <meta name="twitter:description" content="Neuphonic's on-device TTS model family: the ~37M-parameter NeuTTS Mini 1 for nine languages, voice cloning, and Python, Swift, Android, and C runtimes">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"NeuTTS · AI Arsenal","description":"Neuphonic's on-device TTS model family: the ~37M-parameter NeuTTS Mini 1 for nine languages, voice cloning, and Python, Swift, Android, and C runtimes","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/neutts/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>NeuTTS</h1><p class="ssg-lede">Neuphonic's on-device TTS model family: the ~37M-parameter NeuTTS Mini 1 for nine languages, voice cloning, and Python, Swift, Android, and C runtimes</p><div class="ssg-body"><h2>Overview</h2>
+<p>NeuTTS is Neuphonic's family of small speech models designed to run on phones, laptops, and servers. The current model, NeuTTS Mini 1, has about 37M speech-model parameters, speaks nine languages, ships 22 built-in voices, clones a voice from a few seconds of audio, and streams audio while text is still being generated. Runtimes exist for Python, Swift, Android, and C.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>NeuTTS Mini 1 is an 80 MB download and the Python path needs no PyTorch or GPU, which makes on-device TTS practical in apps that cannot afford a large model.</li>
+<li>Streamed first-audio latency and word timings are exposed as part of the interface, covering captions and playback highlighting as well as synthesis.</li>
+<li>The project supports voice cloning on device and publishes a detailed memory and latency comparison against Kokoro-82M and Phonon 40M.</li>
+</ul>
+<h2>Architecture</h2>
+<p>NeuTTS Mini 1 pairs a small speech model with a separate audio decoder; the README lists the released decoder at roughly 10.7M parameters. The model uses text normalization for numbers, dates, times, and prices in all nine supported languages, and emits audio in chunks so playback starts before the full sentence is produced. Word timings are generated alongside the waveform, and raw text completion and voice cloning are handled by the same inference stack.</p>
+<h2>Ecosystem Position</h2>
+<p>NeuTTS competes with Kokoro and Chatterbox in the small open TTS tier and with MOSS-TTS-Nano on CPU portability. Compared with Kokoro, it adds nine-language normalization, voice cloning, streaming, and word timings; compared with Chatterbox, it is much smaller and avoids a PyTorch dependency in the default Python install. It is complementary to mobile and embedded apps that need a permissively runnable local voice stack with a commercial licence review.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install neutts
+</code></pre>
+<pre><code class="language-python">from neutts import NeuTTSMini
+import soundfile as sf
+
+tts = NeuTTSMini()
+sf.write("hello.wav", tts.infer("Hello from my own computer."), tts.sample_rate)
+</code></pre>
+<p>The default install runs Mini 1 without PyTorch or a GPU. The first run asks for a Hugging Face token and downloads the model; Japanese also downloads an extra dictionary unless you point the runtime at a local folder.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Mobile and desktop app speech</strong>: embed TTS in an iOS, Android, macOS, Windows, or Linux app through the Swift, Android, C, or Python runtime.</li>
+<li><strong>Read-aloud and captions</strong>: use word timings to highlight text while streamed audio plays.</li>
+<li><strong>Low-resource voice interfaces</strong>: synthesize speech on CPU-only hardware where a GPU TTS stack is not viable.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Small footprint: about 37M speech parameters, an 80 MB download, and no PyTorch requirement for the default Python runtime.</li>
+<li>Nine-language coverage with built-in pronunciation rules for numbers, dates, times, and prices.</li>
+<li>The README reports median measurements over 43 Android phones: 47 ms to first speech, a 0.095 real-time factor, and 206 MB peak memory for NeuTTS Mini 1.</li>
+<li>The project also publishes Swift, Android, and C runtimes rather than only a Python library.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>NeuTTS Mini 1 uses the NeuTTS Open License 1.1, not an OSI-approved licence; confirm that your distribution is allowed before shipping it.</li>
+<li>The README's leaderboard and benchmark numbers are project-reported, and some Android measurements used an earlier decoder; rerun them on your target devices.</li>
+<li>Voice quality and language coverage are limited relative to larger models such as Chatterbox or hosted TTS; nine languages are supported, with Japanese requiring an additional dictionary.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>NeuTTS is the on-device member of the voice-audio foundation-model group, alongside Kokoro, Chatterbox, and MOSS-TTS-Nano. Choose it for small footprint, nine-language support, streaming, and voice cloning; choose Kokoro for an Apache-2.0 English-focused stack; choose Chatterbox or MOSS-TTS when speech quality outweighs model size.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/neuphonic/neutts" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/neuphonic/neutts-mini-1" rel="noopener noreferrer nofollow" target="_blank">NeuTTS Mini 1 weights</a></li>
+<li><a href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?model=neuphonic/neutts-mini-1" rel="noopener noreferrer nofollow" target="_blank">Open TTS leaderboard</a></li>
+<li><a href="https://github.com/neuphonic/neutts/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">Licence</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EVICPRESS: Joint KV-Cache Compression and Eviction for Efficient LLM Serving · AI Arsenal</title>
+    <meta name="description" content="EVICPRESS decides compression and eviction jointly across KV-cache tiers using a shared quality-latency utility; on 12 datasets and 5 models it reports up to 2.19x faster TTFT at equivalent quality." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/feng-2025-evicpress/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="EVICPRESS: Joint KV-Cache Compression and Eviction for Efficient LLM Serving · AI Arsenal">
+    <meta property="og:description" content="EVICPRESS decides compression and eviction jointly across KV-cache tiers using a shared quality-latency utility; on 12 datasets and 5 models it reports up to 2.19x faster TTFT at equivalent quality.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/feng-2025-evicpress/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="EVICPRESS: Joint KV-Cache Compression and Eviction for Efficient LLM Serving · AI Arsenal">
+    <meta name="twitter:description" content="EVICPRESS decides compression and eviction jointly across KV-cache tiers using a shared quality-latency utility; on 12 datasets and 5 models it reports up to 2.19x faster TTFT at equivalent quality.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"EVICPRESS: Joint KV-Cache Compression and Eviction for Efficient LLM Serving · AI Arsenal","description":"EVICPRESS decides compression and eviction jointly across KV-cache tiers using a shared quality-latency utility; on 12 datasets and 5 models it reports up to 2.19x faster TTFT at equivalent quality.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/feng-2025-evicpress/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>EVICPRESS: Joint KV-Cache Compression and Eviction for Efficient LLM Serving</h1><p class="ssg-lede">EVICPRESS decides compression and eviction jointly across KV-cache tiers using a shared quality-latency utility; on 12 datasets and 5 models it reports up to 2.19x faster TTFT at equivalent quality.</p><div class="ssg-body"><h2>Overview</h2>
+<p>EVICPRESS is a KV-cache management system for LLM serving. Existing systems either evict caches to slower storage or compress them so more fit in fast memory. EVICPRESS argues that these choices should be made jointly across all cached contexts. It uses a unified utility function that combines generation quality and delay, periodically profiles eviction-compression configurations, and rearranges KV caches across storage tiers to maximize utility.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It treats serving-time KV-cache management as a scheduling problem over multiple contexts, not a per-request compression choice.</li>
+<li>The utility function makes the quality-versus-delay tradeoff explicit and lets the system apply conservative compression to contexts that are sensitive to errors.</li>
+<li>It complements <code>cai-2025-r-kv</code> (a token-redundancy policy for reasoning) and <code>yao-2026-vericache</code> (verification against a full cache) by covering the multi-tier placement layer.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>EVICPRESS proposes a unified utility function that quantifies the effect of lossy compression or eviction on both quality and delay across all contexts. A profiling module periodically updates utility scores for every possible eviction-compression configuration for every context. A fast heuristic then rearranges KV caches across storage tiers to maximize the summed utility on each tier. This joint optimization lets the system choose, for example, to keep a compression-sensitive context less compressed while evicting or compressing a less sensitive context more aggressively.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Evaluation covers 12 datasets and 5 models; EVICPRESS reports up to 2.19x faster time-to-first-token (TTFT) at equivalent generation quality.</li>
+<li>Compared with baselines that only evict or only compress KV cache, EVICPRESS achieves higher hit rates on fast devices, which corresponds to lower delay.</li>
+<li>It preserves generation quality by applying conservative compression to contexts that are sensitive to compression errors.</li>
+<li>The abstract does not name the models, datasets, storage tiers, or the exact baseline configurations, so the 2.19x upper bound should not be treated as an average across workloads.</li>
+</ul>
+<h2>Methodology</h2>
+<p>Each cached context has multiple possible states: full precision in fast memory, lossy-compressed in fast memory, evicted to a slower tier, or a combination across tiers. EVICPRESS assigns each configuration a utility value based on its effect on generation quality and latency. Because those effects change as workloads and cache contents change, a profiling module periodically refreshes the scores. A fast placement heuristic then moves cache entries across tiers to maximize the utility on fast devices. This turns cache management into continuous re-optimization over quality and delay rather than two independent policies.</p>
+<h2>Practical Applicability</h2>
+<p>If you run a multi-tenant LLM serving system where KV caches from many contexts compete for GPU memory, EVICPRESS is a reference architecture for joint placement and compression. It is most relevant if you already have a tiered cache and can tolerate profiling overhead; on a single-request deployment or with uniform short prompts, simpler eviction may suffice. Because the paper reports an upper-bound TTFT gain at equivalent quality, benchmark your own mix of context lengths, sensitivity to compression, and storage bandwidth before adopting it.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports an upper bound (up to 2.19x faster TTFT) across 12 datasets and 5 models but gives no mean, median, or per-model breakdown, and does not name the baselines or storage tiers. No code repository is linked in the arXiv metadata, and no independent reproduction was identified as of 2026-12-26. The utility-based search depends on profiling every context's sensitivity to compression, which adds runtime overhead and cold-start cost; the abstract does not quantify that overhead. The quality model may also miss task-specific needs, such as code generation failing only after long outputs, which a short calibration might not detect. Applying the system to encrypted or privacy-sensitive caches adds a data-governance layer not discussed here.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-26, and the arXiv record lists no code repository. Adjacent work in this catalog includes <code>yao-2026-vericache</code>, which guarantees output equivalence by verifying compressed drafts against the full cache, and <code>cai-2025-r-kv</code>, which compresses reasoning caches with a token-redundancy policy. EVICPRESS could serve as the placement layer around such compressors. Follow-up work could combine its utility model with output verification and exact cache reuse.</p>
+<h2>Relation to the Arsenal</h2>
+<p>EVICPRESS belongs in inference-and-efficiency alongside <code>cai-2025-r-kv</code>, <code>yao-2026-vericache</code>, <code>haverbeck-2026-risk-kv-cache-compression</code>, and <code>zou-2026-kvbuffer</code>. It is the multi-context, multi-tier cache-management entry, whereas the others focus on a single cache's compression policy, safety, or hardware-aware serving. It builds on block-based cache management from <code>kwon-2023-pagedattention</code> and relates to prefix caching and serving systems that must keep TTFT low under memory pressure.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2512.14946" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2512.14946" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-26.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

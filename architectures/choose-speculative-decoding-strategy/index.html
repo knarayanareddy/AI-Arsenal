@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speculative Decoding Strategy: Separate Draft Model vs Looped-Model Block Speculation vs Quantized MoE Self-Speculation · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-speculative-decoding-strategy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Speculative Decoding Strategy: Separate Draft Model vs Looped-Model Block Speculation vs Quantized MoE Self-Speculation · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-speculative-decoding-strategy/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Speculative Decoding Strategy: Separate Draft Model vs Looped-Model Block Speculation vs Quantized MoE Self-Speculation · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Speculative Decoding Strategy: Separate Draft Model vs Looped-Model Block Speculation vs Quantized MoE Self-Speculation · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/choose-speculative-decoding-strategy/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Speculative Decoding Strategy: Separate Draft Model vs Looped-Model Block Speculation vs Quantized MoE Self-Speculation</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Speculative decoding usually means a small draft model proposes tokens that a larger target verifies. Four papers posted on arXiv between 2026-12-20 and 2026-12-24 show that the design space is wider: TorchSpec deals with the training infrastructure for separate draft models, LoopLattice pipelines block drafters for looped language models, a MoE study fixes acceptance loss from quantized expert outputs, and another paper turns drafter-target agreement into a free uncertainty signal.</p>
+<h2>The Decision</h2>
+<p>Match the strategy to the target architecture and the bottleneck. For a standard dense model, a separate draft model is the default if a compatible drafter fits the budget; if draft training is the bottleneck at long context, disaggregate training from target inference. For a looped language model, use loop-aware block speculation rather than treating it as a standard draft-target pair. For a sparse MoE, self-speculation with low-bit routed experts needs runtime error compensation because numerical expert error dominates the acceptance gap after KV sharing. If you already run speculative decoding, keep the acceptance decisions: they can serve as a risk signal for tool calls and abstention.</p>
+<h2>Decision Framework</h2>
+<p>First identify the target architecture. Looped models repeat layers and need a scheduler that understands loop depth; MoE models route tokens to different experts and can suffer prompt-dependent expert shift; dense models fit the standard draft-target pattern. Next quantify training and memory cost: TorchSpec reports that for a frontier target such as Kimi-K3, a common data recipe contains about 300K samples of up to 64K tokens, and offline hidden-state generation writes tens of terabytes before draft training starts. At 64K context, target weights and draft training state together exceed per-GPU memory.</p>
+<p>Then measure serving economics. Acceptance length is one input; draft cost, verification cost, and batch size determine whether throughput improves. LoopLattice reports that a naive overlap reduced throughput by 14% relative to a four-block schedule on Ouro-1.4B, while its gated pipeline gained 16% over the fastest LoopMax rule per task. For MoE self-speculation, the diagnostic study says roughly 90% of the remaining acceptance gap comes from numerical expert output error rather than routing mismatch, so a better router alone will not close it.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Separate draft model and disaggregated training.</strong> EAGLE-3 and DFlash require target hidden states for every token. Offline generation at frontier scale writes tens of terabytes of hidden states, and changing the target checkpoint or captured layers can force regeneration. TorchSpec separates target inference from draft training so each can run on appropriate capacity and the inference-to-training ratio is not fixed by colocation. This is a training infrastructure decision as much as a serving one: choose it when draft training data generation, not just decoding, dominates the budget.</p>
+<p><strong>Looped-model block speculation.</strong> LoopLattice targets looped language models that apply the same layers repeatedly. The drafter reads the deepest available key and value at each prefix position; intermediate loop stages correct tentative tokens; a confidence gate decides when the first stage overrides the draft; only the final stage commits tokens in order. The paper reports exact greedy autoregressive decoding in exact arithmetic and a 16% throughput improvement over the fastest LoopMax rule per task on Ouro-1.4B. Do not assume this carries over to dense models; the loop structure is what creates the pipeline opportunity.</p>
+<p><strong>Quantized MoE self-speculation.</strong> The MoE paper studies Granite-3.1-3B-A800M-Instruct, drafting with low-bit routed experts and verifying with full-precision weights in parallel. After sharing target KV caches, about 90% of the remaining acceptance gap comes from numerical expert output error rather than routing mismatch. Static offline mixed-precision allocation is limited because expert selection shifts across prompts, with Top-12 Jaccard of 0.46. The proposed VECD-MoE and inversion-free VECD-GS mechanisms compensate at runtime, without calibration. This approach needs a serving engine that can run different expert precisions inside the same decoding loop.</p>
+<p><strong>Speculative acceptance as a risk signal.</strong> Speculative decoding already computes whether a cheap drafter agreed with the target for each token, then usually discards that result. The paper reports an offline estimator that reproduces live vLLM acceptance token for token at 0.996 or higher for 10 of 11 drafters on 8B targets. On BFCL tool calls, a small same-family drafter adds 0.017-0.019 AUROC over every free score of Qwen3-8B. That is a modest but useful signal; calibrate it on your tasks before using it to block a tool call or route to abstention.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Confusing accepted tokens with wall-clock speedup.</strong> Measure end-to-end latency and throughput with draft and verification costs included.</li>
+<li><strong>Ignoring the hidden-state bill.</strong> Disaggregate draft training when tens of terabytes of hidden states or per-GPU memory limits make colocated training impractical.</li>
+<li><strong>Using the wrong speculation pattern for the architecture.</strong> Do not apply loop-pipelining to a standard transformer or a draft-target pipeline to a looped model without checking semantics.</li>
+<li><strong>Trusting static MoE precision allocation across prompts.</strong> Expert shift changes which precision is safe; use runtime compensation or re-profile.</li>
+<li><strong>Dropping the confidence gate.</strong> Naive stage overlap can reduce throughput even when acceptance is high.</li>
+<li><strong>Throwing away acceptance decisions.</strong> If you need a token-level risk signal, reuse the agreement data rather than adding another full critic model.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This page is marked evolving because the four mechanisms are new and tied to specific models and serving stacks. LoopLattice depends on looped-model architecture and block-drafting support; the MoE compensation results are on one Granite model configuration; TorchSpec's limits come from Kimi-K3 at 64K context. As serving engines add native support for disaggregated draft training, runtime MoE compensation, or loop-aware decoding, the engineering cost will drop. Re-benchmark acceptance rate, throughput, and task quality when the target model, quantization, context length, or engine changes.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="./choose-serving-stack.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an LLM Serving Stack</a> determines whether the engine can expose acceptance signals and run speculative decoding.</li>
+<li><a href="./kv-cache-residency.md" rel="noopener noreferrer nofollow" target="_blank">KV Cache Residency: GPU HBM vs Remote CPU Pool vs SSD-Backed Sparse Cache</a> affects the memory budget available for draft and target models.</li>
+<li><a href="./choose-deployment-target.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Deployment Target</a> changes which latency and throughput tradeoffs matter.</li>
+<li><a href="./kv-cache-precision.md" rel="noopener noreferrer nofollow" target="_blank">KV Cache Precision: Uniform Low-Bit vs Functional-Feedback Mixed Precision vs Critical-Layer Protection</a> covers precision changes that interact with quantized drafting.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40677" rel="noopener noreferrer nofollow" target="_blank">TorchSpec: A Framework for Disaggregated Speculative Decode Training</a> — arXiv:2612.40677, posted 2026-12-24; hidden-state storage and training disaggregation.</li>
+<li><a href="https://arxiv.org/abs/2612.33353" rel="noopener noreferrer nofollow" target="_blank">Pipelining the Loop Lattice: Exact Block-Speculative Decoding for Looped Language Models</a> — arXiv:2612.33353, posted 2026-12-20; loop-aware block speculation.</li>
+<li><a href="https://arxiv.org/abs/2612.40254" rel="noopener noreferrer nofollow" target="_blank">Closing the Quantization Gap at Runtime: Online Error Compensation and Dynamic Precision for MoE Speculative Decoding</a> — arXiv:2612.40254, posted 2026-12-24; quantized MoE acceptance diagnosis and compensation.</li>
+<li><a href="https://arxiv.org/abs/2612.35041" rel="noopener noreferrer nofollow" target="_blank">Speculative Decoding Already Knows Where Your Model Is Unsure</a> — arXiv:2612.35041, posted 2026-12-21; acceptance as an uncertainty signal.</li>
+<li><a href="./choose-serving-stack.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an LLM Serving Stack</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

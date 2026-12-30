@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anatomy of Agentic Memory: Taxonomy and Empirical Analysis of Evaluation and System Limitations · AI Arsenal</title>
+    <meta name="description" content="This survey critiques agentic memory evaluation and systems, linking four memory structures to benchmark saturation, judge sensitivity, backbone-dependent accuracy, and latency/throughput overhead." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/jiang-2026-agentic-memory-anatomy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Anatomy of Agentic Memory: Taxonomy and Empirical Analysis of Evaluation and System Limitations · AI Arsenal">
+    <meta property="og:description" content="This survey critiques agentic memory evaluation and systems, linking four memory structures to benchmark saturation, judge sensitivity, backbone-dependent accuracy, and latency/throughput overhead.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/jiang-2026-agentic-memory-anatomy/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Anatomy of Agentic Memory: Taxonomy and Empirical Analysis of Evaluation and System Limitations · AI Arsenal">
+    <meta name="twitter:description" content="This survey critiques agentic memory evaluation and systems, linking four memory structures to benchmark saturation, judge sensitivity, backbone-dependent accuracy, and latency/throughput overhead.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anatomy of Agentic Memory: Taxonomy and Empirical Analysis of Evaluation and System Limitations · AI Arsenal","description":"This survey critiques agentic memory evaluation and systems, linking four memory structures to benchmark saturation, judge sensitivity, backbone-dependent accuracy, and latency/throughput overhead.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/jiang-2026-agentic-memory-anatomy/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Anatomy of Agentic Memory: Taxonomy and Empirical Analysis of Evaluation and System Limitations</h1><p class="ssg-lede">This survey critiques agentic memory evaluation and systems, linking four memory structures to benchmark saturation, judge sensitivity, backbone-dependent accuracy, and latency/throughput overhead.</p><div class="ssg-body"><h2>Overview</h2>
+<p>Anatomy of Agentic Memory examines why agentic memory systems often underperform their theoretical promise. Rather than proposing another memory architecture, it introduces a taxonomy based on four memory structures and then analyses evaluation and system limitations: benchmarks are often underscaled, metrics are misaligned with semantic utility, performance varies across backbone models, and system costs are frequently ignored. The paper is a survey with an empirical-analysis component, aimed at researchers and engineers who need to evaluate memory claims rather than only compare architectures.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It names concrete validity threats in memory evaluation: benchmark saturation, metric validity, judge sensitivity, and backbone dependence.</li>
+<li>It brings system-level concerns into memory comparison, including the latency and throughput overhead of maintaining memory.</li>
+<li>It links memory structure to observed limitations, which is more useful for diagnosis than a list of architectures.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The survey contributes a concise taxonomy of agentic memory systems based on four memory structures. It then connects each structure to empirical pain points that limit current systems. The first is benchmark saturation: existing tests can be too small or easy to separate memory designs. The second is metric validity and judge sensitivity: scores may not track semantic utility, and LLM judges can vary. The third is backbone-dependent accuracy: the same memory method can perform differently depending on the underlying model. The fourth is system overhead: maintaining memory adds latency and reduces throughput, costs that are often omitted from accuracy-focused comparisons. By tying these limitations back to memory structures, the paper explains why reported gains may not translate into reliable deployed systems.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The survey proposes a taxonomy of agentic memory systems based on four memory structures and uses it to organize its empirical analysis (2026).</li>
+<li>It identifies benchmark saturation, metric validity, judge sensitivity, backbone-dependent accuracy, and memory-maintenance latency and throughput as key limitations of current memory systems (2026), according to the abstract.</li>
+<li>The paper reports no single new benchmark score; its contribution is the structured analysis of evaluation and system limitations across existing work.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors first review agentic memory systems and group them by four memory structures. They then analyse evaluation practices and system costs, focusing on whether benchmarks are large enough to avoid saturation, whether metrics track semantic utility rather than superficial overlap, how sensitive results are to judge choice, how backbone model choice changes accuracy, and what latency and throughput costs memory maintenance adds. By connecting each memory structure to these observed limitations, the survey builds an argument about why the field's empirical foundations are fragile. The abstract does not list the four structures, the benchmarks analysed, or the measurement setup; those details require the full paper.</p>
+<h2>Practical Applicability</h2>
+<p>If you are comparing agent-memory systems or buying a memory layer, this paper means you should ask for more than an accuracy table. Check the benchmark size and saturation risk, whether the metric rewards semantic usefulness rather than surface match, which judge produced the scores, and whether the result holds across multiple backbone models. Measure memory-maintenance latency and throughput on your own workload, because read time alone understates the cost of a system that continuously writes and consolidates memories.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract does not name the four memory structures, the benchmarks used for the empirical analysis, or the magnitude of judge sensitivity and backbone variance, so the critique cannot be audited from the record alone. A survey's conclusions depend on which systems and papers were selected; the abstract does not state inclusion criteria or a cutoff date, and memory research moves quickly. The focus on limitations is valuable but does not establish a positive design recipe for reliable memory evaluation. No code repository or independent reproduction was identified as of 2026-12-26, and no third-party critique was identified in the arXiv record.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No empirical result is reproduced because this is a survey with an analysis component; no companion code or benchmark release was identified in the arXiv record. The entry <code>du-2026-agent-memory-survey</code> complements it with a broader mechanism and application taxonomy, while this paper focuses on evaluation and system limitations.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry belongs in <code>surveys</code> and connects to memory research in <code>agents-and-reasoning</code> and <code>retrieval-and-memory</code>, including <code>du-2026-agent-memory-survey</code>, <code>karamchandani-2026-forged-reasoning-memory</code>, and <code>mouseli-2026-computation-not-memory</code>. It is a critical reference for evaluating memory products and projects in the catalog.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2602.19320" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2602.19320" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-26</li>
+<li><a href="https://huggingface.co/papers/2602.19320" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers discussion</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuCelerate AI Gateway · AI Arsenal</title>
+    <meta name="description" content="Self-hosted Rust AI gateway with provider routing, budgets, rate limits, tracing and an MCP gateway on PostgreSQL" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/qucelerate-ai-gateway/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="QuCelerate AI Gateway · AI Arsenal">
+    <meta property="og:description" content="Self-hosted Rust AI gateway with provider routing, budgets, rate limits, tracing and an MCP gateway on PostgreSQL">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/qucelerate-ai-gateway/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="QuCelerate AI Gateway · AI Arsenal">
+    <meta name="twitter:description" content="Self-hosted Rust AI gateway with provider routing, budgets, rate limits, tracing and an MCP gateway on PostgreSQL">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"QuCelerate AI Gateway · AI Arsenal","description":"Self-hosted Rust AI gateway with provider routing, budgets, rate limits, tracing and an MCP gateway on PostgreSQL","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/qucelerate-ai-gateway/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>QuCelerate AI Gateway</h1><p class="ssg-lede">Self-hosted Rust AI gateway with provider routing, budgets, rate limits, tracing and an MCP gateway on PostgreSQL</p><div class="ssg-body"><h2>Overview</h2>
+<p>QuCelerate AI Gateway is a self-hosted gateway written in Rust with a PostgreSQL system of record. It presents one API in front of OpenAI, Azure OpenAI, Anthropic, AWS Bedrock, Google Gemini, Vertex AI and OpenAI-compatible self-hosted servers, and adds an administrative console for budgets, usage, tracing and model catalogues. The repository was created in November 2026 and published a rapid series of <code>v2026.12.x</code> releases from 2026-12-14 to 2026-12-16.</p>
+<p>The project is aimed at teams that want gateway controls without a SaaS dependency. It includes an MCP gateway for agent tools, a <code>gwctl</code> CLI, an admin MCP interface and client libraries for Python, Rust, Go, Java and C/C++. It is MIT-licensed with no paid edition.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most open-source gateways focus on routing and provider translation; fewer treat budgets and cost settlement as a first-class accounting problem. QuCelerate reserves the maximum possible cost against every budget before dispatch and settles the actual cost afterwards, with reconciliation items when a provider outcome is unknown. That design is useful for teams that expose model access to internal teams or their own end users and need hard spending controls.</p>
+<p>The December release series and complete documentation make it a timely entry. It is early, with only two GitHub stars on 2026-12-28, so it is recorded as a watching option rather than a default recommendation.</p>
+<h2>Key Features</h2>
+<ul>
+<li>One OpenAI-style HTTP API plus a Gemini API endpoint compatible with Google's Gen AI SDK.</li>
+<li>Seven provider families: OpenAI, Azure OpenAI, Google Gemini and Vertex AI, AWS Bedrock, Anthropic, Azure AI Foundry and OpenAI-compatible self-hosted servers.</li>
+<li>Budgets and rate limits across organisation, team, service account, API key and end user, with concurrent-request limits.</li>
+<li>End-user plans and credits for an application's own customers.</li>
+<li>Versioned, immutable catalog releases containing models, aliases, deployments and prices; activate or roll back in one switch.</li>
+<li>Failover and circuit breaking that only retries when the original provider could not have started work.</li>
+<li>Tracing, usage dashboards, exports and an audit log, with content capture off by default and encrypted when enabled.</li>
+<li>MCP gateway with per-tool access control, limits and prices.</li>
+<li>Images, speech, transcription and realtime voice through the same keys and budgets.</li>
+<li>Provider-key encryption, keyless cloud identities, OIDC or local sign-in, tenant isolation and role-based access.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>An application calls the gateway's versioned HTTP API; the gateway authenticates the caller, reserves the request's largest possible cost against each applicable budget, selects a deployment on a configured provider account and settles actual usage after the provider responds. Requests are handled by a Rust binary with separate API and worker profiles, and PostgreSQL stores organisations, budgets, catalogues, keys and usage records. Provider adapters translate the request into each vendor's API, including native batch endpoints and streaming.</p>
+<p>Catalogues are immutable release objects: a route change is a new catalogue release that can be rolled back without touching application code. The gateway's MCP path issues gateway keys to agents and tracks per-tool limits and prices. The admin console is a React application, and the docs site is VitePress. Some client libraries are labelled experimental and are checked against a conformance suite; API compatibility details are documented per client.</p>
+<h2>Getting Started</h2>
+<p>The quickstart requires Docker Compose 2.24 or later, git, OpenSSL and curl. It starts signed release images with PostgreSQL and prints a one-time setup link:</p>
+<pre><code class="language-bash">git clone https://github.com/qucelerate/ai-gateway.git
+cd ai-gateway
+scripts/quickstart.sh
+# Open the printed http://localhost:8080/admin/setup#token=... link
+# to create the first organisation and owner.
+</code></pre>
+<p>After creating the organisation, add provider credentials in the console and create model aliases, budgets and client keys. For Kubernetes, the repository includes a Helm chart and a <code>gateway doctor</code> command. Keep the generated <code>.env</code> because it holds the key that seals provider credentials. Production documentation covers TLS, HTTP/3, OIDC sign-in, splitting API and worker processes and scaling.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Internal AI platform</strong>: a platform team gives each department a budget and a set of model aliases, then tracks spend and latency by service account.</li>
+<li><strong>Customer-facing AI product</strong>: an application gives its own users monthly plans and purchased credits through the gateway's end-user plans rather than managing balances in application code.</li>
+<li><strong>Agent tool gateway</strong>: an agent reaches approved MCP tools through a gateway key while per-tool limits and prices stay under platform control.</li>
+<li><strong>Multi-provider failover</strong>: an application routes to a primary provider and a backup deployment, with failover only when the first provider could not have started work.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The accounting model is the standout feature: reserving maximum cost before a call and settling afterward is more honest than estimating from token counts after the fact. Providing immutable catalogue releases also makes model and price changes auditable. Deployment options cover Docker Compose and Helm, and the docs are unusually complete for a two-star project: request lifecycle, budgets, catalogues, providers, security, tracing and data retention all have dedicated pages. The MCP gateway extends the same budget and key controls to agent tools.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>QuCelerate is a new project with about two GitHub stars on 2026-12-28 and no published production users. It requires PostgreSQL and a Docker or Kubernetes deployment, which is more operational weight than a single-binary proxy. Client libraries for some languages are experimental, and the provider matrix shows feature gaps, such as no image generation for several providers and no Anthropic embeddings. There is no paid support or commercial edition; the README says issues and pull requests are handled on a best-effort basis. The release tags use a <code>vYYYY.M.PATCH</code> scheme with dates that can run ahead of the actual publish date, so pin container digests and read the changelog for breaking changes. This review relied on documentation and did not run a gateway instance or benchmark its overhead.</p>
+<h2>Integration Patterns</h2>
+<p>Send OpenAI-style requests to <code>/api/inference/v1/</code> or Gemini SDK traffic to <code>/api/inference/gemini</code>; existing applications keep their client libraries and change the base URL and key. Use service accounts for backend services and separate API keys for each end user when you need per-user budgets. Manage model and price changes through catalogue releases, then roll back by activating the prior release. For agent tools, connect the MCP gateway and assign per-tool limits rather than sharing a broad provider key with the agent. Integrate usage exports with your finance or observability stack, and store provider keys only through the gateway's encrypted secret store.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://qucelerate.com/ai-gateway/" rel="noopener noreferrer nofollow" target="_blank">QuCelerate AI Gateway product page</a></li>
+<li><a href="https://gateway.qucelerate.com/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/qucelerate/ai-gateway" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://gateway.qucelerate.com/architecture/request-lifecycle" rel="noopener noreferrer nofollow" target="_blank">Request lifecycle</a></li>
+<li><a href="https://gateway.qucelerate.com/architecture/budgets-and-rate-limits" rel="noopener noreferrer nofollow" target="_blank">Budgets and rate limits</a></li>
+<li><a href="https://gateway.qucelerate.com/quickstarts/mcp" rel="noopener noreferrer nofollow" target="_blank">MCP gateway quickstart</a></li>
+<li><a href="https://github.com/qucelerate/ai-gateway/releases/tag/v2026.12.28" rel="noopener noreferrer nofollow" target="_blank">v2026.12.28 release</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>No Hacker News story was identified in the window. The repository had 2 stars on 2026-12-28 and published releases from 2026-12-14 to 2026-12-16. No independent review or benchmark was identified; the entry is based on the project's documentation.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>On State Reduction in Linear Attention · AI Arsenal</title>
+    <meta name="description" content="Trained linear-attention states are often low-rank, so key and query matrices can be structurally pruned after pretraining; the authors report halving the recurrent state with only a modest perplexity" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/nazari-2026-state-reduction-linear-attention/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="On State Reduction in Linear Attention · AI Arsenal">
+    <meta property="og:description" content="Trained linear-attention states are often low-rank, so key and query matrices can be structurally pruned after pretraining; the authors report halving the recurrent state with only a modest perplexity">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/nazari-2026-state-reduction-linear-attention/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="On State Reduction in Linear Attention · AI Arsenal">
+    <meta name="twitter:description" content="Trained linear-attention states are often low-rank, so key and query matrices can be structurally pruned after pretraining; the authors report halving the recurrent state with only a modest perplexity">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"On State Reduction in Linear Attention · AI Arsenal","description":"Trained linear-attention states are often low-rank, so key and query matrices can be structurally pruned after pretraining; the authors report halving the recurrent state with only a modest perplexity","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/nazari-2026-state-reduction-linear-attention/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>On State Reduction in Linear Attention</h1><p class="ssg-lede">Trained linear-attention states are often low-rank, so key and query matrices can be structurally pruned after pretraining; the authors report halving the recurrent state with only a modest perplexity</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper studies the recurrent state of linear-attention models. It observes that trained states often have a low-rank structure, meaning the model does not use the state capacity its architecture provides. The authors analyze how keys and values determine that rank, then propose structural pruning of key and query matrices to reduce state size while keeping compatibility with fast linear-attention kernels. The code is public.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It offers a post-training compression route for linear-attention models, complementing work that changes the attention layer during pretraining.</li>
+<li>The paper connects an empirical observation (low-rank state) to a concrete hardware-aware pruning method, not just a rank analysis.</li>
+<li>It matters for the central tradeoff in linear attention: a state that is smaller than full attention's KV cache but larger than per-token keys and values, as seen in serving papers such as <code>zou-2026-kvbuffer</code>.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The authors analyze how keys and values shape the rank of the recurrent state in linear attention, providing a theoretical account of memory utilization. They conjecture that low-rank states can be substantially reduced after pretraining and propose a hardware-aware strategy that structurally prunes key and query matrices. Several existing pruning strategies are adapted to this framework, and the paper introduces a robust structured method based on rank-revealing QR decomposition. Because the pruning is structural rather than unstructured, the resulting model remains compatible with existing fast kernels.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Trained linear-attention models often exhibit a low-rank recurrent state, indicating underexploited capacity, according to the paper's analysis.</li>
+<li>The authors report that the recurrent state of pretrained linear-attention models can often be halved with only a modest increase in language-modeling perplexity.</li>
+<li>Downstream task performance remains competitive after pruning in their evaluations across model sizes.</li>
+<li>The abstract does not report exact perplexity deltas, task names, or model sizes; those details require the paper and the released code.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The recurrent state in linear attention accumulates key-value outer products as tokens are processed. The paper relates the rank of that state to properties of keys and values. It then prunes key and query matrices structurally, choosing dimensions so the state shrinks while the computation still matches fast-kernel layouts. Rank-revealing QR decomposition supplies a principled way to select dimensions. The evaluation applies the pruning to pretrained linear-attention models across multiple sizes and measures language-modeling perplexity and downstream task performance. Replication is supported by the public code repository.</p>
+<h2>Practical Applicability</h2>
+<p>If you already have a pretrained linear-attention model and memory is dominated by its recurrent state, post-training structural pruning is a candidate to evaluate before considering a smaller architecture or retraining. Halving the state is the reported operating point; measure perplexity and your own task quality, because modest average perplexity degradation can hide larger losses on retrieval or reasoning. Because the method is designed to keep fast-kernel compatibility, check that your serving kernel supports the pruned dimensions. It is not a way to turn a dense softmax model into a linear-attention model; it applies to models already using linear attention.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports "modest increase" in perplexity and "competitive" downstream performance but provides no numbers, so the acceptable compression level is not quantified in the metadata. No independent reproduction was identified as of 2026-12-26, although the code is public. The analysis and experiments cover linear-attention models of unspecified size; whether low-rank state persists uniformly across training objectives, modalities, or long-context fine-tuning is not established. Structured pruning of query and key projections may also interact with tensor parallelism and fused kernels, requiring re-benchmarking of the serving path. The paper's claims are about state reduction, not about improving the model's maximum achievable quality.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The code repository is available at https://github.com/camail-official/LinearAttentionPruning and returned HTTP 200 on 2026-12-26. No independent reproduction was identified in the metadata checked. Follow-up work could combine state reduction with the multi-state construction in <code>guo-2025-log-linear-attention</code> or with serving optimizations for linear attention in <code>zou-2026-kvbuffer</code>; those are adjacent directions, not replications.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry sits in architectures with <code>lu-2025-regla</code> and <code>guo-2025-log-linear-attention</code>, both of which modify linear-attention quality or capacity at training time. It also connects to efficiency work: <code>zou-2026-kvbuffer</code> explains why a large linear-attention state makes decoding memory-bound, and this paper asks whether that state can be shrunk after training. For the baseline linear-attention contribution, compare <code>gu-2023-mamba</code>, which uses a selective state-space recurrence.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2602.04852" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2602.04852" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-26.</li>
+<li><a href="https://github.com/camail-official/LinearAttentionPruning" rel="noopener noreferrer nofollow" target="_blank">Official Code</a> — repository checked 2026-12-26.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

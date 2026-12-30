@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResearchTree · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/researchtree/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ResearchTree · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/researchtree/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ResearchTree · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ResearchTree · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/researchtree/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ResearchTree</h1><div class="ssg-body"><h2>Overview</h2>
+<p>ResearchTree measures how far up a research paper a model can reconstruct on its own. Posted on 2026-12-23, it turns each recent theoretical paper into a tree of self-contained problems, from atomic derivation steps to the main result, and scores every node against the paper's derivation. The benchmark introduces a research horizon, the problem size where expected score falls to half, and finds that strong models solve most atomic steps but recover much less of whole papers.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> research reconstruction ability through node-level judging, research horizon H50, and decomposition deficit on trees built from recent papers.</li>
+<li><strong>Does not measure:</strong> novel research generation, experiment design, citation accuracy, or writing quality; the model is reconstructing existing derivations rather than discovering new results.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<p>A paper is decomposed into a tree whose leaves are atomic steps and whose root is the main result, with solutions taken from the paper. In the released v1 dataset, 40 papers yield 2,065 problems, 20,650 answers, and 62,540 judgments. A judge scores each answer against the derivation beneath it. The research horizon fits a logistic curve of node score against log problem size; the decomposition curve merges scores deepest-first. The repository contains analysis scripts and a scoring CLI for new runs.</p>
+<ul>
+<li><strong>Dataset:</strong> ResearchTree v1: 40 recent theoretical papers converted into trees with 2,065 problems, 20,650 answers, and 62,540 judgments.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/ResearchTree/ResearchTree</li>
+<li><strong>Evaluation setup:</strong> Convert a paper into a tree of self-contained problems from the main result down to atomic steps with solutions from the paper. The model answers every problem independently and a judge scores each answer against the derivation beneath it. Fit the research horizon H50 on log problem size and compute the decomposition curve and deficit; resample papers for intervals.</li>
+<li><strong>Version:</strong> ResearchTree v1 (arXiv:2612.39702, posted 2026-12-23)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>node score</strong> — higher is better — Judge score for an answer against the paper's own derivation at a tree node.</li>
+<li><strong>research horizon H50 (steps)</strong> — higher is better — Problem size, in atomic steps, where a model's expected score falls to one half.</li>
+<li><strong>decomposition deficit</strong> — lower is better — Share of a paper still missed, averaged across decomposition levels; lower means more recovery when a problem is broken into parts.</li>
+</ul>
+<p>Node score measures local correctness on an independent problem. The research horizon H50 is the number of atomic steps at which expected score falls to 0.5; larger is better. Decomposition deficit measures how much of a whole paper remains missed when the same content is presented in smaller parts; lower is better. Because a model can score high on single steps and still miss whole-paper composition, the metrics intentionally point in different directions.</p>
+<h2>How to Run</h2>
+<p>Clone the repository, create a Python environment with the development dependencies, and reproduce the paper's measurement tables and figures from the released files.</p>
+<pre><code class="language-bash">git clone https://github.com/researchtree-bench/ResearchTree.git
+cd ResearchTree
+uv venv &amp;&amp; source .venv/bin/activate &amp;&amp; uv pip install -e ".[dev]"
+python analysis/measure.py
+python analysis/figures.py
+</code></pre>
+<p>Run <code>python analysis/measure.py --boot 0</code> for a fast check without bootstraps. To score a new model run, use the <code>researchtree.runs score</code> command documented in the repository README, keeping the judge model and tree version fixed.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Answers are scored by an LLM judge (Claude Sonnet 5 in the paper), so judge prompts and model updates can move node scores and derived horizons.</li>
+<li>The benchmark covers 40 recent theoretical papers; results may not transfer to experimental science, engineering papers, or older derivations.</li>
+<li>Each model ran in its own agent harness with a Python sandbox and no web search, so harness differences are part of the measured result.</li>
+<li>ResearchTree is designed to be renewed after new papers and model releases; compare results only within the same dataset version and tree set.</li>
+</ul>
+<p>The decomposition design is a strength and a limitation: it tests whether a model can handle a derivation when given independent subproblems, but different decompositions of the same paper may vary. The judge is an LLM, and the paper notes a human author study over 783 scored pairs that found most sub-problems faithful and reference solutions correct while agreeing with the model ranking. The reported horizon can also be extrapolated beyond the observed problem sizes, so read it with confidence intervals.</p>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>A model with high atomic-step accuracy but low H50 fails at composition, not at isolated derivations.</li>
+<li>A large decomposition deficit means the model misses much of a paper even when the paper is split into easier pieces.</li>
+<li>Because scoring uses a judge, do not compare numbers across judge models or prompt versions without re-scoring.</li>
+<li>ResearchTree is renewed over time; a later version with newer papers is not directly comparable to the v1 leaderboard.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Report H50, decomposition deficit, and node scores together; atomic-step accuracy alone hides the drop on whole-paper problems.</li>
+<li>Pin the dataset version, judge model, and agent harness; the benchmark is dynamic and judge-dependent.</li>
+<li>Use the explorer to inspect which derivation nodes fail, and separate omitted steps from incorrect steps.</li>
+<li>Treat the horizon as a relative ruler across models in the same run, not as a literal measure of research ability in other domains.</li>
+</ul>
+<p>Use ResearchTree to evaluate multi-step scientific reasoning and to design curricula for post-training. It is useful for testing whether a model can reconstruct derivations rather than recall answers. Pair it with expert review or formal verification for high-stakes mathematical claims, and build domain-specific trees when your field is outside theoretical physics and mathematics.</p>
+<h2>Related Benchmarks</h2>
+<p>OpenProblemBench tests counterexample discovery on open conjectures, while ResearchTree tests reconstruction of derivations from existing papers. GPQA and FrontierMath measure final-answer reasoning; ResearchTree adds node-level decomposition and a research-horizon measure that those benchmarks do not provide.</p>
+<h2>Relation to the Arsenal</h2>
+<p>ResearchTree belongs in the scientific-reasoning and evaluation-methods lane. It connects benchmark design to training: the trees can be used as RL environments, and the horizon gives a scale for comparing models beyond single-step accuracy. Use it with judge-validation checks and dataset versioning, because both the judge and the live tree set can change.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://researchtree.online/" rel="noopener noreferrer nofollow" target="_blank">Project site and leaderboard</a></li>
+<li><a href="https://github.com/researchtree-bench/ResearchTree" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/ResearchTree/ResearchTree" rel="noopener noreferrer nofollow" target="_blank">Hugging Face dataset</a></li>
+<li><a href="https://arxiv.org/abs/2612.39702" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.39702)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

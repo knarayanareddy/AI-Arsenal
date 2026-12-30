@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptLayer · AI Arsenal</title>
+    <meta name="description" content="Prompt registry, evaluation and observability platform that shut down permanently on 2026-12-22; dashboard and API are offline" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/promptlayer/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PromptLayer · AI Arsenal">
+    <meta property="og:description" content="Prompt registry, evaluation and observability platform that shut down permanently on 2026-12-22; dashboard and API are offline">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/promptlayer/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="PromptLayer · AI Arsenal">
+    <meta name="twitter:description" content="Prompt registry, evaluation and observability platform that shut down permanently on 2026-12-22; dashboard and API are offline">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PromptLayer · AI Arsenal","description":"Prompt registry, evaluation and observability platform that shut down permanently on 2026-12-22; dashboard and API are offline","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/promptlayer/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>PromptLayer</h1><p class="ssg-lede">Prompt registry, evaluation and observability platform that shut down permanently on 2026-12-22; dashboard and API are offline</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> PromptLayer is closed. The company announced on 22 December 2026 that it was shutting down permanently after an attacker stole customer API keys for third-party AI providers on 18–19 December 2026. The dashboard and API are offline and will not return. If you ever stored provider keys there, revoke them with each provider now.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>PromptLayer was a closed-source platform for prompt management, LLM evaluation and observability: a prompt registry with versions and release labels, Tables for datasets and evals, tracing with cost and latency, and Python/TypeScript SDKs. On 22 December 2026 the company published a security incident report and a company update stating that it had closed permanently. An attacker accessed production infrastructure on 18–19 December 2026 and stole customer API keys stored for third-party model providers, including keys the company confirmed it could decrypt for OpenAI and Anthropic. The dashboard and API were taken offline on 20 December and will remain offline permanently.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>It stays catalogued because the shutdown is a correctness fact, not a routine freshness update: anyone who finds the old PromptLayer entry needs to know the service is gone and that stored keys should be revoked. The entry now serves incident awareness and migration planning. Do not adopt PromptLayer for prompt management, evals or tracing; choose an actively operated platform instead.</p>
+<h2>Key Features</h2>
+<p>These were the shipped capabilities before the service went offline on 20 December 2026.</p>
+<ul>
+<li>Prompt registry with immutable versions, release labels (<code>prod</code>, <code>staging</code>), review state and webhook events</li>
+<li>Production tracing with requests, responses, cost, latency, tags and OpenTelemetry ingest</li>
+<li>Tables for datasets and evaluations, with code, human and LLM-as-judge scores</li>
+<li>Python and TypeScript SDKs plus framework integrations</li>
+<li>Former plans: Free, Pro ($49/mo), Team ($500/mo) and Enterprise with self-hosted options; all discontinued</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>PromptLayer ran as a hosted server-side registry: prompts were stored as templates with version history, labels pointed at versions, and an API resolved <code>(prompt name, label)</code> to the current template; traces carried the resolved version identifier. Instrumentation used native SDK wrappers or OTLP ingest, and evaluations ran against Tables. The proprietary store, hosted control plane and stored provider credentials were the assets involved in the December 2026 breach; the company chose to close rather than restore the service.</p>
+<h2>Getting Started</h2>
+<p>PromptLayer is offline, so there is no sign-up or setup path. If your application still calls PromptLayer or you stored keys there:</p>
+<ol>
+<li>Revoke and replace every provider API key (OpenAI, Anthropic and any other provider) that was ever stored in PromptLayer, at the provider itself.</li>
+<li>Remove SDK calls and runtime prompt fetches that depend on PromptLayer; do not wait for the API to return.</li>
+<li>Export or reconstruct prompt templates, datasets and version history from your own repositories and logs where possible; the hosted data is no longer available.</li>
+<li>Rotate any related credentials that may have been exposed, and review provider usage for unexpected charges.</li>
+</ol>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Incident response</strong>: confirm whether the breach affects you, when keys were stolen, and which credentials need rotation.</li>
+<li><strong>Migration planning</strong>: move prompt management to <code>langfuse-prompts</code> or <code>langsmith-hub</code>, and move tracing to an OTel-based or open-source observability stack.</li>
+<li><strong>Vendor due diligence</strong>: use the incident as a case study for why prompt/observability vendors should not hold long-lived provider keys and why export paths matter.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Before closure, the registry's review-and-release model was a clear implementation of prompts as versioned artefacts with human approval.</li>
+<li>Tracing, datasets, scores and prompt versions shared one store, so a trace linked to the exact prompt version.</li>
+<li>Runtime prompt fetch by label removed prompt redeploys, and OpenTelemetry ingest limited tracing lock-in.</li>
+<li>The public incident report and closure notice are unusually direct about what happened and what customers should do.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Service is permanently offline</strong> since December 2026; there is no dashboard, API or self-hosted deployment to adopt.</li>
+<li><strong>Stored provider credentials were compromised</strong>; every credential stored there should be treated as exposed.</li>
+<li><strong>Data export is not a normal path</strong>: the company said it would process export requests, with no published deadline; do not assume full recovery of prompts, datasets or scores.</li>
+<li><strong>Business continuity</strong>: a small vendor held both prompt delivery and tracing data, and the company closed within four days of the intrusion.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Replace</em>: evaluate <code>langfuse-prompts</code> for an open-source, self-hostable registry plus tracing, and <code>langsmith-hub</code> if your stack is already LangChain/LangSmith.</li>
+<li><em>Prompt delivery</em>: resolve prompts at request time from a registry or config service with a bundled fallback, and never let the registry be a hard serving dependency.</li>
+<li><em>Key hygiene</em>: keep provider keys in your own secret manager and call providers directly; avoid giving a prompt or observability SaaS long-lived provider credentials it can decrypt.</li>
+<li><em>Tracing</em>: prefer OpenTelemetry-native backends whose data remains portable if a vendor exits.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.promptlayer.com/" rel="noopener noreferrer nofollow" target="_blank">PromptLayer closure notice and incident report</a></li>
+<li><a href="https://status.promptlayer.com/" rel="noopener noreferrer nofollow" target="_blank">PromptLayer status page</a></li>
+<li><a href="https://docs.promptlayer.com/overview" rel="noopener noreferrer nofollow" target="_blank">PromptLayer documentation (still online)</a></li>
+<li><a href="https://github.com/MagnivOrg/prompt-layer-library" rel="noopener noreferrer nofollow" target="_blank">Former public SDK repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>On 22 December 2026 PromptLayer announced it was closing permanently after the 18–19 December breach; coverage on 22–26 December focused on revoking every stored provider key and on treating the platform as permanently offline.</li>
+<li>The closure left existing prompt registry and observability customers migrating to open-source or larger-vendor alternatives.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-27 by @maintainer; verified via the company closure notice, status page and incident coverage.</em></p>
+</div></article></div>
+  </body>
+</html>

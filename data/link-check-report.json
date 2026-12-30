@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-29T02:35:10.917Z",
+  "mode": "changed-only",
+  "files_checked": 0,
+  "urls_found": 0,
+  "urls_checked": 0,
+  "max_urls": 2500,
+  "max_urls_per_host": 100,
+  "capped": false,
+  "urls_skipped_by_cap": 0,
+  "broken_links": [],
+  "warning_links": [],
+  "summary": {
+    "ok": 0,
+    "ignored": 0,
+    "broken": 0,
+    "warnings": 0,
+    "contacted": 0,
+    "skipped_host_cap": 0,
+    "skipped_url_cap": 0,
+    "warnings_by_type": {
+      "host_cap": 0,
+      "http_soft": 0,
+      "redirect": 0,
+      "transient": 0,
+      "placeholder": 0
+    }
+  }
+}

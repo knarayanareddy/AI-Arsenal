@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kimi Code · AI Arsenal</title>
+    <meta name="description" content="Moonshot's Kimi Code CLI, desktop app, and VS Code extension for agentic coding with Kimi K3.2 models" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/kimi-code/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Kimi Code · AI Arsenal">
+    <meta property="og:description" content="Moonshot's Kimi Code CLI, desktop app, and VS Code extension for agentic coding with Kimi K3.2 models">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/kimi-code/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Kimi Code · AI Arsenal">
+    <meta name="twitter:description" content="Moonshot's Kimi Code CLI, desktop app, and VS Code extension for agentic coding with Kimi K3.2 models">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kimi Code · AI Arsenal","description":"Moonshot's Kimi Code CLI, desktop app, and VS Code extension for agentic coding with Kimi K3.2 models","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/kimi-code/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Kimi Code</h1><p class="ssg-lede">Moonshot's Kimi Code CLI, desktop app, and VS Code extension for agentic coding with Kimi K3.2 models</p><div class="ssg-body"><h2>Overview</h2>
+<p>Kimi Code is Moonshot AI's coding agent product, delivered as a terminal CLI, desktop apps for macOS and Linux and Windows, and a VS Code extension. It runs Kimi's flagship models and can also be reached through an OpenAI- or Anthropic-compatible API endpoint from other coding tools. Usage is tied to a Kimi membership and shares quota across clients and API keys.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Kimi Code is one of the few coding agents that ships a full set of surfaces and a compatible model endpoint. A team can use the Kimi CLI directly or point Claude Code, Codex, or OpenCode at <code>api.kimi.ai/coding/v1</code> and keep one membership. The K3.2 Flash model advertises a 1M-token window with image and video input, which is relevant for large repositories and long documents. The open-source CLI repository (MIT) makes the client inspectable even though the hosted model service is paid.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Terminal CLI written in TypeScript, distributed by install script or npm, plus desktop and VS Code clients.</li>
+<li>Model IDs for K3.2 Flash, K3.1 Pro, K3.1 Pro Highspeed, K3, K3-256k, and Kimi coding previews, with context and reasoning options that vary by tier.</li>
+<li>OpenAI-compatible Chat Completions and Responses endpoints and Anthropic-compatible Messages endpoint.</li>
+<li>Interactive TUI with <code>/login</code>, <code>/model</code>, <code>/compact</code>, <code>/fork</code>, <code>/sessions</code>, and a Plan mode.</li>
+<li>Shared quota across CLI, desktop, VS Code, and third-party tools; <code>/usage</code> reports remaining quota.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The CLI is a local TypeScript process that reads, edits, and runs code through tool calls. It talks to the Kimi Code API, which accepts OpenAI-style and Anthropic-style requests, so the same model can serve native Kimi clients and third-party coding agents. Requests count against the Kimi membership quota, with a rolling five-hour rate window and a monthly total. Session data, configuration, and logs live under <code>~/.kimi-code/</code> unless <code>KIMI_CODE_HOME</code> overrides the path. The CLI preserves a real client identity; the docs warn that modifying the User-Agent is treated as a membership violation.</p>
+<h2>Getting Started</h2>
+<p>Install with the official script (recommended) or npm, then start the agent and log in:</p>
+<pre><code class="language-bash">curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash
+kimi
+# then type /login to choose Kimi Code OAuth or a platform API key
+</code></pre>
+<p>For a single non-interactive prompt, run <code>kimi -p "summarise this repository"</code>. API keys can also be configured in third-party tools using the compatible base URL from the docs.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Refactoring a large repository with K3.2 Flash's 1M-token context and checking the result with <code>/compact</code> and a fresh session.</li>
+<li>Using the VS Code extension for editor-side edits while keeping the same membership quota as the terminal.</li>
+<li>Pointing Claude Code or Codex at Kimi's endpoint when a team wants to compare model quality inside an existing agent loop.</li>
+<li>Automating a review or test-fix prompt with <code>kimi -p</code> in a shell script.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Native clients and a compatible API endpoint let one subscription cover multiple coding surfaces.</li>
+<li>The context window and multimodal input on K3.2 Flash support large codebases and screenshot-heavy debugging.</li>
+<li>Open-source TypeScript CLI and public docs make the client behaviour and configuration inspectable.</li>
+<li>Plan mode, session fork, and context compaction are built into the terminal workflow.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>The membership is a subscription, not a free tier; the Go tier has no coding quota, and Kimi Code needs Plus or above. Quota is shared across every logged-in device and API key, so one heavy session can consume a team's allowance. The five-hour rate window and monthly cap can interrupt long tasks unless Extra Usage is enabled and funded. Extra Usage is billed in RMB, generally non-refundable, and has no cap until you set one. The service depends on Moonshot's hosted models, and the docs show K3 and K3-256k being retired, so model names and availability can shift.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Set the OpenAI- or Anthropic-compatible base URL in Claude Code, Codex, or OpenCode and use a Kimi Code API key from the console.</li>
+<li>Choose a model ID per task: 1M-context K3.1 Pro for architecture work and K3.2 Flash for faster routine changes.</li>
+<li>Set a monthly Extra Usage cap if the team enables overage, then monitor <code>/usage</code> after large refactors.</li>
+<li>Keep project conventions in repository instructions so the CLI's edit loop follows local tests and lint rules.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.kimi.com/code/docs/en" rel="noopener noreferrer nofollow" target="_blank">Kimi Code documentation</a></li>
+<li><a href="https://www.kimi.com/code/docs/en/kimi-code/membership.html" rel="noopener noreferrer nofollow" target="_blank">Membership benefits</a></li>
+<li><a href="https://www.kimi.com/code/docs/kimi-code-cli/guides/getting-started.html" rel="noopener noreferrer nofollow" target="_blank">Kimi Code CLI getting started</a></li>
+<li><a href="https://github.com/MoonshotAI/kimi-code" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The Kimi Code CLI repository had 8,495 stars and a push on 2026-12-26 (ungh.cc snapshot). Docs present it as part of Kimi's paid membership. Artificial Analysis (2026-12-21) reported K3.2 Flash with a 1M-token window and image/video input; no hands-on test was run for this entry.</p>
+</div></article></div>
+  </body>
+</html>

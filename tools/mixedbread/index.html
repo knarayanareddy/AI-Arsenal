@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mixedbread · AI Arsenal</title>
+    <meta name="description" content="Managed retrieval stack that indexes files and serves evidence to agents through search, grep, and reranking tools" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/mixedbread/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Mixedbread · AI Arsenal">
+    <meta property="og:description" content="Managed retrieval stack that indexes files and serves evidence to agents through search, grep, and reranking tools">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/mixedbread/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Mixedbread · AI Arsenal">
+    <meta name="twitter:description" content="Managed retrieval stack that indexes files and serves evidence to agents through search, grep, and reranking tools">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mixedbread · AI Arsenal","description":"Managed retrieval stack that indexes files and serves evidence to agents through search, grep, and reranking tools","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/mixedbread/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Mixedbread</h1><p class="ssg-lede">Managed retrieval stack that indexes files and serves evidence to agents through search, grep, and reranking tools</p><div class="ssg-body"><h2>Overview</h2>
+<p>Mixedbread is a managed retrieval stack for agents. Teams upload or connect content such as PDFs, decks, video, audio, code, Slack, and Drive; Mixedbread parses, OCRs, transcribes, chunks, embeds, and indexes it, then returns evidence with file, page, and passage information. The platform combines its own Wholembed V3 embeddings, a listwise reranker, the Toast 1 search agent, and a multi-vector store called Silo behind one API.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>RAG stacks fail in the seams between parser, embedder, reranker, and vector store. Mixedbread owns all four layers and exposes them as search and agent tools, which is attractive for teams that want agent-ready retrieval without tuning a pipeline. The product is also a clear example of the move from single-shot RAG to multi-step agentic search, where evidence and audit traces matter as much as top-k similarity.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Managed ingest of text, images, PDFs, video, and audio in 100+ languages, with OCR and transcription.</li>
+<li>Search modes for semantic retrieval, exact grep, reranking, and agentic search through Toast 1.</li>
+<li>Evidence output that includes the source file, page, and passage.</li>
+<li>Python and TypeScript SDKs, MCP server, CLI, skills, and coding-agent integrations.</li>
+<li>Search analytics, audit traces, metadata inspection, and team workspaces.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Content is uploaded to a store, where Mixedbread converts different media types into content tokens, enriches them, embeds them with Wholembed V3 into Silo, and indexes metadata. A query calls the search stack: the system can run semantic search, grep, or agentic loops that call search, grep, and inspect tools, then rerank candidates and return evidence passages. Plans differ in credits, seats, stores, rate limits, and support, while the per-unit rates are the same across plans; Toast 1 is available on Scale and Enterprise.</p>
+<h2>Getting Started</h2>
+<p>The homepage shows the Python SDK flow:</p>
+<pre><code class="language-python">from mixedbread import Mixedbread
+from pathlib import Path
+
+client = Mixedbread()
+
+client.stores.files.upload(
+    store_identifier="my-store",
+    file=Path("employee_handbook.pdf"),
+)
+
+results = client.stores.search(
+    store_identifiers=["my-store"],
+    query="What's the policy on remote work?",
+    search_options={"agentic": True, "rerank": True},
+)
+</code></pre>
+<p>The Python and TypeScript SDKs, MCP server, and CLI are listed on the docs site.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Internal knowledge agent</strong>: index handbooks and Drive documents, then answer policy questions with page-level evidence.</li>
+<li><strong>Code and document search</strong>: combine grep for exact strings with semantic search for concepts inside one store.</li>
+<li><strong>Multimodal archive</strong>: ingest recorded meetings or video, then retrieve the passage and timestamp where a topic was discussed.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Parsing, embedding, reranking, storage, and an agent loop are integrated rather than left to the customer.</li>
+<li>Returns page and passage evidence, which makes citations and review possible without building a separate provenance layer.</li>
+<li>Several agent entry points (MCP, SDK, CLI, skills) reduce integration work for coding assistants.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Mixedbread is a closed managed platform, so content leaves your environment unless an Enterprise BYOB or BYOC agreement is in place. The latest Wholembed V3 model is not sold as a standalone embedding API; using it means using Silo and the Mixedbread stack. Its benchmark comparisons with Voyage, Cohere, and GPT-based rerankers are vendor-published and were not independently reproduced here. Pricing combines content-token indexing, storage, and per-query search charges, so heavy agent loops can cost more than a simple vector database. Starter credits are one-time, not monthly.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Start with one store per source or team so metadata filters and access boundaries are explicit.</li>
+<li>Use grep for identifiers, error codes, and exact names; use semantic or agentic search for conceptual questions.</li>
+<li>Keep search results and the evidence fields in your response payload so downstream agents can cite the source.</li>
+<li>Evaluate retrieval quality on a labelled question set before moving production traffic, and compare against a self-managed stack if data residency is a requirement.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.mixedbread.com/" rel="noopener noreferrer nofollow" target="_blank">Mixedbread</a></li>
+<li><a href="https://www.mixedbread.com/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://www.mixedbread.com/docs" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The homepage and pricing page describe customer-style retrieval benchmarks, but those are vendor-reported and were not independently verified in this pass. The pricing page confirms the Starter credit and paid usage rates listed above. No hands-on retrieval test was run for this entry.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

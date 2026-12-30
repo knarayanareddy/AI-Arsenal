@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skill-Use: Can LLMs Actually Use Skills in Agentic Harnesses? · AI Arsenal</title>
+    <meta name="description" content="Skill-Use tests whether agents trigger and follow 79 real skills under progressive disclosure on 177 tasks; the best configuration reached only 0.613 SU, and scores and rankings shifted with the harne" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/han-2026-skill-use/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Skill-Use: Can LLMs Actually Use Skills in Agentic Harnesses? · AI Arsenal">
+    <meta property="og:description" content="Skill-Use tests whether agents trigger and follow 79 real skills under progressive disclosure on 177 tasks; the best configuration reached only 0.613 SU, and scores and rankings shifted with the harne">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/han-2026-skill-use/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Skill-Use: Can LLMs Actually Use Skills in Agentic Harnesses? · AI Arsenal">
+    <meta name="twitter:description" content="Skill-Use tests whether agents trigger and follow 79 real skills under progressive disclosure on 177 tasks; the best configuration reached only 0.613 SU, and scores and rankings shifted with the harne">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Skill-Use: Can LLMs Actually Use Skills in Agentic Harnesses? · AI Arsenal","description":"Skill-Use tests whether agents trigger and follow 79 real skills under progressive disclosure on 177 tasks; the best configuration reached only 0.613 SU, and scores and rankings shifted with the harne","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/han-2026-skill-use/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Skill-Use: Can LLMs Actually Use Skills in Agentic Harnesses?</h1><p class="ssg-lede">Skill-Use tests whether agents trigger and follow 79 real skills under progressive disclosure on 177 tasks; the best configuration reached only 0.613 SU, and scores and rankings shifted with the harne</p><div class="ssg-body"><h2>Overview</h2>
+<p>Skill-Use asks a question that skill-quality evaluations often skip: can an agent recognize that a relevant skill exists and apply it on its own? The benchmark uses progressive disclosure, so an agent sees only a skill's name and short description and must retrieve the full procedure before acting. It separates skill use into Trigger, Compliance, and Boundary facets and pairs 79 real skills with 177 executable tasks across nine domains. Each task runs in an isolated Docker sandbox and is scored with a trajectory-based rubric. The paper evaluates eight LLMs across two agent harnesses.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It measures skill use as three distinct failures: not triggering the skill, not complying with its steps, and crossing a forbidden boundary.</li>
+<li>Tasks are executable and sandboxed, so results reflect actions and files rather than self-reported adherence.</li>
+<li>The finding that scores and model rankings change with the harness challenges model-only comparisons for skill-based agents.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper's contribution is a benchmark design and scoring scheme for progressive-disclosure skill use. Trigger measures whether the agent invokes the right skill when only its name and description are visible; Compliance measures how faithfully the agent follows the prescribed procedure after retrieving it; Boundary measures whether the agent avoids forbidden operations. A combined Skill-Use (SU) score credits execution only after the skill is triggered, so an agent cannot get credit for a correct-looking output produced without using the skill. The benchmark includes 79 real skills and 177 executable tasks across nine domains, each grounded in real files and run in an isolated Docker sandbox with a trajectory rubric. This design addresses a gap in evaluations that judge skill document quality or task success without checking whether the skill was recognized and followed.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The strongest configuration among eight LLMs and two agent harnesses reached an SU score of only 0.613, showing that reliable skill use remains out of reach in the 2026 evaluation.</li>
+<li>Triggering and procedural compliance failed as independent bottlenecks, meaning agents can recognize a skill yet fail to follow it, or comply without triggering the right skill.</li>
+<li>Both scores and model rankings shifted with the agent harness, so skill use behaved as a capability conditioned on the harness rather than a fixed model property.</li>
+<li>The abstract does not provide per-model scores, domain breakdowns, or harness names; those are in the full paper.</li>
+</ul>
+<h2>Methodology</h2>
+<p>Skill-Use is an executable benchmark. Each task provides a sandboxed file environment and a skill presented by name and short description under progressive disclosure; the agent must decide whether to retrieve the full procedure, then execute the task. Trajectories are scored on Trigger, Compliance, and Boundary, and combined into the SU score with execution credited only after a successful trigger. The evaluation covers 79 real skills and 177 tasks across nine domains, eight LLMs, and two agent harnesses. The Docker sandbox isolates files and commands, and the trajectory-based rubric grades process as well as final files. The full paper is needed for the skill list, domain mix, rubric details, and how the two harnesses differ.</p>
+<h2>Practical Applicability</h2>
+<p>If your agent can see a folder of skill files, this paper means you should evaluate both whether it finds the right skill and whether it follows the procedure once found. Log skill-selection decisions, tool calls, and boundary violations as separate events, and treat harness choice as part of the capability under test. Before deploying a skill library, run a sandboxed evaluation with tasks that require the skill but also have forbidden operations, because a trigger-only test will miss compliance and boundary failures.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract does not report per-model results, rubric reliability, or confidence intervals for the 0.613 maximum SU score, so the gap to reliable use cannot be sized precisely. The benchmark uses 79 skills chosen by the authors; those skills may not represent the structure or ambiguity of skills in other organizations, and results could change with different skill descriptions. Running in a Docker sandbox captures file and command behavior but may not reflect real tools with slow responses, permissions, or partial failures. The finding that rankings shift with the harness is important, but the abstract does not say which harnesses were tested or whether a third harness would reorder models again. No code repository or independent reproduction was identified as of 2026-12-26.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction or third-party evaluation was identified as of 2026-12-26. The paper is a 2026 preprint with no follow-up work listed in the arXiv API record. It relates to agent-skills projects and evaluation entries in the catalog, but no official implementation was verified.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry belongs in <code>agents-and-reasoning</code> with procedural skill execution and tool-use evaluation, including <code>liu-2026-retrybench</code> for tool-call recovery. It also connects to the skills section of the catalog and to agent harness projects, without claiming a verified implementation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2608.04828" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2608.04828" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-26</li>
+<li><a href="https://openalex.org/W7196957808" rel="noopener noreferrer nofollow" target="_blank">OpenAlex record</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

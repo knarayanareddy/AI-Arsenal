@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vaani · AI Arsenal</title>
+    <meta name="description" content="Open-source macOS dictation app with a global hotkey, AI formatting and a choice of cloud or on-device transcription" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/vaani/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Vaani · AI Arsenal">
+    <meta property="og:description" content="Open-source macOS dictation app with a global hotkey, AI formatting and a choice of cloud or on-device transcription">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/vaani/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Vaani · AI Arsenal">
+    <meta name="twitter:description" content="Open-source macOS dictation app with a global hotkey, AI formatting and a choice of cloud or on-device transcription">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Vaani · AI Arsenal","description":"Open-source macOS dictation app with a global hotkey, AI formatting and a choice of cloud or on-device transcription","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/vaani/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Vaani</h1><p class="ssg-lede">Open-source macOS dictation app with a global hotkey, AI formatting and a choice of cloud or on-device transcription</p><div class="ssg-body"><h2>Overview</h2>
+<p>Vaani is an MIT-licensed, open-source macOS dictation app: press a global hotkey, speak, and the text appears at the cursor in any app. It supports cloud speech-to-text providers (Groq, OpenAI, Deepgram, Anthropic, OpenRouter) through their provider API endpoints with your own keys, or fully local transcription via whisper.cpp, then applies an AI formatting pass using a language model. The official site, vaani.app, showed "Coming Soon" on 2026-12-27; the GitHub repository is the working product surface.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Vaani is tracked as an open-source, local-first dictation option to compare against Wispr Flow and MacWhisper: it fits when macOS-native dictation with a choice of offline transcription or bring-your-own-key cloud models matters, and it is not a fit if you need Windows, Linux, or a long-established vendor. See Strengths / Limitations before adopting it.</p>
+<h2>Key Features</h2>
+<ul>
+<li>MIT-licensed, self-hostable macOS app with a global hotkey</li>
+<li>Choice of cloud STT providers (your own API keys) or local whisper.cpp offline</li>
+<li>AI formatting pass over the transcribed text; no subscription or telemetry claimed</li>
+<li>macOS-only; small project with a single maintainer</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A hotkey starts capture in the macOS app; audio goes either to the configured cloud STT provider or to local whisper.cpp, and the transcript then passes through an AI formatting step (punctuation, structure, light editing) before insertion at the cursor. Cloud mode sends audio to the chosen provider with your key; offline mode keeps it on the Mac but needs a local whisper.cpp setup.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Download a release and grant the macOS permissions it asks for:
+# https://github.com/Onkarj012/Vaani/releases
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Dictating into any macOS app</strong>: use the global hotkey to speak text into an editor, terminal, chat or ticket field, with AI formatting applied before insertion.</li>
+<li><strong>Offline vs cloud trade-off</strong>: choose local whisper.cpp when audio must stay on the Mac, or a cloud STT provider with your own key when you want a hosted model.</li>
+<li><strong>Validating the choice</strong>: compare Vaani against Wispr Flow and MacWhisper on the same dictation tasks and note which transcript and latency you prefer before standardising.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>MIT-licensed and self-hostable: the code is public instead of a closed binary, so the transcription and formatting paths can be audited.</li>
+<li>Two deployment modes in one app: cloud providers with your own API keys, or local whisper.cpp for offline dictation.</li>
+<li>No subscription or telemetry is claimed by the project, unlike several freemium dictation apps.</li>
+<li>What this entry cannot give you is measured accuracy: test Vaani on your own voice, accents and vocabulary before relying on it daily.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>macOS only; there is no Windows or Linux client.</li>
+<li>Small project: two GitHub stars and a single maintainer as of 2026-12-27, so long-term support is not guaranteed.</li>
+<li>Cloud mode sends audio to third-party STT providers and needs your own API keys; offline mode depends on a local whisper.cpp setup.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Vaani integrates at the OS input layer: it inserts formatted text into whatever macOS app has focus, so it composes with any editor or text field system-wide but offers no documented API or cross-platform client. Integration is local and implicit — it behaves like a smarter keyboard, not a component you wire into a pipeline.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Onkarj012/Vaani" rel="noopener noreferrer nofollow" target="_blank">GitHub — Onkarj012/Vaani</a></li>
+<li><a href="https://vaani.app" rel="noopener noreferrer nofollow" target="_blank">vaani.app</a> (showed "Coming Soon" on 2026-12-27)</li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Featured in <a href="https://toolradar.com/featured/techpresso" rel="noopener noreferrer nofollow" target="_blank">Techpresso</a>.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-27 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

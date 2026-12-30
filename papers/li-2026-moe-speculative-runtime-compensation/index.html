@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Closing the Quantization Gap at Runtime: Online Error Compensation and Dynamic Precision for MoE Speculative Decoding · AI Arsenal</title>
+    <meta name="description" content="A diagnostic of MoE self-speculative decoding shows about 90% of the remaining acceptance gap is numerical expert error; runtime compensation cuts draft-target KL by 48-50% and improves mean accepted " />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-moe-speculative-runtime-compensation/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Closing the Quantization Gap at Runtime: Online Error Compensation and Dynamic Precision for MoE Speculative Decoding · AI Arsenal">
+    <meta property="og:description" content="A diagnostic of MoE self-speculative decoding shows about 90% of the remaining acceptance gap is numerical expert error; runtime compensation cuts draft-target KL by 48-50% and improves mean accepted ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-moe-speculative-runtime-compensation/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Closing the Quantization Gap at Runtime: Online Error Compensation and Dynamic Precision for MoE Speculative Decoding · AI Arsenal">
+    <meta name="twitter:description" content="A diagnostic of MoE self-speculative decoding shows about 90% of the remaining acceptance gap is numerical expert error; runtime compensation cuts draft-target KL by 48-50% and improves mean accepted ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Closing the Quantization Gap at Runtime: Online Error Compensation and Dynamic Precision for MoE Speculative Decoding · AI Arsenal","description":"A diagnostic of MoE self-speculative decoding shows about 90% of the remaining acceptance gap is numerical expert error; runtime compensation cuts draft-target KL by 48-50% and improves mean accepted ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-moe-speculative-runtime-compensation/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Closing the Quantization Gap at Runtime: Online Error Compensation and Dynamic Precision for MoE Speculative Decoding</h1><p class="ssg-lede">A diagnostic of MoE self-speculative decoding shows about 90% of the remaining acceptance gap is numerical expert error; runtime compensation cuts draft-target KL by 48-50% and improves mean accepted </p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper studies quantized self-speculative decoding for mixture-of-experts models, where low-bit routed experts draft tokens and full-precision weights verify them in parallel. Low-bit quantization sharply degrades mean accepted length E[tau]. Through a layer- and component-level diagnostic study on Granite-3.1-3B-A800M-Instruct, the authors show that after sharing target KV caches, roughly 90% of the remaining acceptance gap comes from numerical expert output error rather than routing mismatch. Severe cross-prompt expert shift, with Top-12 Jaccard 0.46, limits static offline mixed-precision allocation.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Diagnoses where acceptance is lost in quantized MoE self-speculative decoding instead of treating quantization error as a single aggregate.</li>
+<li>Introduces calibration-free runtime mechanisms that fit inside the draft-and-verify loop and stack with existing quantization methods.</li>
+<li>Reports a fused Triton verify kernel with low overhead, making the compensation practical to integrate into a serving kernel.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper introduces VECD-MoE, and an inversion-free orthogonal variant VECD-GS, for a quantized MoE model: both use verified target observations inside each expert's routing cone to maintain an ephemeral dual-linear low-rank compensator over SwiGLU gate_up and down projections, with zero permanent extra bits. A second mechanism, Dynamic Tiered Precision, reallocates equal 4.0-bit budgets across routing ranks or draft tokens without calibration. A fused dual-output Triton verify kernel emits BF16 outputs and exact quantization residuals from one weight load. Under lossless verification at gamma=6, VECD-MoE cuts draft-target KL divergence by 48-50%, beats out-of-sample static mixed-precision baselines at greedy and stochastic decoding, and stacks orthogonally onto ProQuant and Hadamard-Clip.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Under lossless verification with gamma=6 (2026), VECD-MoE cuts draft-target KL divergence by 48-50% and beats out-of-sample static mixed-precision baselines across greedy and stochastic decoding.</li>
+<li>With ProQuant and Hadamard-Clip, 4-bit exceeds uniform 5-bit and 3-bit exceeds uniform 4-bit; held-out blind evaluation gains +0.51 to +0.53 E[tau] at T=0.6 with 13/16 wins (2026).</li>
+<li>The fused dual-output Triton verify kernel emits BF16 outputs and exact quantization residuals from one weight load at 0.987x standard BF16 latency (1.84x faster than two-pass) (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors first run a layer- and component-level diagnostic on the Granite-3.1-3B-A800M-Instruct model, separating routing mismatch from numerical expert output error after target KV cache sharing. VECD-MoE uses verified target observations within an expert's routing cone to update a low-rank ephemeral compensator for the SwiGLU gate_up and down projections; VECD-GS gives an inversion-free orthogonal variant. Dynamic Tiered Precision reallocates a 4.0-bit budget across routing ranks or draft steps. The fused Triton kernel computes the BF16 output and quantization residuals in one pass over weights during verification of draft tokens.</p>
+<h2>Practical Applicability</h2>
+<p>If you serve a MoE model with quantized self-speculative decoding and reject tokens mainly because the low-bit draft diverges from the full-precision verifier, runtime expert compensation and dynamic precision are worth prototyping. Both fit inside the draft-and-verify loop and need no offline calibration; they do require changes to expert projections and the verify kernel. Measure accepted length, end-to-end latency, and output quality on your own MoE checkpoint rather than relying on the single-model diagnostic.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>No code repository is linked in the arXiv metadata and no independent reproduction was identified as of 2026-12-28; this entry relies on the abstract and metadata.</li>
+<li>The diagnostic centres on Granite-3.1-3B-A800M-Instruct, and the blind evaluation reports 13 of 16 wins; the abstract does not establish gains across larger MoE models or diverse serving workloads.</li>
+<li>The reported quality metrics are draft-target KL and mean accepted length rather than broad downstream benchmarks; compensation may change outputs in ways not captured by acceptance alone.</li>
+<li>The fused kernel and compensators add engineering complexity, and the abstract does not report memory overhead of ephemeral low-rank states or end-to-end throughput under concurrent requests.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No code repository is linked in the arXiv metadata, and no independent reproduction was identified as of 2026-12-28. Replication requires a quantized MoE model with self-speculative decoding, the VECD-MoE or VECD-GS compensator, dynamic tiered precision, and the fused Triton verify kernel.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry sits in inference-and-efficiency with speculative-decoding work such as <code>kumar-2026-speculative-speculative-decoding</code>, <code>teoh-2026-soft-mtp</code>, and <code>leviathan-2022-speculative-decoding</code>, and with quantization entries such as <code>wang-2025-fp4-training</code> and <code>xu-2025-butterflyquant</code>. It also connects to MoE architecture entries like <code>jiang-2024-mixtral</code> and <code>tu-2026-nested-moe</code>, because its diagnostic turns on expert routing and expert output error.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.40254" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.40254" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-28.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

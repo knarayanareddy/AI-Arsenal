@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics · AI Arsenal</title>
+    <meta name="description" content="Uncorrected LLM-judge pass rates are biased and understate uncertainty; applying a known calibration correction to JailbreakBench moves GPT-4 attack success from 34.0% to 27.0% and widens the CI nearl" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/rizzuto-2026-judge-assurance/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics · AI Arsenal">
+    <meta property="og:description" content="Uncorrected LLM-judge pass rates are biased and understate uncertainty; applying a known calibration correction to JailbreakBench moves GPT-4 attack success from 34.0% to 27.0% and widens the CI nearl">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/rizzuto-2026-judge-assurance/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics · AI Arsenal">
+    <meta name="twitter:description" content="Uncorrected LLM-judge pass rates are biased and understate uncertainty; applying a known calibration correction to JailbreakBench moves GPT-4 attack success from 34.0% to 27.0% and widens the CI nearl">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics · AI Arsenal","description":"Uncorrected LLM-judge pass rates are biased and understate uncertainty; applying a known calibration correction to JailbreakBench moves GPT-4 attack success from 34.0% to 27.0% and widens the CI nearl","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/rizzuto-2026-judge-assurance/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics</h1><p class="ssg-lede">Uncorrected LLM-judge pass rates are biased and understate uncertainty; applying a known calibration correction to JailbreakBench moves GPT-4 attack success from 34.0% to 27.0% and widens the CI nearl</p><div class="ssg-body"><h2>Overview</h2>
+<p>Evaluations used for third-party assurance often rely on an LLM judge because human review of every output is too costly. This paper argues that the resulting pass rate is a measurement from an imperfect instrument, not a direct observation of system behavior. It restates a calibration correction that uses human-labeled calibration data to estimate the judge's per-class error rates, then shows how the correction changes a reported assurance metric and why current reports rarely contain enough information to apply it.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It converts judge reliability from a qualitative warning into a reporting requirement: a raw pass rate needs per-class judge error rates and the calibration counts behind them.</li>
+<li>The worked example shows that the correction can move a result across a deployment threshold and widen its confidence interval nearly sixfold, which matters to anyone using an LLM judge as release evidence.</li>
+<li>It proposes a concrete six-element reporting standard that benchmark authors and assurance reviewers can apply without new tooling.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The core contribution is a practical correction and reporting protocol for binary or pass-rate metrics produced by an imperfect LLM judge. Given human-labeled calibration data, the authors estimate the judge's false-positive and false-negative rates and use them to correct the observed pass rate and propagate uncertainty into a confidence interval. They restate this established estimator and demonstrate its effect on a deployment decision. They then examine seven published LLM-as-a-judge evaluations and find that most do not report the per-class rates needed to reproduce the correction. The proposed six-element minimum reporting standard specifies what a judge-based metric must disclose so that a reader can tell how much of the result is about the system under evaluation and how much is about the judge.</p>
+<h2>Key Results</h2>
+<ul>
+<li>In a worked example, the correction moves a result across a deployment threshold and widens the confidence interval nearly sixfold.</li>
+<li>A sample of seven published LLM-as-a-judge evaluations mostly lacks the per-class judge error rates needed to reproduce the correction.</li>
+<li>Reanalyzing JailbreakBench shows that the judge-reported 34.0% attack success rate for GPT-4 corrects to 27.0%, with a 95% confidence interval of 15.1% to 39.0%.</li>
+<li>The paper notes that an overall agreement rate without per-class error rates was consistent with corrected values from 22.6% to 45.6%, illustrating how much information an aggregate agreement number hides.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors treat the LLM judge as a fallible classifier with class-conditional error rates estimated on a labeled calibration set. They combine those estimates with the observed judge labels on the evaluation sample to produce a corrected rate and a confidence interval that includes uncertainty in both the judge's error rates and the sample. They then audit seven published judge-based evaluations for the fields needed to apply the estimator, and reanalyze JailbreakBench as a worked case. The reporting standard lists the six items the authors consider necessary for a judge-based metric to support assurance conclusions. The method is statistical correction and reporting analysis; it does not introduce a new model or judge.</p>
+<h2>Practical Applicability</h2>
+<p>If you report an LLM-judge pass rate to a decision-maker, add a human-labeled calibration set for the judge and report per-class error rates, class counts, the observed pass rate, the corrected estimate and its interval. Do not present an aggregate human agreement rate as if it were a correction; the JailbreakBench example shows that one agreement number can be consistent with a wide range of corrected attack-success rates. Assurance reviewers should treat a judge-based metric without this information as insufficient evidence about system behavior, and benchmark authors should include the fields in their evaluation cards before users compare their numbers to deployment thresholds.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The authors acknowledge that the method propagates statistical uncertainty from estimated judge error rates but does not address sampling bias from uneven coverage of the evaluation domain. Oversampling particular regions can distort estimates when judge accuracy or system performance varies across regions, and stratified bootstrap methods cannot fix missing coverage. As a reviewer note, the correction also assumes that the calibration set is representative of the evaluation data; a judge validated on one jailbreak style may not have the same per-class error rates on another. The analysis covers binary metrics, not ordinal or pairwise judgments, and it examines seven published evaluations rather than a complete census. No independent reproduction was identified as of 2026-12-26.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No code repository was linked in the arXiv HTML checked on 2026-12-26. No independent reproduction or follow-up publication was identified on that date. The paper is an arXiv preprint submitted 2026-12-15 and is a policy and statistical-methods contribution whose worked example can be reproduced from public JailbreakBench counts if the needed calibration data are available.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper builds on <code>zheng-2023-llm-as-a-judge</code>, which established LLM-as-a-judge scoring and documented systematic biases. It complements <code>dev-2026-judge-reliability-harness</code> and <code>kc-2026-babeljudge</code>, which measure judge stability under perturbations, by addressing statistical bias and uncertainty in the final metric. It is also directly relevant to JailbreakBench and other safety benchmarks whose reported attack-success rates come from an LLM judge, and to the reporting gaps described in <code>psychias-2026-eval-discrepancies</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.25066" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.25066" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

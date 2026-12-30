@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Memory Deletion: Append-Only Log vs Dependency-Scoped Store vs Source Rebuild · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-memory-deletion-policy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent Memory Deletion: Append-Only Log vs Dependency-Scoped Store vs Source Rebuild · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-memory-deletion-policy/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent Memory Deletion: Append-Only Log vs Dependency-Scoped Store vs Source Rebuild · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Memory Deletion: Append-Only Log vs Dependency-Scoped Store vs Source Rebuild · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-memory-deletion-policy/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent Memory Deletion: Append-Only Log vs Dependency-Scoped Store vs Source Rebuild</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Long-term agent memory is rarely a single table of facts. Assistants summarize conversations, merge entities, build indexes, and draw conclusions, so a user-visible deletion request can succeed at the raw record while the same fact remains recoverable from a summary or a neighbor. Three papers posted on arXiv on 2026-12-24 sharpen this decision: Remnant audits deletion residue in agent memory, Memory Is Not Permission shows that memory content can expand tool authority, and a token-budget study shows how retrieval choices determine what memory evidence is actually delivered. Together they make deletion a storage-architecture decision, not only a compliance checkbox.</p>
+<h2>The Decision</h2>
+<p>Choose the deletion mechanism by the shape of the derived memory and the strength of the deletion promise. If retrieval reads raw records only, a tombstone in an append-only log may be enough. If summaries and entity indexes are served, the store needs dependency tracking or full rebuilds. If surviving records can independently imply the deleted fact, even a complete dependency cascade is not sufficient unless you also control independent support and recompute derived text. Deletion and authorization interact: memory that has lost provenance must not regain authority over tool arguments merely because it survived a summary or replay.</p>
+<h2>Decision Framework</h2>
+<p>The decision tree in frontmatter starts with a factual question: are derived representations served to users or tools? A no leads to the tombstoned log, which is cheap and auditable. A yes moves to the strength of the obligation. When inference from remaining records is unacceptable, rebuild derived memory from clean sources and re-audit the result. When the main risk is direct copies, a dependency-scoped store is the narrower fit.</p>
+<p>Apply these checks before committing:</p>
+<ul>
+<li>Inventory every representation of a memory fact: raw events, summaries, entity nodes, embeddings, cached answers, and eval snapshots.</li>
+<li>Test deletion with a fact that has independent support elsewhere, not only an isolated fact.</li>
+<li>Decide whether a model-written summary is permitted to mention the deleted entity in any form.</li>
+<li>Record which decisions are ALLOW, DENY, or abstain in the deletion workflow so audit evidence does not depend on a free-text log.</li>
+<li>Re-run the deletion audit after a summary model or embedding model changes; a new model can re-derive a fact from the same surviving inputs.</li>
+</ul>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Append-only log with tombstones.</strong> This is the least invasive path and keeps replay possible. It is a good fit when memory is mostly raw conversation turns or event records and retrieval does not consult generated summaries. The failure mode is structural: a tombstone filters the record but not a cached summary built from it. The Remnant audit separates copy, lineage, and inferential residue, and the append-only design only addresses the first unless every downstream reader enforces the tombstone.</p>
+<p><strong>Dependency-scoped store with cascading deletion.</strong> Provenance edges let the system find summaries and entity records that consumed the deleted memory. Remnant reports that a complete policy cascade removes every copy in its controlled audit and that, when no independent support remains, the deleted value is never recovered. The same audit also reports that with one retained landmark entry, a reader still recovered the deleted city in 98.5% of requests. Dependency support is therefore necessary but not sufficient; the architecture must also reason about what surviving records imply.</p>
+<p><strong>Rebuild derived memory from clean sources.</strong> A rebuild treats raw permitted records as the source of truth and discards model-written summaries, embeddings, and indexes after a deletion. This is the strongest fit for strict erasure obligations because recomputed summaries cannot preserve a deleted copy they were never given. The costs are real: embeddings and summaries must be reproducible, rebuild time can interrupt retrieval, and any fact that existed only inside a previous model summary is lost. Keep an inventory of permitted sources before choosing this approach, and test that the rebuild does not silently re-ingest the deleted record from a backup or cache.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Deleting only the source row.</strong> Summaries, entity indexes, and caches are separate stores with their own lifecycles; a deletion job that stops at the primary table leaves the fact retrievable.</li>
+<li><strong>Assuming dependency tracking equals erasure.</strong> Remnant's 98.5% recovery rate with one retained landmark shows that inferential residue can survive a clean cascade.</li>
+<li><strong>Using an LLM yes-or-no audit as proof.</strong> The Remnant audit reports that asking one yes-or-no question per retained item did not lower city recovery, so audit design needs adversarial retention cases, not a single classifier check.</li>
+<li><strong>Letting a recomputed summary reintroduce the fact.</strong> If summaries are regenerated from a store that still contains a strong hint, a helper model can write the removed value back.</li>
+<li><strong>Confusing memory deletion with authority revocation.</strong> A remaining memory entry that once justified a tool call cannot be allowed to carry that authority forward after a deletion or summary merge; store permissions separately from memory content.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This guidance is marked evolving because memory systems are adding provenance, deletion certificates, and scoped stores quickly. New work on request-complete authorization context and scoped procedural memory may change which deletion guarantees are practical to implement without a full rebuild. The specific audit numbers come from one 27B open-weight model and fictional-user memories in a single paper, so re-test the residue patterns against your own store and models. Regulatory interpretations of erasure, including whether inferred facts count as personal data, can also shift the required boundary.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="./choose-memory-solution.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Memory Architecture</a> decides the memory layers; this page decides how deletion works across them.</li>
+<li><a href="./choose-guardrails-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Layering LLM Guardrails</a> covers prompt, validator, and human gates; deletion needs its own storage contract in addition to those runtime controls.</li>
+<li><a href="../model-selection/choose-agent-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Framework</a> affects whether provenance hooks exist at the memory-write boundary.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.41075" rel="noopener noreferrer nofollow" target="_blank">Decomposing the Residue of Deletion Requests in Agent Memory</a> — arXiv:2612.41075, posted 2026-12-24; Remnant audit of copy, lineage, and inferential residue.</li>
+<li><a href="https://arxiv.org/abs/2612.40629" rel="noopener noreferrer nofollow" target="_blank">Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory</a> — arXiv:2612.40629, posted 2026-12-24; authorization amplification across memory transformations.</li>
+<li><a href="https://arxiv.org/abs/2612.40094" rel="noopener noreferrer nofollow" target="_blank">What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval</a> — arXiv:2612.40094, posted 2026-12-24; what memory evidence reaches the model under a budget.</li>
+<li><a href="./choose-memory-solution.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Memory Architecture</a></li>
+<li><a href="./choose-guardrails-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Layering LLM Guardrails</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

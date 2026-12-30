@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Pomelli · AI Arsenal</title>
+    <meta name="description" content="Google Labs AI marketing tool that turns a website's brand identity into on-brand social posts, product photos, short videos and websites" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/google-pomelli-2-0/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Google Pomelli · AI Arsenal">
+    <meta property="og:description" content="Google Labs AI marketing tool that turns a website's brand identity into on-brand social posts, product photos, short videos and websites">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/google-pomelli-2-0/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Google Pomelli · AI Arsenal">
+    <meta name="twitter:description" content="Google Labs AI marketing tool that turns a website's brand identity into on-brand social posts, product photos, short videos and websites">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Google Pomelli · AI Arsenal","description":"Google Labs AI marketing tool that turns a website's brand identity into on-brand social posts, product photos, short videos and websites","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/google-pomelli-2-0/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Google Pomelli</h1><p class="ssg-lede">Google Labs AI marketing tool that turns a website's brand identity into on-brand social posts, product photos, short videos and websites</p><div class="ssg-body"><h2>Overview</h2>
+<p>Pomelli is a free AI marketing experiment from Google Labs, built with Google DeepMind, for small and medium-sized businesses. It scans a business website to learn the brand's colours, fonts, voice and imagery, then uses Google's generative image and video models to draft on-brand campaign assets: social posts, product photos, short promotional videos, brand books and simple websites. Brand profiles and generated assets live in server-side storage under Google's terms, and the product exposes no public API for automation. It launched in public beta on 28 October 2025 in four countries, expanded to Europe in April 2026, and added agentic capabilities in May 2026 plus promo-video formats in December 2026. The product is a standalone web app at labs.google.com/pomelli, is English-only, requires a Google account and is limited to supported countries and ages 18+. The catalogue ID keeps the older <code>google-pomelli-2-0</code> slug; the live product is named Pomelli.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The job is content production for businesses that have no design or marketing team: turn a real website into a consistent brand profile and then into usable campaign assets. Pomelli is free during its experimental phase and builds the brand profile automatically, which makes it a practical first draft for small shops and internal marketing teams. It is not an AI-engineering API or a data tool — it is a hosted creative assistant — so it belongs in the prototyping set as a content-generation option, not as a pipeline component.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Automatic Business Profile / "Business DNA" built from a website, uploaded documents and photos, or chat with the Pomelli Agent</li>
+<li>Campaign ideas and on-brand social posts for Instagram, TikTok, Facebook, YouTube, LinkedIn and other channels</li>
+<li>Photoshoot product imagery generated from simple product photos using Nano Banana image generation</li>
+<li>Short promo videos from photos or phone clips, with brand-styled text, music and captions</li>
+<li>Brand books with custom colours, fonts and images, plus simple website generation</li>
+<li>Free during the experimental phase, with caps of several hundred image and video generations</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Pomelli is a hosted Google Labs web application. A brand-analysis step reads the business website (or supplied material) and stores a brand profile; an ideation step proposes campaign ideas from that profile; a creation step uses Google's generative image and video models to produce editable assets, which the user can download and reuse. The Pomelli Agent can build the brand profile conversationally and then drive the same three-step workflow. All processing and storage happen server-side under Google's terms, so the product is neither open-source nor self-hostable.</p>
+<h2>Getting Started</h2>
+<p>Sign in with a Google account at https://labs.google.com/pomelli/about and enter a business website to build the brand profile. Brand analysis can take several minutes; then choose a campaign idea or prompt, edit assets, and download them. Check the Google Labs help page for country availability and current usage caps.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Small-business social content</strong>: generate a month of on-brand post drafts from an existing website without hiring a designer.</li>
+<li><strong>Product photography</strong>: turn phone photos of products into studio or lifestyle imagery for a shop or marketplace listing.</li>
+<li><strong>Short promo videos</strong>: create vertical promotional clips from product photos or raw phone footage.</li>
+<li><strong>Brand kit and landing page</strong>: have the Pomelli Agent assemble a brand book and a simple website for a new venture.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Free to use during the Google Labs experiment, with no procurement step.</li>
+<li>The brand-profile mechanism keeps generated assets consistent with the website's actual colours, fonts and voice.</li>
+<li>Broad output formats in one workflow: posts, images, videos, brand books and websites.</li>
+<li>Backed by Google Labs and Google DeepMind models rather than a small unknown vendor.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Lab status</strong>: Google carries the "experiment" label on Pomelli, so features, quotas and country availability can be withdrawn with little notice and no service-level commitment.</li>
+<li><strong>Manual export only</strong>: there is no webhook, batch endpoint or developer interface, so assets must be downloaded by hand and cannot be wired into an automated campaign pipeline.</li>
+<li><strong>Language and geography</strong>: the interface and generated copy work only in English, and sign-up is gated to a list of supported countries for users aged 18 or over.</li>
+<li><strong>Generation quotas</strong>: the no-cost tier caps output at several hundred images and videos, which is enough to test concepts but not for ongoing production volume.</li>
+<li><strong>Human review still required</strong>: outputs read as drafts and can carry brand, legal or factual mistakes, so a person must approve copy and imagery before publishing.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Use Pomelli upstream of your publishing tools: generate and download approved assets, then upload them to social schedulers, a CMS or a storefront. Keep the source brand material and final exports in your own storage because the product is a Google-hosted experiment. For engineering workflows that need image or video generation inside a pipeline, evaluate the Gemini API separately; Pomelli exposes no API surface.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://labs.google.com/pomelli/about" rel="noopener noreferrer nofollow" target="_blank">Pomelli by Google Labs</a></li>
+<li><a href="https://support.google.com/labs/answer/16715058" rel="noopener noreferrer nofollow" target="_blank">Get started with Pomelli — Google Labs Help</a></li>
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli" rel="noopener noreferrer nofollow" target="_blank">Launch post — Google Blog</a></li>
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-agentic-capabilities" rel="noopener noreferrer nofollow" target="_blank">Agentic capabilities update — Google Blog</a></li>
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update" rel="noopener noreferrer nofollow" target="_blank">Promo video update — Google Blog</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Launched in public beta on 28 October 2025 and expanded to Europe in April 2026; Google added Photoshoot, the Pomelli Agent, Brand books, Websites and short promo videos through 2026.</li>
+<li>Reviewed in December 2026 as a strong free first draft for small shops, with English-only and experimental status as the main caveats.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-27 by @maintainer; verified via Google Labs and Google blog posts.</em></p>
+</div></article></div>
+  </body>
+</html>

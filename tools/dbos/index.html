@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DBOS · AI Arsenal</title>
+    <meta name="description" content="Postgres-native durable execution library for agents and workflows, with DBOS Conductor for production operations" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/dbos/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DBOS · AI Arsenal">
+    <meta property="og:description" content="Postgres-native durable execution library for agents and workflows, with DBOS Conductor for production operations">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/dbos/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DBOS · AI Arsenal">
+    <meta name="twitter:description" content="Postgres-native durable execution library for agents and workflows, with DBOS Conductor for production operations">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DBOS · AI Arsenal","description":"Postgres-native durable execution library for agents and workflows, with DBOS Conductor for production operations","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/dbos/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DBOS</h1><p class="ssg-lede">Postgres-native durable execution library for agents and workflows, with DBOS Conductor for production operations</p><div class="ssg-body"><h2>Overview</h2>
+<p>DBOS is a durable execution library that stores workflow state in Postgres. Developers write ordinary Python, TypeScript, Go, Java or Rust functions and annotate them as durable workflows, steps, queues or scheduled jobs. When a process fails, DBOS replays the workflow from the last completed step using rows in the application's Postgres database. DBOS Conductor adds a management console and production capabilities such as workflow recovery, versioning and alerting.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most durable workflow engines require a separate server or cluster. DBOS takes the opposite approach: use the database you already operate as the orchestration substrate. That is attractive for AI agents that already keep conversation and tool state in Postgres, because workflow checkpoints and business data can share transactions. Its licensing is also clear: the DBOS Transact library is MIT-licensed, while the operational layer around Conductor is sold as Pro or Teams.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Durable workflows, steps, queues, background jobs and cron schedules as library functions.</li>
+<li>Postgres-backed checkpointing and recovery with no separate orchestrator service.</li>
+<li>DBOS Conductor for workflow recovery, version upgrades, retention and monitoring.</li>
+<li>SDKs across Python, TypeScript, Go, Java and Rust.</li>
+<li>MCP server support and integrations for agent and workflow use cases.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Decorated workflow functions run inside the application process. Each step writes its inputs, outputs and status to Postgres in a checkpoint table; if the process crashes, another worker resumes the workflow by reading the latest completed step and skipping work already recorded. Queues and schedules are stored in the same database, so workers can claim and run jobs with transactional guarantees. DBOS Pro and Teams add Conductor, which connects to the workflow tables to provide recovery operations, version upgrade workflows and retention policies without requiring a separate orchestration cluster.</p>
+<h2>Getting Started</h2>
+<p>Start with the open-source library in a small service that uses a dedicated test Postgres database. Mark a function as a workflow, move each external side effect into a step and test crash recovery by terminating a worker mid-run. Once the workflow is stable, evaluate whether you need Conductor features such as version upgrades and recovery automation, which require a Pro or Teams plan.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>A document-processing agent extracts fields, calls enrichment APIs and retries safely without duplicating billing events.</li>
+<li>A support automation runs long tool sequences that must resume after a deployment restarts the worker.</li>
+<li>A data team replaces a fragile cron script with durable scheduled jobs and queues stored in Postgres.</li>
+<li>An internal platform runs approval workflows where each step's result must be auditable.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>No extra orchestration server: Postgres is the only new state store.</li>
+<li>Workflow code stays in the application's language and repository.</li>
+<li>Queue, cron, background job and durable workflow primitives share one programming model.</li>
+<li>MIT licensing for the core library avoids the source-available restrictions of some alternatives.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>You must operate and scale Postgres reliably, including checkpoint-table growth and retention.</li>
+<li>Conductor features such as recovery UI, version upgrades and advanced alerting are paid add-ons.</li>
+<li>The library is a code-first tool, not a visual builder for business users.</li>
+<li>Non-Postgres databases are not supported as the durable execution store.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Keep each external API call or model call in its own step so replay does not repeat side effects. Store conversation identifiers in workflow inputs and use queues for bursts of agent tasks. Connect Conductor for production dashboards and version upgrades, and send application logs to your existing observability stack. Use a dedicated schema or database for workflow tables to simplify backup and retention policies.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.dbos.dev/" rel="noopener noreferrer nofollow" target="_blank">DBOS</a></li>
+<li><a href="https://docs.dbos.dev/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://www.dbos.dev/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://github.com/dbos-inc/dbos-transact-py" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Independent review: <a href="https://newruntime.com/tested/durable-workflow-engines-2026-12" rel="noopener noreferrer nofollow" target="_blank">New Runtime</a>. Product and pricing facts come from DBOS's website and documentation read on that date; crash-recovery behaviour was not tested on a live database.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

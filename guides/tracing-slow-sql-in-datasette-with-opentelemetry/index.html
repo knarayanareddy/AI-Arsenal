@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tracing Slow SQL in Datasette with OpenTelemetry · AI Arsenal</title>
+    <meta name="description" content="Use Datasette's built-in OpenTelemetry spans and the local OTel viewer to find a slow SQL query, inspect its trace, and verify an index fix" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/tracing-slow-sql-in-datasette-with-opentelemetry/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Tracing Slow SQL in Datasette with OpenTelemetry · AI Arsenal">
+    <meta property="og:description" content="Use Datasette's built-in OpenTelemetry spans and the local OTel viewer to find a slow SQL query, inspect its trace, and verify an index fix">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/tracing-slow-sql-in-datasette-with-opentelemetry/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Tracing Slow SQL in Datasette with OpenTelemetry · AI Arsenal">
+    <meta name="twitter:description" content="Use Datasette's built-in OpenTelemetry spans and the local OTel viewer to find a slow SQL query, inspect its trace, and verify an index fix">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tracing Slow SQL in Datasette with OpenTelemetry · AI Arsenal","description":"Use Datasette's built-in OpenTelemetry spans and the local OTel viewer to find a slow SQL query, inspect its trace, and verify an index fix","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/tracing-slow-sql-in-datasette-with-opentelemetry/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Tracing Slow SQL in Datasette with OpenTelemetry</h1><p class="ssg-lede">Use Datasette's built-in OpenTelemetry spans and the local OTel viewer to find a slow SQL query, inspect its trace, and verify an index fix</p><div class="ssg-body"><h2>Overview</h2>
+<p>Data agents and dashboards often fail on a single slow SQL statement rather than on the model. Simon Willison's 2026-12-22 Advent Day 22 post shows a practical way to find it: Datasette records OpenTelemetry traces for requests and a span for every SQL query, and Alex Garcia uses the local <code>datasette-otel-viewer</code> plugin to trace a slow query in a dashboard built on seven million flights, then fixes it with indexes. The same span data can be exported to a central OpenTelemetry backend when local debugging is not enough.</p>
+<h2>Why It's in the Arsenal</h2>
+<p><a href="./llm-observability.md" rel="noopener noreferrer nofollow" target="_blank">LLM Observability</a> covers traces for model calls and agent steps. This guide addresses the database hop beneath a data agent: a query tool can look healthy in the agent trace while the SQL span takes seconds. The viewer's trace waterfall and slow-SQL list make that hop visible without running Jaeger or Grafana, and the plugin's privacy defaults are an important part of using it on shared instances.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Datasette records a trace for every request and spans for SQL queries, template renders, and plugin tasks, plus metrics such as query durations and write-queue depth.</li>
+<li><code>datasette-otel-viewer</code> adds a private viewer at <code>/-/otel</code> with a trace list, span waterfalls, slowest endpoints, slowest SQL statements, and metric charts.</li>
+<li>The viewer stores spans and metrics in a local SQLite database (<code>otel.db</code>) and defaults to 72 hours or 100,000 spans, whichever limit is reached first.</li>
+<li><code>datasette-otel-otlp-exporter</code> sends traces to OTLP endpoints, and <code>datasette-otel-file-exporter</code> exports JSON or Parquet locally or to S3.</li>
+<li>The raw tables — <code>traces</code>, <code>spans</code>, <code>metrics</code>, and <code>metric_points</code> — are ordinary Datasette tables that can be queried with SQL.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Instrumentation lives inside Datasette: a request starts a trace, and each SQL query creates a child span with attributes including the SQL text. The viewer plugin installs an OpenTelemetry <code>TracerProvider</code> when first imported and writes spans to <code>otel.db</code>; it drops spans produced by its own writes so it does not create a recursive tracing loop. Because only a provider it installed can suppress those writes, installing another provider or loading <code>datasette-otel-file-exporter</code> first changes which sinks receive spans. Metrics are different: the viewer can add its reader to an existing <code>MeterProvider</code>. In production, export to your existing OTLP collector instead of relying on the local viewer as the only store.</p>
+<h2>Getting Started</h2>
+<p>Run a local instance with the viewer installed. The README's one-liner requires Datasette 1.0a41 or higher and uses <code>--prerelease=allow</code>:</p>
+<pre><code class="language-bash">uvx --prerelease=allow \
+  --with datasette-otel-viewer \
+  --with 'datasette&gt;=1a41' \
+  datasette my_data.db --root
+</code></pre>
+<p>Open the root link, exercise the slow dashboard or agent task, then choose <strong>OpenTelemetry</strong> from the menu or visit <code>/-/otel</code>. Sort the trace list by duration. Open the slow trace, select the SQL span, and inspect its attributes to see the statement and its query duration. The video walkthrough on seven million flights shows the next step: add the needed indexes, rerun the same workload, and compare the SQL span duration and endpoint p95 before and after.</p>
+<p>For a broader debugging setup, install <code>datasette-otel-viewer</code> with <code>datasette-otel-file-exporter</code> to keep Parquet or JSON exports; for a central collector, use <code>datasette-otel-otlp-exporter</code> and confirm exporter/provider loading order. Keep <code>otel.db</code> out of public deployments.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Slow dashboard endpoint:</strong> find the trace whose SQL span dominates request time, instead of guessing from total endpoint latency.</li>
+<li><strong>Agent SQL tool latency:</strong> compare query spans across model runs and identify whether prompt changes caused broader table scans.</li>
+<li><strong>Index verification:</strong> keep before-and-after traces for the same query workload and use the waterfall as evidence that the index shortened the SQL span.</li>
+<li><strong>Local privacy-preserving debugging:</strong> inspect production-like data on a laptop without sending spans to a hosted service.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The viewer needs no external observability stack and stores data in normal SQLite tables. The trace waterfall keeps request context while the slow-SQL list ranks the exact statements to investigate. Export options provide a path from local debugging to a shared OpenTelemetry backend without changing Datasette instrumentation.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The plugin stores the text of every SQL query, including visitor-supplied SQL on a public instance, so <code>otel.db</code> must be handled like a production database; the viewer is private by default for that reason. It does not automatically instrument model calls or agent tool loops outside Datasette, so an LLM trace needs separate instrumentation. Provider loading order can prevent spans from reaching one sink, and the default 72-hour retention loses history. The guide's seven-million-flight example is a demo, not a benchmark of Datasette query performance; verify your own query plans and indexes.</p>
+<h2>Integration Patterns</h2>
+<p>Treat Datasette SQL spans as the storage layer of a broader trace: propagate a request or conversation ID through the agent and attach the Datasette trace ID to your model trace. Pair this with <a href="./llm-observability.md" rel="noopener noreferrer nofollow" target="_blank">LLM Observability</a> for model spans and <a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a> for end-to-end quality checks. Use the timing data to prioritise the query and caching work described in the <a href="../../architectures/data-strategy/choose-retrieval-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Retrieval Strategy</a> page only when the bottleneck is actually retrieval latency, not missing indexes.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://simonwillison.net/2026/Dec/22/opentelemetry-traces/" rel="noopener noreferrer nofollow" target="_blank">Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)</a> — 2026-12-22.</li>
+<li><a href="https://datasette.io/videos/day-22-opentelemetry-traces" rel="noopener noreferrer nofollow" target="_blank">Datasette Advent Day 22 video</a></li>
+<li><a href="https://github.com/datasette/datasette-otel-viewer" rel="noopener noreferrer nofollow" target="_blank">datasette-otel-viewer repository</a></li>
+<li><a href="https://pypi.org/project/datasette-otel-viewer/" rel="noopener noreferrer nofollow" target="_blank">datasette-otel-viewer on PyPI</a></li>
+<li><a href="https://docs.datasette.io/en/latest/internals.html" rel="noopener noreferrer nofollow" target="_blank">Datasette OpenTelemetry documentation</a></li>
+<li><a href="./llm-observability.md" rel="noopener noreferrer nofollow" target="_blank">LLM Observability</a></li>
+<li><a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Simon Willison published the walkthrough as Advent Day 22 on 2026-12-22. The example uses Datasette's existing OpenTelemetry support added by Alex Garcia earlier in the year, plus the three Otel plugins listed in the post. No independent performance comparison or user report was identified.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

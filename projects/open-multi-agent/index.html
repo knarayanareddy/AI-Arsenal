@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Multi-Agent (OMA) · AI Arsenal</title>
+    <meta name="description" content="Self-hosted TypeScript agent runtime with coordinator planning, durable approvals, egress policy and verifiable run journals" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/open-multi-agent/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Open Multi-Agent (OMA) · AI Arsenal">
+    <meta property="og:description" content="Self-hosted TypeScript agent runtime with coordinator planning, durable approvals, egress policy and verifiable run journals">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/open-multi-agent/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Open Multi-Agent (OMA) · AI Arsenal">
+    <meta name="twitter:description" content="Self-hosted TypeScript agent runtime with coordinator planning, durable approvals, egress policy and verifiable run journals">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Open Multi-Agent (OMA) · AI Arsenal","description":"Self-hosted TypeScript agent runtime with coordinator planning, durable approvals, egress policy and verifiable run journals","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/open-multi-agent/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Open Multi-Agent (OMA)</h1><p class="ssg-lede">Self-hosted TypeScript agent runtime with coordinator planning, durable approvals, egress policy and verifiable run journals</p><div class="ssg-body"><h2>Overview</h2>
+<p>Open Multi-Agent (OMA) is a self-hosted TypeScript agent runtime for coordinating multiple agents, adding human approval gates and inspecting runs offline. It was launched in April 2026 under MIT, reached v1.28.0 on 2026-12-11 and had 7,206 stars on 2026-12-28. The package has no telemetry and no hosted control plane; keys, models and storage stay in the application's environment.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>A TypeScript application that needs a multi-agent run usually has to choose between a visual workflow service and a graph library that leaves approvals, run journals and model routing to custom code. OMA bundles those runtime concerns into one library: <code>runAgent()</code> for one agent, <code>runTasks()</code> for an explicit pipeline and <code>runTeam()</code> for planning from a goal. It is also explicit about governance and audit limits, which makes it a useful comparison point for teams that need self-hosted control rather than a managed platform.</p>
+<h2>Architecture</h2>
+<p><code>OpenMultiAgent</code> creates teams with agents, shared memory and model providers. <code>runTeam()</code> makes one coordinator model call to decompose a goal into a task graph with assignees and dependencies, executes the graph with a deterministic scheduler and writes the final answer in a second call. A run can pause before executing a plan, dispatching a task or calling a tool for human approval; with persistent storage a restarted process can continue from the reviewed content. An optional run journal records model inputs, tool calls and results, and <code>verifyRun()</code> checks recorded sources and content for consistency offline. Governance can declare required roles and execution order, with the result exposed as <code>governanceConclusion</code>. Built-in adapters cover Anthropic, OpenAI, Azure OpenAI, Bedrock, Gemini, Grok, NVIDIA, DeepSeek, local Ollama, vLLM and llama-server, plus OpenAI-compatible and Vercel AI SDK providers.</p>
+<h2>Ecosystem Position</h2>
+<p>OMA competes with <a href="langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a> and <a href="crewai.md" rel="noopener noreferrer nofollow" target="_blank">CrewAI</a> for multi-agent orchestration in application code, but its identity is a self-hosted runtime with approvals, a run store and an egress policy rather than a graph DSL or role-playing framework. Compared with <a href="cotal.md" rel="noopener noreferrer nofollow" target="_blank">Cotal</a>, which coordinates agents across separate CLIs and machines through a mesh, OMA runs the agents inside one TypeScript process and makes the finished run a data object the application can inspect. Its coordinator is deliberately simple: one planning call and one final synthesis call, not a mid-run supervisor.</p>
+<h2>Getting Started</h2>
+<p>OMA requires Node.js 22 or newer. Scaffold an example application or add the core package to an existing backend:</p>
+<pre><code class="language-bash">npm create oma-app@latest my-oma
+# or
+npm install @open-multi-agent/core
+</code></pre>
+<pre><code class="language-ts">import { OpenMultiAgent } from "@open-multi-agent/core";
+
+const oma = new OpenMultiAgent({
+  defaultProvider: "openai",
+  defaultModel: "gpt-5.4",
+});
+
+const team = oma.createTeam("research-team", {
+  name: "research-team",
+  agents: [
+    { name: "researcher", systemPrompt: "Find the relevant facts." },
+    { name: "analyst", systemPrompt: "Compare evidence and identify tradeoffs." },
+  ],
+  sharedMemory: true,
+});
+
+const result = await oma.runTeam(team, "Compare three approaches and recommend one.");
+</code></pre>
+<p>The scaffold command can run a deterministic local demo without an API key. Production use should follow the core package guide's provider and credential setup and production checklist.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Self-hosted research or review team</strong>: plan a task graph, run specialized agents with shared memory and return a structured final answer that the backend stores.</li>
+<li><strong>Approval-gated automation</strong>: pause a plan, task dispatch or tool call for a human decision and resume from reviewed state after a restart.</li>
+<li><strong>Offline-compatible deployment</strong>: run against local Ollama or vLLM endpoints with <code>offline</code> egress policy and inspect traces in the offline Run Viewer.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>OMA ships no hosted backend, analytics or phone-home path, so data and model credentials remain under the application's control.</li>
+<li>Three entry points cover a single agent, an explicit pipeline and a goal-driven team without requiring a separate orchestration service.</li>
+<li>Durable approvals, checkpoint/resume, run store leases, budgets and an egress allowlist are first-class runtime features rather than add-on scripts.</li>
+<li>The project is active with 7,206 stars and a broad provider list that includes local and Chinese model endpoints.</li>
+</ul>
+<h2>Limitations</h2>
+<p>OMA's <code>verifyRun()</code> checks recorded source and content consistency but does not prove that a journal was never edited, and a successful run can still leave governance requirements unmet unless the application checks <code>governanceConclusion</code>. The egress policy covers built-in adapters and fails closed when a transport cannot enforce it, but process and ACP backends sit outside that control. OMA leaves approval interfaces, notifications, users, billing, persistence and scheduling to the host application, requires Node.js 22 or newer, and its README user claims were not independently audited for this entry. It also has no mid-run coordinator loop; planning and synthesis are separate model calls.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Use OMA when the application wants a TypeScript runtime with approval gates and run records; use <a href="langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a> when explicit graph state and a large ecosystem are more important, or <a href="crewai.md" rel="noopener noreferrer nofollow" target="_blank">CrewAI</a> for role-oriented teams. <a href="cotal.md" rel="noopener noreferrer nofollow" target="_blank">Cotal</a> is the better fit when agents live in separate CLIs or machines and need a messaging mesh rather than an in-process runtime. OMA's approval and journal model also pairs with the catalog's evaluation and observability guidance.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/open-multi-agent/open-multi-agent" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://open-multi-agent.com/getting-started/introduction/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/open-multi-agent/open-multi-agent/blob/main/packages/core/README.md" rel="noopener noreferrer nofollow" target="_blank">Core package guide</a></li>
+<li><a href="https://github.com/open-multi-agent/open-multi-agent/blob/main/docs/durable-approvals.md" rel="noopener noreferrer nofollow" target="_blank">Durable approvals</a></li>
+<li><a href="https://github.com/open-multi-agent/open-multi-agent/blob/main/docs/run-journal.md" rel="noopener noreferrer nofollow" target="_blank">Run journal</a></li>
+<li><a href="https://github.com/open-multi-agent/open-multi-agent/blob/main/docs/egress-policy.md" rel="noopener noreferrer nofollow" target="_blank">Egress policy</a></li>
+<li><a href="https://www.npmjs.com/package/@open-multi-agent/core" rel="noopener noreferrer nofollow" target="_blank">npm package</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

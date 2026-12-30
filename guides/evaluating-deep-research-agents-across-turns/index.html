@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluating Deep Research Agents Across Evolving Turns · AI Arsenal</title>
+    <meta name="description" content="Evaluate deep research agents with multi-turn requirement changes: score continuing requirements, new requirements, and scope compliance at every turn" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/evaluating-deep-research-agents-across-turns/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Evaluating Deep Research Agents Across Evolving Turns · AI Arsenal">
+    <meta property="og:description" content="Evaluate deep research agents with multi-turn requirement changes: score continuing requirements, new requirements, and scope compliance at every turn">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/evaluating-deep-research-agents-across-turns/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Evaluating Deep Research Agents Across Evolving Turns · AI Arsenal">
+    <meta name="twitter:description" content="Evaluate deep research agents with multi-turn requirement changes: score continuing requirements, new requirements, and scope compliance at every turn">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Evaluating Deep Research Agents Across Evolving Turns · AI Arsenal","description":"Evaluate deep research agents with multi-turn requirement changes: score continuing requirements, new requirements, and scope compliance at every turn","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/evaluating-deep-research-agents-across-turns/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Evaluating Deep Research Agents Across Evolving Turns</h1><p class="ssg-lede">Evaluate deep research agents with multi-turn requirement changes: score continuing requirements, new requirements, and scope compliance at every turn</p><div class="ssg-body"><h2>Overview</h2>
+<p>Deep research agents are usually evaluated on a single query with fixed requirements. Real users refine the task: they deepen a requirement, withdraw one, switch direction, or mix those changes over several turns. <em>EvolvingResearch</em> (posted 2026-12-24) builds on DRACO tasks and their rubrics, applies predefined update rules, and produces 150 multi-turn research tasks with 543 annotated turns. Each task shares one user-query sequence across agents, and each complete report is graded on three dimensions: continuing requirement satisfaction, newly applicable requirement satisfaction, and scope compliance. Experiments with five frontier models in a shared ReAct harness found uneven adaptation, with scope compliance a shared weakness, especially when the user switches direction.</p>
+<h2>Why It's in the Arsenal</h2>
+<p><a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a> covers single-turn scoring and <a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a> covers regression gates, but neither tests whether an agent preserves old requirements while adopting new ones. This paper provides a concrete turn-level evaluation design. It is useful for teams building research assistants, analyst copilots, or any long-running agent whose success depends on following a change in user intent without losing earlier constraints.</p>
+<h2>Key Features</h2>
+<ul>
+<li>150 multi-turn research tasks spanning 543 annotated turns, built from DRACO tasks and original rubrics using predefined update rules.</li>
+<li>Four scenarios: deepening a requirement, withdrawing a requirement, switching direction, and mixed changes.</li>
+<li>A predefined user-query sequence shared across agents, plus turn-specific criteria that apply to each complete report rather than only the final answer.</li>
+<li>Three evaluation dimensions at each turn: continuing requirement satisfaction, newly applicable requirement satisfaction, and scope compliance.</li>
+<li>Five frontier models evaluated in a shared ReAct harness show incomplete and uneven adaptation; model strengths vary by scenario and dimension, and scope compliance is a shared weakness.</li>
+<li>Turn-level analysis reports that satisfaction of continuing requirements can decline as the task changes, and previously satisfied requirements can go unmet when users return to them.</li>
+<li>The paper lists 13 pages, 3 figures, and 11 tables, and releases evaluation code at the linked GitHub repository.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The benchmark fixes the user side: every agent receives the same sequence of queries, so differences come from the agent rather than from a simulator's improvisation. Each turn has criteria for that report. The evaluator checks three things: does the report still satisfy requirements that remain active, does it satisfy requirements that became applicable at this turn, and does it stay within the requested scope? A turn may withdraw an earlier requirement, which removes it from the continuing set; a direction switch may add new requirements and invalidate old assumptions. Evaluating every turn, not only the end, exposes regressions that a final-report score hides. The shared ReAct harness reduces harness variance but also means the results describe that harness as much as the base model; teams running a different agent loop should report the loop.</p>
+<p>For an internal evaluation, replay a small set of real requirement changes. For example, start with a broad market question, ask for a deeper comparison in turn two, withdraw a segment in turn three, and switch to a risk-focused question in turn four. Score each report against the active requirements and scope at that turn, then inspect the turn where an earlier requirement disappeared. That failure is the signal EvolvingResearch is designed to reveal.</p>
+<h2>Getting Started</h2>
+<ol>
+<li>
+<p>Clone the benchmark and evaluation code from the paper's repository:</p>
+<pre><code class="language-bash">git clone https://github.com/zjukg/EvolvingResearch
+</code></pre>
+</li>
+<li>
+<p>Read the repository's evaluation instructions and run it in a separate environment with a fixed agent harness. The paper's results use a shared ReAct harness; changing the harness or tools changes the comparison.</p>
+</li>
+<li>
+<p>Pick a subset of scenarios that matches your product: deepening, withdrawal, direction switching, or mixed. Define the active requirements and scope for each turn before running any model.</p>
+</li>
+<li>
+<p>Score each report on the three dimensions at every turn, then aggregate by scenario and by requirement. Track continuing requirements that were satisfied in an earlier turn and fail later.</p>
+</li>
+<li>
+<p>Inspect scope violations on direction-switching tasks specifically; the paper identifies that as a shared weakness.</p>
+</li>
+<li>
+<p>Add a few of your own domain tasks using the same query-sequence and turn-criteria pattern, and re-run when the model, tools, or prompt changes.</p>
+</li>
+</ol>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Research assistant QA:</strong> test whether an agent retains earlier requirements after a user asks for a deeper analysis.</li>
+<li><strong>Analyst copilot regression:</strong> check that a prompt change does not improve style while dropping an earlier scope constraint.</li>
+<li><strong>Tool and harness comparison:</strong> run two research stacks on the same multi-turn query sequence and compare turn-level failures.</li>
+<li><strong>Product requirement changes:</strong> simulate real user revisions to see whether the agent ignores a withdrawn requirement or pursues an obsolete direction.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The fixed query sequence and turn-specific criteria make multi-turn behaviour comparable across agents. Separating continuing, newly applicable, and scope criteria gives a diagnosis rather than one overall score. The finding that previously satisfied requirements can fail later is a practical warning for product teams that only inspect final reports.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>This is an abstract-level review of a 13-page paper; the evaluation code is public, but it was not run for this guide. The benchmark has 150 tasks on DRACO-derived scenarios with predefined update rules, so it cannot cover every form of user revision. Five frontier models in one shared ReAct harness are the source of the findings; results may differ with other tools, memory, or agent loops. The paper does not claim a production benchmark, and no independent reproduction was identified. If your agent only handles single-turn questions, this evaluation adds cost without testing a real requirement. If you use it for high-stakes decisions, review the original rubrics and judge prompts rather than relying on aggregate scores.</p>
+<h2>Integration Patterns</h2>
+<p>Use the turn-level criteria with the trace and scoring infrastructure in <a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a>, and tie the evaluation to <a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a> for judge design. For the agent loop that consumes the evolving requirements, review <a href="./agent-design.md" rel="noopener noreferrer nofollow" target="_blank">Agent Design</a>; for control over what prior context is carried between turns, see <a href="./context-engineering.md" rel="noopener noreferrer nofollow" target="_blank">Context Engineering</a>. When requirements are stored as memory across sessions, combine this with <a href="./budgeting-agent-memory-selection-and-order.md" rel="noopener noreferrer nofollow" target="_blank">Budgeting Agent Memory Selection and Order</a> to check that old requirements are not silently dropped or over-applied.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.41016" rel="noopener noreferrer nofollow" target="_blank">EvolvingResearch Benchmark: How Well Do Deep Research Agents Adapt to Evolving User Requirements?</a> — arXiv:2612.41016, posted 2026-12-24.</li>
+<li><a href="https://arxiv.org/pdf/2612.41016" rel="noopener noreferrer nofollow" target="_blank">Paper PDF</a></li>
+<li><a href="https://github.com/zjukg/EvolvingResearch" rel="noopener noreferrer nofollow" target="_blank">EvolvingResearch code repository</a></li>
+<li><a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a></li>
+<li><a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a></li>
+<li><a href="./agent-design.md" rel="noopener noreferrer nofollow" target="_blank">Agent Design</a></li>
+<li><a href="./context-engineering.md" rel="noopener noreferrer nofollow" target="_blank">Context Engineering</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The benchmark was posted to arXiv on 2026-12-24 with evaluation code on GitHub. No independent reproduction or third-party evaluation report was identified when checked on 2026-12-28.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

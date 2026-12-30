@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks · AI Arsenal</title>
+    <meta name="description" content="Jupiter uses a frozen base model as a judge to reward self-teacher traces that preserve the student thinking pattern, avoiding reasoning collapse on hard math problems." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/tang-2026-jupiter-self-distillation/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks · AI Arsenal">
+    <meta property="og:description" content="Jupiter uses a frozen base model as a judge to reward self-teacher traces that preserve the student thinking pattern, avoiding reasoning collapse on hard math problems.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/tang-2026-jupiter-self-distillation/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks · AI Arsenal">
+    <meta name="twitter:description" content="Jupiter uses a frozen base model as a judge to reward self-teacher traces that preserve the student thinking pattern, avoiding reasoning collapse on hard math problems.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks · AI Arsenal","description":"Jupiter uses a frozen base model as a judge to reward self-teacher traces that preserve the student thinking pattern, avoiding reasoning collapse on hard math problems.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/tang-2026-jupiter-self-distillation/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks</h1><p class="ssg-lede">Jupiter uses a frozen base model as a judge to reward self-teacher traces that preserve the student thinking pattern, avoiding reasoning collapse on hard math problems.</p><div class="ssg-body"><h2>Overview</h2>
+<p>On-policy self-distillation gives a student dense token supervision from a teacher that sees privileged information, such as a reference solution. On hard chain-of-thought tasks, that privilege creates a distribution gap: the teacher reasons differently from the student, and the student can collapse instead of improving. Jupiter addresses the teacher-training step before distillation by judging whether a teacher trace reasons faithfully and matches the student own thinking pattern.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It targets problems where reinforcement learning with verifiable rewards rarely receives a positive sample, such as questions the model misses in 64 attempts.</li>
+<li>It distinguishes a collapsed on-policy self-distillation setup from a self-teacher that preserves useful student reasoning.</li>
+<li>The finding that SFT on trained-teacher traces can work is a cheaper default than maintaining an on-policy loop.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Jupiter trains a self-teacher using the frozen base model as a judge. The judge rewards candidate traces that reach the answer through faithful reasoning and that stay close to the thinking pattern the student already uses. The trained teacher then generates supervision for the student. The authors report that simpler on-policy self-distillation and earlier pedagogical-teacher methods collapse on long reasoning tasks, while Jupiter teacher traces improve student performance. They also test supervised fine-tuning on teacher traces and an on-policy distillation pass from that SFT student back into the original model to reduce the distribution shift SFT introduces.</p>
+<h2>Key Results</h2>
+<p>On hard reasoning problems where GRPO receives little reward signal, including problems the model cannot solve in 64 attempts, students trained with Jupiter outperform GRPO (2026). The abstract reports that on-policy self-distillation and existing pedagogical-teacher methods cause reasoning collapse in the same setting. Supervised fine-tuning on Jupiter teacher traces becomes a strong default once the teacher is trained correctly. Distillation from the SFT student back into the original model improves out-of-distribution results and can outperform SFT alone on hard problems from an unseen domain. No benchmark names, model sizes, or numeric gains appear in the abstract.</p>
+<h2>Methodology</h2>
+<p>The procedure has three stages. First, a frozen base model judges teacher traces for reasoning faithfulness and alignment with the student prior thinking pattern, replacing token-similarity rewards that the authors say are easy to reward-hack. Second, the judged self-teacher generates traces for training the student. Third, the student is trained by supervised fine-tuning on those traces; the paper optionally runs on-policy distillation from the SFT student back into the original model. The comparison set includes GRPO, on-policy self-distillation, and pedagogical-teacher baselines.</p>
+<h2>Practical Applicability</h2>
+<p>If your self-distillation runs collapse on long chain-of-thought problems, test the teacher before changing the student objective. Train or filter teacher traces with a judge that checks reasoning faithfulness and fit to the student policy, then try SFT on those traces as a baseline. Reserve on-policy distillation for the final alignment pass, and evaluate on unseen domains because the reported back-distillation gain is an out-of-distribution result rather than an in-domain one.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract gives no numeric scores, model sizes, datasets, compute budget, or judge agreement rates, so the size of the gain over GRPO is unknown here. Jupiter depends on a judge model; judge bias toward particular reasoning styles could distort which traces survive. The evidence is concentrated on mathematical and chain-of-thought reasoning, leaving code, tool use, and agentic tasks untested. SFT on teacher traces introduces distribution shift, which the paper mitigates with another distillation pass but does not eliminate. The arXiv page had no code link, and no independent reproduction was identified, so the judge and teacher pipeline needs direct replication before adoption.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-28. No implementation link appeared on the arXiv page. A third party would need to reproduce the frozen-model judge, train the self-teacher, and compare SFT, on-policy self-distillation, and back-distillation on the same hard-problem split.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Jupiter fits the training-and-alignment shelf beside on-policy self-distillation and distillation entries already in the catalog. It complements RLVR work by addressing the regime where verifiable rewards are sparse and a solved reference trace is available.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.35406" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.35406" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

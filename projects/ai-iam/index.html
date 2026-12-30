@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI IAM · AI Arsenal</title>
+    <meta name="description" content="Self-hosted identity, RBAC and gateway governance for humans and AI agents, with token exchange and an auditable MCP gateway" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/ai-iam/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AI IAM · AI Arsenal">
+    <meta property="og:description" content="Self-hosted identity, RBAC and gateway governance for humans and AI agents, with token exchange and an auditable MCP gateway">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/ai-iam/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AI IAM · AI Arsenal">
+    <meta name="twitter:description" content="Self-hosted identity, RBAC and gateway governance for humans and AI agents, with token exchange and an auditable MCP gateway">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI IAM · AI Arsenal","description":"Self-hosted identity, RBAC and gateway governance for humans and AI agents, with token exchange and an auditable MCP gateway","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/ai-iam/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AI IAM</h1><p class="ssg-lede">Self-hosted identity, RBAC and gateway governance for humans and AI agents, with token exchange and an auditable MCP gateway</p><div class="ssg-body"><h2>Overview</h2>
+<p>AI IAM is a self-hosted identity and access-management platform built for both people and autonomous AI agents. It provides multi-tenant RBAC, an OAuth 2.0 authorization-code-with-PKCE center, audience-scoped machine keys and an MCP gateway that filters tool lists by scope and records calls. The project is aimed at teams whose agents have outgrown shared API keys and personal session tokens, and it was open-sourced on 2026-12-16, reaching 1,188 stars by 2026-12-28.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Agent stacks often authenticate with a static provider key or reuse a user's portal session across model and tool calls. That gives an agent more authority than its task needs and leaves little audit trail linking an action to a person. AI IAM makes the agent a first-class principal with a delegator, constrains its scopes and forces token exchange at the boundary between human, model and MCP gateways. It is relevant to teams building multi-agent platforms, MCP tool servers and enterprise agent governance, and it fills an identity layer that ordinary LLM gateways do not cover.</p>
+<h2>Architecture</h2>
+<p>AI IAM is a Java 17 and Spring Boot 3.5 service backed by PostgreSQL with Flyway migrations and RS256 JWKS signing. The admin console is Vue 3, while Apache APISIX sits at the edge with a <code>forward-auth</code> call to the IAM core for JWT and scope checks. The model is built around token audience: a <code>portal</code> token is valid only for the admin console; <code>ai</code> and <code>mcp</code> are separate audiences, and a portal token is rejected at the AI and MCP edges. A user exchanges a portal session at <code>POST /api/v1/auth/token/exchange</code> for a down-scoped AI or MCP token, with requested scopes intersected against live RBAC. Autonomous agents receive first-class agent records with an optional <code>userId</code> delegator and single-audience <code>sk_live_...</code> keys stored as SHA-256 hashes. The bundled <code>mcp-gateway</code> implements MCP Streamable HTTP and HTTP+SSE, filters <code>tools/list</code> by caller scopes and writes tool-call audit records; optional DingTalk and Fxiaoke connectors sync organization data.</p>
+<h2>Ecosystem Position</h2>
+<p>AI IAM overlaps with gateways such as <a href="./portkey-gateway.md" rel="noopener noreferrer nofollow" target="_blank">Portkey Gateway</a>, Agent Router/Envoy AI Gateway and agentgateway, but it does not route model traffic itself. Those gateways sit in the request path for routing, quotas, caching and failover; AI IAM supplies the identity, delegation and scope model they can call before a request reaches an LLM or MCP server. Compared with embedding checks in every tool server, a central IAM reduces policy drift but becomes a critical dependency that must be deployed with high availability. LiteLLM is a closer complement for model spend and provider routing than a replacement for AI IAM's tenant and agent-delegation model.</p>
+<h2>Getting Started</h2>
+<p>The README's local path requires Docker, Java 17+ and Node.js 20+:</p>
+<pre><code class="language-bash">git clone https://github.com/huizhi-ai/AI-IAM.git
+cd AI-IAM
+make dev-api      # starts PostgreSQL and the IAM API on :8010
+make seed         # optional demo tenant and applications
+make dev-web      # Vue 3 admin console on :8011
+make dev-mcp      # sample MCP gateway on :8092
+</code></pre>
+<p>To verify cross-audience token rejection, <code>sk_live_...</code> key enforcement and live MCP tool calls in one run, use <code>make poc</code>. The full integration suite runs with <code>make verify</code> against PostgreSQL 15 and Flyway.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Delegate user work to an agent</strong>: exchange a human portal session for an AI or MCP token whose scopes match the task, and keep the delegating user ID on every action.</li>
+<li><strong>Govern MCP tool servers</strong>: route MCP clients through the bundled gateway so <code>tools/list</code> returns only tools the caller's scopes allow and tool calls are audited.</li>
+<li><strong>Issue machine credentials safely</strong>: give scripts or agents single-audience <code>sk_live_...</code> keys that cannot be replayed against the admin portal or the other gateway audience.</li>
+<li><strong>Model organization permissions</strong>: attach tenant, organization-unit and application roles so agent access follows the same directory used for employees.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Makes audience isolation explicit: a portal token does not work on AI or MCP edges without an exchange step.</li>
+<li>Treats agents as principals with delegator attribution, scope caps and hashed single-audience keys rather than shared service accounts.</li>
+<li>Ships an MCP gateway that filters tool discovery and records tool-call audit data instead of only checking a JWT at the edge.</li>
+<li>Integrates with Apache APISIX forward-auth, giving existing gateways a standard place to ask for authorization.</li>
+<li>Includes a full APISIX, LiteLLM and MCP proof-of-concept plus automated test targets, which makes the security model testable.</li>
+</ul>
+<h2>Limitations</h2>
+<p>AI IAM is a 12-day-old v0.2.0 project with no independent security audit or production case study in the repository, so its IAM and MCP gateway should be treated as early infrastructure. The stack is operationally heavy: PostgreSQL, Java 17, Spring Boot, Vue, APISIX and a separate MCP gateway must be deployed and monitored, and losing the IAM service can block model and tool calls. Organization connectors currently centre on DingTalk and Fxiaoke, which may not fit other enterprises. Scope and tenant invariants need review before exposing the admin console or MCP gateway to untrusted networks, and the README's quick start leaves production TLS, backups and HA to the operator. I verified the repository, README and metadata without running the PoC or reviewing the Java code.</p>
+<h2>Relation to the Arsenal</h2>
+<p>AI IAM sits beside agent gateways such as <a href="./portkey-gateway.md" rel="noopener noreferrer nofollow" target="_blank">Portkey Gateway</a> and MCP infrastructure projects in the catalog: gateways decide where a request goes, while AI IAM decides who may make it and with which scopes. It is also a natural companion to agent systems that call MCP servers, including <a href="./openclaw.md" rel="noopener noreferrer nofollow" target="_blank">OpenClaw</a> and <a href="./t3-code.md" rel="noopener noreferrer nofollow" target="_blank">T3 Code</a>, when those systems need centrally managed credentials instead of per-user keys. Teams without compliance or multi-tenant requirements can start with simpler gateway keys and add this layer when delegation and auditability become necessary.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/huizhi-ai/AI-IAM" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/huizhi-ai/AI-IAM/blob/main/README.md" rel="noopener noreferrer nofollow" target="_blank">README</a></li>
+<li><a href="https://github.com/huizhi-ai/AI-IAM/blob/main/README.md#gateway-audiences--seeded-scopes" rel="noopener noreferrer nofollow" target="_blank">Gateway audiences and seeded scopes</a></li>
+<li><a href="https://github.com/huizhi-ai/AI-IAM/releases" rel="noopener noreferrer nofollow" target="_blank">Releases</a></li>
+<li><a href="https://github.com/huizhi-ai" rel="noopener noreferrer nofollow" target="_blank">HuiZhi AI Lab</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

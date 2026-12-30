@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northflank · AI Arsenal</title>
+    <meta name="description" content="PaaS for containers, jobs, databases and GPU workloads on managed cloud or bring-your-own-cloud clusters" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/northflank/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Northflank · AI Arsenal">
+    <meta property="og:description" content="PaaS for containers, jobs, databases and GPU workloads on managed cloud or bring-your-own-cloud clusters">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/northflank/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Northflank · AI Arsenal">
+    <meta name="twitter:description" content="PaaS for containers, jobs, databases and GPU workloads on managed cloud or bring-your-own-cloud clusters">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Northflank · AI Arsenal","description":"PaaS for containers, jobs, databases and GPU workloads on managed cloud or bring-your-own-cloud clusters","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/northflank/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Northflank</h1><p class="ssg-lede">PaaS for containers, jobs, databases and GPU workloads on managed cloud or bring-your-own-cloud clusters</p><div class="ssg-body"><h2>Overview</h2>
+<p>Northflank is a platform-as-a-service for deploying containers, background jobs, databases and GPU workloads. It runs either on Northflank Cloud or in a customer's own cloud account through BYOC. The product bundles builds, pipelines, preview environments, logging, metrics, autoscaling and a platform SDK, with a free Sandbox tier that is unusual for a GPU-capable PaaS.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>A team serving an AI feature often needs more than a model endpoint: a web service, a worker queue, a database and occasionally a GPU job. Northflank offers those in one place with per-second billing and an own-cloud path. It is a practical alternative to stitching together a PaaS, a GPU cloud and a database vendor, though it is not an inference-specific runtime.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Services and jobs deployed from Git, container registries or pipeline steps.</li>
+<li>Managed Northflank Cloud and BYOC clusters in AWS, GCP, Azure, Oracle, Nebius and other supported providers.</li>
+<li>GPU workloads on managed cloud or in your own cloud, with autoscaling, RBAC and resource limits.</li>
+<li>Preview environments, pipelines, build logs, metric dashboards and release history.</li>
+<li>Sandboxes for isolated code or agent execution.</li>
+<li>Platform SDK, API and Cloud Harnesses for programmatic and agent-driven operations.</li>
+<li>Databases and persistent volumes alongside stateless services.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Northflank builds a container image from a Git repository or registry reference, then runs it as a service or job on a managed cluster or in a linked cloud account. Per-second billing meters container and node usage. Services receive stable endpoints and can autoscale; jobs run to completion; persistent volumes and databases retain state. In BYOC mode, the compute and network remain in the customer's cloud account while Northflank provides the control plane, deployment pipeline and dashboards. GPU workloads use the same deployment model but require GPU-capable nodes or a GPU-enabled plan.</p>
+<h2>Getting Started</h2>
+<p>Create an account and add a payment method for the Sandbox. Create a project, link a Git account or container registry, and add a service. Choose a compute plan or GPU, region, build settings and scaling, then deploy. The platform shows build logs, runtime logs and metrics. Configuration can be managed through the dashboard, API, SDK or Git-backed pipelines, and BYOC begins by linking a cloud account and cluster. The docs contain language guides, GPU guides and migration paths.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Hosting an API wrapper around a model with preview environments per pull request.</li>
+<li>Running a background worker that processes inference queues alongside a managed database.</li>
+<li>Adding GPU batch jobs or a GPU-backed service without giving up platform observability.</li>
+<li>Running workloads in a company cloud account under BYOC while using Northflank for deployment UX.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Combines services, jobs, databases, sandboxes and GPU workloads in one platform.</li>
+<li>Free Sandbox provides a real evaluation allowance, though it requires a payment method.</li>
+<li>BYOC and multi-cloud options let teams keep compute inside existing cloud commitments.</li>
+<li>Rich release tooling includes preview environments, pipelines, logs, metrics and RBAC.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>It is general-purpose infrastructure, not an inference-optimized server; LLM-specific features such as KV-cache-aware routing or token billing are not its focus.</li>
+<li>The Sandbox requires a payment method, and the free allowance is fixed at up to $20/month of resources.</li>
+<li>BYOC moves billing and some operational work back to your cloud account; node costs are separate from the platform fee.</li>
+<li>GPU types, regions and quotas vary by cluster and plan, so capacity planning needs current docs and testing.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Put a model-serving container on a GPU service and keep the public API on a CPU service with autoscaling and auth.</li>
+<li>Use jobs for batch inference or embedding workloads and a managed database for job state.</li>
+<li>Connect preview environments to pull requests so each model or prompt change gets an isolated endpoint.</li>
+<li>Automate deployments with the Platform SDK and store secrets in Northflank secret groups.</li>
+<li>In BYOC, pair Northflank services with cloud-native queues and object storage in the same account.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://northflank.com/" rel="noopener noreferrer nofollow" target="_blank">Northflank product page</a></li>
+<li><a href="https://northflank.com/docs" rel="noopener noreferrer nofollow" target="_blank">Northflank documentation</a></li>
+<li><a href="https://northflank.com/pricing" rel="noopener noreferrer nofollow" target="_blank">Northflank pricing</a></li>
+<li><a href="https://northflank.com/docs/v1/application/use-cases/run-gpu-workloads" rel="noopener noreferrer nofollow" target="_blank">Northflank GPU workloads guide</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Northflank publishes a free Sandbox and customer case studies; BleepingComputer reported the October 2026 breach in which customer secrets were decrypted and AI API keys were abused. No hands-on test was run here.</p>
+</div></article></div>
+  </body>
+</html>

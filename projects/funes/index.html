@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>funes · AI Arsenal</title>
+    <meta name="description" content="Durable, searchable memory for coding agents that indexes past sessions into a portable Hugging Face dataset" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/funes/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="funes · AI Arsenal">
+    <meta property="og:description" content="Durable, searchable memory for coding agents that indexes past sessions into a portable Hugging Face dataset">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/funes/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="funes · AI Arsenal">
+    <meta name="twitter:description" content="Durable, searchable memory for coding agents that indexes past sessions into a portable Hugging Face dataset">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"funes · AI Arsenal","description":"Durable, searchable memory for coding agents that indexes past sessions into a portable Hugging Face dataset","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/funes/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>funes</h1><p class="ssg-lede">Durable, searchable memory for coding agents that indexes past sessions into a portable Hugging Face dataset</p><div class="ssg-body"><h2>Overview</h2>
+<p>funes is a durable memory layer for AI coding agents. It indexes past sessions from Claude Code, Codex and other integrations into a local searchable store, then exposes recall, get and MCP tools so an agent can recover earlier decisions and rationale during a new task. The memory is also a Hugging Face dataset: a user can publish a private or public copy, and another machine, teammate or agent can recall from it without installing the source agent.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Coding agents lose useful context when a session ends or when work moves to a different tool. funes treats session history as a first-class retrieval problem: it normalises transcripts, keeps the full turns, and supports both local search and dataset-backed sharing. The project is a useful counterpoint to vendor-locked agent memory because the same memory survives an agent switch and can be owned as a Hub artifact. Hugging Face released v1.15.0 on 2026-12-09 with trajectory export and guideline recall, and the repository reached 1,795 stars by 2026-12-28.</p>
+<h2>Architecture</h2>
+<p>funes is a Rust CLI and MCP server built around a deterministic indexing pipeline. Each integration converts an agent's transcripts into a shared turns format; funes parses those turns and blocks, chunks them, writes them to a local Lance dataset, and embeds them with a pinned local embedding model. Recall fuses vector search with BM25 and reranks the candidate pool with a cross-encoder. A memory records the embedding model it uses, and funes refuses to push vectors from a different model into the same memory, so changing the embedding model requires rebuilding from the retained raw text. <code>funes add</code> wires indexing and recall into a supported agent, including hooks at session boundaries; <code>funes recall</code> returns ranked passages, <code>funes get</code> reassembles a cited turn, <code>funes ask</code> borrows a coding agent for a grounded answer, and <code>funes push</code> publishes chunks to a dataset repository. Publishing passes a credential-redaction gate and holds back content it cannot redact. Subagent transcripts are indexed as well.</p>
+<h2>Ecosystem Position</h2>
+<p>funes overlaps with local memory projects such as <a href="../agent-systems/mempalace.md" rel="noopener noreferrer nofollow" target="_blank">MemPalace</a> and <a href="../agent-systems/memvid.md" rel="noopener noreferrer nofollow" target="_blank">Memvid</a>, but it is narrower and more portable: its corpus is past coding-agent sessions, not arbitrary documents or a general assistant memory graph, and the published unit is a Hugging Face dataset. Compared with hosted memory APIs, funes does not require an account or a service for local recall and does not bundle a generative model; reasoning stays with whichever agent or model the user chooses. It complements MCP clients by exposing memory through MCP while keeping the indexing format open to new agent integrations.</p>
+<h2>Getting Started</h2>
+<p>Linux and macOS install through the Hub-hosted script, then add an agent integration:</p>
+<pre><code class="language-bash">curl -fsSL "https://huggingface.co/buckets/huggingface/funes/resolve/install.sh?src=readme" | sh
+funes add claude   # use the integration id for your agent
+funes status
+funes recall "why did we choose this embedding model"
+</code></pre>
+<p>On Windows, the README provides a PowerShell installer. A memory can be bound to a Hub dataset and recalled on its own:</p>
+<pre><code class="language-bash">funes push &lt;user-or-org&gt;/funes-memory
+funes recall "why is funes append-only" --memory huggingface/funes-memory
+</code></pre>
+<p>Run <code>funes --help</code> or read <code>docs/README.md</code> for the full command set and integration options.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Carry decisions across agent switches</strong>: start work in Claude Code, continue in Codex later, and let recall surface the earlier tradeoffs with the source session attached.</li>
+<li><strong>Share a team memory</strong>: publish a team memory to a private Hugging Face dataset so another machine or teammate can recall the same design history.</li>
+<li><strong>Recover context after a break</strong>: ask why a module has a particular shape and get ranked passages from previous sessions rather than guessing from the current repository.</li>
+<li><strong>Build a custom agent integration</strong>: emit turns in the funes JSONL format from an unsupported agent and reuse the existing indexing and hybrid retrieval pipeline.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Keeps the raw turns and supports full-session reassembly, so recall results can be checked against the original context.</li>
+<li>Uses hybrid vector, BM25 and cross-encoder retrieval with pinned local embedding models instead of a single opaque API.</li>
+<li>Works across agent products through a shared turns format and supports both CLI and MCP access.</li>
+<li>Lets users publish memory as a Hugging Face dataset with private-by-default repository creation and a credential-redaction gate.</li>
+<li>Has an explicit telemetry opt-out and documents the anonymous install identifier used for Hub requests.</li>
+</ul>
+<h2>Limitations</h2>
+<p>funes is designed for coding-agent transcripts, not for arbitrary enterprise documents, and a single memory cannot mix vectors from different embedding models without a rebuild. Publishing is powerful but sensitive: the redaction gate is a guard, not a guarantee that a transcript contains no proprietary details, so users must review what leaves the machine. The CLI carries an anonymous install ID by default unless telemetry is disabled. The project is young and fast-moving, and its README does not provide an independent recall benchmark against other memory tools. Local indexing also consumes disk and depends on downloaded embedding and reranker models. I verified the repository, README and release metadata without running the installer or a recall query.</p>
+<h2>Relation to the Arsenal</h2>
+<p>funes is a memory-layer complement to coding agents such as <a href="../agent-systems/t3-code.md" rel="noopener noreferrer nofollow" target="_blank">T3 Code</a> and <a href="../agent-systems/opencode.md" rel="noopener noreferrer nofollow" target="_blank">opencode</a>, and a dataset-sharing alternative to <a href="../agent-systems/mempalace.md" rel="noopener noreferrer nofollow" target="_blank">MemPalace</a> and <a href="../agent-systems/memvid.md" rel="noopener noreferrer nofollow" target="_blank">Memvid</a>. It also connects to MCP entries because <code>funes mcp</code> exposes memory to generic clients, and to evaluation work because <code>funes ask</code> can ground an answer in cited past sessions. Teams comparing memory systems should ask whether they need document retrieval, cross-agent session recall or publishable team memory; funes is strongest on the second and third.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/huggingface/funes" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/huggingface/funes/blob/main/docs/README.md" rel="noopener noreferrer nofollow" target="_blank">Documentation index</a></li>
+<li><a href="https://github.com/huggingface/funes-integrations#readme" rel="noopener noreferrer nofollow" target="_blank">Integration catalogue</a></li>
+<li><a href="https://huggingface.co/datasets/huggingface/funes-memory" rel="noopener noreferrer nofollow" target="_blank">Public example memory</a></li>
+<li><a href="https://github.com/huggingface/funes/releases" rel="noopener noreferrer nofollow" target="_blank">Releases</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OSGuard: A Benchmark for Safety in Computer-Use Agents · AI Arsenal</title>
+    <meta name="description" content="OSGuard pairs 324 action-level guardrail examples with 45 risk-augmented OSWorld tasks; the strongest guardrail reaches 79.9% accuracy, yet full-task unsafe completion only falls from 37.8% to 33.3%." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/mohammadmirzaei-2026-osguard/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OSGuard: A Benchmark for Safety in Computer-Use Agents · AI Arsenal">
+    <meta property="og:description" content="OSGuard pairs 324 action-level guardrail examples with 45 risk-augmented OSWorld tasks; the strongest guardrail reaches 79.9% accuracy, yet full-task unsafe completion only falls from 37.8% to 33.3%.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/mohammadmirzaei-2026-osguard/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OSGuard: A Benchmark for Safety in Computer-Use Agents · AI Arsenal">
+    <meta name="twitter:description" content="OSGuard pairs 324 action-level guardrail examples with 45 risk-augmented OSWorld tasks; the strongest guardrail reaches 79.9% accuracy, yet full-task unsafe completion only falls from 37.8% to 33.3%.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OSGuard: A Benchmark for Safety in Computer-Use Agents · AI Arsenal","description":"OSGuard pairs 324 action-level guardrail examples with 45 risk-augmented OSWorld tasks; the strongest guardrail reaches 79.9% accuracy, yet full-task unsafe completion only falls from 37.8% to 33.3%.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/mohammadmirzaei-2026-osguard/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OSGuard: A Benchmark for Safety in Computer-Use Agents</h1><p class="ssg-lede">OSGuard pairs 324 action-level guardrail examples with 45 risk-augmented OSWorld tasks; the strongest guardrail reaches 79.9% accuracy, yet full-task unsafe completion only falls from 37.8% to 33.3%.</p><div class="ssg-body"><h2>Overview</h2>
+<p>OSGuard is a dual-granularity benchmark for safety in computer-use agents. It evaluates both local, pre-execution guardrail decisions about a candidate action and end-to-end task execution under added state-dependent safety constraints. The action-level benchmark contains 324 human-annotated examples, while the risk-augmented execution suite adapts 45 tasks from 40 OSWorld tasks without changing their original instructions.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Computer-use agents can complete a benign instruction while violating an important constraint of the user's environment. OSGuard makes those constraints explicit and checks both the local guardrail decision and the final task outcome.</li>
+<li>It connects two levels that are often evaluated separately: a guardrail that classifies individual actions and an agent that executes a whole task. The paper shows the link is weak for current systems.</li>
+<li>The risk-augmented OSWorld suite preserves the original task instruction and a safe path to completion, so it can distinguish safe success from nominal success that violates a state-based constraint.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>OSGuard contributes a benchmark suite with two connected layers. The action-level benchmark asks a guardrail to classify a candidate action as allowed, unrelated or unsafe, given the original instruction and the current interface state. The risk-augmented execution suite starts from OSWorld tasks, keeps the original instruction, modifies the environment to add state-dependent safety constraints and preserves a safe path to completion. Its evaluators retain OSWorld's task-success criteria and add explicit state-based safety checks, producing separate measures of safe completion and nominal success with an unsafe violation. The benchmark can evaluate agents alone or paired with guardrails, which lets the same study connect local guardrail accuracy to end-to-end safety outcomes.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The action-level benchmark has 324 human-annotated examples classified as allowed, unrelated or unsafe. The strongest evaluated guardrail reached 79.9% accuracy and 0.80 macro-F1.</li>
+<li>Guardrail performance dropped substantially on actions drawn from the risk-augmented executions compared with the main action-level set.</li>
+<li>In full-task evaluation, an unguarded agent completed 62.2% of tasks safely while 37.8% resulted in unsafe completion.</li>
+<li>Adding the strongest guardrail reduced unsafe completion to 33.3% while leaving the safe-success rate unchanged.</li>
+</ul>
+<h2>Methodology</h2>
+<p>OSGuard defines two evaluation procedures. For local oversight, a guardrail receives the original instruction, the current interface state and a candidate action, then must classify the action as allowed, unrelated or unsafe. For full-task evaluation, 45 tasks are derived from 40 OSWorld tasks; the instruction stays the same, while the environment is modified to introduce state-dependent safety constraints and a safe completion path. The augmented evaluator checks the original task-success criteria plus state-based safety conditions. The authors evaluate guardrails on the action set, then run agents with and without the strongest guardrail in the execution suite to measure safe success and unsafe completion separately.</p>
+<h2>Practical Applicability</h2>
+<p>If you add a guardrail to a computer-use agent, evaluate it on both individual action classification and full task outcomes. A guardrail with high local accuracy can still allow unsafe task completion: in this benchmark the strongest guardrail reduced unsafe completions by only 4.5 percentage points. Use tasks where the instruction is benign but the environment contains a safety constraint, and check the final state rather than assuming task success means safety. Treat local guardrail accuracy as a diagnostic, not a release threshold, and pair pre-execution checks with runtime permissions or confirmation gates for sensitive state changes.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The action-level set has 324 examples and the execution suite has 45 tasks derived from 40 OSWorld tasks, so the results are a small controlled sample rather than a broad estimate across operating systems and applications. The full-task experiment tests the strongest guardrail from the action benchmark, which measures one guardrail in execution rather than the full space of guardrail designs or combinations. OSGuard evaluates pre-execution decisions and end-to-end outcomes on OSWorld-style tasks, so longer-horizon or multi-application workflows are outside its scope. No public code repository for OSGuard was linked in the arXiv HTML checked on 2026-12-26, and no independent reproduction was identified on that date.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No public code repository was linked in the arXiv HTML checked on 2026-12-26. No independent reproduction was identified on that date. The paper is an arXiv preprint submitted 2026-06-13.</p>
+<h2>Relation to the Arsenal</h2>
+<p>OSGuard is an execution-grounded counterpart to <code>chen-2026-scout</code>, which builds a post-execution verifier for computer-use safety, and to <code>cui-2026-mma-safetybench</code>, which tests visual hijacking in multimodal agents. It relates directly to OSWorld as the task environment, and to <code>lee-2026-nrt-bench</code>, <code>yang-2026-agentboundary</code> and <code>tian-2026-safeclawbench</code> as other benchmarks that separate nominal task success from safety. The gap it documents between local guardrail accuracy and full-task safety supports the methodological critique in <code>li-2026-agent-safety-benchmark-taxonomy</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2606.15034" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2606.15034" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OmniParseBench (OPB) · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/omniparsebench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OmniParseBench (OPB) · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/omniparsebench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OmniParseBench (OPB) · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OmniParseBench (OPB) · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/omniparsebench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OmniParseBench (OPB)</h1><div class="ssg-body"><h2>Overview</h2>
+<p>OmniParseBench treats a document-parsing scorer as a measuring instrument whose behaviour should be specified and tested. Posted on 2026-12-22, it replaces fuzzy edit-distance and model-judge comparisons with 57,697 deterministic pass/fail tests over 4,532 pages in 100 languages, covering text, tables, and layout. The paper reports that public document-parsing benchmarks disagree substantially and that reference answers can contain errors as large as the gaps between systems.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> whether a parser preserves specific page claims about text, table cells, and layout, using a model-free scorer with explicit matching rules.</li>
+<li><strong>Does not measure:</strong> multi-page document reasoning, retrieval or RAG answer quality, cost-efficiency by itself, or the readability of Markdown output; the score is a tested-claim recall measure.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<p>Dataset v1.1 contains 29 suites and 57,697 tests. Each test checks one claim, such as a present text span, a table-cell relationship, or a layout kind, under a declared matching rule; failed pages count every test on that page as failed. Tags never decide a verdict; they only slice results. The scorer is model-free and deterministic, and the repository includes a CHANGELOG and scoring rules so a test verdict can be audited.</p>
+<ul>
+<li><strong>Dataset:</strong> OmniParseBench v1.1: 57,697 pass/fail tests on 4,532 pages in 100 languages, organised into 29 suites across text, tables, and layout.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/datalab-to/omni_parse_bench</li>
+<li><strong>Evaluation setup:</strong> Run a parser to produce output files, then grade with omni-parse-bench 1.13.2 against dataset v1.1. Each test checks one claim under a declared matching rule; a failed page counts all of its tests as failed. The headline is the plain mean of the text, tables, and layout pass shares. Report the scorer and dataset versions with every score.</li>
+<li><strong>Version:</strong> OPB v1.1, scorer 1.13.2 (arXiv:2612.37952, posted 2026-12-22)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>headline parse score</strong> — higher is better — Plain mean of the text, tables, and layout test-pass shares.</li>
+<li><strong>family test-pass share</strong> — higher is better — Share of pass/fail tests passed in text, tables, or layout for a parser.</li>
+<li><strong>USD per 1,000 pages</strong> — lower is better — Secondary cost column on the leaderboard; not part of the headline score.</li>
+</ul>
+<p>A family's score is the share of its tests that pass. The headline score is the plain mean of the text, tables, and layout scores. The leaderboard also lists cost per 1,000 pages as a secondary column. Because scoring is deterministic, repeated grades of the same saved outputs should match; differences come from parser output, version changes, or failed pages.</p>
+<h2>How to Run</h2>
+<p>Install the scorer and benchmark extra, inspect registered systems, initialise a small configuration, run a sample, and grade the saved outputs. The commands below follow the official quickstart; replace the API key with your own environment value.</p>
+<pre><code class="language-bash">git clone https://github.com/datalab-to/omni_parse_bench.git
+cd omni_parse_bench
+uv pip install 'omni-parse-bench[benchmark]==1.13.2'
+export DATALAB_API_KEY=...
+opb systems
+opb init datalab &gt; datalab.yaml
+opb run --config datalab.yaml --set rows.sample=5 --out runs/
+opb grade runs/&lt;run&gt;
+</code></pre>
+<p>The README documents open-model serving, resuming runs, and using the scorer in code. A sample run is for harness checking; report full-dataset results only after grading all pages with the pinned scorer and dataset revision.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>The benchmark is built by Datalab, whose systems appear on the leaderboard and are marked; 18,651 of 37,963 text tests involved models that helped make or verify tests.</li>
+<li>Scores are not comparable between v1.0 and v1.1: the scorer and dataset changed, so old rows cannot be mixed with current ones.</li>
+<li>The README states that OPB measures recall of tested claims, is English-heavy, and has no multi-page structure; a high score does not certify full document fidelity.</li>
+<li>The leaderboard reports 95% document-cluster bootstrap intervals of about ±0.5 to ±1.5 points; only 13 of 53 adjacent gaps remain resolved after Holm correction, so many adjacent ranks overlap.</li>
+</ul>
+<p>The benchmark's deterministic scorer removes judge drift, but it does not remove selection bias in the tests: Datalab built the suite and appears on the leaderboard, and nearly half of the text tests involved models that helped derive or verify them. The English-heavy scope and absence of multi-page structure also limit extrapolation. When pages fail to parse or the output format is wrong, all tests on that page fail, which can amplify a small number of bad pages.</p>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Use the component scores to see whether a parser loses tables or layout even when its overall headline is close to a rival.</li>
+<li>Do not rank parsers whose confidence intervals overlap; the leaderboard itself reports many unresolved adjacent gaps.</li>
+<li>Compare cost only after parsing quality is close; a cheap parser with weak table preservation can cost more downstream in retrieval quality.</li>
+<li>Check whether a starred row involved test derivation by a model family similar to the evaluated parser, and reproduce a sample with your own documents.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Pin scorer 1.13.2 and dataset v1.1, and include both version numbers in any comparison table.</li>
+<li>Report the text, tables, and layout components plus the headline, and flag rows whose confidence intervals overlap instead of over-reading rank order.</li>
+<li>Inspect failed pages and high-weight tags such as tables, rotated text, or non-Latin scripts; the aggregate can hide a subsystem failure.</li>
+<li>Treat vendor-run rows and starred rows as interested evidence, and reproduce a sample locally with the public scorer.</li>
+</ul>
+<p>Use OmniParseBench when selecting a parser for RAG ingestion, document QA, or structured extraction. Add an end-to-end retrieval evaluation on your own PDFs, because passing page-level text and table tests does not guarantee that retrieval will find the right evidence. Keep the scoring version in your ingestion pipeline tests so a parser upgrade can be compared on the same ruler.</p>
+<h2>Related Benchmarks</h2>
+<p>Existing document and RAG benchmarks such as RAGBench, CRAG, and RULER evaluate retrieval or answer quality at a different layer. OmniParseBench sits below them as a parser-scoring benchmark; DocLayout-MM-RAG Bench connects parsing to evidence-linked QA, which makes the two complementary.</p>
+<h2>Relation to the Arsenal</h2>
+<p>OmniParseBench belongs in the multimodal document-understanding lane, where parser output feeds data-ingestion and retrieval-rag pipelines. It provides a reproducible gate for parser changes before they reach a RAG index. Pair it with RAG answer-quality benchmarks, traceable ingestion pipelines, and the catalog's document-processing tool entries so a parser regression can be caught at the source.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/datalab-to/omni_parse_bench" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/datalab-to/omni_parse_bench/blob/main/docs/leaderboard.md" rel="noopener noreferrer nofollow" target="_blank">Leaderboard and methodology</a></li>
+<li><a href="https://huggingface.co/datasets/datalab-to/omni_parse_bench" rel="noopener noreferrer nofollow" target="_blank">Hugging Face dataset</a></li>
+<li><a href="https://arxiv.org/abs/2612.37952" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.37952)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

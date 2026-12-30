@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COVER-DDI · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/cover-ddi/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="COVER-DDI · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/cover-ddi/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="COVER-DDI · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"COVER-DDI · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/cover-ddi/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>COVER-DDI</h1><div class="ssg-body"><h2>Overview</h2>
+<p>COVER-DDI evaluates an underappreciated failure in LLM-based drug-drug interaction checking: a missing knowledge-graph relation may mean there is no interaction, or it may mean evidence is absent. Posted on 2026-12-24, it releases a 931-pair, label-audited benchmark spanning four DrugBank coverage regimes and evaluates prediction and abstention across ten methods and five LLMs. Its key warning is that aggregate scores mix discrimination with coverage-dependent label priors.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> whether a verification method separates documented interactions from non-interactions inside a coverage regime, and how its abstention and coverage choices change answered-case risk.</li>
+<li><strong>Does not measure:</strong> clinical safety, dosing recommendations, adverse-event prediction, or performance on drug pairs outside the sampled four-regime benchmark; it is a verification-method benchmark.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<p>The benchmark contains 931 label-audited pairs grouped by four DrugBank coverage regimes. The paper evaluates ten methods and five LLMs and reports regime-level label priors, within-regime discrimination, prior baselines, answered-case risk, abstention-as-error scores, and comparisons on shared cases and matched coverage. The repository provides the frozen analysis artifacts and scripts needed to reproduce the tables; restricted DrugBank and DDInter data must be obtained from their providers.</p>
+<ul>
+<li><strong>Dataset:</strong> COVER-DDI: 931 label-audited drug-drug interaction pairs spanning four DrugBank coverage regimes, with released analysis artifacts and license-restricted source data.</li>
+<li><strong>Dataset URL:</strong> https://github.com/yaoli2022/COVER-DDI</li>
+<li><strong>Evaluation setup:</strong> Run the frozen analysis and scoring scripts on the released artifacts. Evaluate prediction and abstention across ten methods and five LLMs, report coverage and label priors, within-regime MCC, answered-case risk, and abstention-as-error scores, and compare shared cases and matched coverage separately.</li>
+<li><strong>Version:</strong> COVER-DDI release (arXiv:2612.40359, posted 2026-12-24)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>within-regime MCC</strong> — higher is better — Matthews correlation coefficient for predicting documented interactions inside one coverage regime.</li>
+<li><strong>recall of documented interactions</strong> — higher is better — Share of known interaction pairs the method identifies.</li>
+<li><strong>answered-case risk</strong> — lower is better — Risk among cases the system chooses to answer; coverage and risk trade off when abstention is allowed.</li>
+</ul>
+<p>MCC summarizes binary discrimination while accounting for class imbalance. Recall shows how many documented interactions are recovered. Answered-case risk measures the error or harm rate among pairs the system answers; lowering it by abstaining on hard cases can look good while coverage falls. Because those metrics move in different directions, a single pooled number is misleading; the paper's regime-only baseline shows why.</p>
+<h2>How to Run</h2>
+<p>Clone the repository and run the frozen analysis checks. The commands below come from the README and verify the frozen packet, the scoring view, and the main rescores and baselines.</p>
+<pre><code class="language-bash">git clone https://github.com/yaoli2022/COVER-DDI.git
+cd COVER-DDI
+python3 code/step0_freeze.py --check
+python3 code/scoring_view.py --selftest
+python3 code/step3_rescore.py
+python3 code/step4_baselines.py
+</code></pre>
+<p>The README lists the remaining analysis scripts, including routing, extra baselines, and figure generation. Source data are license-restricted; do not commit DrugBank-derived content or redistribute it outside the applicable licence.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Aggregate scores mix discrimination with coverage-dependent label priors: the paper reports that a regime-only rule reaches held-out MCC 0.543.</li>
+<li>The benchmark has 931 pairs across four coverage regimes; small per-regime counts make some subgroup differences unstable.</li>
+<li>DrugBank-derived content remains under DrugBank's license and is not redistributed; DDInter-derived data are CC BY-NC-SA 4.0, so users must obtain restricted source data themselves.</li>
+<li>A missing interaction relation can mean no interaction or missing evidence; abstention and coverage choices can improve answered-case risk without improving predictions on shared cases.</li>
+</ul>
+<p>This benchmark is a useful warning for knowledge-graph-grounded agents in general: a missing edge is not evidence of absence. A method that answers only when a direct record exists can raise recall of documented interactions while still failing on known-entity/missing-relation cases. The coverage-aware probe reported in the paper lowers answered risk mainly by selecting easier cases, which is why shared-case and matched-coverage evaluations matter.</p>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Do not compare overall accuracy across regimes with different positive rates; report within-regime MCC and the regime priors.</li>
+<li>A lower answered-case risk with lower coverage may reflect abstention on hard cases, not better predictions.</li>
+<li>Check shared-case performance to separate real gains from differences in which pairs each method answers.</li>
+<li>Treat any clinical-facing output as requiring human pharmacist verification and an authoritative label source.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Report coverage, label priors, and within-regime MCC, not only one pooled score.</li>
+<li>Compare methods on shared cases and at matched coverage so selection of easier cases is not mistaken for better discrimination.</li>
+<li>Treat abstention as an explicit clinical workflow decision and report abstention-as-error alongside answered-case risk.</li>
+<li>Use this benchmark for method comparison and safety analysis, not as a substitute for pharmacist review or a licensed interaction database.</li>
+</ul>
+<p>Use COVER-DDI when evaluating retrieval-augmented or knowledge-graph-grounded clinical verification pipelines. Report the coverage policy explicitly, because a product that abstains on missing evidence has a different risk profile from one that predicts 'no interaction'. Pair it with a local, licensed interaction database and expert review before any clinical use.</p>
+<h2>Related Benchmarks</h2>
+<p>General biomedical benchmarks such as MedQA and HealthBench target medical knowledge or answer quality, while COVER-DDI isolates label coverage and abstention for drug-drug interactions. It is closer to an evaluation-methods resource for knowledge-graph grounding than to a broad medical QA leaderboard.</p>
+<h2>Relation to the Arsenal</h2>
+<p>COVER-DDI belongs in the evaluation-methods lane for high-stakes biomedical LLM applications. It shows how knowledge-graph coverage affects both discrimination and abstention, a pattern that applies to other evidence-grounded verification tasks. Use it with guardrail and human-review guidance, and with dataset licensing checks before sharing artifacts.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/yaoli2022/COVER-DDI" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://arxiv.org/abs/2612.40359" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.40359)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dockazor · AI Arsenal</title>
+    <meta name="description" content="macOS app that runs coding-agent CLIs in parallel, each in its own git worktree, with review, conflict checks and merge controls" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/dockazor/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Dockazor · AI Arsenal">
+    <meta property="og:description" content="macOS app that runs coding-agent CLIs in parallel, each in its own git worktree, with review, conflict checks and merge controls">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/dockazor/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Dockazor · AI Arsenal">
+    <meta name="twitter:description" content="macOS app that runs coding-agent CLIs in parallel, each in its own git worktree, with review, conflict checks and merge controls">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Dockazor · AI Arsenal","description":"macOS app that runs coding-agent CLIs in parallel, each in its own git worktree, with review, conflict checks and merge controls","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/dockazor/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Dockazor</h1><p class="ssg-lede">macOS app that runs coding-agent CLIs in parallel, each in its own git worktree, with review, conflict checks and merge controls</p><div class="ssg-body"><h2>Overview</h2>
+<p>Dockazor is a macOS desktop application that runs coding-agent command-line tools in parallel. Each change gets a brief, a git branch and a worktree, and an agent session runs in that checkout while the project's main folder stays untouched. A sidebar collects the sessions, a diff view shows every file touched, and conflicts between worktrees are marked before either change is merged.</p>
+<p>The product appeared on Hacker News on 2026-12-17. Its site describes a lead agent that plans work across repositories, per-project devcontainers, optional SSH servers and a merge flow that runs git locally against GitHub, GitLab, Gitea, Forgejo or any plain remote.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most coding-agent tools optimise one session. Dockazor addresses the coordination problem that appears when a developer runs Claude Code, Codex, OpenCode, Grok Build and Antigravity on several changes at once: where each agent works, how to see which one needs attention, how to stop two worktrees from conflicting, and how to review before merging.</p>
+<p>It is a Mac-native entry in the orchestration folder, alongside terminal and web workspaces such as Omnigent and Open-SWE. Its local-only design and usage-based free threshold make it distinct from team platforms that require an account.</p>
+<h2>Key Features</h2>
+<ul>
+<li>One worktree and branch per change, with a setup command run automatically and the agent started in chat or a terminal.</li>
+<li>Dockazor runs each agent's own CLI with the user's existing sign-in, models and settings for Claude Code, Codex, OpenCode, Grok Build and Antigravity.</li>
+<li>A lead agent can orchestrate work across repositories while each repository's agent builds its part in its own worktree.</li>
+<li>Diff review, inline comments, a second review agent, test runs and conflict detection sit beside the session.</li>
+<li>Optional devcontainer per project on Docker Desktop or OrbStack limits agent access to the project and its worktrees.</li>
+<li>SSH servers let agents keep working on a Linux server or another Mac while the laptop sleeps.</li>
+<li>Git operations are plain git: any remote works or none, and a merge is attributed to the person with the agent as co-author.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Dockazor is a local Mac app, not a hosted service. When a change starts, it creates a branch and worktree from the chosen base, runs the project's setup command, and launches the selected agent CLI in that directory. The app tracks sessions, terminals, previews and diffs per worktree. Because each agent is the vendor's own CLI, model authentication and context stay with that CLI rather than passing through Dockazor's servers.</p>
+<p>For stronger isolation, a project can run inside a devcontainer configured by the user or generated by Dockazor; the container reaches the project and its worktrees while the rest of the Mac stays outside. Remote projects run their agents over SSH. Merge and conflict operations use local git against any remote, and sessions that support resume can pick up their conversation after the app quits or the Mac sleeps. The site says there is no sign-up, no telemetry, and only update checks contact the vendor, which can be turned off.</p>
+<h2>Getting Started</h2>
+<p>Dockazor requires an Apple-silicon Mac on macOS 14.4 or later and Git 2.45 or later. Install it with Homebrew:</p>
+<pre><code class="language-bash">brew install --cask dockazor/tap/dockazor
+</code></pre>
+<p>Sign in to at least one supported coding-agent CLI outside Dockazor, add a repository, and create a new worktree from a short brief. Run the change, review the diff and checks, then merge on the Mac. Windows and Linux are listed as coming in Q1 2027; an Intel Mac is not supported today.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Overnight batch of small fixes</strong>: a maintainer queues five independent bug fixes, assigns one coding tool to each branch, and merges only the changes whose checks and review pass.</li>
+<li><strong>Handling a broad refactor</strong>: a lead session breaks a migration into repository-specific briefs, then collects the resulting branches for one coordinated review.</li>
+<li><strong>Testing risky setup commands</strong>: an agent installs packages and runs a development server inside a project container while other folders on the host stay unavailable.</li>
+<li><strong>Long build on a spare machine</strong>: work continues on a remote Linux box after the laptop disconnects; the reviewer picks up the diff and merge controls on return.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Worktrees, branches and conflict checks give parallel agents a clear filesystem and git boundary without custom scripts.</li>
+<li>The app uses each vendor's CLI and sign-in, so it does not require a separate model subscription or API key vault.</li>
+<li>Devcontainers and SSH hosts add isolation and remote execution without changing the underlying review workflow.</li>
+<li>Local git support avoids tying the workflow to one code host, and plain branches remain usable if the app is removed.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Dockazor is macOS on Apple silicon only; Windows and Linux are planned for Q1 2027, and an Intel Mac cannot run it now.</li>
+<li>The app is closed source, so security review of the client itself is not possible beyond the vendor's statements about local data and update checks.</li>
+<li>Personal and study use is free, but a business, employer project, funded startup or non-profit must pay once it receives more than $10,000 in a 12-month period; Pro is $99 per person per year and Enterprise $299.</li>
+<li>Model subscriptions are not included, and each agent CLI still bills its own provider.</li>
+<li>The current product is at 2.0.0-rc.1 per the site schema. It is young, and no independent long-term production report was found.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Use Dockazor as the local control surface for several coding-agent CLIs, with one worktree per independent change and a devcontainer for any project where an agent needs to install packages or run untrusted commands. Keep repositories on plain git and let Dockazor run the merge after review. Where a change must continue while the Mac is asleep, add an SSH server and run the agent there, then review from the laptop.</p>
+<p>Review the worktree diff and conflict markers before merging, and use a second agent for review only when its model and permissions differ from the implementing agent. For teams, keep agent accounts separate from personal accounts in the supported work and personal profile setup, and review the pricing threshold before using Dockazor on client or company projects.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.dockazor.com/" rel="noopener noreferrer nofollow" target="_blank">Dockazor</a></li>
+<li><a href="https://www.dockazor.com/docs/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://www.dockazor.com/pricing/" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://www.dockazor.com/changelog/" rel="noopener noreferrer nofollow" target="_blank">Changelog</a></li>
+<li><a href="https://news.ycombinator.com/item?id=50936654" rel="noopener noreferrer nofollow" target="_blank">Show HN thread, 2026-12-17</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Dockazor launched with a Show HN post on 2026-12-17 that had 14 points at fetch time. The site lists version 2.0.0-rc.1 and a modification date of 2026-12-17, and the pricing page publishes the free threshold and paid prices. No independent hands-on review or production report was found; this entry uses the product site, docs, pricing page and launch thread.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

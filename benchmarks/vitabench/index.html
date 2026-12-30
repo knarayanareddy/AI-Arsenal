@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VitaBench · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/vitabench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="VitaBench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/vitabench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="VitaBench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"VitaBench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/vitabench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>VitaBench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>VitaBench evaluates agents on daily-life tasks in food delivery, in-store consumption and online travel. It provides 66 tools across a simulated environment with 100 cross-scenario tasks and 300 single-scenario tasks. Each task is built from multiple real user requests and requires the agent to work across time, space and changing preferences.</p>
+<p>The distinguishing feature is interaction. Agents must ask clarifying questions, track shifting intent over multi-turn dialogue, and compose tools rather than follow a fixed plan. The 2025 paper reported that even the strongest models reached only around 30% success on the cross-scenario set, which shows the benchmark is aimed at a real capability gap.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> task success under ambiguous instructions, multi-turn user interaction, temporal and spatial constraints, and composition of 66 life-service tools.</li>
+<li><strong>Does not measure:</strong> raw coding ability, production latency, payment security, or whether the agent remains robust against adversarial users outside the simulated interaction.</li>
+<li>It does not fully separate model quality from the user simulator and the rubric evaluator; those components are part of the measured setup.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 100 cross-scenario tasks and 300 single-scenario tasks across food delivery, in-store consumption and online travel, with 66 tools.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/meituan-longcat/VitaBench</li>
+<li><strong>Evaluation setup:</strong> run the agent in the VitaBench environment with its tools and simulated user; score the solution path with the rubric-based sliding-window evaluator. Report cross-scenario and single-scenario success separately and record the evaluator version and model.</li>
+<li><strong>Version:</strong> the dataset and evaluator were updated in January 2026 with rectified data and tools and revised metrics. Treat runs before and after that update as separate score series.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>cross-scenario success rate:</strong> higher is better; task success on the 100 tasks that combine several scenario families.</li>
+<li><strong>single-scenario success rate:</strong> higher is better; task success on the 300 tasks drawn from one family.</li>
+<li><strong>rubric-based sliding-window score:</strong> higher is better; evaluator score for the trajectory over sliding windows of the interaction, designed to handle multiple valid solution paths.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The repository includes the code, tools and evaluation pipeline. Clone it and install the package in editable mode; then follow the repository's environment and data setup before running the evaluator.</p>
+<pre><code class="language-bash">git clone https://github.com/meituan-longcat/vitabench.git
+cd vitabench
+pip install -e .
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Both the apps and the user are simulated. An agent can learn to handle the simulator's phrasing and tool responses without generalising to real users.</li>
+<li>The January 2026 update changed data, tools, evaluator models and metrics. Mixing leaderboard entries from different versions produces misleading comparisons.</li>
+<li>Rubric and sliding-window evaluation can be sensitive to the judge model and window configuration. Report those settings.</li>
+<li>The tasks are public and multi-turn; newer models may have seen task text or similar user phrasings in training.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Compare cross-scenario and single-scenario scores separately. A large gap shows the agent struggles when tools and goals span multiple life-service domains.</li>
+<li>Read the evaluator version and dataset revision first. Updated-task scores are a new series.</li>
+<li>Inspect failed dialogues for missing clarifications, wrong temporal reasoning and ignored user corrections; these are more actionable than the aggregate score.</li>
+<li>Treat the score as a system-level result that includes tool implementations, user simulator and rubric judge.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use VitaBench to evaluate interactive agents that must ask questions before acting and maintain intent across turns.</li>
+<li>Report dataset version, evaluator model, window settings and both task splits; keep failed conversations for review.</li>
+<li>Pair VitaBench with tau2-bench for tool-agent policy evaluation, AppWorld for stateful app verification, and tau-bench for domain-restricted tool tasks.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./appworld.md" rel="noopener noreferrer nofollow" target="_blank">AppWorld</a> — simulated app ecosystem with programmatic state verification</li>
+<li><a href="./tau2-bench.md" rel="noopener noreferrer nofollow" target="_blank">tau2-bench</a> — multi-domain tool-agent tasks with deterministic checks</li>
+<li><a href="./tau-bench.md" rel="noopener noreferrer nofollow" target="_blank">tau-bench</a> — earlier retail and airline tool-agent benchmark</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>VitaBench belongs with the agent-evaluation set and connects to the catalog's workflow and tool-orchestration entries. Its focus on clarifying questions and shifting intent also fits tips on tool descriptions, conversation state and evaluation of multi-turn agents.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://vitabench.github.io/" rel="noopener noreferrer nofollow" target="_blank">Official site</a></li>
+<li><a href="https://vitabench.github.io/#Leaderboard" rel="noopener noreferrer nofollow" target="_blank">Leaderboard</a></li>
+<li><a href="https://github.com/meituan-longcat/vitabench" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/meituan-longcat/VitaBench" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://arxiv.org/abs/2509.26490" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2509.26490)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

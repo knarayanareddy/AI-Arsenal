@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepResearch Bench · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/deepresearch-bench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeepResearch Bench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/deepresearch-bench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DeepResearch Bench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DeepResearch Bench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/deepresearch-bench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DeepResearch Bench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>DeepResearch Bench evaluates agents that autonomously browse the web, retrieve sources and write long-form, citation-backed research reports. It contains 100 PhD-level tasks across 22 fields, split evenly between Chinese and English. The tasks were written by domain experts to resemble real research briefs rather than short questions.</p>
+<p>The benchmark separates two things a deep research agent must get right. RACE scores the quality of the generated report with reference-based adaptive criteria. FACT checks whether the citations actually support the report, using effective citation count and citation accuracy. The 2025 paper reported that the best tested system reached roughly 50–70% of human performance while using about half the time.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> report quality, depth and structure, plus citation relevance and grounding on open-ended research tasks that require web search and synthesis.</li>
+<li><strong>Does not measure:</strong> factual correctness on every claim, latency, cost, safety, or performance on short factoid queries with a single correct answer.</li>
+<li>It does not isolate the base model from the agent's search provider, browser, retrieval stack and report template; those components are part of the measured system.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 100 research tasks across 22 fields, with 50 Chinese and 50 English prompts. The repository also links the report dataset and evaluation code.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset</li>
+<li><strong>Evaluation setup:</strong> run the agent on each task and collect the final report. Score report quality with RACE and citation behaviour with FACT. Report both components, the evaluator backend and model, the language split, and whether live web scraping was used. Leaderboard submissions follow the repository's submission requirements.</li>
+<li><strong>Version:</strong> DeepResearch Bench (2025; 100 tasks). The repository documents a leaderboard migration from Gemini-2.5-Pro to GPT-5.5 evaluation, with separate leaderboards during the transition; pin the evaluator era.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>RACE report quality:</strong> higher is better; reference-based adaptive criteria score for the generated report's coverage, structure and argument.</li>
+<li><strong>FACT citation accuracy:</strong> higher is better; whether the citations in the report support the claims and meet relevance checks.</li>
+<li><strong>effective citations:</strong> higher is better, up to the point where citations are accurate; count of citations judged effective by FACT.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The evaluation code is in the repository and expects an LLM-judge backend plus a Jina API key for FACT web scraping. Clone the repository, install dependencies and configure API keys before running the evaluation pipeline.</p>
+<pre><code class="language-bash">git clone https://github.com/Ayanami0730/deep_research_bench.git
+cd deep_research_bench
+pip install -r requirements.txt
+# Set LLM_BACKEND, OPENROUTER_API_KEY or OPENAI_API_KEY, and JINA_API_KEY.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Both RACE and FACT use LLM-based judging. A new judge model or prompt version can change scores even when the agent output is identical.</li>
+<li>The leaderboard is maintained across an evaluator migration. Entries evaluated with Gemini-2.5-Pro and GPT-5.5 belong to separate eras and should not be pooled.</li>
+<li>Web answers and citations are time-varying. A report generated six months apart may cite different sources, and search failures can look like research failures.</li>
+<li>The task set is public and has only 100 prompts; task-specific overfitting and training-data contamination are possible.</li>
+<li>Report length and citation count can influence judge behaviour. Compare outputs under the same report-length limits and citation requirements.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Read RACE and FACT together. A well-written report with weak citations is less useful than a slightly plainer report whose claims are grounded.</li>
+<li>Check the evaluator model and era before comparing leaderboard positions. Treat the two migration columns as separate tables.</li>
+<li>Split Chinese and English tasks and review field-level results, where individual tasks dominate.</li>
+<li>Treat the score as an evaluation of the whole deep-research system, including search and scraping providers, not just the base model.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use DeepResearch Bench when the deliverable is a long, cited report and you care about both synthesis quality and citation grounding.</li>
+<li>Report RACE, FACT, effective citations, evaluator model, search stack and language split; keep reports for manual spot checks.</li>
+<li>Pair it with Mind2Web 2 for task-level agentic search evaluation and BrowseComp for short verifiable answers.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./mind2web-2.md" rel="noopener noreferrer nofollow" target="_blank">Mind2Web 2</a> — long-horizon agentic search tasks with Agent-as-a-Judge evaluation</li>
+<li><a href="./browsecomp.md" rel="noopener noreferrer nofollow" target="_blank">BrowseComp</a> — short, hard-to-find web answers with verifiable ground truth</li>
+<li><a href="./assistantbench.md" rel="noopener noreferrer nofollow" target="_blank">AssistantBench</a> — realistic open-web assistant tasks with answer accuracy</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>DeepResearch Bench sits with the agentic-search and deep-research evaluations. It connects to the catalog's web-search APIs, browser tools and RAG entries, and to evaluation tips on LLM-judge calibration and citation verification.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://deepresearch-bench.github.io/" rel="noopener noreferrer nofollow" target="_blank">Official site</a></li>
+<li><a href="https://huggingface.co/spaces/muset-ai/DeepResearch-Bench-Leaderboard" rel="noopener noreferrer nofollow" target="_blank">Leaderboard (Hugging Face Space)</a></li>
+<li><a href="https://huggingface.co/datasets/muset-ai/DeepResearch-Bench-Dataset" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://github.com/Ayanami0730/deep_research_bench" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://arxiv.org/abs/2506.11763" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2506.11763)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

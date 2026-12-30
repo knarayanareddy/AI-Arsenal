@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShellMate · AI Arsenal</title>
+    <meta name="description" content="Desktop SSH and infrastructure workspace with optional AI-assisted diagnostics, host management and team access" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/shellmate/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ShellMate · AI Arsenal">
+    <meta property="og:description" content="Desktop SSH and infrastructure workspace with optional AI-assisted diagnostics, host management and team access">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/shellmate/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ShellMate · AI Arsenal">
+    <meta name="twitter:description" content="Desktop SSH and infrastructure workspace with optional AI-assisted diagnostics, host management and team access">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ShellMate · AI Arsenal","description":"Desktop SSH and infrastructure workspace with optional AI-assisted diagnostics, host management and team access","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/shellmate/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ShellMate</h1><p class="ssg-lede">Desktop SSH and infrastructure workspace with optional AI-assisted diagnostics, host management and team access</p><div class="ssg-body"><h2>Overview</h2>
+<p>ShellMate is a desktop workspace for SSH and infrastructure work, available for Windows, macOS and Linux. It combines saved hosts and credentials, team permissions, terminal sessions with splits, SFTP, service tools for Docker, systemd, Nginx, MySQL, Redis and logs, security auditing, and an optional AI assistant that runs permitted read-only diagnostics and proposes changes that a human must approve. The product grew out of a 2024 Mac terminal assistant into the current v3.x "infrastructure workspace for SSH and AWS" at shellmate.net. Pricing is a free individual plan, Team at $19/month, Business at $59/month and custom Enterprise, with AI troubleshooting sold as a separate add-on subscription.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Operations teams often juggle an SSH client, a credential vault, a terminal and a browser-based AI chat when investigating an incident. ShellMate pulls host access, service inspection and audited AI diagnostics into one desktop app, with explicit approvals before an AI-proposed change runs. It is a closed-source commercial tool, so the entry helps teams compare it with a plain terminal or a larger PAM/platform product before buying, especially because AI credits are gated behind a separate add-on.</p>
+<h2>Key Features</h2>
+<ul>
+<li>SSH, AWS SSM and ECS Exec connections with saved credentials, keys and enrolled-host certificates</li>
+<li>Shared team hosts, key vault, RBAC and approval workflows on paid plans</li>
+<li>Built-in tools for SFTP, Docker, systemd, Nginx, MySQL, Redis, logs and Linux runbooks</li>
+<li>Optional AI assistant and agentic triage that run permitted read-only checks and require explicit approval for proposed changes</li>
+<li>Security Radar that compares installed packages against public advisories; session and sudo audit trail</li>
+<li>Desktop app for Windows, macOS and Linux</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>ShellMate is a desktop client that opens SSH or cloud sessions to remote hosts and exposes local GUI explorers for common services and databases. Team features move shared hosts, credentials and permissions into a managed workspace with a key vault and audit log. The AI troubleshooting add-on sends selected session context to a hosted model, but access is gated by AI credits tied to the add-on subscription; the desktop's connection and service tools work without it. Because the product is closed source, the client internals are not inspectable.</p>
+<h2>Getting Started</h2>
+<p>Download the desktop app from shellmate.net, create a workspace, and add hosts. The free plan covers personal hosts and core terminal tools; team collaboration and the AI add-on require paid plans.</p>
+<pre><code class="language-text">https://shellmate.net/
+https://shellmate.net/pricing
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Incident triage</strong>: open an SSH session, inspect Docker/systemd/logs and use the optional AI diagnostics with human-approved fixes.</li>
+<li><strong>Small-team operations</strong>: share hosts and credentials with RBAC and audit logs without standing up a full privileged-access-management platform.</li>
+<li><strong>Day-to-day server work</strong>: edit files over SFTP, run service commands and keep session notes in one workspace.</li>
+<li><strong>Security review</strong>: use Security Radar to compare installed packages against advisories and review failed logins and sudo escalations.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Combines terminal, SFTP, service tooling and shared credentials into one desktop app, cutting context switches during incidents.</li>
+<li>Approval-gated AI diagnostics is a safer default than autonomous shell agents.</li>
+<li>Clear tiered pricing with a usable free individual plan and modest team tiers.</li>
+<li>Security Radar and audit trails add operational value beyond a plain SSH client.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Closed-source commercial desktop app; there is no self-hosted or open-source edition.</li>
+<li>AI troubleshooting is a separate paid add-on with credit enforcement, so the headline AI capability is not in the free plan.</li>
+<li>The product is early in its AI features and has a relatively small vendor footprint; confirm support and data-handling terms before sending sensitive infrastructure context.</li>
+<li>No documented public API for scripting the workspace.</li>
+<li>The shellmate.ai domain is not the vendor; use shellmate.net.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Human-in-the-loop ops</em>: connect hosts, investigate manually or with the AI add-on, and approve proposed changes before execution.</li>
+<li><em>Team access</em>: use shared hosts and the key vault with RBAC on Team/Business plans; keep break-glass credentials in your own vault.</li>
+<li><em>Alternatives</em>: a plain terminal plus a separate secrets manager covers the core workflow cheaply; Warp and Fig cover terminal AI assistance without the SSH workspace. Choose ShellMate when host management and shared team access are the main need.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://shellmate.net/" rel="noopener noreferrer nofollow" target="_blank">ShellMate</a></li>
+<li><a href="https://shellmate.net/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://shellmate.net/changelog" rel="noopener noreferrer nofollow" target="_blank">Changelog</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Originated as a Mac terminal AI assistant that launched on Product Hunt in 2024 and was featured in Techpresso in 2026; the product now ships as ShellMate v3.x, an SSH and infrastructure workspace, with paid Team/Business plans and an AI add-on.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-27 by @maintainer; verified via shellmate.net, its pricing and changelog pages.</em></p>
+</div></article></div>
+  </body>
+</html>

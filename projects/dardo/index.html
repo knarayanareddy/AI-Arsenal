@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dardo · AI Arsenal</title>
+    <meta name="description" content="Rust voice-control agent for macOS that drives apps through Claude Code or ChatGPT plans while keeping speech on the device" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/dardo/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Dardo · AI Arsenal">
+    <meta property="og:description" content="Rust voice-control agent for macOS that drives apps through Claude Code or ChatGPT plans while keeping speech on the device">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/dardo/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Dardo · AI Arsenal">
+    <meta name="twitter:description" content="Rust voice-control agent for macOS that drives apps through Claude Code or ChatGPT plans while keeping speech on the device">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Dardo · AI Arsenal","description":"Rust voice-control agent for macOS that drives apps through Claude Code or ChatGPT plans while keeping speech on the device","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/dardo/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Dardo</h1><p class="ssg-lede">Rust voice-control agent for macOS that drives apps through Claude Code or ChatGPT plans while keeping speech on the device</p><div class="ssg-body"><h2>Overview</h2>
+<p>Dardo is a voice-first computer-use agent for macOS written in Rust. It listens for spoken requests, looks at the screen, and controls the mouse and keyboard through the user's existing Claude Code or ChatGPT plan, or another configured model. Speech recognition runs locally, and the app adds a safety layer that announces unmentioned actions, pauses for payments or group messages, and stops when the user touches the keyboard or mouse.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Dardo is a focused alternative to hosted computer-use assistants that meter listening time or require a separate subscription. It reuses the model access a developer already has, keeps the audio pipeline on the Mac and makes the confirmation policy legible in the interface. It also shows how a small Rust desktop agent can combine local speech, screen understanding and explicit safety gates without becoming a full personal-agent platform. The repository was created on 2026-12-22, earned 97 Hacker News points the same day and released v0.5.3 on 2026-12-27.</p>
+<h2>Architecture</h2>
+<p>Dardo is a native Rust application for Apple silicon Macs. The README describes a local speech model of about 481 MB, with voice audio staying on the device; the transcript and screenshots of the active screen go to the configured model through the user's Claude Code login or another provider. In password, card and verification fields, the app blacks out the region before capture and does not read it. Execution runs through a safety policy: actions the user did not mention are announced with a three-second cancel window, payments wait for an explicit yes, messages to three or more people are confirmed unless each recipient was named, and moving the mouse or keyboard stops the run unless it works behind windows. Switches let the user separately allow sending messages, paying or typing passwords, and the app reports at the end whether the screen shows the action succeeded. It also has a menu-bar panel with recent requests, token usage and a mute switch, and can be stopped by pressing Esc twice in under 50 milliseconds according to the README.</p>
+<h2>Ecosystem Position</h2>
+<p>Dardo sits in the same computer-use cluster as <a href="./freefall.md" rel="noopener noreferrer nofollow" target="_blank">Freefall</a>, <a href="./skyfall.md" rel="noopener noreferrer nofollow" target="_blank">Skyfall</a> and <a href="./open-codex-computer-use.md" rel="noopener noreferrer nofollow" target="_blank">Open Codex Computer Use</a>, and its README compares it with OpenAI Skydive, Freefall, Opensky, DeskDive and Glide. Freefall is a broader voice-and-screen agent with more model choices and an MIT licence; Dardo's distinction is its Rust implementation, reuse of an existing Claude or ChatGPT plan and local audio path. Skyfall pushes everything, including planning, onto the Mac, while Dardo keeps only speech local and uses a hosted or user-supplied reasoning model. That makes Dardo a lighter, Mac-only option rather than a general cross-platform computer-use framework.</p>
+<h2>Getting Started</h2>
+<p>On Apple silicon with macOS 14 or later, download the release zip, drag Dardo to Applications and grant microphone, accessibility and screen-recording permissions:</p>
+<pre><code class="language-text">1. Download Dardo-for-Mac.zip from the latest GitHub release and drag it to Applications.
+2. Click Allow for microphone, accessibility and screen access when macOS asks.
+3. Wait for the 481 MB speech model, then say "open Notes".
+4. Press Esc twice to stop any action.
+</code></pre>
+<p>If something is missing, run:</p>
+<pre><code class="language-bash">/Applications/Dardo.app/Contents/MacOS/Dardo doctor
+</code></pre>
+<p>Windows and Linux previews start from a terminal and are documented in <code>docs/preview.md</code>; the README says they are typing-first rather than voice-first.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Hands-free Mac control on an existing plan</strong>: open apps, draft messages and move between windows while the per-request model usage counts against a Claude or ChatGPT subscription rather than separate speech credits.</li>
+<li><strong>Voice work with local audio</strong>: keep speech recognition on the Mac while sending only the transcript and needed screen images to the chosen reasoning model.</li>
+<li><strong>Reviewed spending and messaging</strong>: let the agent prepare a payment or a group message, then hold the final step until the user explicitly confirms.</li>
+<li><strong>Compare computer-use safety rules</strong>: study the app's announcements, three-second cancellation, blocked fields and per-action switches as a practical policy design for desktop agents.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Uses the model plan a developer already has instead of adding a separate computer-use subscription.</li>
+<li>Keeps speech recognition local and blacks out password, card and code fields before screenshots leave the Mac.</li>
+<li>Has explicit safeguards for payments, group messages and unmentioned actions, plus an immediate Esc stop and mouse/keyboard takeover.</li>
+<li>Is a compact Rust application with a diagnostics command and a detailed public reference for privacy and safety behaviour.</li>
+<li>Documents its own limitations and benchmark comparisons instead of hiding them behind a landing page.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Dardo is a small, young Mac-first project: the repository had 214 stars at review time, and the README reports that its own test got 27 of 30 spoken tasks right and that it makes mistakes with the user's mouse. The full experience needs a paid Claude plan, and usage counts toward that plan's limits; the README also says the app is voice-only on macOS, with typed input on the Windows and Linux previews instead. Its benchmark comparisons with Skydive, Freefall, Opensky, DeskDive and Glide are author-run and were not independently reproduced. Screen content can prompt-inject a computer-use agent, and Dardo warns users not to leave it alone with anything they would not want done; its safety switches reduce risk but do not make the agent a sandbox. I verified the repository, README and release metadata without installing or running the app.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Dardo is a Mac-focused peer of <a href="./freefall.md" rel="noopener noreferrer nofollow" target="_blank">Freefall</a>, <a href="./skyfall.md" rel="noopener noreferrer nofollow" target="_blank">Skyfall</a> and <a href="./open-codex-computer-use.md" rel="noopener noreferrer nofollow" target="_blank">Open Codex Computer Use</a> in the computer-use group. Skyfall is the on-device planning option, Freefall is the broader voice-agent alternative, and Dardo is the option that leans on an existing Claude or ChatGPT plan with local speech. Teams evaluating desktop control should compare Dardo's explicit confirmation model with browser-focused agents such as <a href="./agent-browser.md" rel="noopener noreferrer nofollow" target="_blank">Agent Browser</a>, since browser automation can use DOM-level controls while Dardo works through the native desktop.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/manurueda/dardo" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://heydardo.com" rel="noopener noreferrer nofollow" target="_blank">Dardo website</a></li>
+<li><a href="https://github.com/manurueda/dardo/blob/main/docs/REFERENCE.md" rel="noopener noreferrer nofollow" target="_blank">Reference documentation</a></li>
+<li><a href="https://github.com/manurueda/dardo/blob/main/SECURITY.md" rel="noopener noreferrer nofollow" target="_blank">Security policy</a></li>
+<li><a href="https://github.com/manurueda/dardo/releases" rel="noopener noreferrer nofollow" target="_blank">Releases</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

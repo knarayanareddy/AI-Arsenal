@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pretrain-index · AI Arsenal</title>
+    <meta name="description" content="Markdown-first knowledge base and typed lite-graph of foundation-model pre-training techniques with CLI, REST API and MCP" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/pretrain-index/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="pretrain-index · AI Arsenal">
+    <meta property="og:description" content="Markdown-first knowledge base and typed lite-graph of foundation-model pre-training techniques with CLI, REST API and MCP">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/pretrain-index/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="pretrain-index · AI Arsenal">
+    <meta name="twitter:description" content="Markdown-first knowledge base and typed lite-graph of foundation-model pre-training techniques with CLI, REST API and MCP">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"pretrain-index · AI Arsenal","description":"Markdown-first knowledge base and typed lite-graph of foundation-model pre-training techniques with CLI, REST API and MCP","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/pretrain-index/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>pretrain-index</h1><p class="ssg-lede">Markdown-first knowledge base and typed lite-graph of foundation-model pre-training techniques with CLI, REST API and MCP</p><div class="ssg-body"><h2>Overview</h2>
+<p>pretrain-index is a Markdown-first knowledge base and typed lite-graph of foundation-model pre-training techniques, published by Sudhendra Kambhamettu on 2026-12-19 and updated through v0.7.1 on 2026-12-23. It organises technique specs, composed training recipes, frontier-lab hardware dossiers, symptom-driven playbooks and open problems across eight pillars, nine modalities and scale regimes from sub-500M-parameter speedruns to frontier runs. The repository also ships a CLI, a SQLite FTS5 and edge-compiled search layer, a REST API with Scalar documentation, and MCP servers over stdio and Streamable HTTP.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Pre-training knowledge is scattered across papers, technical reports, training logs and practitioner notes, with evidence often mixed together. pretrain-index separates controlled ablations from production adoption, lore and hypotheses, and links techniques through typed edges such as <code>requires</code>, <code>conflicts_with</code> and <code>evolved_from</code>. For agents, the same corpus is queryable as Markdown, JSON, REST or MCP. That makes it a useful reference layer for experiment planning and a concrete example of schema-enforced provenance in a knowledge base. It is a dataset and query product, not a training tool.</p>
+<h2>Architecture</h2>
+<p>The corpus lives as Markdown files with YAML frontmatter under <code>techniques/</code>, <code>recipes/</code>, <code>labs/</code>, <code>playbooks/</code> and <code>open-problems/</code>. TypeScript scripts validate the schema and graph invariants, compile the corpus into a SQLite FTS5 index and an in-memory Workers bundle, and expose a Hono REST API, Scalar OpenAPI docs, a CLI and an MCP server. The lite-graph is stored as four optional YAML edge lists and compiled into a SQLite edge table and <code>graph.json</code> for conflict checks and lineage traces. The MCP surface exposes 15 read-only tools and three resources, including <code>search_techniques</code>, <code>recommend_for_setup</code>, <code>check_stack</code>, <code>trace_lineage</code>, <code>diagnose_symptom</code> and <code>diff_recipes</code>. The site deploys as a roughly 506 KB gzipped Cloudflare edge bundle with static JSON export paths.</p>
+<h2>Ecosystem Position</h2>
+<p>pretrain-index overlaps with <a href="./huggingface-datasets.md" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Datasets</a> as a distribution channel and with curated paper or technique lists as a reference, but it is neither a general dataset hub nor a generic RAG engine. Compared with a static awesome-list or PDF collection, it adds typed cross-technique edges, evidence tiers, a schema validator, API endpoints and MCP tools. Compared with a full experiment tracker or training framework, it does not run training jobs or store your own runs. It sits beside specialised retrieval projects such as <a href="./gno.md" rel="noopener noreferrer nofollow" target="_blank">GNO</a> or <a href="./graphrag.md" rel="noopener noreferrer nofollow" target="_blank">GraphRAG</a>, which could index the Markdown corpus while pretrain-index supplies the curated schema and relationship graph.</p>
+<h2>Getting Started</h2>
+<p>The project is a Node.js and TypeScript repository; consumers can query the hosted workbench, API or MCP endpoint without installing anything. For a local checkout, the README documents <code>npm</code> commands for the CLI, build and MCP server:</p>
+<pre><code class="language-bash">npm install
+npm run cli -- search "grouped query attention"
+npm run cli -- check-stack muon-optimizer --with qk-norm
+npm run cli -- labs --accelerator TPU
+</code></pre>
+<p>The project exposes a remote Streamable HTTP MCP endpoint documented on its site, and the static index is at <code>/api/v1/index.jsonl</code>. Local MCP clients can run <code>npm --prefix /path/to/pretrain-index run --silent mcp</code>. Start with <code>get_manifest</code> to see valid filter IDs, then call <code>search_techniques</code> with <code>compact: true</code> before fetching a full technique.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Experiment planning</strong>: filter techniques by model scale, modality, hardware backend and optimization axis, then check conflicts and prerequisites before combining changes.</li>
+<li><strong>Agent-assisted diagnosis</strong>: let an MCP agent map a symptom such as a loss spike or routing collapse to a playbook and retrieve the relevant technique specs with cited observations.</li>
+<li><strong>Lab and recipe research</strong>: compare accelerator fleets, interconnects and composed training recipes across model generations without reading dozens of separate reports.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Every observation is tied to a source URL and locator, with explicit T1–T5 evidence tiers instead of blending all claims together.</li>
+<li>The typed lite-graph supports conflict, dependency and lineage queries without operating a graph database.</li>
+<li>One corpus serves Markdown readers, a CLI, REST/Scalar docs, JSONL exports, a web workbench and two MCP transports.</li>
+<li>The project is active with v0.1.0 on 2026-12-19 and v0.7.1 on 2026-12-23, and the content and code have clear CC0/MIT licensing.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The README says the initial corpus was authored as clean-room synthesis using AI-assisted literature research, so errors, stale verdicts or misattributed metrics are possible and depend on ongoing citation audits. Counts change between releases: the review-time README lists 360 technique specs, 1,480 edges, 25 lab folders and 1,121 sources, while earlier releases and third-party reviews reported different numbers. The evidence tiers are editorial classifications, not independent replications, and no independent quality audit was identified. The project was created on 2026-12-19 and is largely maintained by one author; one third-party review reported that the remote MCP endpoint timed out during its test, though the HTTP API worked. This entry did not run the CLI, API or MCP server.</p>
+<h2>Relation to the Arsenal</h2>
+<p>pretrain-index sits in the data-and-retrieval phase beside <a href="./huggingface-datasets.md" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Datasets</a>, and it complements research and training entries rather than replacing a training framework. For teams building agent retrieval over technical knowledge, compare its schema-validated Markdown and lite-graph approach with <a href="./gno.md" rel="noopener noreferrer nofollow" target="_blank">GNO</a> for local file indexing or <a href="./graphrag.md" rel="noopener noreferrer nofollow" target="_blank">GraphRAG</a> for large document graphs. Its MCP interface also makes it a source an agent can consult before choosing a pre-training experiment.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Sudhendra/pretrain-index" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://pretrainindex.org/" rel="noopener noreferrer nofollow" target="_blank">Live workbench</a></li>
+<li><a href="https://pretrainindex.org/docs/" rel="noopener noreferrer nofollow" target="_blank">REST API and Scalar docs</a></li>
+<li><a href="https://huggingface.co/datasets/Sudhendra/pretrain-index" rel="noopener noreferrer nofollow" target="_blank">Hugging Face dataset</a></li>
+<li><a href="https://github.com/Sudhendra/pretrain-index/releases/tag/v0.7.1" rel="noopener noreferrer nofollow" target="_blank">Release v0.7.1</a></li>
+<li><a href="https://github.com/Sudhendra/pretrain-index/blob/main/LICENSING.md" rel="noopener noreferrer nofollow" target="_blank">Licensing notes</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.25500092" rel="noopener noreferrer nofollow" target="_blank">Zenodo record</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

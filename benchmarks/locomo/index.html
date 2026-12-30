@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoCoMo · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/locomo/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LoCoMo · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/locomo/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LoCoMo · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LoCoMo · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/locomo/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LoCoMo</h1><div class="ssg-body"><h2>Overview</h2>
+<p>LoCoMo is a long-term conversational memory benchmark published at ACL 2024. It provides 10 very long two-speaker conversations that span many sessions and hundreds of turns. Each conversation is annotated for question answering, event summarization, and multimodal dialogue generation.</p>
+<p>The QA annotations are the primary released evaluation target. Questions are grouped into single-hop, multi-hop, temporal, open-domain, and adversarial categories. The repository includes full-context evaluation scripts and retrieval-augmented scripts that use dialogue sessions, generated observations, or generated session summaries as the memory store.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures: whether a chat assistant or memory system can retrieve and use information from very long conversational histories, including temporal references and multi-session reasoning; whether it refuses unanswerable questions.</p>
+<p>Does not measure: real user conversations, multimodal understanding over original images, or production memory latency. It also does not measure event summarization or image-grounded dialogue generation with an official released scorer.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 10 multi-session conversations with QA annotations and category labels; earlier preprint released 50 conversations, and the current release samples the 10 longest.</li>
+<li><strong>Dataset URL:</strong> https://github.com/snap-research/locomo/blob/main/data/locomo10.json</li>
+<li><strong>Evaluation setup:</strong> provide the conversation history or retrieved memory to the model and ask each QA item. Use the official scripts for full-context or RAG evaluation; score short answers with the category-specific F1 and adversarial rules. Report the context mode and per-category results.</li>
+<li><strong>Version:</strong> ACL 2024 <code>locomo10</code> release. The original arXiv version used a larger set.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>QA F1:</strong> higher is better; token-level F1 between the predicted answer and the gold answer, with category-specific handling.</li>
+<li><strong>per-category score:</strong> higher is better; scores for multi-hop, temporal, open-domain, single-hop, and adversarial questions.</li>
+<li><strong>retrieval recall:</strong> higher is better; whether the evidence turns or sessions needed to answer were retrieved from the memory store.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The official repository includes scripts for API and Hugging Face models and for retrieval-augmented evaluation. Set API keys and paths in <code>scripts/env.sh</code> before running.</p>
+<pre><code class="language-bash">git clone https://github.com/snap-research/locomo
+cd locomo
+# Set API keys and output directories in scripts/env.sh.
+bash scripts/evaluate_gpts.sh
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li><strong>Ten conversations only:</strong> the evaluation set is small and has no official train/dev/test split. Treat rankings based on small gaps as unstable.</li>
+<li><strong>Synthetic conversations:</strong> dialogues were generated with an LLM pipeline and edited by humans. A system that works well on LoCoMo may still fail on messy real chat logs.</li>
+<li><strong>Missing images:</strong> the release omits images and keeps captions, queries, and URLs. The multimodal dialogue task cannot be fully reproduced.</li>
+<li><strong>Incomplete task coverage:</strong> QA has released code and scoring; event summarization and multimodal dialog generation are still marked "coming soon." Do not claim scores for those tasks without a stated custom scorer.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Report overall QA F1, the five category scores, and the context mode (full context, observation RAG, or summary RAG).</li>
+<li>Check adversarial questions separately; a model that always answers will lose points there.</li>
+<li>Report retrieval recall when using RAG, so memory failures can be separated from reader failures.</li>
+<li>Use confidence intervals or per-conversation breakdowns; do not over-interpret a one-point difference.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use LoCoMo to evaluate memory architectures and long-term RAG on multi-session conversations.</li>
+<li>Report QA F1, category scores, context mode, and retrieval recall together.</li>
+<li>Treat it as one signal and add a private set of real conversations before shipping a memory feature.</li>
+<li>Pair with <a href="./longmemeval.md" rel="noopener noreferrer nofollow" target="_blank">LongMemEval</a> for more question types and <a href="./longbench-v2.md" rel="noopener noreferrer nofollow" target="_blank">LongBench-v2</a> for long-context reasoning.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./longmemeval.md" rel="noopener noreferrer nofollow" target="_blank">LongMemEval</a> — long-term interactive memory benchmark with 500 questions</li>
+<li><a href="./longbench-v2.md" rel="noopener noreferrer nofollow" target="_blank">LongBench-v2</a> — long-context reasoning benchmark</li>
+<li><a href="./multihop-rag.md" rel="noopener noreferrer nofollow" target="_blank">MultiHop-RAG</a> — multi-hop retrieval over a news corpus</li>
+<li><a href="./ragtruth.md" rel="noopener noreferrer nofollow" target="_blank">RAGTruth</a> — hallucination annotations for RAG outputs</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>LoCoMo is the long-term conversational memory benchmark in the retrieval set. It connects memory projects, RAG architectures, and agent state management. Use it to test whether a memory system retrieves the right past turn or summary, then validate the winning design on real conversation logs.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://snap-research.github.io/locomo/" rel="noopener noreferrer nofollow" target="_blank">LoCoMo project page</a></li>
+<li><a href="https://github.com/snap-research/locomo" rel="noopener noreferrer nofollow" target="_blank">LoCoMo GitHub repository</a></li>
+<li><a href="https://github.com/snap-research/locomo/blob/main/data/locomo10.json" rel="noopener noreferrer nofollow" target="_blank">LoCoMo dataset (locomo10.json)</a></li>
+<li><a href="https://aclanthology.org/2024.acl-long.747/" rel="noopener noreferrer nofollow" target="_blank">LoCoMo paper (ACL 2024)</a></li>
+<li><a href="https://arxiv.org/abs/2402.17753" rel="noopener noreferrer nofollow" target="_blank">LoCoMo paper (arXiv:2402.17753)</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

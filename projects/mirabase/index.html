@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mirabase · AI Arsenal</title>
+    <meta name="description" content="Open-source context system that compiles versioned files, searchable knowledge and agent memory into cited, token-budgeted context packs" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/mirabase/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Mirabase · AI Arsenal">
+    <meta property="og:description" content="Open-source context system that compiles versioned files, searchable knowledge and agent memory into cited, token-budgeted context packs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/mirabase/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Mirabase · AI Arsenal">
+    <meta name="twitter:description" content="Open-source context system that compiles versioned files, searchable knowledge and agent memory into cited, token-budgeted context packs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mirabase · AI Arsenal","description":"Open-source context system that compiles versioned files, searchable knowledge and agent memory into cited, token-budgeted context packs","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/mirabase/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Mirabase</h1><p class="ssg-lede">Open-source context system that compiles versioned files, searchable knowledge and agent memory into cited, token-budgeted context packs</p><div class="ssg-body"><h2>Overview</h2>
+<p>Mirabase is an open-source context system for AI agents built around one idea: files in, context out. It keeps a versioned file system, a searchable knowledge base and long-term memory on the same data, then uses a Context Compiler to return one cited context pack per task within a token budget. Claude Code, Codex and other MCP clients read and write the same Space.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Agents usually see a project through three disconnected stores: files on disk, a vector index and a memory service. When a file changes, the other two can go stale without anyone noticing. Mirabase ties all three layers to one versioned source and returns a single cited pack. That is a useful design pattern for agent context engineering, and it is concrete enough to compare against file-native memory and RAG platforms in the catalog.</p>
+<h2>Architecture</h2>
+<p>A Space builds three connected layers from the same source data: versioned files, indexed knowledge and long-term memory. The Context Compiler reads across all three and returns one context pack per task with citations and a token budget. When a file changes, the next agent can inspect the diff and current version, then call <code>POST /v2/retrieval/context</code> for cited passages. With a language model connected, Mirabase extracts memories in the background, links each memory to a source version and sentence, and updates it when the file changes.</p>
+<p>The engine is written primarily in TypeScript and published under Apache-2.0. It exposes an HTTP API and MCP integration, and it can be self-hosted or used through Mirabase Cloud, which the README says runs the same engine and API at mirabase.io. The documentation distinguishes the open-source engine from the hosted service, and includes editions, comparison and FAQ pages. This matters for deployment: the API boundary is shared, but the cloud path moves operation and data residency to the hosted service.</p>
+<h2>Ecosystem Position</h2>
+<p>Mirabase competes with file-native memory systems and context layers such as OpenViking and MemOS. Compared with OpenViking, which exposes a virtual filesystem plus vector index and summaries, Mirabase combines a versioned real-file layer with a single compiler output and background memory extraction. Compared with MemOS, which focuses on a self-evolving memory OS, Mirabase centers on task context assembly across files, knowledge and memory. Compared with a plain RAG platform such as RAGFlow, it is smaller and agent-context-oriented rather than document-chat-oriented. It is not an agent runtime or a general vector database.</p>
+<h2>Getting Started</h2>
+<p>The developer docs at mirabase.io/developers cover self-hosting and the API, while the README explains the Space model and the context endpoint. Start a local instance, create a Space from a small folder, connect one MCP client and request a context pack for a task. Only connect a language model for background memory extraction after verifying what data the instance is allowed to send.</p>
+<pre><code class="language-bash"># Self-host per the developer docs, then connect an MCP client such as Claude Code or Codex.
+# Context request endpoint:
+# POST /v2/retrieval/context
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Shared code and project context</strong>: give several agents one versioned Space so a changed file is visible to the next agent immediately.</li>
+<li><strong>Token-budgeted handoff</strong>: return a cited pack for the current task instead of loading whole files and separate memory search results into the prompt.</li>
+<li><strong>Reviewed memory growth</strong>: let background extraction propose memories linked to source sentences, then inspect and edit the underlying files.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Single data model for files, knowledge and memory reduces drift between separate stores.</li>
+<li>Context Compiler returns a cited, token-budgeted pack, which fits agent handoffs and task scopes.</li>
+<li>Self-hosted engine and hosted service share the same API, lowering migration work.</li>
+<li>Versioned files and sentence-level memory links make sources inspectable.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Very new and small: 1,665 stars and active development since late 2026, with no independent production evidence found.</li>
+<li>Background memory extraction requires an LLM connection, which adds cost, latency and data-flow considerations.</li>
+<li>The token-budgeted pack can omit context; teams must tune budgets and inspect citations for critical tasks.</li>
+<li>Running a self-hosted server with storage, embeddings and MCP connections is more work than a static file index.</li>
+<li>The hosted cloud option is a separate service; verify pricing, retention and data location before using it for sensitive files.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Mirabase belongs in data-and-retrieval near OpenViking and MemOS. It complements agent systems that need shared context across Claude Code, Codex or other MCP clients. Use it as a reference for cited context compilation and version-aware memory; pair it with observability entries when tracking what context an agent actually received.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://mirabase.io/developers" rel="noopener noreferrer nofollow" target="_blank">Developer documentation</a></li>
+<li><a href="https://mirabase.io/what-is-mirabase" rel="noopener noreferrer nofollow" target="_blank">What is Mirabase</a></li>
+<li><a href="https://github.com/mirabase/mirabase" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

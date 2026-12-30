@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentArk: Distilling Multi-Agent Intelligence into a Single LLM Agent · AI Arsenal</title>
+    <meta name="description" content="AgentArk distills multi-agent debate dynamics into a single LLM using three hierarchical strategies, shifting compute from inference to training so one model can keep some multi-agent reasoning and se" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/luo-2026-agentark/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AgentArk: Distilling Multi-Agent Intelligence into a Single LLM Agent · AI Arsenal">
+    <meta property="og:description" content="AgentArk distills multi-agent debate dynamics into a single LLM using three hierarchical strategies, shifting compute from inference to training so one model can keep some multi-agent reasoning and se">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/luo-2026-agentark/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AgentArk: Distilling Multi-Agent Intelligence into a Single LLM Agent · AI Arsenal">
+    <meta name="twitter:description" content="AgentArk distills multi-agent debate dynamics into a single LLM using three hierarchical strategies, shifting compute from inference to training so one model can keep some multi-agent reasoning and se">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AgentArk: Distilling Multi-Agent Intelligence into a Single LLM Agent · AI Arsenal","description":"AgentArk distills multi-agent debate dynamics into a single LLM using three hierarchical strategies, shifting compute from inference to training so one model can keep some multi-agent reasoning and se","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/luo-2026-agentark/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AgentArk: Distilling Multi-Agent Intelligence into a Single LLM Agent</h1><p class="ssg-lede">AgentArk distills multi-agent debate dynamics into a single LLM using three hierarchical strategies, shifting compute from inference to training so one model can keep some multi-agent reasoning and se</p><div class="ssg-body"><h2>Overview</h2>
+<p>AgentArk asks whether the reasoning benefits of a multi-agent debate system can be moved into the weights of one model. Multi-agent systems improve reasoning through iterative debate, but they are expensive at inference and can propagate errors between agents. The paper distills multi-agent dynamics into a single LLM through three hierarchical strategies, aiming to keep the reasoning and self-correction behavior of multiple agents while paying for one agent at test time. The work was accepted at NeurIPS 2026 according to the arXiv comment.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It offers a different answer to multi-agent cost than routing, truncation, or shared memory: train the capability into a single model instead of running several at inference.</li>
+<li>It compares three concrete distillation levels, from reasoning-enhanced fine-tuning to process-aware distillation, giving engineers a menu rather than one opaque recipe.</li>
+<li>It connects test-time multi-agent debate with post-training and distillation, a bridge that matters when deploying reasoning agents under cost or latency limits.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes a framework for converting explicit multi-agent interaction into implicit single-model capability. The authors study three hierarchical distillation strategies: reasoning-enhanced fine-tuning, trajectory-based augmentation, and process-aware distillation. Each strategy uses a different slice of the multi-agent traces, moving from final reasoning behavior to richer trajectory and process signals. By shifting computation from inference to training, the distilled model is meant to retain the reasoning and self-correction benefits of debate while avoiding the per-query cost and error propagation of running multiple agents. The authors also report robustness and generalization checks across tasks rather than only a single benchmark.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The 2026 paper reports that distilled models preserve the reasoning and self-correction performance of multiple agents while keeping the efficiency of a single agent, according to the abstract.</li>
+<li>The authors report enhanced robustness and generalization across diverse reasoning tasks, and compare the three hierarchical distillation strategies across models, tasks, scaling settings, and scenarios.</li>
+<li>The abstract does not report numeric scores, benchmark names, or training cost, so the size of the gain and the amount of multi-agent data needed are not available from the arXiv record alone.</li>
+</ul>
+<h2>Methodology</h2>
+<p>AgentArk starts from a multi-agent reasoning process, such as iterative debate, that produces reasoning traces. It then applies one of three distillation strategies. Reasoning-enhanced fine-tuning trains a single model on multi-agent reasoning outputs; trajectory-based augmentation uses multi-agent trajectories as additional training data; process-aware distillation uses richer signals from the interaction process rather than only final answers. The authors evaluate these strategies across different models, tasks, scaling settings, and scenarios, and test whether distilled models retain self-correction and generalize. The official repository is linked from the paper and was reachable on 2026-12-26; the full paper is needed for implementation details such as teacher configuration, loss terms, and data volume.</p>
+<h2>Practical Applicability</h2>
+<p>If you use multi-agent debate for reasoning quality but cannot pay for several model calls per query in production, AgentArk suggests distilling the debate traces into a single model. Collect multi-agent trajectories on your task distribution, compare reasoning-only fine-tuning against trajectory or process-aware variants on held-out tasks, and measure whether self-correction survives on cases where the single model is initially wrong. Keep a multi-agent baseline for high-stakes queries that exceed the distilled model's capability; distillation compresses a known interaction pattern and may not generalize to new task types.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract gives no benchmark names, model sizes, or absolute scores, so the claim of preserving multi-agent performance cannot be sized or checked from the record alone. Distilling multi-agent dynamics can bake in the teacher agents' biases and error patterns, and the abstract does not describe how errors in debate traces are filtered before training. The method requires generating multi-agent trajectories and fine-tuning, which is a larger upfront cost than prompt-level orchestration and may not be feasible for closed-weight models. Robustness claims are described in general terms without the failure cases tested. No independent reproduction was identified as of 2026-12-26; the code repository exists but was only checked for availability, not run.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-26. The authors state NeurIPS 2026 acceptance in the arXiv comment and provide the AgentArk repository, which returned HTTP 200 on 2026-12-26. OpenAlex lists 19 citing works as of 2026-12-26, including follow-up work on multi-agent distillation.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry sits in <code>agents-and-reasoning</code> with multi-agent and reasoning work such as AgentFugue, ReM-MoA, and the reasoning-efficiency entries. It connects to post-training and distillation papers in <code>training-and-alignment</code> and to multi-agent orchestration tools in the catalog. The <code>code_url</code> points to the author-linked repository, not to an independently audited implementation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2602.03955" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2602.03955" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record, acceptance comment, and abstract checked 2026-12-26</li>
+<li><a href="https://github.com/AIFrontierLab/AgentArk" rel="noopener noreferrer nofollow" target="_blank">Official Code</a> — linked by the authors; returned HTTP 200 on 2026-12-26</li>
+<li><a href="https://openalex.org/W7127918043" rel="noopener noreferrer nofollow" target="_blank">OpenAlex record</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

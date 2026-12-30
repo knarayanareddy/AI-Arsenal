@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scira · AI Arsenal</title>
+    <meta name="description" content="Agentic research and answer engine that plans, retrieves and cites sources across 17 search modes and 28 tools" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/scira/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Scira · AI Arsenal">
+    <meta property="og:description" content="Agentic research and answer engine that plans, retrieves and cites sources across 17 search modes and 28 tools">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/scira/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Scira · AI Arsenal">
+    <meta name="twitter:description" content="Agentic research and answer engine that plans, retrieves and cites sources across 17 search modes and 28 tools">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Scira · AI Arsenal","description":"Agentic research and answer engine that plans, retrieves and cites sources across 17 search modes and 28 tools","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/scira/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Scira</h1><p class="ssg-lede">Agentic research and answer engine that plans, retrieves and cites sources across 17 search modes and 28 tools</p><div class="ssg-body"><h2>Overview</h2>
+<p>Scira is an agentic research and answer engine that plans retrieval, calls external APIs and cites sources. The README organizes the product around 17 search modes and 28 tools, covering web search, chat, academic papers, GitHub, Reddit, YouTube, stocks, crypto, prediction markets, code and deep research. It is available as a hosted service at scira.ai and as an AGPL-3.0 self-hosted Next.js application.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Scira is a broad example of routing a user question to the right retrieval sources and tools instead of treating all queries as one web search. Its mode taxonomy maps directly to common research jobs, and its extreme-search path adds multi-step planning and code execution. It is useful for comparing tool-heavy answer engines with simpler RAG interfaces and for understanding the provider orchestration behind them.</p>
+<h2>Architecture</h2>
+<p>According to the README, Scira uses the Vercel AI SDK for model integration and streaming, Exa for web search and content retrieval, and Upstash for serverless Redis and rate limiting. The request path begins with a question, uploaded PDF, pasted URL or selected mode; the engine plans a retrieval strategy, runs parallel multi-query searches with deduplication, and generates a grounded answer with inline citations. An extreme search mode uses an LLM-driven research agent with multi-step planning, code execution and R2 artifact storage.</p>
+<p>The mode list includes Web, Chat, X, Stocks, Code, Academic, Extreme, Reddit, GitHub, Crypto, Prediction, YouTube and Spotify, plus Pro modes for connectors, memory, voice and XQL. The tool inventory groups search and retrieval tools (web, extreme, academic, Reddit, X, YouTube, GitHub, Spotify, URL retrieval), financial and market data tools (stock charts, currency conversion, crypto lookups) and other utilities. The README also lists Lookouts for scheduled recurring research agents that email updates, and a Pro tier in addition to the self-hosted open-source app. The repository provides Docker Compose setup and environment configuration for the many providers.</p>
+<h2>Ecosystem Position</h2>
+<p>Scira competes with Vane, Morphic and Open WebUI, and overlaps with research agents. Compared with Vane, Scira has many more specialised modes and uses a wider set of third-party APIs, while Vane emphasizes SearxNG privacy and local models. Compared with Morphic, Scira is a larger application with a mode taxonomy and scheduled Lookouts; Morphic focuses on generative-UI answer presentation and pluggable search providers. Compared with a general agent framework, Scira ships a finished research UX and provider integrations rather than orchestration primitives. It is not an enterprise knowledge platform and its Pro features sit outside the self-hosted core.</p>
+<h2>Getting Started</h2>
+<p>Try the hosted service at scira.ai to evaluate modes before self-hosting. For local deployment, the README provides Docker Compose and environment setup; expect to configure a model provider plus search and tool providers such as Exa, Firecrawl, Parallel or Tavily depending on enabled modes. Review the AGPL-3.0 obligations before modifying and exposing the application as a network service.</p>
+<pre><code class="language-bash">git clone https://github.com/zaidmukaddam/scira.git
+cd scira
+# Fill in provider keys and configuration, then:
+docker compose up
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Multi-source research</strong>: run one question through web, academic, GitHub and Reddit modes and compare cited findings.</li>
+<li><strong>Deep research</strong>: use Extreme mode to plan a multi-step investigation and execute code during retrieval.</li>
+<li><strong>Scheduled monitoring</strong>: configure a Lookout to run recurring research on a topic and email updates.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Specialised modes and a broad tool catalog route questions to more relevant sources than a single web search.</li>
+<li>Parallel multi-query search with deduplication and inline citations supports source checking.</li>
+<li>Scheduled Lookouts and extreme deep-research mode extend it beyond a one-shot answer box.</li>
+<li>Self-hostable with Docker Compose and an active hosted service for evaluation.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Many third-party API keys, rate limits and costs are required; a self-hosted deployment can be fragile if one provider changes terms or schema.</li>
+<li>AGPL-3.0 imposes network-use source disclosure obligations; teams must review this with legal counsel before offering a modified service.</li>
+<li>The repository's latest push was 2026-08-12, so maintenance is less recent than several peers checked on 2026-12-26.</li>
+<li>Breadth across 17 modes increases the test surface; mode-specific outputs are not validated by a single independent benchmark.</li>
+<li>The README distinguishes Pro features such as connectors, memory and voice; do not assume every hosted capability is in the open-source build.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Scira belongs in data-and-retrieval near Vane, Morphic and Open WebUI. It is a tool-heavy answer engine rather than a reusable retrieval framework. Pair it with search APIs and observability entries when tracking provider usage, and with evaluation entries when measuring citation quality across modes.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://scira.ai" rel="noopener noreferrer nofollow" target="_blank">Hosted demo</a></li>
+<li><a href="https://github.com/zaidmukaddam/scira" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/zaidmukaddam/scira/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">License</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

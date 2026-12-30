@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI SAFE² Framework · AI Arsenal</title>
+    <meta name="description" content="Open governance and control framework with a Python CLI, control catalog and MCP knowledge server for agentic AI systems" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/ai-safe2-framework/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AI SAFE² Framework · AI Arsenal">
+    <meta property="og:description" content="Open governance and control framework with a Python CLI, control catalog and MCP knowledge server for agentic AI systems">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/ai-safe2-framework/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AI SAFE² Framework · AI Arsenal">
+    <meta name="twitter:description" content="Open governance and control framework with a Python CLI, control catalog and MCP knowledge server for agentic AI systems">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI SAFE² Framework · AI Arsenal","description":"Open governance and control framework with a Python CLI, control catalog and MCP knowledge server for agentic AI systems","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/ai-safe2-framework/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AI SAFE² Framework</h1><p class="ssg-lede">Open governance and control framework with a Python CLI, control catalog and MCP knowledge server for agentic AI systems</p><div class="ssg-body"><h2>Overview</h2>
+<p>AI SAFE² Framework is an open governance and control framework for agentic AI from the Cyber Strategy Institute. Version 3.5 connects AI risks to control requirements, implementation boundaries and evidence, and ships a Python CLI, a read-only MCP knowledge server, a Rosetta Stone mapping registry and the NEXUS reference implementation for agent-to-agent security. The repository was created on 2025-12-12, had 159 stars on 2026-12-28 and published safe2-cli v1.2.1 and nexus-v0.6.2 on 2026-12-20.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Governance material often stops at principles or a compliance badge, leaving a team unsure which control applies to a specific agent action and what evidence would show it works. AI SAFE² separates implementation, effectiveness, assurance and authorization findings, then asks the accountable owner to choose the next action from a Decision Card. It is a useful reference when designing an agent that touches tools or money, reviewing a vendor, or testing whether a proposed protection actually holds at the action boundary.</p>
+<h2>Architecture</h2>
+<p>The repository centers on a control catalog with 173 core controls, 175 child clauses and 63 research decisions or notes in v3.5. The Python SAFE2 CLI inventories and assesses projects, queries controls or external source mappings and emits JSON evidence plus a readable Decision Card; it states that assessment output grants no deployment authority. A read-only MCP knowledge server exposes the catalog for agent lookup, while a separate skill folder supplies guidance. The Rosetta Stone registry records 1,202 attributed relationships across 33 external source families to connect controls with frameworks such as NIST AI RMF. Optional implementation surfaces include the NEXUS agent-to-agent security SDK and MCP adapter, a Core Gateway reference for agent-to-model traffic, and sovereign runtime examples; the README marks each at its own maturity and requires deployment evidence.</p>
+<h2>Ecosystem Position</h2>
+<p>AI SAFE² is a governance and evidence framework, not an agent runtime or a runtime guardrail. Guardrail libraries and gateways enforce a specific policy in code at request time, whereas AI SAFE² supplies control requirements, mappings and assessment artifacts; its README explicitly says that guidance alone does not mediate a protected action. Compared with <a href="langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a> or <a href="crewai.md" rel="noopener noreferrer nofollow" target="_blank">CrewAI</a>, which build and run agent workflows, it sits above the runtime as a design, review and assurance layer. NEXUS and the Core Gateway are optional reference components, not a complete managed security product.</p>
+<h2>Getting Started</h2>
+<p>The README's shortest path installs the public Python package in an isolated environment and runs a strict self-check:</p>
+<pre><code class="language-bash">python -m pip install --upgrade "ai-safe2[all]"
+safe2 self-check --strict
+safe2 framework query --control CP.12
+safe2 framework audit
+</code></pre>
+<p>For a candidate checkout, the README uses <code>python -m pip install ".[all]"</code> before the same commands. The source tree contains CLI 1.2.1, while the immutable release record and hosted workflow determine PyPI availability, so check the release notes before pinning a version. The CLI can then initialize and assess a project while preserving the JSON evidence for review.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Agent design review</strong>: inventory a project, identify implemented, tested, partial and unknown controls, and record the gaps in a Decision Card for the accountable owner.</li>
+<li><strong>Control lookup by an agent</strong>: connect the read-only MCP knowledge server so a coding or security assistant can query a control, risk mapping or requirement without gaining execution authority.</li>
+<li><strong>Vendor or system assessment</strong>: use the AISM assessment guide and Technology Card to evaluate an organization or technology, then test proposed protections in the Challenge Lab.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The framework separates implementation, effectiveness, assurance and authorization rather than collapsing them into one pass or fail label.</li>
+<li>The Rosetta Stone registry gives teams a traceable path from external standards to concrete control requirements and evidence.</li>
+<li>A CLI, read-only MCP server, agent skill and reference implementations cover assessment, lookup and design in one repository.</li>
+<li>The documentation is unusually explicit about boundaries, component maturity and the difference between a control mapping and verified compliance.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The scope is large: 173 core controls, 175 child clauses and dozens of research notes require a team to choose the applicable profile and scope rather than adopting everything. The framework is guidance and assessment infrastructure, not an enforcement point; NEXUS, the Core Gateway and the MCP adapter must be qualified at the actual action boundary before they protect anything. The Rosetta Stone mappings do not establish verified coverage or compliance, component versions and deployment status differ, and the repository uses path-based licensing across MIT code, CC-BY-SA-4.0 documentation and Apache-2.0 NEXUS. This entry did not install the CLI or run an assessment.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Use AI SAFE² when the question is which controls an agent system must satisfy and what evidence shows they work; use <a href="langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a> or <a href="crewai.md" rel="noopener noreferrer nofollow" target="_blank">CrewAI</a> when the question is how to build the agent workflow itself. Its separation of guidance from enforcement is important next to runtime guardrails: the MCP server can answer control questions, but a gateway or policy layer must still block disallowed actions. Teams building agent-to-agent systems can use NEXUS as an optional reference implementation while treating the framework's assessment artifacts as review inputs.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/CyberStrategyInstitute/ai-safe2-framework" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/CyberStrategyInstitute/ai-safe2-framework/blob/main/docs/README.md" rel="noopener noreferrer nofollow" target="_blank">Framework documentation map</a></li>
+<li><a href="https://github.com/CyberStrategyInstitute/ai-safe2-framework/blob/main/docs/CONTROLS-V3.5.md" rel="noopener noreferrer nofollow" target="_blank">v3.5 control catalog</a></li>
+<li><a href="https://github.com/CyberStrategyInstitute/ai-safe2-framework/blob/main/docs/ROSETTA-STONE-V35.md" rel="noopener noreferrer nofollow" target="_blank">Rosetta Stone</a></li>
+<li><a href="https://github.com/CyberStrategyInstitute/ai-safe2-framework/blob/main/safe2/README.md" rel="noopener noreferrer nofollow" target="_blank">SAFE2 CLI guide</a></li>
+<li><a href="https://github.com/CyberStrategyInstitute/ai-safe2-framework/blob/main/NEXUS/README.md" rel="noopener noreferrer nofollow" target="_blank">NEXUS implementation</a></li>
+<li><a href="https://github.com/CyberStrategyInstitute/ai-safe2-framework/blob/main/skills/mcp/README.md" rel="noopener noreferrer nofollow" target="_blank">MCP knowledge server</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

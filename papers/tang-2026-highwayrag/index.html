@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HighwayRAG: Compiling Entity-Mediated Walks into a Passage Graph for Millisecond Multi-Hop Retrieval · AI Arsenal</title>
+    <meta name="description" content="HighwayRAG compiles entity-mediated Personalized PageRank walks into weighted passage highways, then runs a few online passage-level propagation steps; it reports a 13.3x propagation speedup on MuSiQu" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/tang-2026-highwayrag/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="HighwayRAG: Compiling Entity-Mediated Walks into a Passage Graph for Millisecond Multi-Hop Retrieval · AI Arsenal">
+    <meta property="og:description" content="HighwayRAG compiles entity-mediated Personalized PageRank walks into weighted passage highways, then runs a few online passage-level propagation steps; it reports a 13.3x propagation speedup on MuSiQu">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/tang-2026-highwayrag/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="HighwayRAG: Compiling Entity-Mediated Walks into a Passage Graph for Millisecond Multi-Hop Retrieval · AI Arsenal">
+    <meta name="twitter:description" content="HighwayRAG compiles entity-mediated Personalized PageRank walks into weighted passage highways, then runs a few online passage-level propagation steps; it reports a 13.3x propagation speedup on MuSiQu">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"HighwayRAG: Compiling Entity-Mediated Walks into a Passage Graph for Millisecond Multi-Hop Retrieval · AI Arsenal","description":"HighwayRAG compiles entity-mediated Personalized PageRank walks into weighted passage highways, then runs a few online passage-level propagation steps; it reports a 13.3x propagation speedup on MuSiQu","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/tang-2026-highwayrag/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>HighwayRAG: Compiling Entity-Mediated Walks into a Passage Graph for Millisecond Multi-Hop Retrieval</h1><p class="ssg-lede">HighwayRAG compiles entity-mediated Personalized PageRank walks into weighted passage highways, then runs a few online passage-level propagation steps; it reports a 13.3x propagation speedup on MuSiQu</p><div class="ssg-body"><h2>Overview</h2>
+<p>Multi-hop question answering needs evidence scattered across passages, and graph-based RAG systems often use Personalized PageRank to walk through entities that connect those passages. Repeating that walk at query time is expensive because entity and passage scores keep changing. HighwayRAG precomputes entity-mediated walks into weighted edges between passages, called highways, so online retrieval needs only a small fixed number of passage-level propagation steps. It then fuses graph candidates with dense and lexical retrieval before answering.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It targets the online latency of graph-based retrieval rather than only answer quality, which is a common barrier to deploying GraphRAG.</li>
+<li>It compares graph propagation with dense retrieval by evidence type: graph walks help when an intermediate answer is needed, while dense retrieval already covers many first-step facts.</li>
+<li>It keeps a dense seeding stage, so graph propagation is used as a complement to vector and keyword retrieval rather than as a replacement.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper analyses where graph propagation adds coverage beyond dense retrieval and then compiles entity-mediated Personalized PageRank walks into a passage graph offline. Each weighted highway aggregates multi-step walk contributions, allowing online retrieval to run a small, fixed number of passage-to-passage propagation steps without updating intermediate entity scores. The final candidate set fuses graph propagation, dense retrieval and lexical retrieval. The claimed contribution is an efficiency mechanism for multi-hop retrieval that preserves graph coverage while removing iterative PPR from the query path.</p>
+<h2>Key Results</h2>
+<ul>
+<li>On MuSiQue, the compiled passage highways gave a 13.3-fold speedup in the propagation module over original-graph PPR with nearly unchanged coverage (2026).</li>
+<li>Across three multi-hop QA benchmarks, HighwayRAG reported leading retrieval and answer quality while accelerating retrieval relative to the graph baselines it compared (2026).</li>
+<li>On a larger corpus that pooled passages from all three benchmarks, the paper reports more than 550x faster retrieval than LinearRAG, described as the fastest competing graph-based baseline (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The offline stage explores entity-mediated PPR walks and compiles their contributions into weighted passage-to-passage highways. At query time, dense retrieval seeds candidate passages, a small fixed number of passage-level propagation steps runs over the highway graph, and lexical and dense candidates are fused with the propagated set. Controlled experiments compare coverage and speed against original-graph PPR on MuSiQue and evaluate retrieval and answer quality on three multi-hop QA benchmarks. A pooled-corpus experiment tests scaling and compares retrieval time with LinearRAG.</p>
+<h2>Practical Applicability</h2>
+<p>If your multi-hop RAG service already builds an entity graph but cannot afford iterative PageRank per query, compile the walk structure offline into passage-level transitions and keep online propagation to a few steps. Keep dense and BM25 candidates in the final fusion, because graph walks contribute most on evidence that depends on an intermediate answer. Benchmark propagation cost, coverage and answer quality separately, and recheck the index after corpus updates or graph-extraction changes.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports relative speedups and "leading" quality but gives no per-benchmark scores, confidence intervals or absolute latency figures. Building and maintaining the compiled highways requires an entity graph and an offline compilation step; the abstract does not report its cost, memory footprint or how quickly an outdated graph can be refreshed. Results cover three multi-hop QA benchmarks and one pooled corpus, all dependent on the paper's graph and retriever choices. No code link appears on the arXiv record, no independent replication was identified as of 2026-12-28, and the review could not inspect failure cases on entity-poor or untitled corpora.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The arXiv page lists no code repository, so the reported propagation speedup has not been independently reproduced by 2026-12-28. A replication should release the graph compilation code and index, report offline build time and storage, and measure online tail latency under concurrent requests. It should also test whether compiled highways keep their advantage on untitled or news-like corpora, where entity graphs are weaker.</p>
+<h2>Relation to the Arsenal</h2>
+<p>HighwayRAG sits beside <code>noh-2026-graphrag-dual-index</code>, which asks whether GraphRAG-style triplet retrieval can run on a standard search engine instead of a graph database. <code>azad-2026-title-anchors-entity-graphs</code> provides a useful boundary: it found LLM-free entity walks helped on Wikipedia-style titled corpora but hurt on untitled news. Together the three entries help a team decide whether to invest in graph storage, text-index triplet retrieval or an offline compiled passage graph.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.36907" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.36907" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-28</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

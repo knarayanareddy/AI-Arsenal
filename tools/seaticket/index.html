@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SeaTicket · AI Arsenal</title>
+    <meta name="description" content="Open-source AI support center that syncs GitHub, Discord, Discourse and email into one workspace and drafts replies for your team to approve" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/seaticket/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SeaTicket · AI Arsenal">
+    <meta property="og:description" content="Open-source AI support center that syncs GitHub, Discord, Discourse and email into one workspace and drafts replies for your team to approve">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/seaticket/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SeaTicket · AI Arsenal">
+    <meta name="twitter:description" content="Open-source AI support center that syncs GitHub, Discord, Discourse and email into one workspace and drafts replies for your team to approve">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SeaTicket · AI Arsenal","description":"Open-source AI support center that syncs GitHub, Discord, Discourse and email into one workspace and drafts replies for your team to approve","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/seaticket/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SeaTicket</h1><p class="ssg-lede">Open-source AI support center that syncs GitHub, Discord, Discourse and email into one workspace and drafts replies for your team to approve</p><div class="ssg-body"><h2>Overview</h2>
+<p>SeaTicket is an AI-powered support center for open-source projects, software and SaaS teams, and teams that self-host. It syncs questions from GitHub issues, Discord posts, Discourse topics, email, websites, Notion, Confluence, Linear and Jira into one workspace. AI agents search related issues, past cases and the knowledge base to assemble context, suggest the next step and draft a reply; a team member approves, edits or discards it before it posts back to the original thread. The code is open source under Apache-2.0 on GitHub, and a hosted cloud version is also sold with unlimited team members and no per-seat pricing.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The decision it addresses is where community and customer support questions actually live. For an open-source project they are split across GitHub, Discord, a forum and email, so the same question gets answered repeatedly or missed. SeaTicket gives those channels one shared queue, and uses AI to pre-fetch context and draft the answer while keeping a human approval step before anything is posted. The trade is that you are adopting a young product, and the self-hosted path means operating its services and choosing the models yourself.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Syncs GitHub issues, Discord forum posts, Discourse topics, email and other sources into one support center</li>
+<li>AI agents build context from related issues, past cases and the knowledge base, then draft replies that a person approves</li>
+<li>Open source under Apache-2.0 (seacloud-lab/seaticket), self-hostable with Docker Compose and models you configure</li>
+<li>No per-seat pricing: every cloud plan includes unlimited team members and API access, with issue volume and monthly AI credits setting the tier</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Connected sources sync new questions into the issue workspace, where a search/index layer and AI services retrieve related cases and knowledge-base content and generate a suggested reply. The self-hosted stack runs web, AI, events and indexer services with a database, search and Redis through Docker Compose, using the language and embedding models you choose. On the cloud, plans meter both issue volume and AI credits: Free covers up to 1,000 issues and 100 AI credits per month, Pro 10,000 issues and 2,000 credits, and Business 50,000 issues and 10,000 credits, with extra credits available.</p>
+<h2>Getting Started</h2>
+<p>Start free in the cloud or self-host the Apache-2.0 code:</p>
+<pre><code class="language-bash"># Cloud: https://cloud.seaticket.ai (Free plan, no credit card)
+# Self-host: clone https://github.com/seacloud-lab/seaticket
+# Setup guide: https://user-docs.seaticket.ai/
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li>Open-source maintainers answering GitHub, Discord and forum questions from one queue.</li>
+<li>SaaS support teams that want AI-drafted replies with a human approval step and unlimited seats.</li>
+<li>Teams with data-residency needs that self-host the full stack and point it at their own models.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Apache-2.0 source and a documented self-host path remove the closed-helpdesk lock-in.</li>
+<li>Unlimited team members on every cloud plan, including Free, avoids per-seat cost as the team grows.</li>
+<li>Issue-volume and credit pricing is easier to predict than per-agent seats plus separate AI add-ons.</li>
+<li>The human approval step keeps drafts from posting unreviewed.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>It is a young project (17 GitHub stars as of 2026-12-27), so ecosystem and long-term support are unproven.</li>
+<li>Cloud AI usage is metered in credits; heavy usage needs a higher plan or extra credits.</li>
+<li>Self-hosting means operating several services and paying for your own servers, storage and models.</li>
+<li>Advanced reporting and SSO are limited to the Business tier, and Enterprise terms are custom.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: connect the issue sources first, then point the agents at your knowledge base so draft replies use your own docs.</li>
+<li><em>Approval loop</em>: keep a human approver or reviewer on every channel until the draft quality is proven.</li>
+<li><em>Self-host</em>: deploy with Docker Compose and configure your preferred LLM and embedding providers.</li>
+<li><em>Before production</em>: pilot with one community channel, measure how often drafts are accepted unchanged, and check credit usage against your issue volume.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://seaticket.ai" rel="noopener noreferrer nofollow" target="_blank">SeaTicket</a></li>
+<li><a href="https://seaticket.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://github.com/seacloud-lab/seaticket" rel="noopener noreferrer nofollow" target="_blank">GitHub — seacloud-lab/seaticket</a></li>
+<li><a href="https://user-docs.seaticket.ai/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Featured in <a href="https://toolradar.com/featured/techpresso" rel="noopener noreferrer nofollow" target="_blank">Techpresso</a>.</li>
+<li>The open-source repository has 17 stars on GitHub as of 2026-12-27 (GitHub API).</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-27 by @maintainer.</em></p>
+</div></article></div>
+  </body>
+</html>

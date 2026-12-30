@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MEGA-Bench · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mega-bench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MEGA-Bench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mega-bench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MEGA-Bench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MEGA-Bench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mega-bench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MEGA-Bench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>MEGA-Bench is a large multimodal evaluation suite from TIGER-Lab, published at ICLR 2025. It collects 505 real-world tasks with over 8,000 samples, annotated by 16 experts to cover a wide range of multimodal skills. The tasks include multiple-choice questions, but also numbers, phrases, code, LaTeX, coordinates, JSON, and free-form text.</p>
+<p>The benchmark is split into a core set of 440 tasks and an open-ended set of 65 tasks. Because the outputs are heterogeneous, MEGA-Bench ships 45 task-specific evaluation metrics and reports an overall score with capability and format breakdowns. It is designed for breadth rather than for a single clean capability signal.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures: breadth of multimodal understanding and generation across realistic task types, including document, chart, spatial, counting, and open-ended tasks; performance with structured outputs and code-like formats; and the ability to produce answers in the format a task requests.</p>
+<p>Does not measure: production latency, cost, safety, or agentic tool use. It also does not provide a single interpretable unit across tasks: the overall score is an average over different metrics.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 505 tasks, over 8,000 samples, split into a 440-task core set and a 65-task open-ended set.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/TIGER-Lab/MEGA-Bench</li>
+<li><strong>Evaluation setup:</strong> score each task with its format-specific evaluator from the official codebase, then aggregate per-capability and overall. Download <code>data.zip</code> and place the media where the evaluator can resolve the paths in the dataset.</li>
+<li><strong>Version:</strong> ICLR 2025 (arXiv:2410.10563). The dataset card notes acceptance in January 2025 and the evaluation code release in October 2024.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>overall score:</strong> higher is better; average task score over the evaluated set, best read with the breakdown.</li>
+<li><strong>task score:</strong> higher is better; computed by the task-specific metric, which may be accuracy, exact match, numeric tolerance, code execution, or a rubric judge.</li>
+<li><strong>capability and format breakdowns:</strong> higher is better; scores by task category and by output format, which expose where a model's errors cluster.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The official repository includes the evaluation pipeline and points to the Hugging Face dataset. Download the media archive, then follow the repository's evaluation instructions for the core and open-ended sets.</p>
+<pre><code class="language-bash">git clone https://github.com/TIGER-AI-Lab/MEGA-Bench
+cd MEGA-Bench
+pip install -r requirements.txt
+wget https://huggingface.co/datasets/TIGER-Lab/MEGA-Bench/resolve/main/data.zip?download=true -O data.zip
+unzip data.zip -d megabench
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li><strong>Metric heterogeneity:</strong> 45 metrics mean that one task's score is not directly comparable to another's. The overall number is a summary, not an absolute capability unit.</li>
+<li><strong>Parsing and evaluator edge cases:</strong> tasks with code, LaTeX, JSON, or coordinates can fail because of formatting rather than reasoning. Inspect low-scoring outputs before drawing conclusions.</li>
+<li><strong>Data and contamination risk:</strong> tasks drawn from existing datasets or public examples may overlap training corpora. A high score on one small category can be a memorization effect.</li>
+<li><strong>Subset and media handling:</strong> the core set and open-ended set use different formats and are reported separately; missing media paths or a stale <code>data.zip</code> can silently invalidate a run.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Treat the overall score as a broad screen. Look at the capability and output-format breakdown to find real weaknesses.</li>
+<li>Compare runs only with the same data release, evaluator version, and task subset. Record the core versus open-ended split.</li>
+<li>Inspect the lowest-scoring tasks and check whether the model failed the task or just failed to match the expected format.</li>
+<li>Use focused benchmarks to confirm a suspected weakness before changing a model or prompt.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use MEGA-Bench for broad multimodal model triage when you need one suite across many tasks.</li>
+<li>Report the overall score with the capability breakdown and sample task-level outputs.</li>
+<li>Include the evaluator commit or version and the data archive version in every result table.</li>
+<li>Pair with <a href="./mmmu.md" rel="noopener noreferrer nofollow" target="_blank">MMMU</a>, <a href="./mmt-bench.md" rel="noopener noreferrer nofollow" target="_blank">MMT-Bench</a>, or <a href="./chartqa.md" rel="noopener noreferrer nofollow" target="_blank">ChartQA</a> for a deeper look at a specific weakness.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./mmmu.md" rel="noopener noreferrer nofollow" target="_blank">MMMU</a> — expert multimodal reasoning with multiple-choice scoring</li>
+<li><a href="./mmt-bench.md" rel="noopener noreferrer nofollow" target="_blank">MMT-Bench</a> — 32-task multimodal breadth benchmark</li>
+<li><a href="./chartqa.md" rel="noopener noreferrer nofollow" target="_blank">ChartQA</a> — chart reading and numerical reasoning</li>
+<li><a href="./mathvista.md" rel="noopener noreferrer nofollow" target="_blank">MathVista</a> — visual mathematical reasoning</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>MEGA-Bench is the broad, output-diverse suite in the multimodal set. It complements task maps such as MMT-Bench and expert benchmarks such as MMMU. Its 45 evaluators also make it a useful stress test for evaluation pipelines: if your scoring harness cannot handle code, LaTeX, and structured answers, MEGA-Bench will expose that gap.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://tiger-ai-lab.github.io/MEGA-Bench/" rel="noopener noreferrer nofollow" target="_blank">MEGA-Bench project page</a></li>
+<li><a href="https://github.com/TIGER-AI-Lab/MEGA-Bench" rel="noopener noreferrer nofollow" target="_blank">MEGA-Bench GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/TIGER-Lab/MEGA-Bench" rel="noopener noreferrer nofollow" target="_blank">Dataset on Hugging Face</a></li>
+<li><a href="https://huggingface.co/spaces/TIGER-Lab/MEGA-Bench" rel="noopener noreferrer nofollow" target="_blank">Leaderboard on Hugging Face Spaces</a></li>
+<li><a href="https://arxiv.org/abs/2410.10563" rel="noopener noreferrer nofollow" target="_blank">MEGA-Bench paper (arXiv:2410.10563)</a></li>
+<li><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/461f1fd5f92e5ca95764a88304dc39f7-Abstract-Conference.html" rel="noopener noreferrer nofollow" target="_blank">ICLR 2025 paper abstract</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

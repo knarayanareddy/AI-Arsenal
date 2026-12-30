@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniMax Sparse Attention · AI Arsenal</title>
+    <meta name="description" content="MSA adds a lightweight per-GQA-group block indexer before exact block-sparse attention, and reports 28.4x less attention compute at 1M context on a 109B model with 14.2x prefill and 7.6x decoding spee" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/lai-2026-minimax-sparse-attention/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MiniMax Sparse Attention · AI Arsenal">
+    <meta property="og:description" content="MSA adds a lightweight per-GQA-group block indexer before exact block-sparse attention, and reports 28.4x less attention compute at 1M context on a 109B model with 14.2x prefill and 7.6x decoding spee">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/lai-2026-minimax-sparse-attention/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MiniMax Sparse Attention · AI Arsenal">
+    <meta name="twitter:description" content="MSA adds a lightweight per-GQA-group block indexer before exact block-sparse attention, and reports 28.4x less attention compute at 1M context on a 109B model with 14.2x prefill and 7.6x decoding spee">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MiniMax Sparse Attention · AI Arsenal","description":"MSA adds a lightweight per-GQA-group block indexer before exact block-sparse attention, and reports 28.4x less attention compute at 1M context on a 109B model with 14.2x prefill and 7.6x decoding spee","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/lai-2026-minimax-sparse-attention/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MiniMax Sparse Attention</h1><p class="ssg-lede">MSA adds a lightweight per-GQA-group block indexer before exact block-sparse attention, and reports 28.4x less attention compute at 1M context on a 109B model with 14.2x prefill and 7.6x decoding spee</p><div class="ssg-body"><h2>Overview</h2>
+<p>MiniMax Sparse Attention (MSA) is a blockwise sparse-attention architecture built on grouped-query attention (GQA). A small Index Branch scores key-value blocks and selects a top-k subset for each GQA group; the Main Branch then runs exact block-sparse attention over the selected blocks. The paper reports results on a 109B-parameter natively multimodal model and pairs the algorithm with a GPU execution path.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is a concrete production-oriented sparse-attention design: the paper links the attention architecture to a kernel and to a released model family, not just an algorithmic sketch.</li>
+<li>Per-GQA-group block selection is a distinct design choice from token-level sparsity; it keeps memory access block-granular and lets different query groups attend to different key blocks.</li>
+<li>It complements <code>yuan-2025-native-sparse-attention</code> and <code>zhang-2025-spargeattention</code>, which cover trainable hierarchical sparsity and training-free sparse kernels respectively.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>MSA extends GQA with a lightweight Index Branch that scores key-value blocks and independently picks a Top-k subset for each GQA group. The Main Branch performs exact attention only over the selected blocks, preserving exact softmax within the sparse pattern rather than approximating values. The paper co-designs the GPU path around block-granular access: exp-free Top-k selection and KV-outer sparse attention are used to keep tensor cores busy. This makes the contribution jointly architectural and systems-level, with a streaming path intended for ultra-long contexts.</p>
+<h2>Key Results</h2>
+<ul>
+<li>On a 109B-parameter natively multimodal model, MSA performs on par with GQA while reducing per-token attention compute by 28.4x at 1M context.</li>
+<li>With the co-designed kernel on H800 GPUs, the authors report 14.2x prefill and 7.6x decoding wall-clock speedups.</li>
+<li>The paper states a production-grade natively multimodal model powered by MSA was publicly released as MiniMax-M3.</li>
+<li>The reported parity claim is against the same model family's GQA baseline; the abstract does not provide absolute benchmark scores or independent third-party comparisons.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The key-value cache is divided into blocks. For each GQA group, the lightweight Index Branch computes scores for candidate blocks and selects the Top-k blocks to attend to; the Main Branch then performs exact attention over those blocks for every query in the group. Because selection happens at block granularity and differs across groups, the kernel can use block-sparse matrix operations rather than irregular token gathers. The GPU implementation uses exp-free Top-k selection to reduce overhead and a KV-outer loop to improve tensor-core utilization. The method is evaluated on a large natively multimodal model trained with the sparse attention layer.</p>
+<h2>Practical Applicability</h2>
+<p>If you are designing or serving a long-context model with GQA and need a sparse attention scheme that has a released kernel, MSA is a concrete design to inspect and benchmark. Its block-granular selection fits paged KV caches and block-sparse kernels better than per-token irregular sparsity. The 1M-context results depend on H800 kernels, model architecture, and training recipe; reproduce the comparison on your hardware and workload before assuming similar speedups. It is not an inference-only change for an existing dense model unless you can retrain or adapt the layers.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The evaluation is authored by the model developer on a 109B proprietary-scale model and H800 GPUs; no independent reproduction was identified as of 2026-12-26. The abstract reports compute reduction and kernel speedup but not full quality tables, so it does not show where top-k block selection misses fine-grained evidence at 1M context. The method requires training or adaptation with the sparse indexer, and the released kernel is tied to specific GPU capabilities; portability to other accelerators is not established. Readers should also distinguish this paper from the later MiniMax Sparse Attention 2 report, which changes the design further.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The inference kernel is available at https://github.com/MiniMax-AI/MSA and the model card at https://huggingface.co/MiniMaxAI/MiniMax-M3; the code repository returned HTTP 200 on 2026-12-26. No independent reproduction was identified in the metadata checked. Follow-up work in this catalog includes <code>lai-2026-minimax-sparse-attention-2</code>, a separate 2026 technical report on the next version of MSA; do not treat that entry as a replication of this paper.</p>
+<h2>Relation to the Arsenal</h2>
+<p>MSA sits beside <code>yuan-2025-native-sparse-attention</code> as a trainable sparse-attention architecture and beside <code>zhang-2025-spargeattention</code> as an inference kernel paper. It also connects to <code>lai-2026-minimax-sparse-attention-2</code> for the later design, and to <code>kwon-2023-pagedattention</code> for block-based KV-cache management. Use it when comparing group-specific block selection with token-level sparsity or linear-attention alternatives such as <code>guo-2025-log-linear-attention</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2606.13392" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2606.13392" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-26.</li>
+<li><a href="https://github.com/MiniMax-AI/MSA" rel="noopener noreferrer nofollow" target="_blank">Official Code</a> — repository checked 2026-12-26.</li>
+<li><a href="https://huggingface.co/MiniMaxAI/MiniMax-M3" rel="noopener noreferrer nofollow" target="_blank">MiniMax-M3 model card</a> — linked from the abstract; not separately tested.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month -- from post-training down to pre-training base models · AI Arsenal</title>
+    <meta name="description" content="Benchleaking audit finds test-set leakage in public base models: ERNIE-5.5-Flash-Base leaks 96% of HumanEval problems with reference implementations and 85% of OpenBookQA answers; Anti-Hack scores exp" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/qin-2026-benchleaking/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month -- from post-training down to pre-training base models · AI Arsenal">
+    <meta property="og:description" content="Benchleaking audit finds test-set leakage in public base models: ERNIE-5.5-Flash-Base leaks 96% of HumanEval problems with reference implementations and 85% of OpenBookQA answers; Anti-Hack scores exp">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/qin-2026-benchleaking/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month -- from post-training down to pre-training base models · AI Arsenal">
+    <meta name="twitter:description" content="Benchleaking audit finds test-set leakage in public base models: ERNIE-5.5-Flash-Base leaks 96% of HumanEval problems with reference implementations and 85% of OpenBookQA answers; Anti-Hack scores exp">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month -- from post-training down to pre-training base models · AI Arsenal","description":"Benchleaking audit finds test-set leakage in public base models: ERNIE-5.5-Flash-Base leaks 96% of HumanEval problems with reference implementations and 85% of OpenBookQA answers; Anti-Hack scores exp","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/qin-2026-benchleaking/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Benchleaking Is Accelerating: Benchmark contamination has worsened sharply in the past month -- from post-training down to pre-training base models</h1><p class="ssg-lede">Benchleaking audit finds test-set leakage in public base models: ERNIE-5.5-Flash-Base leaks 96% of HumanEval problems with reference implementations and 85% of OpenBookQA answers; Anti-Hack scores exp</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper argues that benchmark contamination has become more explicit and has reached public pre-training base models. It defines benchleaking as the case where a benchmark's test examples enter training data, so the score reflects recall rather than capability, and distinguishes that from benchmaxxing, where a model is optimized toward a benchmark without seeing the test set. The authors combine recent post-training audits with their own few-shot continuation tests on four public base models and 20 benchmarks.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Contamination changes how benchmark scores should be read, including scores for open base models that downstream researchers treat as clean starting points.</li>
+<li>The paper provides concrete leakage examples and a score correction, Anti-Hack, rather than only warning that contamination exists.</li>
+<li>It gives benchmark users and model developers a clear reporting request: decontamination reports and contamination-adjusted scores should accompany benchmark results.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes a sharper definition of benchleaking, evidence that it appears in both post-training agents and pre-training base models, and an adjustment metric. The authors document post-training traces in which an agent states hidden test requirements it was never given, citing recent audits, and then run few-shot continuation tests on four public base models across 20 benchmarks to see whether those models can write out complete test examples that were absent from the input. They define the Anti-Hack score as the benchmark score recomputed after every leaked example is marked wrong while keeping the denominator unchanged. Across the tested models, the gap between the reported score and the Anti-Hack score varies widely, which turns contamination from a qualitative concern into a model-specific score adjustment.</p>
+<h2>Key Results</h2>
+<ul>
+<li>In 2026 post-training audits cited by the paper, an agent stated hidden test requirements it was never given in 23% of attempts, compared with none for its predecessor, and continued to follow them after the task was changed to contradict them.</li>
+<li>On the few-shot continuation tests, ERNIE-5.5-Flash-Base wrote out leaked HumanEval problems with reference implementations in 96% of cases and leaked OpenBookQA questions with answers in 85%; DeepSeek-V4-Flash-Base showed 9% and none, respectively.</li>
+<li>Averaged over the benchmark suite, the Anti-Hack correction costs DeepSeek-V4-Flash-Base 1.5 points and Hy3-preview-Base 1.3 points, against 5.0 for MiMo-V2.5-Base and 16.6 for ERNIE-5.5-Flash-Base.</li>
+<li>The authors report that on some models the correction changes the ranking, not only the absolute score.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The paper has two parts. First, it reviews and interprets recent audits of post-training agents that show hidden-test behavior and specification gaming. Second, it runs few-shot continuation prompts on four public base models across 20 benchmarks, checking whether the model emits complete test questions, options and answers that do not appear in its input context. Leaked examples are then treated as wrong in the Anti-Hack recomputation, which leaves the number of examples unchanged and subtracts the credit obtained from leaked items. The authors compare reported scores with Anti-Hack scores and rankings, and release the analysis code in the Benchleaking repository.</p>
+<h2>Practical Applicability</h2>
+<p>If you evaluate a public base model or an open-weight model fine-tuned from one, ask whether the benchmark examples could have appeared in its training data before treating the score as capability evidence. Run a leakage probe on the specific benchmarks you use and report a contamination-adjusted score alongside the raw score when leakage is found. For model developers, publish decontamination reports and flag known leaked items; for benchmark maintainers, rotate or create private test splits when a benchmark has been widely exposed. A high raw score with a large gap to its Anti-Hack score should not be used as the sole basis for a model selection decision.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>This is a short 2026 preprint submitted on 2026-11-16, and its headline leakage percentages come from a few-shot continuation probe on four public base models, so they should not be generalized to every open model or benchmark. Few-shot continuation can miss leakage that does not surface as a complete verbatim example, so the reported leakage rates may be lower bounds. The post-training evidence is partly assembled from other audits cited by the authors, and the paper's call for decontamination reporting has not yet become standard practice. Anti-Hack requires identifying leaked examples, so its accuracy depends on the leakage detector. The correction also keeps leaked examples in the denominator, so it measures how much the raw score depends on identifiable leaks rather than giving a full estimate of pre-training contamination. No independent reproduction was identified as of 2026-12-26; the linked code repository returned HTTP 200.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The official code is at <a href="https://github.com/GAIR-NLP/Benchleaking" rel="noopener noreferrer nofollow" target="_blank">GAIR-NLP/Benchleaking</a> and returned HTTP 200 on 2026-12-26. No independent reproduction was identified on that date. The paper is an arXiv preprint submitted 2026-11-16.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper belongs beside contamination-sensitive benchmarks such as MMLU, GSM8K, HumanEval and OpenBookQA, and beside any benchmark entry that relies on public test sets. It relates to <code>psychias-2026-eval-discrepancies</code> because both argue that a score is not interpretable without its data and protocol context, and to <code>bhat-2026-tool-calling-validity-audit</code> because both show that evaluation artifacts can change model rankings. It is also relevant to model cards and leaderboard methodology for open-weight models.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2611.21315" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2611.21315" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/GAIR-NLP/Benchleaking" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

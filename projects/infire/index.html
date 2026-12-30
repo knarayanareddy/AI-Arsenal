@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infire · AI Arsenal</title>
+    <meta name="description" content="Cloudflare's Rust inference engine reference implementation with CUDA kernels, multi-GPU MoE support and RDMA prefill/decode disaggregation" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/infire/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Infire · AI Arsenal">
+    <meta property="og:description" content="Cloudflare's Rust inference engine reference implementation with CUDA kernels, multi-GPU MoE support and RDMA prefill/decode disaggregation">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/infire/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Infire · AI Arsenal">
+    <meta name="twitter:description" content="Cloudflare's Rust inference engine reference implementation with CUDA kernels, multi-GPU MoE support and RDMA prefill/decode disaggregation">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Infire · AI Arsenal","description":"Cloudflare's Rust inference engine reference implementation with CUDA kernels, multi-GPU MoE support and RDMA prefill/decode disaggregation","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/infire/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Infire</h1><p class="ssg-lede">Cloudflare's Rust inference engine reference implementation with CUDA kernels, multi-GPU MoE support and RDMA prefill/decode disaggregation</p><div class="ssg-body"><h2>Overview</h2>
+<p>Infire is Cloudflare's Rust-based large-language-model inference engine, open-sourced on 2026-12-11 under the Apache-2.0 license. It loads model weights onto one or more NVIDIA GPUs, batches requests, manages KV-cache pages, and generates tokens using CUDA kernels. Cloudflare originally built it for Workers AI, starting with Llama 3.1-8B and later adding Llama 4 Scout and Kimi K2.5 and K2.7 Code, before deciding to publish it as a reference implementation rather than use it for new deployments.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Infire is one of the few openly licensed inference engines written in Rust with hand-tuned CUDA kernels, multi-GPU mixture-of-experts support, and a complete RDMA prefill/decode disaggregation design. Most serving engines are Python-first and large; Infire's blog and repository document the architecture and the tradeoffs behind a custom engine in enough detail to study. It fills a gap beside <a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> and <a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a> for engineers who want a smaller codebase to learn from or fork when experimenting with GPU scheduling and kernel work.</p>
+<h2>Architecture</h2>
+<p>The system is split between a Rust host layer and CUDA kernel code. Infire supports mixture-of-experts layers, including models that select multiple experts per token, and uses multi-head latent attention for Kimi-family models by caching a compact latent KV vector and positional key instead of full per-head key and value tensors. Multiple GPUs are coordinated through tensor and pipeline parallelism; Llama 4 Scout ran across four H100s, while Kimi K2.7 Code used eight H200 GPUs with tensor-parallel size eight. For disaggregated serving, three servers cooperate: <code>infire-server-router</code>, a prefill server started with <code>--execution-mode=prefill</code>, and a decode server. The prefill server tokenizes and processes the prompt, fills KV pages preallocated and registered for RDMA, then transfers the cache to the decode server's GPU memory over RDMA using Mooncake's transfer engine; FP8 is the only supported cache format in this mode. An HTTP endpoint exposes OpenAI-compatible chat completions, and a Python API provides both blocking generation and a polling loop for token-by-token streaming.</p>
+<h2>Ecosystem Position</h2>
+<p>Infire overlaps with <a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> and <a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a> in high-throughput GPU serving, and with <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a> only for basic GGUF-free generation; its scope is NVIDIA CUDA servers, not CPUs or consumer backends. Cloudflare's internal benchmark on 8x H200 with Kimi K2.7 Code reports up to roughly 44% faster prefill and 14% faster decode than SGLang 0.5.18 at higher concurrency, but the company also states that Infire is a generation behind on model support and is not production-ready. Its disaggregation path is complementary to Mooncake's RDMA transport, while its role beside SGLang and vLLM is closer to a reference implementation than a drop-in alternative. Teams needing current model coverage should prefer the established engines.</p>
+<h2>Getting Started</h2>
+<p>Compiling Infire requires a Rust toolchain, an NVIDIA driver, and CUDA toolkit 13.0 or newer. The blog's example starts a server for Kimi K2.7 Code on an 8x H200 machine and sends a chat completion:</p>
+<pre><code class="language-bash">./infire-server \
+  --model-path /path/to/Kimi-K2.7-Code \
+  --listen-ip 127.0.0.1 \
+  --listen-port 1234 \
+  --tensor-parallel-size 8
+
+curl -H 'Content-Type: application/json' \
+  -d '{"messages":[{"role":"user","content":"What is the capital of France?"}]}' \
+  http://127.0.0.1:1234/v1/chat/completions
+</code></pre>
+<p>For smaller experiments, the engine also supports Llama 3.1-8B on a single GPU. The Python package exposes <code>infire.LLM.load(...)</code> for blocking or polling generation. Disaggregated mode needs separate prefill and decode hosts, Mooncake RDMA networking, and a private network because it has no application-layer authentication.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Kernel and runtime research</strong>: study how a Rust host coordinates CUDA kernels, MoE routing, MLA caches, and multi-GPU execution in one repository.</li>
+<li><strong>Disaggregated serving prototype</strong>: reproduce the router/prefill/decode topology with Mooncake RDMA to measure KV-transfer cost and concurrency behavior.</li>
+<li><strong>Large-MoE benchmarking</strong>: compare Kimi K2.7 Code or Llama 4 Scout throughput against SGLang or vLLM on identical hardware.</li>
+<li><strong>Python streaming integration</strong>: use the polling API to drive token generation from a Rust executor inside a custom application.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Apache-2.0 Rust and CUDA source with a detailed engineering blog explaining design choices and lessons.</li>
+<li>Implements multi-GPU MoE inference, MLA KV caching, tensor/pipeline parallelism, and RDMA prefill/decode disaggregation.</li>
+<li>Provides both an OpenAI-compatible HTTP endpoint and a Python API with blocking and polling generation.</li>
+<li>Cloudflare publishes concrete internal benchmark results and the hardware topology, which helps others reproduce the setup.</li>
+<li>The repository had 221 GitHub stars and a push within the window, indicating real interest in the release.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Infire is explicitly a reference implementation and not production-ready; Cloudflare says it is a generation behind on newer models and does not plan to use it for new deployments. The code is tied to NVIDIA CUDA 13.0 and large GPU topologies, and the documented Kimi example assumes 8x H200 GPUs. Disaggregated serving requires RDMA-capable network interfaces, Mooncake, and a private network because there is no application-layer authentication, and it supports only FP8 KV cache. Model support is narrow and lags releases such as Kimi K3.1 Pro; supporting new architectures requires manual kernel and engine review. Cloudflare's throughput numbers are internal and were not independently reproduced here, and no local build or run was performed for this entry.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Infire belongs in the inference-engine phase as a research reference beside <a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a>, <a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a>, and <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a>. Read it when studying Rust-based GPU runtimes, MoE serving, or disaggregated prefill/decode with <a href="../../tools/serving-and-deployment/mooncake.md" rel="noopener noreferrer nofollow" target="_blank">Mooncake</a>. It is not the default choice for production model serving; use the mature engines when model coverage, community support, and stable operations matter more than reading a compact custom implementation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/cloudflareresearch/infire" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://blog.cloudflare.com/open-sourcing-infire" rel="noopener noreferrer nofollow" target="_blank">Cloudflare open-source blog</a></li>
+<li><a href="https://github.com/kvcache-ai/Mooncake" rel="noopener noreferrer nofollow" target="_blank">Mooncake KV transport</a></li>
+<li><a href="https://www.cloudflare.com/developer-platform/products/workers-ai/" rel="noopener noreferrer nofollow" target="_blank">Cloudflare Workers AI</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer — draft</em></p>
+</div></article></div>
+  </body>
+</html>

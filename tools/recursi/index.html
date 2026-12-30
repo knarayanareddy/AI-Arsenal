@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recursi · AI Arsenal</title>
+    <meta name="description" content="Recursively self-improving vibe-coding environment; AGPL-3.0 source on GitHub, with the hosted site offline as of 2026-12-27" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/recursi/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Recursi · AI Arsenal">
+    <meta property="og:description" content="Recursively self-improving vibe-coding environment; AGPL-3.0 source on GitHub, with the hosted site offline as of 2026-12-27">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/recursi/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Recursi · AI Arsenal">
+    <meta name="twitter:description" content="Recursively self-improving vibe-coding environment; AGPL-3.0 source on GitHub, with the hosted site offline as of 2026-12-27">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Recursi · AI Arsenal","description":"Recursively self-improving vibe-coding environment; AGPL-3.0 source on GitHub, with the hosted site offline as of 2026-12-27","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/recursi/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Recursi</h1><p class="ssg-lede">Recursively self-improving vibe-coding environment; AGPL-3.0 source on GitHub, with the hosted site offline as of 2026-12-27</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> Recursi is an inactive experiment. The hosted site recursi.dev no longer resolves (checked 2026-12-27), and the source repository — now under Lunocracy/recursi, AGPL-3.0, 9 stars — has not been pushed since 2026-07-04. The idea is a client-side "vibe coding" environment that drives web chatbots without API fees; do not depend on it.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Recursi described itself as a recursively self-improving vibe-coding environment: a browser-based workspace ("Vibes") for building web pages from small composable functions while working inside web chatbot interfaces such as Claude, Gemini via AI Studio or ChatGPT, without paying model API fees. It launched on Product Hunt in June 2026, was released as AGPL-3.0 source on GitHub, and positioned itself as a fast, visual, human-in-the-loop environment that was partly built with itself. By 2026-12-27 the hosted site recursi.dev did not resolve, the repository had redirected from RecursiveSelfImprovement/recursi to Lunocracy/recursi, and its last push was 2026-07-04.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>It stays catalogued because "inactive" is useful information: the entry records a 2026 experiment in chatbot-driven, no-API-fee vibe coding and warns readers not to build on it. The source remains available under AGPL-3.0 for anyone studying the UX pattern or self-hosting, but there is no live service, no support and no recent development.</p>
+<h2>Key Features</h2>
+<p>These are the features shipped before the project went inactive in July 2026.</p>
+<ul>
+<li>Browser workspace that keeps the user in the conversation while AI generates web pages from small composable functions</li>
+<li>Workflow designed around existing web chatbot UIs rather than paid model APIs, so no API fees</li>
+<li>Sample apps and templates, including a YouTube playlist app and a piano MIDI game</li>
+<li>AGPL-3.0 source on GitHub; client-side, no sign-up required for the hosted version while it was live</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The project is a client-side web application: the UI runs in the browser (using browser capabilities such as file system access and IndexedDB) and composes pages from small functions, with the user copying prompts and results to and from web chatbot interfaces instead of calling a model API directly. That design explains the "no API fees" claim and also why the project depended on a hosted front end; with recursi.dev offline, the only remaining path is to clone the GitHub repository and run it yourself.</p>
+<h2>Getting Started</h2>
+<p>The hosted app is unavailable. To inspect or run the source:</p>
+<pre><code class="language-bash">git clone https://github.com/Lunocracy/recursi
+cd recursi
+# inspect package.json / web/ for local run instructions
+</code></pre>
+<p>Expect an experiment rather than a maintained install path; the repository has not been pushed since 2026-07-04.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Reading the pattern</strong>: study how a client-side workspace bridges web chatbot UIs and generated web pages without API keys.</li>
+<li><strong>Self-hosted experiment</strong>: clone and run the AGPL-3.0 source locally if you accept that it is unmaintained.</li>
+<li><strong>Historical reference</strong>: compare with actively maintained vibe-coding or agent builders when evaluating no-API-fee approaches.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The no-API-fee, chatbot-driven approach is an unusual and cheap way to experiment with AI-assisted page building.</li>
+<li>The source is published under AGPL-3.0, so it can be read, forked and self-hosted.</li>
+<li>The June 2026 Product Hunt launch and newsletter coverage give a clear record of the original promises.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Hosted site is offline</strong>: recursi.dev did not resolve on 2026-12-27, so the product is not usable as a service.</li>
+<li><strong>Inactive repository</strong>: last push 2026-07-04 and only 9 stars; no support or security updates.</li>
+<li><strong>Relies on web chatbot interfaces</strong>, which can change or block automation, and the "self-improving" framing was marketing rather than a demonstrated architecture.</li>
+<li><strong>Not production tooling</strong>: no API, no team features, no vendor commitment.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Study or fork</em>: clone the AGPL-3.0 repository and treat it as a sketch; check licence obligations before reusing code in another product.</li>
+<li><em>Alternatives</em>: for an actively maintained agent builder, evaluate <code>claude-artifact-player</code> (Vesta Player) for local artifact playback or a maintained coding agent entry for building pages; for a self-hosted chat UI, evaluate <code>open-webui</code>.</li>
+<li>There is no live API or hosted endpoint to integrate with.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/Lunocracy/recursi" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://www.producthunt.com/products/recursi-self-improving-vibe-coding-env" rel="noopener noreferrer nofollow" target="_blank">Original Product Hunt listing</a></li>
+<li><a href="https://toolradar.com/tools/recursi" rel="noopener noreferrer nofollow" target="_blank">ToolRadar listing</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Launched on Product Hunt in June 2026 ("Self improving vibe coding env with no API fees") and featured in Techpresso; a Hacker News Showcase analysis called the self-improving claim marketing rather than architecture.</li>
+<li>By December 2026 the hosted site was offline and the repository had not been updated since July 2026.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-27 by @maintainer; verified via DNS check, GitHub repository and launch listings.</em></p>
+</div></article></div>
+  </body>
+</html>

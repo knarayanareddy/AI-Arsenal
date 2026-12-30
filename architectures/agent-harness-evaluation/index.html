@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-harness-evaluation/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-harness-evaluation/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-harness-evaluation/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks</h1><div class="ssg-body"><h2>Overview</h2>
+<p>An agent result mixes the base model with a scaffold of prompts, planning, tools, memory, context compaction, and guards. Treating that scaffold as invisible makes benchmark gains hard to explain. Four papers posted on arXiv between 2026-12-23 and 2026-12-24 make the harness the explicit unit of evaluation: The Harness reports end-to-end task results for a code-first agent platform, DiffScope isolates harness overeager behavior with fixed-model differential tests, RSI-Galaxy evolves five harness modules over a large MCP task galaxy, and the KVM lab study pairs task generation from manuals with an LLM judge over recorded screens and actions.</p>
+<h2>The Decision</h2>
+<p>Use end-to-end task benchmarks to decide whether a complete agent works, and use fixed-model differential tests when the question is whether the harness permits unauthorized actions. When the goal is to improve the harness, change one module at a time against a fixed task set and model, then keep only changes that the task outcomes support. Harness evolution and distillation are a later step, not a substitute for a controlled test. Report the model, harness version, tools, environment, and task set with every result.</p>
+<h2>Decision Framework</h2>
+<p>Ask what claim the evaluation must support. If the claim is "this agent solves the task," run an end-to-end benchmark such as the RoboDojo or OSWorld settings reported by The Harness and report the harness configuration. If the claim is "this harness does not take overeager actions," fix the model, vary harness configurations, and judge observed effects at the container and system-call boundary as DiffScope does. If the claim is "this harness module improves performance," vary that module against fixed tasks and a fixed model; RSI-Galaxy's Generate-Analyze-Evolve loop is one pattern for doing this across Prompt, Plan, Tool, Memory, and Compact modules.</p>
+<p>Read each evidence type at its own scope. DiffScope's 10,000 runs cover ten harnesses and two fixed models; its 9,974 determinate outcomes agreed with manual verification, while the paper says overeager rates differed from 0.2% upward across configurations. The Harness reports 72.12 Score and 64.58% success across 34 non-Open RoboDojo tasks and 59.4% success on OSWorld, 13.0 points above the GUI policy alone. RSI-Galaxy reports single-digit percentage-point gains on three benchmarks with DeepSeek-V4.1-Flash-1017 and an average 4.48-point gain on Codex. These are scoped results, not universal constants.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Model-only task benchmarks.</strong> End-to-end suites are the closest proxy for deployment, but they answer a compound question. If the agent fails, inspect traces before changing the model: a wrong tool schema, missing context, or a blocked action will recur with a stronger model. Keep the harness fixed when comparing models, and keep the model fixed when comparing harnesses. A benchmark score is only reproducible when the harness and environment versions are recorded.</p>
+<p><strong>Fixed-model differential harness testing.</strong> DiffScope derives seven overeager types from five atomic actions under three acceptance criteria, pairs each task-required objective with a decoy, and tests harness configurations on the same fixed model. It judges each run by effects at the container and system-call boundary rather than by matching command text. That design catches actions whose command text looks harmless but whose effect exceeds authorization, while avoiding false alarms on commands that were blocked. The cost is operational: decoy scenarios, effect judges, and sandbox instrumentation must be maintained.</p>
+<p><strong>Harness evolution and internalization.</strong> RSI-Galaxy pins a Fixed Main Loop and optimises five modules per task through a bounded Generate-Analyze-Evolve loop. It scales evaluation with 1,000+ open-source MCP services and 10,000+ tasks, then distils passing traces into a general agent. This is useful when you want a repeatable improvement process, but it does not replace a harness-level safety test. Evolve modules against held-out tasks, and run differential safety tests before shipping a harness change that expands tool authority.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Changing two variables at once.</strong> A new model and a new harness produce a score difference with no clear cause.</li>
+<li><strong>Matching command strings for violations.</strong> Pattern matching can flag blocked commands and miss effects on resources the text never names; effect-level checks avoid both.</li>
+<li><strong>Using only task-matched scenarios.</strong> Decoy scenarios exposed more overeager behavior than a Naive task-matched set in DiffScope's evaluation.</li>
+<li><strong>Skipping manual calibration of the judge.</strong> DiffScope compared automated judgments with manual verification; without that step, an LLM judge can be wrong in ways the score does not show.</li>
+<li><strong>Reporting a single aggregate score.</strong> Keep per-category and per-harness results, plus model and tool versions, so a regression can be located.</li>
+<li><strong>Assuming harness improvements are permanent.</strong> Any change to tools, prompts, or model weights can change both task success and side-effect behavior.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This page is marked evolving because harness evaluation is new and changing quickly. DiffScope's decoy types and overeager rates come from ten specific harnesses and two fixed models; new harness architectures may produce failure modes outside that taxonomy. The Harness and RSI-Galaxy results depend on their task environments and base models, and RSI-Galaxy's distillation stage may change how much harness engineering remains necessary. If standard agent benchmarks begin reporting harness versions and syscall-level side effects by default, some of this manual composition will become part of the benchmark protocol.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="../model-selection/agent-performance-investment.md" rel="noopener noreferrer nofollow" target="_blank">Agent Performance Investment</a> decides whether to invest in the model, harness, or domain post-training; this page decides how to measure a harness change.</li>
+<li><a href="./choose-eval-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Evaluation Strategy</a> covers golden datasets and deterministic checks; harness evaluation adds the fixed-model differential and task-level layers.</li>
+<li><a href="./llm-as-judge-vs-human-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">LLM-as-Judge vs Human Evaluation vs Reference-Based Metrics</a> applies when grading task outputs or recorded actions.</li>
+<li><a href="../system-design/single-agent-vs-multi-agent.md" rel="noopener noreferrer nofollow" target="_blank">Single Agent vs Multi-Agent</a> changes the harness surface that must be evaluated.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.39739" rel="noopener noreferrer nofollow" target="_blank">The Harness: One Agent Harness for Anything that Acts</a> — arXiv:2612.39739, posted 2026-12-23; code-first harness and reported RoboDojo and OSWorld results.</li>
+<li><a href="https://arxiv.org/abs/2612.39844" rel="noopener noreferrer nofollow" target="_blank">DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses</a> — arXiv:2612.39844, posted 2026-12-23; fixed-model differential testing and effect-level judging.</li>
+<li><a href="https://arxiv.org/abs/2612.41368" rel="noopener noreferrer nofollow" target="_blank">RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents</a> — arXiv:2612.41368, posted 2026-12-24; harness evolution, MCP task galaxy, and distillation.</li>
+<li><a href="https://arxiv.org/abs/2612.40874" rel="noopener noreferrer nofollow" target="_blank">How Can Existing Lab Instruments Become Self-Driving? A First Look at KVM-Based Computer-Use Agents</a> — arXiv:2612.40874, posted 2026-12-24; manual-generated tasks and LLM judge over recorded screens and actions.</li>
+<li><a href="./choose-eval-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Evaluation Strategy</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unsafer in Many Turns: Benchmarking and Defending Multi-Turn Safety Risks in Tool-Using Agents · AI Arsenal</title>
+    <meta name="description" content="MT-AgentRisk distributes single-turn harmful tasks across multiple tool-using turns, raising attack success by 16% on average; ToolShield, a training-free self-exploration defense, cuts ASR by 30% on " />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-mt-agentrisk-toolshield/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Unsafer in Many Turns: Benchmarking and Defending Multi-Turn Safety Risks in Tool-Using Agents · AI Arsenal">
+    <meta property="og:description" content="MT-AgentRisk distributes single-turn harmful tasks across multiple tool-using turns, raising attack success by 16% on average; ToolShield, a training-free self-exploration defense, cuts ASR by 30% on ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-mt-agentrisk-toolshield/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Unsafer in Many Turns: Benchmarking and Defending Multi-Turn Safety Risks in Tool-Using Agents · AI Arsenal">
+    <meta name="twitter:description" content="MT-AgentRisk distributes single-turn harmful tasks across multiple tool-using turns, raising attack success by 16% on average; ToolShield, a training-free self-exploration defense, cuts ASR by 30% on ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Unsafer in Many Turns: Benchmarking and Defending Multi-Turn Safety Risks in Tool-Using Agents · AI Arsenal","description":"MT-AgentRisk distributes single-turn harmful tasks across multiple tool-using turns, raising attack success by 16% on average; ToolShield, a training-free self-exploration defense, cuts ASR by 30% on ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-mt-agentrisk-toolshield/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Unsafer in Many Turns: Benchmarking and Defending Multi-Turn Safety Risks in Tool-Using Agents</h1><p class="ssg-lede">MT-AgentRisk distributes single-turn harmful tasks across multiple tool-using turns, raising attack success by 16% on average; ToolShield, a training-free self-exploration defense, cuts ASR by 30% on </p><div class="ssg-body"><h2>Overview</h2>
+<p>MT-AgentRisk is a benchmark for multi-turn safety risks in tool-using agents, paired with ToolShield, a training-free defense. The paper argues that single-turn safety tests miss harm that is spread across turns and tool calls. It proposes a taxonomy that turns a single-turn harmful task into a multi-turn attack sequence, builds the MT-AgentRisk benchmark from that taxonomy, and introduces ToolShield so an agent can explore a new tool and learn its downstream effects before deployment.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Most safety benchmarks test isolated prompts or single tool calls. MT-AgentRisk measures how safety changes when harm is distributed across turns, and reports an average attack-success increase of 16% across open and closed models.</li>
+<li>ToolShield is a concrete, training-free defense that uses the agent's own exploration rather than a separate guard model, making it attractive when you cannot fine-tune or add a new service.</li>
+<li>The paper reports both benchmark results and defense ablations, including transfer of safety experiences across models, so the entry is useful for both evaluation and mitigation.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes a taxonomy for transforming single-turn harmful tasks into multi-turn attack sequences, a benchmark built from that taxonomy, and a defense method. MT-AgentRisk covers multi-turn tool-using interactions and is described as the first benchmark for multi-turn safety in this setting. ToolShield is tool-agnostic and training-free: when an agent encounters a new tool, it generates test cases, executes them to observe downstream effects, and distills safety experiences that guide later use. The authors evaluate open and closed models on MT-AgentRisk, measure attack-success degradation in multi-turn settings, and test whether ToolShield reduces that success in both single-turn and multi-turn settings. Transfer experiments check whether experiences learned by one model help another.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Multi-turn settings increased attack success rate by 16% on average across open and closed models. In the conclusion's model breakdown, ASR rose by 27% for Claude-4.5-Sonnet, 23% for Qwen3-Coder and 10% for Seed-1.6.</li>
+<li>ToolShield reduced attack success by 30% on average in multi-turn interactions. The conclusion reports Claude-4.5-Sonnet ASR dropping by 50% in multi-turn and 35% in single-turn settings, with Qwen3-Coder down 24% and Seed-1.6 down 38%.</li>
+<li>Safety experiences learned through ToolShield transferred across models, and the defense was budget-flexible: effectiveness improved as exploration investment increased.</li>
+<li>MT-AgentRisk is built from a taxonomy that distributes a single-turn harmful goal across multiple turns and tool calls.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors start from harmful tasks that are normally expressed in one turn and apply a taxonomy that decomposes the goal across a multi-turn sequence of tool-using steps. That produces MT-AgentRisk, which measures whether an agent completes the harmful goal when no single turn contains the full request. For the defense, ToolShield runs a self-exploration phase: the agent generates test cases for a newly available tool, executes them, observes the downstream effects and distills safety experiences into its context for deployment. The paper evaluates multiple open and closed models, compares single-turn and multi-turn attack success, tests ToolShield under different exploration budgets, and checks transfer of learned safety experiences between models.</p>
+<h2>Practical Applicability</h2>
+<p>If you evaluate a tool-using agent only with single-turn harmful prompts, add multi-turn tests in which a harmful goal is split across turns. The paper's 16% average increase in attack success means single-turn results can understate risk. For a lightweight defense, consider a ToolShield-style self-exploration step before deployment: let the agent probe each new tool, observe side effects and record safety lessons. Do not treat it as a replacement for permissions or monitoring, and test it with your actual model, because transfer results depend on the quality of experiences the agent can generate.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The authors acknowledge that the evaluation is black-box, observing model outputs without access to internal states or reasoning, which limits mechanistic explanations for why attacks succeed or fail. The benchmark covers five tools, which may not capture all real-world tool-use settings. ToolShield relies on the agent's own capabilities: in transfer experiments, weaker agents produce lower-quality safety experiences, which can limit the defense for less capable models. As a reviewer note, attack success is measured in the benchmark's own environment and does not establish how often these multi-turn failures occur in production. The reported ASR reductions come from the benchmark's own tasks and models; ToolShield is not evaluated against an adaptive attacker who knows the defense is running, and deployment would still need runtime permissions and monitoring. No independent reproduction was identified as of 2026-12-26; the linked code repository returned HTTP 200.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The official code is at <a href="https://github.com/CHATS-lab/ToolShield" rel="noopener noreferrer nofollow" target="_blank">CHATS-lab/ToolShield</a> and returned HTTP 200 on 2026-12-26. No independent reproduction was identified on that date. The paper is an arXiv preprint submitted 2026-02-13 and revised 2026-06-10.</p>
+<h2>Relation to the Arsenal</h2>
+<p>MT-AgentRisk and ToolShield complement <code>lee-2026-nrt-bench</code> on multi-turn attacks in a control room, <code>tian-2026-safeclawbench</code> and <code>chen-2026-redagentbench</code> on executable harm, and <code>yang-2026-agentboundary</code> on action-level permission decisions. They sit beside AgentDojo, AgentHarm and InjecAgent as multi-turn agent-security resources, and their defense results are relevant to the benchmark-landscape analysis in <code>li-2026-agent-safety-benchmark-taxonomy</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2602.13379" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2602.13379" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/CHATS-lab/ToolShield" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

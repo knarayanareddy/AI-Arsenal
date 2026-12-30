@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenRubrics: Towards Scalable Synthetic Rubric Generation for Reward Modeling and LLM Alignment · AI Arsenal</title>
+    <meta name="description" content="OpenRubrics builds large-scale prompt-rubric pairs with Contrastive Rubric Generation, deriving hard rules and principles from preferred-rejected pairs; its Rubric-RM beats size-matched baselines by 8" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2026-openrubrics/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OpenRubrics: Towards Scalable Synthetic Rubric Generation for Reward Modeling and LLM Alignment · AI Arsenal">
+    <meta property="og:description" content="OpenRubrics builds large-scale prompt-rubric pairs with Contrastive Rubric Generation, deriving hard rules and principles from preferred-rejected pairs; its Rubric-RM beats size-matched baselines by 8">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2026-openrubrics/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OpenRubrics: Towards Scalable Synthetic Rubric Generation for Reward Modeling and LLM Alignment · AI Arsenal">
+    <meta name="twitter:description" content="OpenRubrics builds large-scale prompt-rubric pairs with Contrastive Rubric Generation, deriving hard rules and principles from preferred-rejected pairs; its Rubric-RM beats size-matched baselines by 8">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenRubrics: Towards Scalable Synthetic Rubric Generation for Reward Modeling and LLM Alignment · AI Arsenal","description":"OpenRubrics builds large-scale prompt-rubric pairs with Contrastive Rubric Generation, deriving hard rules and principles from preferred-rejected pairs; its Rubric-RM beats size-matched baselines by 8","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/liu-2026-openrubrics/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OpenRubrics: Towards Scalable Synthetic Rubric Generation for Reward Modeling and LLM Alignment</h1><p class="ssg-lede">OpenRubrics builds large-scale prompt-rubric pairs with Contrastive Rubric Generation, deriving hard rules and principles from preferred-rejected pairs; its Rubric-RM beats size-matched baselines by 8</p><div class="ssg-body"><h2>Overview</h2>
+<p>Rubric-based reward modelling represents response quality as structured criteria instead of a single scalar, but producing reliable rubrics at scale is difficult. OpenRubrics contributes a large collection of prompt-rubric pairs for training rubric generators and rubric-based reward models. Its Contrastive Rubric Generation method contrasts preferred and rejected responses to derive both hard rules and implicit principles, then filters inconsistent rubrics; the resulting Rubric-RM is evaluated on reward-model benchmarks and as a reward signal for policy training.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It gives reward-model builders a method to generate explicit, multi-dimensional rubrics rather than opaque scalar preferences.</li>
+<li>Contrasting preferred and rejected responses is a concrete way to surface constraints and qualities that a single positive example would not reveal.</li>
+<li>The paper reports transfer to policy models on instruction following and biomedical tasks, connecting reward-model gains to alignment outcomes.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>OpenRubrics consists of data and a generation procedure. Contrastive Rubric Generation takes preferred-rejected response pairs and extracts hard rules that the rejected answer violates alongside principles that describe the preferred answer's implicit qualities. A consistency filter removes rubrics that disagree with the preference label. The resulting prompt-rubric collection trains rubric generators and Rubric-RM, a reward model that scores answers against structured rubrics, which is then used to align policy models.</p>
+<h2>Key Results</h2>
+<ul>
+<li>OpenRubrics provides a large-scale collection of (prompt, rubric) pairs and introduces Contrastive Rubric Generation, which derives hard rules and principles from preferred versus rejected responses (2026).</li>
+<li>Filtering noisy rubrics by preserving preference-label consistency is part of the pipeline; the rubric-based reward model Rubric-RM surpasses strong size-matched baselines by 8.4% across multiple reward-modeling benchmarks (2026).</li>
+<li>The reported gains transfer to policy models on instruction-following and biomedical benchmarks, showing the reward model's usefulness beyond reward-model evaluation (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>For each prompt with a preferred and a rejected response, CRG prompts a model to contrast the two and write explicit rules (constraints the rejected response breaks) and principles (qualities the preferred response exhibits). Rubrics that contradict the known preference label are filtered out. The cleaned prompt-rubric pairs train a rubric generator and a rubric-based reward model, Rubric-RM, which evaluates candidate responses criterion by criterion. Experiments compare Rubric-RM with size-matched reward models on several benchmarks and test policy alignment using the reward model.</p>
+<h2>Practical Applicability</h2>
+<p>If you need a reward model for judging responses that must satisfy explicit constraints plus qualitative dimensions, generating rubrics from contrastive preference pairs is a tractable alternative to scalar preference labels. Keep the label-consistency filter — rubrics that contradict a known winner inject noise. Validate Rubric-RM on your domain before using it as a policy reward, because rubric scores can be gamed by answers that satisfy wording while missing intent. Rubric evaluation also adds inference cost per candidate; batch or cache evaluations where possible.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports an 8.4% margin over size-matched baselines but does not specify whether it is absolute or relative, nor does it name the reward-model benchmarks or list absolute scores. Rubric generation and rubric-based scoring depend on a capable LLM judge, adding cost and potential judge bias; the abstract does not quantify either. Transfer to policy models is limited to instruction-following and biomedical tasks in the summary, and rubric quality on open-ended creative work is unverified. No code or dataset link was listed on the arXiv page checked on 2026-12-26, and no independent reproduction was identified; the ACL 2026 venue comes from OpenAlex.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-26. The arXiv comments mention an updated OpenRubrics dataset, reward models and results, but no repository link was present on the abstract page, so release access must be checked elsewhere. Follow-up work may test rubric rewards for agent trajectories or safety constraints; no such results are recorded here.</p>
+<h2>Relation to the Arsenal</h2>
+<p>OpenRubrics sits beside reward-model work such as Skywork-Reward-V2 and RLHF/DPO entries. It connects to evaluation practice for rubric-based grading and to alignment pipelines that need interpretable reward signals.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2510.07743" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2510.07743" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Building Executable Agent Benchmarks from Plain-Language Requests · AI Arsenal</title>
+    <meta name="description" content="Use a skill library, independent plan review, and execution-based verification to build agent benchmarks that discriminate between models" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/building-executable-agent-benchmarks/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Building Executable Agent Benchmarks from Plain-Language Requests · AI Arsenal">
+    <meta property="og:description" content="Use a skill library, independent plan review, and execution-based verification to build agent benchmarks that discriminate between models">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/building-executable-agent-benchmarks/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Building Executable Agent Benchmarks from Plain-Language Requests · AI Arsenal">
+    <meta name="twitter:description" content="Use a skill library, independent plan review, and execution-based verification to build agent benchmarks that discriminate between models">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Building Executable Agent Benchmarks from Plain-Language Requests · AI Arsenal","description":"Use a skill library, independent plan review, and execution-based verification to build agent benchmarks that discriminate between models","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/building-executable-agent-benchmarks/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Building Executable Agent Benchmarks from Plain-Language Requests</h1><p class="ssg-lede">Use a skill library, independent plan review, and execution-based verification to build agent benchmarks that discriminate between models</p><div class="ssg-body"><h2>Overview</h2>
+<p>Building a useful agent benchmark by hand is slow, but asking a single LLM to generate questions and answers often produces easy tests that do not separate models. <em>BenchSage</em> (posted 2026-12-24) turns a plain-language request into a verified agent benchmark by combining a reusable skill library with a four-role pipeline. The paper reports distilling 1,167 existing benchmark papers and repositories across 15 domains into 269 reusable skills, then using independent agents to review the plan before construction and to verify the finished tasks through execution. The authors evaluated 14 solver models across 30 benchmarks for Coding and Scientific Discovery and found that baseline methods produced easy tasks where most models scored above 81% and ranking reliability fell near zero.</p>
+<h2>Why It's in the Arsenal</h2>
+<p><a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a> gives the concepts; this paper addresses the construction problem. <a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a> assumes a golden set already exists. BenchSage is useful when the domain is new and no public benchmark fits, because it structures how to borrow skills, require independent review, and verify tasks by running them rather than by asking another model whether they look good.</p>
+<h2>Key Features</h2>
+<ul>
+<li>A skill library distilled from 1,167 benchmark papers and repositories across 15 domains into 269 reusable skills.</li>
+<li>A four-role pipeline in which independent agents review the plan before construction and verify finished tasks through execution.</li>
+<li>An evaluation with 14 solver models on 30 constructed benchmarks across Coding and Scientific Discovery.</li>
+<li>Reported outcomes: BenchSage achieved the highest task discrimination, split-half reliability, and LLM-judged validity in the study, compared with baselines that produced tasks where most models scored above 81%.</li>
+<li>Trajectory inspection found two recurring failure modes: coding agents often stop when existing tests pass, leaving edge cases or existing functionality broken; scientific-discovery agents run scripts cleanly but skip data cleaning or state conclusions that contradict their own output.</li>
+<li>The arXiv record lists a CC BY-NC-SA 4.0 licence for the paper.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A plain-language request first selects from or adapts the skill library, so the builder does not start from an empty prompt. The plan phase defines the task, environment, tools, and success checks. A separate reviewer role inspects that plan before construction; separation matters because a builder that checks its own plan tends to confirm its own assumptions. The construct phase creates the executable task and any fixtures. A verifier role then runs the task through execution, checking that it is solvable and that success can be measured. Finally, the benchmark is evaluated against a panel of solvers: useful tasks should discriminate between stronger and weaker models, remain reliable across halves of the task set, and expose failure trajectories that a domain expert can inspect. The pipeline's check is not "does this question sound hard" but "do solvers actually fail, and does the failure trace make sense".</p>
+<p>An internal version can follow the same control flow without the full Benchmark paper corpus. Build a small library of task patterns from your own postmortems and bug reports, require a second reviewer agent or engineer to approve each plan, and run the verifier against at least one known-good solution and one known-bad solution. Report per-task pass rates across multiple agents; drop tasks that all solvers pass or all fail for reasons unrelated to the skill being measured.</p>
+<h2>Getting Started</h2>
+<ol>
+<li>Collect 10–20 source tasks, papers, or postmortems in your target domain and extract reusable skill notes: environment setup, tools, common traps, and verification methods.</li>
+<li>Write a plain-language benchmark request with scope and output format; have a planner turn it into a task specification.</li>
+<li>Add an independent review step that checks solvability, ambiguity, hidden assumptions, and whether the proposed success check measures the intended skill.</li>
+<li>Build the task and run a verifier against it. Reject tasks that fail setup, have flaky checks, or can be solved by trivial behaviour.</li>
+<li>Evaluate with at least five solver configurations, including weak and strong models. Keep tasks that discriminate and drop those where every model passes; inspect trajectories for the two failure modes the paper names.</li>
+<li>Record split-half reliability and review a sample of tasks manually. LLM-judged validity is a signal, not a substitute for reading the tasks.</li>
+</ol>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>New domain benchmark:</strong> create coding or data-analysis tasks for an internal language, tool, or workflow that no public benchmark covers.</li>
+<li><strong>Trajectory diagnosis:</strong> find where agents stop early or skip data-cleaning steps by inspecting verification and solver traces.</li>
+<li><strong>Benchmark refresh:</strong> reuse skill notes to generate fresh variants when public tasks become contaminated or saturated.</li>
+<li><strong>Team onboarding:</strong> turn senior engineers' troubleshooting patterns into executable scenarios that new hires or agents can attempt.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The skill library reduces duplicated effort across benchmark construction. Independent plan review and execution verification target two common benchmark defects: plausible but broken tasks, and tasks that cannot distinguish capable solvers. The paper's solver-trajectory inspection connects scores to concrete failure modes such as premature stopping after existing tests pass.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>This review is abstract-level; the arXiv record listed no code repository, and the pipeline was not run. The 30 benchmarks and 14 solver models are the authors' evaluation, and "highest LLM-judged validity" is itself partly model-judged. The paper's CC BY-NC-SA licence may limit reuse of its text or artifacts; check before adapting material. Synthesised tasks can encode the builder's assumptions or benchmark contamination, and automated verification can confirm a task is runnable without proving it measures the intended skill. If a reputable public benchmark already measures your capability, use that instead; this approach is for gaps, not for replacing validated benchmarks with homemade ones.</p>
+<h2>Integration Patterns</h2>
+<p>Use this construction pipeline before the CI gate in <a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a>. Validate the resulting tasks with <a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a> and use adaptive sampling from <a href="./evaluating-agent-benchmarks-with-adaptive-sampling.md" rel="noopener noreferrer nofollow" target="_blank">Evaluating Agent Benchmarks with Adaptive Sampling</a> to control solver cost. For production-operation tasks, add the forward replay design in <a href="./verifying-agent-completion-with-production-replay.md" rel="noopener noreferrer nofollow" target="_blank">Verifying Agent Completion with Production Replay</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40707" rel="noopener noreferrer nofollow" target="_blank">BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests</a> — arXiv:2612.40707, posted 2026-12-24.</li>
+<li><a href="https://arxiv.org/pdf/2612.40707" rel="noopener noreferrer nofollow" target="_blank">Paper PDF</a></li>
+<li><a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a></li>
+<li><a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a></li>
+<li><a href="./evaluating-agent-benchmarks-with-adaptive-sampling.md" rel="noopener noreferrer nofollow" target="_blank">Evaluating Agent Benchmarks with Adaptive Sampling</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>BenchSage was posted to arXiv on 2026-12-24. The arXiv metadata listed no official code link when checked on 2026-12-28. No independent reproduction or production deployment report was identified.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

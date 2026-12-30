@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fiddler AI · AI Arsenal</title>
+    <meta name="description" content="AI observability and security platform with real-time guardrails, custom evaluators, and agent and model monitoring" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/fiddler-ai/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fiddler AI · AI Arsenal">
+    <meta property="og:description" content="AI observability and security platform with real-time guardrails, custom evaluators, and agent and model monitoring">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/fiddler-ai/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Fiddler AI · AI Arsenal">
+    <meta name="twitter:description" content="AI observability and security platform with real-time guardrails, custom evaluators, and agent and model monitoring">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Fiddler AI · AI Arsenal","description":"AI observability and security platform with real-time guardrails, custom evaluators, and agent and model monitoring","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/fiddler-ai/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Fiddler AI</h1><p class="ssg-lede">AI observability and security platform with real-time guardrails, custom evaluators, and agent and model monitoring</p><div class="ssg-body"><h2>Overview</h2>
+<p>Fiddler AI is an enterprise observability and security platform for AI systems. It places guardrail checks on live prompts and responses and keeps evaluation, experiment, and monitoring views for agents and traditional ML models in the same product. The vendor publishes a free guardrail plan and a usage-priced Developer tier, with self-managed network deployments reserved for Enterprise.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The evaluation market splits between application-trace tools and guardrail vendors. Fiddler overlaps both: the same control plane can show what an agent did and block a response that breaks a policy. That matters for regulated teams that cannot stitch a separate model-monitoring system, an LLM trace store, and an inline filter together. The published sub-80 ms guardrail latency is the vendor's claim and should be re-measured on your traffic before relying on it.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Real-time guardrails for hallucination, toxicity, PII/PHI leakage, prompt injection, and jailbreaks using the vendor's Centor models.</li>
+<li>Unified observability for agentic and predictive systems, including tests and experiments.</li>
+<li>Custom evaluators and the ability to bring your own judge.</li>
+<li>Role-based access control, SSO, and dashboard-driven analysis on higher tiers.</li>
+<li>Enterprise deployment options for SaaS, VPC, and on-premises environments.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Fiddler evaluates model inputs and outputs against configured policies and trust-model checks, returning a verdict and score that an application or gateway can enforce inline. In parallel, traces and evaluation records are stored in the observability layer, where dashboards compare production behaviour with test and experiment runs. The guardrail models are hosted by Fiddler on the SaaS paths; enterprise deployments move the platform into a customer VPC or on-premise network. Because enforcement sits on the request path, latency and availability of the guardrail service become part of the application's reliability budget.</p>
+<h2>Getting Started</h2>
+<p>Start with the Free guardrail plan or request a Developer demo, then connect the platform with the Python client. A minimal client install is:</p>
+<pre><code class="language-bash">pip install fiddler-client
+</code></pre>
+<p>The docs provide separate paths for LLM tracing, guardrail policies, and predictive model monitoring. Define a small evaluation set from real failures before enabling inline blocking, so false positives can be reviewed without affecting users.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Blocking prompt-injection or PII-leaking responses before they reach a customer while retaining the trace for review.</li>
+<li>Comparing two judge prompts or model versions against a labelled test set in the observability workspace.</li>
+<li>Monitoring a fraud model and a support agent from one dashboard for drift, latency, and quality regressions.</li>
+<li>Giving risk and compliance teams a review record that links each guardrail decision to the source trace.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Inline guardrails and trace evaluation use one platform rather than a gateway plugin plus a separate evaluation tool.</li>
+<li>The vendor publishes concrete trust-model categories, including hallucination and jailbreak checks, instead of only generic moderation labels.</li>
+<li>Enterprise buyers can choose SaaS, VPC, or on-premise deployment.</li>
+<li>Bring-your-own-judge support lets teams keep a model they already trust for quality scoring.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>The platform and Centor models are closed source, so the detection logic cannot be inspected or fine-tuned locally. The pricing page does not publish a usage calculator for high-volume traces, making cost forecasting dependent on sales. Inline guardrails add a network dependency and a latency threshold that you must test under failover, since blocking checks sit on the critical path. Teams without compliance or model-risk requirements can usually cover evaluation more cheaply with a focused trace tool and an open evaluator.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Place guardrail calls before response delivery and log every verdict with the trace ID for audit reconstruction.</li>
+<li>Use custom evaluators for domain quality checks while reserving built-in guardrails for safety and data-protection policies.</li>
+<li>Export trace metadata to the existing SIEM or data warehouse when compliance needs longer retention than the dashboard provides.</li>
+<li>In enterprise VPC deployments, co-locate the guardrail endpoint with the inference service to keep the inline hop inside the private network.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.fiddler.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Fiddler AI pricing</a></li>
+<li><a href="https://docs.fiddler.ai/" rel="noopener noreferrer nofollow" target="_blank">Fiddler documentation</a></li>
+<li><a href="https://www.fiddler.ai/guardrails" rel="noopener noreferrer nofollow" target="_blank">Fiddler guardrails overview</a></li>
+<li><a href="https://www.peerspot.com/products/fiddler-ai-reviews" rel="noopener noreferrer nofollow" target="_blank">PeerSpot user reviews</a></li>
+<li><a href="https://techcrunch.com/2026/11/03/crowdstrike-to-shell-out-nearly-500m-for-2-ai-security-startups-as-the-market-for-securing-agents-takes-off" rel="noopener noreferrer nofollow" target="_blank">TechCrunch report on the CrowdStrike agreement</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Fiddler's pricing page lists Integral Ad Science, Thumbtack, LendingPoint, and American Family Insurance among customers; those references are vendor-published. PeerSpot lists seven user reviews averaging 4.1/5, with reviewers citing real-time guardrails against jailbreaks, prompt injection and PII leakage (<a href="https://www.peerspot.com/products/fiddler-ai-reviews" rel="noopener noreferrer nofollow" target="_blank">PeerSpot</a>). TechCrunch reported on 2026-11-03 that CrowdStrike will buy Fiddler AI for about $400 million, subject to the deal closing (<a href="https://techcrunch.com/2026/11/03/crowdstrike-to-shell-out-nearly-500m-for-2-ai-security-startups-as-the-market-for-securing-agents-takes-off" rel="noopener noreferrer nofollow" target="_blank">TechCrunch</a>).</p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS-IF (Code-Switching Instruction Following) · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/cs-if/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="CS-IF (Code-Switching Instruction Following) · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/cs-if/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="CS-IF (Code-Switching Instruction Following) · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CS-IF (Code-Switching Instruction Following) · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/cs-if/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>CS-IF (Code-Switching Instruction Following)</h1><div class="ssg-body"><h2>Overview</h2>
+<p>CS-IF studies instruction following when bilingual users mix languages inside a request. Posted on 2026-12-24, it pairs 5,977 code-switched conversations with English twins that use the same task and code-checked constraints across ten language pairs. The paper reports that all 13 evaluated models do worse under code-switching, by 24 to 56 percentage points, and separates the loss into language drift and constraint-parsing failure.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> constraint satisfaction under code-switching relative to an English twin, plus the decomposition of failures into wrong-language replies and missed constraints.</li>
+<li><strong>Does not measure:</strong> general translation quality, fluency, safety, multi-turn tool use, or open-ended helpfulness; it measures whether explicit constraints are followed and whether the reply language is correct.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<p>Every code-switched conversation has an English twin with the same task and constraints, allowing paired comparison without confounding task difficulty. Verifiers are code-checked, and the repository includes generation scripts, verifier logic, and metrics. The paper reports drift dominating for French, Spanish, and Russian, and parsing failure dominating for four Dravidian pairs in open-weight models. The verified subset contains 5,476 pairs.</p>
+<ul>
+<li><strong>Dataset:</strong> CS-IF: 5,977 conversations over ten language pairs; each code-switched conversation has an English twin with the same task and the same code-checked constraints. A verified subset contains 5,476 pairs.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/RamnathKumar181/CS-IF</li>
+<li><strong>Evaluation setup:</strong> Run evaluate_cs.py and evaluate_en.py on the paired datasets with the same model, then run metrics.py. Constraints are checked by code; the analysis splits the loss into drift (reply in the wrong language) and parsing failure (missed constraint). Report the CS score, the paired English score, the gap, and both failure components.</li>
+<li><strong>Version:</strong> CS-IF benchmark and verifiers (arXiv:2612.41238, posted 2026-12-24)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>instruction-following score under code-switching</strong> — higher is better — Share of code-checked constraints satisfied in the code-switched conversation.</li>
+<li><strong>CS-vs-English gap</strong> — lower is better — Percentage-point drop relative to the paired English twin; the paper reports losses of 24–56 points across 13 models.</li>
+<li><strong>drift rate</strong> — lower is better — Share of failures where the model replies in the wrong language.</li>
+<li><strong>parsing-failure rate</strong> — lower is better — Share of failures where the model misses a constraint regardless of reply language.</li>
+</ul>
+<p>The code-switching score is the share of constraints satisfied on the CS input. The gap is the paired English score minus the CS score, in percentage points; lower is better. Drift is the share of failures caused by replying in the wrong language, while parsing failure is the share caused by missing a constraint regardless of reply language. Those components explain why a single averaged score hides different remedies.</p>
+<h2>How to Run</h2>
+<p>Clone the repository, install the requirements, and run the CS and English evaluations with the same model before computing the paired metrics. The commands below use the Hindi-English dataset and GPT-4o as the documented example.</p>
+<pre><code class="language-bash">git clone https://github.com/RamnathKumar181/CS-IF.git
+cd CS-IF
+pip install -r requirements.txt
+python evaluate_cs.py --dataset dataset/csif_hindi_english_cs.json --models gpt-4o --out results/cs.csv
+python evaluate_en.py --dataset dataset/csif_hindi_english_en.json --models gpt-4o --out results/en.csv
+python metrics.py --cs results/cs.csv --en results/en.csv
+</code></pre>
+<p>Model names are keys in MODEL_REGISTRY in csif_core.py; add an entry to evaluate another model. Dataset files are also on Hugging Face, and the README shows how to score only the verified subset by filtering both CSVs before metrics.py.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>The ten language pairs and code-checked constraint templates cover specific task types; open-ended conversation, safety, and tool use are outside the benchmark.</li>
+<li>The paired English twin is a controlled baseline, not a claim that every real bilingual request has an exactly equivalent translation.</li>
+<li>Results depend on the prompt and on whether the model is asked to reply in English; the paper finds that asking for English replies recovers at most 23% of the gap.</li>
+<li>The dataset and verifiers are public; models trained on CS-IF or similar synthetic pairs may show inflated performance, so report the evaluation date and whether fine-tuning used the data.</li>
+</ul>
+<p>The most useful design choice is the paired English twin: it separates code-switching effects from task difficulty. The benchmark is still made of explicit, code-checkable constraints, so a model that follows an instruction in a mixed-language chat may still fail open-ended criteria. Prompting for English replies reduces drift but does not recover most of the gap, and fine-tuning on a model's own verified answers can recover most of it in some models, which means benchmark results are sensitive to adaptation and not only to pretraining.</p>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>A large gap with mostly drift suggests a reply-language control problem; a large gap with mostly parsing failure points to constraint extraction.</li>
+<li>Compare models after applying the same reply-language prompt; a model may appear better only because it defaults to English.</li>
+<li>Report the verified subset and full set separately if they differ, and keep the paired English baseline in the table.</li>
+<li>Do not generalise from explicit constraint following to free-form bilingual conversation; the benchmark deliberately uses code-checked constraints.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Report the code-switched score, the English-twin score, and the gap together; a high English score can hide a large code-switching loss.</li>
+<li>Break failures into drift and parsing failure, and inspect examples from each; the two require different fixes.</li>
+<li>Separate prompt-only mitigation from fine-tuning results, and record the exact prompt and reply-language instruction.</li>
+<li>Use the verified subset for stricter comparisons if you do not need the full 5,977-conversation set.</li>
+</ul>
+<p>Use CS-IF when a product serves bilingual users and must obey request constraints such as format, length, inclusions, or language. The drift/parsing split points to concrete fixes: language instructions or reply-language enforcement for drift, and clearer constraint parsing for missed items. Pair it with translation-quality and safety benchmarks for a complete multilingual evaluation.</p>
+<h2>Related Benchmarks</h2>
+<p>Existing instruction-following benchmarks such as IFEval and IFBench test constraints in English, while multilingual benchmarks like Global-MMLU test knowledge across languages. CS-IF is distinct because it pairs each code-switched request with an English twin and separates drift from parsing failure.</p>
+<h2>Relation to the Arsenal</h2>
+<p>CS-IF belongs in the multilingual instruction-following evaluation lane. It connects prompt design, constraint verification, and model adaptation. Use it with the catalog's evaluation and structured-output guidance, and keep verifier versions and reply-language prompts fixed when comparing models.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/RamnathKumar181/CS-IF" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/RamnathKumar181/CS-IF" rel="noopener noreferrer nofollow" target="_blank">Hugging Face dataset</a></li>
+<li><a href="https://arxiv.org/abs/2612.41238" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.41238)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authorization-Preserving Context for AI Agents · AI Arsenal</title>
+    <meta name="description" content="This paper specifies a request-complete authorization protocol for agent context: typed fragments carry authority and revocation epochs, proof-carrying transforms preserve bounds, and sealed request a" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/zhu-2026-authorization-preserving-context/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Authorization-Preserving Context for AI Agents · AI Arsenal">
+    <meta property="og:description" content="This paper specifies a request-complete authorization protocol for agent context: typed fragments carry authority and revocation epochs, proof-carrying transforms preserve bounds, and sealed request a">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/zhu-2026-authorization-preserving-context/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Authorization-Preserving Context for AI Agents · AI Arsenal">
+    <meta name="twitter:description" content="This paper specifies a request-complete authorization protocol for agent context: typed fragments carry authority and revocation epochs, proof-carrying transforms preserve bounds, and sealed request a">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Authorization-Preserving Context for AI Agents · AI Arsenal","description":"This paper specifies a request-complete authorization protocol for agent context: typed fragments carry authority and revocation epochs, proof-carrying transforms preserve bounds, and sealed request a","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/zhu-2026-authorization-preserving-context/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Authorization-Preserving Context for AI Agents</h1><p class="ssg-lede">This paper specifies a request-complete authorization protocol for agent context: typed fragments carry authority and revocation epochs, proof-carrying transforms preserve bounds, and sealed request a</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper argues that long-horizon agents cannot rely on source authentication alone when they assemble requests from instructions, tool results, summaries, checkpoints, and handoffs. Even authenticated pieces can become incomplete, role-elevated, cross-scope, stale, or disconnected from a later effect. The authors specify a request-complete protocol for authorization-preserving context lifecycles. Typed fragments carry authority and constraints outside lossy text, proof-carrying transformations preserve those bounds, and certificates tie a sealed request to a claim and a committed-state marker. The evaluation is a reference implementation and audits, not a live agent deployment.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It separates authorization metadata from prompt text and explains why summarization, checkpointing, and handoffs can silently amplify or detach authority.</li>
+<li>The formal properties named in the paper — non-amplification, obligation preservation, scope-safe mobility, freshness, and effect confinement — give security reviewers a precise vocabulary for context pipelines.</li>
+<li>It tests the protocol against frozen Codex CLI and Gemini CLI adapters, which grounds an otherwise abstract security design in real agent harness surfaces.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The contribution is a typed lifecycle model plus a checker for it. Context fragments retain source authority, native-role ceilings, scope, purpose, validity, obligations, lineage, and revocation epochs outside natural-language text. Transformations must be proof-carrying so they preserve the meet of those constraints. A current-state gate seals an exhaustively covered request together with a uniquely claimable outbox entry; a response certificate binds to the claim; and an effect certificate binds a committed-state marker to the request. Under complete-mediation assumptions, the formal semantics establish non-amplification, obligation preservation, scope-safe mobility, freshness, and effect confinement. A reference lifecycle, independent checker, and closed-world adapters for frozen CLI versions make those properties testable.</p>
+<h2>Key Results</h2>
+<p>A source audit verifies 30 hook anchors, 30 unique source blobs, and 23 fail-closed exclusions. The checker accepts two valid 15-event complete-lifecycle traces and one valid 10-event cross-scope migration trace, and rejects 78 traces from 39 mutants. An external audit covers 50 license-eligible public Skills with 914 closure entries, 15 COMPINT units, and a deterministic 256-unit GitSkills sample. All 963 transformations preserve six audited capsule relations, and all 4,815 field-removal controls are rejected. The authors stress the boundary: the unique claim is not a network-send observation, and the committed-state marker is not an external effect. These results come from a static test suite and reference checker for the protocol, not from a live benchmark of network effects.</p>
+<h2>Methodology</h2>
+<p>The paper builds a typed fragment model and a lifecycle protocol, then an evaluation implementation with a reference lifecycle, an independent checker, and adapters for frozen Codex CLI and Gemini CLI versions. It runs a source audit over hook anchors and blobs, feeds valid traces and mutated traces to the checker, and audits public Skills and GitSkills samples for preservation and rejection behavior. The evidence is provider-free and static or logical: it tests whether transformations preserve capsule relations and whether removals are rejected, not whether a real tool call on the network has a side effect. Formal proofs appear in an appendix.</p>
+<h2>Practical Applicability</h2>
+<p>For security architects designing an agent runtime, this paper is a specification to learn from rather than a library to drop in. The practical move is to stop treating summarized or handed-off context as equivalent to the original instruction: attach scope, role ceiling, validity, and revocation state to fragments if the runtime can carry them, and reject transformations that cannot prove they preserve those constraints. The implementation appears substantial and the evaluation is provider-free, so teams should start with a threat model and a small adapter before attempting full mediation. Its main value is naming what a request-complete authorization gate must bind.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The guarantees hold under complete-mediation assumptions, which are hard to satisfy in real agent stacks that can call external services directly. The evaluation is provider-free: the unique claim is not a network-send observation and the committed-state marker is not an external effect, so the paper does not demonstrate end-to-end security against a live attacker. Adapters cover frozen versions of two CLIs, and the protocol has many moving parts (fragments, transformations, outbox, certificates, revocation epochs) that would be costly to retrofit. No code URL was linked on the arXiv abs page. The 43-page paper is formal, and this review only checked the abstract and metadata; no independent reproduction was identified as of 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No reference implementation or checker source is linked from the arXiv page for this protocol. As of 2026-12-28, no third party had reproduced the trace and mutation audits.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper belongs with the authorization and guardrail cluster in agents-and-reasoning, beside Policy Leases and Memory Is Not Permission. Policy Leases addresses time-bounded decisions under stale policy; Memory Is Not Permission addresses authority derived from long-term memory; this paper focuses on keeping authorization constraints intact across summaries, checkpoints, handoffs, and effect certificates.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.40743" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.40743" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-28</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

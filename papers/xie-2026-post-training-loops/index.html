@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post-Training Loops Do Work in Hybrid LLMs · AI Arsenal</title>
+    <meta name="description" content="Post-training only the shared middle layers of hybrid 9B and 27B models to run them twice improves math and science accuracy over matched single-pass models at the same thinking length." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/xie-2026-post-training-loops/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Post-Training Loops Do Work in Hybrid LLMs · AI Arsenal">
+    <meta property="og:description" content="Post-training only the shared middle layers of hybrid 9B and 27B models to run them twice improves math and science accuracy over matched single-pass models at the same thinking length.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/xie-2026-post-training-loops/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Post-Training Loops Do Work in Hybrid LLMs · AI Arsenal">
+    <meta name="twitter:description" content="Post-training only the shared middle layers of hybrid 9B and 27B models to run them twice improves math and science accuracy over matched single-pass models at the same thinking length.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Post-Training Loops Do Work in Hybrid LLMs · AI Arsenal","description":"Post-training only the shared middle layers of hybrid 9B and 27B models to run them twice improves math and science accuracy over matched single-pass models at the same thinking length.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/xie-2026-post-training-loops/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Post-Training Loops Do Work in Hybrid LLMs</h1><p class="ssg-lede">Post-training only the shared middle layers of hybrid 9B and 27B models to run them twice improves math and science accuracy over matched single-pass models at the same thinking length.</p><div class="ssg-body"><h2>Overview</h2>
+<p>Looped transformers reuse layers so the same parameters run more than once per token. This paper asks whether a pretrained hybrid language model can learn to reason better by running its middle layers twice, using post-training alone rather than training a looped model from scratch. The authors train the shared middle layers, freeze the surrounding layers, and add a small gate to control what the first pass sends to the second. They report gains on math and science questions and a large score on a combined math, science, and code evaluation.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It shows a post-training method for changing inference depth without adding parameters, which is directly relevant to compute-constrained reasoning teams.</li>
+<li>The comparison matches thinking-token budgets, addressing the common objection that looping only helps by spending more tokens.</li>
+<li>The paper also studies a memory-sharing variant that keeps one attention cache across passes, connecting the training result to serving KV-cache design.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper demonstrates that post-training alone is enough to activate reuse of the middle layers in pretrained hybrid models at 9B and 27B scale. The method trains the shared middle layers, freezes the surrounding layers, and learns a small gate that controls the first pass's contribution to the second. It evaluates matched single-pass models at equal thinking length, measures performance with a larger 65K generation budget, and tests a variant with separate recurrent states sharing one attention cache. The contribution is both an empirical result about looping and a practical recipe for tuning it after pretraining.</p>
+<h2>Key Results</h2>
+<p>On math and science problems where both runs use exactly 1,024 thinking tokens, looping beats matched single-pass models by 4.8 percentage points on the 9B model and 4.7 points on the 27B model (2026). With a 65K generation budget, the 27B model scores 88.3% across math, science, and code, up from 86.0% for the pretrained model, while using 50% fewer thinking tokens on average. On the 9B model, keeping separate recurrent states but sharing one attention cache preserves 91% of the second-pass gain at equal thinking length, with no retraining and no extra attention KV memory per token. These results are author-reported and have not been independently reproduced.</p>
+<h2>Methodology</h2>
+<p>The starting point is a pretrained hybrid language model with looped middle layers. During post-training, only the shared middle layers are updated; the surrounding layers stay frozen. A small gate learns how much of the first pass to send into the second. The evaluation compares looped runs with matched single-pass models at identical thinking-token budgets and reports performance on math, science, and code tasks. A separate 9B experiment keeps separate recurrent states while sharing one attention cache, then measures how much of the second-pass gain remains. The abstract does not name the benchmarks, the pretraining corpus, or the exact hybrid architecture.</p>
+<h2>Practical Applicability</h2>
+<p>If you already have a pretrained hybrid model with reusable middle layers, this paper suggests a relatively contained post-training experiment: freeze everything outside the looped block, train the middle layers with a gate, and compare against a single-pass baseline at the same thinking budget. Add a longer-generation evaluation to see whether the gain persists when the model has room to use the extra pass. For serving, test the shared-attention-cache variant if KV memory is the constraint; the 9B result suggests most of the gain can survive without per-token memory growth. Treat the 4.7 to 4.8 point gains as modest and verify them on your domain.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The paper studies two hybrid model sizes at 9B and 27B, so the result may not transfer to standard non-looped transformers, other architectures, or much larger models. The abstract does not name the evaluation benchmarks, the training datasets, or the compute cost, and the 88.3% versus 86.0% comparison is against the pretrained model rather than a strong reasoning-tuned baseline. The 4.7 to 4.8 point gains at 1,024 thinking tokens are useful but small enough that benchmark variance or prompt formatting could matter. The shared-cache variant is tested only on the 9B model, and the claim of no extra attention KV memory per token applies to that specific configuration. No code link is listed, and no independent reproduction was identified as of 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-28, and no public code repository was linked from the arXiv abstract page. A reproduction would need the hybrid checkpoints, the layer-freezing recipe, the gate parameterisation, and the exact 65K-generation evaluation settings. Follow-up work should test whether the approach helps other looping or recurrent architectures, whether it composes with reinforcement learning, and whether the shared-cache variant holds at larger scales.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper connects post-training with architecture-level looping and serving-level KV-cache reuse. It belongs beside the reasoning post-training papers in the training shelf and beside efficient inference work on layer reuse and attention caching. It is also relevant to teams comparing test-time compute strategies, because running a loop is an alternative to simply sampling more tokens.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.36244" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.36244" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

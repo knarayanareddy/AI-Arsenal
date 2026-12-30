@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marlin: Recurrent KV Memory for Looped Language Models · AI Arsenal</title>
+    <meta name="description" content="Marlin adds parameter-free recurrent KV memory to looped LMs: projecting hidden states onto the embedding manifold and writing virtual KV slots lifts unseen two-hop accuracy from 0% to 95.5-99.6% afte" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/sarantinos-2026-marlin-recurrent-kv-memory/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Marlin: Recurrent KV Memory for Looped Language Models · AI Arsenal">
+    <meta property="og:description" content="Marlin adds parameter-free recurrent KV memory to looped LMs: projecting hidden states onto the embedding manifold and writing virtual KV slots lifts unseen two-hop accuracy from 0% to 95.5-99.6% afte">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/sarantinos-2026-marlin-recurrent-kv-memory/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Marlin: Recurrent KV Memory for Looped Language Models · AI Arsenal">
+    <meta name="twitter:description" content="Marlin adds parameter-free recurrent KV memory to looped LMs: projecting hidden states onto the embedding manifold and writing virtual KV slots lifts unseen two-hop accuracy from 0% to 95.5-99.6% afte">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Marlin: Recurrent KV Memory for Looped Language Models · AI Arsenal","description":"Marlin adds parameter-free recurrent KV memory to looped LMs: projecting hidden states onto the embedding manifold and writing virtual KV slots lifts unseen two-hop accuracy from 0% to 95.5-99.6% afte","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/sarantinos-2026-marlin-recurrent-kv-memory/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Marlin: Recurrent KV Memory for Looped Language Models</h1><p class="ssg-lede">Marlin adds parameter-free recurrent KV memory to looped LMs: projecting hidden states onto the embedding manifold and writing virtual KV slots lifts unseen two-hop accuracy from 0% to 95.5-99.6% afte</p><div class="ssg-body"><h2>Overview</h2>
+<p>Looped language models reuse shared Transformer blocks per token but, according to this paper, achieve 0.0% accuracy on unseen zero-leakage two-hop queries without chain-of-thought. The authors trace the failure to hidden states that leave the input embedding manifold and to in-place updates that lack KV memory slots separating intermediate state from the prompt. Marlin adds a recurrent KV memory mechanism for looped decoding.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Provides a mechanistic explanation and a lightweight fix for a concrete reasoning failure in looped language models.</li>
+<li>Uses a parameter-free mechanism with virtual KV slots and reports large gains across four open-weight looped models after brief fine-tuning.</li>
+<li>Reports much faster short-prompt decoding than a fixed 24-token chain-of-thought and documents specific limits on standard reasoning benchmarks.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>Marlin has two phases. First, it projects hidden states onto the input embedding manifold through differentiable soft decoding so that states exiting a loop resemble input embeddings. Second, it writes those states into virtual prefix KV slots after the start token, giving later loops a place to read intermediate results without updating the prompt in place. Ablations show both parts are necessary: raw hidden states in the same prefix slots give zero accuracy, and retrofitting in-place DiscoLoop during brief fine-tuning reaches only 1.7-3.7%.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Across four open-weight looped models (2026), brief Marlin fine-tuning raises unseen two-hop accuracy to 95.5-99.6% with 96-100% causal swap flips; single-slot Marlin reaches 85.2% on Ouro without bridge supervision.</li>
+<li>Overwriting one fixed register on Markovian chains maintains 100% zero-shot accuracy up to 100 hops after short-chain training; on unseen Wikipedia relations it raises conditioned composability to 83.0% (2026).</li>
+<li>On short prompts on an H100, four-slot decoding runs 6.3-7.0x faster than fixed 24-token chain-of-thought (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>Marlin is parameter-free. It applies differentiable soft decoding to project loop-exit hidden states onto the input embedding manifold, then writes the projected states into virtual prefix KV slots placed after the start token. Later loops attend to these slots to resolve a second hop without explicit chain-of-thought. The paper evaluates four open-weight looped models, runs ablations that remove either phase, tests Markovian chains up to 100 hops, checks causal swap sensitivity, and measures short-prompt decoding speed on an H100 against 24-token chain-of-thought.</p>
+<h2>Practical Applicability</h2>
+<p>If you work with looped language models on multi-hop or relational queries, Marlin is a candidate to compare with chain-of-thought prompting and with standard fine-tuning. It requires brief task fine-tuning and access to the model's hidden states and KV layout, so it is not an inference-only switch. Check the paper's reported weak spots before committing: GSM8K, CRUXEval, and some relational splits remain limited.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>Marlin requires brief fine-tuning and model-level access to inject virtual prefix KV slots; the abstract does not show a training-free or serving-engine-only path.</li>
+<li>The authors report documented limits on GSM8K, CRUXEval, low-data Greek, sparse SOCRATES coverage, and unmasked Wikipedia swaps, so the method does not solve general reasoning.</li>
+<li>The 6.3-7.0x speedup is measured on short prompts on an H100 against fixed 24-token chain-of-thought; long prompts and batched serving are not covered by that number.</li>
+<li>No code repository is linked in the arXiv metadata and no independent reproduction was identified as of 2026-12-28. The evaluation is abstract-level here, not a full audit of all tables or baselines.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No code repository is linked in the arXiv metadata, and no independent reproduction was identified as of 2026-12-28. Replicating Marlin requires the four looped-model checkpoints, a differentiable soft decoder, and a way to insert and read virtual prefix KV slots during decoding.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Marlin belongs in architectures with the catalog's looped-transformer work, including <code>feng-2026-recurloop-transformer</code>, <code>tian-2026-looptitan</code>, and <code>lu-2026-loopmax</code>. It also connects to <code>li-2026-looped-kv-cache-reuse</code>, which studies how looped models read and write KV caches, and to KV-cache entries in inference-and-efficiency such as <code>kwon-2023-pagedattention</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.39723" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.39723" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-28.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>unrefuse · AI Arsenal</title>
+    <meta name="description" content="Plugin for Pi, Claude Code and OpenCode that detects refusals and reruns the turn on another provider or model" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/unrefuse/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="unrefuse · AI Arsenal">
+    <meta property="og:description" content="Plugin for Pi, Claude Code and OpenCode that detects refusals and reruns the turn on another provider or model">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/unrefuse/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="unrefuse · AI Arsenal">
+    <meta name="twitter:description" content="Plugin for Pi, Claude Code and OpenCode that detects refusals and reruns the turn on another provider or model">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"unrefuse · AI Arsenal","description":"Plugin for Pi, Claude Code and OpenCode that detects refusals and reruns the turn on another provider or model","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/unrefuse/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>unrefuse</h1><p class="ssg-lede">Plugin for Pi, Claude Code and OpenCode that detects refusals and reruns the turn on another provider or model</p><div class="ssg-body"><h2>Overview</h2>
+<p>unrefuse is a plugin for the Pi, OpenCode and Claude Code coding agents that watches for model refusals and offers to rerun the same turn on another model. It detects a refusal in two ways: a provider safety stop (Anthropic's refusal, OpenAI's content filter, or Gemini's safety signal) counts immediately, even mid-answer; otherwise a regular expression flags candidate replies and a cheap model checks the reply text. The user picks a fallback model, the refused response is dropped from context, and the turn is resent to the chosen provider. The repository was created on 2026-12-22 and launched on Hacker News the same day.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Coding agents can refuse benign engineering requests because a provider safety classifier fires or a model over-refuses. Today the workaround is manual: copy the prompt, switch tools, paste it again and lose the thread. unrefuse automates that recovery while keeping the switch visible and reversible. It is also a useful example of a coding-agent extension that sits between the harness and multiple model providers. The reasons it is not a general default are important: the licence is source-available rather than OSI open source, the fallback sends the request to a different company, and the plugin cannot preserve every tool interaction when the second model answers without tools.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Refusal detection for Pi, OpenCode (2.6+) and Claude Code, using provider safety stops first and a regex plus a cheap classifier for likely refusals.</li>
+<li>A model picker that offers the models already configured in the client, with an estimated cost of the uncached context resend before the user confirms.</li>
+<li><code>/elsewhere</code> in Claude Code to send a turn to OpenRouter, DeepSeek, OpenAI or any OpenAI-compatible endpoint, and <code>/elsewhere openrouter/qwen/qwen3-coder</code> to choose a specific model.</li>
+<li>Autopilot mode: <code>UNREFUSE_AUTO=1</code>, or "Don't ask again" in the picker, retries down the model list until a model answers.</li>
+<li>Claude Code fallback chain: Anthropic already offers Opus 5.6 to 5.5 fallback; unrefuse steps in when both decline or refuse.</li>
+<li>Refused attempts are not retried on the same model, and the session stays on the new model after a successful switch.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>unrefuse hooks into the client's turn lifecycle. It watches the response stream for a provider safety stop, which is authoritative and ends the turn immediately, or runs a local regex over the reply. A cheap model reads only the reply when the regex flags a likely refusal, so the classifier does not see the whole conversation. Once the user chooses a fallback, the plugin removes the refused assistant message from the context, constructs a new request with the remaining history and sends it to the selected provider. For Claude Code, the fallback provider receives the prompt and context but answers without tools; for Pi and OpenCode, configured models are offered directly. The plugin needs provider credentials such as <code>OPENROUTER_API_KEY</code>, <code>DEEPSEEK_API_KEY</code>, <code>OPENAI_API_KEY</code>, or <code>UNREFUSE_BASE_URL</code> plus <code>UNREFUSE_MODEL</code> when using a custom endpoint.</p>
+<h2>Getting Started</h2>
+<p>The README lists one install command per supported client:</p>
+<pre><code class="language-bash"># Pi
+pi install git:github.com/day50-dev/unrefuse
+
+# OpenCode 2.6+
+opencode plugin add github:day50-dev/unrefuse
+
+# Claude Code
+claude plugin install unrefuse --marketplace day50-dev/unrefuse
+</code></pre>
+<p>For Claude Code, set the fallback provider key or endpoint, then use <code>/elsewhere</code> when a refusal appears. To let the plugin switch without asking, set <code>UNREFUSE_AUTO=1</code> or choose "Don't ask again". Configure a conservative list first: the README recommends using another provider only for over-refusals, not for requests that every provider bans.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Over-refusal recovery</strong>: a coding agent refuses a security research or tokenizer task that is allowed by policy. The user reviews the estimated cost, selects another provider and reruns the turn without rebuilding the context by hand.</li>
+<li><strong>Cross-provider comparison</strong>: a team wants to see whether a task is refused by one model family but answered by another, and keeps the original turn on the new model for follow-up work.</li>
+<li><strong>Claude Code fallback beyond the built-in chain</strong>: Anthropic's own Opus fallback is declined or refused, so unrefuse sends the request to an OpenAI-compatible endpoint configured by the user.</li>
+<li><strong>Autopilot in a supervised session</strong>: a developer working in a sandbox enables <code>UNREFUSE_AUTO=1</code> for a batch of low-risk prompts and reviews which provider answered each turn.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The detection hierarchy is pragmatic: authoritative provider stop signals end the turn immediately, and a cheap classifier only sees the reply when a regex flags it, avoiding a full-context model call on every turn.</li>
+<li>The cost and consent surface is explicit. The picker shows the uncached resend estimate before the user switches, and autopilot is opt-in.</li>
+<li>The plugin works with three different clients and keeps the chosen model for subsequent turns, so a fallback does not force a second switch on the next message.</li>
+<li>The README states its limits in plain terms, including that the fallback request goes to another company and that over-refusal is the intended use.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The licence is not OSI open source. <code>LICENSE</code> names MITNC-1.0 and adds a "NO CLAUDE" exclusion: it grants no rights to Anthropic, its affiliates or listed automated systems, and the exclusion must flow through redistributions and derivatives. Organisations with a standard-licence policy should review it before installing.</li>
+<li>A switch in Claude Code drops tool use. The replacement model receives the conversation but answers without tools, so a refusal in the middle of a tool-heavy session cannot continue exactly where it stopped. In Pi and OpenCode, the fallback choices are the models already configured there.</li>
+<li>The request leaves the original provider and goes to a different company, which can trigger account enforcement when the content is banned everywhere. The README explicitly treats this as over-refusal recovery, not a way around universal policy.</li>
+<li>A reroute is a new uncached request. Long sessions incur a meaningful resend cost, which is why the picker shows an estimate before switching; autopilot removes that pause and should be limited to supervised, low-risk work.</li>
+<li>The repository is new (created 2026-12-22) and showed 94 stars and a last push on 2026-12-23 when checked on 2026-12-28. There are three supported clients, no hosted service and no independent benchmark; client updates could break the plugin hooks.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><strong>Manual fallback in Claude Code</strong>: keep the default Claude flow, install the plugin, and use <code>/elsewhere</code> only after seeing a refusal. This preserves the normal provider path and keeps the switch a deliberate action.</li>
+<li><strong>Provider chain</strong>: configure OpenRouter, DeepSeek and OpenAI keys so the picker can offer several destinations; in autopilot, order the list from preferred to last resort and check the configured models.</li>
+<li><strong>Coding-agent harness control</strong>: pair unrefuse with a step budget and approval policy in the client. The plugin does not decide whether a request is safe; it only reroutes after a refusal, so tool permissions and sandboxing must already be in place.</li>
+<li><strong>Boundary</strong>: this is a client-side refusal-recovery plugin, not a router or observability tool. Compare it with a gateway such as LiteLLM or a multi-provider coding harness when the requirement is central routing and logging rather than a per-turn retry prompt.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/day50-dev/unrefuse" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/day50-dev/unrefuse#readme" rel="noopener noreferrer nofollow" target="_blank">README</a></li>
+<li><a href="https://github.com/day50-dev/unrefuse/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">Licence text (MITNC-1.0)</a></li>
+<li><a href="https://news.ycombinator.com/item?id=51001491" rel="noopener noreferrer nofollow" target="_blank">Show HN thread, 2026-12-22</a></li>
+<li><a href="https://github.com/day50-dev/unrefuse/blob/main/CONTRIBUTING.md" rel="noopener noreferrer nofollow" target="_blank">Contributing guide</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>unrefuse launched on Hacker News as "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals" on 2026-12-22 and had 144 points and 12 top-level comments when checked on 2026-12-28. The GitHub repository was created the same day and had 94 stars and a last push on 2026-12-23. No independent benchmark or hands-on review was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

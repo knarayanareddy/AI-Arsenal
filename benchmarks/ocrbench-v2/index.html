@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OCRBench v2 · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/ocrbench-v2/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OCRBench v2 · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/ocrbench-v2/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OCRBench v2 · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OCRBench v2 · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/ocrbench-v2/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OCRBench v2</h1><div class="ssg-body"><h2>Overview</h2>
+<p>OCRBench v2 is a bilingual text-centric benchmark for large multimodal models. It tests whether a model can read and reason about text inside images across 31 scenarios and 23 tasks, including street scenes, receipts, formulas, charts, and documents. The original v2 release had 10,000 human-verified question-answer pairs. The current v2.2 upgrade filters the set to 3,027 harder samples: 2,605 public and 422 private.</p>
+<p>Unlike OCR accuracy benchmarks that stop at transcription, OCRBench v2 includes text localization, element parsing, visual text understanding, and knowledge reasoning. The official repository also hosts OCRBench v1 and the v2.2 evaluation pipeline, so always check which version a reported score uses.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures: text recognition, referring and spotting, relation extraction, element parsing, mathematical calculation, visual text understanding, and knowledge reasoning over images in English and Chinese. It also measures performance on difficult, layout-rich, and low-resource text cases.</p>
+<p>Does not measure: general visual reasoning without text, video OCR, latency, or production throughput. It does not measure open-ended document-to-Markdown conversion quality in the same way as document-parsing benchmarks.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> original v2 has 10,000 human-verified pairs across 31 scenarios and 23 tasks; v2.2 retains 3,027 challenging samples (2,605 public, 422 private).</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/ling99/OCRBench_v2_2</li>
+<li><strong>Evaluation setup:</strong> zero-shot image + question answering. Write predictions in the benchmark JSON format, run the official per-sample scoring script, then aggregate with the capability aggregation script. For v2.2, report the judge model and the public/private split.</li>
+<li><strong>Version:</strong> OCRBench v2.2 (2026 upgrade), replacing the OCRBench v2 release (2025, NeurIPS 2025).</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>average score:</strong> higher is better; a 0–100 overall average across evaluated tasks in v2.2.</li>
+<li><strong>capability score:</strong> higher is better; per-capability scores across English and Chinese task groups.</li>
+<li><strong>per-task score:</strong> higher is better; task-specific scoring (for example recognition, grounding, parsing, and reasoning) produced by the official script.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The official repository contains the v2.2 evaluation scripts, prediction format, and leaderboard links. The dataset is on Hugging Face.</p>
+<pre><code class="language-bash">git clone https://github.com/Yuliang-Liu/MultimodalOCR
+cd MultimodalOCR/OCRBench_v2_2
+# Follow README.md to format predictions and run eval.py followed by get_score.py.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li><strong>Version drift:</strong> v2 and v2.2 change both the sample set and scoring. Always state the version and never compare legacy v2 and v2.2 numbers directly.</li>
+<li><strong>LLM judge:</strong> v2.2 uses an LLM judge (default Qwen3.5-9B) for scoring. Different judges or prompts can shift scores, especially for free-form answers, so record the full judge configuration.</li>
+<li><strong>Public versus private split:</strong> the leaderboard reports scores on private data while local runs use public data. A public-only score is not a direct leaderboard rank.</li>
+<li><strong>Language and layout imbalance:</strong> Chinese tasks, rare scripts, dense layouts, and formulas are harder than clean English text. Report the capability breakdown instead of hiding failures in the average.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Report the version first (v2.2), then the split (public or private), judge model, and overall score.</li>
+<li>Read the English and Chinese capability tables separately; an aggregate near the top can coexist with weak localization or element parsing.</li>
+<li>Compare only runs that use the official scoring pipeline and the same judge. Re-score old outputs if the judge changes.</li>
+<li>Inspect a sample of low-scoring items to separate OCR errors from answer-format and reasoning errors.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use OCRBench v2.2 for models that will read screenshots, scanned documents, receipts, charts, or bilingual text-heavy images.</li>
+<li>Use the provided scripts and state the judge model; do not use ad-hoc string matching for v2.2 scores.</li>
+<li>Report capability-level results and keep a small internal failure set from your own documents.</li>
+<li>Pair with <a href="./chartqa.md" rel="noopener noreferrer nofollow" target="_blank">ChartQA</a> for chart reasoning and <a href="./screenspot-pro.md" rel="noopener noreferrer nofollow" target="_blank">ScreenSpot-Pro</a> for GUI grounding.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./chartqa.md" rel="noopener noreferrer nofollow" target="_blank">ChartQA</a> — chart reading and numerical reasoning</li>
+<li><a href="./screenspot-pro.md" rel="noopener noreferrer nofollow" target="_blank">ScreenSpot-Pro</a> — GUI element grounding at high resolution</li>
+<li><a href="./mmbench.md" rel="noopener noreferrer nofollow" target="_blank">MMBench</a> — broad multimodal multiple-choice evaluation</li>
+<li><a href="./mmmu.md" rel="noopener noreferrer nofollow" target="_blank">MMMU</a> — expert-level multimodal reasoning</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>OCRBench v2 is the text-in-image benchmark in the multimodal set. It fills the gap between general visual QA and document-parsing evaluation. Use it when a model's OCR claims matter for a product, then follow with document-parsing and grounding evaluations for the specific document or screen workflow.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://99franklin.github.io/ocrbench_v2/" rel="noopener noreferrer nofollow" target="_blank">OCRBench v2.2 leaderboard</a></li>
+<li><a href="https://99franklin.github.io/ocrbench_v2/legacy_v2.html" rel="noopener noreferrer nofollow" target="_blank">OCRBench v2 legacy leaderboard</a></li>
+<li><a href="https://github.com/Yuliang-Liu/MultimodalOCR" rel="noopener noreferrer nofollow" target="_blank">Official GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/ling99/OCRBench_v2_2" rel="noopener noreferrer nofollow" target="_blank">Dataset on Hugging Face (OCRBench_v2_2)</a></li>
+<li><a href="https://arxiv.org/abs/2501.00321" rel="noopener noreferrer nofollow" target="_blank">OCRBench v2 paper (arXiv:2501.00321)</a></li>
+<li><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/8c2e6bb15be1894b8fb4e0f9bcad1739-Paper-Datasets_and_Benchmarks_Track.pdf" rel="noopener noreferrer nofollow" target="_blank">NeurIPS 2025 Datasets &amp; Benchmarks paper</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

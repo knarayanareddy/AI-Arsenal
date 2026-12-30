@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inspect Evals · AI Arsenal</title>
+    <meta name="description" content="Curated collection of Inspect AI evaluations spanning safety, coding, reasoning, and domain benchmarks" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/inspect-evals/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Inspect Evals · AI Arsenal">
+    <meta property="og:description" content="Curated collection of Inspect AI evaluations spanning safety, coding, reasoning, and domain benchmarks">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/inspect-evals/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Inspect Evals · AI Arsenal">
+    <meta name="twitter:description" content="Curated collection of Inspect AI evaluations spanning safety, coding, reasoning, and domain benchmarks">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Inspect Evals · AI Arsenal","description":"Curated collection of Inspect AI evaluations spanning safety, coding, reasoning, and domain benchmarks","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/inspect-evals/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Inspect Evals</h1><p class="ssg-lede">Curated collection of Inspect AI evaluations spanning safety, coding, reasoning, and domain benchmarks</p><div class="ssg-body"><h2>Overview</h2>
+<p>Inspect Evals is a library of evaluations built on Inspect AI. It collects maintained tasks across areas such as safety, coding, reasoning, and domain benchmarks, with documentation, scoring code, and a register for sharing additional evals. The repository is maintained by Generality Labs and was founded in 2024 with contributions from the UK AI Security Institute and other partners. Evaluations run through the Inspect CLI or Python API, and results are stored as Inspect logs that can be browsed with <code>inspect view</code>.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Inspect AI provides the evaluation engine; Inspect Evals supplies the tasks. That separation lets a team use one logging format and CLI while choosing from a broad library of tested evals. The collection is especially relevant to safety and capability evaluation, where benchmark implementations vary in prompt wording and scoring. The project also shows a governance model for a shared eval library: a register for external evals, approved contributors for the core repository, and a documented process for reporting issues with existing tasks. It is a practical starting point before building custom tasks.</p>
+<h2>Architecture</h2>
+<p>Each eval is an Inspect AI task package under <code>inspect_evals/</code>, with dependencies, datasets, prompts, and a scorer. Users invoke tasks through <code>inspect eval inspect_evals/&lt;task&gt;</code> or load them as Python objects with <code>eval(task)</code>. <code>inspect eval-set</code> runs several tasks together, and <code>inspect view</code> displays logs. A <code>.env</code> file can set <code>INSPECT_EVAL_MODEL</code> and provider API keys. Some evaluations require extra dependencies or separate installation steps documented in their subdirectory. The README recommends Python 3.11 or 3.12 for full coverage; Python 3.13 and 3.14 work for most tasks but have known exceptions around <code>gensim</code> and <code>tf-keras</code> dependencies.</p>
+<h2>Ecosystem Position</h2>
+<p>Inspect Evals overlaps with <a href="./harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a>, which also runs agent and model evaluations but concentrates on containerised agent environments and cloud sandboxes, and with <a href="./agentcompass.md" rel="noopener noreferrer nofollow" target="_blank">AgentCompass</a>, which provides agent harness composition. Inspect Evals is more task-library-focused and relies on Inspect AI as its engine. Compared with <a href="./gbench.md" rel="noopener noreferrer nofollow" target="_blank">gBench</a>, which targets open-model serving performance plus capability suites, Inspect Evals is broader in safety and reasoning tasks and model-agnostic through Inspect providers. It complements Inspect AI and can sit alongside a custom harness when a team wants a maintained baseline suite.</p>
+<h2>Getting Started</h2>
+<p>Install the package, then run an eval with the Inspect CLI. The README's quick examples use <code>uv run</code> inside the repository and <code>pip install inspect-evals</code> for dependency use:</p>
+<pre><code class="language-bash">pip install inspect-evals
+inspect eval inspect_evals/arc_easy --model openai/gpt-5-nano
+inspect eval-set inspect_evals/arc_easy inspect_evals/arc_challenge
+inspect view
+</code></pre>
+<p>Choose a task from the documentation, follow any task-specific Usage notes, and set provider credentials before running.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Safety and capability baseline</strong>: run a fixed set of Inspect Evals tasks against a model release and compare Inspect logs over time.</li>
+<li><strong>Model selection</strong>: compare candidate models on coding, reasoning, and safety tasks under one runner and logging format.</li>
+<li><strong>Custom task development</strong>: use an existing eval as a template, then publish the task through the register or contribute if approved.</li>
+<li><strong>Reproducing published claims</strong>: run named tasks with recorded model IDs and settings to check whether a reported result holds on your endpoint.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Maintained library of tasks with a common Inspect AI runner, logging format, and documentation.</li>
+<li>Broad coverage of safety, coding, reasoning, and domain evaluations in one package.</li>
+<li>Works with hosted and local models through Inspect providers, and supports both CLI and Python API workflows.</li>
+<li>Clear contribution policy, register, maintainer structure, and documented Python version constraints.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Core contributions are limited to pre-approved contributors; external authors cannot assume a PR adding a new eval will be accepted without prior coordination.</li>
+<li>Task coverage and dependencies vary; some evals need extra packages, external services, or Python 3.12 or lower.</li>
+<li>It is not a hosted platform: experiment dashboards, artifact storage, and dataset management are handled by other tools around Inspect logs.</li>
+<li>Running large suites against frontier models incurs API cost and time; start with a subset and record model IDs and settings.</li>
+<li>Scores are only comparable when the task version, Inspect AI version, and model configuration are recorded together.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Inspect Evals is the task library paired with <a href="../../tools/evaluation-and-observability/inspect-ai.md" rel="noopener noreferrer nofollow" target="_blank">Inspect AI</a>. Compare it with <a href="./harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a> for agent environments and <a href="./agentcompass.md" rel="noopener noreferrer nofollow" target="_blank">AgentCompass</a> for composable harness evaluation. For serving benchmarks and open-model performance, see <a href="./gbench.md" rel="noopener noreferrer nofollow" target="_blank">gBench</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/UKGovernmentBEIS/inspect_evals" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://ukgovernmentbeis.github.io/inspect_evals/" rel="noopener noreferrer nofollow" target="_blank">Inspect Evals documentation</a></li>
+<li><a href="https://inspect.aisi.org.uk/" rel="noopener noreferrer nofollow" target="_blank">Inspect AI</a></li>
+<li><a href="https://ukgovernmentbeis.github.io/inspect_evals/register/" rel="noopener noreferrer nofollow" target="_blank">Eval register</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.</em></p>
+</div></article></div>
+  </body>
+</html>

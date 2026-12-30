@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anthropic Python SDK · AI Arsenal</title>
+    <meta name="description" content="Official Python client for the Claude API with sync and async clients, streaming, tool use and typed responses" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/anthropic-python-sdk/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Anthropic Python SDK · AI Arsenal">
+    <meta property="og:description" content="Official Python client for the Claude API with sync and async clients, streaming, tool use and typed responses">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/anthropic-python-sdk/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Anthropic Python SDK · AI Arsenal">
+    <meta name="twitter:description" content="Official Python client for the Claude API with sync and async clients, streaming, tool use and typed responses">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anthropic Python SDK · AI Arsenal","description":"Official Python client for the Claude API with sync and async clients, streaming, tool use and typed responses","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/anthropic-python-sdk/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Anthropic Python SDK</h1><p class="ssg-lede">Official Python client for the Claude API with sync and async clients, streaming, tool use and typed responses</p><div class="ssg-body"><h2>Overview</h2>
+<p>The Anthropic Python SDK is Anthropic's official Python client for the Claude API. It wraps the Messages API and related endpoints in typed Python objects, with environment-based key handling and a migration path from the 0.x releases to the current major version. The README shows a minimal <code>messages.create</code> call and directs developers to the Claude API SDK documentation for the full surface.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Teams building directly on Claude need a reliable baseline for typing, authentication and API versioning. This SDK is that baseline, and it is also the lower layer under many agent frameworks that support Anthropic models. Cataloguing it beside Claude Agent SDK separates two different choices: a model API client versus an embedded coding-agent runtime. That distinction prevents teams from adopting the heavier agent SDK when a plain API client is enough.</p>
+<h2>Architecture</h2>
+<p>The client is instantiated with an API key or from <code>ANTHROPIC_API_KEY</code> in the environment. Applications call resource methods such as <code>client.messages.create()</code> with a model identifier, <code>max_tokens</code> and a list of role/content messages; responses arrive as typed content blocks rather than untyped dictionaries. The package supports synchronous and asynchronous clients, streaming responses, tool-use blocks and batch message workflows, and it ships a migration guide for projects moving from 0.x to v1. Python 3.10 or newer is required. Model identifiers and API versions are passed by the caller, so an application can pin a model while upgrading the client independently.</p>
+<h2>Ecosystem Position</h2>
+<p>Anthropic Python SDK overlaps with OpenAI Python SDK and Google Gen AI SDK as a first-party direct client, with each targeting a different provider. It is upstream of Claude Agent SDK, which uses Anthropic's models and Claude Code runtime to run an agent loop; the SDK alone does not decide tools, file edits or session state. Multi-provider gateways and routers compete with direct SDK use by adding fallback and spend control, while agent frameworks such as Pydantic AI or LangGraph can layer orchestration over this client. It is a building block, not a competitor to MCP protocol libraries.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install anthropic
+</code></pre>
+<pre><code class="language-python">import os
+from anthropic import Anthropic
+
+client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+message = client.messages.create(
+    max_tokens=1024,
+    model="claude-opus-5-6",
+    messages=[{"role": "user", "content": "Hello, Claude"}],
+)
+print(message.content)
+</code></pre>
+<p>Check the current model catalogue in Anthropic's documentation; the model string above follows the README snapshot used for this entry.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Direct Claude backend</strong>: call the Messages API from a Python service with typed content blocks and a single vendor dependency.</li>
+<li><strong>Tool-calling application</strong>: declare tools and process tool-use blocks in your own orchestration loop without adopting a full agent framework.</li>
+<li><strong>Batch or streaming workloads</strong>: use batch message calls for offline jobs and streaming for interactive responses through the same client family.</li>
+<li><strong>Framework lower layer</strong>: keep the vendor SDK available for debugging or fallback when an agent framework's provider adapter hides request details.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Official vendor maintenance keeps request and response types aligned with the Claude API.</li>
+<li>The Python 3.10+ client covers synchronous and asynchronous usage with familiar resource methods.</li>
+<li>A published migration guide and major-version boundary make upgrades from 0.x explicit.</li>
+<li>The package stays at the API-client layer, leaving orchestration choices to the application.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The SDK is Anthropic-specific and does not provide cross-provider routing, fallback or spend governance.</li>
+<li>Model IDs and API behaviour evolve on the provider's schedule; services should pin client versions and review Anthropic's deprecation notices.</li>
+<li>Agent-style features such as filesystem editing and shell execution belong to Claude Agent SDK or another runtime, not to this library.</li>
+<li>This entry reviewed the README and docs but did not make a live API call or test batch or tool-use flows.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Anthropic Python SDK is a library-phase entry beside OpenAI Python SDK and Google Gen AI SDK. Use it for direct Claude API access; choose Claude Agent SDK when the requirement is the Claude Code agent loop, and a gateway when multiple providers must sit behind one endpoint. Agent frameworks such as Pydantic AI or LangGraph can consume this client when they need Anthropic support.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/anthropics/anthropic-sdk-python" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://platform.claude.com/docs/en/api/sdks/python" rel="noopener noreferrer nofollow" target="_blank">Anthropic Python SDK documentation</a></li>
+<li><a href="https://github.com/anthropics/anthropic-sdk-python/blob/main/MIGRATION.md" rel="noopener noreferrer nofollow" target="_blank">0.x to v1 migration guide</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

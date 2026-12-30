@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post-Training Regression Evaluation: Accuracy Re-run vs Continual Forgetting Suite vs Behavioral Canaries · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/post-training-regression-evaluation/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Post-Training Regression Evaluation: Accuracy Re-run vs Continual Forgetting Suite vs Behavioral Canaries · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/post-training-regression-evaluation/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Post-Training Regression Evaluation: Accuracy Re-run vs Continual Forgetting Suite vs Behavioral Canaries · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Post-Training Regression Evaluation: Accuracy Re-run vs Continual Forgetting Suite vs Behavioral Canaries · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/post-training-regression-evaluation/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Post-Training Regression Evaluation: Accuracy Re-run vs Continual Forgetting Suite vs Behavioral Canaries</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Post-training evaluation often stops at a target-domain accuracy number. Four papers posted on arXiv between 2026-12-20 and 2026-12-24 show why that is not enough. CoLES measures forgetting and plasticity across six tasks and 520K examples; an Olmo 3 checkpoint study finds that RLVR nearly doubles extreme ratings on self-report items while average scores barely move; Isothermal Policy Gradients links sequential RLVR to cross-domain entropy collapse; and a planning study compares expert, generalist, and distillation recipes on the IPC 2023 Learning Track.</p>
+<h2>The Decision</h2>
+<p>Run held-out target-domain accuracy as a gate, then add the checks that match the risk. If the model is updated across domains in sequence, add a continual forgetting and plasticity suite that covers old, new, and unseen probes. If the product uses open-ended, personality, safety, or self-report prompts, add behavioral canaries that measure scale use, answer length, refusal, and safety alongside accuracy. If you are choosing how to train rather than checking one checkpoint, compare expert, generalist, and distillation recipes on the same held-out tasks.</p>
+<h2>Decision Framework</h2>
+<p>Start with the update shape. A single narrow fine-tune can be gated with a held-out target-domain set, provided the parent checkpoint and scoring setup are pinned. Sequential updates across domains need a suite: CoLES trains and evaluates across six heterogeneous tasks, and its results show that the choice of shared LoRA versus full fine-tuning changes both learning and forgetting. The RLVR checkpoint study shows that one RL stage can change open-ended response style even when average self-report scores barely move; pair accuracy with canaries whenever the model answers such prompts. If you are comparing training recipes, use one held-out task set for every recipe, as the planning study does across expert, generalist, and multi-teacher on-policy distillation.</p>
+<p>Report the scope. CoLES covers six tasks with 520K curated examples and four LLMs; the Olmo 3 finding is one RL stage on a 7B Think model; the Isothermal Policy Gradients experiments cover Qwen2.5 and Llama-3.2 models from 1.5B to 7B; the planning recipes are tested on IPC 2023 Learning Track with two open-weight models. These are specific setups, not universal thresholds.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Target-domain accuracy re-run.</strong> This is the minimum gate. Keep the parent checkpoint and scoring script fixed, and store the per-example outcomes so a release can be compared beyond an aggregate score. Accuracy alone is weak for continual updates and for open-ended behaviour. In the Olmo 3 study, RLVR improved checkable tasks, but on 48 self-report items it picked scale endpoints 40% of the time versus 22% for the DPO parent, a +0.18 shift, while average scores changed by only -0.14; the effect replicated on IPIP-NEO-120 and appeared on third-person items.</p>
+<p><strong>Continual forgetting and plasticity suite.</strong> CoLES provides six heterogeneous tasks and 520K curated training examples. Its findings include shared LoRA learning less and forgetting more than full fine-tuning, and sequential full fine-tuning yielding positive backward transfer and beating joint training by 1.31 points on Qwen3-4B. The Isothermal Policy Gradients paper adds a mechanism: fixed-prefix token-level entropy gradients align across maths, science, and coding tasks, with mean cross-domain cosine similarity 1.05 to 2.63 times higher in late layers than early layers and reaching 0.668 in the final RMSNorm of Qwen2.5-1.5B. Its L-IPG method projects the policy gradient orthogonal to the entropy gradient and reports final mean Pass@1 gains over GRPO of 9.44 points on Qwen2.5-1.5B, 9.77 on Qwen2.5-3B, and 5.24 on Llama-3.2-3B. Use the suite to see whether a sequential update preserves exploration and earlier tasks.</p>
+<p><strong>Behavioral and open-ended canaries.</strong> Design canaries around behaviours that accuracy does not capture: endpoint picking on rating scales, answer length on questions without a fixed answer, refusal rates, formatting, and safety refusals. The Olmo 3 study reports that RLVR answers were 600 to 800 tokens longer on open-ended questions and that prefix swaps traced the effect to the continuing model, not the prompt alone. Track these distributions against the parent checkpoint, and calibrate any LLM judge on a human-labelled sample before trusting a trend.</p>
+<p><strong>Recipe comparison.</strong> An open-weight planning study compares three recipes: one expert per domain, one generalist over multiple domains, and multi-teacher on-policy distillation from experts, on the IPC 2023 Learning Track with Gemma 4 E4B and Ministral 3 3B Reasoning. The architecture implication is to treat the training recipe as an evaluated choice rather than a default. Hold the evaluation tasks fixed, include a joint-training baseline, and check whether distillation recovers generalist performance with fewer failures.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Stopping at target accuracy.</strong> It misses earlier-domain forgetting and style changes on open-ended prompts.</li>
+<li><strong>Assuming shared LoRA is the safe choice.</strong> CoLES reports the opposite for learning and forgetting relative to full fine-tuning in its setting.</li>
+<li><strong>Evaluating only the newest domain.</strong> Use old, new, and unseen probes after sequential training.</li>
+<li><strong>Ignoring response length and scale use.</strong> Average scores can stay flat while the distribution of answers shifts.</li>
+<li><strong>Using a different judge or prompt template for the new checkpoint.</strong> That confounds the model change with an evaluation change.</li>
+<li><strong>Choosing a recipe from reputation.</strong> Compare experts, generalists, and distillation on the same held-out tasks.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This page is marked emerging-consensus because the individual results are early and model-specific. CoLES is a new suite of six tasks; the Olmo 3 observation is from one 7B model after one RL stage; the Isothermal Policy Gradients gains are measured on 1.5B to 7B models; the planning recipe comparison uses two open-weight models on one benchmark. As more teams publish continual post-training evaluations, the specific thresholds and recipe rankings may shift. Re-check the canary distributions and the forgetting suite whenever the base model, reward mix, or training sequence changes.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="./choose-eval-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Evaluation Strategy: Golden Datasets, Model-Graded Evals, and Human Review</a> covers the broader evaluation stack.</li>
+<li><a href="./llm-as-judge-vs-human-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">LLM-as-Judge vs Human Evaluation vs Reference-Based Metrics</a> applies to canary scoring and open-ended grading.</li>
+<li><a href="./agent-harness-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks</a> covers harness-level evaluation when post-training changes an agent scaffold.</li>
+<li><a href="../system-design/rag-vs-fine-tuning.md" rel="noopener noreferrer nofollow" target="_blank">RAG vs Fine-Tuning: Knowledge Injection vs Behavior Adaptation</a> decides whether fine-tuning is the right tool before evaluation begins.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40958" rel="noopener noreferrer nofollow" target="_blank">CoLES: A Continual Learning Evaluation Suite for Forgetting and Plasticity in LLM Post-Training</a> — arXiv:2612.40958, posted 2026-12-24; six-task continual evaluation suite.</li>
+<li><a href="https://arxiv.org/abs/2612.33300" rel="noopener noreferrer nofollow" target="_blank">A Checkpoint Study, Beyond the Reward: How RLVR Drives Extreme Ratings and Longer Reasoning in Olmo 3</a> — arXiv:2612.33300, posted 2026-12-20; self-report and response-length shifts.</li>
+<li><a href="https://arxiv.org/abs/2612.34288" rel="noopener noreferrer nofollow" target="_blank">Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement</a> — arXiv:2612.34288, posted 2026-12-21; cross-task entropy alignment and L-IPG.</li>
+<li><a href="https://arxiv.org/abs/2612.36734" rel="noopener noreferrer nofollow" target="_blank">Experts, Generalists, or Distillation? Reinforcement Learning Post-Training Recipes for Planning</a> — arXiv:2612.36734, posted 2026-12-22; three RL post-training recipes.</li>
+<li><a href="./choose-eval-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Evaluation Strategy</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

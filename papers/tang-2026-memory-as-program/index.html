@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory as Program: Should Agents Run Their Experience Instead of Rereading It? · AI Arsenal</title>
+    <meta name="description" content="MemAP turns agent memory into executable programs that retrieve experience, compute return-grounded action values and enforce admissibility constraints instead of leaving retrieved memories as advisor" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/tang-2026-memory-as-program/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Memory as Program: Should Agents Run Their Experience Instead of Rereading It? · AI Arsenal">
+    <meta property="og:description" content="MemAP turns agent memory into executable programs that retrieve experience, compute return-grounded action values and enforce admissibility constraints instead of leaving retrieved memories as advisor">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/tang-2026-memory-as-program/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Memory as Program: Should Agents Run Their Experience Instead of Rereading It? · AI Arsenal">
+    <meta name="twitter:description" content="MemAP turns agent memory into executable programs that retrieve experience, compute return-grounded action values and enforce admissibility constraints instead of leaving retrieved memories as advisor">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Memory as Program: Should Agents Run Their Experience Instead of Rereading It? · AI Arsenal","description":"MemAP turns agent memory into executable programs that retrieve experience, compute return-grounded action values and enforce admissibility constraints instead of leaving retrieved memories as advisor","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/tang-2026-memory-as-program/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Memory as Program: Should Agents Run Their Experience Instead of Rereading It?</h1><p class="ssg-lede">MemAP turns agent memory into executable programs that retrieve experience, compute return-grounded action values and enforce admissibility constraints instead of leaving retrieved memories as advisor</p><div class="ssg-body"><h2>Overview</h2>
+<p>Most agent memory systems retrieve past successes and failures and paste them into the next prompt, leaving it to the model to decide whether and how to use them. MemAP instead expresses the agent's control policy through executable programs configured by accumulated experience. The programs expose memory traces through a symbolic interface, compare decision contexts, compute return-grounded action values and enforce admissibility constraints. The paper reports WebArena results and tests whether the same program state transfers to held-out websites.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It makes the boundary between memory retrieval and action selection explicit: memories do not merely advise, they configure executable policy state.</li>
+<li>The ablation separates executing experience from rereading it, which is a useful design test for agent-memory builders.</li>
+<li>It reports transfer to unseen sites, a harder question than repeating the same benchmark after adding more stored traces.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>MemAP introduces a programmable symbolic memory layer and a program-state update rule. Stored experience is exposed through programs that can compare the current decision context with stored contexts and use the associated interaction feedback. During execution, a program retrieves transferable precedents, computes action values grounded in observed returns, enforces admissibility constraints, and uses novelty to guide exploration when return support is insufficient. Interaction feedback then updates the program state, revising the applicability of stored experience without changing the program definitions. This keeps the control logic inspectable while allowing the memory to adapt.</p>
+<h2>Key Results</h2>
+<ul>
+<li>On WebArena, MemAP reached 61.9% success with GPT-4o, outperforming the evaluated memory-based baselines in overall success, and reached 68.7% with GPT-5, as reported in 2026.</li>
+<li>Ablations showed that executing the same experience outperformed contextual reuse, and that adapting the program state further improved success (2026).</li>
+<li>At the largest tested memory scale, MemAP achieved twice A-MEM's Hit@5 for transferable-precedent retrieval and transferred fixed source-site memory to held-out real-world websites with higher success and shorter successful trajectories than A-MEM (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The framework separates program definitions from program state. Memory traces are exposed through a programmable symbolic interface, so a program can inspect its current decision context, query stored experience and compare return-grounded values. Admissibility constraints are evaluated inside the program rather than left to the language model to infer from prose. When stored returns do not support a decision, novelty drives exploration. After each interaction, feedback updates the program state, adjusting which stored experiences apply and how strongly they influence later action selection. Evaluations compare contextual memory reuse, program execution and state adaptation on WebArena, and test precedent retrieval and cross-site transfer at increasing memory sizes.</p>
+<h2>Practical Applicability</h2>
+<p>If your agent repeatedly retrieves the same advice and then fails to act on it, try encoding the reusable part of that experience as a small executable policy rather than another prose memory. Keep admissibility rules explicit in the program interface, and log which stored precedents drove each action value so you can audit state updates. Compare program execution with contextual reuse on your own task before adopting it, because the paper's advantage is tied to action selection rather than to answer generation.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports WebArena success rates and retrieval hit rates but omits task counts, run counts and confidence intervals, so the size of the advantage is hard to judge from the summary alone. The approach assumes that experience can be exposed through a symbolic program interface and that feedback can meaningfully update program state; action spaces that are mostly unstructured tool use may be harder to represent. Program definitions remain fixed, which limits how far the control logic itself can adapt when the environment changes. Code is available, but this review did not execute it, and no independent reproduction was identified as of 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-28. The linked MemAP-code repository returned HTTP 200 and is the main path for replication. Follow-up work should test whether program state survives site redesigns, compare symbolic programs with learned policy heads, and report run variance on WebArena and other interactive benchmarks. The transfer result on held-out websites is encouraging but is not yet a long-term maintenance study.</p>
+<h2>Relation to the Arsenal</h2>
+<p>MemAP extends the agent-memory line represented by MemGPT-style paging and newer systems such as AdaMem and CertMem. Where those systems focus on what to store, retrieve or trust, MemAP focuses on how retrieved experience controls action selection. It also connects to tool-use reliability and ReAct-style loops: the program interface is an explicit alternative to asking the model to infer procedural rules from context.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.38570" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.38570" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/MemoryAsProgram/MemAP-code" rel="noopener noreferrer nofollow" target="_blank">Official Code</a></li>
+<li><a href="https://huggingface.co/papers/2612.38570" rel="noopener noreferrer nofollow" target="_blank">Hugging Face Papers</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

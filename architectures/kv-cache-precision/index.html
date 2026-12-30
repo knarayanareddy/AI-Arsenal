@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KV Cache Precision: Uniform Low-Bit vs Functional-Feedback Mixed Precision vs Critical-Layer Protection · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/kv-cache-precision/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="KV Cache Precision: Uniform Low-Bit vs Functional-Feedback Mixed Precision vs Critical-Layer Protection · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/kv-cache-precision/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="KV Cache Precision: Uniform Low-Bit vs Functional-Feedback Mixed Precision vs Critical-Layer Protection · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"KV Cache Precision: Uniform Low-Bit vs Functional-Feedback Mixed Precision vs Critical-Layer Protection · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/kv-cache-precision/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>KV Cache Precision: Uniform Low-Bit vs Functional-Feedback Mixed Precision vs Critical-Layer Protection</h1><div class="ssg-body"><h2>Overview</h2>
+<p>KV cache quantization is often treated as one dial: lower the bit width until accuracy breaks. Two papers posted on 2026-12-23 push past that view. Song et al. show that error direction and layer location matter more than error norm: removing FP8 error along a shared key offset removes only 5.44% of error energy yet lifts math accuracy from 6% to 89%, and protecting first-layer keys retains 98.25% of FP8 capacity with throughput within 1% of FP8. KVSteer shows that in sparse MoE models, local reconstruction error mispredicts end-to-end loss because precision changes alter expert selection; its functional-feedback allocation reduces average KL divergence by 7.2% at 5 bits. A third paper, FlashAdapter-KV, shows how head-specific low-bit index keys can restore long-context retrieval in SSD-offloaded sparse attention.</p>
+<h2>The Decision</h2>
+<p>Start from uniform FP8 if the serving stack has one KV precision and quality is acceptable. When quality drops, do not assume more bits everywhere is the only answer. If you can profile end-to-end, allocate precision by functional feedback across layer groups, especially for sparse MoE models. If sensitivity concentrates in a few layers or heads, protect those entries at higher precision and keep the rest low-bit. The choice is model- and workload-specific; the recent evidence argues for measuring error location before paying for a wider cache.</p>
+<h2>Decision Framework</h2>
+<p>Ask three questions. First, can the serving engine vary KV precision by layer or group? If not, uniform quantization with a task-level eval is the practical baseline. Second, is the model a sparse MoE? If yes, use functional feedback such as KL divergence or downstream task score rather than local reconstruction error to rank precision allocations. Third, does a small protected set capture most of the loss? Protect first-layer keys when shared-offset rounding dominates, or preserve head-specific index keys when minority spike heads govern long-context retrieval. Re-profile after changing the model, quantization kernel, or workload.</p>
+<p>The reported numbers are from specific settings. Song's 6% to 89% math result uses Qwen2.5-7B and 100 math problems; KeepL0's throughput and capacity are measured in vLLM across four workloads. KVSteer evaluates six sparse MoE models at three bit budgets. FlashAdapter-KV's 46% to 90-92% retrieval result is on frozen Qwen3-8B at 32K. Treat these as mechanisms to test, not universal thresholds.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Uniform low-bit KV cache.</strong> Uniform quantization is the deployment default because it requires no per-layer search. Its weakness is that the least important bits and the most consequential bits receive the same treatment. Song's paper shows the consequence: two corrections with equal error norm produced 89% and 5.3% accuracy on 100 math problems. If you start uniform, evaluate math, long-context retrieval, and tool-call tasks separately so a general chat average does not hide a narrow collapse.</p>
+<p><strong>Functional-feedback mixed precision.</strong> KVSteer's key finding is that in sparse MoE models, a layer group with a larger reduction in local KV error does not reliably produce a larger end-to-end gain. Precision changes can alter downstream expert selection, and raising precision for the same group can help in one configuration and hurt in another. KVSteer searches complete precision configurations with functional feedback, certified elimination, and shared-prefix reuse. It reports the highest average downstream score at all three budgets on six sparse MoE models and a 3.31x forward-pass speedup while preserving search results. The architecture cost is an offline search pipeline and engine support for per-group precision.</p>
+<p><strong>Critical-layer and head protection.</strong> Song's KeepL0 protects only first-layer keys and retains 98.25% of FP8 capacity, keeping median decoding throughput within 1% of FP8 across four workloads in vLLM. The layer choice is counterintuitive: in one experiment, restoring first-layer keys yielded 169 correct answers on 200 unseen problems, while restoring the layer with the largest centered relative error yielded eight. FlashAdapter-KV addresses a related concentration problem in SSD-offloaded sparse attention: cross-head-collapsed keys cause minority spike-head starvation and drop 32K multi-needle retrieval to 46.0%; head-preserving INT4 latent anchor keys restore it to 90.0-92.0% at matching resident index budgets. Protect the entries that carry the error you care about, not the entries with the largest average error.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Using local reconstruction error as the allocation objective.</strong> KVSteer shows it mispredicts end-to-end loss in sparse MoE models.</li>
+<li><strong>Optimising average error norm.</strong> Song's equal-energy corrections differ hugely in math accuracy; locate the error direction.</li>
+<li><strong>Testing only chat quality.</strong> Math and long-context retrieval can collapse under a quantization change that looks harmless on a general benchmark.</li>
+<li><strong>Choosing a protected layer by intuition.</strong> Profile restoration effects; the first layer beat the largest-error layer in Song's experiment.</li>
+<li><strong>Ignoring kernel support.</strong> Per-layer mixed precision requires the serving engine to allocate and schedule different dtypes; plan the deployment change with the model experiment.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This page is marked evolving because these KV-quantization results are new and model-specific. Song's mechanism rests on FP8 rounding behavior in Qwen2.5-7B; a different format or model may not show the same first-layer effect. KVSteer's search cost and engine support may improve or become built into serving stacks. FlashAdapter-KV requires a frozen backbone adapter and a custom SSD engine. Re-run layer and head sensitivity analysis when moving to a new model family, context length, or inference engine.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="./choose-quantization-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Quantization Strategy</a> covers weight and activation precision; this page focuses on KV cache precision.</li>
+<li><a href="./kv-cache-residency.md" rel="noopener noreferrer nofollow" target="_blank">KV Cache Residency: GPU HBM vs Remote CPU Pool vs SSD-Backed Sparse Attention</a> decides where the cache lives.</li>
+<li><a href="./choose-serving-stack.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an LLM Serving Stack</a> decides whether the engine can support per-layer precision.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.38796" rel="noopener noreferrer nofollow" target="_blank">Locating the Errors That Matter in a Quantized KV Cache</a> — arXiv:2612.38796, posted 2026-12-23; shared-offset error and KeepL0.</li>
+<li><a href="https://arxiv.org/abs/2612.40477" rel="noopener noreferrer nofollow" target="_blank">KVSteer: Configuration-Aware Mixed-Precision KV Cache Allocation for Sparse MoE Models</a> — arXiv:2612.40477, posted 2026-12-24; functional-feedback mixed precision.</li>
+<li><a href="https://arxiv.org/abs/2612.39343" rel="noopener noreferrer nofollow" target="_blank">FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving</a> — arXiv:2612.39343, posted 2026-12-23; head-preserving low-bit index keys for SSD offload.</li>
+<li><a href="./choose-quantization-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Quantization Strategy</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

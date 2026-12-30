@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conversational Memory Retrieval: Full Hybrid Ranking vs Budgeted Rerank Pool vs Procedural Store · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/memory-retrieval-token-budget/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Conversational Memory Retrieval: Full Hybrid Ranking vs Budgeted Rerank Pool vs Procedural Store · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/memory-retrieval-token-budget/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Conversational Memory Retrieval: Full Hybrid Ranking vs Budgeted Rerank Pool vs Procedural Store · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Conversational Memory Retrieval: Full Hybrid Ranking vs Budgeted Rerank Pool vs Procedural Store · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/memory-retrieval-token-budget/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Conversational Memory Retrieval: Full Hybrid Ranking vs Budgeted Rerank Pool vs Procedural Store</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Memory retrieval is usually discussed as a recall problem, but the model only sees what fits in the delivered prompt. Three arXiv papers posted on 2026-12-23 and 2026-12-24 separate the layers: a token-budget study compares full hybrid ranking with reranked candidate pools for conversational memory, MEM-GEPA stores mutation experiences so an optimizer reuses what was tried, and Lambda Meta Genesis stores executable skills in hierarchical scopes with explicit applicability and retention. The shared lesson is that the retrieval contract must name the budget, the evidence type, and the scope, not just the index.</p>
+<h2>The Decision</h2>
+<p>Use full hybrid ranking only when the memory pool comfortably fits the context or the system is still a prototype. When a fixed token budget is smaller than the pool, add a bounded candidate stage and a cross-encoder reranker, then pack delivered evidence to the budget. If the agent repeats procedures or optimization steps, choose a scoped procedural or mutation store instead of treating everything as prose. This choice is independent of the storage engine: a vector database can serve all three, but the data model and retrieval objective differ.</p>
+<h2>Decision Framework</h2>
+<p>First compare the budget to the pool. If the pool fits, ranking simplicity wins. If it does not, define three separate metrics: whether the right candidate was in the pool, which evidence was delivered, and how many tokens were actually used. The token-budget study shows that these can diverge sharply; reranking a bounded hybrid pool mattered more than full-pool ranking under a 512-token budget. Next classify the memory: conversational facts need evidence packing, while repeated actions need mutation or procedure records with scope. Finally check deletion and provenance: a retrieval layer that surfaces summaries and entity links also needs a deletion policy.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Full hybrid ranking.</strong> Full hybrid ranking is a strong baseline for small memories and a useful candidate generator for larger ones. The token-budget paper reports that at 512 tokens, cross-encoder reranking of a hybrid top-50 pool beat full hybrid ranking by 22.6 points on LongMemEval and 11.0 points on LoCoMo. That does not make full ranking useless; it means ranking without a delivery budget optimises the wrong target. If you keep full ranking, measure delivered evidence and prompt length separately.</p>
+<p><strong>Budgeted candidate pool with cross-encoder reranking.</strong> Separate candidate availability from delivered evidence. Build a hybrid pool (50 candidates in the reported setup), rerank with a cross-encoder, and pack the highest-value items into the token budget. Zero-shot reranking matched fine-tuned reranking in the paper, which lowers the barrier for teams without labelled data. The open variables are pool size, how packed items are ordered, and whether timestamps or provenance outrank pure relevance. Track whether reranking improves the answer, not only whether it improves a ranking metric.</p>
+<p><strong>Scoped procedural or mutation memory.</strong> MEM-GEPA records each prompt mutation's parent instruction, motivating reflection, edit, outcome, and objective deltas, then retrieves relevant past mutations during later reflection. In its interactive tool-use experiment in NVIDIA NeMo Gym, it reports a best-checkpoint mean validation score of 86.67% versus 82.78% for GEPA across three runs. Lambda Meta Genesis goes further by storing executable skills in hierarchical scopes and separating immediate applicability from long-term retention; it reports 88.5% on 757 LoCoMo questions and 91.2% on all 500 LongMemEval-S questions. These stores are not just a different chunking scheme: they require schemas for parent-child edits, scope, and promotion, and they only pay off when the agent actually reuses procedures.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Optimising recall without delivery.</strong> A candidate that never fits the budget cannot help the answer; report candidate availability, delivered evidence, and realised token use separately.</li>
+<li><strong>Paying for fine-tuning before testing a zero-shot reranker.</strong> The budget study found zero-shot reranking matched fine-tuned reranking in its setting.</li>
+<li><strong>Storing everything as flat text.</strong> Mutation history and executable procedures need structure and scope; prose memory loses what was changed and why.</li>
+<li><strong>Ignoring deletion residue.</strong> Summaries and lineage can retain a deleted fact even when the raw entry is gone; connect retrieval to the memory deletion policy.</li>
+<li><strong>Assuming token savings equal quality.</strong> A smaller prompt can hide an important caveat; measure answer accuracy alongside token use.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This page is marked evolving because all three supporting papers are recent and limited in scope. The token-budget results use LongMemEval and LoCoMo at a specific 512-token budget; other budgets or domains may change the crossover. MEM-GEPA's abstract reports one interactive agent result and does not provide per-benchmark numeric tables, while Lambda Meta Genesis reports accuracy on two memory benchmarks rather than broad agent tasks. New rerankers or model-native memory could shift the boundary, so re-run the budget and pool-size sweep on your own traces.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="../system-design/choose-memory-solution.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Memory Architecture</a> decides the memory layers; this page decides retrieval and delivery under a budget.</li>
+<li><a href="./choose-reranking-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Reranking Strategy</a> covers dense-only versus cross-encoder versus LLM rerankers.</li>
+<li><a href="./choose-retrieval-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Dense vs Sparse vs Hybrid Retrieval</a> covers the first-stage retriever.</li>
+<li><a href="../system-design/choose-context-window-management-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Managing a Growing Context Window</a> covers truncation, summarisation, and offload.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40094" rel="noopener noreferrer nofollow" target="_blank">What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval</a> — arXiv:2612.40094, posted 2026-12-24; budgeted memory retrieval and reranking.</li>
+<li><a href="https://arxiv.org/abs/2612.40020" rel="noopener noreferrer nofollow" target="_blank">MEM-GEPA: Experience-Driven Evolution of LLM-Based Agents through Mutation Memory</a> — arXiv:2612.40020, posted 2026-12-23; mutation experience memory.</li>
+<li><a href="https://arxiv.org/abs/2612.40671" rel="noopener noreferrer nofollow" target="_blank">Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory</a> — arXiv:2612.40671, posted 2026-12-24; scoped procedural memory.</li>
+<li><a href="https://arxiv.org/abs/2612.41075" rel="noopener noreferrer nofollow" target="_blank">Decomposing the Residue of Deletion Requests in Agent Memory</a> — arXiv:2612.41075, posted 2026-12-24; deletion residue in memory stores.</li>
+<li><a href="../system-design/choose-memory-solution.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Memory Architecture</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bito · AI Arsenal</title>
+    <meta name="description" content="AI code review platform plus an AI model router for coding agents, with codebase context and spend analytics" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/bito/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Bito · AI Arsenal">
+    <meta property="og:description" content="AI code review platform plus an AI model router for coding agents, with codebase context and spend analytics">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/bito/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Bito · AI Arsenal">
+    <meta name="twitter:description" content="AI code review platform plus an AI model router for coding agents, with codebase context and spend analytics">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Bito · AI Arsenal","description":"AI code review platform plus an AI model router for coding agents, with codebase context and spend analytics","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/bito/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Bito</h1><p class="ssg-lede">AI code review platform plus an AI model router for coding agents, with codebase context and spend analytics</p><div class="ssg-body"><h2>Overview</h2>
+<p>Bito is an AI engineering platform with two main product lines. The code-review line reviews pull requests and IDE/CLI changes with repository context, fixes, analytics, and enterprise integrations. The newer Bito AI Governor sits between coding agents and model providers as a drop-in endpoint, compressing codebase context and routing requests across models to reduce spend.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Bito is interesting because it pairs AI code review with cost control for coding agents. The Governor's Code Context Engine delivers a distilled codebase brief instead of raw search results, and its Model Router selects between open-weight and frontier models per request. For teams paying for Claude Code, Cursor, Codex, or Copilot, that is a different value proposition from a PR-comment bot. The review product remains the more mature offering, while the router and AI Architect are priced through sales.</p>
+<h2>Key Features</h2>
+<ul>
+<li>AI code review in GitHub, GitLab, Bitbucket, VS Code, JetBrains IDEs, Cursor, and Windsurf.</li>
+<li>Codebase-aware feedback, one-click AI fixes, review analytics, custom review guidelines, and feedback learning.</li>
+<li>Jira, Confluence, Google Docs, and CI/CD integrations on Professional.</li>
+<li>Bito Governor: a drop-in endpoint for Claude Code, Cursor, Codex, and Copilot with Code Context Engine, Model Router, and spend/savings analytics.</li>
+<li>Bito AI Architect: codebase knowledge graph, technical design and impact assessment, grounded code generation, and cross-repo impact analysis.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>On the review side, Bito indexes repositories and analyses diffs inside Git, IDE, or CLI extensions; review comments and analytics are stored in the hosted service. Professional adds external knowledge sources so reviewers see tickets and documents alongside the change. Governor works as an API endpoint: coding agents send requests to Bito, the Context Engine supplies a compressed codebase brief, and the router selects a model and forwards the request to the provider. Provider costs pass through on the Governor plan. Enterprise and the Professional self-hosted add-on move processing into customer infrastructure. Bito states that no code is stored and no model is trained on it.</p>
+<h2>Getting Started</h2>
+<p>Start a 14-day trial at <code>alpha.bito.ai</code> for AI code review or AI Architect, or contact Bito to set up Governor on coding agents. Connect the Git provider and choose a plan after the trial; per-seat review plans include 5,000 lines per seat per month, with $5 per additional 1,000 lines.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Reviewing pull requests with repository context and applying one-click fixes for common issues.</li>
+<li>Delivering Jira ticket and Confluence context to reviewers on the Professional plan.</li>
+<li>Routing Claude Code or Cursor requests through Governor to shift routine tasks to lower-cost models.</li>
+<li>Using AI Architect to assess the impact of a proposed change across repositories.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Combines review, add-on code intelligence, and agent-cost routing in one vendor relationship.</li>
+<li>Professional review plan includes custom guidelines, external knowledge sources, and CI/CD pipeline reviews.</li>
+<li>Self-hosting is available as a $5 per seat per month add-on on Professional and as an Enterprise deployment.</li>
+<li>Governor lets teams keep their existing coding agents while changing the endpoint they call.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Bito has no permanent free tier; plans are paid after a 14-day trial, and code-review seats include only 5,000 lines per seat per month before overage charges. Governor and AI Architect pricing are scoped by sales, so cost comparison requires a conversation. The two product lines have separate meters, which adds procurement complexity. Self-hosting on Professional costs extra, and full on-premises support is Enterprise. Savings claims are vendor-reported; the pricing page cites a customer A/B test where cost per task dropped 48% and claims a 40–70% range, but no independent study was fetched.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Start with code review on a few repositories, then add Governor once coding-agent spend is measured.</li>
+<li>Enable Jira and Confluence context on Professional so review comments understand ticket intent.</li>
+<li>In self-hosted deployments, confirm that the model provider path also stays inside your network or approved gateway.</li>
+<li>Track Governor routing decisions and cost per task before setting provider budgets.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://bito.ai/pricing/" rel="noopener noreferrer nofollow" target="_blank">Bito pricing</a></li>
+<li><a href="https://docs.bito.ai/" rel="noopener noreferrer nofollow" target="_blank">Bito documentation</a></li>
+<li><a href="https://bito.ai/" rel="noopener noreferrer nofollow" target="_blank">Bito homepage</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Bito's pricing page claims 40–70% agent-spend savings and cites a customer A/B test with a 48% cost-per-task reduction. Those are vendor-published results; the independent CodeToolPilot review (https://codetoolpilot.com/bito-review) assesses the code review product separately from those savings claims.</p>
+</div></article></div>
+  </body>
+</html>

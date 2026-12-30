@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lindy · AI Arsenal</title>
+    <meta name="description" content="Hosted AI employee platform that turns triggers, tools and approvals into agents for recurring work" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/lindy/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Lindy · AI Arsenal">
+    <meta property="og:description" content="Hosted AI employee platform that turns triggers, tools and approvals into agents for recurring work">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/lindy/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Lindy · AI Arsenal">
+    <meta name="twitter:description" content="Hosted AI employee platform that turns triggers, tools and approvals into agents for recurring work">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Lindy · AI Arsenal","description":"Hosted AI employee platform that turns triggers, tools and approvals into agents for recurring work","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/lindy/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Lindy</h1><p class="ssg-lede">Hosted AI employee platform that turns triggers, tools and approvals into agents for recurring work</p><div class="ssg-body"><h2>Overview</h2>
+<p>Lindy packages AI agents as virtual employees. A user describes a recurring job, selects triggers and tools, and connects email, calendar, CRM or messaging accounts. Agents can run on schedules, react to incoming events and pause for approval before sending an email or changing a record. The product is hosted, aimed at operators rather than developers, and starts with a short-lived credit grant before moving to monthly credit bundles.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The Arsenal's other hosted agent builders often target either enterprise IT or customer-facing operations. Lindy is a useful reference for the smaller-business end of that market: setup takes minutes, jobs are phrased in ordinary business language and human approval is part of the default workflow. It also illustrates a pricing pattern worth watching: a free credit pool that expires in seven days, followed by monthly credit packs that must be sized against actual agent activity.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Agent templates organised by job, including inbox and calendar management, lead follow-up, reporting and customer support.</li>
+<li>Event triggers, schedules and polling connectors for everyday SaaS tools.</li>
+<li>Human approval and escalation steps before external messages or record changes.</li>
+<li>A Chrome extension and chat-style interface for running tasks on demand.</li>
+<li>Team and Enterprise controls for shared agents and organisation-wide deployment.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>An agent is a trigger plus a plan of steps that call connected apps and an LLM. Lindy stores the instructions, tools and credentials for each agent; when a trigger fires, the runtime plans the steps, invokes tools through OAuth connections and records the run. Approvals interrupt the loop until a person responds, after which the agent resumes. Usage draws from a shared credit balance, and the pricing page shows credit bundles that scale with the selected monthly plan. Because both the planner and connectors are hosted, the operator's control surface is permissions and prompts rather than infrastructure.</p>
+<h2>Getting Started</h2>
+<p>Pick one low-risk job, such as drafting replies to a shared inbox, and connect only the mailbox and calendar needed for it. Run the agent manually first, inspect every action and keep approval enabled for outbound messages. Once the output is predictable, add a schedule and watch credit consumption for a week before moving to a larger bundle.</p>
+<h2>Use Cases</h2>
+<ol>
+<li>A solo consultant drafts replies to inbound leads and books meetings after approval.</li>
+<li>A small agency compiles weekly client updates from project tools and sends them for review.</li>
+<li>An operations lead chases overdue invoices with email follow-ups and flags exceptions.</li>
+<li>A recruiter screens applications, schedules calls and keeps the applicant tracker current.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Business users can describe a job in plain language and get a working agent with minimal setup.</li>
+<li>Human approval is treated as a first-class step, which reduces the blast radius of mistakes.</li>
+<li>The template library shows concrete agent patterns instead of leaving users with a blank canvas.</li>
+<li>Chat and Chrome entry points make on-demand tasks accessible outside scheduled runs.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The free credit allowance expires after seven days, so evaluation time is bounded and ongoing use is paid from the start.</li>
+<li>It is hosted only; there is no self-hosted deployment for teams with data-location or network-isolation requirements.</li>
+<li>Credit pricing and model choice can change the cost per task, which makes heavy always-on agents expensive to predict.</li>
+<li>It is not a developer SDK: versioned prompts, typed tools, unit tests and CI deployment are not the primary workflow.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Keep each agent limited to one business function and a small set of connections. Use approval steps for anything that sends external communication, moves money or edits a CRM record. For internal systems without a native connector, call an HTTP endpoint that you control rather than storing broad admin credentials in the agent. Export or mirror important records back to your own database so the business is not dependent on the agent's run history.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.lindy.ai/" rel="noopener noreferrer nofollow" target="_blank">Lindy</a></li>
+<li><a href="https://docs.lindy.ai/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://www.lindy.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Independent review: <a href="https://pondero.ai/agents/reviews/lindy-review" rel="noopener noreferrer nofollow" target="_blank">Pondero</a>. The pricing and product description above come from Lindy's pages read on that date; credit consumption was not measured on a live account.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agnes Harness Post-Training Workbench · AI Arsenal</title>
+    <meta name="description" content="Open-source Agnes Harness plugin for approved SFT, CPT, DPO, GRPO and SWE-RL training, evaluation, and hosted or local deployment" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/agnes-harness-posttrain/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agnes Harness Post-Training Workbench · AI Arsenal">
+    <meta property="og:description" content="Open-source Agnes Harness plugin for approved SFT, CPT, DPO, GRPO and SWE-RL training, evaluation, and hosted or local deployment">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/agnes-harness-posttrain/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agnes Harness Post-Training Workbench · AI Arsenal">
+    <meta name="twitter:description" content="Open-source Agnes Harness plugin for approved SFT, CPT, DPO, GRPO and SWE-RL training, evaluation, and hosted or local deployment">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agnes Harness Post-Training Workbench · AI Arsenal","description":"Open-source Agnes Harness plugin for approved SFT, CPT, DPO, GRPO and SWE-RL training, evaluation, and hosted or local deployment","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/agnes-harness-posttrain/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agnes Harness Post-Training Workbench</h1><p class="ssg-lede">Open-source Agnes Harness plugin for approved SFT, CPT, DPO, GRPO and SWE-RL training, evaluation, and hosted or local deployment</p><div class="ssg-body"><blockquote>
+<p><strong>TL;DR:</strong> This plugin turns Agnes Harness into one workspace for data preparation, training runs, evaluations and weight export. Approval prompts cover compute-spending actions, and the whole workflow lives inside that harness.</p>
+</blockquote>
+<h2>Overview</h2>
+<p>Agnes AI opened its internal post-training workflow to outside teams on 2026-12-25 through the Agnes Harness plugin market. The workbench plugin is published as <code>AgnesAI-Labs/agh-app-posttrain</code> under Apache-2.0, alongside the open-source Agnes Harness. It covers data preparation, training, evaluation and deployment for open models, and supports supervised fine-tuning, continued pretraining, DPO, GRPO and SWE-RL.</p>
+<p>The plugin is intended for forward-deployed engineering teams that want to adapt open models to a customer's data without building the approval, tracking and evaluation plumbing themselves. Teams can use on-demand Agnes cloud compute or supply their own compute, and can either serve the result on Agnes or download trained weights for local deployment.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>This is the harness-native counterpart to standalone trainers such as Unsloth, Axolotl and OpenPipe ART. Its distinguishing design is that post-training lives inside the agent harness: the plugin exposes 13 skills and a set of MCP tools, and actions that spend compute, change model state or retire a deployment go through native approvals. That makes it interesting for teams that already coordinate agent work and data access inside Agnes Harness.</p>
+<p>The entry is also a useful example of how post-training is being folded into agent platforms. The workbench records training progress, loss curves, GPU status, evaluation results and model artifacts in the same workspace as the agent conversation, rather than in a separate training dashboard. That reduces handoffs, but it also means the workflow inherits the plugin's young interfaces and the harness's permission model.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Five training modes: supervised fine-tuning, continued pretraining, DPO, GRPO reinforcement learning and SWE-RL for software-engineering tasks.</li>
+<li>Data management, training, evaluation and deployment in one workbench, with model artifact downloads.</li>
+<li>Native approval prompts for training runs, deployment changes and model retirement; permissions are rechecked before execution.</li>
+<li>Agent assistance for monitoring runs, inspecting results and tracking progress from chat.</li>
+<li>Evaluation against custom question sets and acceptance criteria, with experiment comparisons and training-history views.</li>
+<li>Compute-graph replay and per-operator timing comparisons for supported training runs.</li>
+<li>Open-source base harness and plugin, with bilingual documentation and a plugin-market installation path.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Agnes Harness is a pluggable agent harness; the post-training workbench is an application plugin rather than a separate service. The plugin talks to the Agnes platform through a typed REST client, while agent skills and tools use MCP. In the harness, the plugin exposes only a small set of tools at first and lets the host discover the rest on demand. That keeps the initial context small, but it means the tool surface depends on the harness version.</p>
+<p>Workbench state is split between local task records and the platform account. Recent accounts and project selections are remembered; task records are isolated by platform identity, and stale requests after an account switch are rejected. Training jobs are followed through progress and status cards, and users approve actions before a job starts or a model is retired. The plugin also tracks a versioned history of model weights, and the 0.24.0 release added compute-graph replay, per-operator timing and checkpoint and upload history. The base harness describes itself as a developer preview, so deployment should expect interface changes.</p>
+<h2>Getting Started</h2>
+<p>The intended path is to install Agnes Harness, open the sidebar plugin market, search for the post-training plugin, confirm its permissions and enable it. The plugin repository also carries English and Chinese READMEs and a changelog for installing from Git or running the workbench against the platform. You need an Agnes platform account or API key and, for hosted runs, a project with available cloud compute.</p>
+<p>Start with a small supervised fine-tuning job and an evaluation set you already trust, then inspect the task cards, logs and metrics before increasing model size or changing the training method. If you plan to self-host, verify that your harness version satisfies the plugin's runtime API range, and budget for the GPU capacity separately because the repository does not publish hosted compute pricing.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Existing Agnes Harness teams</strong>: add post-training to an agent platform your team already uses, without standing up a separate training control plane.</li>
+<li><strong>Approval-heavy enterprise work</strong>: keep training, deployment and model retirement behind human approval while retaining an audit trail of who approved which action.</li>
+<li><strong>Specialized open-model pilots</strong>: test SFT, DPO or GRPO on an open model, evaluate against a custom question set, and export the weights if you decide to leave the hosted service.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Training, evaluation and deployment share one workspace with the harness that runs the agent, which cuts the number of handoffs and credentials to manage.</li>
+<li>Approval checks are built into the workflow rather than added later, which is rare among open-source fine-tuning tools.</li>
+<li>The plugin and base harness are open source under Apache-2.0, so teams can inspect the integration and run the harness themselves.</li>
+<li>It supports a broad set of methods, including continued pretraining and SWE-RL, rather than only LoRA SFT.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The plugin is at version 0.24.1, was created on 2026-12-08 and had 2 GitHub stars when checked; the base harness is a developer preview, so interfaces and permissions may change.</li>
+<li>It is not a standalone tool. If your team does not run Agnes Harness, adopting this workbench means adopting another runtime first.</li>
+<li>Hosted compute rates, SLAs and data-processing terms are not published in the plugin repository; verify them with Agnes before sending proprietary datasets or running a large job.</li>
+<li>The documentation is bilingual and some detailed release notes are Chinese-first. English web UI and README text exist, but teams outside that language context should test the workbench before standardizing on it.</li>
+<li>No independent benchmark or third-party review of training quality was found on 2026-12-28; results reported by Agnes are vendor claims.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use the workbench inside an existing Agnes Harness deployment when the data, tools and agent loop already live there; keep datasets and evaluation sets outside the plugin as well so they can be reused if you change trainers.</li>
+<li>Export trained weights and record the base model, adapter type, training recipe and evaluation results in your own registry before retiring the hosted deployment.</li>
+<li>Compare with OpenPipe ART, Unsloth and Axolotl when you need a standalone training stack; choose this plugin only if harness integration and approval flow are the deciding requirements.</li>
+<li>Review the plugin's MCP tools and permission set on each upgrade, because the harness and plugin version must stay compatible.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/AgnesAI-Labs/agh-app-posttrain" rel="noopener noreferrer nofollow" target="_blank">Agnes Harness Post-Training Workbench repository</a></li>
+<li><a href="https://github.com/AgnesAI-Labs/agnes-harness" rel="noopener noreferrer nofollow" target="_blank">Agnes Harness repository</a></li>
+<li><a href="https://github.com/AgnesAI-Labs" rel="noopener noreferrer nofollow" target="_blank">Agnes Harness organization</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The launch was covered on 2026-12-25 to 2026-12-28 in Chinese tech media and by AI Market Watch, which reported that Agnes opened its internal post-training workflow and released the harness and workbench plugin source on GitHub. Agnes also presented the harness at the MEET2027 conference on 2026-12-28, according to BlockEdge. The base harness has a large GitHub following, but the post-training plugin itself is very new and had 2 stars on 2026-12-28; no independent review or benchmark was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

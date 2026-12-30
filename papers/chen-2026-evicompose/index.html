@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EviCompose: Budget-Constrained Evidence Composition for Weak-Signal Risk Discovery over Long-Span, Cross-Session Histories · AI Arsenal</title>
+    <meta name="description" content="EviCompose treats long-span, cross-session risk discovery as budget-constrained evidence composition: learnable evidence queries aggregate sparse segments into latent components, giving the highest AU" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-evicompose/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="EviCompose: Budget-Constrained Evidence Composition for Weak-Signal Risk Discovery over Long-Span, Cross-Session Histories · AI Arsenal">
+    <meta property="og:description" content="EviCompose treats long-span, cross-session risk discovery as budget-constrained evidence composition: learnable evidence queries aggregate sparse segments into latent components, giving the highest AU">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-evicompose/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="EviCompose: Budget-Constrained Evidence Composition for Weak-Signal Risk Discovery over Long-Span, Cross-Session Histories · AI Arsenal">
+    <meta name="twitter:description" content="EviCompose treats long-span, cross-session risk discovery as budget-constrained evidence composition: learnable evidence queries aggregate sparse segments into latent components, giving the highest AU">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"EviCompose: Budget-Constrained Evidence Composition for Weak-Signal Risk Discovery over Long-Span, Cross-Session Histories · AI Arsenal","description":"EviCompose treats long-span, cross-session risk discovery as budget-constrained evidence composition: learnable evidence queries aggregate sparse segments into latent components, giving the highest AU","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-evicompose/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>EviCompose: Budget-Constrained Evidence Composition for Weak-Signal Risk Discovery over Long-Span, Cross-Session Histories</h1><p class="ssg-lede">EviCompose treats long-span, cross-session risk discovery as budget-constrained evidence composition: learnable evidence queries aggregate sparse segments into latent components, giving the highest AU</p><div class="ssg-body"><h2>Overview</h2>
+<p>Public-service platforms receive long histories of interactions in which evidence of risk is extremely faint and scattered across sessions. Keeping all relevant segments overflows the token budget, yet keeping too little context makes a weak signal impossible to interpret. EviCompose formulates this as budget-constrained evidence composition: decide which segments to keep as evidence anchors and how much surrounding context each needs. The framework uses learnable evidence queries to aggregate related segments across a long-span history into latent evidence components, and evaluates AUPRC and token usage on a real-world dataset of 23,697 requesters.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It addresses weak-signal discovery across very long histories rather than single-session question answering, where top-k retrieval is a poor fit.</li>
+<li>It treats the evidence budget as an explicit optimization target and reports token usage beside AUPRC, which matters for public-service teams without large model budgets.</li>
+<li>It names the sparsity of the problem directly: only 0.27% of 745,488 source segments in the dataset were confirmed risk evidence.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper defines long-span, cross-session context construction as a budget-constrained evidence composition problem with two coupled decisions: which segments become evidence anchors and how much local context to preserve around each. It proposes EviCompose, an informativeness-aware framework that uses learnable evidence queries to aggregate related segments from a long history into latent evidence components. This lets distant, individually benign cues be represented together under a token budget. The framework is evaluated against state-of-the-art selection and compression methods on a real-world risk-discovery dataset.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The real-world public-service dataset contains 23,697 requesters and 745,488 source segments, of which only 0.27% are confirmed risk evidence (2026).</li>
+<li>EviCompose achieved the highest AUPRC among the compared selection and compression approaches while using the least token usage (2026).</li>
+<li>The authors report that the method handles long-span, cross-session histories where a requester may return only after months, and where risk appears only when cues from distant sessions are read with their local context (2026).</li>
+<li>The evaluation compares EviCompose with existing evidence-selection and compression baselines on this dataset; the abstract does not give absolute AUPRC values (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>EviCompose treats context construction as two coupled choices: selecting evidence anchors from a long history and allocating local context around each anchor. Learnable evidence queries aggregate related segments across sessions into latent evidence components, rather than scoring each chunk independently. The method is evaluated on a real-world public-service dataset of 23,697 requesters and 745,488 source segments, with AUPRC and token usage compared against state-of-the-art selection and compression approaches. The abstract does not specify the underlying encoder, model size or training objective beyond learnable evidence queries.</p>
+<h2>Practical Applicability</h2>
+<p>If you are screening long histories for rare, cross-session risks under a tight context budget, do not rely on top-k chunk retrieval alone. Separate evidence-anchor selection from local-context allocation, and test a learned aggregation layer that can combine cues from distant sessions into a compact component. Report AUPRC and token cost together, choose the operating point against false-positive review capacity, and keep human review for confirmed outcomes because the positive rate in this dataset was 0.27%.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The evaluation uses one real-world public-service dataset from a single organization, so the 0.27% positive rate and session structure may not transfer to other risk domains. The abstract reports that EviCompose has the highest AUPRC with the least token usage but omits the actual AUPRC values, confidence intervals, baseline names and ablation results. The framework depends on learnable evidence queries, yet the abstract does not state how much labelled risk data or compute is required to train them. No code or dataset release is listed on the arXiv record, no independent reproduction was identified by 2026-12-28, and latency and privacy safeguards were not assessed in this review.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The arXiv page lists no code or data release, and no independent replication was found by 2026-12-28. A follow-up should publish a de-identified benchmark or synthetic generator, report AUPRC at several recall levels and token budgets, and compare EviCompose with simple sparse-attention or RAG baselines. It should also report false-positive review cost and measure how performance changes when sessions span years rather than months.</p>
+<h2>Relation to the Arsenal</h2>
+<p>EviCompose connects to <code>chen-2026-handymem</code>, which also treats memory construction as a cost-sensitive retrieval problem, and to <code>sun-2026-adamem</code>, which learns which memories to place in a limited prompt. It is also relevant to <code>vinodh-2026-e-longrag</code>, where post-retrieval filtering cuts prompt length while preserving evidence. Together these papers show that deciding what reaches the model is becoming as important as how memories are stored.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.38643" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.38643" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-28</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

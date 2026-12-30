@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skyfall · AI Arsenal</title>
+    <meta name="description" content="Local-first macOS computer-use agent that reads the screen with on-device Gemma models and asks before acting" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/skyfall/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Skyfall · AI Arsenal">
+    <meta property="og:description" content="Local-first macOS computer-use agent that reads the screen with on-device Gemma models and asks before acting">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/skyfall/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Skyfall · AI Arsenal">
+    <meta name="twitter:description" content="Local-first macOS computer-use agent that reads the screen with on-device Gemma models and asks before acting">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Skyfall · AI Arsenal","description":"Local-first macOS computer-use agent that reads the screen with on-device Gemma models and asks before acting","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/skyfall/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Skyfall</h1><p class="ssg-lede">Local-first macOS computer-use agent that reads the screen with on-device Gemma models and asks before acting</p><div class="ssg-body"><h2>Overview</h2>
+<p>Skyfall is a menu-bar computer-use agent for Apple silicon Macs. A request is planned on the machine with LiteRT-LM and Gemma 4 E2B, screen state is read through the macOS accessibility tree with optional vision grounding, and every action is presented as a reviewable step. It can also act as a local MCP server so coding agents can ask it to inspect a window or work inside an app without giving those agents direct control of the mouse and keyboard.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most computer-use stacks send screenshots and action traces to a hosted model, which limits use on confidential work and makes offline operation impossible. Skyfall explores a different point in the design space: local inference, a bounded accessibility-tree tool set and explicit human approval at app and action boundaries. It matters for privacy-sensitive desktop automation and as a reference for how to put a guardrail between an MCP client and real UI actions.</p>
+<h2>Architecture</h2>
+<p>Skyfall is split into a Swift app, a command-line tool and an MCP bridge. The app hosts the menu-bar panels, settings and onboarding flow; the CLI exposes <code>ax-dump</code>, <code>act</code>, <code>bench</code> and MCP entry points. For a task, a decision cascade first applies deterministic rules, then uses the local Gemma model to classify or choose an element, and falls back to vision grounding when the accessibility tree does not expose a control. After each action it waits for the screen to settle and rereads state, up to a 20-action limit. MCP requests arrive through a private local socket rather than a network listener, and tools such as <code>look</code>, <code>click</code>, <code>type</code>, <code>scroll</code>, <code>press</code>, <code>drag</code>, <code>open</code>, <code>screenshot</code> and <code>stop</code> act on specific control identifiers. App allowlists, risky-action confirmations, a second local model opinion, per-agent limits and blocked terminal/system/password apps form the guard layer.</p>
+<h2>Ecosystem Position</h2>
+<p>Skyfall competes with <a href="./freefall.md" rel="noopener noreferrer nofollow" target="_blank">Freefall</a>, <a href="./open-codex-computer-use.md" rel="noopener noreferrer nofollow" target="_blank">Open Codex Computer Use</a> and <a href="./ui-tars-desktop.md" rel="noopener noreferrer nofollow" target="_blank">UI-TARS Desktop</a>, but its boundary is narrower: macOS only, on-device inference and a review-first interaction model. Freefall targets voice-driven computer use with a choice of models, while UI-TARS Desktop is a broader cross-platform GUI agent; Skyfall instead treats the Mac's accessibility tree as the primary interface and keeps hosted inference out of the loop. It complements a coding agent through MCP rather than replacing that agent's planning or coding loop.</p>
+<h2>Getting Started</h2>
+<p>Release builds are distributed through <a href="https://skyfallmac.github.io/" rel="noopener noreferrer nofollow" target="_blank">skyfallmac.github.io</a> and GitHub releases. Building requires an Apple silicon Mac on macOS 27 or later, a Swift 6.4+ toolchain and Accessibility plus Screen Recording permissions for the terminal:</p>
+<pre><code class="language-bash">cd swift
+swift build -c release
+swift test
+../scripts/build_app.sh --release
+open build/Skyfall.app
+</code></pre>
+<p>To connect Claude Code as an MCP client, enable <strong>Settings › Agents</strong> in the app and run:</p>
+<pre><code class="language-bash">claude mcp add --scope user skyfall -- '/Applications/Skyfall.app/Contents/MacOS/Skyfall' --mcp
+</code></pre>
+<p>The first launch downloads the Gemma 4 E2B Core AI model and an optional Parakeet voice model; download URLs and hashes are pinned in <code>config/models.lock</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Operate a private desktop</strong>: read a Mail or Safari window and perform a small sequence of clicks and text entry while keeping frames and prompts on the Mac.</li>
+<li><strong>Give a coding agent limited UI access</strong>: expose <code>look</code>, <code>type</code> and <code>click</code> to Claude Code or Cursor when a task needs a native app, with each app and risky step gated by the user.</li>
+<li><strong>Try an on-device agent workflow</strong>: prototype local planning and screen understanding with Gemma and Core AI on an Apple silicon machine, then measure results with the included benchmark commands.</li>
+<li><strong>Study agent permission design</strong>: use the app-allowlist, second-opinion and blocked-app rules as a concrete reference for supervising computer-use tools.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Keeps inference, screen frames and action logs on the Mac by rejecting hosted model calls and non-loopback endpoints.</li>
+<li>Uses accessibility-tree control identifiers instead of blind coordinate clicks, so actions target the control the user reviewed.</li>
+<li>Exposes the same capability through MCP while keeping risky actions tied to physical user confirmation.</li>
+<li>Includes a local benchmark harness for tasks, pointing and the second-opinion classifier, which makes safety tradeoffs measurable.</li>
+<li>Ships a macOS onboarding flow with pinned model hashes, checksum verification and explicit permission steps.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Skyfall is alpha software built on nightly LiteRT-LM and Core AI builds, so model behavior and APIs can change between releases. It requires Apple silicon and macOS 27 or newer, which excludes Intel Macs and most current fleets, and the 3.2 GB Gemma model plus optional speech model raises disk and memory needs. The guard is explicitly not a sandbox: apps that do not expose controls to Accessibility cannot be reached by identifier, an agent can use another name to avoid per-agent limits, and the README reports that the local second-opinion model asked about 17 of 20 risky and 2 of 20 harmless synthetic steps. Screen text can still mislead the planner, and agents' reads leave the Mac through whatever model the connected agent uses.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Skyfall is the privacy-first option beside <a href="./freefall.md" rel="noopener noreferrer nofollow" target="_blank">Freefall</a> and <a href="./ui-tars-desktop.md" rel="noopener noreferrer nofollow" target="_blank">UI-TARS Desktop</a> in the computer-use group. It also pairs with coding agents such as <a href="./t3-code.md" rel="noopener noreferrer nofollow" target="_blank">T3 Code</a> through MCP: the coding agent plans the work, while Skyfall handles OS-level actions under its own permission model. For teams building local-first agents, compare its accessibility-tree approach with the screenshot-driven pipelines used by browser agents such as <a href="./agent-browser.md" rel="noopener noreferrer nofollow" target="_blank">Agent Browser</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/PycKamil/skyfall" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://skyfallmac.github.io/" rel="noopener noreferrer nofollow" target="_blank">Skyfall website and releases</a></li>
+<li><a href="https://github.com/PycKamil/skyfall/blob/main/README.md" rel="noopener noreferrer nofollow" target="_blank">README</a></li>
+<li><a href="https://github.com/PycKamil/skyfall/blob/main/config/models.lock" rel="noopener noreferrer nofollow" target="_blank">Model lock file</a></li>
+<li><a href="https://github.com/PycKamil/skyfall/releases" rel="noopener noreferrer nofollow" target="_blank">Releases</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

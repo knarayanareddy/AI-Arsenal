@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAG · AI Arsenal</title>
+    <meta name="description" content="SQL-based retrieval architecture that indexes events and entities and builds query-time hyperedges instead of a global GraphRAG index" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/sag/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SAG · AI Arsenal">
+    <meta property="og:description" content="SQL-based retrieval architecture that indexes events and entities and builds query-time hyperedges instead of a global GraphRAG index">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/sag/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SAG · AI Arsenal">
+    <meta name="twitter:description" content="SQL-based retrieval architecture that indexes events and entities and builds query-time hyperedges instead of a global GraphRAG index">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SAG · AI Arsenal","description":"SQL-based retrieval architecture that indexes events and entities and builds query-time hyperedges instead of a global GraphRAG index","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/sag/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SAG</h1><p class="ssg-lede">SQL-based retrieval architecture that indexes events and entities and builds query-time hyperedges instead of a global GraphRAG index</p><div class="ssg-body"><h2>Overview</h2>
+<p>SAG is a retrieval architecture and knowledge-base application from Zleap AI. It replaces the usual choice between dense chunk retrieval and offline GraphRAG with an event-entity model: each chunk becomes one semantically complete event, entities act as lightweight index points, and SQL joins create query-time hyperedges. The project includes a self-hosted knowledge base, REST and OpenAI-compatible chat APIs, MCP support and a Python package.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>GraphRAG systems pay for triple extraction, entity merging, relation normalization and global graph maintenance, and incremental updates are awkward. SAG is an interesting alternative because it keeps events intact, uses relational joins over shared entities at query time and keeps original chunks as the citation boundary. The event-entity data model is concrete and documented, making it a useful compare-and-contrast entry beside LightRAG and GraphRAG rather than another wrapper around either.</p>
+<h2>Architecture</h2>
+<p>The data model is the defining choice. Offline indexing parses a document into semantically coherent chunks, extracts one event and multiple entities from each chunk, stores chunks, events, entities and event-entity associations in relational storage, and writes representations to vector and full-text indexes. An event carries the complete meaning of its chunk; entities are indexing and expansion points rather than replacements for event meaning. The hyperedges between events and entities are latent until query time.</p>
+<p>Online retrieval finds seed entities and events using semantic and lexical signals, then uses SQL joins over shared entities to expand from seed events into a local candidate space. It instantiates only the hyperedges relevant to the query, so there is no global graph traversal or rebuild, then selects, deduplicates and returns events and direct-chunk candidates. Search modes include a fast vector or <code>multi_es_fast</code> path, a precise <code>multi</code> path and an optional JEV reranking mode. Selected events always map back to source chunks for generation and citation.</p>
+<p>The product is deliberately local-first and single-user, starting with SQLite and LanceDB and no external database. It exposes a web application, REST/OpenAPI, an OpenAI-compatible chat endpoint, MCP and the <code>zleap-sag</code> Python package; Docker Compose boots the full stack. A later README section points to SAG-Wiki and SAG2 as a newer knowledge-base app, so the project is actively evolving beyond this repository.</p>
+<h2>Ecosystem Position</h2>
+<p>SAG competes with LightRAG and GraphRAG and differs in when relations are built. LightRAG extracts entities and relations into a graph index ahead of queries; GraphRAG builds community summaries and global structures offline; SAG keeps events intact and lets SQL create local hyperedges at query time. Compared with a dense vector RAG system, SAG adds entity expansion and relational reasoning without a separate graph service. Compared with a full knowledge platform such as RAGFlow, it is smaller and local-first with SQLite and LanceDB. It is not a vector database or an embedding model, and its own README explicitly positions SAG as an alternative architecture rather than a fusion of two existing systems.</p>
+<h2>Getting Started</h2>
+<p>The README's Docker path builds the stack with Compose and opens a web app on port 3000 and API docs on port 8000. On first launch, create a local identity, choose a quick model setup or configure provider connections, then create a source and upload documents. The UI and services start without model credentials, but embeddings are required for indexing and vector retrieval, and an LLM is required for event extraction, query understanding and generated answers. The package and benchmark repository are linked from the README.</p>
+<pre><code class="language-bash">git clone https://github.com/Zleap-AI/SAG.git
+cd SAG
+docker compose up -d --build
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Cited knowledge base</strong>: upload documents, inspect the event-entity graph and ask multi-turn questions with links back to the original chunks.</li>
+<li><strong>Graph-RAG alternative evaluation</strong>: compare query-time SQL hyperedges against LightRAG's prebuilt graph on the same multi-hop questions.</li>
+<li><strong>Local agent knowledge API</strong>: expose SAG's REST or OpenAI-compatible chat endpoint and MCP interface to another agent application.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Event-entity indexing preserves chunk meaning instead of fragmenting content into triples.</li>
+<li>Query-time hyperedges avoid maintaining a global graph, which simplifies incremental corpus changes.</li>
+<li>Original source chunks remain the citation boundary, making evidence tracing direct.</li>
+<li>Local-first stack with SQLite and LanceDB boots without external databases or API keys.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Benchmarks claiming the best retrieval and QA results on HotpotQA, 2WikiMultiHopQA and MuSiQue are project-run; no independent reproduction was verified.</li>
+<li>The knowledge-base application is local-first and single-user; scaling to multi-tenant production needs PostgreSQL/pgvector work and operational hardening.</li>
+<li>Event and entity extraction requires an LLM, so indexing cost and quality depend on the provider and prompts.</li>
+<li>Query-time SQL joins over many shared entities can become a performance bottleneck on large corpora.</li>
+<li>The project is young and already promoting SAG-Wiki and SAG2, so repository focus and APIs may shift; pin a commit for evaluation.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>SAG belongs in data-and-retrieval near LightRAG and GraphRAG as a different point in the graph-RAG design space. It is both a runnable knowledge base and a reference architecture for query-time hyperedges. Pair it with retrieval evaluation entries and benchmark work on multi-hop QA, and compare it directly with LightRAG when selecting a graph-based retrieval backend.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2606.15971" rel="noopener noreferrer nofollow" target="_blank">Paper: SAG</a></li>
+<li><a href="https://github.com/Zleap-AI/SAG-Benchmark" rel="noopener noreferrer nofollow" target="_blank">Benchmark repository</a></li>
+<li><a href="https://github.com/Zleap-AI/SAG-Wiki" rel="noopener noreferrer nofollow" target="_blank">SAG-Wiki</a></li>
+<li><a href="https://github.com/Zleap-AI/SAG" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

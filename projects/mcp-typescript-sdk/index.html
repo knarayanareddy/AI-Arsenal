@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP TypeScript SDK · AI Arsenal</title>
+    <meta name="description" content="Official TypeScript SDK for MCP servers and clients, with split v2 packages, Standard Schema validation and middleware adapters" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/mcp-typescript-sdk/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MCP TypeScript SDK · AI Arsenal">
+    <meta property="og:description" content="Official TypeScript SDK for MCP servers and clients, with split v2 packages, Standard Schema validation and middleware adapters">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/mcp-typescript-sdk/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MCP TypeScript SDK · AI Arsenal">
+    <meta name="twitter:description" content="Official TypeScript SDK for MCP servers and clients, with split v2 packages, Standard Schema validation and middleware adapters">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MCP TypeScript SDK · AI Arsenal","description":"Official TypeScript SDK for MCP servers and clients, with split v2 packages, Standard Schema validation and middleware adapters","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/mcp-typescript-sdk/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MCP TypeScript SDK</h1><p class="ssg-lede">Official TypeScript SDK for MCP servers and clients, with split v2 packages, Standard Schema validation and middleware adapters</p><div class="ssg-body"><h2>Overview</h2>
+<p>The MCP TypeScript SDK is the official TypeScript implementation of the Model Context Protocol. The main branch now carries version 2, split into separate server and client packages and aligned with the 2026-07-28 MCP specification. It targets Node.js, Bun and Deno, and includes optional middleware packages that adapt MCP transport handling to common HTTP frameworks.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>TypeScript is a common runtime for web backends, developer tools and desktop shells that need to host MCP servers or call remote ones. The official SDK defines how JavaScript and TypeScript projects should implement that boundary. It is worth cataloguing because its v2 package split and pull toward Standard Schema validation mark a concrete change in how MCP integrations are built, beyond the Python SDK that many teams already know.</p>
+<h2>Architecture</h2>
+<p>The repository is a monorepo that publishes <code>@modelcontextprotocol/server</code> for building servers and <code>@modelcontextprotocol/client</code> for building clients. Tool and prompt schemas use Standard Schema, so applications can bring Zod v4, Valibot, ArkType or another compatible validator instead of a single SDK-specific schema layer. Small middleware packages adapt the Node HTTP transport to frameworks: <code>@modelcontextprotocol/node</code> wraps <code>IncomingMessage</code> and <code>ServerResponse</code>, while Express and Fastify helpers add app defaults and Host-header validation. The client packages include transports, high-level helpers and OAuth helpers. README states that v1.x, published as <code>@modelcontextprotocol/sdk</code>, continues on the <code>v1.x</code> branch and receives bug and security fixes for at least six months after the v2 release on 2026-07-27.</p>
+<h2>Ecosystem Position</h2>
+<p>This SDK overlaps with the MCP Python SDK and MCP Go SDK as the official implementation for its language, and with FastMCP's TypeScript package as a higher-level alternative. FastMCP's TypeScript counterpart packages the same protocol ideas with a framework-oriented API, while the official SDK aims to track the specification and leave application structure to the caller. Middleware packages deliberately stay thin, so they compete with bespoke transport glue rather than full web frameworks. The main split is not MCP versus other protocols; it is which official SDK matches the service's runtime.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">npm install @modelcontextprotocol/server @modelcontextprotocol/client
+# v1 projects still on @modelcontextprotocol/sdk should follow the linked v2 migration guide
+</code></pre>
+<p>Start from the v2 examples in <code>examples/</code> and choose a server transport before adding OAuth or middleware. If you are upgrading an existing server, run the v1-to-v2 migration guide and check every imported symbol, because v1 and v2 use different package names.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Web backend MCP server</strong>: expose product APIs as MCP tools from an Express or Fastify service using the thin middleware for Host validation and transport wiring.</li>
+<li><strong>Bun or Deno automation client</strong>: connect a command-line or edge tool to remote MCP servers with OAuth and typed client helpers.</li>
+<li><strong>Schema-driven tool design</strong>: reuse an existing Zod or Valibot schema as the source of truth for MCP tool arguments instead of authoring JSON Schema separately.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Separate server and client packages keep each side's API surface smaller than the combined v1 package.</li>
+<li>Standard Schema support lets teams keep the validation library already used by their application.</li>
+<li>Middleware adapters cover common Node HTTP setups without turning the SDK into a web framework.</li>
+<li>The project is official, actively released and explicit about its v1 support window.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The v1-to-v2 migration is a breaking package rename; projects with large MCP surfaces need dedicated upgrade time, and v1 fixes are time-limited.</li>
+<li>Version 2 implements the 2026-07-28 MCP specification, so older hosts or clients may not negotiate every feature until they catch up.</li>
+<li>The SDK is TypeScript-only; non-JavaScript services need the Python, Go or another SDK.</li>
+<li>The LICENSE file describes an ongoing relicensing transition from MIT to Apache-2.0 for new contributions; redistributors should read the exact terms.</li>
+<li>This review did not execute a server or client in any of the supported JavaScript runtimes.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>MCP TypeScript SDK is a library-phase entry in the framework vertical, alongside MCP Python SDK and MCP Go SDK. Use it when the service is written in TypeScript or JavaScript and needs the official protocol implementation. For a more framework-like TypeScript layer, FastMCP's counterpart is the closest comparison; for the protocol itself, the Python and Go entries describe the same boundary from other runtimes.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/modelcontextprotocol/typescript-sdk" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://ts.sdk.modelcontextprotocol.io/v2/" rel="noopener noreferrer nofollow" target="_blank">MCP TypeScript SDK v2 documentation</a></li>
+<li><a href="https://ts.sdk.modelcontextprotocol.io/v2/migration/upgrade-to-v2" rel="noopener noreferrer nofollow" target="_blank">v1 migration guide</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

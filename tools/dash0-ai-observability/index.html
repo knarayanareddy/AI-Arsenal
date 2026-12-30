@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dash0 AI Observability · AI Arsenal</title>
+    <meta name="description" content="OpenTelemetry-native AI observability in Dash0 that maps agents, models and MCP tools, replays conversations and runs LLM-judge evals" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/dash0-ai-observability/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Dash0 AI Observability · AI Arsenal">
+    <meta property="og:description" content="OpenTelemetry-native AI observability in Dash0 that maps agents, models and MCP tools, replays conversations and runs LLM-judge evals">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/dash0-ai-observability/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Dash0 AI Observability · AI Arsenal">
+    <meta name="twitter:description" content="OpenTelemetry-native AI observability in Dash0 that maps agents, models and MCP tools, replays conversations and runs LLM-judge evals">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Dash0 AI Observability · AI Arsenal","description":"OpenTelemetry-native AI observability in Dash0 that maps agents, models and MCP tools, replays conversations and runs LLM-judge evals","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/dash0-ai-observability/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Dash0 AI Observability</h1><p class="ssg-lede">OpenTelemetry-native AI observability in Dash0 that maps agents, models and MCP tools, replays conversations and runs LLM-judge evals</p><div class="ssg-body"><h2>Overview</h2>
+<p>Dash0 AI Observability is the agent-focused layer of Dash0's OpenTelemetry-native observability platform. It reads GenAI spans that an application already sends over OTLP and turns them into three views: Agents, which maps each agent, model, tool and MCP server with turns, errors, p95 duration and cost; Conversations, which groups a session into a transcript with tool calls and an Agent0 summary; and Evals, which uses an LLM judge to score a sample of spans. Dash0 announced all three as generally available on 2026-12-17 after a beta period. The product is a managed service with consumption pricing, not an open-source tracing library.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Agent teams often end up with two stacks: an APM or OpenTelemetry backend for service latency and a separate tool for LLM prompts and evals. Dash0's argument is that the same GenAI spans can power both. The Agents map answers which failed tool or model sits behind a slow customer interaction, Conversations shows what the user actually saw, and Evals put a quality score beside cost and latency. That is useful when the agent is part of a larger application. It is less useful when the team wants a dedicated dataset and experiment platform for offline evaluation, because Evals here sample production spans rather than replace an eval harness.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Agent map built from OpenTelemetry GenAI spans: every agent, model, tool and MCP server with turns, failed calls, p95 duration and estimated cost, compared with the previous period.</li>
+<li>Conversation view with the full user and assistant transcript, tool calls, token usage, estimated cost, an Agent0 summary and a flow diagram.</li>
+<li>Evals that select GenAI spans by filter and sampling rate, send them to a judge model, and return a numeric, boolean or categorical verdict with a one-sentence explanation.</li>
+<li>Eval results on the agent page, including score distributions against passing thresholds and pass/fail shares.</li>
+<li>Consumption controls: budget limits, spam filters and a cost forecast on the same platform as logs, metrics, traces, dashboards, alerting and Kubernetes monitoring.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Dash0 ingests OpenTelemetry traces, metrics, logs and web events over OTLP; its distributions wrap the upstream SDKs for languages such as Python, Node.js, Java, .NET and Ruby. For AI observability, Dash0 looks for spans that follow the OpenTelemetry GenAI semantic conventions, including <code>gen_ai.operation.name</code> and agent and tool attributes. The Agents view builds a dependency map from the service and operation attributes in those spans and joins them with evaluation results stored for the same spans. An eval is defined per dataset: a trigger and span filters choose the matching GenAI spans, a sampling share controls how many go to the judge, and the judge returns a typed result. Conversations group turns by conversation identifier and render the messages and tool calls as a transcript. The AI credit meter is shared by Agent0, AutoMerge and Evals; one eval credit covers 250 evaluations, according to the pricing page.</p>
+<h2>Getting Started</h2>
+<p>Dash0's documented Python distribution can auto-instrument an application and export over OTLP:</p>
+<pre><code class="language-bash">pip install dash0-opentelemetry
+export DASH0_OTEL_COLLECTOR_BASE_URL="&lt;your-dash0-ingress-url&gt;"
+export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer $DASH0_AUTH_TOKEN,Dash0-Dataset=default"
+opentelemetry-instrument python app.py
+</code></pre>
+<p>The organization-specific ingress address and token come from Dash0 onboarding or the organization's manage screen; the placeholder is not a live endpoint. After spans arrive, open <strong>AI Observability → Agents</strong> to confirm that agents and MCP servers are detected, then create an eval on a small sample before enabling it across a dataset.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Cross-layer incident triage</strong>: a support agent gives a wrong answer and the team needs to see the full chain from the user request through the model call, the failed MCP tool and the backend service it called, in one trace.</li>
+<li><strong>Production quality sampling</strong>: an LLM judge scores a sample of agent answers for correctness, relevance or tone, and the agent page shows the pass rate beside latency and cost.</li>
+<li><strong>Agent cost and failure review</strong>: the Agents view highlights errored tool calls and p95 response time, while the dependency map shows whether one failing MCP server affects several agents.</li>
+<li><strong>Consolidating APM and LLM telemetry</strong>: a team already using Dash0 for services adds GenAI spans instead of onboarding another observability vendor.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Reuses OpenTelemetry GenAI spans rather than requiring a proprietary LLM tracing SDK, so service, database and agent spans can share one trace context and one retention policy.</li>
+<li>The Agents view goes beyond a trace list: it aggregates error rates, p95 duration and cost per agent and connects them to model, tool and MCP dependencies.</li>
+<li>Evals are embedded next to traces and conversations, which shortens the path from a low quality score to the specific sampled span and transcript behind it.</li>
+<li>Pricing is transparent about the metering units: spans and logs per million, storage per million per 30 days, retention extensions, and AI credits for judge-based features.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Dash0 AI Observability ships only as part of Dash0's hosted platform. There is no installable server or community edition described on the product page, so prompt text, tool arguments and conversation transcripts must be sent to the vendor's cloud. Teams that need telemetry to remain in their own network should exclude this option regardless of how useful the agent map looks.</li>
+<li>The evaluation feature is a sampled production judge, not an experiment tracker. It picks spans with filters, sends a share to a judge model and records typed verdicts; it has no golden dataset versioning, replayable offline runs or CI-gate comparison. If your process requires a pre-merge regression suite, keep promptfoo, DeepEval or inspect-ai in the stack.</li>
+<li>Every signal and every judge run has a meter. Ingestion costs $0.06 per million spans, retained spans cost $0.54 per million for 30 days, and Evals consumes AI credits at one credit per 250 evaluations ($0.60 per credit). A noisy agent fleet can accumulate cost in storage and judge calls quickly, and there is no perpetual zero-cost plan.</li>
+<li>The agent map depends on OpenTelemetry GenAI semantic conventions. If your instrumentation emits only generic spans or custom attributes, the Agents and Conversations views will be sparse or miss the agent entirely; verify with a representative trace before rolling out.</li>
+<li>Agents, Conversations and Evals reached general availability on 2026-12-17 after a beta. This analysis relies on the official page and documentation fetched on 2026-12-28 and did not exercise the product.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><strong>Instrument once, view twice</strong>: keep the application's OpenTelemetry SDK and route agent spans to Dash0 alongside service traces. Use the same dataset and auth token for AI views and APM, and check that the GenAI semantic conventions are enabled in the instrumentation.</li>
+<li><strong>Judge a sample, not all traffic</strong>: create an eval with a span filter for one agent and a sample share, then compare score trends with latency and cost on the Agents view. Judge tokens and AI credits are billed, so sample rate is both a cost and a statistical choice.</li>
+<li><strong>Pair with an eval harness</strong>: use promptfoo, DeepEval or inspect-ai for offline golden-set regression tests, and use Dash0 Evals for production sampling. The two answer different questions: "did this change break the test set?" versus "are live conversations passing quality checks?"</li>
+<li><strong>Compare before adopting</strong>: LangSmith bundles tracing, datasets and evaluators for LangChain-style workflows; AgentOps targets agent session replays and framework integrations; Dash0 fits when the deciding factor is an existing OpenTelemetry/APM estate and one backend for infrastructure and AI telemetry.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.dash0.com/ai-observability" rel="noopener noreferrer nofollow" target="_blank">Dash0 AI Observability</a></li>
+<li><a href="https://www.dash0.com/docs/dash0/ai/observability/agents" rel="noopener noreferrer nofollow" target="_blank">Agents documentation</a></li>
+<li><a href="https://www.dash0.com/docs/dash0/ai/observability/conversations" rel="noopener noreferrer nofollow" target="_blank">Conversations documentation</a></li>
+<li><a href="https://www.dash0.com/docs/dash0/ai/observability/evals" rel="noopener noreferrer nofollow" target="_blank">Evals documentation</a></li>
+<li><a href="https://www.dash0.com/changelog/ai-observability-is-generally-available" rel="noopener noreferrer nofollow" target="_blank">GA changelog entry, 2026-12-17</a></li>
+<li><a href="https://www.dash0.com/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Dash0's changelog entry "AI Observability is generally available: Agents, Conversations and Evals" is dated 2026-12-17 and states that all three views left beta for every organization. The pricing page lists Evals as a new AI-credit feature at $0.60 per credit and one credit per 250 evaluations. No independent benchmark or third-party review of the AI views was found in the window; the entry is source-verified but not hands-on tested.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

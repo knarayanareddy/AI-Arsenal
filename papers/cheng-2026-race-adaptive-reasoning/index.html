@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>When Should Agents Think? Adaptive Reasoning via Cross-Turn Estimation · AI Arsenal</title>
+    <meta name="description" content="RACE trains agents to skip a new reasoning step when earlier reasoning still supports the next actions, using a likelihood-based cross-turn signal to cut reasoning cost without a separate generation-b" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/cheng-2026-race-adaptive-reasoning/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="When Should Agents Think? Adaptive Reasoning via Cross-Turn Estimation · AI Arsenal">
+    <meta property="og:description" content="RACE trains agents to skip a new reasoning step when earlier reasoning still supports the next actions, using a likelihood-based cross-turn signal to cut reasoning cost without a separate generation-b">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/cheng-2026-race-adaptive-reasoning/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="When Should Agents Think? Adaptive Reasoning via Cross-Turn Estimation · AI Arsenal">
+    <meta name="twitter:description" content="RACE trains agents to skip a new reasoning step when earlier reasoning still supports the next actions, using a likelihood-based cross-turn signal to cut reasoning cost without a separate generation-b">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"When Should Agents Think? Adaptive Reasoning via Cross-Turn Estimation · AI Arsenal","description":"RACE trains agents to skip a new reasoning step when earlier reasoning still supports the next actions, using a likelihood-based cross-turn signal to cut reasoning cost without a separate generation-b","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/cheng-2026-race-adaptive-reasoning/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>When Should Agents Think? Adaptive Reasoning via Cross-Turn Estimation</h1><p class="ssg-lede">RACE trains agents to skip a new reasoning step when earlier reasoning still supports the next actions, using a likelihood-based cross-turn signal to cut reasoning cost without a separate generation-b</p><div class="ssg-body"><h2>Overview</h2>
+<p>Most agent loops generate a fresh reasoning step before every action. RACE starts from the observation that reasoning written on an earlier turn may remain sufficient for later steps, so a new deliberation pass wastes tokens when the action is already supported by existing context. The paper proposes a cross-turn estimation procedure that identifies reasoning turns whose removal does little harm to current and future reference actions, then teaches a policy to act directly when that condition holds.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It offers a different signal for adaptive reasoning than step-difficulty routing: instead of predicting how hard the next step is, it asks whether earlier reasoning still covers it.</li>
+<li>The removal procedure is designed to avoid a costly generation-based verifier at inference time, which matters for latency-sensitive agent loops.</li>
+<li>It is evaluated with both supervised fine-tuning and agentic reinforcement learning across four named agent benchmarks, connecting the method to actual training recipes rather than prompt-only heuristics.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper's technical contribution is LoGiC, a likelihood-guided procedure that progressively tests reasoning turns by removing them and checking whether the probability of subsequent reference actions drops. The authors report that the size of that likelihood decrease tracks whether later actions remain recoverable from earlier reasoning, giving an offline signal for which turns are redundant. Those signals are folded into supervised fine-tuning and agentic RL so the policy learns a joint decision: whether to emit new reasoning before an action or rely on reasoning already in context. This is different from compressing a fixed reasoning trace after generation; the model is trained to decide at each turn whether a new reasoning segment is needed.</p>
+<h2>Key Results</h2>
+<ul>
+<li>On four agent benchmarks, the 2026 RACE training approach substantially reduced reasoning cost while maintaining or improving task performance, according to the abstract.</li>
+<li>The abstract says the likelihood decreases after removing additional reasoning closely track whether later actions remain recoverable given earlier reasoning, which is the empirical basis for using LoGiC as a supervision signal.</li>
+<li>The abstract does not report numeric token savings, per-benchmark scores, or effect sizes; those figures are in the full paper tables and have not been extracted here.</li>
+</ul>
+<h2>Methodology</h2>
+<p>For a recorded trajectory, LoGiC considers reasoning turns and removes them one at a time or progressively, then measures the likelihood change on the current and following reference actions. A small decrease is treated as evidence that those actions are still supported by earlier reasoning; a large decrease marks the turn as needed. The resulting removals provide turn-level supervision, which the authors use in two training settings: supervised fine-tuning on trajectories with selected reasoning omissions, and agentic reinforcement learning where the policy chooses when to reason before acting. At inference, the policy directly predicts reasoning turns or direct actions, avoiding an external verifier that would itself need a model call. The method therefore depends on access to reference trajectories and on the assumption that likelihood under the reference policy reflects actual action recoverability.</p>
+<h2>Practical Applicability</h2>
+<p>If you are training or fine-tuning an agent that reasons before every tool call, this paper suggests a concrete way to build training labels for skipping redundant reasoning: log trajectories, remove candidate reasoning turns, and check whether the next reference actions stay likely. Use that signal to train a turn-level policy instead of hard-coding a fixed reasoning budget. In production, keep an evaluation slice that includes environment changes or new observations between turns, because reasoning that was sufficient at turn N may become stale after a tool result contradicts it.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract does not identify the four benchmarks, the base models, or the absolute success and cost numbers, so the claim of maintaining or improving performance cannot be sized from the record alone. The method assumes reference trajectories with recoverable next actions; in open-ended tasks with sparse or delayed feedback, a likelihood drop may be a weak proxy for real task success. Removing reasoning turns could make a policy brittle when the environment changes between turns, because earlier reasoning can become outdated after a tool result or state mutation. No code repository or independent reproduction was identified as of 2026-12-26; the paper is a preprint and the LoGiC thresholds and training details need full-paper review before adoption.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction or third-party evaluation was identified as of 2026-12-26. The work sits next to other 2026 adaptive-reasoning papers in this catalog, including Ares and ALAR, but the abstracts do not report a shared benchmark comparison across those methods. Readers should treat the cost result as a single-paper claim until a reproduction or shared harness result exists.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry belongs in <code>agents-and-reasoning</code> with <code>yang-2026-ares-adaptive-reasoning</code> and <code>jung-2026-alar-latent-agentic-reasoning</code>, which also reduce per-turn reasoning. It relates to <code>mouseli-2026-computation-not-memory</code>, which tests when retained versus current reasoning matters under state changes. It has no verified official code entry and does not implement any existing catalog tool.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2610.12061" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2610.12061" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-26</li>
+<li><a href="https://openalex.org/W7221073800" rel="noopener noreferrer nofollow" target="_blank">OpenAlex record</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

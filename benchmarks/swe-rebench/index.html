@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SWE-rebench · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/swe-rebench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SWE-rebench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/swe-rebench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SWE-rebench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SWE-rebench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/swe-rebench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SWE-rebench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>SWE-rebench is a continuously updated benchmark and training corpus for software-engineering agents. Its pipeline mines real GitHub issues and pull requests, sets up executable environments, validates tests and adds fresh tasks on a rolling basis. The 2025 paper reports more than 21,000 interactive Python tasks from over 3,400 repositories.</p>
+<p>The main idea is contamination resistance. Static benchmarks become stale as models are trained on their public issues and fixes. SWE-rebench evaluates each model on tasks from a selectable time window and compares its release date with task dates, so the leaderboard can flag likely contaminated tasks and show performance on fresher work.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> an agent's ability to resolve real GitHub issues in the time window chosen for evaluation, plus the inference cost of doing so.</li>
+<li><strong>Does not measure:</strong> code review quality, deployment safety, user satisfaction, or repository-level engineering beyond the issue and its tests.</li>
+<li>It does not measure a model alone. The scaffold, step limit, context length, Docker environment and time window all shape the reported score.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> over 21,000 interactive Python SWE tasks from more than 3,400 repositories in the original corpus. A curated subset forms the leaderboard tasks for each time window; the leaderboard dataset and task-specific images are hosted on Hugging Face.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/nebius/SWE-rebench</li>
+<li><strong>Evaluation setup:</strong> run the agent with the SWE-bench-fork harness on issues from one time window, apply the generated patch and run the task tests. Report resolved rate, cost per problem, window start and end, task count, scaffold and model release date. Keep potential contamination flags visible.</li>
+<li><strong>Version:</strong> SWE-rebench (arXiv:2505.20411; NeurIPS 2025 Datasets &amp; Benchmarks). The leaderboard is a rolling series with selectable windows; the site describes the current leaderboard as a final update and points to a SWE-rebench v2 collection.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>resolved rate:</strong> higher is better; share of attempts whose patch makes the task tests pass in the selected window.</li>
+<li><strong>cost per problem:</strong> lower is better; reported inference cost per attempted task. Compare with resolved rate, never alone.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The SWE-bench fork includes a sample evaluation command for the leaderboard dataset using prebuilt Docker images. The example runs the gold patch on one instance to validate the harness.</p>
+<pre><code class="language-bash">git clone https://github.com/SWE-rebench/SWE-bench-fork.git
+cd SWE-bench-fork
+python -m swebench.harness.run_evaluation \
+    --dataset_name nebius/SWE-rebench-leaderboard \
+    --predictions_path gold \
+    --instance_ids biopython__biopython-5005 \
+    --cache_level instance \
+    --run_id validate-gold \
+    --namespace "swerebench"
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>Time windows and snapshots are the unit of comparison. A score on a 2025 window cannot be compared with a 2026 window or with SWE-bench Verified.</li>
+<li>The leaderboard itself says the current series is being closed out and points to SWE-rebench v2. Record which benchmark generation and window a number came from.</li>
+<li>The automated pipeline can produce tasks with flaky setup or weak tests. A failed run may reflect the task environment rather than the agent.</li>
+<li>The original corpus is Python-only, while newer leaderboard releases include additional languages. Do not assume a corpus-level result applies to multi-language work.</li>
+<li>The cost figure depends on provider pricing and scaffold token use, not only on the model.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Read the task window, task count and model release date first. A high score on tasks that predate the model needs the contamination flag alongside it.</li>
+<li>Compare resolved rate and cost together. A small gain at much higher inference cost is a different tradeoff.</li>
+<li>Use the same scaffold, step limit and window for every model in a table.</li>
+<li>Treat the score as the result of a full agent system on a specific time slice, not as a permanent capability rank.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use SWE-rebench for rolling evaluation of coding agents on fresh issues and for tracking whether gains hold outside static benchmarks.</li>
+<li>Report resolved rate, cost per problem, window, task count, scaffold and contamination flags; preserve the exact harness revision.</li>
+<li>Pair it with SWE-bench-Live for a second continuously updated benchmark and SWE-bench Pro for a fixed, difficult comparison set.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./swe-bench.md" rel="noopener noreferrer nofollow" target="_blank">SWE-bench</a> — static Python issue-resolution benchmark</li>
+<li><a href="./swe-bench-pro.md" rel="noopener noreferrer nofollow" target="_blank">SWE-bench Pro</a> — harder repository-level tasks with refreshed public split</li>
+<li><a href="./swe-bench-live.md" rel="noopener noreferrer nofollow" target="_blank">SWE-bench-Live</a> — automatically updated multi-language SWE benchmark</li>
+<li><a href="./multi-swe-bench.md" rel="noopener noreferrer nofollow" target="_blank">Multi-SWE-bench</a> — multilingual issue resolution with expert annotation</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>SWE-rebench is the freshness-focused member of the SWE benchmark family. It complements SWE-bench-Live and SWE-bench Pro and connects to catalog entries for coding agents, Docker-based evaluation harnesses and cost-tracking tools.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://swe-rebench.com/leaderboard" rel="noopener noreferrer nofollow" target="_blank">Leaderboard</a></li>
+<li><a href="https://swe-rebench.com/about" rel="noopener noreferrer nofollow" target="_blank">About the benchmark</a></li>
+<li><a href="https://huggingface.co/datasets/nebius/SWE-rebench" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://huggingface.co/datasets/nebius/SWE-rebench-leaderboard" rel="noopener noreferrer nofollow" target="_blank">Leaderboard task subset (Hugging Face)</a></li>
+<li><a href="https://github.com/SWE-rebench/SWE-bench-fork" rel="noopener noreferrer nofollow" target="_blank">SWE-bench fork harness</a></li>
+<li><a href="https://arxiv.org/abs/2505.20411" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2505.20411)</a></li>
+<li><a href="https://nebius.com/blog/posts/introducing-swe-rebench" rel="noopener noreferrer nofollow" target="_blank">Nebius announcement</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

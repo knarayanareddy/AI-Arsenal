@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Refusal: Prompt Rules vs Calibrated Refusal Training vs Policy-Lease Abstention · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-refusal-calibration/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent Refusal: Prompt Rules vs Calibrated Refusal Training vs Policy-Lease Abstention · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-refusal-calibration/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent Refusal: Prompt Rules vs Calibrated Refusal Training vs Policy-Lease Abstention · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Refusal: Prompt Rules vs Calibrated Refusal Training vs Policy-Lease Abstention · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-refusal-calibration/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent Refusal: Prompt Rules vs Calibrated Refusal Training vs Policy-Lease Abstention</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Refusal is not one decision. A search agent may need to decline because evidence is missing; an agent acting on stale authority may need to abstain because permission expired. Three arXiv papers posted on 2026-12-21 and 2026-12-24 separate these problems: Rotus calibrates refusal behaviour after agentic fine-tuning, Budgeted Policy Leases formalizes safe abstention under stale authority, and "A Good Hunch" shows how weak cross-result support can indicate a guess rather than a retrieved fact. This page decides which mechanism fits which kind of uncertainty.</p>
+<h2>The Decision</h2>
+<p>If the agent is unsure whether it has permission to act, use authority-aware abstention with policy leases or fresh approval. If it is unsure whether an answer is supported, count independent evidence and use a calibrated refusal threshold; when the model refuses unreliably, add refusal calibration training. A prompt rule is a baseline, not a finished safety control. Do not mix permission and answerability in one refusal score: a high-confidence wrong answer is different from an action that lost its authorization scope.</p>
+<h2>Decision Framework</h2>
+<p>Start with the consequence of the wrong action. A physical or financial tool call with stale authority needs a lease-style check and an explicit abstain state. A factual question needs an evidence policy: if support can be counted across independent results, a threshold may be enough; if the task is unanswerable and the model still calls tools or guesses, calibration training targets that behaviour. Evaluate both directions: refusal reliability on unanswerable cases and accuracy on answerable ones. Rotus reports improvements on both, but its abstract provides no numeric margins, so re-measure on your own mix.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Prompt-level refusal rules.</strong> A system prompt can define when to refuse and how to state what is missing. It costs little and can be tested immediately. The weakness is durability: Rotus's core observation is refusal collapse, where agents fine-tuned for tool use become worse at recognising unanswerable questions. Use prompt rules as a documented baseline and a fallback for low-risk agents, not as the only guardrail for a high-stakes one.</p>
+<p><strong>Calibrated refusal post-training.</strong> Rotus adds a post-training stage with rewards for valid refusals that name the missing evidence, a reason component, and a tool-use penalty when the agent takes more steps than the shortest successful tool-use rollout. It evaluates existing multimodal agents including CoF, DeepEyesV2, and Metis, introduces HARD and HARD-X, and reports zero-shot gains on HARD-X, MoHoBench, VizWiz, POPE, and MM-SafetyBench. The architecture implication is that calibration is a separate training objective: an agent optimized only for task success may lose the ability to abstain. Budget for refusal data and for monitoring over-refusal after calibration.</p>
+<p><strong>Policy-lease safe abstention.</strong> Kurni's paper treats a disconnected agent's authority as a time-bounded predicate commitment. The agent selects leases under a budget and can certify ALLOW or DENY; when no sound decision exists, it abstains. In a scripted simulation of 720 tool proposals, budgeted leases certified 92 ALLOW and 183 DENY decisions with zero false authorizations; stale-cache authorization returned 136 false allows, and blanket fail-closed admitted none. The formal evaluation did not test an LLM or real tools, so treat the zero-false-authorization result as a formal and simulation result, not a production guarantee.</p>
+<p><strong>Retrieval-evidence threshold.</strong> "A Good Hunch" found that a candidate number appearing on more than half of the shown pages was in the gold answer 88% of the time, versus 51% when it appeared on a quarter or fewer. That makes cross-result support a useful abstention signal, especially when the agent writes a candidate into its first query before seeing results. It is a heuristic: deduplicate mirrors, allow a single authoritative source, and calibrate the threshold on labelled unanswerable cases. Pair it with a refusal explanation so users know what evidence was missing.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Using one refusal policy for permission and evidence.</strong> A stale tool lease and an unsupported fact need different controls and different audit records.</li>
+<li><strong>Assuming fine-tuning preserves refusal.</strong> Rotus exists because agentic fine-tuning can collapse refusal behaviour; measure unanswerable cases after every tuning run.</li>
+<li><strong>Penalising all refusals.</strong> A model that declines everything will look safe on unanswerable tests and fail the product; track answerable accuracy alongside refusal reliability.</li>
+<li><strong>Treating a frequency threshold as proof.</strong> Cross-result frequency is informative but not deterministic; deduplicate mirrors and handle authoritative single sources.</li>
+<li><strong>Leaving no refresh path.</strong> Policy-lease abstention without a way to obtain fresh authority turns into a permanent denial of service.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This page is marked evolving because both the refusal-calibration and lease papers are new. Rotus reports zero-shot gains without numeric scores, and the policy-lease evaluation is synthetic and scripted. If model providers add native calibrated refusal or if agent protocols standardise revocation and lease renewal, the implementation split may change. The evidence-frequency threshold also depends on search result diversity, which varies by engine and task. Re-measure refusal reliability and answerable accuracy after any model, fine-tune, or tool change.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="./../system-design/choose-guardrails-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Layering LLM Guardrails</a> covers prompt, validator, and classifier layers.</li>
+<li><a href="../system-design/agent-tool-authorization.md" rel="noopener noreferrer nofollow" target="_blank">Where to Enforce Agent Tool Permissions</a> covers runtime receipts and leases.</li>
+<li><a href="../data-strategy/search-evidence-aggregation.md" rel="noopener noreferrer nofollow" target="_blank">Search Evidence Aggregation: First-Hit Acceptance vs Cross-Result Frequency vs Refusal Calibration</a> covers evidence-support thresholds.</li>
+<li><a href="../evaluation-strategy/llm-as-judge-vs-human-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">LLM-as-Judge vs Human Evaluation vs Reference-Based Metrics</a> covers grading refusal quality.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40753" rel="noopener noreferrer nofollow" target="_blank">Calibrated Refusal Optimization for Multimodal Tool-Use Agents</a> — arXiv:2612.40753, posted 2026-12-24; Rotus.</li>
+<li><a href="https://arxiv.org/abs/2612.41317" rel="noopener noreferrer nofollow" target="_blank">When Can a Disconnected Agent Act? Budgeted Policy Leases and Safe Abstention Under Stale State</a> — arXiv:2612.41317, posted 2026-12-24; policy leases and safe abstention.</li>
+<li><a href="https://arxiv.org/abs/2612.40000" rel="noopener noreferrer nofollow" target="_blank">A Good Hunch: Search Agents Write Part of the Answer Before They See a Result</a> — arXiv:2612.40000, posted 2026-12-23; cross-result evidence frequency.</li>
+<li><a href="../system-design/choose-guardrails-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Layering LLM Guardrails</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

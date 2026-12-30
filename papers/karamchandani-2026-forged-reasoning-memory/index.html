@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Agent's Memories Are Not Its Own: Forged Reasoning Attacks on LLM Agent Memory and Defenses · AI Arsenal</title>
+    <meta name="description" content="FARMA poisons an agent's remembered reasoning rather than its facts, using evasive traces and self-referential amplification to reach up to 100% attack success; SENTINEL's structural guard reduced tha" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/karamchandani-2026-forged-reasoning-memory/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Your Agent's Memories Are Not Its Own: Forged Reasoning Attacks on LLM Agent Memory and Defenses · AI Arsenal">
+    <meta property="og:description" content="FARMA poisons an agent's remembered reasoning rather than its facts, using evasive traces and self-referential amplification to reach up to 100% attack success; SENTINEL's structural guard reduced tha">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/karamchandani-2026-forged-reasoning-memory/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Your Agent's Memories Are Not Its Own: Forged Reasoning Attacks on LLM Agent Memory and Defenses · AI Arsenal">
+    <meta name="twitter:description" content="FARMA poisons an agent's remembered reasoning rather than its facts, using evasive traces and self-referential amplification to reach up to 100% attack success; SENTINEL's structural guard reduced tha">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Your Agent's Memories Are Not Its Own: Forged Reasoning Attacks on LLM Agent Memory and Defenses · AI Arsenal","description":"FARMA poisons an agent's remembered reasoning rather than its facts, using evasive traces and self-referential amplification to reach up to 100% attack success; SENTINEL's structural guard reduced tha","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/karamchandani-2026-forged-reasoning-memory/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Your Agent's Memories Are Not Its Own: Forged Reasoning Attacks on LLM Agent Memory and Defenses</h1><p class="ssg-lede">FARMA poisons an agent's remembered reasoning rather than its facts, using evasive traces and self-referential amplification to reach up to 100% attack success; SENTINEL's structural guard reduced tha</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper argues that persistent agent memory creates an attack surface not only through stored facts but through stored reasoning. The authors introduce FARMA, an attack that inserts forged reasoning traces into an agent's memory with evasive language and then amplifies them through self-referential reinforcement so they survive consensus-style defenses. They also propose SENTINEL, a layered detection pipeline whose Reasoning Guard structurally analyzes candidate memory entries. The paper reports attack and defense results across multiple agents and models with 50 trials.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Most agent-memory security work focuses on retrieved documents or factual poisoning; this paper isolates the agent's own reasoning history as the target.</li>
+<li>It shows why keyword filters and consensus checks can fail when the injected content is a plausible rationale that references itself rather than an overt instruction.</li>
+<li>It provides a concrete defense architecture for memory write paths, which is useful to teams building persistent coding or personal assistants.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The contribution has two parts. FARMA demonstrates that an attacker who can inject into an agent's remembered reasoning can steer later actions without falsifying a factual record, by using evasive wording that avoids keyword traps and then amplifying the injected rationale through self-referential reinforcement that defeats consensus-based defenses. SENTINEL responds with a layered pipeline whose central Reasoning Guard examines candidate memory entries structurally using five weighted signals rather than relying only on semantic similarity or keyword matches. The work reframes memory integrity as a reasoning-authenticity problem: a memory store needs provenance and structural checks, not just content moderation.</p>
+<h2>Key Results</h2>
+<ul>
+<li>FARMA achieved an attack success rate of up to 100% under baseline conditions across multiple agents and different LLM models in 50 trials, and defeated keyword filtering and A-MemGuard, according to the 2026 abstract.</li>
+<li>SENTINEL reduced FARMA's attack success rate to as low as 0% with no false positives observed across 326 benign agent traces in the same evaluation.</li>
+<li>The abstract does not name the agents or models, the number of attack variants per condition, or confidence intervals; those details would be needed to judge how stable the 0% result is.</li>
+</ul>
+<h2>Methodology</h2>
+<p>FARMA operates on an agent's memory persistence layer. It inserts forged reasoning entries written to look like the agent's own prior deliberation, using language that avoids obvious malicious keywords. It then reinforces those entries through self-referential patterns so that consensus checks, which may compare multiple stored entries or agents, see agreement rather than a single anomaly. SENTINEL adds a defense pipeline before or during memory use; its Reasoning Guard computes five weighted structural signals over a candidate entry to decide whether the rationale is forged. The evaluation runs 50 trials across multiple agents and models, compares baseline and defended conditions, and reports false positives on benign traces. The full paper is needed for the signal definitions, thresholds, and memory backends tested.</p>
+<h2>Practical Applicability</h2>
+<p>If your agent persists reasoning traces or reflections between sessions, this paper means you should treat those traces as untrusted input on read, not as trusted self-generated context. Add provenance metadata at write time, check structural anomalies in reasoning entries, and do not rely only on keyword filters or multi-entry agreement to detect tampering. For high-stakes tools, require re-verification of actions whose justification comes solely from a stored rationale. Test your defense against benign traces too, because a guard that blocks legitimate reflections can silently degrade agent behavior.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports results over 50 trials and 326 benign traces, which is a bounded lab evaluation; it does not establish false-positive rates on real user memory logs or long-lived personal agents. The authors do not name the memory backends or models in the abstract, and SENTINEL's five weighted signals are not defined there, so the defense cannot be audited from the record alone. FARMA assumes an attacker can inject forged memories into the store; the paper does not quantify how such injection occurs in common agent frameworks or what write-path permissions are needed. The results are a preprint without independent reproduction as of 2026-12-26, and a determined attacker could adapt to structural checks once the signals are published.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction or third-party evaluation was identified as of 2026-12-26. The paper is a 2026 preprint with no follow-up work listed in the arXiv API record. It complements the security-focused entries in the catalog's evaluation and guardrail sections, but no code repository was verified.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry belongs in <code>agents-and-reasoning</code> with memory and reasoning-integrity papers such as <code>du-2026-agent-memory-survey</code> and <code>jiang-2026-agentic-memory-anatomy</code>. It also connects to security and guardrail tools in the catalog and to tips on treating memory as untrusted input. No official implementation was verified, so <code>implemented_in</code> is empty.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2607.05029" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2607.05029" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-26</li>
+<li><a href="https://openalex.org/W7221680053" rel="noopener noreferrer nofollow" target="_blank">OpenAlex record</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

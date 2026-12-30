@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloudflare Agents · AI Arsenal</title>
+    <meta name="description" content="TypeScript framework for stateful agents on Cloudflare Durable Objects with chat, MCP, scheduling and workflows" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/cloudflare-agents/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Cloudflare Agents · AI Arsenal">
+    <meta property="og:description" content="TypeScript framework for stateful agents on Cloudflare Durable Objects with chat, MCP, scheduling and workflows">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/cloudflare-agents/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Cloudflare Agents · AI Arsenal">
+    <meta name="twitter:description" content="TypeScript framework for stateful agents on Cloudflare Durable Objects with chat, MCP, scheduling and workflows">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cloudflare Agents · AI Arsenal","description":"TypeScript framework for stateful agents on Cloudflare Durable Objects with chat, MCP, scheduling and workflows","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/cloudflare-agents/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Cloudflare Agents</h1><p class="ssg-lede">TypeScript framework for stateful agents on Cloudflare Durable Objects with chat, MCP, scheduling and workflows</p><div class="ssg-body"><h2>Overview</h2>
+<p>Cloudflare Agents is a TypeScript framework for running AI agents on Cloudflare's edge. Each agent is a persistent, stateful execution environment backed by a Durable Object, with its own storage, lifecycle and real-time connection. Agents hibernate while idle and wake on demand. The package bundles chat, scheduling, MCP client/server support, workflows and React hooks so an application can run many small agents without provisioning a server per session.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most agent frameworks assume a long-running process or a container per service. Cloudflare's model is different: one agent instance per user or room, backed by an object that holds state and sleeps when unused. That makes the project a useful reference for agent architectures that need per-session isolation and edge latency. It also shows how MCP, WebSockets and durable workflows fit together inside a serverless runtime.</p>
+<h2>Architecture</h2>
+<p>The unit of deployment is a Durable Object: an agent class gets persistent SQLite-backed state, RPC methods exposed with callables, and WebSocket connections that survive restarts. A parent agent can create sub-agents as facets, and chat-capable sub-agents can run as tools that stream their own timelines. The framework supplies scheduling for one-time, recurring and cron tasks; an AI chat layer with resumable streaming and server or client tool execution; MCP support as both server and client; Workflows with human-in-the-loop approvals; and a browser-agent package. Code Mode lets a model emit executable TypeScript that runs in an isolated Worker with a virtual filesystem instead of issuing each tool call separately. Frontend packages expose React hooks such as <code>useAgent</code>, <code>useAgentChat</code> and <code>useVoiceAgent</code>, plus a vanilla <code>AgentClient</code>.</p>
+<h2>Ecosystem Position</h2>
+<p>Cloudflare Agents competes with Mastra and Vercel AI SDK at the TypeScript agent-building layer, but its runtime is Cloudflare-specific rather than portable. Mastra offers a broader Node.js agent stack and deploy targets; Vercel AI SDK focuses on model calls and UI streaming across providers. Cloudflare Agents complements those kinds of tooling by owning state, sockets and scheduling on Durable Objects. It is also not a replacement for MCP SDKs: it can act as an MCP server or client and interoperates with external MCP servers.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">npm create cloudflare@latest -- --template cloudflare/agents-starter
+# or add to an existing project:
+npm install agents
+</code></pre>
+<p>The starter template generates a Worker project with an example agent. Deploy with Wrangler and read the Cloudflare Agents documentation for Durable Object bindings, migrations and local development behaviour.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Per-user assistant</strong>: keep conversation memory and user preferences inside one Durable Object per account so each session has isolated state and storage.</li>
+<li><strong>Realtime chat product</strong>: connect React components with <code>useAgentChat</code> while the agent streams tool calls and resumable responses over WebSockets.</li>
+<li><strong>Scheduled or approval-gated jobs</strong>: let an agent schedule follow-ups and pause inside a Workflow until a human approves an action.</li>
+<li><strong>Code Mode tool runner</strong>: have the model generate TypeScript for multi-step work and execute it in a sandboxed Worker instead of exposing many small tools.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Persistent state, storage and hibernation are provided by the runtime rather than assembled from external databases.</li>
+<li>MCP works in both directions, so an agent can consume external tools and expose its own tools to other hosts.</li>
+<li>The SDK covers chat, WebSockets, scheduling, voice and workflows with matching React hooks.</li>
+<li>Code Mode and sandboxed Workers offer a controlled execution surface for model-generated code.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The framework is tied to Cloudflare Workers and Durable Objects; moving to another cloud or an on-premises environment requires a different runtime.</li>
+<li>The Workers runtime is not a complete Node.js environment, so packages that rely on native modules or unrestricted filesystem access may not run unchanged.</li>
+<li>Durable Object storage, migrations and hibernation behaviour need operational understanding; per-agent billing and limits remain platform concerns.</li>
+<li>The package set is broad and still changing; this entry did not run a Worker or test the voice, browser-agent or code-mode packages.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Cloudflare Agents is a framework-phase alternative to Mastra and Vercel AI SDK when the target runtime is Cloudflare. Use it alongside MCP Python, TypeScript or Go SDK entries when an agent needs external tools, and alongside AG-UI when a separate frontend needs a standard event stream. It is not a replacement for provider SDKs such as OpenAI or Anthropic clients; those can still supply model calls.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/cloudflare/agents" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://developers.cloudflare.com/agents/" rel="noopener noreferrer nofollow" target="_blank">Cloudflare Agents documentation</a></li>
+<li><a href="https://github.com/cloudflare/agents-starter" rel="noopener noreferrer nofollow" target="_blank">Agents starter template</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini CLI · AI Arsenal</title>
+    <meta name="description" content="Google's open-source terminal coding agent, now scoped to Gemini Code Assist enterprise workflows; free and Pro/Ultra access moved to Antigravity CLI" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/gemini-cli/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Gemini CLI · AI Arsenal">
+    <meta property="og:description" content="Google's open-source terminal coding agent, now scoped to Gemini Code Assist enterprise workflows; free and Pro/Ultra access moved to Antigravity CLI">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/gemini-cli/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Gemini CLI · AI Arsenal">
+    <meta name="twitter:description" content="Google's open-source terminal coding agent, now scoped to Gemini Code Assist enterprise workflows; free and Pro/Ultra access moved to Antigravity CLI">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Gemini CLI · AI Arsenal","description":"Google's open-source terminal coding agent, now scoped to Gemini Code Assist enterprise workflows; free and Pro/Ultra access moved to Antigravity CLI","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/gemini-cli/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Gemini CLI</h1><p class="ssg-lede">Google's open-source terminal coding agent, now scoped to Gemini Code Assist enterprise workflows; free and Pro/Ultra access moved to Antigravity CLI</p><div class="ssg-body"><h2>Overview</h2>
+<p>Gemini CLI is Google's open-source (Apache-2.0) terminal AI agent for Gemini models: a Node.js CLI with file editing, shell execution, MCP server support and built-in web tools. Its role narrowed sharply in 2026. The README now marks it as designed for Gemini Code Assist Standard/Enterprise licences and Code Assist for GitHub on Google Cloud, and states that free individual access plus Google AI Pro and Google AI Ultra moved to Antigravity CLI (<code>agy</code>) on 18 June 2026. It is also explicitly not tuned for Gemini 4-generation models and not intended for Gemini model benchmarks. Legacy paid API and Vertex keys still work, and the project remains actively maintained for enterprise Code Assist workflows.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Gemini CLI was the lowest-friction free entry into terminal agentic coding in early 2026, and that is what this entry originally captured. The current picture is narrower: it is a maintained enterprise client for Google Cloud customers with Code Assist licences, while Google's free and consumer-facing terminal work moved to Antigravity CLI. It stays catalogued so engineers can tell the three Google CLIs apart — Antigravity CLI for Gemini 4 and consumer plans, Gemini CLI for Code Assist enterprises, and gemini-api-cli for stateless API access.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Agent loop with file, shell and web-search/fetch tools</li>
+<li>MCP server support for custom tool integration</li>
+<li>Open-source Apache-2.0 client in TypeScript, installable with npm, npx, Homebrew or MacPorts</li>
+<li>Works with Gemini Code Assist Standard/Enterprise and Code Assist for GitHub; legacy paid API/Vertex keys supported</li>
+<li>Weekly preview releases and documented migration path to Antigravity CLI</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A Node.js CLI streams a ReAct-style loop against Gemini models: built-in tools (grep, file edit, terminal, web fetch/search) plus user-configured MCP servers are exposed to the model, with user confirmation before mutating actions. Authentication and entitlement now run through Google Cloud Code Assist or legacy API keys, which is why free personal Google accounts and Google AI Pro/Ultra plans are no longer supported. The same harness is not tuned for Gemini 4+, and the README warns against using it to benchmark Gemini models.</p>
+<h2>Getting Started</h2>
+<p>Install the CLI, then authenticate with a Gemini Code Assist licence or a legacy API/Vertex key.</p>
+<pre><code class="language-bash">npm install -g @google/gemini-cli
+gemini
+</code></pre>
+<p>Follow the official docs at https://geminicli.com/docs/ for authentication and configuration. If you were using the free tier or a Google AI Pro/Ultra plan, follow the migration guide to Antigravity CLI instead.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Enterprise Code Assist terminal agent</strong>: give developers inside a Google Cloud organization a terminal agent covered by existing Gemini Code Assist Standard/Enterprise licences.</li>
+<li><strong>Legacy API/Vertex workflows</strong>: keep existing paid API or Vertex key setups running in the familiar CLI.</li>
+<li><strong>Migration reference</strong>: read the README's comparison table when deciding between Antigravity CLI, Gemini API CLI and Gemini CLI.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Fully open-source Apache-2.0 client maintained by Google for enterprise Code Assist users.</li>
+<li>Mature agent loop with MCP support, weekly preview releases and broad install options.</li>
+<li>Clear published guidance on which Google CLI fits which account type and model generation.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li><strong>Entitlement gate</strong>: authentication requires a Cloud Code Assist subscription or legacy Vertex/API billing credentials, so personal accounts without that billing setup cannot use the agent.</li>
+<li><strong>Harness lag for newest checkpoints</strong>: Google states the agent loop was not tuned for the latest model generation; tool-calling quality and latency on newer checkpoints must be measured rather than assumed.</li>
+<li><strong>Excluded from evaluation use</strong>: the project documentation rules out using the CLI as a model benchmark harness, so it is unsuitable for producing comparable scores.</li>
+<li><strong>Hosted inference dependency</strong>: the TypeScript client is Apache-2.0, but every request goes to Google's hosted endpoints, so there is no offline or alternative-provider mode.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Enterprise wiring</em>: install the CLI where Cloud Code Assist authentication is available, and pin a version if you need stable agent behaviour.</li>
+<li><em>Alternatives</em>: <code>claude-code</code>, <code>aider</code> and <code>openai-codex-cli</code> solve the same terminal-agent job. For free or consumer Google accounts, use Antigravity CLI (<code>agy</code>); for scripts and CI calling Gemini models directly, use Gemini API CLI (<code>gemini-api</code>).</li>
+<li><em>MCP</em>: register MCP servers the same way as before; that surface is unchanged.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/google-gemini/gemini-cli" rel="noopener noreferrer nofollow" target="_blank">Official Site</a></li>
+<li><a href="https://geminicli.com/docs/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/" rel="noopener noreferrer nofollow" target="_blank">Transition to Antigravity CLI</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>110,295 stars on GitHub as of 2026-12-27 (verified via the GitHub API); last push 2026-12-24.</li>
+<li>Google moved free and consumer terminal access to Antigravity CLI in June 2026, leaving Gemini CLI as the enterprise Code Assist client.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-27 by @maintainer; verified via the README, GitHub API and documentation.</em></p>
+</div></article></div>
+  </body>
+</html>

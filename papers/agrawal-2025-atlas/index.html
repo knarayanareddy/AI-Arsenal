@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlas: Multi-Scale Attention Improves Long Context Image Modeling · AI Arsenal</title>
+    <meta name="description" content="Atlas uses multi-scale attention with O(log N) image scales and bidirectional cross-scale communication; at 1024px on high-res ImageNet-100 it reaches 91.04% while running 4.3x faster than ConvNeXt-B." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/agrawal-2025-atlas/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Atlas: Multi-Scale Attention Improves Long Context Image Modeling · AI Arsenal">
+    <meta property="og:description" content="Atlas uses multi-scale attention with O(log N) image scales and bidirectional cross-scale communication; at 1024px on high-res ImageNet-100 it reaches 91.04% while running 4.3x faster than ConvNeXt-B.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/agrawal-2025-atlas/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Atlas: Multi-Scale Attention Improves Long Context Image Modeling · AI Arsenal">
+    <meta name="twitter:description" content="Atlas uses multi-scale attention with O(log N) image scales and bidirectional cross-scale communication; at 1024px on high-res ImageNet-100 it reaches 91.04% while running 4.3x faster than ConvNeXt-B.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Atlas: Multi-Scale Attention Improves Long Context Image Modeling · AI Arsenal","description":"Atlas uses multi-scale attention with O(log N) image scales and bidirectional cross-scale communication; at 1024px on high-res ImageNet-100 it reaches 91.04% while running 4.3x faster than ConvNeXt-B.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/agrawal-2025-atlas/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Atlas: Multi-Scale Attention Improves Long Context Image Modeling</h1><p class="ssg-lede">Atlas uses multi-scale attention with O(log N) image scales and bidirectional cross-scale communication; at 1024px on high-res ImageNet-100 it reaches 91.04% while running 4.3x faster than ConvNeXt-B.</p><div class="ssg-body"><h2>Overview</h2>
+<p>Atlas is a vision architecture built on Multi-Scale Attention (MSA) for high-resolution image modeling. Instead of running attention over all image patches at one scale, MSA builds O(log N) progressively coarser representations and uses bidirectional cross-attention to move information between scales. The paper reports classification accuracy and runtime comparisons against ConvNeXt, FasterViT, LongViT, and MambaVision at resolutions from 1024px to 4096px.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is a concrete case of multi-scale attention: cross-scale attention reduces the effective context length while keeping global communication, an idea useful beyond image classification.</li>
+<li>The paper reports both accuracy and speed against named vision baselines at several resolutions, rather than only a single top-line accuracy number.</li>
+<li>It has public code and pretrained models, so the architecture can be inspected and reused; it fills the vision-architecture slot in a catalog otherwise heavy on language attention.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>MSA combines two elements: multi-scale representations, which create O(log N) levels of progressively coarser image features, and bidirectional cross-scale communication, which uses cross-attention to pass information in both directions between scales. Atlas is the network built around this operator. The architecture is designed to improve the compute-performance tradeoff for long-context image modeling, where a flat patch sequence at high resolution makes global attention expensive. The public repository provides experiment code and pretrained models.</p>
+<h2>Key Results</h2>
+<ul>
+<li>At 1024px resolution on a high-resolution variant of ImageNet-100, Atlas-B reaches 91.04% accuracy, comparable to ConvNeXt-B at 91.92% while being 4.3x faster.</li>
+<li>Atlas is reported as 2.95x faster and 7.38% better than FasterViT, and 2.25x faster and 4.96% better than LongViT.</li>
+<li>Against MambaVision-S, Atlas-S reports 5%, 16%, and 32% higher accuracy at 1024px, 2048px, and 4096px respectively while obtaining similar runtimes.</li>
+<li>The headline comparisons come from the authors' runs on the named baselines; independent reproduction across other datasets or pretraining corpora is not part of the abstract.</li>
+</ul>
+<h2>Methodology</h2>
+<p>An input image is represented at several resolutions, from fine patch grids to coarse summaries. Cross-attention propagates information bidirectionally between adjacent scales, so local fine detail can inform global representations and coarse context can guide fine features. The number of scales grows logarithmically with the number of patches, keeping the attention cost lower than applying global attention at full resolution. Atlas stacks these MSA blocks into a vision backbone, and the paper evaluates classification accuracy and runtime at 1024px, 2048px, and 4096px on a high-resolution ImageNet-100 variant.</p>
+<h2>Practical Applicability</h2>
+<p>For teams building high-resolution vision encoders or image generation models, Atlas is a reference design for trading flat patch attention for cross-scale attention. The public code and pretrained models make it feasible to test the backbone or borrow the MSA block. For most language-model or RAG engineers, the direct applicability is low; the transferable idea is the multi-scale cross-attention pattern, which can inform long-context encoders in other modalities. Benchmark against your own resolution and batch size, since the reported speedups are architecture- and hardware-dependent.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The evaluation focuses on a high-resolution ImageNet-100 variant, not standard full ImageNet-1K or detection and segmentation tasks, so the generalization of the accuracy-runtime tradeoff is not established in the abstract. Baseline numbers come from the authors' measurements, and no independent reproduction was identified as of 2026-12-26. The paper reports single accuracy values without variance or multiple seeds in the abstract, making small gaps such as 91.04% versus 91.92% hard to interpret. Multi-scale attention adds cross-scale routing and memory for multiple resolutions, so its advantage may shrink at small image sizes or on hardware with abundant memory. No vision-language or generative evaluation is reported.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The official code and pretrained models are linked at https://github.com/yalalab/atlas, which returned HTTP 200 on 2026-12-26; this makes the architecture reproducible, but no independent reproduction was identified in the metadata we checked. Follow-up work may apply cross-scale attention to other long-context vision tasks or combine it with modern vision-language encoders. Related catalog entries on vision and multimodal encoders include <code>radford-2021-clip</code> and <code>li-2023-blip2</code>; they use different vision backbones and training objectives.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Atlas sits in architectures with <code>radford-2021-clip</code>, <code>li-2023-blip2</code>, and <code>liu-2023-llava</code> as a vision-backbone design rather than a multimodal alignment model. It also relates to efficiency work on sparse and linear attention, because the core question — how to avoid quadratic attention over a long sequence of image patches — is shared with language long-context research such as <code>yuan-2025-native-sparse-attention</code> and <code>lai-2026-minimax-sparse-attention</code>. Its distinguishing axis is hierarchy in space rather than sparsity in tokens.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2503.12355" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2503.12355" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-26.</li>
+<li><a href="https://github.com/yalalab/atlas" rel="noopener noreferrer nofollow" target="_blank">Official Code</a> — repository checked 2026-12-26.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

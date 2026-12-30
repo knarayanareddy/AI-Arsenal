@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KrakenD AI Gateway · AI Arsenal</title>
+    <meta name="description" content="Commercially licensed AI add-on to KrakenD's stateless Go gateway, with LLM routing, prompt guards, token budgets and MCP" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/krakend-ai-gateway/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="KrakenD AI Gateway · AI Arsenal">
+    <meta property="og:description" content="Commercially licensed AI add-on to KrakenD's stateless Go gateway, with LLM routing, prompt guards, token budgets and MCP">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/krakend-ai-gateway/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="KrakenD AI Gateway · AI Arsenal">
+    <meta name="twitter:description" content="Commercially licensed AI add-on to KrakenD's stateless Go gateway, with LLM routing, prompt guards, token budgets and MCP">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"KrakenD AI Gateway · AI Arsenal","description":"Commercially licensed AI add-on to KrakenD's stateless Go gateway, with LLM routing, prompt guards, token budgets and MCP","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/krakend-ai-gateway/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>KrakenD AI Gateway</h1><p class="ssg-lede">Commercially licensed AI add-on to KrakenD's stateless Go gateway, with LLM routing, prompt guards, token budgets and MCP</p><div class="ssg-body"><h2>Overview</h2>
+<p>KrakenD AI Gateway is the AI-traffic edition of the KrakenD API gateway. It adds provider integrations, an AI Router, prompt guardrails, token budgets, AI governance and a built-in MCP server to KrakenD's declarative, stateless gateway. The important licensing boundary is that these AI capabilities are not part of the open-source Community Edition; they belong to a commercially licensed product that shares the Enterprise binary.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>KrakenD is known for a small Go binary, declarative configuration and low overhead, which suits teams that treat gateways as infrastructure as code. Adding AI routing and MCP to that same process avoids a second proxy and a second policy model. The entry is useful chiefly for existing KrakenD users or teams that need stateless self-hosting and accept a commercial license.</p>
+<h2>Key Features</h2>
+<ul>
+<li>AI Router for selecting and routing requests across multiple model providers.</li>
+<li>Prompt Guard and AI governance rules for model access, request volume, quotas and permitted operations.</li>
+<li>Built-in MCP server, plus basic MCP proxying in the Community Edition.</li>
+<li>Token-budget enforcement and provider credential isolation from application authentication.</li>
+<li>OpenTelemetry metrics and traces with token-usage data.</li>
+<li>Semantic cache and stream manipulation introduced in the KrakenD 3.0 line.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>KrakenD compiles declarative endpoint and backend configuration into a stateless Go gateway process. The AI Gateway uses the same request pipeline: a client authenticates to KrakenD, the gateway applies prompt and governance checks, chooses a provider, forwards the request, and emits telemetry. Consumer identity is separated from upstream provider keys, so applications never hold model credentials. Because the process keeps no shared session state, horizontal scaling follows ordinary KrakenD deployment patterns.</p>
+<h2>Getting Started</h2>
+<p>The Community Edition can be started from the KrakenD Docker image and configured with a <code>krakend.json</code> file. To use AI Router, Prompt Guard, governance or the MCP Server, contact KrakenD for the AI Gateway license and run the Enterprise binary with the licensed configuration. Define model providers and endpoints alongside existing API backends, then point clients at the gateway. Check license entitlements before enabling AI workloads: the company notes that API Gateway and AI Gateway share a binary but can have different licensed access.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>An existing KrakenD deployment fronts several model providers and enforces token quotas per consumer.</li>
+<li>An organization keeps provider API keys inside the gateway and exposes only authenticated gateway routes to applications.</li>
+<li>A team exposes legacy HTTP APIs as MCP tools while keeping REST traffic in the same gateway.</li>
+<li>Platform teams need gateway traces with token usage in their existing OpenTelemetry backend.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Stateless Go design fits container and Kubernetes deployment without session affinity.</li>
+<li>One gateway and configuration model for conventional APIs, LLM calls and MCP traffic.</li>
+<li>Provider key isolation and declarative policy fit GitOps and infrastructure-as-code workflows.</li>
+<li>Mature API-gateway feature set already includes authentication, rate limiting, caching and OpenTelemetry.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The AI feature set sits behind a separate commercial entitlement, so open-source users cannot reproduce the same routing and guardrail behavior from the Community Edition.</li>
+<li>Procurement must negotiate a quote before testing production features, which slows teams used to credit-card signup.</li>
+<li>There are fewer public AI deployment war stories than for LiteLLM, Kong or APISIX, so proof-of-concept evidence is thin.</li>
+<li>It remains a proxy layer; model weights, capacity and inference acceleration must come from upstream providers or self-hosted runtimes.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Put KrakenD in front of provider endpoints and keep provider credentials in gateway configuration or a secret manager.</li>
+<li>Configure AI governance rules per endpoint and consumer, then export token and latency telemetry through OpenTelemetry.</li>
+<li>Expose existing API endpoints as MCP tools through the built-in server and gate access with KrakenD authentication.</li>
+<li>Reuse the same gateway deployment to govern ordinary REST calls and LLM requests from one service.</li>
+<li>Cache deterministic or semantically similar prompts where policy permits, then measure upstream token reduction.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.krakend.io/ai-gateway/" rel="noopener noreferrer nofollow" target="_blank">KrakenD AI Gateway product page</a></li>
+<li><a href="https://www.krakend.io/docs/" rel="noopener noreferrer nofollow" target="_blank">KrakenD documentation</a></li>
+<li><a href="https://github.com/krakend/krakend-ce" rel="noopener noreferrer nofollow" target="_blank">KrakenD Community Edition on GitHub</a></li>
+<li><a href="https://www.krakend.io/blog/" rel="noopener noreferrer nofollow" target="_blank">KrakenD 3.0 release notes</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>KrakenD publishes a customer quote from Coop Atlantique about its enterprise license; DeployOpen's independent comparison confirms AI governance features target Enterprise. No hands-on test was run here.</p>
+</div></article></div>
+  </body>
+</html>

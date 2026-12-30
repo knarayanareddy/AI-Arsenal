@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eino · AI Arsenal</title>
+    <meta name="description" content="Go LLM application framework with typed components, graph composition, streaming and interrupt handling for agents" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/eino/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Eino · AI Arsenal">
+    <meta property="og:description" content="Go LLM application framework with typed components, graph composition, streaming and interrupt handling for agents">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/eino/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Eino · AI Arsenal">
+    <meta name="twitter:description" content="Go LLM application framework with typed components, graph composition, streaming and interrupt handling for agents">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Eino · AI Arsenal","description":"Go LLM application framework with typed components, graph composition, streaming and interrupt handling for agents","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/eino/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Eino</h1><p class="ssg-lede">Go LLM application framework with typed components, graph composition, streaming and interrupt handling for agents</p><div class="ssg-body"><h2>Overview</h2>
+<p>Eino is an LLM application framework maintained by CloudWeGo for Go services. It provides reusable components such as ChatModel, Tool, Retriever and ChatTemplate, a composition layer for graph and chain workflows, and an agent development kit with streaming, callback aspects and interrupt/resume support. The project states that it draws on LangChain and Google ADK while following Go conventions.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Go teams often run their API and worker tiers in Go but still have to reach for Python when they add an LLM workflow. Eino offers a typed Go-native layer for those services, with an official component repository (<code>eino-ext</code>) for provider adapters. It fills the Go orchestration gap beside Python-first frameworks in the catalog.</p>
+<h2>Architecture</h2>
+<p>The framework separates small interfaces (ChatModel, Tool, Retriever, ChatTemplate, Document Loader and Transformer) from the composition layer. Developers connect nodes as graphs or chains; each node receives typed input and returns typed output, with stream processing handled across node boundaries. The agent development kit adds <code>ChatModelAgent</code>, <code>DeepAgent</code> and <code>Runner</code> abstractions, while callback aspects hook into lifecycle events for logging, tracing or metrics. An interrupt/resume mechanism lets a workflow pause for external input and continue from saved state. Provider implementations are maintained as separate modules in <code>eino-ext</code>, so a core upgrade does not pin every model integration to one version.</p>
+<h2>Ecosystem Position</h2>
+<p>Eino competes with LangGraph and Google ADK for graph-based agent orchestration, and with LangChainGo for Go teams seeking LangChain-style abstractions. LangGraph has a deeper Python integration ecosystem; LangChainGo mirrors LangChain concepts more directly, whereas Eino is designed around Go conventions and CloudWeGo's own component set. It works alongside the MCP Go SDK and HTTP model APIs rather than replacing them: those handle protocol transport, while Eino organises retries, tools and state across steps.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">go get github.com/cloudwego/eino@latest
+# Provider adapters and official components live in github.com/cloudwego/eino-ext
+</code></pre>
+<p>The README's quick start wires an OpenAI-compatible ChatModel through <code>eino-ext</code>, wraps it in <code>adk.NewChatModelAgent</code>, and runs queries with <code>adk.NewRunner</code>. Start with a single-node agent, add a tool node, then introduce graph branches once the state shape is settled.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Go API with an internal assistant</strong>: add a tool-calling agent to an existing HTTP service without introducing Python or a separate model gateway.</li>
+<li><strong>Streaming document workflow</strong>: compose a retriever, prompt template and model node so partial deltas reach the client while the graph continues to run.</li>
+<li><strong>Approval-aware automation</strong>: pause a graph with interrupt/resume when an action needs operator approval, then resume the same workflow after the decision arrives.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Interfaces are explicitly typed in Go, so component contracts are checked by the compiler before any prompt is sent.</li>
+<li>The graph composition layer keeps branching and streaming logic separate from model-provider code.</li>
+<li>CloudWeGo maintains a substantial companion component set, reducing the need to write provider adapters from scratch.</li>
+<li>Callback aspects give operators one place to attach tracing and metrics around every node.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The Go ecosystem has fewer ready-made integrations and community examples than Python, and some provider features arrive in <code>eino-ext</code> after the upstream API changes.</li>
+<li>Graph wiring is explicit: simple single-call scripts carry more ceremony than calling a model SDK directly.</li>
+<li>Node and adapter versions must be tracked together; this entry did not run a build against the current release, and the recorded maturity is beta.</li>
+<li>Interrupt/resume depends on where state is stored in your service; the framework provides hooks, not a managed durable store.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Eino is a framework-phase entry alongside LangGraph, Google ADK and LangChainGo. Choose it when the calling service is written in Go; choose LangGraph or Google ADK when the team's runtime and integration needs centre on Python. It complements rather than replaces protocol libraries such as the MCP Go SDK.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/cloudwego/eino" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://www.cloudwego.io/docs/eino/" rel="noopener noreferrer nofollow" target="_blank">Eino documentation</a></li>
+<li><a href="https://github.com/cloudwego/eino-ext" rel="noopener noreferrer nofollow" target="_blank">CloudWeGo component repository</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

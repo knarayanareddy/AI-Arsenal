@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>yoagent · AI Arsenal</title>
+    <meta name="description" content="Rust agent-loop library with seven native model protocols, tool gates, tree sessions and WASM support" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/yoagent/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="yoagent · AI Arsenal">
+    <meta property="og:description" content="Rust agent-loop library with seven native model protocols, tool gates, tree sessions and WASM support">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/yoagent/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="yoagent · AI Arsenal">
+    <meta name="twitter:description" content="Rust agent-loop library with seven native model protocols, tool gates, tree sessions and WASM support">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"yoagent · AI Arsenal","description":"Rust agent-loop library with seven native model protocols, tool gates, tree sessions and WASM support","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/yoagent/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>yoagent</h1><p class="ssg-lede">Rust agent-loop library with seven native model protocols, tool gates, tree sessions and WASM support</p><div class="ssg-body"><h2>Overview</h2>
+<p>yoagent is a Rust library that implements the tool-calling agent loop for applications and other agents. It describes itself as a loop library rather than a complete agent: callers supply the model, tools, prompts and user interface, while yoagent handles streaming, tool dispatch, context management, sessions and policy hooks. It published v0.28.2 through v0.28.4 during 2026-12-18 to 2026-12-25 and had 391 stars on 2026-12-28.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Hand-written agent loops tend to repeat the same failures: a stream that ends badly, a tool that hangs, context that overflows, or a run that never terminates. yoagent writes that loop once and pins its guarantees with tests. It also implements seven native provider protocols instead of flattening everything through one OpenAI-compatible shim, so provider-specific features such as thinking budgets, prompt-cache breakpoints and reasoning deltas survive the round trip. That makes it a practical reference for Rust teams building agents that need low-level control.</p>
+<h2>Architecture</h2>
+<p>The core is a stateless <code>agent_loop()</code> free function that takes everything it needs as arguments; the optional <code>Agent</code> wrapper adds history and queues. Seven native providers cover Anthropic Messages, OpenAI Completions, OpenAI Responses, Azure, Gemini, Vertex and Bedrock, and applications can implement <code>StreamProvider</code> for another protocol. Tools include bash, file read/write/edit, list and search, plus custom traits, MCP over stdio or HTTP, OpenAPI specs and refreshable <code>ToolSource</code>s; per-file locking and a <code>ReadLog</code> reduce conflicting edits. The <code>Extension</code> contract can add tools, inspect input, allow or modify or deny a tool call, redact results and check the final answer, with fresh state per run and fail-closed behavior when policy hooks fail. Context tracking, tiered compaction, loop detection, subagents, JSONL session trees, Agent Skills, typed structured output and optional GASP recording cover the rest of the loop.</p>
+<h2>Ecosystem Position</h2>
+<p>In the Rust ecosystem, yoagent sits at the agent-loop layer while <a href="rig.md" rel="noopener noreferrer nofollow" target="_blank">Rig</a> covers broader LLM application building blocks such as retrieval, vector stores and embeddings. The README explicitly directs retrieval and task-graph needs to Rig or Swiftide, and positions yoagent for a tool-calling loop that an application can host, gate, steer, branch and record. Compare yoagent with Python-first frameworks such as <a href="langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a>: it offers native Rust binaries and wasm32 deployment rather than a Python runtime, but has a smaller ecosystem of integrations and examples.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-toml">[dependencies]
+yoagent = "0.28"
+tokio = { version = "1", features = ["full"] }
+</code></pre>
+<pre><code class="language-rust">use yoagent::provider::ModelConfig;
+use yoagent::{tools, Agent, AgentEvent, StreamDelta};
+
+#[tokio::main]
+async fn main() {
+    let mut agent = Agent::from_config(ModelConfig::claude_sonnet_5())
+        .with_system_prompt("You are a coding assistant.")
+        .with_tools(tools::default_tools());
+
+    let mut events = agent.prompt("Find every TODO in src/ and summarise them").await;
+    while let Some(event) = events.recv().await {
+        match event {
+            AgentEvent::MessageUpdate { delta: StreamDelta::Text { delta }, .. } =&gt; print!("{delta}"),
+            AgentEvent::ToolExecutionStart { tool_name, .. } =&gt; println!("\n▶ {tool_name}"),
+            AgentEvent::AgentEnd { .. } =&gt; break,
+            _ =&gt; {}
+        }
+    }
+    agent.finish().await;
+}
+</code></pre>
+<p>The repository also includes a terminal CLI example that runs against a local Ollama model or a hosted provider. For wasm32 targets, disable default features and follow the WebAssembly guide.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Rust coding or operations agent</strong>: build a native CLI or service with file and shell tools, MCP servers and a policy extension that gates dangerous calls.</li>
+<li><strong>Steerable long-running run</strong>: inject guidance between tool batches, branch a session tree and inspect recorded runs without restarting the whole task.</li>
+<li><strong>Edge or worker deployment</strong>: compile a minimal agent loop to wasm32 for a Cloudflare Worker or another WebAssembly host.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Native implementations of seven wire protocols preserve provider-specific caching, reasoning and tool features instead of adapting everything to one schema.</li>
+<li>The loop is a free function, so callers can drive it without adopting the <code>Agent</code> state wrapper, and <code>MockProvider</code> supports offline tests.</li>
+<li>Extensions enforce policy across a run and its subagents; a policy that cannot run denies the call rather than failing open.</li>
+<li>Session trees, JSONL persistence, GASP recording and typed structured outputs cover debugging and replay workflows.</li>
+</ul>
+<h2>Limitations</h2>
+<p>yoagent was on 0.x releases (v0.28.4 in the window) and had 391 stars on 2026-12-28, so API changes are still possible. It deliberately omits vector stores, embedding pipelines and task graphs; teams needing those should use Rig or another framework. Costs are not bundled: applications must supply a live price table or their own pricing, and native targets need the default <code>native</code> feature for TLS, while wasm builds require <code>default-features = false</code>. Recorded GASP runs sit behind a feature flag, and this entry did not build or run the crate.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Use yoagent when the application needs a Rust-native agent loop with provider-level control; use <a href="rig.md" rel="noopener noreferrer nofollow" target="_blank">Rig</a> when the same project also needs RAG, embeddings and typed pipelines. For workflows that need a graph DSL and managed state in Python or TypeScript, <a href="langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a> is the closer comparison. yoagent's extension and session-tree design is also useful when comparing how agent frameworks expose policy gates, replay and provider features.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/yologdev/yoagent" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://yologdev.github.io/yoagent/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://yologdev.github.io/yoagent/design-philosophy.html" rel="noopener noreferrer nofollow" target="_blank">Design philosophy</a></li>
+<li><a href="https://docs.rs/yoagent" rel="noopener noreferrer nofollow" target="_blank">API documentation</a></li>
+<li><a href="https://yologdev.github.io/yoagent/guides/mcp.html" rel="noopener noreferrer nofollow" target="_blank">MCP guide</a></li>
+<li><a href="https://yologdev.github.io/yoagent/guides/wasm-workers.html" rel="noopener noreferrer nofollow" target="_blank">WebAssembly and Workers guide</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

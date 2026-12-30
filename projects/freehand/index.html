@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freehand · AI Arsenal</title>
+    <meta name="description" content="Minimal shell-only agent harness that gives the model bash, self-managed context and timeouts instead of preset workflows" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/freehand/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Freehand · AI Arsenal">
+    <meta property="og:description" content="Minimal shell-only agent harness that gives the model bash, self-managed context and timeouts instead of preset workflows">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/freehand/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Freehand · AI Arsenal">
+    <meta name="twitter:description" content="Minimal shell-only agent harness that gives the model bash, self-managed context and timeouts instead of preset workflows">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Freehand · AI Arsenal","description":"Minimal shell-only agent harness that gives the model bash, self-managed context and timeouts instead of preset workflows","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/freehand/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Freehand</h1><p class="ssg-lede">Minimal shell-only agent harness that gives the model bash, self-managed context and timeouts instead of preset workflows</p><div class="ssg-body"><h2>Overview</h2>
+<p>Freehand is a Microsoft research harness built on the Bitter Lesson argument: preset workflows help weaker models but can constrain frontier models. It gives the model one <code>bash</code> tool, a short descriptive runtime prompt, control over command timeouts and detached jobs, and responsibility for managing its own context. Automatic compaction remains optional and is off by default.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most agent frameworks accumulate tools, workflow prompts and context policies. Freehand is the opposing design point, and it makes that argument testable with a small codebase, a paper and benchmark results. It belongs in the Arsenal as both a runnable harness and a reference implementation for anyone deciding how much scaffolding their model needs on shell and computer-use tasks.</p>
+<h2>Architecture</h2>
+<p>The README describes the design as one shell, model-owned memory and a meter. Instead of dozens of named tools, the model receives a <code>bash</code> tool and builds what it needs from the shell. Instead of fixed timeout and polling rules, the model sets each command's timeout and may run jobs detached. Instead of automatic compaction at a threshold, the model manages context at runtime; compaction is available as an opt-in setting. The model provider layer is configurable, and the product ships as a local Python tool with a terminal interface and a beta desktop app.</p>
+<p>Security is deliberately minimal: commands run as the current user with access to files, network, credentials and environment variables. The README states there is no sandbox and no approval prompt, and recommends a container or VM for untrusted code. Repository content is treated as untrusted input, <code>AGENTS.md</code> and project skills load only in trusted folders, and the tool sends no telemetry beyond configured model and MCP endpoints, apart from fetching site favicons for web links in replies.</p>
+<h2>Ecosystem Position</h2>
+<p>Freehand competes with coding and general-purpose harnesses such as mini-swe-agent, OpenCode and DeepSeek Harness. Compared with OpenCode, it has fewer built-in tools and no editor or provider marketplace; compared with mini-swe-agent, it also exposes a desktop app and a model-owned context policy from a published research program. The main difference is architectural: Freehand treats workflow design as model work, not harness configuration. It is not a multi-agent orchestrator, a sandboxed execution service or a project-management layer like Paperclip.</p>
+<h2>Getting Started</h2>
+<p>Install the Python package with <code>pip install freehand-ai</code> or <code>uv tool install freehand-ai</code>, then run it in the repository or directory where you want the agent to work. The README also links the project page for the desktop beta, provider configuration and benchmark commands. Start in a disposable container or a non-sensitive repository: every shell command runs with your account's permissions.</p>
+<pre><code class="language-bash">pip install freehand-ai
+# Then start Freehand from the directory the agent should work in.
+</code></pre>
+<p>Check the provider settings before the first run. The README notes that model service access, MCP servers and provider keys are configured locally; no hosted control plane is required.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Harness research</strong>: compare model performance with minimal prompting and one shell tool against a workflow-heavy harness on the same benchmarks.</li>
+<li><strong>Local shell automation</strong>: run an agent against a disposable checkout or container where it can install packages, edit files and execute tests freely.</li>
+<li><strong>Benchmark reproduction</strong>: use the published commands and provider configuration to inspect the author-reported Terminal-Bench and OSWorld comparisons.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Small, inspectable design makes the effect of individual harness decisions easier to study.</li>
+<li>One bash tool avoids loading a large tool schema and lets the model compose commands as needed.</li>
+<li>Model-managed timeouts and detached jobs avoid hard-coded limits that may not fit the task.</li>
+<li>Explicit security documentation states the lack of a sandbox and recommends container or VM isolation.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The absence of a sandbox or approval prompt makes Freehand dangerous on untrusted repositories, prompts or hosts with valuable credentials.</li>
+<li>A model that manages its own context can still lose critical state; less capable models may perform worse without workflow scaffolding.</li>
+<li>Benchmark results in the README and paper are author-run; no independent reproduction was verified for this entry.</li>
+<li>Desktop app support is labeled beta, and the local tool is primarily a terminal workflow.</li>
+<li>The README notes that trusted folders and <code>AGENTS.md</code> loading depend on user-controlled trust decisions; a mistake can expose repository content to the model.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Freehand belongs in agent-systems beside mini-swe-agent, OpenCode and DeepSeek Harness. It is the minimal end of the harness spectrum, complementing larger orchestration systems and the sandbox and guardrail patterns covered elsewhere in the Arsenal. Use the linked paper as a research reference when choosing between model-managed and harness-managed planning.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://microsoft.github.io/FreeHand/" rel="noopener noreferrer nofollow" target="_blank">Project page and documentation</a></li>
+<li><a href="https://arxiv.org/abs/2612.02442" rel="noopener noreferrer nofollow" target="_blank">Paper: Freehand: The Bitter Lesson Comes to Agent Harnesses</a></li>
+<li><a href="https://github.com/microsoft/FreeHand" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://pypi.org/project/freehand-ai/" rel="noopener noreferrer nofollow" target="_blank">PyPI package</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

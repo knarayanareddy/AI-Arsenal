@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MM-Vet · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mm-vet/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MM-Vet · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mm-vet/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MM-Vet · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MM-Vet · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mm-vet/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MM-Vet</h1><div class="ssg-body"><h2>Overview</h2>
+<p>MM-Vet evaluates whether a multimodal model can integrate several vision-language skills in one answer. It defines six core capabilities — recognition, OCR, knowledge, language generation, spatial awareness, and math — and builds questions from 16 combinations of those capabilities. For example, a question may require reading a price chart, doing arithmetic, and writing the result in a sentence.</p>
+<p>MM-Vet was published at ICML 2024. Its open-ended format distinguishes it from multiple-choice benchmarks: the model must produce a usable answer rather than select an option. The released v1 dataset has 218 questions with images from 12 sources, and the official evaluator uses an LLM judge to score answers.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures: integrated multimodal reasoning on realistic, open-ended questions, including the ability to combine OCR and math, recognition and knowledge, or spatial understanding and language generation.</p>
+<p>Does not measure: exhaustive coverage of each individual capability, document parsing at scale, video understanding, or tool use. With 218 questions, it cannot support reliable fine-grained conclusions about a single rare capability.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 218 open-ended questions and 187 images (v1), covering six core capabilities and 16 integrations.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/whyu/mm-vet</li>
+<li><strong>Evaluation setup:</strong> zero-shot; the model receives an image and question and returns free-form text. The official evaluator uses an LLM judge to score correctness and quality against reference answers, producing a 0–100 overall score and per-capability scores.</li>
+<li><strong>Version:</strong> MM-Vet v1 (ICML 2024). MM-Vet v2 is a later, separate release.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>LLM-judge score:</strong> higher is better; a normalized 0–100 score over the dataset, using the official evaluator rather than exact string match.</li>
+<li><strong>capability breakdown:</strong> higher is better; scores for each of the six core capabilities and the 16 integration categories.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The official repository provides the dataset download, evaluation instructions, and the online evaluator link. The local evaluator uses an OpenAI-compatible judge.</p>
+<pre><code class="language-bash">git clone https://github.com/yuweihao/MM-Vet
+cd MM-Vet
+pip install "openai&gt;=1"
+# Follow the README to point the evaluator at your answers and the official judge.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li><strong>Judge dependence:</strong> the LLM judge is a model with its own version drift and prompt sensitivity. Reusing the same judge and prompt is required for comparisons; do not compare a GPT-4-judged score with a score graded by a different judge without labeling the change.</li>
+<li><strong>Small sample:</strong> 218 questions make confidence intervals wide. A two-point difference is not evidence of a durable ranking.</li>
+<li><strong>Partial-credit scoring:</strong> the evaluator rewards partially correct open-ended answers. This is useful, but it makes replication harder than binary exact match.</li>
+<li><strong>Version mixing:</strong> MM-Vet v1 and v2 differ in content and size. Always state the version and do not merge their results.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Treat the overall score as a summary of integrated task performance, not as a measure of six independent capabilities; inspect the capability table for the failure mode that matters to your product.</li>
+<li>Always label the judge model, evaluator version, and prompt. A score without those details is not reproducible.</li>
+<li>Because the sample is small, use confidence intervals or paired question-level comparisons rather than rankings based on small differences.</li>
+<li>Inspect a sample of answers scored wrong to see whether the model failed perception, reasoning, or answer formatting.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use MM-Vet when your use case needs multi-step, open-ended multimodal answers rather than single-token choices.</li>
+<li>Pin the official evaluator and judge model; save raw model outputs and judge responses for audit.</li>
+<li>Report the capability breakdown and at least one qualitative error example per weak capability.</li>
+<li>Pair MM-Vet with a larger benchmark such as <a href="./mmmu.md" rel="noopener noreferrer nofollow" target="_blank">MMMU</a> or <a href="./mmt-bench.md" rel="noopener noreferrer nofollow" target="_blank">MMT-Bench</a> for stable model comparisons.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./mmmu.md" rel="noopener noreferrer nofollow" target="_blank">MMMU</a> — large multiple-choice benchmark for expert multimodal reasoning</li>
+<li><a href="./mathvista.md" rel="noopener noreferrer nofollow" target="_blank">MathVista</a> — focused visual math reasoning</li>
+<li><a href="./mmbench.md" rel="noopener noreferrer nofollow" target="_blank">MMBench</a> — broad multimodal multiple-choice evaluation</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>MM-Vet is the integrated, open-ended benchmark in the multimodal set. It complements multiple-choice suites by testing whether a model can combine perception, knowledge, and generation in one answer. Use it alongside evaluation-methods guidance on LLM-as-judge calibration and keep raw outputs so a judge change does not erase your audit trail.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/yuweihao/MM-Vet" rel="noopener noreferrer nofollow" target="_blank">MM-Vet GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/whyu/mm-vet" rel="noopener noreferrer nofollow" target="_blank">Dataset on Hugging Face</a></li>
+<li><a href="https://huggingface.co/spaces/whyu/MM-Vet_Evaluator" rel="noopener noreferrer nofollow" target="_blank">Official online evaluator</a></li>
+<li><a href="https://arxiv.org/abs/2308.02490" rel="noopener noreferrer nofollow" target="_blank">MM-Vet paper (arXiv:2308.02490)</a></li>
+<li><a href="https://proceedings.mlr.press/v235/yu24o.html" rel="noopener noreferrer nofollow" target="_blank">ICML 2024 paper page</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

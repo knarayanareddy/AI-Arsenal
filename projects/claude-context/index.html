@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude Context · AI Arsenal</title>
+    <meta name="description" content="MCP semantic code-search plugin that indexes a codebase with AST chunks and hybrid BM25-plus-vector retrieval" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/claude-context/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Claude Context · AI Arsenal">
+    <meta property="og:description" content="MCP semantic code-search plugin that indexes a codebase with AST chunks and hybrid BM25-plus-vector retrieval">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/claude-context/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Claude Context · AI Arsenal">
+    <meta name="twitter:description" content="MCP semantic code-search plugin that indexes a codebase with AST chunks and hybrid BM25-plus-vector retrieval">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Claude Context · AI Arsenal","description":"MCP semantic code-search plugin that indexes a codebase with AST chunks and hybrid BM25-plus-vector retrieval","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/claude-context/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Claude Context</h1><p class="ssg-lede">MCP semantic code-search plugin that indexes a codebase with AST chunks and hybrid BM25-plus-vector retrieval</p><div class="ssg-body"><h2>Overview</h2>
+<p>Claude Context is an MCP plugin that adds semantic code search to Claude Code and other AI coding agents. It indexes an entire repository and retrieves relevant code for a question such as "find functions that handle user authentication". The repository is a monorepo containing a core indexing engine, a VS Code extension and an MCP server package.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Coding agents often burn context on whole files or grep output because they lack a semantic index. Claude Context is a focused implementation of code retrieval: AST-aware chunking, hybrid BM25 and dense vector search, incremental updates and MCP delivery. It is worth cataloguing for teams comparing code search approaches, especially where a Milvus or Zilliz vector backend is already available.</p>
+<h2>Architecture</h2>
+<p>The monorepo has three main packages. <code>@zilliz/claude-context-core</code> is the indexing engine with embedding-provider and vector-database adapters; a VS Code extension exposes semantic code search in the editor; and <code>@zilliz/claude-context-mcp</code> provides the MCP server. The core uses AST-based code splitting with an automatic fallback to a LangChain character-based splitter, and supports file extensions, ignore patterns and embedding-model configuration.</p>
+<p>Indexing is incremental: Merkle trees let the indexer re-index only changed files instead of rebuilding the full corpus. Retrieval combines BM25 full-text matching with dense vector search, and the README lists support for TypeScript, JavaScript, Python, Java, C++, C#, Go, Rust, PHP, Ruby, Swift, Kotlin, Scala and Markdown. Embedding providers include OpenAI, VoyageAI, Ollama and Gemini; vector storage uses Milvus or Zilliz Cloud. The MCP configuration works with Claude Code, Cursor, Void, Windsurf, VS Code MCP extensions and Cherry Studio.</p>
+<h2>Ecosystem Position</h2>
+<p>Claude Context competes with Code-Graph-RAG and Semble, and overlaps with repository-indexing MCP servers. Compared with Code-Graph-RAG, which builds a code graph for querying and editing monorepos, Claude Context focuses on hybrid search over AST chunks and editor/MCP integration. Compared with Semble, it is more tied to Milvus or Zilliz Cloud and adds an incremental Merkle-tree index. It is not a language server, a code review agent or a full RAG chat platform. It supplies retrieval context to another agent rather than running the reasoning loop itself.</p>
+<h2>Getting Started</h2>
+<p>The README's MCP setup requires a Zilliz Cloud or Milvus endpoint and an embedding API key such as OpenAI's. Configure the MCP server in the client with the <code>@zilliz/claude-context-mcp</code> package and point it at the vector database and embedding provider. The VS Code extension is an alternative for editor-only use, and the core package can be imported directly from TypeScript.</p>
+<pre><code class="language-bash"># Example MCP server invocation from the README:
+npx -y @zilliz/claude-context-mcp@latest
+# Set the embedding provider API key, vector database address and token in MCP env/config.
+</code></pre>
+<p>Start with a single repository, confirm ignore patterns and chunking, then measure retrieval relevance before rolling the index out to a large monorepo.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Large-repository question answering</strong>: let a coding agent retrieve relevant functions and sections across millions of lines without reading every file.</li>
+<li><strong>Editor-integrated search</strong>: use the VS Code extension for semantic code search outside an agent chat.</li>
+<li><strong>Multi-agent context service</strong>: share an indexed codebase across MCP clients through one Milvus or Zilliz Cloud collection.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Hybrid BM25 plus dense-vector retrieval gives both lexical and semantic matches.</li>
+<li>AST-based chunking and incremental Merkle-tree indexing are better suited to code than naive character windows.</li>
+<li>Supports many languages, several embedding providers and both Milvus and Zilliz Cloud.</li>
+<li>Available as an MCP server, VS Code extension and importable core package.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Requires an embedding provider and Milvus or Zilliz Cloud; there is no fully local zero-dependency mode without configuring a model and database.</li>
+<li>Semantic retrieval can return plausible but wrong code and misses exact symbol relationships; pair it with grep or a language server for refactors.</li>
+<li>Index freshness depends on re-indexing changed files and embedding new chunks; a stale index silently degrades answers.</li>
+<li>MCP clients must be configured for each editor or agent, and startup timeouts or environment variables can block tool startup.</li>
+<li>No independent retrieval benchmark was verified for this entry; the repository focuses on setup and integration documentation.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Claude Context belongs in data-and-retrieval near Code-Graph-RAG and Semble. It is a retrieval backend for coding agents such as Claude Code rather than an agent runtime. Pair it with the Milvus and embedding-tool entries in the tools catalog, and with evaluation entries when measuring code retrieval quality against exact search baselines.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/zilliztech/claude-context" rel="noopener noreferrer nofollow" target="_blank">GitHub repository and README</a></li>
+<li><a href="https://zilliz.com/cloud" rel="noopener noreferrer nofollow" target="_blank">Zilliz Cloud</a></li>
+<li><a href="https://milvus.io" rel="noopener noreferrer nofollow" target="_blank">Milvus</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

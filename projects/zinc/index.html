@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZINC · AI Arsenal</title>
+    <meta name="description" content="Zig inference engine for GGUF models on AMD Radeon GPUs and Apple Silicon, with OpenAI API, browser chat and speculative drafting" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/zinc/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ZINC · AI Arsenal">
+    <meta property="og:description" content="Zig inference engine for GGUF models on AMD Radeon GPUs and Apple Silicon, with OpenAI API, browser chat and speculative drafting">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/zinc/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="ZINC · AI Arsenal">
+    <meta name="twitter:description" content="Zig inference engine for GGUF models on AMD Radeon GPUs and Apple Silicon, with OpenAI API, browser chat and speculative drafting">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ZINC · AI Arsenal","description":"Zig inference engine for GGUF models on AMD Radeon GPUs and Apple Silicon, with OpenAI API, browser chat and speculative drafting","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/zinc/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>ZINC</h1><p class="ssg-lede">Zig inference engine for GGUF models on AMD Radeon GPUs and Apple Silicon, with OpenAI API, browser chat and speculative drafting</p><div class="ssg-body"><h2>Overview</h2>
+<p>ZINC is a Zig-based inference engine for running GGUF language models locally, released under the MIT license and maintained by zolotukhin. It ships as one native binary that provides a command-line chat, an OpenAI-compatible HTTP API, and a browser chat interface. The 0.7.0 release on 2026-12-27 followed 0.6.0 on 2026-12-26 and focuses on AMD Radeon RDNA4 GPUs, with an Apple Silicon Metal preview, Vulkan support for older AMD and Intel hardware, and an experimental CUDA path. The repository had 578 stars and a push on 2026-12-28.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most local inference stacks optimise for NVIDIA or CPU, while datacenter engines target multi-GPU servers. ZINC is a rare native-engine attempt aimed at AMD Radeon consumer and workstation cards, with measured results on 16 GB and 32 GB RDNA4 hardware. It also demonstrates aggressive long-context serving on a single consumer card: Qwen4 35B-A3B at its full 1,048,576-token context, with experts and KV pages managed across GPU and system memory, plus built-in drafters that preserve greedy output. That makes it a useful entry for AMD users and for engineers studying local inference performance on constrained hardware.</p>
+<h2>Architecture</h2>
+<p>ZINC is written in Zig and built as a self-contained binary with one backend per build; the engine does not switch between HIP/ROCm and Vulkan at runtime. The HIP backend targets RDNA4 (gfx1201) with custom kernels; Vulkan covers RDNA3 and older AMD cards and Intel Arc Xe2/Battlemage; Metal is a preview on Apple Silicon; CUDA is experimental. It loads GGUF weights directly and supports a model catalog through <code>zinc model pull</code>. The 0.7.0 release keeps Qwen4's KV cache in 8-bit blocks, reserves the first 262,144 tokens on the GPU, spills further context into system memory, and supports up to eight concurrent requests with separate conversation slots. Drafting uses a small block drafter that proposes seven tokens, the model's own multi-token-prediction block, DFlash for Muse Glimmer, or DSpark for Inkling 2 Mini depending on the checkpoint. The server exposes an OpenAI-compatible <code>/v1</code> API, and <code>zinc chat</code> launches both the browser UI and the API on port 9090.</p>
+<h2>Ecosystem Position</h2>
+<p>ZINC overlaps with <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a> and <a href="../../projects/inference-engines/ollama.md" rel="noopener noreferrer nofollow" target="_blank">Ollama</a> for local GGUF inference, and with <a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> for OpenAI-compatible serving. Its difference is a Zig-native, RDNA4-first design with a single installer, built-in drafting, and measured long-context results on consumer Radeon cards, whereas llama.cpp offers broader hardware and model coverage and vLLM targets datacenter batch throughput. It is complementary to model-specific quantisation work rather than a replacement for multi-node serving. Teams on NVIDIA or Intel should compare it with llama.cpp and vLLM before adopting it, and teams on RDNA4 should benchmark ZINC against their existing runtime on the same GGUF files.</p>
+<h2>Getting Started</h2>
+<p>The Linux HIP/ROCm release installs from a published script and then runs the engine's self-check. The README's quickstart for a 32 GB Radeon card is:</p>
+<pre><code class="language-bash">curl -fL https://github.com/zolotukhin/zinc/releases/download/v0.7.0/install.sh -o install.sh
+ZINC_VERSION=v0.7.0 ZINC_BACKEND=rocm bash install.sh
+export PATH="$HOME/.local/bin:$PATH"
+zinc --check
+zinc model pull qwen4-35b-a3b-q4k-m
+zinc chat --model-id qwen4-35b-a3b-q4k-m
+</code></pre>
+<p><code>zinc serve</code> exposes the API without the browser UI. For a 16 GB RX 9070 XT, the README recommends a smaller Inkling 2 Mini checkpoint or Qwen4 with at least 26 GiB of system memory; <code>zinc --check</code> reports whether a model fits. The Vulkan archive uses <code>ZINC_BACKEND=vulkan</code> and requires an explicit install, while macOS and CUDA users must build from source with Zig 0.17.1.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Local Radeon serving</strong>: run Qwen4 35B-A3B, Muse Glimmer 1.5, Inkling 2 Mini, or Qwen 3.8 27B on RDNA4 cards through an OpenAI-compatible endpoint.</li>
+<li><strong>Long-context experiments</strong>: test 1M-token Qwen4 prompts and measure KV-cache spillover to system memory on a consumer GPU.</li>
+<li><strong>Agent and chat integration</strong>: connect OpenAI-compatible agent harnesses or the built-in browser chat to a local model.</li>
+<li><strong>Consumer-GPU benchmarking</strong>: reproduce the published Greedy and temperature-1 throughput results for different drafting modes and concurrency levels.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Native Zig binary with CLI, OpenAI-compatible API, and browser chat, without Python or a runtime framework.</li>
+<li>RDNA4-focused HIP kernels and RDNA4-specific memory management bring 1M-token Qwen4 context to 32 GB and 16 GB consumer cards.</li>
+<li>Built-in drafters for Qwen4, Qwen 3.8, Muse Glimmer, and Inkling 2 Mini, with published evidence that greedy text is unchanged in most cases.</li>
+<li>Frequent releases (0.6.0 and 0.7.0 in two days) and clear hardware qualification notes in the README.</li>
+<li>MIT license and 578 GitHub stars, with active development during the window.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Hardware coverage is narrow: the 0.7.0 HIP release was qualified only on a Radeon AI PRO R9700 with ROCm 10.2.0, and its Vulkan archive was not checked on Intel hardware. The Vulkan path is legacy on AMD, CUDA is experimental and source-only, and Apple Silicon is a preview. Each binary supports one backend, so users must choose and install the right archive in advance. Model support is narrower than llama.cpp's, and the 0.7.0 catalog is tested only on 16 GB and 32 GB RDNA4 cards. All throughput numbers are author-measured on one or two machines and were not independently reproduced here; long-context spillover and eight-request concurrency depend on system RAM and driver behavior. The repository is community-maintained, and no local install or run was performed for this entry.</p>
+<h2>Relation to the Arsenal</h2>
+<p>ZINC sits in the inference-execution layer beside <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a>, <a href="../../projects/inference-engines/ollama.md" rel="noopener noreferrer nofollow" target="_blank">Ollama</a>, and the datacenter engines <a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> and <a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a>. It is the Radeon-first option for local GGUF inference and long-context experiments on consumer cards. Use it when your hardware is RDNA4 or Apple Silicon; choose llama.cpp for broader hardware coverage and vLLM for high-concurrency server deployments.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/zolotukhin/zinc" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://zolotukhin.ai/zinc/docs/" rel="noopener noreferrer nofollow" target="_blank">ZINC documentation</a></li>
+<li><a href="https://zolotukhin.ai/zinc/benchmarks/" rel="noopener noreferrer nofollow" target="_blank">Benchmark dashboard</a></li>
+<li><a href="https://github.com/zolotukhin/zinc/releases/tag/v0.7.0" rel="noopener noreferrer nofollow" target="_blank">v0.7.0 release</a></li>
+<li><a href="https://zolotukhin.ai/zinc/docs/hardware-requirements/" rel="noopener noreferrer nofollow" target="_blank">Hardware requirements</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer — draft</em></p>
+</div></article></div>
+  </body>
+</html>

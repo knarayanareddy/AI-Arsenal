@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agreement Is Not Alignment: Measuring Shared Divergence in LLM Judge Panels · AI Arsenal</title>
+    <meta name="description" content="Judge panels agree with each other more than with humans, and agreement alone cannot separate noisy human labels from shared judge bias; a divergence measure finds 19-48% unexplained shared variation " />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/thakur-2026-shared-judge-divergence/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agreement Is Not Alignment: Measuring Shared Divergence in LLM Judge Panels · AI Arsenal">
+    <meta property="og:description" content="Judge panels agree with each other more than with humans, and agreement alone cannot separate noisy human labels from shared judge bias; a divergence measure finds 19-48% unexplained shared variation ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/thakur-2026-shared-judge-divergence/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agreement Is Not Alignment: Measuring Shared Divergence in LLM Judge Panels · AI Arsenal">
+    <meta name="twitter:description" content="Judge panels agree with each other more than with humans, and agreement alone cannot separate noisy human labels from shared judge bias; a divergence measure finds 19-48% unexplained shared variation ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agreement Is Not Alignment: Measuring Shared Divergence in LLM Judge Panels · AI Arsenal","description":"Judge panels agree with each other more than with humans, and agreement alone cannot separate noisy human labels from shared judge bias; a divergence measure finds 19-48% unexplained shared variation ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/thakur-2026-shared-judge-divergence/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agreement Is Not Alignment: Measuring Shared Divergence in LLM Judge Panels</h1><p class="ssg-lede">Judge panels agree with each other more than with humans, and agreement alone cannot separate noisy human labels from shared judge bias; a divergence measure finds 19-48% unexplained shared variation </p><div class="ssg-body"><h2>Overview</h2>
+<p>Panels of LLM judges increasingly evaluate model outputs, and high agreement among judges is often read as evidence that they track human judgment. Across seven benchmarks spanning chatbot preferences, summarization and machine translation, this paper finds that six judges agree with one another more than with humans. Because agreement alone cannot distinguish noisy human ratings from shared judge bias, the authors adapt Spearman's correction for attenuation into the Shared Judge Divergence Percentage (SDP) to estimate how much of the variation shared by judges is unexplained by human preference.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Teams use inter-judge agreement as a cheap proxy for judge quality and often choose the panel that agrees most. This paper shows that agreement can increase while shared divergence from humans remains or grows. It gives evaluators a second metric that separates shared judge bias from human rating noise, assuming human raters have no systematic bias.</p>
+<h2>Core Contribution</h2>
+<p>The paper adapts Spearman's correction for attenuation, previously used to compare two groups of human raters, to LLM judge panels. SDP estimates how much of the variation shared by judges is not explained by human preference after removing independent noise among human raters. The authors evaluate six judges on seven benchmarks, test five common mitigation strategies intended to improve alignment with humans, and check whether those strategies reduce shared judge divergence rather than only raising human agreement.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Across seven benchmarks spanning chatbot preferences, summarization and machine translation, six LLM judges agree more with one another than with humans (2026).</li>
+<li>On five of the seven benchmarks, the Shared Judge Divergence Percentage finds that 19% to 48% of the variation shared by judges is not explained by human preference, under the assumption that human raters share no systematic bias (2026).</li>
+<li>None of the five tested mitigation strategies consistently reduces shared judge divergence across tasks; some increase it, and others improve agreement with humans without materially reducing it (2026).</li>
+<li>The authors conclude that evaluations should report both human agreement and shared judge divergence, because better human agreement does not necessarily mean less shared judge divergence (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors compare six LLM judges with human ratings on seven benchmarks covering chatbot preferences, summarization and machine translation. They compute pairwise judge agreement and adapt Spearman's correction for attenuation to estimate SDP, which removes independent human rating noise and estimates the share of shared judge variation unexplained by human preference. They then test five mitigation strategies intended to improve alignment with humans and measure their effects on both human agreement and SDP.</p>
+<h2>Practical Applicability</h2>
+<p>If you use an LLM judge panel to evaluate model outputs, do not select or tune the panel on inter-judge agreement alone. Report agreement with humans and a shared-divergence measure such as SDP; include diverse human raters and check whether the human reference itself shows systematic bias. When you test a mitigation such as rubric changes or aggregation, measure whether it reduces shared divergence rather than only raising agreement with humans.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>SDP assumes human raters share no systematic bias, so any bias common to the human reference can be misattributed to judges. The study covers seven benchmarks and six judges; the exact judge models, mitigation details and human-rater sample sizes are not reported in the abstract. Correlation-based correction for attenuation also depends on measurement-error assumptions that may not hold for ordinal preference ratings. No code or data release is linked in the inspected metadata, and no independent reproduction was identified as of 2026-12-28. The findings are a warning about judge panels rather than a complete solution for judge alignment. Because SDP is a variance decomposition rather than a causal test, it cannot identify which judges are biased or which benchmark items cause divergence; the paper also does not provide per-benchmark mitigation results or a released artifact, so teams need their own human-rating study before adopting the metric as a gate.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No code or data artifact is linked in the arXiv abstract checked on 2026-12-28, and no independent replication was found. The paper was posted on 2026-12-22. Replicating SDP would require per-judge and per-human ratings, which the abstract says were collected but does not publish in a linked repository.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper complements <code>schwinn-2026-coin-flip-safety</code>, which audits judge reliability under red-team distribution shift, and <code>dev-2026-judge-reliability-harness</code>, which perturbs judge inputs. It also relates to <code>zheng-2023-llm-as-a-judge</code>, <code>kc-2026-babeljudge</code> and <code>hu-2026-saber</code> on judge agreement, bias and uncertainty in evaluation.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.36354" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.36354" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

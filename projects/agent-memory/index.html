@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>agent-memory · AI Arsenal</title>
+    <meta name="description" content="Local long-term memory runtime for coding agents using Markdown files, SQLite ranking and background consolidation" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/agent-memory/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="agent-memory · AI Arsenal">
+    <meta property="og:description" content="Local long-term memory runtime for coding agents using Markdown files, SQLite ranking and background consolidation">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/agent-memory/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="agent-memory · AI Arsenal">
+    <meta name="twitter:description" content="Local long-term memory runtime for coding agents using Markdown files, SQLite ranking and background consolidation">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"agent-memory · AI Arsenal","description":"Local long-term memory runtime for coding agents using Markdown files, SQLite ranking and background consolidation","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/agent-memory/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>agent-memory</h1><p class="ssg-lede">Local long-term memory runtime for coding agents using Markdown files, SQLite ranking and background consolidation</p><div class="ssg-body"><h2>Overview</h2>
+<p>agent-memory is a long-term memory runtime from Tigerless Labs for coding and personal agents. Every memory is a Markdown file in a single store, and a local SQLite index ranks files so the agent can open only the evidence it needs. Recall returns a one-line abstract, path, anchor and score before the agent requests an outline, full file or raw source messages. During the review window, PR #147 merged on 2026-12-23 to add bounded historical evidence to context reads, and the project continued to draw attention on trend trackers.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most agent-memory products hide their contents behind an API or a vector index. agent-memory takes the opposite position: the files are the source of truth, the index is rebuildable, and the read path uses no model or network. That makes it relevant to teams that want portable, auditable memory without giving up ranking. Its separate Manage pass and source-evidence reads also address two common gaps: when memories are consolidated and how a remembered claim can be traced back to what was actually said.</p>
+<h2>Architecture</h2>
+<p>The store lives in a directory such as <code>~/agent-memory-store</code>, with <code>MEMORY.md</code>, Markdown notes, frontmatter links and raw source traces. SQLite FTS5 provides BM25 recall; an optional FastEmbed/ONNX vector index can be fused with BM25 through reciprocal rank fusion. Three read tracks cover session-start injection, ranked recall and direct filesystem access. Write jobs capture the full transcript at session boundaries before a reasoner distils it, while a sleep-time Manage layer consolidates and supersedes entries under authority tiers. <code>mem recall</code>, <code>mem read --level</code>, <code>mem context</code> and <code>mem trace</code> expose the progressive read model; <code>mem-mcp</code> and <code>mem-hook</code> connect it to agent clients.</p>
+<h2>Ecosystem Position</h2>
+<p>agent-memory overlaps with <a href="./basic-memory.md" rel="noopener noreferrer nofollow" target="_blank">Basic Memory</a>, <a href="./claude-mem.md" rel="noopener noreferrer nofollow" target="_blank">claude-mem</a>, <a href="./openviking.md" rel="noopener noreferrer nofollow" target="_blank">OpenViking</a> and <a href="./hindsight.md" rel="noopener noreferrer nofollow" target="_blank">Hindsight</a>, but it is built around ranked recall over a filesystem. Compared with Basic Memory, it adds a sleep-time consolidation layer, evidence reads and as-of recall; compared with claude-mem, it avoids a proprietary context-compression backend and keeps plain files central. Compared with vector-first memory systems, it trades raw retrieval scale for inspectability and offline reads. It is not a hosted service and does not include an LLM client, so its judgment comes from the host agent's own CLI.</p>
+<h2>Getting Started</h2>
+<p>The README requires Python 3.12 or newer and <code>uv</code>; there is no PyPI release yet, so install from a checkout and put the generated binaries on <code>PATH</code>:</p>
+<pre><code class="language-bash">git clone https://github.com/tigerless-labs/agent-memory.git
+cd agent-memory
+uv sync --all-packages
+export PATH="$PWD/.venv/bin:$PATH"
+mem init
+mem record --type decision --field project=agent-memory \
+  --abstract "Markdown files are the single source of truth" \
+  --body "Indexes are rebuildable caches."
+mem --json recall "source of truth"
+rm -rf ~/agent-memory-store/.index &amp;&amp; mem rebuild
+</code></pre>
+<p>The last two commands show the intended operational test: recall returns a file path, and deleting the index followed by <code>mem rebuild</code> reconstructs ranking without losing memories. Set <code>AGENT_MEMORY_STORE</code> in every agent environment only when moving the default store.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Cross-agent coding memory</strong>: let Claude Code, Codex CLI and Hermes read and write the same decisions, preferences and project facts from one shared directory.</li>
+<li><strong>Evidence-backed incident memory</strong>: keep raw messages behind distilled notes so an operator can trace why a decision was recorded and what was said at the time.</li>
+<li><strong>Offline or privacy-sensitive personal agents</strong>: rank and open memories without embedding calls or network access, with vector recall only if explicitly enabled.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Markdown files remain readable, greppable and versionable; a test enforces that deleting the index loses no knowledge.</li>
+<li>Progressive recall returns paths and anchors first, so the agent controls how much context it loads.</li>
+<li>Writes are captured at session boundaries and a separate consolidation pass runs on its own schedule; deletion arrives as a proposal rather than an automatic action.</li>
+<li>The store works across several host agents, and as-of recall preserves superseded memories.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The project has no PyPI package and needs Python 3.12 plus <code>uv</code>, so installation is more involved than a pip install. The write path copies the full session transcript into the store and uses the host agent's model in the background, which carries cost and privacy consequences that operators must configure. Evidence reads can send cited messages to a review model when enabled. The README's LongMemEval-S result uses a bounded haystack of 12 sessions and a single host setup, so it is a write-strategy study rather than a full benchmark comparison. No independent reproduction was identified as of 2026-12-28.</p>
+<h2>Relation to the Arsenal</h2>
+<p>agent-memory sits in the data-and-retrieval phase beside <a href="./basic-memory.md" rel="noopener noreferrer nofollow" target="_blank">Basic Memory</a>, <a href="./claude-mem.md" rel="noopener noreferrer nofollow" target="_blank">claude-mem</a>, <a href="./openviking.md" rel="noopener noreferrer nofollow" target="_blank">OpenViking</a>, <a href="./hindsight.md" rel="noopener noreferrer nofollow" target="_blank">Hindsight</a> and <a href="./supermemory.md" rel="noopener noreferrer nofollow" target="_blank">Supermemory</a>. Choose it when inspectable local files and path-first recall matter; choose a vector-first or hosted memory layer when recall at large corpus scale and a managed service are the priority. It complements coding-agent harnesses and MCP clients rather than replacing the model or orchestration layer.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/tigerless-labs/agent-memory" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://tigerless.ai/labs/agent-memory" rel="noopener noreferrer nofollow" target="_blank">Tigerless Labs project page</a></li>
+<li><a href="https://github.com/tigerless-labs/agent-memory/pull/147" rel="noopener noreferrer nofollow" target="_blank">PR #147: bounded historical evidence in memory context</a></li>
+<li><a href="https://github.com/tigerless-labs/agent-memory/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">MIT license</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

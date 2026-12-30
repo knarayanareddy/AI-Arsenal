@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Does Sparse Attention Fail the Heads That Copy? · AI Arsenal</title>
+    <meta name="description" content="Shared sparse-attention indexers can miss tokens that copying heads need; a diagnostic finds 20-30 point copying losses with little perplexity change, while private tokens for those heads recover 13 p" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/das-2026-sparse-attention-copy-heads/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Does Sparse Attention Fail the Heads That Copy? · AI Arsenal">
+    <meta property="og:description" content="Shared sparse-attention indexers can miss tokens that copying heads need; a diagnostic finds 20-30 point copying losses with little perplexity change, while private tokens for those heads recover 13 p">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/das-2026-sparse-attention-copy-heads/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Does Sparse Attention Fail the Heads That Copy? · AI Arsenal">
+    <meta name="twitter:description" content="Shared sparse-attention indexers can miss tokens that copying heads need; a diagnostic finds 20-30 point copying losses with little perplexity change, while private tokens for those heads recover 13 p">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Does Sparse Attention Fail the Heads That Copy? · AI Arsenal","description":"Shared sparse-attention indexers can miss tokens that copying heads need; a diagnostic finds 20-30 point copying losses with little perplexity change, while private tokens for those heads recover 13 p","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/das-2026-sparse-attention-copy-heads/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Does Sparse Attention Fail the Heads That Copy?</h1><p class="ssg-lede">Shared sparse-attention indexers can miss tokens that copying heads need; a diagnostic finds 20-30 point copying losses with little perplexity change, while private tokens for those heads recover 13 p</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper tests whether DeepSeek Sparse Attention (DSA) fails specialized attention heads. DSA uses a small indexer network to choose a shared set of earlier tokens for every head in a layer. The authors examine heads that copy patterns seen earlier, such as induction heads, and ask whether tokens selected to serve all heads together leave out the tokens those copying heads need.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Provides a diagnostic for sparse-attention indexers that separates budget limits from across-head sharing and imperfect mimicry, rather than reporting only perplexity.</li>
+<li>Shows that a small group of copying heads can lose 20-30 points while perplexity barely moves, which matters when evaluating long-context sparse attention.</li>
+<li>Suggests a concrete architecture change: let only the sensitive heads add a small private token set instead of expanding the shared set for every head.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The test compares the indexer's selected tokens against the best possible selection and measures how much copying accuracy is lost to three factors: the token budget, sharing one chosen set across all heads, and the indexer's imperfect imitation of full attention. Experiments on DSA indexers trained on Qwen3 models following DeepSeek's first training stage show that head sharing and mimicry each cost 20-30 points on a copying task when many planted look-alike sequences compete for the budget. The loss concentrates in a few copying heads; allowing only those heads a few dozen private tokens improves accuracy by 13 points relative to spending the same extra reads on a larger shared set.</p>
+<h2>Key Results</h2>
+<ul>
+<li>On DSA indexers trained on Qwen3 models following DeepSeek's first training stage (2026), sharing and imperfect mimicry each cost a copying task 20-30 points when many planted look-alike sequences compete for the budget.</li>
+<li>Perplexity barely changed on the same evaluation, so the paper reports that the usual language-modeling check does not detect the copying loss (2026).</li>
+<li>Letting only the copying heads add a few dozen tokens of their own improves accuracy by 13 points over spending the same extra reads on a larger shared set (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors construct a diagnostic copying task with many planted look-alike sequences that compete for the sparse token budget. They compare the DSA indexer's token choices with an oracle choice and decompose the error into the small-budget effect, the cost of all heads reading one shared set, and the cost of imperfect indexer mimicry. They then test a targeted intervention: keep the shared indexer set but let a small number of copying heads read additional private tokens, and compare that with enlarging the shared token set at the same extra-read cost.</p>
+<h2>Practical Applicability</h2>
+<p>If you deploy DSA-style sparse attention with a shared indexer, add a copying or induction-head task to evaluation instead of relying on perplexity alone. If copying heads are the weak point, a small per-head private token budget may be more cost-effective than increasing the shared top-k budget for all heads. The abstract does not report kernel support for head-specific reads, so prototype the serving change before committing to it.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>The evidence comes from a copying task on DSA indexers trained on Qwen3 models following DeepSeek's first training stage; general long-context tasks, other model families, and production serving workloads are not covered in the abstract.</li>
+<li>The copying task uses planted look-alike sequences, so the 20-30 point loss may depend on how distractors are constructed and how many compete for the budget.</li>
+<li>Giving a few heads private token reads complicates the kernel and cache-access pattern; the paper summary does not report latency, memory traffic, or throughput cost for that intervention.</li>
+<li>No code repository is linked in the arXiv metadata and no independent reproduction was identified as of 2026-12-28. This entry relies on the abstract and metadata only, not the full experiments.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No code repository is linked in the arXiv metadata, and no independent reproduction was identified as of 2026-12-28. Replicating the result requires training or obtaining DSA-style indexers on Qwen3 and rebuilding the planted copying task with an oracle top-k comparison.</p>
+<h2>Relation to the Arsenal</h2>
+<p>In the architectures phase this sits beside other sparse-attention entries, including <code>yuan-2025-native-sparse-attention</code>, <code>lai-2026-minimax-sparse-attention-2</code>, and <code>shen-2026-gated-sparse-attention</code>. Whereas those papers propose sparse-attention mechanisms, this one diagnoses how a shared DSA indexer interacts with specialized copying heads. It is also a useful companion to efficiency work on KV-budget allocation such as <code>cai-2025-r-kv</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.40731" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.40731" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-28.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

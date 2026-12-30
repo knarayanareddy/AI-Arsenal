@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent2Agent (A2A) Protocol · AI Arsenal</title>
+    <meta name="description" content="Open protocol and SDK family for agent discovery, task delegation and streaming over JSON-RPC 2.0" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/a2a-protocol/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent2Agent (A2A) Protocol · AI Arsenal">
+    <meta property="og:description" content="Open protocol and SDK family for agent discovery, task delegation and streaming over JSON-RPC 2.0">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/a2a-protocol/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent2Agent (A2A) Protocol · AI Arsenal">
+    <meta name="twitter:description" content="Open protocol and SDK family for agent discovery, task delegation and streaming over JSON-RPC 2.0">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent2Agent (A2A) Protocol · AI Arsenal","description":"Open protocol and SDK family for agent discovery, task delegation and streaming over JSON-RPC 2.0","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/a2a-protocol/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent2Agent (A2A) Protocol</h1><p class="ssg-lede">Open protocol and SDK family for agent discovery, task delegation and streaming over JSON-RPC 2.0</p><div class="ssg-body"><h2>Overview</h2>
+<p>Agent2Agent, usually shortened to A2A, is an open protocol for communication between separate agent systems. It defines how an agent publishes an Agent Card, how another agent sends a task, and how results flow back synchronously, over server-sent events or through push notifications. The project is part of the Agentic AI Foundation and keeps its language SDKs in separate repositories.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>As agent products multiply, the hard boundary is no longer only "agent to tool" but "agent to agent owned by another team or vendor." A2A addresses that boundary with a documented contract instead of custom HTTP glue. It is worth cataloguing as the multi-agent wire layer that complements MCP, and because several independent SDK implementations now exist in Python, Go, JavaScript, Java, .NET and Rust.</p>
+<h2>Architecture</h2>
+<p>A2A uses JSON-RPC 2.0 over HTTP(S) as its base transport. An agent publishes an Agent Card that describes its capabilities, endpoint and authentication expectations; a client agent reads that card before sending tasks. Interactions can be ordinary request/response calls, streaming replies over server-sent events, or asynchronous updates delivered by push notification when a task runs for a long time. Payloads support text, files and structured JSON. The central repository holds protocol material and links the per-language SDKs, where the actual client/server implementations and task state handling live.</p>
+<h2>Ecosystem Position</h2>
+<p>A2A is complementary to MCP rather than a replacement: MCP connects an agent to tools and context, while A2A connects agents to other agents. It also differs from AG-UI, which carries events between an agent and a user-facing application, and from the Agent Client Protocol, which standardises editor-to-coding-agent sessions. The overlap is real at the edges, because a product may embed an A2A client inside an agent framework, but choosing A2A is about cross-organisational task delegation rather than frontend streaming or local tool schemas.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">pip install a2a-sdk
+# Other official SDKs: a2a-go, @a2a-js/sdk, a2a-java, A2A for .NET, and a Rust crate
+</code></pre>
+<p>Read the specification and Agent Card examples at the project documentation before choosing a transport. Implement one simple request/response agent first, then add streaming and push notifications after authentication and task identifiers are stable.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Cross-vendor workflow</strong>: a procurement agent delegates a compliance check to a vendor's specialised agent without sharing internal prompts or tools.</li>
+<li><strong>Long-running task handoff</strong>: an orchestrator submits a task and receives push notifications after the worker finishes, avoiding a held-open HTTP connection.</li>
+<li><strong>Internal agent marketplace</strong>: platform teams publish Agent Cards for approved internal services, giving product agents a discovery surface with declared capabilities.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Keeps agent internals opaque; collaborators exchange declared tasks and artefacts rather than memory or tool implementations.</li>
+<li>Supports synchronous, streaming and asynchronous task patterns under one protocol.</li>
+<li>Multiple official SDK languages reduce the need to implement JSON-RPC frames by hand.</li>
+<li>Backing from the Agentic AI Foundation gives adopters a neutral governance venue.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>A2A defines the contract, not the execution engine; retries, idempotency, task persistence and dead-letter handling remain application responsibilities.</li>
+<li>Authentication, authorisation and trust between organisations are deployment-specific and need careful policy design before a task leaves a boundary.</li>
+<li>The protocol and SDKs are still maturing, and feature coverage can differ across the six language implementations.</li>
+<li>Running streaming and push notifications requires reachable endpoints and a notification receiver, which adds infrastructure compared with a local function call.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>A2A Protocol belongs in the framework phase beside AG-UI and the Agent Client Protocol as the agent-to-agent member of the interoperability stack. For tool and context access, pair it with the MCP Python, TypeScript or Go SDK entries; for the user-facing event stream, use AG-UI. It is not an alternative to an agent framework such as LangGraph; it is the boundary those frameworks can expose.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/a2aproject/A2A" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://a2a-protocol.org" rel="noopener noreferrer nofollow" target="_blank">A2A protocol documentation</a></li>
+<li><a href="https://a2a-protocol.org/latest/specification/" rel="noopener noreferrer nofollow" target="_blank">A2A specification</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

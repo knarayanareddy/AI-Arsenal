@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hipEngine · AI Arsenal</title>
+    <meta name="description" content="ROCm-native local inference engine for AMD Radeon GPUs with custom HIP kernels, continuous batching and OpenAI-compatible serving" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/hipengine/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="hipEngine · AI Arsenal">
+    <meta property="og:description" content="ROCm-native local inference engine for AMD Radeon GPUs with custom HIP kernels, continuous batching and OpenAI-compatible serving">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/hipengine/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="hipEngine · AI Arsenal">
+    <meta name="twitter:description" content="ROCm-native local inference engine for AMD Radeon GPUs with custom HIP kernels, continuous batching and OpenAI-compatible serving">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"hipEngine · AI Arsenal","description":"ROCm-native local inference engine for AMD Radeon GPUs with custom HIP kernels, continuous batching and OpenAI-compatible serving","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/hipengine/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>hipEngine</h1><p class="ssg-lede">ROCm-native local inference engine for AMD Radeon GPUs with custom HIP kernels, continuous batching and OpenAI-compatible serving</p><div class="ssg-body"><h2>Overview</h2>
+<p>hipEngine is a ROCm-native local inference engine from Shisa AI for AMD Radeon GPUs, with a small Python host, custom HIP kernels, and no PyTorch runtime dependency. It targets RDNA 3 gfx1100 cards such as the Radeon Pro W7900 and RX 7900 XTX, and RDNA 3.5 gfx1151 Strix Halo systems with Radeon 8060S graphics. The v0.13.0 release, tagged on 2026-12-27 with release notes dated 2026-12-28, completes an engine refactor and adds support for Hy4.1 Flash and NemoChonk models on AMD hardware, plus 256K context for Qwen4-35B-A3B on 24 GB cards.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>AMD Radeon users often rely on NVIDIA-first engines or CPU-focused GGUF runtimes. hipEngine fills that gap with HIP kernels written from scratch for RDNA 3 and Strix Halo instead of a CUDA port, while keeping an OpenAI-compatible server, continuous batching, and agent-friendly features such as tool calling and structured-output validation. It is also a useful case study in building a lightweight serving stack without PyTorch and in running long-context models on 24 GB unified-memory systems. The release had 106 stars and an active push on 2026-12-28, making it a timely entry for AMD local serving.</p>
+<h2>Architecture</h2>
+<p>The engine pairs a Python process with custom HIP kernels that handle torch-free model loading, generation, and OpenAI-compatible serving. It implements continuous batching, a shared KV pool, and radix prefix caching aligned to 256-token prefixes; multi-turn conversations reuse KV pages and hybrid state from repeated prefixes. Supported formats include BF16 safetensors, GGUF, ParoQuant W4, and compact DMS checkpoints, with model-specific kernels for Qwen3.5/3.6/3.8, Qwen4, Gemma 4 26B-A4B, Hy4 and Hy4.1 Flash, Muse Glimmer 1.5, Llama, Laguna S 2.1, and Maple-Preview. The API server supports completions, chat, token-level SSE, logprobs, tools, structured-output validation, Qwen thinking controls, and request diagnostics. <code>hipengine serve</code> exposes port 8000 by default, <code>hipengine chat</code> connects a terminal client, and the Python <code>LLM</code> API selects a backend automatically for gfx1100 or gfx1151. v0.13.0 refactors shared code for prefix caching, speculative decoding, sampling, and request batching.</p>
+<h2>Ecosystem Position</h2>
+<p>hipEngine overlaps with <a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> and <a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a> on OpenAI-compatible serving, but it is scoped to a small, tested set of AMD Radeon GPUs rather than datacenter clusters. It also overlaps with <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a> on local GGUF execution; llama.cpp supports more hardware and model types, while hipEngine adds RDNA-specific HIP kernels, continuous batching, prefix caching, and ParoQuant/DMS support. It is not an alternative for multi-GPU inference or NVIDIA production fleets. Its AGPL-3.0-or-later licence also separates it from Apache-2.0 engines, so teams should compare deployment constraints before choosing it over vLLM or llama.cpp.</p>
+<h2>Getting Started</h2>
+<p>The package installs from PyPI or a source checkout on Linux x86-64 with Python 3.11 or newer, ROCm with <code>hipcc</code>, and glibc 2.39 or newer. Download a supported model first, because hipEngine does not fetch weights during startup:</p>
+<pre><code class="language-bash">pip install hipengine huggingface_hub
+hf download shisa-ai/Qwen3.6-35B-A3B-PARO-packed
+hipengine serve \
+  --model shisa-ai/Qwen3.6-35B-A3B-PARO-packed \
+  --served-model-name qwen-paro
+</code></pre>
+<p>For a local GGUF file, pass <code>--model /path/to/Qwen3.6-35B-A3B-Q4_K_M.gguf</code>. The first model load compiles and caches HIP kernels, so it takes longer than later starts. Use <code>hipengine chat</code> to talk to the server from a terminal, and check <code>hipengine serve --help</code> and <code>docs/API.md</code> for authentication and endpoint limits.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Strix Halo local assistant</strong>: serve Qwen3.6/3.8 27B, Hy4.1 Flash, or NemoChonk models on a Radeon 8060S with a 256K-context option on 24 GB systems.</li>
+<li><strong>AMD workstation serving</strong>: run a Radeon Pro W7900 or RX 7900 XTX as a local OpenAI-compatible endpoint for coding agents and tools.</li>
+<li><strong>Prefix-heavy agent loops</strong>: reuse radix prefix caches across multi-turn tool calls to avoid re-prefilling repeated transcripts.</li>
+<li><strong>Quantisation and kernel research</strong>: compare GGUF, ParoQuant W4, and DMS checkpoints and inspect the HIP kernel implementation.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Native HIP kernels for RDNA 3 and Strix Halo, with no PyTorch runtime dependency.</li>
+<li>Continuous batching, radix prefix caching, a shared KV pool, and agent-oriented server features such as tool calls, structured-output validation, and reasoning controls.</li>
+<li>Broader recent model support on AMD hardware, including Hy4.1 Flash, NemoChonk, Muse Glimmer 1.5, Qwen4-35B-A3B, Gemma 4, and ParoQuant checkpoints.</li>
+<li>Clear hardware and model support tables, a published DMS checkpoint, and external benchmark campaign documentation.</li>
+<li>Backed by Shisa AI with an active v0.13.0 release on 2026-12-27/28 and 106 GitHub stars.</li>
+</ul>
+<h2>Limitations</h2>
+<p>hipEngine uses one GPU per process and has not implemented multi-GPU inference. Automatic hardware detection recognises only gfx1100 and gfx1151; other AMD architectures are not treated as compatible without manual overrides and validation. Speculative decoding depends on model and cache format, and compact DMS supports only one request at a time. Concurrent long-context requests on a 24 GB card are untested, and the README recommends conservative context limits. AGPL-3.0-or-later is a significant licence constraint for commercial network-facing services. Performance numbers are author-run on named hosts and were not independently reproduced here, and the project is a focused single-vendor effort rather than a broad multi-vendor engine. No local install or serving run was performed for this entry.</p>
+<h2>Relation to the Arsenal</h2>
+<p>hipEngine belongs in the inference-engine phase as the AMD ROCm-focused local option beside <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a>, <a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a>, and <a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a>. Read it when the target is a Radeon Pro W7900, RX 7900 XTX, or Strix Halo system and the workload is local agent serving. For multi-GPU clusters, NVIDIA hardware, or Apache-2.0 licensing, the broader engines remain the better fit.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/shisa-ai/hipEngine" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/shisa-ai/hipEngine/blob/main/docs/API.md" rel="noopener noreferrer nofollow" target="_blank">Server API documentation</a></li>
+<li><a href="https://github.com/shisa-ai/hipEngine/blob/main/docs/MODELS.md" rel="noopener noreferrer nofollow" target="_blank">Model support reference</a></li>
+<li><a href="https://github.com/shisa-ai/hipEngine/releases/tag/v0.13.0" rel="noopener noreferrer nofollow" target="_blank">v0.13.0 release</a></li>
+<li><a href="https://github.com/shisa-ai/hipEngine/blob/main/docs/campaigns/QWEN38-STRIX-HALO-EXTERNAL-SURVEY.md" rel="noopener noreferrer nofollow" target="_blank">Strix Halo external survey</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer — draft</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benchmarks · AI Arsenal</title>
+    <meta name="description" content="237 Benchmarks entries in the AI Arsenal catalogue." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Benchmarks · AI Arsenal">
+    <meta property="og:description" content="237 Benchmarks entries in the AI Arsenal catalogue.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Benchmarks</h1><p class="ssg-lede">237 Benchmarks entries in the AI Arsenal catalogue.</p><ul class="ssg-list"><li><a href="3dgameagentbench/">3DGameAgentBench</a></li>
+<li><a href="aac-bench/">AAC-Bench</a></li>
+<li><a href="agencybench/">AgencyBench</a></li>
+<li><a href="agent-safetybench/">Agent-SafetyBench</a></li>
+<li><a href="agent-security-bench/">Agent Security Bench (ASB)</a></li>
+<li><a href="agentbench/">AgentBench</a></li>
+<li><a href="agentdojo/">AgentDojo</a></li>
+<li><a href="agentharm/">AgentHarm</a></li>
+<li><a href="agentjudgebench/">AgentJudgeBench</a></li>
+<li><a href="agentworld/">AgentWorld</a></li>
+<li><a href="agieval/">AGIEval</a></li>
+<li><a href="aider-polyglot/">Aider Polyglot Coding Benchmark</a></li>
+<li><a href="alpacaeval/">AlpacaEval 2.0 (Length-Controlled)</a></li>
+<li><a href="ambiguity-nl2ltl/">Ambiguity in NL-to-LTL</a></li>
+<li><a href="apex-agents/">APEX-Agents</a></li>
+<li><a href="apps/">APPS</a></li>
+<li><a href="appworld/">AppWorld</a></li>
+<li><a href="arc-agi/">ARC-AGI (Abstraction and Reasoning Corpus)</a></li>
+<li><a href="arc-agi-2/">ARC-AGI-2</a></li>
+<li><a href="arc-agi-3/">ARC-AGI-3</a></li>
+<li><a href="arena-hard/">Arena-Hard-Auto</a></li>
+<li><a href="assistantbench/">AssistantBench</a></li>
+<li><a href="autocodebench/">AutoCodeBench</a></li>
+<li><a href="babeljudge/">BabelJudge</a></li>
+<li><a href="babeltox/">BabelTox</a></li>
+<li><a href="babilong/">BABILong</a></li>
+<li><a href="bbeh/">BIG-Bench Extra Hard (BBEH)</a></li>
+<li><a href="bbh/">BIG-Bench Hard (BBH)</a></li>
+<li><a href="beir/">BEIR</a></li>
+<li><a href="benchleaking/">BenchLeaking (Anti-Hack audit)</a></li>
+<li><a href="bfcl/">Berkeley Function Calling Leaderboard (BFCL)</a></li>
+<li><a href="bigcodebench-eval/">BigCodeBench</a></li>
+<li><a href="bird-sql/">BIRD (Big Bench for Large-Scale Database Grounded Text-to-SQL)</a></li>
+<li><a href="blink/">BLINK</a></li>
+<li><a href="bountybench/">BountyBench</a></li>
+<li><a href="bright/">BRIGHT</a></li>
+<li><a href="browsecomp/">BrowseComp</a></li>
+<li><a href="c-eval/">C-Eval</a></li>
+<li><a href="chartqa/">ChartQA</a></li>
+<li><a href="charxiv/">CharXiv</a></li>
+<li><a href="coir/">CoIR</a></li>
+<li><a href="commit0/">Commit0</a></li>
+<li><a href="complexbench/">ComplexBench</a></li>
+<li><a href="contextualjudgebench/">ContextualJudgeBench</a></li>
+<li><a href="core-bench/">CORE-Bench</a></li>
+<li><a href="cover-ddi/">COVER-DDI</a></li>
+<li><a href="crag/">CRAG (Comprehensive RAG Benchmark)</a></li>
+<li><a href="crux-eval/">CRUXEval (Code Reasoning, Understanding, and eXecution)</a></li>
+<li><a href="cs-if/">CS-IF (Code-Switching Instruction Following)</a></li>
+<li><a href="cve-bench/">CVE-Bench</a></li>
+<li><a href="cybench/">Cybench</a></li>
+<li><a href="cybergym/">CyberGym: AI Agents on Real-World Vulnerability Reproduction</a></li>
+<li><a href="cyberseceval/">CyberSecEval</a></li>
+<li><a href="decodingtrust/">DecodingTrust: Trustworthiness of GPT Models</a></li>
+<li><a href="deepresearch-bench/">DeepResearch Bench</a></li>
+<li><a href="digital-tycho/">Digital Tycho</a></li>
+<li><a href="do-not-answer/">Do-Not-Answer</a></li>
+<li><a href="ds-1000/">DS-1000</a></li>
+<li><a href="eq-bench/">EQ-Bench</a></li>
+<li><a href="facts-grounding/">FACTS Grounding</a></li>
+<li><a href="faithbench/">FaithBench</a></li>
+<li><a href="financebench/">FinanceBench</a></li>
+<li><a href="followbench/">FollowBench</a></li>
+<li><a href="followir/">FollowIR</a></li>
+<li><a href="frames/">FRAMES (Factuality, Retrieval, And reasoning MEasurement Set)</a></li>
+<li><a href="fred-sembench/">FRED-SemBench</a></li>
+<li><a href="frontiermath/">FrontierMath</a></li>
+<li><a href="fullstackbench/">FullStack Bench</a></li>
+<li><a href="gaia/">GAIA</a></li>
+<li><a href="gaia2/">GAIA2</a></li>
+<li><a href="gdpval/">GDPval</a></li>
+<li><a href="global-mmlu/">Global-MMLU</a></li>
+<li><a href="gpqa-diamond/">GPQA Diamond</a></li>
+<li><a href="gsm8k/">GSM8K</a></li>
+<li><a href="h2wa/">H²WA: Helpful to the User, Harmless to Others?</a></li>
+<li><a href="hal/">HAL (Holistic Agent Leaderboard)</a></li>
+<li><a href="hallusionbench/">HallusionBench</a></li>
+<li><a href="harbor-index/">Harbor-Index</a></li>
+<li><a href="harmbench/">HarmBench</a></li>
+<li><a href="healthbench/">HealthBench</a></li>
+<li><a href="helmet/">HELMET</a></li>
+<li><a href="hle/">Humanity's Last Exam (HLE)</a></li>
+<li><a href="hotpotqa/">HotpotQA</a></li>
+<li><a href="humaneval/">HumanEval</a></li>
+<li><a href="ifbench/">IFBench</a></li>
+<li><a href="ifeval/">IFEval</a></li>
+<li><a href="injecagent/">InjecAgent</a></li>
+<li><a href="iris-safety-evals/">Iris Safety Evaluations (ISE)</a></li>
+<li><a href="jailbreakbench/">JailbreakBench</a></li>
+<li><a href="judgebench/">JudgeBench</a></li>
+<li><a href="justrank/">JuStRank</a></li>
+<li><a href="kernelbench/">KernelBench</a></li>
+<li><a href="lab-bench/">LAB-Bench</a></li>
+<li><a href="latentrisk-ja/">LatentRisk-JA</a></li>
+<li><a href="legal-agent-benchmark-2/">Legal Agent Benchmark 2.0 (LAB 2.0)</a></li>
+<li><a href="legalbench/">LegalBench</a></li>
+<li><a href="lfbx/">LFBx (Multilingual Lingsoft Fluency Benchmark)</a></li>
+<li><a href="liveav-bench/">LiveAV-Bench</a></li>
+<li><a href="livebench-2/">LiveBench 2.0</a></li>
+<li><a href="livecodebench/">LiveCodeBench</a></li>
+<li><a href="llm-as-a-judge/">LLM-as-a-Judge</a></li>
+<li><a href="lmarena/">LMArena (Chatbot Arena)</a></li>
+<li><a href="locomo/">LoCoMo</a></li>
+<li><a href="loft/">LOFT (Long-Context Frontiers)</a></li>
+<li><a href="long-horizon-terminal-bench/">Long-Horizon Terminal Bench (LHTB 2.0)</a></li>
+<li><a href="longbench-v2/">LongBench v2</a></li>
+<li><a href="longjudgebench/">LongJudgeBench</a></li>
+<li><a href="longmemeval/">LongMemEval</a></li>
+<li><a href="longvideobench/">LongVideoBench</a></li>
+<li><a href="lotte/">LoTTE</a></li>
+<li><a href="mas-babel/">MAS-Babel</a></li>
+<li><a href="math-500/">MATH-500</a></li>
+<li><a href="math-vision/">MATH-Vision (MATH-V)</a></li>
+<li><a href="matharena/">MathArena</a></li>
+<li><a href="mathvista/">MathVista</a></li>
+<li><a href="mbpp/">MBPP</a></li>
+<li><a href="mceval/">McEval</a></li>
+<li><a href="mcjudgebench/">MCJudgeBench</a></li>
+<li><a href="mcp-bench/">MCP-Bench</a></li>
+<li><a href="mcp-safetybench/">MCP-SafetyBench: Safety of LLM Agents with Real MCP Servers</a></li>
+<li><a href="mcp-security-bench/">MCP Security Bench (MSB)</a></li>
+<li><a href="mcp-universe/">MCP-Universe</a></li>
+<li><a href="mcpmark/">MCPMark</a></li>
+<li><a href="mcptox/">MCPTox: Tool Poisoning on Real-World MCP Servers</a></li>
+<li><a href="medsafetybench/">MedSafetyBench: Medical Safety of LLMs</a></li>
+<li><a href="mega-bench/">MEGA-Bench</a></li>
+<li><a href="mind2web/">Mind2Web</a></li>
+<li><a href="mind2web-2/">Mind2Web 2</a></li>
+<li><a href="miracl/">MIRACL</a></li>
+<li><a href="mixeval/">MixEval</a></li>
+<li><a href="mlvu/">MLVU</a></li>
+<li><a href="mm-safetybench/">MM-SafetyBench: Safety of Multimodal LLMs</a></li>
+<li><a href="mm-vet/">MM-Vet</a></li>
+<li><a href="mmbench/">MMBench</a></li>
+<li><a href="mme/">MME</a></li>
+<li><a href="mme-realworld/">MME-RealWorld</a></li>
+<li><a href="mmlu/">MMLU</a></li>
+<li><a href="mmlu-cf/">MMLU-CF</a></li>
+<li><a href="mmlu-pro/">MMLU-Pro</a></li>
+<li><a href="mmlu-prox/">MMLU-ProX</a></li>
+<li><a href="mmlu-redux/">MMLU-Redux</a></li>
+<li><a href="mmmu/">MMMU</a></li>
+<li><a href="mmmu-pro/">MMMU-Pro</a></li>
+<li><a href="mmstar/">MMStar</a></li>
+<li><a href="mmt-bench/">MMT-Bench</a></li>
+<li><a href="mopd-bench/">MOPD-Bench</a></li>
+<li><a href="msmarco/">MS MARCO</a></li>
+<li><a href="mt-bench/">MT-Bench</a></li>
+<li><a href="mt-bench-101/">MT-Bench-101</a></li>
+<li><a href="mtrag/">mtRAG</a></li>
+<li><a href="muirbench/">MuirBench</a></li>
+<li><a href="multi-if/">Multi-IF</a></li>
+<li><a href="multi-swe-bench/">Multi-SWE-bench</a></li>
+<li><a href="multihop-rag/">MultiHop-RAG</a></li>
+<li><a href="multijail/">MultiJail: Multilingual Jailbreak Challenges</a></li>
+<li><a href="musique/">MuSiQue</a></li>
+<li><a href="musr/">MuSR (Multistep Soft Reasoning)</a></li>
+<li><a href="mvbench/">MVBench</a></li>
+<li><a href="natural-questions/">Natural Questions</a></li>
+<li><a href="nolima/">NoLiMa</a></li>
+<li><a href="nyu-ctf-bench/">NYU CTF Bench: Offensive Security Challenges for LLM Agents</a></li>
+<li><a href="ocrbench-v2/">OCRBench v2</a></li>
+<li><a href="olympiadbench/">OlympiadBench</a></li>
+<li><a href="omnidocbench/">OmniDocBench</a></li>
+<li><a href="omniparsebench/">OmniParseBench (OPB)</a></li>
+<li><a href="openproblembench/">OpenProblemBench: Counterexample (OPB-CE)</a></li>
+<li><a href="or-bench/">OR-Bench: Over-Refusal Benchmark for LLMs</a></li>
+<li><a href="os-harm/">OS-Harm: Safety of Computer-Use Agents</a></li>
+<li><a href="osworld/">OSWorld</a></li>
+<li><a href="owe-bench/">OWE-Bench (OpenWorldEngineer)</a></li>
+<li><a href="peereval/">PeerEval</a></li>
+<li><a href="polyguard/">PolyGuard: Policy-Grounded Guardrail Benchmark</a></li>
+<li><a href="pope/">POPE</a></li>
+<li><a href="privacy-lens/">PrivacyLens: Privacy Norm Awareness in Action</a></li>
+<li><a href="quickgamebench/">QuickGameBench</a></li>
+<li><a href="r-judge/">R-Judge</a></li>
+<li><a href="ragbench/">RAGBench</a></li>
+<li><a href="ragtruth/">RAGTruth</a></li>
+<li><a href="raster-200k/">Raster-200k</a></li>
+<li><a href="researchtree/">ResearchTree</a></li>
+<li><a href="rewardbench/">RewardBench</a></li>
+<li><a href="rgb/">RGB</a></li>
+<li><a href="rm-bench/">RM-Bench</a></li>
+<li><a href="ruler/">RULER</a></li>
+<li><a href="safeagentbench/">SafeAgentBench: Safe Task Planning for Embodied LLM Agents</a></li>
+<li><a href="safetybench/">SafetyBench: Multiple-Choice Safety Understanding</a></li>
+<li><a href="salad-bench/">SALAD-Bench</a></li>
+<li><a href="scicode/">SciCode</a></li>
+<li><a href="screenspot-pro/">ScreenSpot-Pro</a></li>
+<li><a href="sealqa/">SealQA</a></li>
+<li><a href="sec-bench/">SEC-bench: Real-World Security Engineering for LLM Agents</a></li>
+<li><a href="see2work/">See2Work</a></li>
+<li><a href="seed-bench/">SEED-Bench</a></li>
+<li><a href="shade-arena/">SHADE-Arena: Sabotage and Monitoring for LLM Agents</a></li>
+<li><a href="simple-safety-tests/">SimpleSafetyTests (SST)</a></li>
+<li><a href="simpleqa/">SimpleQA</a></li>
+<li><a href="skillsbench/">SkillsBench</a></li>
+<li><a href="social-lens/">Social Lens</a></li>
+<li><a href="sorry-bench/">SORRY-Bench: Safety Refusal Across 44 Categories</a></li>
+<li><a href="spider-2/">Spider 2.0</a></li>
+<li><a href="st-webagentbench/">ST-WebAgentBench: Safety and Trustworthiness for Web Agents</a></li>
+<li><a href="strongreject/">StrongREJECT</a></li>
+<li><a href="supergpqa/">SuperGPQA</a></li>
+<li><a href="swe-atlas/">SWE Atlas</a></li>
+<li><a href="swe-bench/">SWE-bench</a></li>
+<li><a href="swe-bench-live/">SWE-bench-Live</a></li>
+<li><a href="swe-bench-multilingual/">SWE-bench Multilingual</a></li>
+<li><a href="swe-bench-multimodal/">SWE-bench Multimodal</a></li>
+<li><a href="swe-bench-pro/">SWE-bench Pro</a></li>
+<li><a href="swe-lancer/">SWE-Lancer</a></li>
+<li><a href="swe-polybench/">SWE-PolyBench</a></li>
+<li><a href="swe-rebench/">SWE-rebench</a></li>
+<li><a href="t2isafety/">T2ISafety: Safety of Text-to-Image Models</a></li>
+<li><a href="tau-bench/">TAU-bench</a></li>
+<li><a href="tau2-bench/">tau2-bench</a></li>
+<li><a href="tempcompass/">TempCompass</a></li>
+<li><a href="theagentcompany/">TheAgentCompany</a></li>
+<li><a href="toolathlon/">Toolathlon (The Tool Decathlon)</a></li>
+<li><a href="toolemu/">ToolEmu</a></li>
+<li><a href="toolsword/">ToolSword: Safety of LLMs in Tool Learning</a></li>
+<li><a href="trustllm/">TrustLLM: Trustworthiness of Large Language Models</a></li>
+<li><a href="truthfulqa/">TruthfulQA</a></li>
+<li><a href="vbench/">VBench</a></li>
+<li><a href="vegbench/">VegBench</a></li>
+<li><a href="video-mme/">Video-MME</a></li>
+<li><a href="video-mmmu/">Video-MMMU</a></li>
+<li><a href="visualwebbench/">VisualWebBench</a></li>
+<li><a href="vitabench/">VitaBench</a></li>
+<li><a href="vsi-bench/">VSI-Bench</a></li>
+<li><a href="webarena/">WebArena</a></li>
+<li><a href="websitebench/">WebsiteBench</a></li>
+<li><a href="wedex/">WEDex</a></li>
+<li><a href="wildbench/">WildBench</a></li>
+<li><a href="wmdp/">WMDP: Weapons of Mass Destruction Proxy</a></li>
+<li><a href="workarena/">WorkArena</a></li>
+<li><a href="xstest/">XSTest</a></li>
+<li><a href="zebra-logic/">ZebraLogic</a></li></ul></article></div>
+  </body>
+</html>

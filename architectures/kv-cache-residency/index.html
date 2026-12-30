@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KV Cache Residency: GPU HBM vs Remote CPU Pool vs SSD-Backed Sparse Cache · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/kv-cache-residency/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="KV Cache Residency: GPU HBM vs Remote CPU Pool vs SSD-Backed Sparse Cache · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/kv-cache-residency/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="KV Cache Residency: GPU HBM vs Remote CPU Pool vs SSD-Backed Sparse Cache · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"KV Cache Residency: GPU HBM vs Remote CPU Pool vs SSD-Backed Sparse Cache · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/kv-cache-residency/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>KV Cache Residency: GPU HBM vs Remote CPU Pool vs SSD-Backed Sparse Cache</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Long-context agents turn the KV cache from a small optimization into the main memory consumer. Four papers posted on arXiv between 2026-12-23 and 2026-12-24 describe different places to put that cache and different failure modes: GPU HBM runs out faster than memory utilization suggests, a temporary load burst can trigger KV-capacity metastability, remote CPU memory can serve the cache at near-GPU speed, SSD-backed sparse attention can extend history, and a shared cross-layer code can compress a token's cache 64-72x.</p>
+<h2>The Decision</h2>
+<p>Keep the cache in GPU HBM when the active contexts fit with room for a burst. When they do not, choose the next tier by reuse and infrastructure: a remote CPU pool when branch and prefix reuse are high on a fast cluster fabric, an SSD-backed sparse cache when the historical context is long and the serving stack can use a trained index, or a shared compressed cache when the model is frozen and a custom kernel is acceptable. These options trade exactness, latency, and operational complexity differently; do not choose by storage price alone.</p>
+<h2>Decision Framework</h2>
+<p>Start with a capacity check that includes bursts. The KV-capacity paper shows that active KV demand grows superlinearly with request load and that a temporary arrival burst can push a server to its cache limit; prefix eviction then forces later calls to recompute KV and performance collapses. A server with low average GPU memory utilization can still be near its KV limit.</p>
+<p>Next, measure reuse. Rivus reports 66.7-98.5% cache hit rates in its tested settings and 95.4-99.7% of local-GPU performance when the cache resides in remote CPU memory. Those numbers depend on prefix reuse and a data plane that avoids RDMA fragmentation and overlaps transfers with prefill. If your workload creates mostly unique long contexts, remote CPU transfer may not pay off. For long agent histories, compare a sparse SSD path and a compressed cache on the tasks you serve: needle retrieval and tool use can fail before average chat quality moves.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>GPU HBM residency.</strong> The baseline is fastest and simplest, but capacity is tight. The 2KB Token paper calculates that one token of bf16 KV cache costs 147 KB on Qwen3-4B, so a 24 GB GPU runs out at four concurrent 32k sequences; Llama-3.1-8B runs out at two. Keep headroom for a burst, track active KV demand, and alert on eviction or recomputation spikes rather than only on GPU memory utilization.</p>
+<p><strong>Remote CPU memory pool.</strong> Rivus keeps the full KV cache in remote CPU memory and reports 95.4-99.7% of local-GPU performance across 16K-128K prefixes and 2K-8K extensions. Its design eliminates RDMA fragmentation caused by PagedAttention, overlaps layer-wise remote transfers with prefill, and tries not to interfere with GPU forward execution. This tier is attractive when HBM is the limit and the cluster can schedule many concurrent transfers, but it requires a fast fabric and real cache reuse.</p>
+<p><strong>SSD-backed sparse attention.</strong> FlashAdapter-KV addresses long histories beyond HBM by offloading KV cache to NVMe SSD. The paper reports that same-layer sparse selectors expose random-read latency and that a cross-head-collapsed index drops RULER-32K multi-needle retrieval to 46.0% on frozen Qwen3-8B. Its head-preserving INT4 anchor latent keys restore 32K retrieval to 90.0-92.0% and scale physical NVMe decoding to 81.38 tokens per second at 128K and batch 32. This is an approximate path that needs a trained index, custom kernels, and SSD-aware scheduling.</p>
+<p><strong>Shared cross-layer compressed cache.</strong> The 2KB Token compresses all layers' keys and values for a token 64-72x into one shared 2 KB int4 code and attends to it in a fused Triton kernel without unpacking to bf16. On Qwen3-4B and Llama-3.1-8B-Instruct it retains 98.8-99.3% of exact bf16 on eight LongBench tasks, matches bf16 on 32k RULER needle retrieval, and reports 2.67x lower per-layer memory traffic. The catch is that it needs a trained encoder and decoder and a custom kernel; it is not a configuration flag on a standard serving stack.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Using only average GPU memory utilization.</strong> KV demand can approach capacity while average utilization looks safe; watch active KV and eviction.</li>
+<li><strong>Ignoring burst behavior.</strong> A brief arrival burst can trigger a recomputation collapse that persists after the burst ends.</li>
+<li><strong>Offloading without cache reuse.</strong> Remote CPU memory helps when prefixes are reused; measure hit rate first.</li>
+<li><strong>Choosing a same-layer sparse selector for SSD.</strong> FlashAdapter-KV shows why cross-layer lookahead and head-preserving keys matter for NVMe latency and retrieval quality.</li>
+<li><strong>Treating compression as lossless.</strong> Validate long-context retrieval, math, and tool calls on your own model before replacing exact KV.</li>
+<li><strong>Mixing residency changes with precision changes.</strong> Change where the cache lives and how it is quantized in separate experiments.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This page is marked evolving because all four mechanisms are new and tied to specific models, kernels, and hardware. GPU HBM capacity, CXL memory, interconnect speeds, and SSD bandwidth will change the crossover points. The 2KB Token codec requires retraining for a new model; FlashAdapter-KV depends on a frozen dense GQA backbone and sparse attention kernels; Rivus depends on cluster scheduling and RDMA. Re-benchmark the residency tiers whenever the base model, context length, concurrency, or serving engine changes.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="./kv-cache-precision.md" rel="noopener noreferrer nofollow" target="_blank">KV Cache Precision</a> decides how many bits each cache entry uses; this page decides where the cache lives.</li>
+<li><a href="./choose-caching-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Caching Strategy</a> covers prompt and semantic caches; KV residency is the lower-level tensor cache beneath them.</li>
+<li><a href="./choose-serving-stack.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an LLM Serving Stack</a> determines whether remote CPU, SSD, or compressed cache paths are supported.</li>
+<li><a href="./choose-quantization-strategy.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Quantization Strategy</a> covers weight and activation precision, which changes the memory budget available to KV cache.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40458" rel="noopener noreferrer nofollow" target="_blank">Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed</a> — arXiv:2612.40458, posted 2026-12-24; remote CPU cache data plane and results.</li>
+<li><a href="https://arxiv.org/abs/2612.39343" rel="noopener noreferrer nofollow" target="_blank">FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving</a> — arXiv:2612.39343, posted 2026-12-23; head-preserving SSD sparse cache.</li>
+<li><a href="https://arxiv.org/abs/2612.40502" rel="noopener noreferrer nofollow" target="_blank">The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache</a> — arXiv:2612.40502, posted 2026-12-24; compressed shared cache and LongBench/RULER results.</li>
+<li><a href="https://arxiv.org/abs/2612.38927" rel="noopener noreferrer nofollow" target="_blank">Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving</a> — arXiv:2612.38927, posted 2026-12-23; superlinear KV demand and burst collapse.</li>
+<li><a href="./kv-cache-precision.md" rel="noopener noreferrer nofollow" target="_blank">KV Cache Precision</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

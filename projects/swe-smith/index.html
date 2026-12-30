@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SWE-smith · AI Arsenal</title>
+    <meta name="description" content="Toolkit and 52k-instance dataset for generating synthetic SWE-agent training tasks from GitHub repositories" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/swe-smith/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SWE-smith · AI Arsenal">
+    <meta property="og:description" content="Toolkit and 52k-instance dataset for generating synthetic SWE-agent training tasks from GitHub repositories">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/swe-smith/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SWE-smith · AI Arsenal">
+    <meta name="twitter:description" content="Toolkit and 52k-instance dataset for generating synthetic SWE-agent training tasks from GitHub repositories">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SWE-smith · AI Arsenal","description":"Toolkit and 52k-instance dataset for generating synthetic SWE-agent training tasks from GitHub repositories","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/swe-smith/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SWE-smith</h1><p class="ssg-lede">Toolkit and 52k-instance dataset for generating synthetic SWE-agent training tasks from GitHub repositories</p><div class="ssg-body"><h2>Overview</h2>
+<p>SWE-smith is a toolkit and dataset for training software-engineering agents. It can turn a GitHub repository into a SWE-gym, synthesise task instances that break at least one unit test, generate issue text, and package containerised environments. The repository also releases a 52,000-instance SWE-smith dataset, 26,000 agent trajectories, and more than 250 Docker environments, with a companion SWE-agent-LM-32B model trained on a subset. The README notes it was developed and tested on Ubuntu 22.04 and does not plan Windows or macOS support.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Evaluation benchmarks are fixed and scarce; training loops need fresh tasks. SWE-smith addresses that gap by generating executable tasks and environments from repositories, so teams can fine-tune or run RL on their own codebases rather than only on public benchmark tasks. It is included in the benchmark-and-eval phase because it supplies environments, graders, datasets, and trajectories, but its main use is training or data generation. That distinction matters for honest reporting: synthetic SWE-smith tasks are useful training data and diagnostic tasks, not a replacement for SWE-bench Verified as a held-out score.</p>
+<h2>Architecture</h2>
+<p>The pipeline starts with a repository profile and builds a Docker execution environment. For each task, SWE-smith mutates source code to break one or more unit tests, stores the resulting task instance with its environment, and generates natural-language issue text for the change. The resulting tasks can target file localisation, program repair, or SWE-bench-style resolution. The package exposes a registry and dataset loaders: <code>load_dataset("SWE-bench/SWE-smith", split="train")</code> returns task rows, and the registry maps an instance to its repository profile and container. The README reports downstream use for fine-tuning Qwen 2.5 Coder into SWE-agent-LM-32B and for GRPO-style reinforcement learning with SkyRL. Dataset and environment generation are Docker-dependent and centralised on Linux workflows.</p>
+<h2>Ecosystem Position</h2>
+<p>SWE-smith overlaps with <a href="./swe-bench-swe-bench.md" rel="noopener noreferrer nofollow" target="_blank">SWE-bench</a> and <a href="./swe-bench-pro-os.md" rel="noopener noreferrer nofollow" target="_blank">SWE-Bench Pro</a> because all three deal with software-engineering tasks and test-based grading. Its role is different: SWE-bench benchmarks agents, while SWE-smith generates training data and environments. It complements <a href="../agent-systems/swe-agent-swe-agent.md" rel="noopener noreferrer nofollow" target="_blank">SWE-agent</a>, which consumes its tasks and trajectories, and it compares with <a href="./harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a> as an environment runner, though Harbor orchestrates evaluation while SWE-smith focuses on synthetic instance creation. It is not a leaderboard or a held-out evaluation suite.</p>
+<h2>Getting Started</h2>
+<p>The README shows how to load the released dataset. To build your own environments and task instances, follow the installation and environment-construction guides at swesmith.com and run Docker on Linux:</p>
+<pre><code class="language-python">from datasets import load_dataset
+ds = load_dataset("SWE-bench/SWE-smith", split="train")
+</code></pre>
+<p>For a new repository, the workflow is: create an execution environment, synthesise task instances, keep tasks that break at least one unit test, and generate issue text.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Training a SWE-agent</strong>: fine-tune a coding model on SWE-smith instances and trajectories for repository-level repair and localisation.</li>
+<li><strong>Reinforcement learning</strong>: generate tasks for your own repositories and use test outcomes as a reward signal.</li>
+<li><strong>Private repository adaptation</strong>: build environments for internal code so an agent can practise tasks that are not represented in public benchmarks.</li>
+<li><strong>Benchmark debugging</strong>: study synthetic task instances and environment setup as a way to understand test-based agent failure modes.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Generates executable training tasks and environments from arbitrary repositories, rather than relying only on a static public dataset.</li>
+<li>Releases a 52k-task dataset, 26k trajectories, 250+ Docker environments, and a trained SWE-agent-LM-32B model.</li>
+<li>Uses test-breaking mutations as an objective task-validity check.</li>
+<li>MIT-licensed, backed by the SWE-bench organisation, and accepted at NeurIPS 2025 Datasets and Benchmarks as a spotlight (per README).</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Synthetic tasks come from programmatic mutations and generated issue text; they can differ from real user issues in ambiguity, scope, and distribution.</li>
+<li>Docker is required, and the project explicitly does not plan support for Windows or macOS, which restricts contributor and deployment environments.</li>
+<li>Turning a repository into environments and instances is a multi-step pipeline with per-repo debugging; it is not a one-command benchmark.</li>
+<li>The 40.2% pass@1 result for SWE-agent-LM-32B on SWE-bench Verified is project-reported, and overlap between training data and evaluation repositories must be checked.</li>
+<li>Repositories used to build environments carry their own licenses and may impose redistribution or usage constraints on generated datasets.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>SWE-smith is the data-generation complement to <a href="./swe-bench-swe-bench.md" rel="noopener noreferrer nofollow" target="_blank">SWE-bench</a> and <a href="./swe-bench-pro-os.md" rel="noopener noreferrer nofollow" target="_blank">SWE-Bench Pro</a>, and a task source for <a href="../agent-systems/swe-agent-swe-agent.md" rel="noopener noreferrer nofollow" target="_blank">SWE-agent</a>. Run held-out agent evaluations with <a href="./harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a> or SWE-bench itself; use SWE-smith to create fresh training or diagnostic tasks.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/SWE-bench/SWE-smith" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://swesmith.com/" rel="noopener noreferrer nofollow" target="_blank">SWE-smith documentation</a></li>
+<li><a href="https://arxiv.org/abs/2504.21798" rel="noopener noreferrer nofollow" target="_blank">SWE-smith paper</a></li>
+<li><a href="https://huggingface.co/datasets/SWE-bench/SWE-smith" rel="noopener noreferrer nofollow" target="_blank">SWE-smith dataset</a></li>
+<li><a href="https://huggingface.co/SWE-bench/SWE-agent-LM-32B" rel="noopener noreferrer nofollow" target="_blank">SWE-agent-LM-32B</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed; source documents fetched 2026-12-26.</em></p>
+</div></article></div>
+  </body>
+</html>

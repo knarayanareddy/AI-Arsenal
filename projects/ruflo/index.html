@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruflo · AI Arsenal</title>
+    <meta name="description" content="Open-source agent meta-harness that adds swarm coordination, memory, hooks and MCP tools to Claude Code and Codex" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/ruflo/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Ruflo · AI Arsenal">
+    <meta property="og:description" content="Open-source agent meta-harness that adds swarm coordination, memory, hooks and MCP tools to Claude Code and Codex">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/ruflo/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Ruflo · AI Arsenal">
+    <meta name="twitter:description" content="Open-source agent meta-harness that adds swarm coordination, memory, hooks and MCP tools to Claude Code and Codex">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Ruflo · AI Arsenal","description":"Open-source agent meta-harness that adds swarm coordination, memory, hooks and MCP tools to Claude Code and Codex","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/ruflo/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Ruflo</h1><p class="ssg-lede">Open-source agent meta-harness that adds swarm coordination, memory, hooks and MCP tools to Claude Code and Codex</p><div class="ssg-body"><h2>Overview</h2>
+<p>Ruflo describes itself as an agent meta-harness for Claude Code and Codex. It does not replace the underlying coding agent; it adds a layer of agent definitions, slash commands, skills, hooks, memory, an MCP server and a swarm coordination model. It is installed into a project with <code>npx ruflo@latest init</code> or used as a set of Claude Code plugins with fewer workspace changes.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Large coding-agent harnesses are becoming platforms with their own extension models. Ruflo is an instructive case of a meta-harness that sits above several of them and ships two very different installation footprints. It also shows the tradeoff between plugin convenience and full workspace integration: the plugin route adds no project files, while the CLI route installs hooks, memory and a daemon to get the complete loop.</p>
+<h2>Architecture</h2>
+<p>The README distinguishes two install paths. The Claude Code plugin route installs core tools, a visual console and runtime modifications through slash commands and skills, without adding files to the project; it requires Claude Code 2.1.287 or later and describes production use as a reason to choose the CLI instead. The CLI route runs <code>npx ruflo@latest init</code> in the project folder, which adds agents, hooks, memory and an MCP server under <code>.claude/</code>, <code>.claude-flow/</code>, <code>CLAUDE.md</code> and related settings. The README lists 98 agents, 60-plus commands, 30 skills, an MCP server, hooks and a daemon for the full install.</p>
+<p>Codex and other MCP clients connect to the MCP server with <code>npx -y ruflo@latest mcp start</code>. Swarm runs and task state can be inspected through Mission Control, and the repository includes memory and knowledge modules alongside orchestration. The implementation is primarily TypeScript with a Rust component, so the installed surface is broader than a single prompt template or plugin.</p>
+<h2>Ecosystem Position</h2>
+<p>Ruflo competes with Omnigent and Agent Orchestrator as a coordination layer over coding agents, and overlaps with Claude Code plugins and MCP toolkits. Compared with Omnigent, Ruflo is more tightly coupled to Claude Code conventions and a swarm metaphor, with a large installed footprint. Compared with a plain MCP server, it adds hooks, daemon behavior and project files. It is not a model, an inference gateway or a hosted control plane, and its value depends heavily on whether the team wants a full meta-harness or a thin set of slash commands.</p>
+<h2>Getting Started</h2>
+<p>Start with the full CLI in a disposable checkout. Run the initializer, open Claude Code in the directory, and ask it to use a Ruflo swarm for a bounded task such as reviewing a module and adding tests. Check the git diff and the tool output before installing into a repository with production credentials. If you only want slash commands, install <code>ruflo-core</code>, <code>ruflo-console</code> and <code>ruflo-mods</code> through the Claude Code plugin marketplace instead; that route leaves the project tree untouched.</p>
+<pre><code class="language-bash">npx ruflo@latest init
+# Codex or another MCP client, without project init:
+npx -y ruflo@latest mcp start
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Coding-agent swarm</strong>: split a review, test-writing or investigation task across multiple agent definitions and inspect the result in Mission Control.</li>
+<li><strong>Plugin-only evaluation</strong>: test Ruflo commands inside Claude Code without writing <code>.claude/</code> files into a repository.</li>
+<li><strong>MCP-connected client</strong>: expose the Ruflo MCP server to Codex or another MCP-compatible client and keep using that client's own interface.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Supports both a no-workspace plugin route and a fuller CLI install, so teams can choose their exposure level.</li>
+<li>Adds agent definitions, hooks, skills and memory to existing coding agents instead of requiring a new model runtime.</li>
+<li>MCP server works with clients beyond Claude Code.</li>
+<li>Mission Control and the swarm model give operators a named place to inspect multi-agent work.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The CLI modifies project files, hooks and settings and starts a daemon; review the changed files and permissions before running it on a sensitive repository.</li>
+<li>Plugin modifications run with the account's permissions, as the README warns, so third-party plugin review matters.</li>
+<li>The full install is large and fast-moving; API or file layout changes can break automation that pins an older version.</li>
+<li>Claims of swarm productivity are not independently benchmarked in the repository, and additional agents multiply token cost and coordination failures.</li>
+<li>The project is community-driven and the star count is far above what independent production evidence would normally imply; treat adoption as a signal to review, not a guarantee.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Ruflo sits in agent-systems beside Omnigent, Agent Orchestrator, Claude Code and OpenCode. Use it when you want a meta-harness around a coding agent; use a plain model gateway or inference engine when the problem is serving, and use a sandbox or security scanner when the problem is isolating the shell access those agents receive. Its repository layout also makes it a useful example when comparing plugin-only and project-injected agent architectures.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/ruvnet/ruflo" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/ruvnet/ruflo/blob/main/docs/ruflo-explained.md" rel="noopener noreferrer nofollow" target="_blank">First-task guide</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

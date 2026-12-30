@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory · AI Arsenal</title>
+    <meta name="description" content="Lambda Meta Genesis stores executable skills in hierarchical scopes and separates immediate applicability from long-term retention; it reports 88.5% on 757 LoCoMo questions and 91.2% on all 500 LongMe" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/yao-2026-lambda-meta-genesis/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory · AI Arsenal">
+    <meta property="og:description" content="Lambda Meta Genesis stores executable skills in hierarchical scopes and separates immediate applicability from long-term retention; it reports 88.5% on 757 LoCoMo questions and 91.2% on all 500 LongMe">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/yao-2026-lambda-meta-genesis/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory · AI Arsenal">
+    <meta name="twitter:description" content="Lambda Meta Genesis stores executable skills in hierarchical scopes and separates immediate applicability from long-term retention; it reports 88.5% on 757 LoCoMo questions and 91.2% on all 500 LongMe">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory · AI Arsenal","description":"Lambda Meta Genesis stores executable skills in hierarchical scopes and separates immediate applicability from long-term retention; it reports 88.5% on 757 LoCoMo questions and 91.2% on all 500 LongMe","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/yao-2026-lambda-meta-genesis/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory</h1><p class="ssg-lede">Lambda Meta Genesis stores executable skills in hierarchical scopes and separates immediate applicability from long-term retention; it reports 88.5% on 757 LoCoMo questions and 91.2% on all 500 LongMe</p><div class="ssg-body"><h2>Overview</h2>
+<p>Lambda Meta Genesis (LMG) is a self-programming agent framework for long-horizon tasks. The authors argue that text-based memory forces an agent to reconstruct executable procedures, while skill libraries can retain procedures whose required context is missing in a new session. LMG introduces Memory Continuation (MC), which organizes experience in hierarchical scopes and separates two decisions: whether a procedure is immediately applicable, and whether it should be kept or promoted across sessions. The paper evaluates historical information retrieval and use on two long-term memory benchmarks.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It distinguishes applicability from retention: a skill may work in the current context without being safe to promote to every future session.</li>
+<li>It treats experience as executable procedures stored in scoped memory rather than as plain text or as model weights, which is a useful middle path for agents that cannot be fine-tuned continuously.</li>
+<li>It reports results on two widely used conversational-memory benchmarks, making the memory behavior comparable with other agent-memory work in this catalog.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The core contribution is Memory Continuation, a layered memory organization for executable experience. MC places skills and workflows in hierarchical scopes and evaluates immediate applicability separately from long-term retention and cross-session promotion. This avoids two failure modes the authors identify: retaining procedures that depend on context no longer present, and keeping only textual memories that leave the agent to rebuild executable steps. LMG operates without updating model parameters. The paper reports accuracy on historical-information retrieval and utilization, with a stated focus on long-horizon tasks where accumulated experience should improve later sessions.</p>
+<h2>Key Results</h2>
+<p>With Memory Continuation, the agent achieves 88.5% accuracy on 757 questions drawn from four LoCoMo conversations and 91.2% on all 500 LongMemEval-S questions. Those are the two accuracy figures reported in the abstract; the abstract does not list the baselines, the base model, retrieval budgets, or how many questions are answerable versus unanswerable. The paper positions these as evidence for historical information retrieval and utilization, not as a broad agent-task benchmark. No code repository is linked on the arXiv abs page.</p>
+<h2>Methodology</h2>
+<p>LMG organizes experience within hierarchical scopes. Its Memory Continuation module separates the assessment of immediate applicability from decisions about long-term retention and cross-session promotion, allowing an agent to reuse executable skills and workflows without updating model parameters. Evaluation measures historical information retrieval and utilization on two long-term memory benchmarks: LoCoMo and LongMemEval-S. The abstract does not describe the scope hierarchy, how executable skills are represented or validated, or the promotion policy beyond the high-level separation. Those details are needed to reproduce the reported accuracy.</p>
+<h2>Practical Applicability</h2>
+<p>For long-running assistants that accumulate procedures, LMG suggests splitting memory into two questions: can this procedure be applied in the current session, and should it be promoted to longer-term reuse? That separation is useful even if you do not adopt the full framework, because it prevents a one-off workaround from becoming a permanent skill. Store procedures with explicit scope and preconditions, log when they are promoted or rejected, and test with held-out conversations. The benchmark numbers are memory-retrieval accuracy, so do not read them as proof that the agent will execute those procedures correctly in new tasks.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The evaluation covers two memory benchmarks, LoCoMo and LongMemEval-S, and reports accuracy without baseline scores or confidence intervals in the abstract, so the size of the improvement over alternative memory designs is unclear. The abstract does not name the base LLM or evaluate end-to-end task execution after retrieving a stored skill; it measures historical information retrieval and utilization. Executable procedural memory raises security and correctness questions that the abstract does not address: how self-written skills are validated, how stale or malicious procedures are revoked, and whether a skill promoted from one user context can leak into another. Hierarchical scopes may reduce that risk, but the promotion policy is not detailed here. No code URL is linked, and no independent reproduction was identified as of 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No LMG source code or LoCoMo/LongMemEval evaluation scripts appear on the paper page. As of 2026-12-28, no independent reproduction of its memory accuracy scores was identified.</p>
+<h2>Relation to the Arsenal</h2>
+<p>LMG belongs with memory and planning papers in agents-and-reasoning, beside SkillWeave and Remnant. SkillWeave learns facts, skills, and applicability from conversational feedback; LMG emphasizes hierarchical scopes and promotion decisions for executable skills; Remnant studies what remains after a memory item is deleted. Together they cover learning, retaining, and deleting agent experience.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.40671" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.40671" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-28</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

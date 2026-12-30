@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adaptive Latent Agentic Reasoning · AI Arsenal</title>
+    <meta name="description" content="ALAR uses compact latent reasoning on routine agent turns and escalates to explicit chain-of-thought only when needed, cutting generated tokens by up to 43.6% on search and 84.6% on tool use while pre" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/jung-2026-alar-latent-agentic-reasoning/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Adaptive Latent Agentic Reasoning · AI Arsenal">
+    <meta property="og:description" content="ALAR uses compact latent reasoning on routine agent turns and escalates to explicit chain-of-thought only when needed, cutting generated tokens by up to 43.6% on search and 84.6% on tool use while pre">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/jung-2026-alar-latent-agentic-reasoning/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Adaptive Latent Agentic Reasoning · AI Arsenal">
+    <meta name="twitter:description" content="ALAR uses compact latent reasoning on routine agent turns and escalates to explicit chain-of-thought only when needed, cutting generated tokens by up to 43.6% on search and 84.6% on tool use while pre">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Adaptive Latent Agentic Reasoning · AI Arsenal","description":"ALAR uses compact latent reasoning on routine agent turns and escalates to explicit chain-of-thought only when needed, cutting generated tokens by up to 43.6% on search and 84.6% on tool use while pre","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/jung-2026-alar-latent-agentic-reasoning/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Adaptive Latent Agentic Reasoning</h1><p class="ssg-lede">ALAR uses compact latent reasoning on routine agent turns and escalates to explicit chain-of-thought only when needed, cutting generated tokens by up to 43.6% on search and 84.6% on tool use while pre</p><div class="ssg-body"><h2>Overview</h2>
+<p>ALAR targets the mismatch between how thinking models are trained and how agents use them. Agents often emit verbose textual chain-of-thought before every action and spend reasoning effort nearly uniformly across turns, even when a turn is routine. The paper proposes two modes inside one agent: compact latent reasoning for simple turns and explicit chain-of-thought when deeper deliberation is required. It reports token savings on agentic search and tool-use benchmarks while keeping accuracy comparable or better.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It separates the form of reasoning from the amount of reasoning: routine steps use latent computation rather than trying to shorten textual CoT.</li>
+<li>Agent actions provide supervision anchors for learning latent reasoning, which is a concrete training alternative to hand-written reasoning traces.</li>
+<li>The reported token reductions are large on tool use (up to 84.6%) and search (up to 43.6%), making it relevant to teams paying per generated token in multi-turn agent loops.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>ALAR's contribution is a dual-mode decoder policy for agents, not just a compression step applied to existing traces. The model learns a latent reasoning mode in which internal computation is not emitted as text, using the agent's chosen actions as anchors for what that latent state should support. It then learns a selection policy that keeps latent mode when it is sufficient for task success and switches to explicit chain-of-thought on harder decisions. The engineering effect is that explicit reasoning becomes a reserved resource for turns where deliberation changes the action, while the rest of the trajectory avoids textual reasoning tokens.</p>
+<h2>Key Results</h2>
+<ul>
+<li>On agentic search and tool-use benchmarks, the 2026 ALAR framework maintained comparable or better task accuracy while reducing generated tokens by up to 43.6% on search and up to 84.6% on tool use, according to the abstract.</li>
+<li>The paper frames the baseline as agents that generate verbose textual reasoning at every decision step and allocate effort nearly uniformly across turns.</li>
+<li>The abstract does not name the specific benchmarks or base models, and it reports upper-bound token reductions rather than mean per-task savings or a cost table.</li>
+</ul>
+<h2>Methodology</h2>
+<p>ALAR trains two behaviors. First, it learns compact latent reasoning by using the agent's actions as supervision anchors, so the hidden computation is optimized to support the observed next action without requiring a textual rationale. Second, it optimizes the routing decision between latent reasoning and explicit chain-of-thought, rewarding latent mode when the task still succeeds and reserving explicit CoT for turns where the latent path is insufficient. During inference, the agent executes its normal tool-call loop; the difference is that easy turns update an internal latent state instead of emitting a long rationale, while hard turns produce visible chain-of-thought that can be inspected or retained in context. The approach depends on training data with successful trajectories and on a model architecture that supports a latent reasoning mode.</p>
+<h2>Practical Applicability</h2>
+<p>If you serve agents with thinking models and want lower reasoning-token cost without setting one low-effort preset for the whole run, this paper suggests training a per-turn choice between latent computation and explicit chain-of-thought, using actions as weak supervision for the latent mode. Prototype the mode selection on traces where you can label which turns required deliberate search or planning. Keep explicit reasoning enabled for turns that change plan or handle conflicting tool output, and measure end-to-end success rather than token reduction alone.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract does not provide the benchmark names, model sizes, baseline definitions, or absolute accuracy numbers, so it is not possible to tell from the record whether the savings hold on tasks with long tool outputs or strict output formats. Learning latent reasoning with action anchors can hide errors: if an action is wrong but confident, the latent state receives no textual trace that a reviewer can inspect, which complicates debugging and auditing. The method requires training, not prompt-level configuration, so teams using closed-weight APIs cannot apply it directly without provider support. No independent reproduction or code repository was identified as of 2026-12-26; the reported token reductions are single-paper results.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction or third-party evaluation was identified as of 2026-12-26. Other 2026 adaptive-reasoning work, including Ares and RACE, reduces reasoning cost with routing or supervision signals rather than latent modes. The abstracts do not share a benchmark matrix, so this entry does not claim superiority over those methods.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry sits in <code>agents-and-reasoning</code> with <code>yang-2026-ares-adaptive-reasoning</code> and <code>cheng-2026-race-adaptive-reasoning</code> as adaptive-cost methods, and with <code>mouseli-2026-computation-not-memory</code> on the function of per-step reasoning. It relates to the catalog's tool-use and agent-serving tools, but no official implementation was verified for <code>implemented_in</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2606.02871" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2606.02871" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-26</li>
+<li><a href="https://openalex.org/W7163383542" rel="noopener noreferrer nofollow" target="_blank">OpenAlex record</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OCRd · AI Arsenal</title>
+    <meta name="description" content="Self-hosted MIT document parsing service for French and Arabic PDFs, scans, and Word files, with a REST API, web UI, and MCP" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/ocrd/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OCRd · AI Arsenal">
+    <meta property="og:description" content="Self-hosted MIT document parsing service for French and Arabic PDFs, scans, and Word files, with a REST API, web UI, and MCP">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/ocrd/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OCRd · AI Arsenal">
+    <meta name="twitter:description" content="Self-hosted MIT document parsing service for French and Arabic PDFs, scans, and Word files, with a REST API, web UI, and MCP">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OCRd · AI Arsenal","description":"Self-hosted MIT document parsing service for French and Arabic PDFs, scans, and Word files, with a REST API, web UI, and MCP","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/ocrd/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OCRd</h1><p class="ssg-lede">Self-hosted MIT document parsing service for French and Arabic PDFs, scans, and Word files, with a REST API, web UI, and MCP</p><div class="ssg-body"><h2>Overview</h2>
+<p>OCRd is a self-hosted document parsing service focused on French and Arabic. It turns PDFs, TIFF and raster scans, JPEG, PNG, DOC, and DOCX files into canonical JSON, UTF-8 text, Markdown, searchable PDF, or reflowed PDF. The repository includes a local parsing CLI and Python library, an HTTP API with workers and API keys, a web UI, an MCP server, and observability assets. It was created on 2026-12-26 and is MIT-licensed.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>French and Arabic document workflows often combine scanned administrative papers, mixed-script text, and strict data-residency requirements. OCRd targets exactly that shape: the README documents Arabic text as logical Unicode without presentation-form conversion, and the service ships API-key scopes, quotas, retention rules, and a sandboxed LibreOffice conversion path. It fills a gap beside general OCR tools such as Docling, MinerU, and olmOCR for teams that want a complete self-hosted service rather than a model checkpoint.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Local parsing of PDF, TIFF, JPEG, PNG, DOC, and DOCX into canonical JSON, TXT, Markdown, searchable PDF, and reflowed PDF.</li>
+<li>A versioned HTTP API under <code>/v1</code> with API keys, scopes, rate limits, upload and page limits, concurrency controls, and storage quotas.</li>
+<li>A web UI for uploading documents, following jobs, previewing text and Markdown, and managing keys.</li>
+<li>An MCP server that reaches only the API, intended for agent access to the parsing service.</li>
+<li>Job reuse for identical inputs and options, webhooks, presigned URLs, S3 or local storage, and a maximum seven-day retention window.</li>
+<li>Prometheus, OpenTelemetry, logs, alerts, and Grafana dashboards in the <code>observability/</code> folder.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The deployment separates the API from CPU and GPU workers. The API stores job records in a database, uses Redis or Valkey as a queue for workers, and keeps files in local storage or S3. Workers parse uploads, and finished results contain a canonical document model with blocks in reading order. For born-digital PDFs, PDFium extracts native text and skips OCR on pages that have enough usable text; pages without usable text, or pages with large image coverage, go through the configured OCR engine. The primary adapter runs PaddleOCR-VL-1.8 on a warm vLLM server, with PP-DocLayoutV4 for layout and reading order and PP-OCRv6 for overlay lines. The default engine in CI is a deterministic fixture, so a real deployment needs the GPU stack. DOC and DOCX are converted with LibreOffice inside a bubblewrap sandbox or an externally isolated container.</p>
+<h2>Getting Started</h2>
+<p>The repository's deployment guide covers Docker Compose, the API, workers, and the PaddleOCR-VL vLLM server. The local parsing library and CLI have fewer dependencies than the service extras.</p>
+<pre><code class="language-bash">git clone https://github.com/mortada7-11/OCRd.git
+cd OCRd
+# Follow docs/deployment.md for Compose, API/worker images, and the GPU vLLM server.
+ocrd-v2 mcp --host 0.0.0.0   # inside the MCP container or after installing the package
+</code></pre>
+<p>The README documents the local parsing, HTTP API, web UI, MCP, and release-check commands in separate sections. The primary OCR adapter targets Linux, Python 3.12, and an NVIDIA GPU; the rest of the service can run on CPU.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>French or Arabic document archive</strong>: OCR scans into searchable PDFs and Markdown while keeping files inside an institutional network.</li>
+<li><strong>RAG ingestion with retention rules</strong>: submit PDFs or Word files through the API, collect JSON or Markdown, and let results expire after the seven-day maximum.</li>
+<li><strong>Agent document reading</strong>: connect an MCP client to the local API so an agent can parse a private document without direct file-system access.</li>
+<li><strong>Searchable PDF production</strong>: generate PDF/A-2b searchable outputs with an invisible text layer for archival systems.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The README is unusually specific for a new repository: it documents Arabic Unicode handling, blank-page warnings, encrypted-file errors, LibreOffice macro isolation, exit codes, quota defaults, and the two-column reading-order limitation in its architecture decision record. The service includes the operational pieces teams usually add later, such as API keys, job reuse, webhooks, retention, and telemetry. Output is deterministic with a fixed document ID and reproducible PDF assets, which helps in regression testing.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>OCRd was created on 2026-12-26, has one commit, one star, and no releases on 2026-12-28; it has not been validated outside its author's environment. The primary OCR engine needs an NVIDIA GPU and a vLLM 0.19.0 server, while the default fixture engine cannot read real documents. Stored documents expire after at most seven days, which may not fit audit or archive workflows. The README notes a known two-column reading-order limitation for the primary engine. The service does not detect headings, tables, or formulas from native PDF text and does not detect languages automatically on that path. No independent benchmark or deployment report was found.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Deploy the API and workers on a private network, put the web UI behind your own SSO proxy, and issue scoped API keys per client.</li>
+<li>Use presigned URLs or webhooks to push outputs to your own document store before the retention window closes.</li>
+<li>Call the REST API from ingestion jobs and connect the MCP server only to the API, not to the database, queue, or storage.</li>
+<li>Run <code>deploy/smoke.sh</code> and <code>ocrd-eval release</code> on a GPU machine before upgrading; the README says the eval checks quality against a golden corpus and a baseline.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/mortada7-11/OCRd" rel="noopener noreferrer nofollow" target="_blank">OCRd GitHub repository</a></li>
+<li><a href="https://github.com/mortada7-11/OCRd/blob/main/docs/deployment.md" rel="noopener noreferrer nofollow" target="_blank">OCRd deployment guide</a></li>
+<li><a href="https://github.com/mortada7-11/OCRd#readme" rel="noopener noreferrer nofollow" target="_blank">OCRd local parsing and service documentation</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>OCRd was created on 2026-12-26 and had 1 star on 2026-12-28. No Hacker News launch, release tag, independent benchmark, or third-party review was found. The entry is based on the repository documentation and metadata fetched on 2026-12-28.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

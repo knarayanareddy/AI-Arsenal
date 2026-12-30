@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling · AI Arsenal</title>
+    <meta name="description" content="Compiling documents into cross-referenced LLM-wikis did not consistently improve claim recall over raw-document RAG; wikis halved query tokens, but one-time compilation cost grew superlinearly with co" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/switzer-2026-llm-wiki-vs-raw-documents/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling · AI Arsenal">
+    <meta property="og:description" content="Compiling documents into cross-referenced LLM-wikis did not consistently improve claim recall over raw-document RAG; wikis halved query tokens, but one-time compilation cost grew superlinearly with co">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/switzer-2026-llm-wiki-vs-raw-documents/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling · AI Arsenal">
+    <meta name="twitter:description" content="Compiling documents into cross-referenced LLM-wikis did not consistently improve claim recall over raw-document RAG; wikis halved query tokens, but one-time compilation cost grew superlinearly with co">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling · AI Arsenal","description":"Compiling documents into cross-referenced LLM-wikis did not consistently improve claim recall over raw-document RAG; wikis halved query tokens, but one-time compilation cost grew superlinearly with co","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/switzer-2026-llm-wiki-vs-raw-documents/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling</h1><p class="ssg-lede">Compiling documents into cross-referenced LLM-wikis did not consistently improve claim recall over raw-document RAG; wikis halved query tokens, but one-time compilation cost grew superlinearly with co</p><div class="ssg-body"><h2>Overview</h2>
+<p>An LLM-wiki is a set of cross-referenced topic pages that an agent compiles from source documents. This paper tests whether retrieving from such a wiki improves answer quality and lowers query cost compared with retrieving from the raw sources. It builds wikis from 150 to 600 EnterpriseRAG-Bench documents with two compiler models and uses a file-browsing agent to answer single-hop and multi-hop questions. The authors also attribute each missing reference fact to its first failing stage among sources, compilation, retrieval and answer generation.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It tests a popular idea, pre-compiling documents into an agent-readable wiki, against raw-document retrieval rather than only against a weak baseline.</li>
+<li>The cost accounting separates query-time token savings from one-time compilation cost, which is the trade-off teams need to price.</li>
+<li>The per-stage failure attribution method is reusable for other multi-stage agent pipelines that pass intermediate artifacts downstream.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes an empirical comparison and an attribution method. Wiki pages are compiled from 150, 300 and 600 documents using Claude Sonnet 4.6 and Qwen3-32B, then a file-browsing agent answers 100 single-hop questions from each wiki and from the raw sources. Answer quality is measured as claim recall, the fraction of reference facts present in the answer. Each missing fact is assigned to its first failing stage among sources, compilation, retrieval and answer generation. The same attribution approach is presented as applicable to ordered pipelines in which one agent treats another agent's output as ground truth.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Across corpus sizes, claim recall showed no systematic wiki advantage: only two of eight comparisons were significant, and they pointed in opposite directions (2026).</li>
+<li>Claude Sonnet 4.6 had higher recall on raw sources at 600 documents, while Qwen3-32B had higher recall on the wiki at 150 documents; on multi-hop questions, recall did not differ significantly (2026).</li>
+<li>Wiki retrieval used about half the query tokens of raw retrieval, but the one-time compilation cost grew superlinearly with corpus size, and Qwen3-32B compilation loss increased once inputs exceeded the 16K-token input budget (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>For each compiler model and corpus size, the pipeline compiles source documents into a wiki of cross-referenced topic pages. A file-browsing agent then answers 100 single-hop questions from either the wiki or the raw files. Claim recall compares the presence of reference facts in answers, and the failure-attribution procedure follows each missing fact from source selection through compilation, retrieval and final generation to find the first stage that lost it. The study also runs multi-hop questions and records query-time token use and compilation cost as corpus size increases.</p>
+<h2>Practical Applicability</h2>
+<p>If you plan to compile a wiki for RAG, treat it as a query-token optimization with a separate compilation bill, not as a quality upgrade. Estimate compilation cost at your largest expected corpus and test whether the file-browsing agent actually retrieves better from the compiled pages. For multi-hop questions or small corpora, raw documents may be simpler and at least as accurate; for repeated queries over a stable corpus, the lower query-token use may still justify the one-time build.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The comparison covers 150 to 600 documents, two compiler models and one question type set with 100 single-hop questions, so the cost-scaling result is an extrapolation beyond those sizes. Claim recall measures whether reference facts appear, not whether the final answer is coherent or correctly cited. The wiki and raw-source conditions use a file-browsing agent, which adds its own retrieval behaviour to the comparison. The arXiv page provides no code repository, and the attribution method has not been independently validated as of 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-28, and no public code was linked from the arXiv record. Replication should test larger corpora, other file-browsing agents and update-heavy wikis where documents change after compilation. Another useful test is whether per-stage attribution agrees with manual failure analysis on a sample of missing facts.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper complements compiled-knowledge approaches such as RAPTOR and GraphRAG by measuring the full cost and failure distribution of a pre-compiled artifact. It sits beside RAG evaluation work that separates retrieval from generation, and it gives a template for attributing errors in multi-stage pipelines. It is also relevant to agent filesystem and memory design, where compiled pages become a persistent intermediate store.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.35420" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.35420" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MappedAttention: Grouping Similar Keys into Virtual Pages for Sparse Attention · AI Arsenal</title>
+    <meta name="description" content="MappedAttention groups similar KV blocks into virtual pages with coherent router keys without moving the cache; at 1M tokens it runs the router 7.88x faster and the decode step 1.39x faster than the o" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/ye-2026-mapped-attention-virtual-pages/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MappedAttention: Grouping Similar Keys into Virtual Pages for Sparse Attention · AI Arsenal">
+    <meta property="og:description" content="MappedAttention groups similar KV blocks into virtual pages with coherent router keys without moving the cache; at 1M tokens it runs the router 7.88x faster and the decode step 1.39x faster than the o">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/ye-2026-mapped-attention-virtual-pages/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MappedAttention: Grouping Similar Keys into Virtual Pages for Sparse Attention · AI Arsenal">
+    <meta name="twitter:description" content="MappedAttention groups similar KV blocks into virtual pages with coherent router keys without moving the cache; at 1M tokens it runs the router 7.88x faster and the decode step 1.39x faster than the o">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MappedAttention: Grouping Similar Keys into Virtual Pages for Sparse Attention · AI Arsenal","description":"MappedAttention groups similar KV blocks into virtual pages with coherent router keys without moving the cache; at 1M tokens it runs the router 7.88x faster and the decode step 1.39x faster than the o","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/ye-2026-mapped-attention-virtual-pages/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MappedAttention: Grouping Similar Keys into Virtual Pages for Sparse Attention</h1><p class="ssg-lede">MappedAttention groups similar KV blocks into virtual pages with coherent router keys without moving the cache; at 1M tokens it runs the router 7.88x faster and the decode step 1.39x faster than the o</p><div class="ssg-body"><h2>Overview</h2>
+<p>MappedAttention targets the router cost in native sparse attention. In those systems, tokens are grouped into pages, one router key is scored per page, and only top pages are attended. At one million tokens, the paper reports that routers occupy 32.3% of each Qwen4-35B-A3B decode step at batch size 32. Enlarging contiguous pages speeds the scan but mixes unrelated neighbouring tokens and dilutes page context.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Targets the router scan itself, which becomes a large share of decode time at million-token contexts.</li>
+<li>Is training-free and groups keys by similarity without moving the KV cache, so it can be layered onto existing sparse-attention indices.</li>
+<li>Reports quality and speed on Qwen4 and says the router generalizes to DeepSeek-V4-Flash and GLM-5.3-Flash without calibration.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>MappedAttention builds virtual pages containing similar blocks rather than contiguous blocks. A causal online rule groups blocks using key similarity and rotary span, with a local adjacency bonus, without moving the KV cache. The page keys are stored in split-plane NVFP4 and refreshed on a split cadence, which cuts router key reads by 12.64x. Because the page keys are more coherent, the router can scan fewer, larger pages while preserving the attention quality of the original router.</p>
+<h2>Key Results</h2>
+<ul>
+<li>At one million tokens (2026), the in-model router runs 7.88x faster and the decode step runs 1.39x faster than its original router instance; split-plane NVFP4 page keys cut router key reads by 12.64x.</li>
+<li>Qwen4 averages 77.6% over five reasoning, long-code, and retrieval tasks, against 76.3% with its original router and 75.8% with enlarged contiguous pages (2026).</li>
+<li>Without calibration, MappedAttention generalizes to DeepSeek-V4-Flash and GLM-5.3-Flash and sparsifies the full-attention layers of three hybrid models (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The method starts from native sparse attention, where pages are contiguous and router keys are scanned at each decode step. It defines a causal online grouping rule based on key similarity and rotary span with a local adjacency bonus, and assigns coherent virtual page keys without relocating KV entries. Split-plane NVFP4 with a split refresh cadence stores and updates those keys. The paper benchmarks the router and decode step at one million tokens, evaluates five tasks on Qwen4, and tests transfer to DeepSeek-V4-Flash, GLM-5.3-Flash, and hybrid models without calibration.</p>
+<h2>Practical Applicability</h2>
+<p>If you serve long-context sparse attention at very long contexts and the router scan is a measurable part of decode time, virtual-page grouping is a candidate to prototype. It needs support in the indexer and storage format for split-plane NVFP4 keys. Compare end-to-end latency, not just router time, and verify that the quality parity on five tasks holds for your retrieval workload.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>No code repository is linked in the arXiv metadata and no independent reproduction was identified as of 2026-12-28; this entry is abstract-level only.</li>
+<li>The quality averages (77.6% vs 76.3% and 75.8%) cover five tasks, so the result is close to the baseline and does not establish broad quality preservation.</li>
+<li>The headline 7.88x router speedup and 1.39x decode-step speedup are at one million tokens for specific models; end-to-end latency, batching effects, and memory overhead of page metadata are not reported in the abstract.</li>
+<li>The NVFP4 split-plane key format and refresh cadence may require specific hardware or kernel support. The paper names Qwen4, DeepSeek-V4-Flash, and GLM-5.3-Flash, but model availability and reproducibility details are not in the abstract.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No code repository is linked in the arXiv metadata, and no independent reproduction was identified as of 2026-12-28. Replicating MappedAttention requires the native sparse-attention indexer, the virtual-page grouping rule, split-plane NVFP4 key storage, and the same long-context benchmark harness.</p>
+<h2>Relation to the Arsenal</h2>
+<p>MappedAttention belongs in architectures beside other sparse-attention entries such as <code>yuan-2025-native-sparse-attention</code>, <code>lai-2026-minimax-sparse-attention-2</code>, and <code>zhang-2025-spargeattention</code>. Those designs define sparse attention patterns and kernels; MappedAttention changes how page keys are grouped and stored for routing. It also relates to indexing and memory work such as <code>kwon-2023-pagedattention</code> and to long-context efficiency entries in inference-and-efficiency.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.30315" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.30315" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-28.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

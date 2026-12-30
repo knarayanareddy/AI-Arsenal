@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vLLM Production Stack · AI Arsenal</title>
+    <meta name="description" content="Reference Kubernetes deployment stack for vLLM with a KV-cache-aware router, LMCache offloading, Prometheus/Grafana metrics, and Helm charts" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/vllm-production-stack/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="vLLM Production Stack · AI Arsenal">
+    <meta property="og:description" content="Reference Kubernetes deployment stack for vLLM with a KV-cache-aware router, LMCache offloading, Prometheus/Grafana metrics, and Helm charts">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/vllm-production-stack/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="vLLM Production Stack · AI Arsenal">
+    <meta name="twitter:description" content="Reference Kubernetes deployment stack for vLLM with a KV-cache-aware router, LMCache offloading, Prometheus/Grafana metrics, and Helm charts">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"vLLM Production Stack · AI Arsenal","description":"Reference Kubernetes deployment stack for vLLM with a KV-cache-aware router, LMCache offloading, Prometheus/Grafana metrics, and Helm charts","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/vllm-production-stack/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>vLLM Production Stack</h1><p class="ssg-lede">Reference Kubernetes deployment stack for vLLM with a KV-cache-aware router, LMCache offloading, Prometheus/Grafana metrics, and Helm charts</p><div class="ssg-body"><h2>Overview</h2>
+<p>vLLM Production Stack is the vLLM project's reference system for deploying vLLM on Kubernetes. It packages vLLM serving engines, a request router, a Prometheus and Grafana observability stack, and Helm charts into a reproducible topology. The README also walks through optional LMCache configuration for KV-cache offloading and lists autoscaling and disaggregated prefill as roadmap work.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Once a team moves past one GPU and one vLLM process, the hard questions become routing, cache locality, metrics, and upgrade consistency across replicas. Production Stack answers those with an opinionated reference deployment instead of a new engine. It sits beside llm-d and AIBrix as Kubernetes-level serving projects, but its distinguishing feature is that it is the vLLM project's own baseline: fewer translation layers when your model already runs on vLLM. It is a better fit for platform teams than for application developers running a laptop demo.</p>
+<h2>Architecture</h2>
+<p>The stack is installed through Helm and contains three main parts. vLLM serving engines run the models; a request router forwards calls to backends using routing keys or session identifiers so that related requests can reuse KV cache; and Prometheus plus Grafana collect and display engine and request metrics. The README also provides tutorials for adding LMCache KV-cache offloading and shows a Grafana dashboard with healthy instances, latency distribution, time-to-first-token, running and pending requests, GPU KV usage, and KV cache hit rate. The deployed service exposes the same OpenAI-compatible API as vLLM.</p>
+<h2>Ecosystem Position</h2>
+<p>Production Stack overlaps with <a href="./llm-d.md" rel="noopener noreferrer nofollow" target="_blank">llm-d</a> and <a href="./aibrix.md" rel="noopener noreferrer nofollow" target="_blank">AIBrix</a>, which also add routing, scheduling, and Kubernetes deployment around vLLM or compatible engines, and with <a href="./dynamo.md" rel="noopener noreferrer nofollow" target="_blank">Dynamo</a> for distributed serving. It complements <a href="./vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> and <a href="../../tools/serving-and-deployment/lmcache.md" rel="noopener noreferrer nofollow" target="_blank">LMCache</a>, using both directly. Compared with a plain vLLM Deployment, it adds a router and dashboards but also more moving parts. Teams that do not need cache-aware routing can compare it with a minimal vLLM StatefulSet before adopting the full chart.</p>
+<h2>Getting Started</h2>
+<p>Prerequisites are a running Kubernetes cluster with GPUs, Helm, and enough storage for model weights. The README's minimal path clones the repository and installs the chart with a tutorial values file:</p>
+<pre><code class="language-bash">git clone https://github.com/vllm-project/production-stack.git
+cd production-stack
+helm repo add vllm https://vllm-project.github.io/production-stack
+helm install vllm vllm/vllm-stack -f tutorials/assets/values-01-minimal-example.yaml
+</code></pre>
+<p>Follow the repository's tutorials to validate the installation and send a request, then adjust <code>helm/values.yaml</code> for model, replica, and routing settings.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>First multi-replica vLLM deployment</strong>: use the Helm chart and minimal tutorial as a baseline, then benchmark your own traffic against a single-replica deployment.</li>
+<li><strong>KV-cache-aware routing</strong>: send requests with a session or routing key so repeated prompts are likely to hit the same backend.</li>
+<li><strong>Cache-offload evaluation</strong>: enable the LMCache tutorial to test whether GPU memory pressure falls enough to justify the offload path.</li>
+<li><strong>Platform observability</strong>: import the Grafana dashboard and use TTFT, queue, and KV-hit metrics to decide whether to scale replicas.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Maintained in the vLLM project, so router, engine, and chart versions are intended to work together.</li>
+<li>Ships a complete reference topology with vLLM engines, routing, LMCache tutorials, Helm values, and Prometheus/Grafana dashboards.</li>
+<li>The router supports session and routing-key affinity, which addresses cache reuse rather than only round-robin load balancing.</li>
+<li>Documentation is versioned alongside vLLM and includes step-by-step deployment tutorials.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Autoscaling based on vLLM metrics and disaggregated prefill are listed as roadmap items, so do not plan a production rollout that assumes they already exist in the chart.</li>
+<li>The stack assumes Kubernetes, GPU operators, Helm, Prometheus, and Grafana expertise; the operational surface is much larger than a single vLLM server.</li>
+<li>The repository's latest push was 2026-11-07, over a month before this review; confirm chart compatibility with your vLLM version before upgrading either side.</li>
+<li>The README and tutorials are the primary operational documentation; there is no claim of a managed control plane or vendor support.</li>
+<li>The router and cache-affinity design need testing under skewed request mixes, because uneven sessions can overload one backend.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>vLLM Production Stack is the cluster-deployment layer for <a href="./vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a>, alongside <a href="./llm-d.md" rel="noopener noreferrer nofollow" target="_blank">llm-d</a> and <a href="./aibrix.md" rel="noopener noreferrer nofollow" target="_blank">AIBrix</a>. It uses <a href="../../tools/serving-and-deployment/lmcache.md" rel="noopener noreferrer nofollow" target="_blank">LMCache</a> for optional KV-cache offloading and should be evaluated with <a href="../../tools/serving-and-deployment/litellm.md" rel="noopener noreferrer nofollow" target="_blank">LiteLLM</a> or another gateway if applications need multi-provider routing above the cluster.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/vllm-project/production-stack" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://docs.vllm.ai/projects/production-stack" rel="noopener noreferrer nofollow" target="_blank">Production Stack documentation</a></li>
+<li><a href="https://github.com/LMCache/LMCache" rel="noopener noreferrer nofollow" target="_blank">LMCache project</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.</em></p>
+</div></article></div>
+  </body>
+</html>

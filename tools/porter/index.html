@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porter · AI Arsenal</title>
+    <meta name="description" content="Platform-as-a-service that runs applications in your own AWS, GCP or Azure account, with agent and MCP deployment support" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/porter/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Porter · AI Arsenal">
+    <meta property="og:description" content="Platform-as-a-service that runs applications in your own AWS, GCP or Azure account, with agent and MCP deployment support">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/porter/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Porter · AI Arsenal">
+    <meta name="twitter:description" content="Platform-as-a-service that runs applications in your own AWS, GCP or Azure account, with agent and MCP deployment support">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Porter · AI Arsenal","description":"Platform-as-a-service that runs applications in your own AWS, GCP or Azure account, with agent and MCP deployment support","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/porter/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Porter</h1><p class="ssg-lede">Platform-as-a-service that runs applications in your own AWS, GCP or Azure account, with agent and MCP deployment support</p><div class="ssg-body"><h2>Overview</h2>
+<p>Porter is a platform as a service that runs in the customer's own AWS, GCP or Azure account. It connects to a repository, builds the application, provisions cloud infrastructure and manages deployments, autoscaling, jobs and preview environments. Porter also documents an agent platform, AI teammates, an MCP server and a CLI, so coding agents can deploy and inspect applications. A separate Porter Cloud option exists for teams that do not want to use their own account.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Many organizations want a simple developer experience but cannot move data or workloads out of their cloud account. Porter's BYOC model targets that gap: the control plane is managed, while compute and networking stay in the customer's cloud. For AI teams hosting application layers around models, that balances convenience with governance and can let existing cloud credits cover compute.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Deploy from GitHub or a repository, with buildpacks or Dockerfile support.</li>
+<li>Bring-your-own-cloud clusters in AWS, GCP or Azure, plus a managed Porter Cloud option.</li>
+<li>Autoscaling, jobs and cron jobs, preview environments, certificate management, logging and metrics.</li>
+<li>CLI and <code>porter.yaml</code> configuration for version-controlled deployments.</li>
+<li>MCP server and agent platform for agent-driven deploy and inspection workflows.</li>
+<li>RBAC, SAML SSO, audit controls and volume discounts at higher commit levels.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Porter runs a control plane that connects to a cloud account, creates and manages acluster and associated networking, then executes application builds and deployments on compute inside that account. The customer pays AWS, GCP or Azure for the underlying resources; Porter charges a management fee based on requested vCPU and RAM, not on cloud instance capacity. The CLI and MCP server call the Porter API, while Git pushes or a <code>porter.yaml</code> file drive release workflows. Logs and metrics are collected from the connected cluster for the dashboard.</p>
+<h2>Getting Started</h2>
+<p>Create a Porter account, connect an AWS, GCP or Azure account, and let Porter create a cluster. Connect a Git repository, choose a build method and resource settings, and deploy. For repeatable workflows, install the Porter CLI and describe the application in <code>porter.yaml</code>; for agent workflows, connect the MCP server. The docs cover cloud account permissions, cluster setup, CLI installation, preview environments, autoscaling and security.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Hosting the API layer and admin UI around a model while data and compute stay in the company cloud.</li>
+<li>Giving each pull request an isolated preview environment for testing prompts or application changes.</li>
+<li>Running background jobs for batch tasks next to a deployed service.</li>
+<li>Letting a coding agent deploy a fix or inspect logs through the MCP server under role controls.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Keeps workloads in the customer's cloud account while still offering a managed deployment experience.</li>
+<li>Per-resource pricing maps directly to requested vCPU and RAM, and existing cloud credits can cover compute.</li>
+<li>Includes practical platform features beyond deployment: previews, jobs, certificates, logs and RBAC.</li>
+<li>MCP server and agent platform align with agent-assisted operations without granting raw cloud credentials.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>No free tier; even a small always-on service pays per requested vCPU and GB of RAM plus cloud compute.</li>
+<li>It is an application platform, not a model server; GPU choice, inference frameworks and token billing are managed by the cloud or a separate serving stack.</li>
+<li>BYOC setup requires cloud-account permissions, networking and IAM work before the first deployment.</li>
+<li>A hosted control plane still manages clusters and receives operational metadata, which may not fit air-gapped requirements.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Deploy the application service in Porter and connect it to a model endpoint or self-hosted inference service in the same cloud account.</li>
+<li>Use preview environments to test prompt or model changes with production-like configuration before merging.</li>
+<li>Run batch jobs or cron tasks for embedding refreshes and data processing next to the web service.</li>
+<li>Connect an AI agent to the Porter MCP server with scoped credentials, and keep production approvals in the platform workflow.</li>
+<li>Use <code>porter.yaml</code> for deployment settings and keep secrets in the platform secret store or cloud secret manager.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://porter.run/" rel="noopener noreferrer nofollow" target="_blank">Porter product page</a></li>
+<li><a href="https://docs.porter.run/" rel="noopener noreferrer nofollow" target="_blank">Porter documentation</a></li>
+<li><a href="https://porter.run/pricing" rel="noopener noreferrer nofollow" target="_blank">Porter pricing</a></li>
+<li><a href="https://docs.porter.run/mcp/overview" rel="noopener noreferrer nofollow" target="_blank">Porter MCP server documentation</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Independent Menlo Times coverage confirms Porter's $20M Series A in January 2026 led by FirstMark; Porter's pricing page lists $13/vCPU plus $6/GB RAM and bills cloud compute separately.</p>
+</div></article></div>
+  </body>
+</html>

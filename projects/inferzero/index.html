@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>inferzero · AI Arsenal</title>
+    <meta name="description" content="From-scratch C++ inference engine for Intel integrated and Arc GPUs, with GGUF loading, MoE SSD streaming and compatible APIs" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/inferzero/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="inferzero · AI Arsenal">
+    <meta property="og:description" content="From-scratch C++ inference engine for Intel integrated and Arc GPUs, with GGUF loading, MoE SSD streaming and compatible APIs">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/inferzero/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="inferzero · AI Arsenal">
+    <meta name="twitter:description" content="From-scratch C++ inference engine for Intel integrated and Arc GPUs, with GGUF loading, MoE SSD streaming and compatible APIs">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"inferzero · AI Arsenal","description":"From-scratch C++ inference engine for Intel integrated and Arc GPUs, with GGUF loading, MoE SSD streaming and compatible APIs","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/inferzero/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>inferzero</h1><p class="ssg-lede">From-scratch C++ inference engine for Intel integrated and Arc GPUs, with GGUF loading, MoE SSD streaming and compatible APIs</p><div class="ssg-body"><h2>Overview</h2>
+<p>inferzero is a from-scratch C++ inference engine for local LLMs on Intel integrated and Arc GPUs, created on 2026-10-16 and pushed through its 2026.12.28.01 release on 2026-12-28. It targets Intel integrated graphics such as Meteor Lake Arc Graphics and Lunar Lake or Panther Lake Xe2/Xe3 graphics, with experimental support for discrete Arc A-series, B-series, and Data Center GPU Max cards. The engine loads GGUF files, streams mixture-of-experts weights from SSD, offers speculative decoding, and exposes OpenAI-, Anthropic-, and Ollama-compatible APIs alongside a web UI and a Pi coding-agent integration.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Intel laptops and Arc cards are widely available but under-served by inference runtimes built around NVIDIA CUDA. inferzero fills that gap with a Level Zero and OpenCL implementation tuned for DP4a int8 matrix products, MoE expert streaming, and long contexts on shared memory. It is also a useful study in local engine engineering: the repository documents real measurements on an Arc A770 and B580 and compares results against an f32 CPU reference. For teams with Intel hardware that need an OpenAI-compatible endpoint, it is one of the few open, actively developed options.</p>
+<h2>Architecture</h2>
+<p>The engine, called <code>inferzero</code> and shipped as <code>serverz.exe</code> and <code>runz.exe</code>, compiles OpenCL kernels through Intel's Level Zero driver. Dense prompt GEMMs use the GPU's int8 DP4a units and can fall back to XMX matrix engines on cards that have them after a startup accuracy check. For MoE models, experts are streamed from SSD into a GPU cache: only the experts used by the current layer stay resident, and the next layer's missing experts are read while the GPU computes. Drafting uses a model's MTP block, a DFlash2 drafter, or both; the project says drafters do not change greedy answers. The automatic context is 131,072 tokens for 35B-class models, and a dense model that nearly fills a discrete card can keep part of its weights in system RAM. Multiple Arc cards can split one model by tensors or by layers. The package includes <code>zero-launcher</code>, a headless server, a web UI with search and voice conversation, Docker and Kubernetes files, and a Pi integration.</p>
+<h2>Ecosystem Position</h2>
+<p>inferzero overlaps with <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a> for local GGUF inference, and its README compares prompt speed against llama.cpp's Vulkan and SYCL backends on the same Intel laptop. It is not a datacenter engine like <a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> or <a href="../../projects/inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a>, and it does not compete with NVIDIA-first runtimes. Its boundary is Intel hardware plus a local single-user or small-team workflow; llama.cpp remains the broader multi-vendor alternative, while inferzero adds Intel-specific kernels and MoE SSD streaming. Teams choosing between them on Intel hardware should compare accuracy, prompt speed, and model support on their own card.</p>
+<h2>Getting Started</h2>
+<p>On Windows 11 64-bit with Intel graphics drivers, download the release zip, unpack it, and run the launcher; no compiler or Python is required:</p>
+<pre><code class="language-powershell"># Download inferzero-2026.12.28.01-win64.zip and unpack it, then:
+.\zero-launcher.cmd
+</code></pre>
+<p>On Ubuntu 24.04 or newer, download the Linux tarball and run <code>./zero-launcher.sh</code>. The launcher downloads a model and starts the server; the kit archive adds sources, benchmarks, and tests. For desktop Arc cards, the README recommends Linux with the <code>xe</code> kernel driver for A-series, Meteor Lake, and Arrow Lake GPUs; using the older <code>i915</code> driver reduces speed. The full option and server docs are in <code>USAGE.md</code> and <code>docs/server.md</code>.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Intel laptop local LLM</strong>: run Qwen3.5/3.6/3.8 or Qwen4 models on an integrated Arc GPU with a small launcher.</li>
+<li><strong>MoE on limited memory</strong>: stream Qwen3.6 35B-A3B or Qwen3.8 Flash Next experts from SSD on a 32 GB laptop.</li>
+<li><strong>Discrete Arc evaluation</strong>: test one model across an Arc B580, A770, or Pro card, or split it across multiple cards by tensors or layers.</li>
+<li><strong>Local agent backend</strong>: expose a local OpenAI-compatible endpoint to the Pi coding agent or a web UI with search and voice features.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Purpose-built for Intel Level Zero hardware, with int8 DP4a kernels and optional XMX acceleration instead of a CUDA port.</li>
+<li>Streams MoE experts from SSD, letting a 32 GB machine run models with far more total weights than fit in GPU memory.</li>
+<li>Supports GGUF formats, multiple quantisation types (IQ1-IQ4, Q2-Q6, Q4/Q5/Q8, MXFP4, NVFP4), and speculative decoding with MTP or DFlash2.</li>
+<li>Exposes OpenAI-, Anthropic-, and Ollama-compatible APIs, a web UI, Docker and Kubernetes manifests, and a Pi integration.</li>
+<li>Accuracy is checked against an independent f32 CPU implementation, and the README publishes per-model KL and throughput tables.</li>
+</ul>
+<h2>Limitations</h2>
+<p>inferzero is an experimental one-maintainer project, not an Intel product, and its 2026-12-28 README says the project is built by one person on one laptop with a borrowed test machine. Discrete Arc support is experimental, and the 2026.12.28.01 release notes show Qwen4 and other features still under active tuning. Gemma 4 is not supported in the current version, and Linux users with A-series, Meteor Lake, or Arrow Lake GPUs must switch to the <code>xe</code> kernel driver or accept much slower generation. Performance and accuracy numbers are author-measured on specific machines and were not independently reproduced; GPU-hang handling, multi-GPU splitting, and Windows behaviour need validation in each environment. The default materials list warns that some hardware paths remain untested, and no local install or run was performed for this entry.</p>
+<h2>Relation to the Arsenal</h2>
+<p>inferzero belongs in the inference-engine phase as the Intel-focused local option beside <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a>. Read it when the deployment target is an Intel iGPU or Arc card and the workload is a single-user assistant, coding agent, or local MoE experiment. For multi-vendor hardware coverage or server-scale throughput, prefer llama.cpp, vLLM, or SGLang; for Intel-specific local inference, evaluate inferzero against llama.cpp's Vulkan and SYCL paths on your own GPU.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/rizagp/inferzero" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://rizagp.github.io/inferzero/" rel="noopener noreferrer nofollow" target="_blank">Project documentation</a></li>
+<li><a href="https://github.com/rizagp/inferzero/blob/main/USAGE.md" rel="noopener noreferrer nofollow" target="_blank">Usage guide</a></li>
+<li><a href="https://github.com/rizagp/inferzero/releases/latest" rel="noopener noreferrer nofollow" target="_blank">Latest release</a></li>
+<li><a href="https://github.com/rizagp/inferzero/blob/main/docs/before-after.md" rel="noopener noreferrer nofollow" target="_blank">Measured results</a></li>
+<li><a href="https://github.com/rizagp/inferzero/blob/main/docs/models.md" rel="noopener noreferrer nofollow" target="_blank">Supported models</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer — draft</em></p>
+</div></article></div>
+  </body>
+</html>

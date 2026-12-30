@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrajectDB · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 Rust database for agent trajectories with SQL, BM25 and vector search, replay, MCP and OTLP ingestion" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/trajectdb/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="TrajectDB · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 Rust database for agent trajectories with SQL, BM25 and vector search, replay, MCP and OTLP ingestion">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/trajectdb/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="TrajectDB · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 Rust database for agent trajectories with SQL, BM25 and vector search, replay, MCP and OTLP ingestion">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TrajectDB · AI Arsenal","description":"Apache-2.0 Rust database for agent trajectories with SQL, BM25 and vector search, replay, MCP and OTLP ingestion","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/trajectdb/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>TrajectDB</h1><p class="ssg-lede">Apache-2.0 Rust database for agent trajectories with SQL, BM25 and vector search, replay, MCP and OTLP ingestion</p><div class="ssg-body"><h2>Overview</h2>
+<p>TrajectDB is an open-source database from Future AGI focused on AI agent trajectories, evaluations, voice and multimodal telemetry, robotics streams and RL training data. It launched publicly as v1.12.0 on 2026-12-16 and reached v1.13.x on 2026-12-23. The engine is a single Rust binary that can run embedded, in a browser through WebAssembly, as a standalone node or as a distributed cluster on S3, GCS or MinIO. Its query language, ATQL, extends SQL with trajectory pattern matching, replay, timeline inspection and hybrid text-plus-vector search.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Agent platforms often assemble an OLAP store, a log search cluster, a vector database, a CDC pipeline and an ETL job just to keep traces queryable. TrajectDB makes agent trajectories the primary data model and keeps storage, sequence queries, full-text search, vector search and export in one engine. That is directly relevant to observability and evaluation teams that want to replay a failed run or build a post-training dataset without moving data between systems. It is a young project, so the entry focuses on where the architecture fits and what still needs verification.</p>
+<h2>Architecture</h2>
+<p>TrajectDB stores columnar span segments with lossless codecs, inverted full-text indexes and IVF/RaBitQ vector indexes in a Rust engine. ATQL adds structural patterns such as <code>TRAJECTORY 'AGENT -&gt; TOOL(ERROR) &gt;&gt; LLM'</code>, plus <code>SHOW TREE</code>, <code>SHOW TIMELINE</code>, <code>DIFF TRAJECTORIES</code> and <code>REPLAY ... FROM STEP n</code>. Shared multi-turn prompts are content-addressed in a Merkle-DAG, and copy-on-write branches allow replay without copying payloads. A control plane manages Raft shards, while stateless readers cache hot data on NVMe over object storage. Protocols include OTLP, PostgreSQL wire, ClickHouse HTTP/native TCP, Arrow Flight SQL, MCP JSON-RPC and a PostgreSQL CDC mirror; vector and BM25 scores can be combined with <code>RRF</code>.</p>
+<h2>Ecosystem Position</h2>
+<p>TrajectDB competes with a stack of <a href="./clickhouse-clickhouse.md" rel="noopener noreferrer nofollow" target="_blank">ClickHouse</a> for spans, a vector store such as <a href="./lancedb.md" rel="noopener noreferrer nofollow" target="_blank">LanceDB</a> and a separate observability product, while also overlapping with <a href="./duckdb.md" rel="noopener noreferrer nofollow" target="_blank">DuckDB</a> for embedded analytics. Compared with ClickHouse, it adds agent-trajectory semantics, replay and an in-process vector index but has a much smaller ecosystem. Compared with DuckDB, it is a server and object-storage engine rather than an in-process analytical library. Compared with tracing platforms, it is a storage and query substrate rather than a UI; teams would still pair it with dashboards or evaluation tooling. It sits between data infrastructure and agent observability rather than replacing either category.</p>
+<h2>Getting Started</h2>
+<p>The README provides an install script, Homebrew, Docker, Python, npm and Go packages. A local Docker trial starts the core protocols:</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/future-agi/trajectdb/main/scripts/install.sh | bash
+# or
+brew install future-agi/tap/trajectdb
+docker run --rm -p 127.0.0.1:4318:4318 -p 127.0.0.1:5432:5432 -p 127.0.0.1:9000:9000 \
+  -v trajectdb_data:/data ghcr.io/future-agi/trajectdb:latest serve --data /data \
+  --bind 0.0.0.0:4318 --pg-bind 0.0.0.0:5432 --clickhouse-tcp-port 9000 --allow-insecure-bind
+</code></pre>
+<p>The Python client is <code>pip install trajectdb</code>; the JavaScript package is <code>@future-agi/trajectdb</code>. Start with the quickstart dataset before enabling object storage or a multi-node cluster, and keep the PostgreSQL mirror as the source of truth for transactional application data.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Agent trace forensics</strong>: store every model call, tool call and state transition, then diff two runs or replay from a chosen step with cached outputs.</li>
+<li><strong>Training-data preparation</strong>: query trajectories with ATQL, filter by outcome and export columnar data for reinforcement learning or preference optimisation.</li>
+<li><strong>Multi-tenant telemetry</strong>: keep traces, vectors and wide attributes beside an existing PostgreSQL application while reading them from object storage.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Trajectory patterns, replay, timeline views and hybrid BM25-plus-vector search share one SQL engine.</li>
+<li>The binary covers embedded, WASM, standalone and object-storage cluster deployments, with a small edge build.</li>
+<li>Wire compatibility with PostgreSQL, ClickHouse, OTLP and MCP reduces custom client work.</li>
+<li>Future AGI backs the project and ships frequent releases, including the open-source launch in the review window.</li>
+</ul>
+<h2>Limitations</h2>
+<p>TrajectDB was created on 2026-12-14, so it is only days old in this review window and its API and storage format have little external validation. The README makes wide claims about petabyte-scale use, protocol parity and performance; those benchmarks are project-run, and the repository itself notes places where SQLite, DuckDB or ClickHouse are faster or smaller. Running the distributed mode needs object storage, Raft coordination and careful security configuration, while the single-node mode is much easier. It is specialised for telemetry and agent data rather than general OLTP, and no independent benchmark was identified as of 2026-12-28.</p>
+<h2>Relation to the Arsenal</h2>
+<p>TrajectDB sits in the data-and-retrieval phase beside <a href="./clickhouse-clickhouse.md" rel="noopener noreferrer nofollow" target="_blank">ClickHouse</a>, <a href="./duckdb.md" rel="noopener noreferrer nofollow" target="_blank">DuckDB</a> and <a href="./lancedb.md" rel="noopener noreferrer nofollow" target="_blank">LanceDB</a>, and it also connects to the observability and evaluation sections of the catalog. Choose it when trajectory-aware queries and replay are central; choose ClickHouse for proven large-scale analytics with a mature operator community, or DuckDB for local file analysis. Agents and evaluation harnesses can write to it through OTLP or SDKs while PostgreSQL remains the transactional database.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/future-agi/trajectdb" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://future-agi.github.io/trajectdb/" rel="noopener noreferrer nofollow" target="_blank">TrajectDB documentation</a></li>
+<li><a href="https://futureagi.com/blog/introducing-trajectdb" rel="noopener noreferrer nofollow" target="_blank">Launch post: Introducing TrajectDB</a></li>
+<li><a href="https://github.com/future-agi/trajectdb/releases/tag/v1.13.2" rel="noopener noreferrer nofollow" target="_blank">Release v1.13.2</a></li>
+<li><a href="https://github.com/future-agi/trajectdb/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">Apache-2.0 license</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

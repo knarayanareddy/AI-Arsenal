@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>olmo-eval · AI Arsenal</title>
+    <meta name="description" content="Evaluation workbench for language models with composable tasks, suites, harnesses, and vLLM, SGLang, or LiteLLM backends" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/olmo-eval/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="olmo-eval · AI Arsenal">
+    <meta property="og:description" content="Evaluation workbench for language models with composable tasks, suites, harnesses, and vLLM, SGLang, or LiteLLM backends">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/olmo-eval/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="olmo-eval · AI Arsenal">
+    <meta name="twitter:description" content="Evaluation workbench for language models with composable tasks, suites, harnesses, and vLLM, SGLang, or LiteLLM backends">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"olmo-eval · AI Arsenal","description":"Evaluation workbench for language models with composable tasks, suites, harnesses, and vLLM, SGLang, or LiteLLM backends","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/olmo-eval/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>olmo-eval</h1><p class="ssg-lede">Evaluation workbench for language models with composable tasks, suites, harnesses, and vLLM, SGLang, or LiteLLM backends</p><div class="ssg-body"><h2>Overview</h2>
+<p>olmo-eval is a unified workbench from the Allen Institute for AI for evaluating language models during development. It provides a registry of benchmark tasks and composable suites with named variants, inference providers including vLLM, SGLang, LiteLLM, and a mock provider, and a harness abstraction that separates execution policy from task definition. It supports multi-turn agentic evaluation with tool calling and Docker, Podman, or Modal sandboxes, plus LLM-as-judge scoring and inspection tools for prompts, tokens, and model responses.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Model developers often need more than a final leaderboard number: they need to run the same task with different few-shot counts, prompt formats, scoring metrics, or harness policies and compare results. olmo-eval models that explicitly with Task, Suite, Harness, Formatter, Scorer, and Metric abstractions, and includes a mock provider for validating a pipeline without loading a model. That makes it a useful reference for evaluation design as well as a working tool for Ai2's OLMo development loop. Its focus on model-development iteration differentiates it from evaluation libraries aimed only at application outputs.</p>
+<h2>Architecture</h2>
+<p>A Task defines a dataset slice, request construction, and scoring logic; a Suite composes tasks or nested suites and defines aggregation; a Harness wraps the inference provider with tools, scaffolds, and runtime behaviour; a Formatter renders prompts from instances and few-shot context; a Scorer maps model outputs to scores or judgments; and a Metric aggregates per-example scores. Named variants let one task run as, for example, <code>humaneval:3shot:bpb</code>. Providers include vLLM, SGLang, LiteLLM, and a mock backend. The framework records aggregate and instance-level predictions with inspection tooling for formatted prompts, token arrays, and responses. Agentic extras support multi-turn tool calling and sandboxed execution through Docker, Podman, or Modal, and LLM-as-judge scoring can use an auxiliary provider, including a locally served judge model.</p>
+<h2>Ecosystem Position</h2>
+<p>olmo-eval overlaps with <a href="./inspect-evals.md" rel="noopener noreferrer nofollow" target="_blank">Inspect Evals</a>, which supplies tasks for the Inspect AI runner, and with <a href="./gbench.md" rel="noopener noreferrer nofollow" target="_blank">gBench</a>, which combines open-model serving performance with capability tiers. Its differentiator is the named-variant, development-loop design and Ai2's OLMo-centric workflow. Compared with <a href="./harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a>, olmo-eval is less focused on terminal-agent environments and more on model evaluation across task, prompt, and scoring variants. It complements <a href="../inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> and <a href="../inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a> as inference providers, and it is not a hosted platform or leaderboard.</p>
+<h2>Getting Started</h2>
+<p>The README uses <code>uv</code> with a checked-in lockfile. Sync the environment, inspect a suite, and preview a run with the mock provider:</p>
+<pre><code class="language-bash">uv sync --frozen
+uv run olmo-eval suite inspect mmlu
+uv run olmo-eval run -m mock -t gsm8k --dry-run
+</code></pre>
+<p>Add optional extras such as <code>--extra agents</code> or <code>--extra litellm</code> as needed; the README warns that OpenHands conflicts with the default vLLM group, so opt out of that group when using OpenHands. See <code>docs/design.md</code> for the framework rationale and CONTRIBUTING.md for extension guidance.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Development-loop regression</strong>: compare checkpoints across named task variants and suites before committing to a final benchmark run.</li>
+<li><strong>Prompt and few-shot ablation</strong>: use Formatter variants such as different shot counts or scoring modes to isolate their effect on results.</li>
+<li><strong>Tool-augmented agent evaluation</strong>: run multi-turn tool-calling tasks with an execution harness and sandboxed environments.</li>
+<li><strong>Pipeline debugging</strong>: use the mock provider and dry-run mode to validate a new task or scorer without spending model compute.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Clear Task, Suite, Harness, Formatter, Scorer, and Metric abstractions designed for model-development iteration.</li>
+<li>Named variants make prompt, few-shot, and scoring ablations first-class rather than ad hoc scripts.</li>
+<li>Supports vLLM, SGLang, LiteLLM, and a mock provider, plus optional agent and sandbox extras.</li>
+<li>Stores aggregate and instance-level predictions with inspection tooling for prompts, tokens, and responses.</li>
+<li>Apache-2.0 license, active development, and Ai2 backing.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The project is young and relatively small, with 84 stars; documentation is mostly the README, design notes, and repository docs rather than a large hosted manual.</li>
+<li>No reference documentation site is recorded in this entry; users must work from the repository and code.</li>
+<li>Optional extras have dependency conflicts, such as OpenHands versus the default vLLM group, and agentic sandboxes require Docker, Podman, or Modal setup.</li>
+<li>Provider behaviour and available tasks evolve; pin commits or lockfile state for reproducible comparisons.</li>
+<li>It is not a hosted experiment tracker or leaderboard; long-term result management must be added around it.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>olmo-eval is the development-loop evaluation workbench beside <a href="./inspect-evals.md" rel="noopener noreferrer nofollow" target="_blank">Inspect Evals</a> and <a href="./gbench.md" rel="noopener noreferrer nofollow" target="_blank">gBench</a>. Use it with <a href="../inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a> or <a href="../inference-engines/sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a> as backends, and with <a href="./harbor.md" rel="noopener noreferrer nofollow" target="_blank">Harbor</a> when sandboxed multi-turn agent runs become the primary workload.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/allenai/olmo-eval" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/allenai/olmo-eval#readme" rel="noopener noreferrer nofollow" target="_blank">olmo-eval README</a></li>
+<li><a href="https://github.com/allenai/olmo-eval/blob/main/docs/design.md" rel="noopener noreferrer nofollow" target="_blank">Design notes</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer — draft; source documents fetched 2026-12-26.</em></p>
+</div></article></div>
+  </body>
+</html>

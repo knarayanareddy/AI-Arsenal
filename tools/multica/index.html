@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multica · AI Arsenal</title>
+    <meta name="description" content="Source-available workspace where a shared issue board, Docs, MCP and a daemon run the coding-agent CLIs your team already uses" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/multica/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Multica · AI Arsenal">
+    <meta property="og:description" content="Source-available workspace where a shared issue board, Docs, MCP and a daemon run the coding-agent CLIs your team already uses">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/multica/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Multica · AI Arsenal">
+    <meta name="twitter:description" content="Source-available workspace where a shared issue board, Docs, MCP and a daemon run the coding-agent CLIs your team already uses">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Multica · AI Arsenal","description":"Source-available workspace where a shared issue board, Docs, MCP and a daemon run the coding-agent CLIs your team already uses","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/multica/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Multica</h1><p class="ssg-lede">Source-available workspace where a shared issue board, Docs, MCP and a daemon run the coding-agent CLIs your team already uses</p><div class="ssg-body"><h2>Overview</h2>
+<p>Multica is a team workspace built around the coding-agent command-line tools a team already has installed. A local daemon connects those tools to a shared board of issues, projects, Docs and chat, so an issue can be assigned to an agent as readily as to a person. Squads group agents and people, autopilot rules start work from triggers, and the Multica MCP server lets Claude Code, Codex, Cursor or another MCP client read and write the same workspace.</p>
+<p>The project has a fast release cadence: thirteen tagged releases landed between 2026-11-25 and 2026-12-24. The entry records the current pricing and the licence boundary because both affect whether a team should choose Cloud or run the Community edition itself.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Coding agents usually run in a terminal or desktop app tied to one developer. Multica adds the coordination layer around them: who owns an issue, which agent runtime should run it, what blocks the next step, and where the decision was recorded. That puts it closer to a team issue tracker with agent execution than to a bare agent framework.</p>
+<p>Its recent releases added workspace Docs, MCP access, structured question cards and run waterfalls. Those features matter when several agents work on one codebase and a human must answer a blocking question without losing the run.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Issues, sprints and projects share a board with agent and human assignees, blockers, and automatic starts when dependencies finish.</li>
+<li>Squads let agents hand work to each other, with return-to-leader behaviour when a run hits a limit or fails.</li>
+<li>Workspace Docs support live co-editing with agents, comments, versions and links from issues.</li>
+<li>Multica MCP exposes issues, Docs and projects to external MCP clients over HTTP or stdio (<code>multica mcp</code>).</li>
+<li>Structured question cards pause an agent and collect options, notes or screenshots in the inbox.</li>
+<li>Autopilot runs and app calls are metered per plan; manual runs started by a person are not counted.</li>
+<li>Cloud plans run from Free through Scale; the Community edition is free for internal use and Enterprise adds SSO, audit logs and support.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A daemon runs on the machine or server where the coding-agent CLIs are installed and authenticated. It registers that machine as a runtime and receives issue work from the Multica workspace. The workspace stores the board, Docs, squads, skills, workflow rules and run history; the agent process itself runs through the local CLI, which keeps the model subscription and credentials tied to the runtime owner.</p>
+<p>MCP clients connect either through the browser-approved remote endpoint or over stdio with <code>multica mcp</code>. Workflow steps can route by explicit rules or by instructions, and agents can comment as <code>multica[bot]</code> with the triggering user as co-author. Recent versions expose run logs as a duration, cost and slowest-step waterfall. The hosted Cloud also had a credential incident in November 2026: an attacker used a legacy system and compromised internal credentials to access stored agent environment configurations for a subset of Cloud users. Multica reported that self-hosted deployments and local files were not affected, rotated credentials and encrypted stored agent credentials at rest.</p>
+<h2>Getting Started</h2>
+<p>Start on the Free plan with a small team, connect one runtime, and assign a low-risk issue to an installed agent. Let the agent work through the board, then use an issue comment or a structured question card to test human handoff. Connect an MCP client from Settings if you want an external assistant to search issues or post comments.</p>
+<p>For self-hosting, use the Community edition from the GitHub repository and plan the database, authentication and upgrade path before inviting a team. Treat the release notes and licence before pulling a new version; the Community edition excludes some Cloud Enterprise features.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Coding-agent triage</strong>: a small team puts bugs and feature requests on one board and routes each to the appropriate agent runtime or developer.</li>
+<li><strong>Parallel squad work</strong>: a lead agent splits a task, squad members hand work to each other, and blockers return to the lead when a run fails.</li>
+<li><strong>Human-in-the-loop approvals</strong>: an agent pauses on a structured question card and resumes after a reviewer answers.</li>
+<li><strong>External assistant access</strong>: a developer uses Claude Code or Cursor over MCP to inspect issues, docs and project state without copying them into chat.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The workspace meets agents where they already run: installed CLIs keep their own sign-in, models and local files.</li>
+<li>Squads, blockers, question cards and run waterfalls cover coordination and debugging, not just task dispatch.</li>
+<li>Self-hosting is a first-class plan, and the Community edition is free for internal organisational use.</li>
+<li>The hosted pricing page lists concrete member, run, call and storage limits for every tier, including flat Scale pricing.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The repository is source-available under the Multica License, not an OSI open-source licence. It prohibits third-party hosted use even when free, commercial embedding without a licence, and removal of branding or attribution without a waiver; <code>server/ee/</code> and <code>packages/ee/</code> carry separate terms.</li>
+<li>The November 2026 Cloud incident exposed stored agent environment configurations for a subset of users through compromised internal credentials. Teams with strict security reviews should read the notice and decide whether self-hosting or key rotation is required.</li>
+<li>Each runtime still needs the relevant agent CLI, credentials and project checkout. Multica coordinates the work but does not remove the overhead of installing and authenticating those tools.</li>
+<li>Self-hosted Community users do not get every Cloud Enterprise feature, and upgrade migrations need a planned backup because the schema changes frequently.</li>
+<li>Metering counts autopilot runs and app calls, so heavy scheduled automation can cost more than the per-member price suggests.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Run the Multica daemon next to the repositories and agent CLIs a team already trusts, and keep model keys on that runtime rather than storing them in issue text. Use issues for durable work items, Docs for plans and decisions, and structured question cards at approval gates. Expose the workspace through Multica MCP to assistants that need to read issues or post comments, with browser approval on the connection. For security-sensitive teams, start on the self-hosted Community edition, restrict who can create runtimes, and audit connected apps and squads before enabling autopilot.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://multica.ai/" rel="noopener noreferrer nofollow" target="_blank">Multica</a></li>
+<li><a href="https://multica.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://multica.ai/docs" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://multica.ai/changelog" rel="noopener noreferrer nofollow" target="_blank">Changelog</a></li>
+<li><a href="https://github.com/multica-ai/multica" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/multica-ai/multica/releases/tag/v0.17.3" rel="noopener noreferrer nofollow" target="_blank">v0.17.3 release</a></li>
+<li><a href="https://openorchestrators.org/news/multica-0-17-docs-mcp-question-cards-scale" rel="noopener noreferrer nofollow" target="_blank">Open Orchestrators release catch-up, 2026-12-25</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Open Orchestrators published a detailed catch-up on 2026-12-25 covering Multica 0.13 through 0.17, including the MCP server, Docs, question cards and Cloud pricing. The GitHub repository showed 61,735 stars in that report and 62,101 stars in the GitHub API response fetched on 2026-12-28. No independent runtime test was found; the entry uses the vendor's pricing, docs and changelog plus the public release notes and licence.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

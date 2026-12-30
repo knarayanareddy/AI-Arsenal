@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Skill Storage: Prompt Libraries vs Scoped Procedural Memory vs Weight Distillation · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-skill-storage/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent Skill Storage: Prompt Libraries vs Scoped Procedural Memory vs Weight Distillation · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-skill-storage/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent Skill Storage: Prompt Libraries vs Scoped Procedural Memory vs Weight Distillation · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Skill Storage: Prompt Libraries vs Scoped Procedural Memory vs Weight Distillation · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-skill-storage/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent Skill Storage: Prompt Libraries vs Scoped Procedural Memory vs Weight Distillation</h1><div class="ssg-body"><h2>Overview</h2>
+<p>An agent that learns from experience must decide where the lesson lives. Three arXiv papers posted on 2026-12-24 represent three storage tiers: SkillWeave evolves a skill library, an evidence-grounded knowledge base, and applicability conditions from conversational feedback; Lambda Meta Genesis stores executable workflows in hierarchical scopes; RSI-Galaxy evolves agent-harness modules, scales MCP tasks and harness variants, and distils passing traces into model weights. This page is about that storage choice, not about whether the base model is strong enough.</p>
+<h2>The Decision</h2>
+<p>Keep a skill in a prompt or file library while humans still need to read and edit it. Move to scoped procedural memory when skills need evidence, applicability conditions, and promotion or retirement across sessions. Distil into weights only when the workflow is stable, high-volume, and you can verify the trajectories used for training. These tiers can coexist: prompt files can hold the small stable skills, a scoped memory can hold learned procedures, and distillation can be reserved for a narrow, heavily exercised harness.</p>
+<h2>Decision Framework</h2>
+<p>Start with change frequency and auditability. If a procedure changes weekly or a reviewer must inspect each edit, a file-based library is the transparent choice. If the same skill is learned from user feedback and needs to know when it applies, store it with scope and evidence; both SkillWeave and Lambda Meta Genesis use structured stores for this reason. If you choose distillation, check data quality first: RSI-Galaxy filters for passing and efficient trajectories, and its gains depend on the evolved harness and task coverage. Do not treat a fine-tune as a substitute for a missing evaluation harness.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Prompt and skill libraries.</strong> Readable skill files are the easiest place to start. Their weakness is selection and applicability: a growing library consumes context and a model may invoke a skill outside its intended scope. Add an explicit when-to-use field and a short selection stage before moving to a more complex store. For skills with executable steps, record whether the procedure is a checklist or code; a checklist can remain a file, while a procedure that needs state usually belongs in scoped memory or a compiled specialist.</p>
+<p><strong>Scoped procedural memory.</strong> Lambda Meta Genesis introduces Memory Continuation, which organizes experience in hierarchical scopes and separates immediate applicability from whether a skill should be retained across sessions. It reports 88.5% accuracy on 757 questions from four LoCoMo conversations and 91.2% on all 500 LongMemEval-S questions. Those are memory benchmarks, not broad agent-task results, and the abstract does not list baselines or a base model. SkillWeave addresses a different gap: free-form user feedback lacks a success oracle and mixes missing facts with bad procedures. It jointly updates a skill library, an evidence-grounded knowledge base, and per-skill applicability conditions in batches, reporting gains over up to eight memory and skill-evolution baselines on legal, academic, and open-domain tasks without numeric scores in the abstract. Both support the same architectural point: a skill record needs evidence and scope, not only instructions.</p>
+<p><strong>Weight distillation.</strong> RSI-Galaxy treats the harness as the object to improve: it evolves five modules (prompt, plan, tool, memory, compact) over MCP tool tasks, scales task and harness coverage, and distils passing traces into Qwen3.6-27B. It reports improvements on MCPMark, AutomationBench, and SkillsBench; the exact deltas depend on base model and setting. In the collection phase it reports training-pool coverage rising from 52.4% to 79.5% across harness variants and reaching 65.4% on hard cases with no static pass. Distillation is the right tier only when you can generate and verify those trajectories; otherwise the same effort is better spent on harness evaluation and explicit skills.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Storing skills without applicability.</strong> A correct procedure applied to the wrong task is still a failure; record when the skill applies and when it must not be used.</li>
+<li><strong>Mixing facts and procedures without separation.</strong> SkillWeave separates missing facts from procedural lessons and applicability conditions because a single feedback log contains all three.</li>
+<li><strong>Treating benchmark accuracy as agent reliability.</strong> Lambda Meta Genesis's LoCoMo and LongMemEval-S results test historical information use, not multi-tool execution.</li>
+<li><strong>Distilling unverified traces.</strong> A passing-looking trace can teach a shortcut; filter for verified outcomes and efficiency before training.</li>
+<li><strong>Forgetting retirement.</strong> A skill library without a retirement policy accumulates stale procedures; scopes need promotion and deletion rules just as memory records do.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This page is marked evolving because skill evolution and harness distillation are early. SkillWeave and RSI-Galaxy are new preprints, and their abstracts omit key numeric tables; Lambda Meta Genesis uses two memory benchmarks. If model providers add native persistent tool-use memory or if agent harnesses standardize skill packages, the boundary between prompt files, procedural memory, and weights may move. Re-check on your own feedback logs and task distribution before committing to a distillation pipeline.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="../system-design/choose-memory-solution.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Memory Architecture</a> covers factual and episodic memory; this page covers procedures and skills.</li>
+<li><a href="../model-selection/choose-agent-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Framework</a> determines whether skills and scoped stores have a runtime hook.</li>
+<li><a href="../model-selection/agent-performance-investment.md" rel="noopener noreferrer nofollow" target="_blank">Agent Performance Investment: Bigger Base Model vs Harness Engineering vs Domain Post-Training</a> compares harness work with weight training.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.41207" rel="noopener noreferrer nofollow" target="_blank">Evolving Agent Expertise from Conversational Feedback</a> — arXiv:2612.41207, posted 2026-12-24; SkillWeave.</li>
+<li><a href="https://arxiv.org/abs/2612.40671" rel="noopener noreferrer nofollow" target="_blank">Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory</a> — arXiv:2612.40671, posted 2026-12-24; Memory Continuation.</li>
+<li><a href="https://arxiv.org/abs/2612.41368" rel="noopener noreferrer nofollow" target="_blank">RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents</a> — arXiv:2612.41368, posted 2026-12-24; harness evolution and trajectory distillation.</li>
+<li><a href="../system-design/choose-memory-solution.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Memory Architecture</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

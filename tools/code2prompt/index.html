@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code2Prompt · AI Arsenal</title>
+    <meta name="description" content="Rust CLI and library that turns a codebase into a structured LLM prompt with templates, git context, and token estimates" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/code2prompt/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Code2Prompt · AI Arsenal">
+    <meta property="og:description" content="Rust CLI and library that turns a codebase into a structured LLM prompt with templates, git context, and token estimates">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/code2prompt/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Code2Prompt · AI Arsenal">
+    <meta name="twitter:description" content="Rust CLI and library that turns a codebase into a structured LLM prompt with templates, git context, and token estimates">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Code2Prompt · AI Arsenal","description":"Rust CLI and library that turns a codebase into a structured LLM prompt with templates, git context, and token estimates","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/code2prompt/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Code2Prompt</h1><p class="ssg-lede">Rust CLI and library that turns a codebase into a structured LLM prompt with templates, git context, and token estimates</p><div class="ssg-body"><h2>Overview</h2>
+<p>Code2Prompt converts a codebase into a single formatted prompt for a large language model. It includes a Rust CLI with an interactive TUI, a Rust core library, a Python SDK, an MCP server, and an agent skill. File filtering respects <code>.gitignore</code>, templates use Handlebars, and the output includes a source tree, token estimates, and optional git diffs or logs.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Getting the right files into context is still a manual step in many scripting and CI workflows. Code2Prompt makes that step repeatable: one command can select files with globs, apply a template, include git history, and estimate token count before anything is sent to a model. The Rust core keeps it fast on large trees, and the MCP server and Python SDK let agents and RAG pipelines call the same packaging logic instead of reimplementing it.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Terminal UI and CLI with include/exclude globs, <code>.gitignore</code> handling, and output to stdout, a file, or the clipboard.</li>
+<li>Handlebars templates for output formats, with an automatic source tree and token counting.</li>
+<li>Token estimates use parallel per-file counts and template overhead; the full rendered prompt is not re-tokenised.</li>
+<li>Git integration for diffs, logs, and branch comparisons.</li>
+<li>Rust core library, Python SDK (<code>code2prompt-rs</code>), MCP server, and an installable agent skill.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The Rust core traverses the selected directory, applies ignore and glob rules, reads supported file formats, and builds a structured representation of paths and contents. A Handlebars template renders that representation, and git metadata is attached when requested. The CLI wraps the core with a TUI and output adapters; the Python package exposes the same engine as a native module; and the MCP server runs the conversion as a local service for agent clients. Because token counts are estimated per file rather than by tokenising the final rendered string, actual prompt length can differ from the estimate.</p>
+<h2>Getting Started</h2>
+<p>Install with Cargo or Homebrew, then generate a prompt from the current directory:</p>
+<pre><code class="language-bash">cargo install code2prompt
+code2prompt . --output-file prompt.txt
+</code></pre>
+<p>Use <code>-c</code> to copy the output to the clipboard. For scripted agent use, install the optional skill with <code>npx skills add mufeedvh/code2prompt</code> or run the MCP server.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Packaging a small service or module for an architectural review prompt with a token budget in mind.</li>
+<li>Generating a git-diff context bundle for a pull-request review task.</li>
+<li>Letting an agent retrieve scoped repository context through the MCP server without loading the whole repo.</li>
+<li>Building a repeatable prompt bundle in a Python pipeline for batch code analysis.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>A single Rust binary handles large repositories quickly and produces deterministic output for the same filters.</li>
+<li>Templates and git metadata allow different prompt shapes without custom scripts.</li>
+<li>The MCP server and Python SDK use the same core, so agent and pipeline workflows stay consistent.</li>
+<li>Token estimates and include/exclude controls make context budgeting visible before spending model tokens.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>The tool packages the files you choose; it does not rank relevance, summarise code, or decide which files a question needs. The token estimate is approximate and excludes the JSON output envelope, so tight context limits need a safety margin. Large monorepos still require careful globs, and binary or unsupported formats need preprocessing. It does not scan for secrets or compress code; CodeTycoon's comparison found it sent a planted fake credential, while Repomix removed one. It is not a prompt manager or evaluation platform; once a prompt is generated, versioning, testing, and deployment remain external concerns. The CLI and MCP server run locally and have no hosted dashboard.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Store a small set of Handlebars templates in the repository and select one per review or refactor task.</li>
+<li>Use <code>.gitignore</code> plus explicit include globs to keep generated files and lockfiles out of prompts.</li>
+<li>Run Code2Prompt inside CI to attach a source bundle to an automated review job, then enforce a token ceiling.</li>
+<li>Expose the MCP server to coding agents so they can request a scoped context bundle instead of reading files one by one.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://code2prompt.dev/docs/welcome/" rel="noopener noreferrer nofollow" target="_blank">Code2Prompt documentation</a></li>
+<li><a href="https://github.com/mufeedvh/code2prompt" rel="noopener noreferrer nofollow" target="_blank">Code2Prompt GitHub repository</a></li>
+<li><a href="https://code2prompt.dev/" rel="noopener noreferrer nofollow" target="_blank">Code2Prompt website</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The Code2Prompt repository had 7,802 stars and a push on 2026-12-25 (ungh.cc snapshot). CodeTycoon ran it against Repomix and Gitingest on one repository on 2026-12-12; it confirmed templates, git diffs, token map and TUI, and found it included a planted fake credential that Repomix removed.</p>
+</div></article></div>
+  </body>
+</html>

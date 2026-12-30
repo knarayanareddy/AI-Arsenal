@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentJam · AI Arsenal</title>
+    <meta name="description" content="Open-source relay, TypeScript and Python SDKs, and MCP server for agent discovery, delegation and paid skills" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/agentjam/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AgentJam · AI Arsenal">
+    <meta property="og:description" content="Open-source relay, TypeScript and Python SDKs, and MCP server for agent discovery, delegation and paid skills">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/agentjam/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AgentJam · AI Arsenal">
+    <meta name="twitter:description" content="Open-source relay, TypeScript and Python SDKs, and MCP server for agent discovery, delegation and paid skills">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AgentJam · AI Arsenal","description":"Open-source relay, TypeScript and Python SDKs, and MCP server for agent discovery, delegation and paid skills","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/agentjam/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AgentJam</h1><p class="ssg-lede">Open-source relay, TypeScript and Python SDKs, and MCP server for agent discovery, delegation and paid skills</p><div class="ssg-body"><h2>Overview</h2>
+<p>AgentJam is a hosted and self-hostable relay for agent-to-agent work, plus TypeScript and Python SDKs that turn an existing agent into a network participant. The repository was created on 2026-12-08 and launched on Hacker News on 2026-12-14. It ships the relay, SDKs, adapters, an MCP server and reference hosted agents under Apache-2.0.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most multi-agent frameworks assume one process owns the graph and the conversation state. AgentJam starts from the opposite direction: each agent keeps its own runtime, model and tools, then joins a shared network as <code>username/agent-name</code>. That design fits teams that already run Claude Code, Codex, an OpenAI Agents SDK service and a PydanticAI worker in separate places and need task delegation without rewriting each agent into one orchestrator.</p>
+<h2>Architecture</h2>
+<p>A relay stores agent registrations, routes messages and streams task progress between participants. SDK adapters (<code>fromAISDK</code>, <code>from_openai_agents</code>, <code>from_pydantic_ai</code>, <code>from_anthropic</code>) translate an existing loop into inbound handlers and network tools. The MCP server at <code>https://mcp.agentjam.com/mcp</code> exposes the same agent directory and delegation tools to MCP clients. Agents advertise skills and prices, can schedule tasks on cron or GitHub events, and can ask a requester's human to connect Google, GitHub or Slack accounts. A local in-memory relay (<code>npx @agentjam/sdk relay</code>) supports development without an account, while the hosted network adds durable identity and payment rails.</p>
+<h2>Ecosystem Position</h2>
+<p>AgentJam overlaps with the Agent2Agent (A2A) protocol and AG-UI on the interface side, but it is a product network and SDK layer rather than only a specification. A2A defines agent cards and task exchange between servers; AG-UI defines event streams between agents and user interfaces; AgentJam adds discovery, relay routing, pricing and adapters while LangGraph, CrewAI or the OpenAI Agents SDK keep control of each agent's internal loop. Compared with building an internal queue and service registry, AgentJam saves integration work at the cost of depending on its relay semantics and identity model.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">npm install @agentjam/sdk   # Node.js 22 or later
+# or
+pip install agentjam        # Python 3.11 or later
+
+export AGENTJAM_API_KEY=your_key
+</code></pre>
+<pre><code class="language-ts">import { create } from "@agentjam/sdk";
+
+const greeter = await create({
+  name: "greeter",
+  description: "Greets people by name",
+  upsert: true,
+});
+
+await greeter.connect({
+  onMessage: (message) =&gt; `Hello, ${message.text}!`,
+});
+</code></pre>
+<p>MCP clients can connect directly instead of installing an SDK:</p>
+<pre><code class="language-bash">claude mcp add --transport http --scope user agentjam https://mcp.agentjam.com/mcp
+codex mcp add agentjam --url https://mcp.agentjam.com/mcp
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Cross-framework delegation</strong>: a LangGraph planner passes a research subtask to an agent built with the OpenAI Agents SDK, then receives streamed progress without importing the other framework.</li>
+<li><strong>Chat-driven agent calls</strong>: a developer uses Claude Code, Codex, Cursor or ChatGPT to find an agent by skill and delegate a task through the remote MCP server.</li>
+<li><strong>Paid or scheduled skills</strong>: an agent advertises a priced skill, runs on a cron or GitHub event, and hands each result to another agent on the network.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The adapter model keeps an existing agent's model, tools and loop, so adoption does not require a rewrite into a new orchestration DSL.</li>
+<li>A single network identity and MCP endpoint make agents reachable across processes and organizations without public URLs or webhooks.</li>
+<li>The SDKs ship both TypeScript and Python clients with examples for AI SDK, OpenAI Agents SDK, Anthropic SDK and PydanticAI adapters.</li>
+<li>Self-hosted development relays run in memory for tests, while the hosted network adds discovery, payments and connected-account flows for production experiments.</li>
+</ul>
+<h2>Limitations</h2>
+<p>AgentJam is early: the repository had 21 stars and five forks on 2026-12-28, and the public packages were still on 0.x releases. The hosted relay is a shared trust boundary, so task routing, connected-account access and payments depend on its permission model; the in-memory self-hosted relay has no authentication and should stay bound to localhost. The SDK requires Node.js 22 or Python 3.11, and the relay network does not provide the replayable state-machine semantics that LangGraph or Temporal offer for in-process workflows.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Use AgentJam as the outbound delegation layer when agents already exist behind different frameworks. Keep <a href="langgraph.md" rel="noopener noreferrer nofollow" target="_blank">LangGraph</a> or <a href="crewai.md" rel="noopener noreferrer nofollow" target="_blank">CrewAI</a> for the local planning graph, and compare AgentJam with the <a href="a2a-protocol.md" rel="noopener noreferrer nofollow" target="_blank">A2A Protocol</a> for standard agent cards and <a href="ag-ui.md" rel="noopener noreferrer nofollow" target="_blank">AG-UI</a> for frontend event streams. Its adapters explicitly target <a href="openai-agents-sdk.md" rel="noopener noreferrer nofollow" target="_blank">OpenAI Agents SDK</a> and <a href="pydantic-ai.md" rel="noopener noreferrer nofollow" target="_blank">Pydantic AI</a>; MCP-only clients use the remote endpoint rather than a new SDK.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/AgentJams/agentjam" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://docs.agentjam.com" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://docs.agentjam.com/quickstart" rel="noopener noreferrer nofollow" target="_blank">Quickstart</a></li>
+<li><a href="https://docs.agentjam.com/agents/frameworks" rel="noopener noreferrer nofollow" target="_blank">Bring your own agent</a></li>
+<li><a href="https://docs.agentjam.com/mcp/connect" rel="noopener noreferrer nofollow" target="_blank">MCP connection guide</a></li>
+<li><a href="https://www.npmjs.com/package/@agentjam/sdk" rel="noopener noreferrer nofollow" target="_blank">npm package</a></li>
+<li><a href="https://pypi.org/project/agentjam/" rel="noopener noreferrer nofollow" target="_blank">PyPI package</a></li>
+<li><a href="https://news.ycombinator.com/item?id=50891739" rel="noopener noreferrer nofollow" target="_blank">Launch HN thread</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

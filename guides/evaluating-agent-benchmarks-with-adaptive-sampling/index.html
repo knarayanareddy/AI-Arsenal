@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluating Agent Benchmarks with Adaptive Sampling · AI Arsenal</title>
+    <meta name="description" content="Set an error tolerance before evaluating an agent, then sample tasks sequentially until that tolerance is met instead of running the full suite every time" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/evaluating-agent-benchmarks-with-adaptive-sampling/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Evaluating Agent Benchmarks with Adaptive Sampling · AI Arsenal">
+    <meta property="og:description" content="Set an error tolerance before evaluating an agent, then sample tasks sequentially until that tolerance is met instead of running the full suite every time">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/evaluating-agent-benchmarks-with-adaptive-sampling/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Evaluating Agent Benchmarks with Adaptive Sampling · AI Arsenal">
+    <meta name="twitter:description" content="Set an error tolerance before evaluating an agent, then sample tasks sequentially until that tolerance is met instead of running the full suite every time">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Evaluating Agent Benchmarks with Adaptive Sampling · AI Arsenal","description":"Set an error tolerance before evaluating an agent, then sample tasks sequentially until that tolerance is met instead of running the full suite every time","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/evaluating-agent-benchmarks-with-adaptive-sampling/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Evaluating Agent Benchmarks with Adaptive Sampling</h1><p class="ssg-lede">Set an error tolerance before evaluating an agent, then sample tasks sequentially until that tolerance is met instead of running the full suite every time</p><div class="ssg-body"><h2>Overview</h2>
+<p>Agent benchmarks are expensive because each task is an execution, sometimes with several attempts. <em>Titrate</em> (posted 2026-12-24) starts from a different question: how many more tasks are worth running depends on the error the evaluator is willing to tolerate. On SWE-bench Verified, an estimate can be off by twenty successes and still be within four percentage points of the full score; on CORE-bench Hard, an error of two successes is already too large. The paper lets the evaluator choose a tolerance in points, selects tasks successively, and stops when the calibrated estimate is accurate enough. On six benchmarks it reports lower mean absolute error than adaptive baselines at the same budget and different tradeoffs between coverage and runs.</p>
+<h2>Why It's in the Arsenal</h2>
+<p><a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a> explains what to measure; this guide addresses how many executions to buy. <a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a> recommends regression gates, but a gate that runs every expensive agent task on every pull request is impractical. A tolerance-first stopping rule gives an engineering team a defensible way to trade eval cost against uncertainty, and it makes the uncertainty itself part of the report.</p>
+<h2>Key Features</h2>
+<ul>
+<li>The evaluator declares a tolerance in percentage points, and the number of tasks varies with the observed results instead of being fixed in advance.</li>
+<li>The procedure selects tasks successively. It calibrates its stopping decision by replaying on earlier agents with known full-suite answers, then uses the observed errors to predict whether the current estimate is within tolerance.</li>
+<li>A randomized version can dispense with historical agent records, and a conformal version provides a formal risk bound.</li>
+<li>Across six benchmarks and six baselines, the largest reduction in mean absolute error over an adaptive baseline at equal budget was 30%, as reported in the abstract.</li>
+<li>At a four-point tolerance, the target was 95% coverage; observed coverage was 91–97% across benchmarks on random splits, compared with as little as 73% for the strongest adaptive baseline.</li>
+<li>For benchmarks with multiple attempts per task, the procedure runs one complete pass, then decides which tasks deserve another attempt; the abstract reports about 20% fewer runs than uniform repeating.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The stopping rule lives in the evaluation controller, outside the agent. First, define the metric and tolerance — for example, success-rate error within four points. The controller orders or samples tasks, runs an agent on one task, updates the estimate, and asks whether the predicted error is within tolerance. The calibration model uses earlier agents' full-run results to learn how partial-run errors relate to final errors. The randomized variant removes the need for historical agents at the cost of a different sampling scheme; the conformal variant wraps the procedure in a formal risk guarantee.</p>
+<p>For multi-attempt benchmarks, the controller should not run the same number of attempts on every task. It can complete one pass over all tasks, estimate which tasks contribute most to uncertainty, and spend the remaining budget on those tasks. The paper notes that this saved roughly a fifth of runs for similar error, but the exact saving depends on the benchmark and tolerance. The output of an evaluation should include the point estimate, the tolerance target, the realised coverage or confidence statement, and the actual number of task executions.</p>
+<h2>Getting Started</h2>
+<ol>
+<li>Choose the decision you need to make: a coarse regression check can tolerate a wider interval than a leaderboard submission.</li>
+<li>Set the tolerance in metric points. Check how many task outcomes fit inside it on your benchmark; the paper's contrast between SWE-bench Verified and CORE-bench Hard shows the scale differs by benchmark.</li>
+<li>Keep a small library of previous agent runs with full-suite answers. Use them to calibrate stopping risks instead of assuming partial-run error is independent of the agent.</li>
+<li>Run tasks sequentially and report the stopping point and the estimated error. Do not compare a stopped estimate with a full-suite number from another run as if both had the same precision.</li>
+<li>For multi-attempt setups, run one complete pass first, then allocate extra attempts to high-uncertainty tasks; record attempts per task so the saving can be audited.</li>
+<li>Re-baseline when the agent harness, model family, or task mixture changes; historical calibration records from a very different agent may mislead the stopping rule.</li>
+</ol>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Pull-request gate:</strong> stop once the success-rate estimate is within a tolerance that is tight enough to catch a meaningful regression.</li>
+<li><strong>Model selection:</strong> compare candidate agents at equal execution budget while reporting uncertainty rather than a single point estimate.</li>
+<li><strong>Leaderboard or report submission:</strong> use the conformal version when a formal risk statement is needed, and disclose the tolerance and realised coverage.</li>
+<li><strong>Multi-attempt sweeps:</strong> avoid repeating all tasks uniformly by running one pass and concentrating retries where uncertainty is highest.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The method matches the actual cost structure of agent evaluation: executions are expensive and their variance differs by benchmark. Explicit tolerance makes the tradeoff between confidence and cost visible to decision makers. The coverage and mean-absolute-error results are more informative than a claim that a smaller sample "looks close" to the full run.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>This is an abstract-level review; no code link was listed in the arXiv record, and no harness was run. The calibration assumes earlier agents are representative of the agent being evaluated, and the paper notes there are relatively few such agents. The conformal guarantee depends on its assumptions and exchangeability; a shift in task distribution can invalidate coverage. Stopping early is risky for rare failure classes, safety evaluations, or per-category reporting where a small subgroup needs enough samples. If the full suite is cheap or the decision is high-stakes, run it. The ICLR 2027 note is from the arXiv comment and is not a published proceedings claim.</p>
+<h2>Integration Patterns</h2>
+<p>Use this guide with the CI gate and online sampling in <a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a>: the gate can use tolerance-based stopping, while online production scoring keeps watching for rare failures. Connect the reported uncertainty to <a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a> and pair it with <a href="./verifying-agent-completion-with-production-replay.md" rel="noopener noreferrer nofollow" target="_blank">Verifying Agent Completion with Production Replay</a> when success requires post-deployment behaviour, not just a score on a static task set.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40453" rel="noopener noreferrer nofollow" target="_blank">Titrate: Evaluating LLM agents with fewer executions</a> — arXiv:2612.40453, posted 2026-12-24.</li>
+<li><a href="https://arxiv.org/pdf/2612.40453" rel="noopener noreferrer nofollow" target="_blank">Paper PDF</a></li>
+<li><a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a></li>
+<li><a href="./evals-in-production.md" rel="noopener noreferrer nofollow" target="_blank">Evals in Production</a></li>
+<li><a href="./verifying-agent-completion-with-production-replay.md" rel="noopener noreferrer nofollow" target="_blank">Verifying Agent Completion with Production Replay</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The paper was posted to arXiv on 2026-12-24 and lists ICLR 2027 in its arXiv comments. No official code link or independent reproduction was identified when checked on 2026-12-28.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

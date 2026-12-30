@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MLServer · AI Arsenal</title>
+    <meta name="description" content="Python inference server implementing the KServe V2 protocol, with multi-model serving, adaptive batching and runtime plugins" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/mlserver/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MLServer · AI Arsenal">
+    <meta property="og:description" content="Python inference server implementing the KServe V2 protocol, with multi-model serving, adaptive batching and runtime plugins">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/mlserver/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MLServer · AI Arsenal">
+    <meta name="twitter:description" content="Python inference server implementing the KServe V2 protocol, with multi-model serving, adaptive batching and runtime plugins">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MLServer · AI Arsenal","description":"Python inference server implementing the KServe V2 protocol, with multi-model serving, adaptive batching and runtime plugins","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/mlserver/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MLServer</h1><p class="ssg-lede">Python inference server implementing the KServe V2 protocol, with multi-model serving, adaptive batching and runtime plugins</p><div class="ssg-body"><h2>Overview</h2>
+<p>MLServer is an open-source Python inference server for machine-learning models. It implements the KServe V2 Dataplane protocol over both REST and gRPC, supports multiple models in one process, and runs models through pluggable inference runtimes. The project is part of the Seldon ecosystem and integrates with KServe and Seldon Core on Kubernetes. It is aimed at classic ML models, not large language models.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Many AI systems include a mix of gradient-boosted models, classifiers, embedding models and LLM calls. MLServer gives the classic models a standard serving contract: V2 requests, multi-model endpoints, batching and worker scaling. It is lighter than a full serving platform and more standard than a custom Flask service, which makes it useful when KServe or Seldon Core is already in the stack.</p>
+<h2>Key Features</h2>
+<ul>
+<li>KServe V2 Inference Protocol support over REST and gRPC.</li>
+<li>Multi-model serving within a single server process.</li>
+<li>Adaptive batching that groups requests on the fly, and parallel inference workers for vertical scaling.</li>
+<li>Framework runtime packages such as <code>mlserver-sklearn</code>, plus support for custom runtimes.</li>
+<li>Integration with Seldon Core and KServe for Kubernetes-native deployment.</li>
+<li>Model settings in <code>model-settings.json</code> for models, versions and batching configuration.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>MLServer is a Python process that loads models defined by <code>model-settings.json</code> files or runtime discovery. Each model maps to an inference runtime, such as scikit-learn or a custom Python class. Incoming V2 REST or gRPC requests are decoded into tensors, optionally grouped by the adaptive batching middleware, then dispatched to runtime workers. Parallel inference workers let the server use multiple processes for CPU-bound models. On Kubernetes, KServe or Seldon Core creates MLServer pods and routes V2 requests to them; outside Kubernetes, the same process runs locally or in a container.</p>
+<h2>Getting Started</h2>
+<p>Install the server and the runtime for your framework:</p>
+<pre><code class="language-bash">pip install mlserver mlserver-sklearn
+</code></pre>
+<p>Place a trained model and a <code>model-settings.json</code> file in a directory, then start the server with <code>mlserver start .</code>. MLServer serves V2 REST and gRPC endpoints for that model. The docs and examples cover scikit-learn, custom runtimes, batching settings and Kubernetes deployment with KServe or Seldon Core.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Serving scikit-learn or gradient-boosted models in a RAG or ranking pipeline over KServe V2.</li>
+<li>Hosting many small CPU models in one process instead of one deployment per model.</li>
+<li>Deploying a custom Python pre- or post-processing runtime through KServe or Seldon Core.</li>
+<li>Adding adaptive batching to improve throughput for CPU inference services.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Standard KServe V2 REST and gRPC APIs avoid a proprietary client contract.</li>
+<li>Multi-model serving and per-model settings simplify managing many small models.</li>
+<li>Adaptive batching and parallel workers are built in rather than hand-rolled in Flask.</li>
+<li>Works with KServe and Seldon Core and runs standalone for local development.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Not an LLM server: it lacks the paged attention, KV-cache management and tensor parallelism that vLLM or SGLang provide.</li>
+<li>Python runtime overhead makes it less suitable for very latency-sensitive or tiny models where C++ or Rust servers win.</li>
+<li>Each framework needs its runtime package or a custom runtime implementation; it is not a universal model loader.</li>
+<li>Running it at production scale still requires Kubernetes or a process manager, health checks and observability around the server.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Deploy MLServer as a KServe predictor or Seldon Core component and route V2 requests through the KServe ingress or Seldon gateway.</li>
+<li>Use the same server for feature-scoring models that sit beside an LLM gateway, keeping model versions under one deployment.</li>
+<li>Tune adaptive batching and worker counts per model based on request rate and p99 latency, not only CPU utilization.</li>
+<li>Build a custom runtime for feature preprocessing so the API accepts raw data while the model receives tensors.</li>
+<li>Export logs and metrics to the existing stack and verify V2 protocol compatibility with each client library.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/SeldonIO/MLServer" rel="noopener noreferrer nofollow" target="_blank">MLServer GitHub repository</a></li>
+<li><a href="https://mlserver.readthedocs.io/" rel="noopener noreferrer nofollow" target="_blank">MLServer documentation</a></li>
+<li><a href="https://mlserver.readthedocs.io/en/latest/quickstart.html" rel="noopener noreferrer nofollow" target="_blank">MLServer quickstart</a></li>
+<li><a href="https://github.com/SeldonIO/seldon-core" rel="noopener noreferrer nofollow" target="_blank">Seldon Core repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>MLServer is part of the Seldon ecosystem with KServe integration; the arXiv:2411.10337 benchmark evaluated it against other serving frameworks. No hands-on test was run here.</p>
+</div></article></div>
+  </body>
+</html>

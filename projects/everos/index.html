@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EverOS · AI Arsenal</title>
+    <meta name="description" content="Local-first Markdown memory layer for AI agents, with user profiles, episodes, skills and rebuildable SQLite/LanceDB indexes" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/everos/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="EverOS · AI Arsenal">
+    <meta property="og:description" content="Local-first Markdown memory layer for AI agents, with user profiles, episodes, skills and rebuildable SQLite/LanceDB indexes">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/everos/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="EverOS · AI Arsenal">
+    <meta name="twitter:description" content="Local-first Markdown memory layer for AI agents, with user profiles, episodes, skills and rebuildable SQLite/LanceDB indexes">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"EverOS · AI Arsenal","description":"Local-first Markdown memory layer for AI agents, with user profiles, episodes, skills and rebuildable SQLite/LanceDB indexes","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/everos/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>EverOS</h1><p class="ssg-lede">Local-first Markdown memory layer for AI agents, with user profiles, episodes, skills and rebuildable SQLite/LanceDB indexes</p><div class="ssg-body"><h2>Overview</h2>
+<p>EverOS is a shared, local-first memory layer for AI agents. It keeps durable memory as real Markdown files under <code>~/.everos/</code>, with separate areas for a user profile, daily episode memories, reusable agent skills and shared knowledge. Derived search state lives in SQLite and a rebuildable LanceDB index, so the files remain the source of truth.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Agent memory is usually trapped in a vector store or a database schema that users cannot read or diff. EverOS takes the opposite position: memory should be plain files an operator can inspect in an editor, version with Git and back up directly. It also separates user preferences, episodic memories and reusable <code>SKILL.md</code> files, which is a useful data model for multi-agent workspaces where several tools need the same context.</p>
+<h2>Architecture</h2>
+<p>The storage layout in the README places user data under <code>users/</code> with a <code>user.md</code> profile and dated episode files, agent skills under <code>agents/skills/&lt;skill&gt;/SKILL.md</code>, shared knowledge under <code>knowledge/</code>, and derived state under <code>.index/</code>. SQLite holds runtime state and a LanceDB index is rebuildable with <code>everos cascade rebuild</code> without losing that runtime state. Memory is scoped by <code>user_id</code>, <code>app_id</code> and <code>project_id</code>, and the HTTP API exposes endpoints such as <code>/api/v2/memory/add</code>, <code>/api/v2/memory/flush</code> and <code>/api/v2/memory/search</code>.</p>
+<p>EverOS connects to agents through native plugins for Claude Code, Codex, OpenClaw, DeepSeek Harness, Hermes and others, a stdio MCP server, or an OAuth cloud MCP endpoint. Local usage requires Python 3.12+ and one LLM API key (OpenRouter by default, with OpenAI-compatible providers or Ollama supported). The project also handles images, PDFs, audio and Office documents, and describes voiceprint and edge-device reference stacks for shared hardware. For comparison, the README sets EverOS against OpenViking's virtual filesystem, Hindsight's PostgreSQL storage and Mem0's vector-database approach.</p>
+<h2>Ecosystem Position</h2>
+<p>EverOS competes with OpenViking, Hindsight and MemOS-style memory systems. Compared with OpenViking, which exposes a virtual <code>viking://</code> filesystem with vector indexing, EverOS uses ordinary Markdown files and embedded indexes. Compared with Hindsight, which relies on PostgreSQL, EverOS is designed for zero-infrastructure local mode. Compared with Mem0, which is a drop-in memory API commonly backed by a vector database, EverOS keeps the human-readable file as the primary artifact. It is not an agent runtime or a general RAG engine; other applications call its API, MCP server or plugins for memory operations.</p>
+<h2>Getting Started</h2>
+<p>For local use, install the package, initialize the workspace, add an API key under the <code>[llm]</code> section of <code>~/.everos/everos.toml</code>, and start the server on port 8000. The README also provides one-command plugins for major agents and a cloud MCP endpoint. Start with a scratch workspace and one test conversation before pointing several agents at the same memory directory.</p>
+<pre><code class="language-bash">pip install everos &amp;&amp; everos init
+everos server start
+</code></pre>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Cross-agent continuity</strong>: let a coding agent in one IDE and a personal agent in a chat app recall the same user preferences and prior decisions.</li>
+<li><strong>Auditable personal memory</strong>: keep memory in Markdown files that can be reviewed, edited, versioned and backed up without a dedicated database.</li>
+<li><strong>Edge or shared-device memory</strong>: use the local-first layout with multimodal inputs and device-oriented reference stacks for environments that cannot depend on a remote memory service.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Human-readable Markdown files as source of truth make memory transparent and portable.</li>
+<li>Embedded SQLite and LanceDB remove external database dependencies in local mode.</li>
+<li>Separate storage for user profiles, episodes, skills and shared knowledge supports different memory lifetimes.</li>
+<li>Many first-party plugins and an MCP option reduce integration work across agents.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Memory extraction and background updates need an LLM API key; without one, only raw storage and search remain useful.</li>
+<li>The project reports strong LoCoMo, LongMemEval, EverMemBench and SubtleMemory scores, but these are project-run benchmarks; no independent reproduction was verified.</li>
+<li>Local mode is not a multi-tenant service. File permissions, backups and concurrent access need operator care.</li>
+<li>Cloud MCP mode sends memory operations to a remote endpoint, which changes the privacy and data-residency profile.</li>
+<li>Search latency varies by mode: the README reports a 0.27 s median for hybrid local search versus about 6.7 s for agentic search, so deep retrieval is not free.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>EverOS sits in data-and-retrieval beside OpenViking, Hindsight and MemOS. It is closest to a file-native memory backend for agent systems, and pairs naturally with coding agents and orchestration tools that need persistent user or project context. Use it as a reference when comparing database-backed memory with inspectable file workflows.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://docs.evermind.ai" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/EverMind-AI/EverOS/blob/main/docs/mcp.md" rel="noopener noreferrer nofollow" target="_blank">MCP setup guide</a></li>
+<li><a href="https://github.com/EverMind-AI/EverOS/blob/main/docs/how-memory-works.md" rel="noopener noreferrer nofollow" target="_blank">How memory works</a></li>
+<li><a href="https://github.com/EverMind-AI/EverOS" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

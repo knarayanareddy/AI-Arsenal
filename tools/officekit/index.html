@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Extend OfficeKit · AI Arsenal</title>
+    <meta name="description" content="Open-source Rust parsers, React viewers, and editors for Word, Excel, and PowerPoint, plus a paid agent editing SDK" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/officekit/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Extend OfficeKit · AI Arsenal">
+    <meta property="og:description" content="Open-source Rust parsers, React viewers, and editors for Word, Excel, and PowerPoint, plus a paid agent editing SDK">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/officekit/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Extend OfficeKit · AI Arsenal">
+    <meta name="twitter:description" content="Open-source Rust parsers, React viewers, and editors for Word, Excel, and PowerPoint, plus a paid agent editing SDK">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Extend OfficeKit · AI Arsenal","description":"Open-source Rust parsers, React viewers, and editors for Word, Excel, and PowerPoint, plus a paid agent editing SDK","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/officekit/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Extend OfficeKit</h1><p class="ssg-lede">Open-source Rust parsers, React viewers, and editors for Word, Excel, and PowerPoint, plus a paid agent editing SDK</p><div class="ssg-body"><h2>Overview</h2>
+<p>Extend OfficeKit is an open-source toolkit for reading, displaying, and editing Microsoft Office files. It combines Rust parsers and renderers with WebAssembly and Python bindings, React viewer and editor components, and a separate paid SDK that lets agents edit Word, Excel, and PowerPoint documents. Extend launched OfficeKit on 2026-12-22 with an MIT-licensed core and a Pro tier.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most document parsers in the catalog turn Office files into Markdown or plain text for retrieval. OfficeKit keeps the document model and adds rendering and editing, which is useful when an application needs to show a Word file, change an Excel sheet, or let an agent produce a native Office artifact rather than a text summary. The MIT-licensed parser and viewer packages also give teams a self-hosted option next to MarkItDown and Docling.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Native parsers for Word (DOCX, DOC, ODT), PowerPoint (PPTX, PPT, ODP), and Excel (XLSX, with limited XLS and XLSM support).</li>
+<li>React packages for viewing Word and Excel documents, plus Word and Excel editors on the free tier.</li>
+<li>Rust crates for document models, Office chart and artwork rendering, OpenDocument packages, and WebAssembly bindings.</li>
+<li>Python packages (<code>extend-pages</code>, <code>extend-slides</code>, <code>extend-office-art</code>) and npm packages under the <code>@extend-ai</code> scope.</li>
+<li>A Pro Office Agent Kit with DOCX, XLSX, and PPTX editing packages for agent workflows.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>OfficeKit separates native parsing from rendering. Rust crates such as <code>extend-pages</code> and <code>extend-slides</code> read Office packages into structured document models, while <code>extend-odf</code> handles OpenDocument containers and <code>extend-office-charts</code> and <code>extend-office-art</code> render charts, pictures, shapes, and connectors. WebAssembly builds of those crates power the npm packages, and Python bindings wrap the same native crates. React components consume the parsed models for display and editing. Office fonts load from a separate package, and the chart renderer has a default entry for common 2D chart families and a <code>/full</code> entry for more families. The repository was created on 2026-12-22 and contains three commits and no GitHub release tags at review time.</p>
+<h2>Getting Started</h2>
+<p>Install the package for the format you need. The README documents both JavaScript and Python entry points:</p>
+<pre><code class="language-bash">npm install @extend-ai/pages
+# or: pip install extend-pages
+</code></pre>
+<pre><code class="language-js">import { loadPages } from "@extend-ai/pages";
+
+const pages = await loadPages();
+const { model } = pages.build_doc_model_from_bytes(bytes);
+</code></pre>
+<p>The <a href="https://docs.extend.ai/office-kit/overview" rel="noopener noreferrer nofollow" target="_blank">OfficeKit documentation</a> lists each package, live playground, and component. The Pro agent-editing SDK costs $149 per month or $1,200 per year and needs an Extend license key.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>In-browser Office viewer</strong>: render DOCX or XLSX files inside a React application without uploading them to a conversion API.</li>
+<li><strong>Extraction before retrieval</strong>: parse Word or PowerPoint content into a structured model on the server, then select text and tables for indexing.</li>
+<li><strong>Agent editing</strong>: let an agent update a Word or Excel file through the Pro Office Agent Kit and return the native document to the user.</li>
+</ol>
+<h2>Strengths</h2>
+<p>OfficeKit covers parsing, viewing, and editing in one repository, with Rust, WebAssembly, TypeScript, and Python surfaces around the same model. The free packages are MIT-licensed, and Extend maintains them alongside a commercial document API. Bundled font and map data have separate notices, which is useful for teams that audit third-party asset licenses.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>The project is very new: 65 stars, three commits, and no tagged releases on 2026-12-28. The agent editing SDK is paid and its output quality was not tested for this entry. OfficeKit is not an OCR system and does not cover PDFs; scanned documents need another parser. Rendering fidelity depends on installed or bundled fonts and on browser WebAssembly support, and unsupported chart layouts can render as <code>null</code>. The README notes separate licenses for bundled assets and dependencies, so a commercial deployment should review those notices rather than treating the MIT root license as the whole story.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Use the React viewer as a document preview in an application, and keep parsing on the server if the document should not reach the client.</li>
+<li>Run <code>extend-pages</code> or <code>extend-slides</code> in a worker to produce structured JSON, then feed selected blocks to your retrieval or extraction pipeline.</li>
+<li>Keep the free core and the Pro agent-editing key in separate configuration paths, so a missing or expired license does not break document viewing.</li>
+<li>Pair OfficeKit with a PDF parser for mixed Office and PDF corpora, since OfficeKit handles Office formats rather than scanned PDF pages.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.extend.ai/officekit" rel="noopener noreferrer nofollow" target="_blank">OfficeKit product page</a></li>
+<li><a href="https://docs.extend.ai/office-kit/overview" rel="noopener noreferrer nofollow" target="_blank">OfficeKit documentation</a></li>
+<li><a href="https://github.com/extend-hq/office-kit" rel="noopener noreferrer nofollow" target="_blank">OfficeKit GitHub repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>OfficeKit appeared on Hacker News as a Show HN post on 2026-12-22, with 4 points and no comments. The GitHub repository had 65 stars on 2026-12-28, three commits, and no tagged releases. No independent benchmark or third-party review was found; the documentation and pricing come from Extend's own pages.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Leak Scanner · AI Arsenal</title>
+    <meta name="description" content="Client-side Python CLI and browser workbench that scans Cursor, Claude Code, Codex and Windsurf transcripts for leaked secrets" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/agent-leak-scan/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent Leak Scanner · AI Arsenal">
+    <meta property="og:description" content="Client-side Python CLI and browser workbench that scans Cursor, Claude Code, Codex and Windsurf transcripts for leaked secrets">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/agent-leak-scan/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent Leak Scanner · AI Arsenal">
+    <meta name="twitter:description" content="Client-side Python CLI and browser workbench that scans Cursor, Claude Code, Codex and Windsurf transcripts for leaked secrets">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Leak Scanner · AI Arsenal","description":"Client-side Python CLI and browser workbench that scans Cursor, Claude Code, Codex and Windsurf transcripts for leaked secrets","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/agent-leak-scan/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent Leak Scanner</h1><p class="ssg-lede">Client-side Python CLI and browser workbench that scans Cursor, Claude Code, Codex and Windsurf transcripts for leaked secrets</p><div class="ssg-body"><h2>Overview</h2>
+<p>Agent Leak Scanner is a free, client-side tool for checking whether AI coding agents left credentials in local transcript files. The package is a Python 3 script with no third-party dependencies, plus a browser workbench for dropping local transcript files. It auto-discovers data from Cursor, Claude Code, Codex, Antigravity and Windsurf; for Cursor's SQLite store it uses a read-only online backup. The scan looks for GitHub PATs, cloud keys, database passwords and bearer tokens, masks what it finds, and exports HTML, JSON or SARIF 2.1.0 reports. The page launched on Hacker News on 2026-12-23 and offers paid redaction, triage and audit services alongside the free MIT CLI.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The security risk is specific: an agent's shell commands and MCP tool results can contain environment variables or credentials that were never typed into the prompt, and those results are persisted in local JSONL and SQLite transcripts. A developer who wants to know whether a laptop is affected can run a local scan in about 10 seconds instead of waiting for a central security team. The tool's local-first design also matters for incident response: a report can be produced without copying raw logs to a vendor. The evidence is limited, though. The vendor's 700x and 768.8x spillover figures are self-reported, the client-side no-upload claim was not independently verified here, and the free CLI is a one-shot scanner rather than continuous protection.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Python 3 standard-library CLI with zero third-party dependencies; the page shows a 10-second local run and a synthetic <code>--demo</code> mode.</li>
+<li>Auto-discovery of local transcripts from Cursor, Claude Code, Codex, Antigravity and Windsurf, including a read-only SQLite online backup for Cursor's database.</li>
+<li>A browser audit workbench that processes dropped <code>.jsonl</code>, <code>.json</code>, <code>.log</code> and <code>.md</code> files without uploading them.</li>
+<li>Masked findings with severity and an exposure score; export to CISO-oriented HTML, JSON and SARIF 2.1.0.</li>
+<li>A paid self-serve kit with a 44-rule redaction engine for checksum-validated formats such as Luhn, CN ID, KSA PDPL and IBAN, plus MCP and SQLite backup scripts.</li>
+<li>Paid async triage ($29 priority direct message or $99 call) and B2B audits from $999 for teams deploying internal MCP servers, according to the page.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The free scanner is a single Python file downloaded from the product page. When run, it looks in the standard local data locations for the supported agents and reads their transcript files; Cursor's SQLite database is opened through a read-only online backup so the live file is not changed. Pattern and checksum detectors match credential-like strings, then the results are masked before they are written into a report. The browser workbench moves the same idea into the tab: the user selects local files, the page reads them with the browser File API and performs the audit client-side. The page also offers a Rust <code>chat-memory-mcp scan</code> command and a paid kit that installs redaction rules and backup scripts. The scan is a local audit; nothing in the free CLI installs continuous runtime guardrails on the agent, which is why the page offers a separate redaction kit and audit service.</p>
+<h2>Getting Started</h2>
+<p>The page gives the download and run commands directly:</p>
+<pre><code class="language-bash">curl -fsSL https://tools.imuxuan.com/agent-leak-scan/agent-leak-scan.py -o agent-leak-scan.py
+python3 agent-leak-scan.py --demo
+python3 agent-leak-scan.py --html agent-audit.html
+</code></pre>
+<p>Run <code>--demo</code> first: it uses synthetic data and does not touch real transcripts. For a real audit, run the third command on the machine that holds the agent logs, then review the masked HTML report. The browser workbench at the product page can be used instead when you prefer to drop individual transcript files into a local tab. Before rotating credentials, confirm each masked finding in the original system; a scanner match is a lead, not proof that a key is live.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Laptop exposure check</strong>: a developer who uses Cursor and Claude Code runs the CLI before a security review to see whether API keys or database URLs appear in local transcripts.</li>
+<li><strong>Incident response</strong>: a security team receives a masked HTML or SARIF report from an engineer's machine and can triage findings without collecting raw conversation logs.</li>
+<li><strong>Synthetic validation</strong>: a security engineer runs <code>--demo</code> to see which transcript paths and finding types the tool detects before relying on it in an audit.</li>
+<li><strong>Pre-rollout MCP review</strong>: a team planning to connect internal MCP servers uses the scanner to check existing logs, then considers the paid redaction rules and checklist to reduce future spillover.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The tool targets a concrete and often overlooked leak surface: credentials embedded in tool outputs and then persisted in agent transcripts, not just secrets typed into prompts.</li>
+<li>Local execution and zero third-party Python dependencies reduce the setup and data-sharing burden; a masked SARIF report fits an existing security workflow.</li>
+<li>The browser workbench and synthetic demo provide two low-risk ways to inspect the scanner before running it on real local logs.</li>
+<li>The pricing is explicit: a free MIT CLI, a $19 self-serve kit, $29-$99 triage and B2B audits from $999, so the free versus paid boundary is easy to understand.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The "100% client-side, zero upload" claim is the vendor's; this entry did not inspect network traffic or audit the script line by line. Verify it yourself in a sandbox before running it on a machine with live credentials.</li>
+<li>The 700x amplification and 768.8x tool-result figures come from the vendor's own analysis of 200 sessions and 1,585 human turns. They may be directionally useful, but they are not an independent measurement and should not be quoted as a benchmark.</li>
+<li>The free tool is a one-shot local scan. It does not prevent new leaks, monitor continuously, rotate keys or enforce policy. The paid kit, triage and audits address those layers, and those prices and deliverables come from the product page.</li>
+<li>Coverage is limited to the named agents and transcript formats. Transcript schemas change when vendors update their clients, and a new agent log location or binary SQLite format may produce false negatives.</li>
+<li>No public GitHub repository was found; the MIT CLI is distributed as a downloadable script and the paid kit is separate. Source review, checksums and update cadence should be confirmed before enterprise use. The project had 8 points on Hacker News on 2026-12-23, which is small launch traction.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><strong>Developer self-check</strong>: download the CLI, run <code>--demo</code>, then run a real scan and keep the HTML report local. Rotate any confirmed live credential in the provider dashboard before deciding how to clean the transcript.</li>
+<li><strong>Security intake</strong>: have engineers submit the masked SARIF output rather than raw transcripts. Validate the SARIF against your issue tracker and keep the scanner version and checksum with the report.</li>
+<li><strong>Remediation layer</strong>: pair the free scan with runtime controls that prevent secrets from entering tool output in the first place, such as a credential broker that keeps secrets out of argv and environment dumps, and with an approved redaction process for stored transcripts.</li>
+<li><strong>Boundary</strong>: this is an audit tool, not an agent gateway or a secrets manager. Compare it with a broader platform such as an agent security scanner or a secrets-scanning pipeline when you need continuous coverage across repositories and fleets.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://tools.imuxuan.com/agent-leak-scan/" rel="noopener noreferrer nofollow" target="_blank">Agent Leak Scanner</a></li>
+<li><a href="https://tools.imuxuan.com/agent-leak-scan/agent-leak-scan.py" rel="noopener noreferrer nofollow" target="_blank">Download the Python CLI</a></li>
+<li><a href="https://news.ycombinator.com/item?id=51016998" rel="noopener noreferrer nofollow" target="_blank">Show HN thread, 2026-12-23</a></li>
+<li><a href="https://tools.imuxuan.com/" rel="noopener noreferrer nofollow" target="_blank">Imuxuan tools home</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The scanner launched on Hacker News as "Show HN: 10s offline scanner for secrets leaked into Cursor/Claude Code logs" on 2026-12-23 and had 8 points and one top-level comment when checked on 2026-12-28. The MIT CLI and browser workbench are live, and the product page lists paid kits and services. No independent audit of the client-side claim or benchmark was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

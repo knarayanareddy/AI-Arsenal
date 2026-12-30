@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muxlio · AI Arsenal</title>
+    <meta name="description" content="Apache-2.0 durable workflow coordinator that compiles assistant-authored plans and runs coding agents alongside shell checks" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/muxlio/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Muxlio · AI Arsenal">
+    <meta property="og:description" content="Apache-2.0 durable workflow coordinator that compiles assistant-authored plans and runs coding agents alongside shell checks">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/muxlio/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Muxlio · AI Arsenal">
+    <meta name="twitter:description" content="Apache-2.0 durable workflow coordinator that compiles assistant-authored plans and runs coding agents alongside shell checks">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Muxlio · AI Arsenal","description":"Apache-2.0 durable workflow coordinator that compiles assistant-authored plans and runs coding agents alongside shell checks","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/muxlio/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Muxlio</h1><p class="ssg-lede">Apache-2.0 durable workflow coordinator that compiles assistant-authored plans and runs coding agents alongside shell checks</p><div class="ssg-body"><h2>Overview</h2>
+<p>Muxlio is a self-hosted durable workflow coordinator for work that mixes coding-agent CLIs with shell commands. A person or assistant describes the steps, inputs, success checks and outputs as a workflow; Muxlio compiles it into an immutable plan and runs that plan on a long-running coordinator. Runs keep their state, attempts, logs and artifacts after the authoring chat disconnects.</p>
+<p>The project appeared on Hacker News on 2026-12-10 and again on 2026-12-17, and its repository was pushed on 2026-12-19. It is early, with 19 stars, but the design is specific: a Go coordinator stores run state in SQLite and dispatches steps to workers through adapters for Claude Code, Codex, Cursor, Kiro and shell commands.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Coding agents are good at short interactive turns, but long batches need durable state, verification and recovery. Muxlio imports the durable-execution pattern into that workflow: author a plan, validate it, run it on a separate coordinator and keep the run observable after the chat ends. Unlike Temporal or Restate, it is purpose-built for coding-agent CLIs and repository checks, with a bundled UI and MCP listener.</p>
+<p>It is a useful early entry for teams exploring agent work that spans hours or overnight, where tests and local commits must gate progress.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Workflows are authored in TypeScript, JSON or repository templates and compiled into a Plan IR JSON document with a content digest.</li>
+<li>A Go coordinator schedules steps, stores state in SQLite, and serves an HTTP API plus bundled UI on port 7600.</li>
+<li>Workers claim steps and run adapters for native agent CLIs, ACP, A2A, shell <code>command</code> and custom binaries in an authorised workspace.</li>
+<li>MCP integration exposes template, plan-check, preflight and start-run tools; a separate Streamable HTTP MCP listener uses port 7602 by default.</li>
+<li>The bundled implement-features recipe runs implement, review, test, fix and local-commit steps, pausing after ten unsuccessful checks.</li>
+<li>A Docker sandbox walkthrough runs dependent features against a private clone with several agent CLIs and a shell worker.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A workflow describes steps and checks; compilation produces immutable plan bytes. A run is one execution of that plan with inputs, persisted state, attempts, logs and artifacts, and it always executes the exact bytes that were submitted. The coordinator schedules work and records state in SQLite. Workers claim steps and launch adapters in an authorised workspace, which may be the local host, a remote host or a container. The built-in adapters include native agent CLIs, ACP, A2A and shell commands.</p>
+<p>MCP tools let an assistant author and validate a plan, run a preflight against the intended workspace and inputs, then start the run. The UI at <code>http://127.0.0.1:7600/</code> follows the execution graph, live logs and artifacts; an operator can inspect failed or paused runs and reconcile uncertain external effects before retrying. The service must keep running on the execution host even when the authoring chat is closed.</p>
+<h2>Getting Started</h2>
+<p>Install with Homebrew on macOS or Linux, then initialise a workspace for the authoring client and start the service:</p>
+<pre><code class="language-bash">brew tap Muxlio/muxlio https://github.com/Muxlio/muxlio
+brew install Muxlio/muxlio/muxlio
+muxlio version
+muxlio init --client kiro --scope project
+muxlio service start
+</code></pre>
+<p>Run <code>muxlio integrations doctor</code> to verify the stdio MCP connection. Review <code>~/.muxlio/config.json</code> before the first run: a fresh init enables the default bundled executors, including agent tools, commands, workspace writes and network access. Restrict <code>capabilities</code> and the per-executor <code>executors</code> policies to what the workflow needs, then restart the service. Follow a run in the dashboard or ask the assistant for status.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Overnight feature batch</strong>: a developer queues a list of small features, each implemented by an agent, reviewed, tested and committed locally for morning review.</li>
+<li><strong>Repository maintenance</strong>: a workflow runs an agent to update dependencies or docs, executes build and tests, and retries a fix until checks pass.</li>
+<li><strong>Mixed agent and shell pipeline</strong>: an agent writes a script and a shell step runs it, with a later agent inspecting the output.</li>
+<li><strong>Remote worker execution</strong>: the coordinator runs on a server while a worker with the repository and agent CLIs claims steps and returns results.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>The immutable plan digest and persisted run state make it clear what was executed and what happened after a failure.</li>
+<li>Durable execution, test gates, retries and local commits turn a long agent batch into an inspectable workflow instead of a single chat turn.</li>
+<li>The coordinator is self-hosted and Apache-2.0, with adapters for several coding-agent CLIs and a real working recipe.</li>
+<li>MCP authoring in addition to the TypeScript SDK lets the assistant build the plan in the same session where the work starts.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The project is young: 19 stars, an active but small single-project community, and no long production track record.</li>
+<li>The coordinator, workers and SQLite state must stay running on the execution host. Losing that host loses the service even though the chat can disconnect.</li>
+<li>Fresh <code>muxlio init</code> enables agent tools, command execution, workspace writes and network access by default; an operator must restrict executor policies before running untrusted workflows.</li>
+<li>TypeScript workflows need Node.js 22.15 or later, while JSON Plan IR authoring and execution can run without Node.</li>
+<li>There is no managed control plane or SLA; security, backups, upgrades and worker isolation remain the operator's responsibility.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Use Muxlio for batch work that benefits from a plan and verification gate, and keep routine interactive edits in a normal agent session. Author workflows from a template or the TypeScript SDK, require a successful preflight before submitting a run, and keep the worker's filesystem and credentials scoped to the repository it serves. Put a local commit near the end of the recipe and leave push or merge to a person.</p>
+<p>For remote execution, run the coordinator on a trusted host and place the worker on the machine that holds the repository and authenticated agent CLIs. Use the Docker sandbox worker for changes that need stronger isolation, and inspect the execution graph and artifacts before retrying a failed step that may have produced an external effect.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://muxlio.github.io/muxlio/" rel="noopener noreferrer nofollow" target="_blank">Muxlio documentation</a></li>
+<li><a href="https://github.com/Muxlio/muxlio" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://muxlio.github.io/muxlio/service/" rel="noopener noreferrer nofollow" target="_blank">Setup and service guide</a></li>
+<li><a href="https://muxlio.github.io/muxlio/mcp/" rel="noopener noreferrer nofollow" target="_blank">MCP integration guide</a></li>
+<li><a href="https://github.com/Muxlio/muxlio/tree/main/recipes/implement-features" rel="noopener noreferrer nofollow" target="_blank">Implement-features recipe</a></li>
+<li><a href="https://news.ycombinator.com/item?id=50940719" rel="noopener noreferrer nofollow" target="_blank">Hacker News post, 2026-12-17</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Muxlio received two Hacker News posts in the window: 2026-12-10 with 6 points and 2026-12-17 with 8 points. The project's documentation and repository describe the architecture and install path in detail, and the repository showed 19 stars and a push on 2026-12-19 when checked on 2026-12-28. No independent review or hands-on run was found; the entry uses the project's docs, README and public launches.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

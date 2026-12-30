@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Extruct · AI Arsenal</title>
+    <meta name="description" content="Open-weight document extraction models that locate answer spans, then draft typed fields in parallel with lower compute" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/extruct/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Extruct · AI Arsenal">
+    <meta property="og:description" content="Open-weight document extraction models that locate answer spans, then draft typed fields in parallel with lower compute">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/extruct/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Extruct · AI Arsenal">
+    <meta name="twitter:description" content="Open-weight document extraction models that locate answer spans, then draft typed fields in parallel with lower compute">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Extruct · AI Arsenal","description":"Open-weight document extraction models that locate answer spans, then draft typed fields in parallel with lower compute","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/extruct/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Extruct</h1><p class="ssg-lede">Open-weight document extraction models that locate answer spans, then draft typed fields in parallel with lower compute</p><div class="ssg-body"><h2>Overview</h2>
+<p>Extruct is a family of three open-weight extraction models from Expand that map a plain-text document and a typed field schema to one value per field, or <code>null</code> when the text does not answer. The repository contains inference code, a training pipeline, and a synthetic document generator. Expand introduced it on 2026-12-16 with an Extract Index comparison, and it appeared on Hacker News the next day.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The catalog's document-extraction APIs are mostly hosted products billed per page. Extruct gives engineering teams a self-hosted option whose weights, training data recipe, and evaluation harness are public. That matters when the schema is fixed and the documents are private enough that sending every page to a third-party parser is a poor fit.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Three model sizes built on Gemma 4 E2B, E4B, and 12B checkpoints, with trained LoRA adapters and extraction heads.</li>
+<li>Typed output for text, number, date, time, datetime, duration, and list fields, with <code>null</code> for fields the document does not answer.</li>
+<li>A point-then-write decoder: extraction heads locate spans and arithmetic inputs first, then a writer fills the fields in parallel.</li>
+<li>Apache-2.0 inference code, training pipeline, synthetic document generator, and dataset converters.</li>
+<li>Evaluation command for JSONL suites in the Extract Index request format.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The prompt places the document, the field list, and one line per field in a single sequence. During the point pass, extraction heads read the model's hidden state at each field line and predict a span, an arithmetic operation, list membership, or an empty value. The write pass then verifies drafted tokens in parallel and emits the final JSON value for each field. The published recipe adds a rank-32 LoRA adapter to every linear layer of the language model, trains the adapter and heads together, and then retrains the heads on the model's own answers. The released models were trained on 83,226 requests across SQuAD 2.0, DROP, TAT-QA, CUAD, CORD v2, Few-NERD, and 15,000 synthetic business documents. Requests have an 8,192 KV-slot limit, and first load compiles CUDA graphs for several minutes to about 20 minutes depending on the model.</p>
+<h2>Getting Started</h2>
+<p>The repository targets Linux with an NVIDIA GPU, CUDA 12.6 drivers, and <code>uv</code>. Accept the Gemma 4 terms on Hugging Face and authenticate before the first run.</p>
+<pre><code class="language-bash">git clone https://github.com/expandai/expand-extruct
+cd expand-extruct
+uv sync
+hf auth login
+uv run expand-extruct extract --model medium --request examples/request.json
+</code></pre>
+<p>Model memory is roughly 11 GB for small, 17 GB for medium, and 31 GB for large. The README also shows a Python <code>ExtractModel.load('medium')</code> path for application code.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Invoice and receipt extraction on private hardware</strong>: send plain text from your own parser to a local model and receive typed values for invoice number, total, dates, and line items.</li>
+<li><strong>Contract and form field checks</strong>: define a schema once and run it over document sets where the presence or absence of a field is itself important.</li>
+<li><strong>Extraction model research</strong>: reuse the training pipeline and synthetic generator to test a different base model, field type, or domain corpus.</li>
+</ol>
+<h2>Strengths</h2>
+<p>Extruct's main technical contribution is the split decoder: the point stage narrows each answer before the writer generates tokens, so the model verifies drafted tokens instead of generating every field token by token. The published results also show why the authors shuffled SQuAD 2.0 questions: the order leak had inflated one early model by about 40 points, and the released large model stayed near 90.9 with or without drafts. The training pipeline and exclusion list make the benchmark claims inspectable rather than opaque.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>This is a day-one repository with one star and no independent reproduction as of 2026-12-28. It needs a CUDA GPU, gated Gemma base checkpoints, and a lengthy compile step; it is not a CPU library. The request format accepts plain text, so scanned PDFs, figures, and complex tables need an upstream OCR or layout parser first. The benchmark is run by the model's authors on the SystemOne Extract Index, and the released models were trained on an earlier data build than the current pipeline: the current build holds out 100 CORD receipts that were in the released training set. The README discloses that gap and reports a small development-set difference; users should still measure on their own fields before trusting any score.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Run a PDF parser such as Docling or MinerU first, then pass extracted plain text and the field schema to Extruct as an offline batch step.</li>
+<li>Pin the Hugging Face weight revisions and model size in your deployment, because the loader checks every file's SHA-256 and base checkpoint commit.</li>
+<li>Wrap the CLI or Python model behind an internal extraction service, and compare its answers with a held-out set before replacing a hosted API.</li>
+<li>Keep the training pipeline in a separate environment from inference so the compiled graphs and GPU memory budget do not mix with training jobs.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/expandai/expand-extruct" rel="noopener noreferrer nofollow" target="_blank">Extruct GitHub repository</a></li>
+<li><a href="https://expand.ai/blog/fast-accurate-structured-data-from-documents" rel="noopener noreferrer nofollow" target="_blank">Introducing Extruct (2026-12-16)</a></li>
+<li><a href="https://expand.ai/" rel="noopener noreferrer nofollow" target="_blank">Expand platform</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Extruct launched with an Expand blog post on 2026-12-16 and a Show HN thread on 2026-12-17 that recorded 4 points and no comments. The GitHub repository had 1 star on 2026-12-28 and no release tags. No independent benchmark, customer report, or production case study was found for this entry; the performance figures come from the vendor's own post and repository.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

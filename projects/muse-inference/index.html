@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>muse-inference · AI Arsenal</title>
+    <meta name="description" content="Meta's standalone local inference engine for Muse Glimmer models, with ExecuTorch backends and an OpenAI-compatible HTTP API" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/muse-inference/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="muse-inference · AI Arsenal">
+    <meta property="og:description" content="Meta's standalone local inference engine for Muse Glimmer models, with ExecuTorch backends and an OpenAI-compatible HTTP API">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/muse-inference/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="muse-inference · AI Arsenal">
+    <meta name="twitter:description" content="Meta's standalone local inference engine for Muse Glimmer models, with ExecuTorch backends and an OpenAI-compatible HTTP API">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"muse-inference · AI Arsenal","description":"Meta's standalone local inference engine for Muse Glimmer models, with ExecuTorch backends and an OpenAI-compatible HTTP API","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/muse-inference/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>muse-inference</h1><p class="ssg-lede">Meta's standalone local inference engine for Muse Glimmer models, with ExecuTorch backends and an OpenAI-compatible HTTP API</p><div class="ssg-body"><h2>Overview</h2>
+<p>muse-inference is Meta Models' standalone local inference engine for its Muse models, created on 2026-12-08 alongside the Muse Glimmer 1.5 release. It runs ExecuTorch-exported checkpoints on Apple silicon, NVIDIA CUDA, and AMD ROCm, and wraps them in a Python host that provides a CLI, an OpenAI-compatible HTTP API, a Python client, and direct launch modes for coding agents and Open WebUI. The repository had 786 stars and a push on 2026-12-26; the current release candidate is v0.1.0rc7.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Muse Glimmer 1.5 is positioned as a local agentic and coding model, and muse-inference is the first-party runtime that makes its quantised checkpoints usable without a third-party stack. It fills an inference-engine gap between general GGUF runners such as <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a> and vendor-locked desktop apps: it is open source, exposes a standard HTTP API, and ships backend-specific INT4 and NVFP4 variants plus a DFlash drafter. Its launch options for Pi, OpenCode, Hermes, and Open WebUI show how Meta expects local agents to connect, which makes it useful for engineers testing offline coding workflows.</p>
+<h2>Architecture</h2>
+<p>The engine uses a Python host around ExecuTorch model exports. <code>models.yaml</code> defines aliases, checkpoints, tokenizers, worker types, reasoning-effort levels, and backend variants: Apple silicon uses Metal INT4, NVIDIA uses INT4 or NVFP4 depending on compute capability, and ROCm uses native INT4 with vision included by default. Pulling a model resolves the official Hugging Face snapshot and verifies each file's SHA-256 against the snapshot; <code>muse-inference serve</code> starts the local server and exposes <code>/v1/models</code> and <code>/v1/chat/completions</code>. On NVIDIA, Helion prefill kernels are used by default when the GPU matches and can be disabled with <code>--no-helion-kernels</code>; DFlash speculative drafting is enabled where supported. Vision support arrives through a separate vision package or a <code>-text-vision</code> variant, and a conversation can hold one image at a time. The server can launch Pi, Oh My Pi, Hermes Agent, or OpenCode as child processes, or Open WebUI on port 8080.</p>
+<h2>Ecosystem Position</h2>
+<p>muse-inference overlaps with local model runners such as <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a>, <a href="../../projects/inference-engines/ollama.md" rel="noopener noreferrer nofollow" target="_blank">Ollama</a>, and <a href="../../projects/inference-engines/omlx.md" rel="noopener noreferrer nofollow" target="_blank">OMLX</a> on Apple silicon, but its scope is strictly Meta's Muse checkpoints rather than a general GGUF or Hugging Face model catalogue. Compared with datacenter servers like <a href="../../projects/inference-engines/vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a>, it trades multi-user throughput and broad model support for local-first setup on a single workstation. It complements coding-agent harnesses and Open WebUI by supplying an OpenAI-compatible endpoint; it is not a replacement for a multi-model gateway. Teams already standardised on llama.cpp or Ollama should treat muse-inference as a model-specific alternative, not a second general runtime.</p>
+<h2>Getting Started</h2>
+<p>The documented quickstart uses <code>uv</code> on macOS or Linux with Python 3.11 or newer, then pulls and serves the Glimmer 1.5 checkpoint:</p>
+<pre><code class="language-bash">uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install muse-inference
+muse-inference pull glimmer_1_5
+muse-inference serve
+</code></pre>
+<p>For image input on Apple silicon or CUDA, pull the matching vision variant first, for example <code>muse-inference pull glimmer_1_5 --variant metal-int4-text-vision</code> or <code>--variant cuda-int4-text-vision</code>. On ROCm, install the ROCm 10.0 wheels from AMD's index and the GitHub release wheel, then follow the ROCm guide. Once the server is running, a coding agent can be launched with <code>muse-inference serve pi</code> (or <code>omp</code>, <code>hermes</code>, <code>opencode</code>), and the HTTP API is available at port 8000.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Offline coding agents</strong>: launch Pi, OpenCode, Hermes, or Oh My Pi against a local Muse Glimmer server with no API key or internet access for inference.</li>
+<li><strong>Local multimodal chat</strong>: serve Muse Glimmer 1.5 with image or video variants in Open WebUI or through the Python client.</li>
+<li><strong>Apple-silicon and ROCm evaluation</strong>: compare INT4 Metal, CUDA INT4/NVFP4, and ROCm native INT4 paths on the same model and prompts.</li>
+<li><strong>ExecuTorch serving research</strong>: inspect the backend layout, DFlash drafting, Helion prefill kernels, and model-variant resolution logic.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>First-party Meta runtime with open Apache-2.0 code, an OpenAI-compatible HTTP API, and a Python client for the Muse Glimmer family.</li>
+<li>Supports Apple silicon, NVIDIA CUDA, and AMD ROCm with platform-specific quantised checkpoints and a DFlash drafter.</li>
+<li>Pull command verifies model files against a Hugging Face snapshot; local <code>.pte</code> and <code>.ptn</code> exports can also be served directly.</li>
+<li>Integration commands for Pi, Oh My Pi, Hermes, OpenCode, and Open WebUI reduce the work of connecting local agents.</li>
+<li>Strong attention in the window: 786 stars since 2026-12-08 and active release candidates through 2026-12-26.</li>
+</ul>
+<h2>Limitations</h2>
+<p>The engine is model-family-specific: it runs Meta's Muse models and ExecuTorch exports, not arbitrary GGUF or Hugging Face checkpoints. Hardware requirements are strict, including macOS 26.2 or newer on Apple silicon, an NVIDIA driver for CUDA 13.2, or ROCm 10.0 on x86-64 Linux. Default downloads on Apple silicon and CUDA are text-only, and vision requires a separate variant; a conversation can hold only one image, and the launcher disables DFlash if an image is present when the installed launcher lacks support. The current release is a 0.1.0 release candidate, so flags and packaging may change. No independent throughput or quality benchmark was identified, and no local install or inference run was performed for this entry.</p>
+<h2>Relation to the Arsenal</h2>
+<p>muse-inference belongs in the inference-engine phase beside <a href="../../projects/inference-engines/llama-cpp.md" rel="noopener noreferrer nofollow" target="_blank">llama.cpp</a>, <a href="../../projects/inference-engines/ollama.md" rel="noopener noreferrer nofollow" target="_blank">Ollama</a>, and <a href="../../projects/inference-engines/omlx.md" rel="noopener noreferrer nofollow" target="_blank">OMLX</a>. Read it together with the Muse Glimmer 1.5 model documentation and local-agent harnesses such as Pi and OpenCode. Choose it when you want a first-party, local-first path for Muse models; choose llama.cpp or vLLM when you need broad model coverage or multi-user serving.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/meta-models/muse-inference" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/meta-models/muse-inference/releases" rel="noopener noreferrer nofollow" target="_blank">Releases</a></li>
+<li><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" rel="noopener noreferrer nofollow" target="_blank">Muse Glimmer 1.5 model card</a></li>
+<li><a href="https://research.meta.ai/blog/muse-glimmer-1-5" rel="noopener noreferrer nofollow" target="_blank">Meta Muse Glimmer 1.5 announcement</a></li>
+<li><a href="https://github.com/meta-models/muse-inference/blob/main/docs/rocm.md" rel="noopener noreferrer nofollow" target="_blank">ROCm setup guide</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer — draft</em></p>
+</div></article></div>
+  </body>
+</html>

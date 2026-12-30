@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebsiteBench · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/websitebench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="WebsiteBench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/websitebench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="WebsiteBench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"WebsiteBench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/websitebench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>WebsiteBench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>WebsiteBench asks an AI agent to rebuild a full-stack website after exploring the reference site only through a browser. Posted on 2026-12-23, it contains 70 expert-built websites and 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%, with a large gap between static page responses and interactive workflows.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> whether an agent can discover how a website behaves and turn that understanding into a working offline replica that survives hidden functional, visual, and stateful tests.</li>
+<li><strong>Does not measure:</strong> software architecture quality, maintainability, accessibility, security, or performance under realistic traffic; the score is hidden-test pass rate on reconstructed sites.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<p>Each task gives a reference website and a 16-hour budget. The agent may revisit the site during development but cannot access its source code. Hidden tests include 302 to 2,016 cases per task and check page responses, visual checkpoints at a normalized SSIM threshold of 0.99, multi-step interactions, and state persistence through restarts. The benchmark can run through Harbor on the cloud or locally; an oracle agent checks that a task is solvable.</p>
+<ul>
+<li><strong>Dataset:</strong> WebsiteBench v1: 70 full-stack websites built and reviewed by experts, with 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/TIGER-Lab/WebsiteBench</li>
+<li><strong>Evaluation setup:</strong> Give the agent up to 16 hours to explore the reference website through a browser, with no access to its source code, and build an offline full-stack replica. Hidden tests check functional responses, visual checkpoints (normalized SSIM of 0.99), multi-step interactions, and state persistence; a task reward is the share of its test cases that pass. Each task has 302 to 2,016 hidden tests.</li>
+<li><strong>Version:</strong> WebsiteBench v1 (arXiv:2612.39766, posted 2026-12-23)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>overall hidden-test pass rate</strong> — higher is better — Share of hidden test cases a reconstruction passes across all 70 websites; eight evaluated models range from 7.3% to 26.1%.</li>
+<li><strong>individual page response pass rate</strong> — higher is better — Hidden tests for page responses and content; Claude Opus 5.5 scored 71.2% in the paper.</li>
+<li><strong>interactive workflow pass rate</strong> — higher is better — Hidden tests for multi-step interactions and stateful workflows; Claude Opus 5.5 scored 21.8%.</li>
+<li><strong>cost per task (USD)</strong> — lower is better — Leaderboard also reports mean model cost, tokens, and turns per task.</li>
+</ul>
+<p>The overall pass rate is the share of hidden tests passed. The request breakdown covers page responses and content, while the interaction breakdown covers multi-step workflows and state. Visual checkpoints require a high SSIM match at each checkpoint. The leaderboard also lists mean cost, tokens, and turns per task, which are secondary operational measures rather than correctness scores.</p>
+<h2>How to Run</h2>
+<p>Install the WebsiteBench package to download tasks, then install Harbor and run an agent on the dataset or a single task. The commands below are the official quickstart for a Codex agent; substitute your agent and model.</p>
+<pre><code class="language-bash">pip install websitebench
+websitebench download --task medium
+uv tool install harbor==0.25.0
+export OPENAI_API_KEY='&lt;key&gt;'
+harbor run --dataset websitebench/WebsiteBench@v1 \
+  --agent codex --model '&lt;model&gt;' --n-concurrent 1 \
+  --allow-environment-host snapshot.debian.org \
+  --allow-environment-host raw.githubusercontent.com \
+  --allow-environment-host github.com \
+  --allow-environment-host nodejs.org \
+  --allow-environment-host registry.npmjs.org
+</code></pre>
+<p>For one task, replace <code>--dataset websitebench/WebsiteBench@v1</code> with <code>--task websitebench/medium@v1</code>; to sanity-check a task with the reference solution, use <code>harbor run --task websitebench/medium@v1 --agent oracle</code>. Each trial writes its reward to jobs///verifier/reward.txt.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>The reference sites reproduce third-party websites for evaluation and are licensed for non-commercial research; task definitions carry a canary GUID and should be excluded from training data.</li>
+<li>The 16-hour agent budget and model harness affect results: the leaderboard includes cost, tokens, and turns, and a cheap model failure is not a pure capability ranking.</li>
+<li>Visual checkpoints use a normalized SSIM threshold of 0.99, which rewards pixel-level similarity and may not capture usability or accessibility differences.</li>
+<li>The task definitions and hidden tests are public after release; models trained on them or on similar site code may gain an advantage, so report the evaluation date and harness.</li>
+</ul>
+<p>The gap between page-response and workflow pass rates is the most important signal: a model can reproduce visible pages while failing the stateful behaviour that makes the site work. Exploration is also a bottleneck; the paper reports that agents fail to reproduce most stateful workflows they explore and sometimes stop early despite time remaining. Because the reference sites replicate third-party products and the task definitions include a training canary, contamination and licence boundaries need attention.</p>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>A high request score with a low interaction score indicates a static clone, not a working full-stack application.</li>
+<li>Read cost, tokens, and turns together with pass rate; a 16-hour budget and large token spend can make a small score difference expensive.</li>
+<li>Check the per-site breakdown; a few easy sites can lift an aggregate while most reconstructions fail.</li>
+<li>Do not compare a cloud-harness run with a different network policy or timeout against the leaderboard without normalising those settings.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Report overall pass rate beside request, interaction, and state-persistence breakdowns; a model can rebuild static pages while failing workflows.</li>
+<li>Compare systems under the same agent harness, time budget, network permissions, and Docker/Harbor environment.</li>
+<li>Include cost and token use when comparing models; high pass rates can come with very large budgets per task.</li>
+<li>Use the oracle reference solution to verify a task before running an agent, and keep hidden-test results per website.</li>
+</ul>
+<p>Use WebsiteBench to evaluate browser-using coding agents on realistic reverse-engineering and full-stack delivery. It is especially useful for testing whether an agent can turn observations into persistent state, not just generate a screenshot-like page. Run your own tasks with a fresh site and check accessibility and security separately, because those qualities are outside the hidden-test score.</p>
+<h2>Related Benchmarks</h2>
+<p>WebArena and Mind2Web test using an existing website to complete tasks, while WebsiteBench tests rebuilding one from browser exploration. SWE-bench and 3DGameAgentBench evaluate code changes or game generation; WebsiteBench sits at the intersection of browser exploration, full-stack implementation, and visual fidelity.</p>
+<h2>Relation to the Arsenal</h2>
+<p>WebsiteBench belongs in the browser-agent and software-engineering evaluation lane. It connects visual understanding, exploration, and deployment checks in one loop. Use it with the catalog's agent-harness and evaluation guidance, and keep the runtime, token, and cost telemetry attached to every result.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://website-bench.com/" rel="noopener noreferrer nofollow" target="_blank">Project site and leaderboard</a></li>
+<li><a href="https://github.com/TIGER-AI-Lab/WebsiteBench" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/TIGER-Lab/WebsiteBench" rel="noopener noreferrer nofollow" target="_blank">Hugging Face dataset</a></li>
+<li><a href="https://hub.harborframework.com/datasets/websitebench/WebsiteBench" rel="noopener noreferrer nofollow" target="_blank">Harbor Hub dataset</a></li>
+<li><a href="https://arxiv.org/abs/2612.39766" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.39766)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

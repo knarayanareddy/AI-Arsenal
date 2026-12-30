@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pipelining the Loop Lattice: Exact Block-Speculative Decoding for Looped Language Models · AI Arsenal</title>
+    <meta name="description" content="LoopLattice pipelines block drafters for looped LMs without retraining: it improves single-request throughput over the fastest LoopMax rule by 16% on Ouro-1.4B and 26% on Ouro-2.6B on an H100." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-looplattice-block-speculative/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Pipelining the Loop Lattice: Exact Block-Speculative Decoding for Looped Language Models · AI Arsenal">
+    <meta property="og:description" content="LoopLattice pipelines block drafters for looped LMs without retraining: it improves single-request throughput over the fastest LoopMax rule by 16% on Ouro-1.4B and 26% on Ouro-2.6B on an H100.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-looplattice-block-speculative/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Pipelining the Loop Lattice: Exact Block-Speculative Decoding for Looped Language Models · AI Arsenal">
+    <meta name="twitter:description" content="LoopLattice pipelines block drafters for looped LMs without retraining: it improves single-request throughput over the fastest LoopMax rule by 16% on Ouro-1.4B and 26% on Ouro-2.6B on an H100.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pipelining the Loop Lattice: Exact Block-Speculative Decoding for Looped Language Models · AI Arsenal","description":"LoopLattice pipelines block drafters for looped LMs without retraining: it improves single-request throughput over the fastest LoopMax rule by 16% on Ouro-1.4B and 26% on Ouro-2.6B on an H100.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/li-2026-looplattice-block-speculative/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Pipelining the Loop Lattice: Exact Block-Speculative Decoding for Looped Language Models</h1><p class="ssg-lede">LoopLattice pipelines block drafters for looped LMs without retraining: it improves single-request throughput over the fastest LoopMax rule by 16% on Ouro-1.4B and 26% on Ouro-2.6B on an H100.</p><div class="ssg-body"><h2>Overview</h2>
+<p>LoopLattice targets inference for looped language models, which reuse the same layers repeatedly for each token. Block drafters already accelerate these models, but drafting pauses while deeper loops verify a window of tokens. The paper reports that simply overlapping these stages reduces throughput by 14% on Ouro-1.4B relative to a four-block schedule, and that a single mistake can invalidate work on several later blocks. LoopLattice pipelines existing block drafters without retraining.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Improves looped-model decoding throughput without retraining or replacing the existing block drafter.</li>
+<li>Preserves greedy autoregressive outputs in exact arithmetic while overlapping drafting and verification.</li>
+<li>Adds a controller that chooses between pipelined and round-based decoding under load, connecting single-request gains to serving conditions.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>LoopLattice reorganizes block-speculative decoding for looped models. The drafter reads the deepest available key and value at each prefix position. Intermediate verification stages correct tentative tokens, and a confidence gate decides when the first stage should override the draft. Only the final stage commits tokens in order, which preserves greedy autoregressive decoding in exact arithmetic. Under load, a controller estimates how many tokens each schedule commits per pass and how long each pass takes, then chooses between pipelined and round-based decoding. The paper evaluates seven tasks on an H100 against the fastest LoopMax rule per task.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Across seven tasks on an H100 (2026), LoopLattice improves single-request throughput over the fastest LoopMax rule per task by 16% on Ouro-1.4B and 26% on Ouro-2.6B in the same engine.</li>
+<li>Under load, a controller chooses between pipelined and round-based decoding by estimating how many tokens each schedule commits per pass and how long each pass takes (2026); the abstract does not report a single aggregate load speedup.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The method pipelines existing block drafters across loop depth. At each prefix position the drafter reads the deepest available key and value; intermediate stages correct tentative tokens, and a confidence gate lets the first stage override the draft when needed. Only the final stage commits tokens in order, so greedy outputs remain exact. For variable load, a controller estimates committed tokens per pass and pass duration to pick pipelined or round-based decoding. The paper benchmarks seven tasks on an H100 against LoopMax rules on Ouro-1.4B and Ouro-2.6B.</p>
+<h2>Practical Applicability</h2>
+<p>If you serve looped language models such as Ouro with block speculative decoding, LoopLattice is a candidate implementation change that does not require retraining. It requires access to the block drafter and loop verification logic, plus careful exactness testing. Measure single-request and batched throughput on your own hardware; the paper reports a 16-26% single-request gain and describes a load controller without a single aggregate load speedup number.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>No code repository is linked in the arXiv metadata and no independent reproduction was identified as of 2026-12-28; this entry checks only the abstract and metadata.</li>
+<li>Results cover Ouro-1.4B and Ouro-2.6B on seven tasks with an H100; other looped models, GPUs, and workloads are not shown in the abstract.</li>
+<li>The 16% and 26% throughput gains are for single-request decoding versus the fastest LoopMax rule per task; the load-aware controller is described, but its aggregate serving gain is not reported in the abstract.</li>
+<li>Exact greedy preservation depends on exact arithmetic and correct confidence gating; the abstract does not report memory overhead, tail latency, or failure behaviour if the gate decision is misconfigured.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No code repository is linked in the arXiv metadata, and no independent reproduction was identified as of 2026-12-28. Replication requires the Ouro checkpoints, an existing block drafter such as LoopMax, the pipelined decoder with confidence gate, and the H100 benchmark harness.</p>
+<h2>Relation to the Arsenal</h2>
+<p>LoopLattice sits in inference-and-efficiency beside looped-model inference and speculative-decoding entries such as <code>lu-2026-loopmax</code>, <code>kumar-2026-speculative-speculative-decoding</code>, <code>teoh-2026-soft-mtp</code>, and <code>li-2026-flide</code>. It connects to looped-transformer architecture work such as <code>tian-2026-looptitan</code> and <code>feng-2026-recurloop-transformer</code>; its distinct contribution is pipelining block drafting with multi-depth verification under exact greedy semantics.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.33353" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.33353" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-28.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

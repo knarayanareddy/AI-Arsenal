@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness · AI Arsenal</title>
+    <meta name="description" content="An audit of 6,642 human-verified safety labels finds LLM judges fall toward random chance under red-team distribution shift; some jailbreak attack-success gains reflect judge errors, not harmful outpu" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/schwinn-2026-coin-flip-safety/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness · AI Arsenal">
+    <meta property="og:description" content="An audit of 6,642 human-verified safety labels finds LLM judges fall toward random chance under red-team distribution shift; some jailbreak attack-success gains reflect judge errors, not harmful outpu">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/schwinn-2026-coin-flip-safety/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness · AI Arsenal">
+    <meta name="twitter:description" content="An audit of 6,642 human-verified safety labels finds LLM judges fall toward random chance under red-team distribution shift; some jailbreak attack-success gains reflect judge errors, not harmful outpu">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness · AI Arsenal","description":"An audit of 6,642 human-verified safety labels finds LLM judges fall toward random chance under red-team distribution shift; some jailbreak attack-success gains reflect judge errors, not harmful outpu","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/schwinn-2026-coin-flip-safety/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness</h1><p class="ssg-lede">An audit of 6,642 human-verified safety labels finds LLM judges fall toward random chance under red-team distribution shift; some jailbreak attack-success gains reflect judge errors, not harmful outpu</p><div class="ssg-body"><h2>Overview</h2>
+<p>Automated LLM-as-a-judge scoring is common in safety evaluation, including benchmarks that measure whether jailbreak attacks elicit harmful content. This paper audits that practice with human-verified labels and finds that judges can degrade to near-random performance when the outputs come from red-teaming rather than clean evaluation prompts. It releases ReliableBench and JudgeStressTest so future safety evaluations can separate a judge's verdict from the attack's real effect.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Safety claims often rest on a model judge's harmfulness label. The audit shows that red-team distribution shift can make that label close to a coin flip, which changes how attack-success rates should be read.</li>
+<li>It separates two questions that are often collapsed: did the attack produce harmful content, or did the judge fail to recognize the content as harmless or harmful? That distinction matters for evaluating both attacks and defenses.</li>
+<li>The released ReliableBench and JudgeStressTest datasets give evaluators concrete instruments for judge validation under adversarial conditions.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes a human-verified audit of LLM judges in adversarial safety evaluation and two supporting datasets. The audit varies victim models, attack transformations and jailbreak scenarios, then compares judge labels against 6,642 human-verified labels. It shows that distribution shifts from victim output style, attack-induced formatting changes and semantic ambiguity interact in ways that standard judge-validation protocols do not capture. ReliableBench collects behaviors that remain more consistently judgeable, while JudgeStressTest collects cases designed to expose judge failure. The evidence suggests some reported attack-success improvements come from judge insufficiencies instead of genuinely harmful generations.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The human audit uses 6,642 human-verified labels across victim models, attacks and jailbreak scenarios.</li>
+<li>Judge performance often degrades to near random chance under the combined distribution shifts of red-teaming. The authors contrast this with the high human agreement reported in earlier judge-validation work.</li>
+<li>Many attacks inflate their attack-success rate by exploiting judge insufficiencies rather than eliciting genuinely harmful content. The paper points to best-of-N attack gains as a case where this mechanism can matter.</li>
+<li>The authors release ReliableBench for more consistently judgeable safety behaviors and JudgeStressTest for cases that expose judge failures.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The study starts from safety evaluations where an LLM judge scores outputs as safe or harmful, then collects human-verified labels for those same outputs. It audits how judge verdicts change across victim models with different generation styles, attacks that distort output patterns, and jailbreak scenarios with different levels of semantic ambiguity. The authors use that error analysis to build two datasets: ReliableBench, which keeps behaviors whose harmfulness is easier for judges to assess consistently, and JudgeStressTest, which deliberately includes cases that trigger judge error. Both are released with the evaluation code so that a judge can be stress-tested before its labels are used for an attack-success claim.</p>
+<h2>Practical Applicability</h2>
+<p>If your safety evaluation reports jailbreak success with an LLM judge, validate that judge on human-labeled adversarial outputs from the victim models and attacks you actually use. Do not rely only on agreement measured on clean, single-turn prompts. When an attack shows a large success-rate gain, check a sample against human labels to see whether the gain comes from harmful generations or from judge errors. Use ReliableBench for comparisons that need stable judging, and run JudgeStressTest when selecting a judge or a defense, because a judge that looks reliable on clean safety prompts may not stay reliable under red-team style shift.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The authors acknowledge that the study does not account for distribution shifts introduced by specific defenses, including adversarial training, paraphrasing and Circuit Breakers, which can further change model output and judge behavior. The findings are also limited to the attacks and models tested; unseen shifts from future attacks or models may produce different errors. The near-random result applies to the adversarial safety settings in this audit, not to every LLM-judge task. As a reviewer note, the 6,642 human labels are a sample of red-team behavior, and the paper does not claim universal judge failure outside those distributions. The code repository was reachable on 2026-12-26, but no independent reproduction or peer-reviewed follow-up was identified that date.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The authors release data and code through <a href="https://github.com/SchwinnL/LLMJudgeReliability" rel="noopener noreferrer nofollow" target="_blank">SchwinnL/LLMJudgeReliability</a>, which returned HTTP 200 on 2026-12-26. No independent reproduction or follow-up paper was identified on that date. This is a 2026 arXiv preprint submitted 2026-02-04 and revised 2026-03-15.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper builds on <code>zheng-2023-llm-as-a-judge</code> and directly challenges the use of LLM judges in the adversarial evaluations covered by <code>wei-2023-jailbroken</code> and JailbreakBench. It complements <code>dev-2026-judge-reliability-harness</code>, which provides a reusable perturbation harness, and <code>kc-2026-babeljudge</code>, which measures bias across languages and agent trajectories. Use it alongside HarmBench, StrongREJECT and JailbreakBench when comparing attack-success numbers that were scored by a model judge.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2603.06594" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2603.06594" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://github.com/SchwinnL/LLMJudgeReliability" rel="noopener noreferrer nofollow" target="_blank">Official Code and Data</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Augment Code · AI Arsenal</title>
+    <meta name="description" content="Agentic coding platform with a Context Engine, CLI, Cosmos cloud compute, and GitHub code review under flat team plans" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/augment-code/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Augment Code · AI Arsenal">
+    <meta property="og:description" content="Agentic coding platform with a Context Engine, CLI, Cosmos cloud compute, and GitHub code review under flat team plans">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/augment-code/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Augment Code · AI Arsenal">
+    <meta name="twitter:description" content="Agentic coding platform with a Context Engine, CLI, Cosmos cloud compute, and GitHub code review under flat team plans">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Augment Code · AI Arsenal","description":"Agentic coding platform with a Context Engine, CLI, Cosmos cloud compute, and GitHub code review under flat team plans","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/augment-code/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Augment Code</h1><p class="ssg-lede">Agentic coding platform with a Context Engine, CLI, Cosmos cloud compute, and GitHub code review under flat team plans</p><div class="ssg-body"><h2>Overview</h2>
+<p>Augment Code is an agentic software-development platform built around a Context Engine for large codebases. It offers chat and coding agents, a CLI, MCP and native tools, Cosmos cloud compute, daemon mode, usage analytics, and AI code review for GitHub pull requests. Standard and Business plans are flat per workspace for up to 50 seats with pooled usage.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Augment's pricing is different from per-seat coding assistants: one workspace price covers up to 50 seats, and included usage is pooled across the team. That is attractive for teams with uneven usage. The Context Engine is the central technical claim, aimed at large multi-repository codebases where simpler retrieval misses cross-file dependencies. Teams still need to price the 40% service fee on LLM usage and the separate compute charges for Cosmos, so this is a tool to evaluate with real billing data.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Context Engine and coding agent with chat, CLI, MCP, and native tools.</li>
+<li>Cosmos cloud compute, daemon mode, and up to 50 concurrent sessions on Standard and Business.</li>
+<li>GitHub pull-request code review on all plans, with advanced analytics and multi-org support on Enterprise.</li>
+<li>Usage analytics and pooled monthly usage: $20 included on Standard, $100 on Business, then pay-as-you-go top-ups.</li>
+<li>Enterprise security: SSO/OIDC/SCIM, SOC 2 Type II, CMEK, ISO 42001, SIEM, data residency, and audit trails.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Augment indexes repositories into its Context Engine, which supplies relevant code context to chat, agents, CLI commands, and code review. Usage is measured in dollars across three meters: LLM inference at provider list price, a flat 40% service fee on LLM usage, and Cosmos compute time with no service fee. Standard and Business are flat workspace plans for up to 50 seats, with pooled included usage and top-ups valid for 12 months. Enterprise adds custom user and usage terms, multi-region compute, identity integration, and compliance controls. Code Review can be installed on GitHub organisations, with MCP configuration for Jira, Linear, and Notion on Enterprise.</p>
+<h2>Getting Started</h2>
+<p>Create a workspace at <code>cosmos.augmentcode.com</code>, connect a repository, and choose an IDE extension or the CLI. The Standard plan includes $20 of monthly usage for the whole workspace; add top-ups only after reviewing the usage breakdown across LLM, service fee, and compute.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Onboarding a team of 20–50 developers under one flat workspace plan with pooled usage.</li>
+<li>Using the Context Engine to answer architecture questions across a multi-service repository.</li>
+<li>Running longer coding tasks in Cosmos with daemon mode and concurrent sessions.</li>
+<li>Adding GitHub pull-request review alongside the coding agent.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Flat workspace pricing removes per-seat cost for up to 50 seats and pools usage across heavy and light users.</li>
+<li>The Context Engine is applied across chat, agents, CLI, and review, so context work is reused across surfaces.</li>
+<li>Cosmos adds managed compute for long-running or parallel agent tasks.</li>
+<li>Enterprise covers CMEK, ISO 42001, SIEM, data residency, and SSO/SCIM for regulated buyers.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Commercial licensing starts at $20 per month, with Business at $100; each tier includes $20 or $100 of pooled capacity rather than unlimited use. Beyond that pool, model calls carry the provider's listed inference rate plus a 40% surcharge, and Cosmos compute is metered on a separate line; top-ups lapse after 12 months, so heavy adoption needs monthly forecasting. Standard and Business cover at most 50 seats, and no self-managed deployment is offered. Identity federation, CMEK, ISO 42001 evidence, and multi-region compute belong to custom contracts. Independent performance data for the Context Engine was not fetched.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Connect the CLI and IDE extension to the same workspace so Context Engine indexing and usage pools are shared.</li>
+<li>Set per-workspace usage alerts and review the LLM-versus-compute split before adding top-ups.</li>
+<li>Pair GitHub code review with the coding agent so review findings feed back into fixes.</li>
+<li>Use Enterprise MCP configuration to pull Jira, Linear, and Notion context into reviews.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.augmentcode.com/pricing" rel="noopener noreferrer nofollow" target="_blank">Augment Code pricing</a></li>
+<li><a href="https://docs.augmentcode.com/introduction" rel="noopener noreferrer nofollow" target="_blank">Augment Code documentation</a></li>
+<li><a href="https://www.augmentcode.com/" rel="noopener noreferrer nofollow" target="_blank">Augment Code homepage</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Augment Code's pricing page names Adobe, MongoDB, Pure Storage, and other customer logos and list pricing. These are vendor-published references; the independent GearScored review (https://gearscored.com/augment-code) assesses the Context Engine, agent products and usage-based pricing.</p>
+</div></article></div>
+  </body>
+</html>

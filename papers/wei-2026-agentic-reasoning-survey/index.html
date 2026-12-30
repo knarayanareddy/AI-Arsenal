@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Survey of Agentic Reasoning for Large Language Models: Towards Recursively Self-Improving and Collective Agents · AI Arsenal</title>
+    <meta name="description" content="This survey maps agentic reasoning across foundational single-agent capabilities, self-evolving agents, and collective multi-agent systems, separating in-context orchestration from post-training metho" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/wei-2026-agentic-reasoning-survey/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A Survey of Agentic Reasoning for Large Language Models: Towards Recursively Self-Improving and Collective Agents · AI Arsenal">
+    <meta property="og:description" content="This survey maps agentic reasoning across foundational single-agent capabilities, self-evolving agents, and collective multi-agent systems, separating in-context orchestration from post-training metho">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/wei-2026-agentic-reasoning-survey/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="A Survey of Agentic Reasoning for Large Language Models: Towards Recursively Self-Improving and Collective Agents · AI Arsenal">
+    <meta name="twitter:description" content="This survey maps agentic reasoning across foundational single-agent capabilities, self-evolving agents, and collective multi-agent systems, separating in-context orchestration from post-training metho">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"A Survey of Agentic Reasoning for Large Language Models: Towards Recursively Self-Improving and Collective Agents · AI Arsenal","description":"This survey maps agentic reasoning across foundational single-agent capabilities, self-evolving agents, and collective multi-agent systems, separating in-context orchestration from post-training metho","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/wei-2026-agentic-reasoning-survey/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>A Survey of Agentic Reasoning for Large Language Models: Towards Recursively Self-Improving and Collective Agents</h1><p class="ssg-lede">This survey maps agentic reasoning across foundational single-agent capabilities, self-evolving agents, and collective multi-agent systems, separating in-context orchestration from post-training metho</p><div class="ssg-body"><h2>Overview</h2>
+<p>This survey gives a map of agentic reasoning for LLMs, moving from single-agent planning, tool use, and search to self-improving and collective multi-agent systems. The authors distinguish in-context reasoning that scales test-time interaction through orchestration from post-training reasoning that shapes behavior with reinforcement learning or supervised fine-tuning. The arXiv comment states that the paper was accepted by TMLR, and the accompanying repository indexes work in this area.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It gives engineering readers a single organizing frame for choosing between prompting/orchestration methods and post-training methods.</li>
+<li>The three-layer split (foundational, self-evolving, collective) separates capabilities that are often mixed together in agent papers.</li>
+<li>The companion repository is live and can serve as a reading list for teams that need to go deeper than the survey text.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The survey's contribution is a two-axis organization of agentic reasoning. Along one axis, it characterizes environmental dynamics in three layers: foundational agentic reasoning for single-agent planning, tool use, and search in stable environments; self-evolving reasoning for refinement through feedback, memory, and adaptation; and collective reasoning for multi-agent coordination, knowledge sharing, and shared goals. Along the second axis, it separates in-context reasoning, which relies on structured orchestration at test time, from post-training reasoning, which optimizes behavior with RL and supervised fine-tuning. The authors then review frameworks across science, robotics, healthcare, autonomous research, and mathematics, and outline challenges such as personalization, long-horizon interaction, world modeling, scalable multi-agent training, and governance for deployment.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The survey proposes a unified roadmap that spans foundational, self-evolving, and collective agentic reasoning rather than treating them as separate literatures (2026).</li>
+<li>It connects in-context orchestration and post-training approaches to applications and benchmarks in science, robotics, healthcare, autonomous research, and mathematics, according to the abstract.</li>
+<li>As a survey it reports no new experimental scores; its value is the taxonomy and the cited corpus, not a measured benchmark result.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors synthesize prior work into a layered taxonomy and review representative frameworks under that taxonomy. Environmental dynamics are described at three levels: stable single-agent capabilities, self-evolution through feedback and memory, and collective multi-agent reasoning. The survey then crosses those levels with a distinction between in-context reasoning and post-training. It maps representative methods to application domains and benchmarks and closes with open problems in personalization, long-horizon interaction, world modeling, multi-agent training, and governance. The arXiv comment links a companion GitHub repository, which returned HTTP 200 on 2026-12-26. The survey does not run a meta-analysis with pooled effect sizes; readers should use it as a navigation map.</p>
+<h2>Practical Applicability</h2>
+<p>If you are deciding how to improve an agent's reasoning, this survey suggests first locating the problem in its three-layer map: whether you need better single-agent planning and tool use, feedback-driven self-evolution, or multi-agent coordination. Then decide whether the fix belongs in context orchestration or in post-training. Use the taxonomy to keep a design discussion from mixing prompt-level search with RL-trained behavior, and use the companion repository to find primary papers for the specific layer you choose.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>As a survey, it does not provide new experiments, effect sizes, or a controlled comparison of the methods it reviews, so claims about which approach is best must be checked against the primary papers. The literature in agentic reasoning changes quickly, and the abstract does not state a search cutoff or inclusion criteria, so coverage after the writing date is not guaranteed. The three-layer and two-paradigm axes are organizing choices; some systems combine in-context orchestration with post-training, which can make category boundaries blurry. No independent reproduction or critical review of the survey was identified as of 2026-12-26. The venue is recorded as <code>other</code> because the taxonomy has no TMLR value; the arXiv comment states TMLR acceptance.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No empirical result is reproduced because this is a survey. The companion repository at weitianxin/Awesome-Agentic-Reasoning was reachable on 2026-12-26. No third-party critique or follow-up survey was identified from the arXiv record as of that date.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This survey belongs in <code>surveys</code> and connects to earlier foundational entries such as <code>wei-2022-chain-of-thought</code>, <code>yao-2022-react</code>, and <code>shinn-2023-reflexion</code> in <code>agents-and-reasoning</code>, as well as to 2026 adaptive-reasoning entries like Ares, RACE, and ALAR. It is a map of that cluster rather than a method entry of its own.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2601.12538" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2601.12538" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record, TMLR acceptance comment, and abstract checked 2026-12-26</li>
+<li><a href="https://github.com/weitianxin/Awesome-Agentic-Reasoning" rel="noopener noreferrer nofollow" target="_blank">Companion repository</a> — linked in the arXiv comment; returned HTTP 200 on 2026-12-26</li>
+<li><a href="https://openalex.org/W7125263063" rel="noopener noreferrer nofollow" target="_blank">OpenAlex record</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

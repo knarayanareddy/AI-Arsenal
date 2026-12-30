@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Performance Investment: Bigger Base Model vs Harness Engineering vs Domain Post-Training · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-performance-investment/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Agent Performance Investment: Bigger Base Model vs Harness Engineering vs Domain Post-Training · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-performance-investment/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Agent Performance Investment: Bigger Base Model vs Harness Engineering vs Domain Post-Training · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agent Performance Investment: Bigger Base Model vs Harness Engineering vs Domain Post-Training · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/architectures/agent-performance-investment/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Agent Performance Investment: Bigger Base Model vs Harness Engineering vs Domain Post-Training</h1><div class="ssg-body"><h2>Overview</h2>
+<p>Agent teams often reach for a bigger model first. Recent papers posted on 2026-12-23 and 2026-12-24 show why that reflex can miss the binding constraint. The Harness puts deterministic code and learned skills before the model and reports large OSWorld gains; RSI-Galaxy treats prompts, planning, tools, memory, and compaction as modules to evolve; A4 allocates rollout sampling to high-uncertainty decision steps; and EditRL improves a coding agent by rewarding edits that pass both a type checker and a synthesized test. The question is where the next unit of performance is cheapest to buy: model capability, harness quality, or domain-specific training.</p>
+<h2>The Decision</h2>
+<p>If failures cluster in tool selection, state, retries, or verification, improve the harness and tools before upgrading the model. If the task has proprietary APIs or code and you can verify outcomes, domain post-training with static and execution feedback is the direct fit. If failures are broad reasoning or language errors across many tasks, test a stronger base model first. These options are complementary, but changing all three at once destroys attribution. Fix one as a baseline, change one dimension, and measure on the same task set.</p>
+<h2>Decision Framework</h2>
+<p>Classify failure cases before choosing an investment. A missing tool or wrong argument is a harness or interface bug; a model that ignores a known rule is a reasoning or instruction problem; an agent that cannot call an internal API correctly after seeing it is a domain-learning problem. Then inspect the data: harness engineering needs a fixed-model evaluation loop; post-training needs verifiable tests or a reliable outcome signal; a model upgrade needs a fair comparison on cost and latency as well as accuracy.</p>
+<p>The recent evidence is specific, not universal. EditRL's joint pass rate rose from 71.7% to 85.4% on held-out tasks from one large industrial monorepo, with the largest gain, 17.4 points, on the largest edits. RSI-Galaxy reports gains from harness evolution on MCPMark Verified, AutomationBench, and SkillsBench with DeepSeek-V4.1-Flash-1017, plus an average 4.48-point gain for Codex. A4 reports 11.7% relative improvement over its strongest baseline across three interactive environments, but its abstract omits the environment names and absolute scores.</p>
+<h2>Approach Deep-Dives</h2>
+<p><strong>Upgrade the base model.</strong> Swapping models is the fastest experiment and should be the first check when errors look like general reasoning. Keep the harness, tools, and prompts fixed and evaluate a sample of real failures. If the stronger model does not solve harness-caused failures, stop and inspect the tool trace. Also track the cost side: a larger model can reduce retries enough to pay for itself, or it can increase spend with no task gain. RSI-Galaxy's base-model dependence is a useful reminder that harness gains and model gains interact.</p>
+<p><strong>Harness engineering.</strong> The Harness separates decisions into code, learned policy, and language model, with agent-written guards and a fixed command shield. Its reported 72.12 Score on RoboDojo and 59.4% on OSWorld show the harness can be a major lever; the 0.001-second reflex versus 2.25-second model reply shows why deterministic code should handle routine checks. RSI-Galaxy evolves five harness modules over MCP tasks and reports coverage rising from 52.4% to 79.5% across harness variants during data collection, with median turns falling from 40 to 24. A4 points to a related lever: allocate rollout budget to uncertain decision steps rather than sampling every step uniformly. Treat every harness change as an experiment with a fixed model and a clear metric.</p>
+<p><strong>Domain post-training.</strong> EditRL mines editing tasks from developer sessions, synthesises tests that fail before the reference edit and pass after it, and rewards edits that pass both the type checker and the test. On held-out tasks it reports 71.7% to 85.4% joint pass rate, 8.9 points above Muse Spark 1.3, with fewer tokens; ablations show static feedback and execution feedback improve different checks and combine for roughly twice the pass@1 gain of static alone. This is a strong pattern for proprietary codebases: verify the test and the static check, do not reward only a model's self-report. Without a verifier, post-training is the wrong investment.</p>
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Blaming the model for a missing tool.</strong> If the trace never calls the right API or receives stale state, a stronger model sees the same broken harness.</li>
+<li><strong>Changing multiple harness modules blindly.</strong> Fix the model, change one module, and measure; otherwise gains and regressions cannot be attributed.</li>
+<li><strong>Rewarding only execution or only static checks.</strong> EditRL's ablations show each signal catches different failures; combine them when the domain allows.</li>
+<li><strong>Training on a moving target.</strong> EditRL works on real developer edits in a proprietary monorepo, but if your tools or APIs change every week, plan for continuous data refresh and evaluation.</li>
+<li><strong>Using a relative gain as a deployment decision.</strong> A4's 11.7% relative improvement lacks absolute scores and environment names in the abstract; require the full table on your own tasks.</li>
+</ul>
+<h2>When This Guidance Might Be Outdated</h2>
+<p>This page is marked evolving because the supporting papers are new and model-specific. EditRL's numbers come from one industrial monorepo; RSI-Galaxy's exact deltas depend on the base model and harness; A4's abstract does not name its environments. As base models improve tool use, the marginal return from harness engineering may fall, while new agent-native training methods may make domain post-training cheaper. Re-run the failure classification and a fixed-model comparison whenever the base model or tool surface changes.</p>
+<h2>Related Decisions</h2>
+<ul>
+<li><a href="./choose-llm.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Model</a> compares local and cloud model choices.</li>
+<li><a href="./choose-agent-framework.md" rel="noopener noreferrer nofollow" target="_blank">Choosing an Agent Framework</a> shapes how much harness you can control.</li>
+<li><a href="../evaluation-strategy/agent-harness-evaluation.md" rel="noopener noreferrer nofollow" target="_blank">Agent Harness Evaluation: Model-Only Benchmarks vs Harness Differential Testing vs End-to-End Tasks</a> explains how to measure harness changes.</li>
+<li><a href="https://arxiv.org/abs/2612.39739" rel="noopener noreferrer nofollow" target="_blank">The Harness: One Agent Harness for Anything that Acts</a> is a detailed example in the research catalogue.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.39739" rel="noopener noreferrer nofollow" target="_blank">The Harness: One Agent Harness for Anything that Acts</a> — arXiv:2612.39739, posted 2026-12-23; code-first harness and reported OSWorld/RoboDojo results.</li>
+<li><a href="https://arxiv.org/abs/2612.41368" rel="noopener noreferrer nofollow" target="_blank">RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents</a> — arXiv:2612.41368, posted 2026-12-24; harness evolution and distillation.</li>
+<li><a href="https://arxiv.org/abs/2612.39703" rel="noopener noreferrer nofollow" target="_blank">EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback</a> — arXiv:2612.39703, posted 2026-12-23; verified post-training for coding agents.</li>
+<li><a href="https://arxiv.org/abs/2612.40763" rel="noopener noreferrer nofollow" target="_blank">A4: Tree-Based Adaptive Action Anticipation and Allocation for LLM Agent Evolution</a> — arXiv:2612.40763, posted 2026-12-24; step-variance rollout allocation.</li>
+<li><a href="./choose-llm.md" rel="noopener noreferrer nofollow" target="_blank">Choosing a Model</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

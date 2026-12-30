@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testkube · AI Arsenal</title>
+    <meta name="description" content="Kubernetes testing platform whose 2.16 release adds LLM-judge evals for AI agent answers, MCP identity, skills and A2A testing" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/testkube/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Testkube · AI Arsenal">
+    <meta property="og:description" content="Kubernetes testing platform whose 2.16 release adds LLM-judge evals for AI agent answers, MCP identity, skills and A2A testing">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/testkube/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Testkube · AI Arsenal">
+    <meta name="twitter:description" content="Kubernetes testing platform whose 2.16 release adds LLM-judge evals for AI agent answers, MCP identity, skills and A2A testing">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Testkube · AI Arsenal","description":"Kubernetes testing platform whose 2.16 release adds LLM-judge evals for AI agent answers, MCP identity, skills and A2A testing","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/testkube/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Testkube</h1><p class="ssg-lede">Kubernetes testing platform whose 2.16 release adds LLM-judge evals for AI agent answers, MCP identity, skills and A2A testing</p><div class="ssg-body"><h2>Overview</h2>
+<p>Testkube is a Kubernetes testing platform that runs tests as workflows inside a cluster. Its December 2026 release, published as a blog on 2026-12-08 and documented for version 2.16.0, adds a governance layer for AI agents. Evals ask a judge model to score an agent's answers on helpfulness, groundedness, context relevance and hallucination, show pass and fail results over time, and can warn about or disable an agent whose turns keep failing. The release also adds identity-aware MCP server sign-in through an identity provider, an audit trail for agent calls, reusable Skills, A2A access and a GitLab integration. The Runner is open source; the Control Plane and AI agent features are commercial.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Many agent evaluation products start from the prompt or the trace. Testkube starts from the release pipeline: tests already run in Kubernetes, and agent quality becomes another scored signal on the same control plane. The async design is also a concrete tradeoff worth recording. Testkube does not hold back an answer while the judge runs; the member gets the response, and the judge's score is stored with the turn afterwards. That keeps latency off the user path but allows a failed answer to reach a production user before the warning or disable threshold triggers. For teams already running Testkube, this is a useful extension; for a small team that only wants offline LLM evals, it is more platform than needed.</p>
+<h2>Key Features</h2>
+<ul>
+<li>AI Agent Evals: a judge model scores turns on helpfulness, groundedness, context relevance and hallucination, each from 0 to 1, with a pass mark applied to every check.</li>
+<li>Asynchronous judging with configurable turn sampling; scores are stored with the turn and shown in an Evals tab with pass counts and failure reasons.</li>
+<li>Warn and disable thresholds based on failed turns, so an agent that keeps failing can be paused rather than only flagged in a dashboard.</li>
+<li>Judge token usage counts in the same token limits as the agent's chat, making the eval cost visible to the environment owner.</li>
+<li>Identity-aware MCP servers: agents sign in through the identity provider and act with the chatting user's permissions, with tool calls written to the audit log.</li>
+<li>Skills for sharing team conventions, A2A access for delegated testing, and a GitLab integration that returns results on merge requests.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Testkube separates a Runner from a Control Plane. The Runner runs test workflows in the customer's Kubernetes cluster; the Control Plane coordinates test definitions, runs, insights and integrations. AI agents and their chats are managed in the platform; when an environment admin enables Evals for an agent, each sampled chat turn is sent after the answer is delivered to a judge model. The judge reads the question, the answer and what the agent's tools returned, then scores the turn on the checks that apply and stores the scores with the turn. Thresholds accumulate failed turns and can trigger a warning or disable the agent. MCP servers use the identity provider so the agent does not hold one shared credential, and the platform records tool calls in an audit trail. AI Agents and Evals are part of the commercial offering, while the open-source Runner runs Test Workflows in standalone mode.</p>
+<h2>Getting Started</h2>
+<p>The standalone Runner is a Helm chart in the Kubernetes cluster. The installation documentation shows the repository and release commands:</p>
+<pre><code class="language-bash">helm repo add kubeshop https://kubeshop.github.io/helm-charts
+helm repo update
+helm upgrade --install testkube kubeshop/testkube \
+  --create-namespace \
+  --namespace testkube
+</code></pre>
+<p>The CLI path is <code>testkube init</code>; a commercial Control Plane is required for AI Agents, AI Sessions and their Evals. After configuring an agent, an Environment admin opens the agent's Evals tab and turns judging on. Start with a low sampling share and one check, review the stored turns and judge reasons, then add thresholds only after the pass mark matches your own examples.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Agent quality regression in CI</strong>: run a set of agent chats and score answers for groundedness and hallucination as part of a release pipeline, alongside API and infrastructure test workflows.</li>
+<li><strong>Production answer monitoring</strong>: sample live agent turns and watch pass rates over time; a drop in groundedness can warn the owner or pause the agent before more bad answers accumulate.</li>
+<li><strong>Identity-aware tool access</strong>: an agent calling an internal MCP server signs in as the chatting user through the identity provider, and the audit log shows which user's permissions were used.</li>
+<li><strong>Team knowledge in agent tests</strong>: Skills store shared testing conventions so an agent creates or fixes tests consistently across teams.</li>
+<li><strong>Delegated testing from another agent</strong>: A2A access lets an external agent hand a testing request to Testkube and receive the result.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Fits an existing Kubernetes test platform: agent evals share the cluster, Runner and release process that teams already operate instead of adding a separate SaaS control plane.</li>
+<li>The eval design names four concrete checks (helpfulness, groundedness, context relevance, hallucination) and exposes the failed turns and judge reasons rather than a single opaque score.</li>
+<li>Judge tokens count toward existing token limits, so enabling evals does not create an untracked second model bill.</li>
+<li>Identity-aware MCP calls and an audit trail answer a real agent-governance gap: agents can use a user's permissions without sharing one privileged key.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>AI Agents and Evals are commercial features in the Pro and Enterprise offerings. The open-source Runner can run Test Workflows, but it does not give you the Control Plane, AI agent chats or their Evals for free.</li>
+<li>Kubernetes is a hard prerequisite. A team without a cluster pays a large operational cost for a feature that a local evaluation harness can cover more simply.</li>
+<li>Judging is asynchronous. The answer is never held back for the judge, so a failing turn can reach the user before the warning or disable threshold fires. Use a pre-release test gate for blocking checks and treat online evals as detection, not prevention.</li>
+<li>The judge model adds token cost and its own errors. Helpfulness, groundedness, context relevance and hallucination are model-scored signals; they should be calibrated on reviewed turns before they control an agent's availability.</li>
+<li>The release history is a little confusing: the public release blog is dated 2026-12-08, while the documentation changelog lists v2.16.0 on 2026-11-27. The window event recorded for this entry is the 2026-12-08 post. No hands-on run was performed.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><strong>Cluster-native eval gate</strong>: add an agent test workflow to the Runner and run it on merge requests, while a separate online eval samples live turns. The pre-release workflow supplies a blocking check; the online eval watches production.</li>
+<li><strong>Identity propagation</strong>: connect MCP servers to the identity provider so agent calls carry the chatting user's permissions. Verify that tool calls appear in the audit log and that a user without permission is denied, not silently elevated.</li>
+<li><strong>Token budgeting</strong>: include judge tokens in the environment's token limits and model usage review. Estimate judge cost from the sample share and the four checks before enabling evals on a busy agent.</li>
+<li><strong>Comparison</strong>: promptfoo is an open-source, local-first eval and red-team CLI; DeepEval is a pytest-shaped Python eval library; LangSmith integrates tracing, datasets and online evaluators. Testkube is heavier and Kubernetes-native, and it differentiates on testing workflows, skills, A2A and identity-aware MCP access rather than on being the fastest way to write an LLM eval.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://testkube.io/" rel="noopener noreferrer nofollow" target="_blank">Testkube</a></li>
+<li><a href="https://testkube.io/blog/december-2026-ai-agent-evals" rel="noopener noreferrer nofollow" target="_blank">December 2026 release blog, 2026-12-08</a></li>
+<li><a href="https://docs.testkube.io/articles/ai-agent-evals" rel="noopener noreferrer nofollow" target="_blank">Evals for AI Agents documentation</a></li>
+<li><a href="https://docs.testkube.io/changelog" rel="noopener noreferrer nofollow" target="_blank">Testkube changelog</a></li>
+<li><a href="https://testkube.io/pricing" rel="noopener noreferrer nofollow" target="_blank">Testkube pricing</a></li>
+<li><a href="https://github.com/kubeshop/testkube" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Testkube published its December 2026 release post on 2026-12-08, and the documentation changelog lists v2.16.0 with AI Agent Evals, Skills, A2A and audit features on 2026-11-27. The GitHub repository had 1,695 stars and a push on 2026-12-26 when checked on 2026-12-28. The release received secondary coverage, including an AI-Native QA Weekly summary on 2026-12-14. No independent hands-on review of the Evals feature was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Burn · AI Arsenal</title>
+    <meta name="description" content="Rust deep learning framework with pluggable GPU and CPU backends, autodiff, fusion and ONNX and PyTorch model interop" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/burn/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Burn · AI Arsenal">
+    <meta property="og:description" content="Rust deep learning framework with pluggable GPU and CPU backends, autodiff, fusion and ONNX and PyTorch model interop">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/burn/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Burn · AI Arsenal">
+    <meta name="twitter:description" content="Rust deep learning framework with pluggable GPU and CPU backends, autodiff, fusion and ONNX and PyTorch model interop">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Burn · AI Arsenal","description":"Rust deep learning framework with pluggable GPU and CPU backends, autodiff, fusion and ONNX and PyTorch model interop","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/burn/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Burn</h1><p class="ssg-lede">Rust deep learning framework with pluggable GPU and CPU backends, autodiff, fusion and ONNX and PyTorch model interop</p><div class="ssg-body"><h2>Overview</h2>
+<p>Burn is a deep learning framework written in Rust. It provides tensor, module and optimizer APIs, an autodiff system and a backend abstraction that targets multiple GPUs and CPUs from the same model code. Around the core is a growing Rust AI stack: CubeCL for GPU compute, burn-onnx for model import, burn-store for weights, and domain crates for vision, reinforcement learning and datasets.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most model code is Python, but production inference and edge deployment often needs a native binary with explicit memory and backend control. Burn is the most complete attempt to offer a PyTorch-like research loop in Rust without giving up cross-vendor GPU backends. It is worth cataloguing as the Rust peer to Tinygrad and Candle, and as a reference for a backend-swapping compiler architecture that does not lock a model to one hardware vendor.</p>
+<h2>Architecture</h2>
+<p>Models use Burn's <code>Module</code> derive, tensor operations and optimizers, with autodiff and operator fusion applied as runtime context or decorators over the same tensor API. The backend layer is the distinctive part: CubeCL provides a GPU compute language and compiler behind the CUDA, ROCm, Metal, Vulkan and WebGPU backends as well as a CubeCL CPU backend, while Flex is a separate pure-Rust eager CPU backend with no native dependencies that runs on Wasm and <code>no_std</code> and supports autodiff only. A <code>Device</code> selects the active backend at runtime, so one binary can include several backends. <code>burn-onnx</code> imports ONNX graphs as native Rust code, and <code>burn-store</code> handles weights including PyTorch and Safetensors formats. README notes that LibTorch was deprecated in 0.22 and removed from main, moving GPU users to CubeCL backends.</p>
+<h2>Ecosystem Position</h2>
+<p>Burn competes with Tinygrad and Candle for Rust-native deep learning, and conceptually with PyTorch and JAX for model development. Tinygrad takes a simpler compiler-first approach across many accelerators; Candle is a Rust inference-focused framework in the inference-engines phase; Burn spans training and inference with a pluggable backend matrix. It overlaps with ONNX tooling through <code>burn-onnx</code>, importing models rather than requiring a single runtime. The trade-off is ecosystem depth: Python libraries still dominate pretrained models and research code, while Burn offers native binaries and a single model API over many hardware targets.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash">cargo add burn
+# Enable a backend crate in Cargo.toml; targets include CUDA, ROCm, Metal, Vulkan, WebGPU and CPU.
+# The Burn Book: https://burn.dev/books/burn/
+</code></pre>
+<p>The README says Rust 1.95 or later is required. Start with a small MLP or a model imported with <code>burn-onnx</code>, choose one backend and verify forward and backward passes before enabling fusion or multiple backends.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Native inference service</strong>: compile a model into a Rust binary and choose CUDA on servers, Metal on Apple laptops or WebGPU where no vendor runtime is installed.</li>
+<li><strong>Embedded or WebAssembly deployment</strong>: use the Flex CPU backend to run models in Wasm or <code>no_std</code> environments without a C++ or CUDA dependency.</li>
+<li><strong>Backend comparison</strong>: run the same model code on several backends and use <code>burn-bench</code> or your own harness to compare latency and memory.</li>
+<li><strong>ONNX migration</strong>: import an existing ONNX graph through <code>burn-onnx</code> and inspect or adapt it as Rust code before deployment.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>One model implementation can target multiple GPU APIs and CPU paths by changing the backend type or feature set.</li>
+<li>CubeCL exposes the GPU compute layer as part of the ecosystem, so custom kernels do not require leaving Rust.</li>
+<li>ONNX import and PyTorch/Safetensors weight loading shorten the path from existing models to a Rust binary.</li>
+<li>The project publishes a book, examples and benchmark tooling, not only crates.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>README explicitly says Burn is in active development with breaking changes and no stability guarantees; pin versions and budget migration work.</li>
+<li>Backend capabilities are not identical: for example, Flex is a pure-Rust CPU path with a narrower feature set than the accelerated backends, and LibTorch support was removed from main after deprecation.</li>
+<li>The Rust ML ecosystem is much smaller than Python's; fewer ready-made layers, pretrained checkpoints and tutorials exist.</li>
+<li>The README's incremental-compilation timing and performance claims are project statements; this review did not compile or benchmark Burn.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Burn belongs in the framework phase beside Tinygrad, Candle and JAX. Choose it when Rust deployment, backend selection and native binaries are primary requirements; choose Tinygrad for a smaller research compiler, and Candle for a Rust inference-focused library. It can import models from PyTorch through <code>burn-store</code> and ONNX through <code>burn-onnx</code> rather than requiring training to start from scratch.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/tracel-ai/burn" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://burn.dev/docs/burn" rel="noopener noreferrer nofollow" target="_blank">Burn documentation</a></li>
+<li><a href="https://burn.dev/books/burn/" rel="noopener noreferrer nofollow" target="_blank">The Burn Book</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

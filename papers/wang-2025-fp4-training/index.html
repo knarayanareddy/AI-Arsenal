@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Optimizing Large Language Model Training Using FP4 Quantization · AI Arsenal</title>
+    <meta name="description" content="Introduces an FP4 LLM training framework with a differentiable quantization estimator and outlier compensation, reporting near-BF16 accuracy on 13B-parameter models trained on up to 100B tokens." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/wang-2025-fp4-training/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Optimizing Large Language Model Training Using FP4 Quantization · AI Arsenal">
+    <meta property="og:description" content="Introduces an FP4 LLM training framework with a differentiable quantization estimator and outlier compensation, reporting near-BF16 accuracy on 13B-parameter models trained on up to 100B tokens.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/wang-2025-fp4-training/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Optimizing Large Language Model Training Using FP4 Quantization · AI Arsenal">
+    <meta name="twitter:description" content="Introduces an FP4 LLM training framework with a differentiable quantization estimator and outlier compensation, reporting near-BF16 accuracy on 13B-parameter models trained on up to 100B tokens.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Optimizing Large Language Model Training Using FP4 Quantization · AI Arsenal","description":"Introduces an FP4 LLM training framework with a differentiable quantization estimator and outlier compensation, reporting near-BF16 accuracy on 13B-parameter models trained on up to 100B tokens.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/wang-2025-fp4-training/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Optimizing Large Language Model Training Using FP4 Quantization</h1><p class="ssg-lede">Introduces an FP4 LLM training framework with a differentiable quantization estimator and outlier compensation, reporting near-BF16 accuracy on 13B-parameter models trained on up to 100B tokens.</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper presents an FP4 training framework for large language models. FP4 arithmetic promises lower training cost than FP8, but its limited representational capacity causes large quantization errors. The authors address those errors with a differentiable quantization estimator for weight updates and an outlier clamping and compensation strategy to prevent activation collapse. The framework also uses mixed-precision training and vector-wise quantization.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It extends the quantization frontier from inference and FP8 training down to FP4, which is relevant to teams planning training on next-generation low-precision hardware.</li>
+<li>The two techniques — differentiable quantization estimators and outlier compensation — are concrete mechanisms that explain why naive FP4 training fails.</li>
+<li>It pairs with <code>esser-2025-silq</code> for QAT deployment and <code>chen-2025-qat-scaling-law</code> for how quantization error scales with model size and tokens.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper introduces the first FP4 training framework for LLMs according to its authors. Its first component is a differentiable quantization estimator that yields precise weight updates despite the non-differentiable rounding step. The second is an outlier clamping and compensation strategy that prevents activation collapse under FP4. The framework also integrates a mixed-precision training scheme — preserving higher precision where needed — and vector-wise quantization. Together these aim to keep training stable enough for FP4 to approach BF16 and FP8 accuracy.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The FP4 framework achieves accuracy comparable to BF16 and FP8 with minimal degradation in the authors' experiments.</li>
+<li>Experiments scale to 13B-parameter LLMs trained on up to 100B tokens.</li>
+<li>The method combines a differentiable quantization estimator, outlier clamping and compensation, mixed precision, and vector-wise quantization.</li>
+<li>The abstract does not report specific benchmark names, absolute accuracy scores, throughput or memory savings, or the hardware used; the efficiency case for FP4 therefore rests on the promise of next-generation hardware rather than measured wall-clock speedups here.</li>
+</ul>
+<h2>Methodology</h2>
+<p>Training with low-precision weights and activations requires propagating gradients through quantization. The authors introduce a differentiable estimator so the weight update remains informative despite FP4 rounding. To prevent activation collapse, they clamp outliers and add compensation during the forward and backward paths. Mixed precision keeps sensitive operations at higher precision, while vector-wise quantization limits the scale-sharing granularity so each vector has appropriate dynamic range. The experiments train LLMs up to 13B parameters on up to 100B tokens and compare accuracy against BF16 and FP8 baselines. FP4 hardware support is described as emerging, not assumed to be broadly available at publication.</p>
+<h2>Practical Applicability</h2>
+<p>If you plan training runs on hardware with native FP4 support, this paper offers a reference design for stabilizing FP4 training: differentiable quantization estimators, outlier handling, mixed precision, and vector-wise scales. It is a training-method paper, not an inference-only optimization, so adopting it requires control of the training stack. Start with the 13B-scale recipe and verify accuracy on your own tokens and evaluation suite; do not assume FP4 will match BF16 on long-context or reasoning-heavy workloads from this abstract alone. Check hardware and kernel support before building a plan around FP4 throughput.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract reports "comparable" accuracy with "minimal degradation" but provides no numeric table, benchmark names, or variance, so the quality cost cannot be independently checked from the metadata. No code repository is linked, and no independent reproduction was identified as of 2026-12-26. The largest experiment is 13B parameters and 100B tokens, which is below current frontier training scale; whether FP4 training remains stable at much larger sizes, longer contexts, or multimodal objectives is not demonstrated here. The method depends on mixed precision and vector-wise quantization, so the realized speed and memory savings may be smaller than raw FP4 arithmetic suggests, and those savings are not reported in the abstract. The approach assumes FP4-capable accelerators, which may not match broadly deployed hardware.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-26, and the arXiv record lists no code repository. Related catalog entries include <code>esser-2025-silq</code> for QAT, <code>chen-2025-qat-scaling-law</code> for QAT scaling, <code>zhang-2026-mxfp-ptq-benchmark</code> for microscaling FP post-training quantization, and <code>xu-2025-butterflyquant</code> for 2-bit inference quantization. Follow-up work could test FP4 training at larger model sizes and measure end-to-end throughput on hardware that supports the format.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry sits in inference-and-efficiency with the training-time quantization papers. It extends the precision range below FP8 and complements <code>esser-2025-silq</code>, which studies simple QAT at deployment-relevant precision, and <code>chen-2025-qat-scaling-law</code>, which models how quantization error changes with training tokens and model scale. For post-training alternatives at low precision, see <code>frantar-2022-gptq</code>, <code>lin-2023-awq</code>, and <code>xiao-2025-ptqtp</code>; for format benchmarks, see <code>zhang-2026-mxfp-ptq-benchmark</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2501.17116" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2501.17116" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-26.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

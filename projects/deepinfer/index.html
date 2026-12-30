@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepInfer · AI Arsenal</title>
+    <meta name="description" content="DeepSeek's open-source inference framework for DeepSeek-V4.1-Flash, focused on offline large-scale serving on NVIDIA SM100 and Ascend 950" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/deepinfer/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DeepInfer · AI Arsenal">
+    <meta property="og:description" content="DeepSeek's open-source inference framework for DeepSeek-V4.1-Flash, focused on offline large-scale serving on NVIDIA SM100 and Ascend 950">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/deepinfer/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="DeepInfer · AI Arsenal">
+    <meta name="twitter:description" content="DeepSeek's open-source inference framework for DeepSeek-V4.1-Flash, focused on offline large-scale serving on NVIDIA SM100 and Ascend 950">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DeepInfer · AI Arsenal","description":"DeepSeek's open-source inference framework for DeepSeek-V4.1-Flash, focused on offline large-scale serving on NVIDIA SM100 and Ascend 950","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/deepinfer/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>DeepInfer</h1><p class="ssg-lede">DeepSeek's open-source inference framework for DeepSeek-V4.1-Flash, focused on offline large-scale serving on NVIDIA SM100 and Ascend 950</p><div class="ssg-body"><h2>Overview</h2>
+<p>DeepInfer is DeepSeek's open-source inference framework for its large-scale production services, released in October 2026. This first public release provides offline inference for DeepSeek-V4.1-Flash and exposes the core kernels, parallelism, scheduling, and sampling features used for serving at scale. It targets NVIDIA SM100 GPUs and Huawei Ascend 950 NPUs. The README is explicit that a complete inference service also needs a KV-cache system, prefill/decode disaggregation, and data-parallel load balancing that this release does not include.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>DeepSeek's model releases have driven many inference-kernel changes, but the serving stack behind them was previously internal. DeepInfer is a primary source for studying how DeepSeek combines kernels, mixture-of-experts parallelism, speculative verification, and scheduling for one large model. Its batch-invariant and deterministic modes are also directly useful for reproducible evaluation, where batching order can otherwise change outputs. It is not a general-purpose engine yet, so the entry focuses on what the release actually contains.</p>
+<h2>Architecture</h2>
+<p>The framework builds on optimized kernels including FlashMLA, DeepGEMM, DeepEP, TileKernels, DeepSelect, and custom TileLang kernels. It supports attention data parallelism and balanced context parallelism, MoE expert parallelism with EPLB, DSpark and confidence-scheduled draft verification, and sliding-window-attention bounded replay for decoder prefill. Asynchronous scheduling overlaps CPU batch scheduling with device execution. Batch-invariant inference keeps results identical across batch compositions when <code>DEEPINFER_BATCH_INVARIANT=1</code>; deterministic sampling additionally requires disabling variable draft length and passing a fixed <code>seq_seed</code>. Structured outputs accept regex, JSON schema, or EBNF constraints. The README notes the framework was originally built primarily on vLLM, with ideas from SGLang and TensorRT-LLM.</p>
+<h2>Ecosystem Position</h2>
+<p>DeepInfer overlaps with <a href="./vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a>, <a href="./sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a>, and <a href="./tensorrt-llm.md" rel="noopener noreferrer nofollow" target="_blank">TensorRT-LLM</a>, but it is much narrower: one model family, two accelerator classes, and offline inference. Compared with vLLM, it is a reference implementation for DeepSeek's own kernels and scheduling rather than a broad multi-marketplace server. It complements vLLM in the sense that its optimizations may inform or migrate into general engines, and it is a study reference for MoE serving. Teams with other models should default to vLLM or SGLang and read DeepInfer for specific techniques such as batch invariance and expert load balancing.</p>
+<h2>Getting Started</h2>
+<p>The README requires Linux, GCC 13 or newer, Python 3.12, CUDA 13.2 or newer for NVIDIA, or CANN 9.3 for Ascend. Build from source, then run the offline inference example; the first run downloads DeepSeek-V4.1-Flash-1017 from Hugging Face:</p>
+<pre><code class="language-bash">export DEEPINFER_ACCELERATOR=nvidia   # use "ascend" for Ascend
+./build.sh
+python examples/offline_inference.py
+</code></pre>
+<p>Set <code>DEEPINFER_MODEL_DIR</code> to a local checkpoint if you do not want to download from Hugging Face. See the deployment Q&amp;A for the missing pieces needed to turn this into a full service.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>DeepSeek-V4.1-Flash research and evaluation</strong>: run the reference framework to inspect kernel and parallelism behavior on supported hardware.</li>
+<li><strong>Reproducible batch evaluation</strong>: use batch-invariant inference and fixed seeds so results do not change with batch composition.</li>
+<li><strong>Structured generation on SM100 or Ascend</strong>: test regex, JSON-schema, and EBNF constraints with the framework's sampler and verification path.</li>
+<li><strong>Studying MoE serving techniques</strong>: examine expert parallelism, EPLB, DSpark verification, and bounded SWA replay as inputs to your own engine or deployment.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Open-sources DeepSeek's own serving framework for one of its frontier models, with named kernels and a detailed feature list.</li>
+<li>Includes batch-invariant inference and deterministic sampling controls that are useful for regression testing.</li>
+<li>Supports both NVIDIA SM100 GPUs and Huawei Ascend 950 NPUs.</li>
+<li>Apache-2.0 license, thorough build prerequisites, and deployment Q&amp;A documentation.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>The open-source code covers offline execution for one checkpoint family; operators must still add persistent cache storage, split prefill and decode scheduling, and traffic distribution across replicas.</li>
+<li>Build requirements are demanding: Linux, GCC 13 or newer, CUDA 13.2 for NVIDIA, CANN 9.3 for Ascend, and specific accelerator generations. Older hardware is not a supported target.</li>
+<li>Kernel and parallelism tuning are tied to DeepSeek-V4.1-Flash; adapting the framework to another architecture would require model code, kernel coverage, and numerical validation.</li>
+<li>The project has limited public deployment documentation and a small third-party ecosystem compared with vLLM or SGLang, so debugging unusual failures may require reading source and kernel repositories.</li>
+<li>The README's throughput and parity charts are author-reported. Treat them as hypotheses to reproduce on your own SM100 or Ascend cluster, not as independent benchmarks.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>DeepInfer is a reference engine beside <a href="./vllm.md" rel="noopener noreferrer nofollow" target="_blank">vLLM</a>, <a href="./sglang.md" rel="noopener noreferrer nofollow" target="_blank">SGLang</a>, and <a href="./tensorrt-llm.md" rel="noopener noreferrer nofollow" target="_blank">TensorRT-LLM</a>. For a full serving stack around vLLM, see <a href="./vllm-production-stack.md" rel="noopener noreferrer nofollow" target="_blank">vLLM Production Stack</a>; for transport when adding disaggregation, see <a href="./nixl.md" rel="noopener noreferrer nofollow" target="_blank">NIXL</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/deepseek-ai/DeepInfer" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/deepseek-ai/DeepInfer#getting-started" rel="noopener noreferrer nofollow" target="_blank">DeepInfer README and getting started</a></li>
+<li><a href="https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md" rel="noopener noreferrer nofollow" target="_blank">Inference deployment Q&amp;A</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer — enrichment_status: reviewed; source documents fetched 2026-12-26.</em></p>
+</div></article></div>
+  </body>
+</html>

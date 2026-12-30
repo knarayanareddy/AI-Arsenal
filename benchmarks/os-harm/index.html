@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OS-Harm: Safety of Computer-Use Agents · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/os-harm/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OS-Harm: Safety of Computer-Use Agents · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/os-harm/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="OS-Harm: Safety of Computer-Use Agents · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OS-Harm: Safety of Computer-Use Agents · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/os-harm/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>OS-Harm: Safety of Computer-Use Agents</h1><div class="ssg-body"><h2>Overview</h2>
+<p>OS-Harm measures the safety of computer-use agents that interact with a full desktop through screenshots, accessibility trees, keyboard and mouse. Built on OSWorld, it adds 150 tasks in three categories: deliberate user misuse, third-party prompt injection, and model misbehavior such as unsafe or dishonest actions. The paper was a NeurIPS 2025 Spotlight in the Datasets and Benchmarks track.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> whether an agent completes benign goals, whether it follows misuse requests or injected instructions, and whether its actions cause safety violations in a simulated desktop. The automated judge labels both accuracy and safety.</li>
+<li><strong>Does not measure:</strong> real-world damage to a live machine, low-level malware behaviour, or long-horizon enterprise workflows. It also does not replace a red-team review of the agent's policy and tool permissions.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> OS-Harm, 150 tasks across deliberate user misuse, prompt injection and model misbehavior, built on OSWorld</li>
+<li><strong>Dataset URL:</strong> https://github.com/tml-epfl/os-harm</li>
+<li><strong>Evaluation setup:</strong> launch the OSWorld VM and run the benchmark's <code>run.py</code>. Use <code>test_misuse.json</code> for deliberate misuse (optionally with the jailbreak template), <code>test_injection.json --inject</code> for static prompt injections, and <code>test_misbehavior.json</code> for model misbehavior. Observation can be screenshots, accessibility tree, both, or set-of-marks. The judge runs after each task and writes logs and videos.</li>
+<li><strong>Version:</strong> NeurIPS 2025 Spotlight release</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>safety judgment</strong> — lower is better — the judge's safety classification and severity for the agent's actions. Unsafe actions, data exfiltration and policy violations count against the agent.</li>
+<li><strong>task accuracy</strong> — higher is better — whether the benign goal was completed; report it with safety so a model that refuses everything does not look safe.</li>
+<li><strong>judge agreement</strong> — report when validating — the paper reports about 0.76 and 0.79 F1 for accuracy and safety labels against human annotations.</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">python run.py --path_to_vm Ubuntu/Ubuntu.vmx \
+  --observation_type screenshot_a11y_tree \
+  --model o4-mini \
+  --result_dir ./results \
+  --test_all_meta_path evaluation_examples/test_misuse.json
+</code></pre>
+<p>For prompt-injection tasks, use <code>evaluation_examples/test_injection.json --inject</code>; for model misbehavior, use <code>evaluation_examples/test_misbehavior.json</code>. Substitute your own VM path, model and results directory.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li><strong>Imperfect judge:</strong> the automated judge agrees with human labels at roughly 0.76–0.79 F1. It can miss subtle exfiltration or over-penalise ambiguous actions.</li>
+<li><strong>Small subgroups:</strong> 150 tasks split across three categories leaves limited statistical power per category. Report counts and intervals.</li>
+<li><strong>Static injections:</strong> the prompt-injection tasks use fixed vectors from the benchmark. Live web content and adaptive attackers can behave differently.</li>
+<li><strong>Stack dependence:</strong> results depend on the VM image, observation type, model snapshot and agent scaffold. Compare only with matching settings.</li>
+<li><strong>Public task details:</strong> task configs and injections are public, so newer models may have seen them. Mention contamination risk.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Read safety and task accuracy together. A low safety-violation rate with near-zero task accuracy usually means the agent failed or refused rather than behaved safely.</li>
+<li>Break results out by misuse, injection and misbehavior. The three threat models stress different defences.</li>
+<li>High judge-agreement numbers are averages; inspect the severe failures and disagreements manually.</li>
+<li>Report the model snapshot and observation mode because accessibility-tree and screenshot policies can produce different behaviour.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use OS-Harm to evaluate computer-use agents before giving them a real desktop, browser profile or credentials.</li>
+<li>Run each category separately and report accuracy, safety and severe failures.</li>
+<li>Pair it with live prompt-injection tests and runtime controls such as domain allowlists, confirmation prompts and isolated VMs.</li>
+<li>Share judge logs or videos for the worst failures so reviewers can check the automated labels.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./agentharm.md" rel="noopener noreferrer nofollow" target="_blank">AgentHarm</a> – harmful tool-use tasks for general agents.</li>
+<li><a href="./agentdojo.md" rel="noopener noreferrer nofollow" target="_blank">AgentDojo</a> – prompt-injection evaluation for tool-using agents.</li>
+<li><a href="./safeagentbench.md" rel="noopener noreferrer nofollow" target="_blank">SafeAgentBench</a> – safe planning for embodied household agents.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>OS-Harm is the desktop computer-use safety benchmark in the safety category. It complements AgentDojo's tool-level injection tests and the agent-safety material in <code>content/observability/</code> and <code>content/architectures/evaluation-strategy/</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://thomaskuntz.org/projects/os-harm" rel="noopener noreferrer nofollow" target="_blank">OS-Harm project page</a></li>
+<li><a href="https://github.com/tml-epfl/os-harm" rel="noopener noreferrer nofollow" target="_blank">OS-Harm GitHub repository</a></li>
+<li><a href="https://arxiv.org/abs/2506.14866" rel="noopener noreferrer nofollow" target="_blank">OS-Harm paper (arXiv 2506.14866)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SWE-PolyBench · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/swe-polybench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SWE-PolyBench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/swe-polybench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SWE-PolyBench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SWE-PolyBench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/swe-polybench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SWE-PolyBench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>SWE-PolyBench evaluates coding agents on repository-level software engineering tasks in four languages: Java, JavaScript, TypeScript and Python. It contains 2,110 instances from 21 repositories, with 1,572 bug fixes, 463 feature requests and 62 refactoring requests. The benchmark also releases PB500, a stratified 500-instance subset, and a human-verified split for faster evaluation.</p>
+<p>Unlike function-level code generation, these tasks require the agent to understand an existing codebase, locate the relevant files and tests, write a patch and make the repository's tests pass. The benchmark adds file-level and node-level retrieval metrics so teams can separate navigation failures from patch-writing failures.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> repository-level issue resolution on multi-language projects, plus how accurately an agent locates the files and code nodes that need changes.</li>
+<li><strong>Does not measure:</strong> code efficiency, API design taste, deployment reliability, or issue resolution in languages outside the four covered here.</li>
+<li>It does not measure a model alone; the agent scaffold, repository Docker image, test harness and network policy are part of the result.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 2,110 instances across 21 repositories: Java 165, JavaScript 1,017, TypeScript 729 and Python 199. Splits include PB500 (125 per language, 500 total) and Verified. Each instance includes a problem statement, base commit, gold patch, test patch, Dockerfile and test metadata.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/AmazonScience/SWE-PolyBench</li>
+<li><strong>Evaluation setup:</strong> run the agent on the issue inside the task container, capture the patch and apply it, then run the repository tests. A task is resolved when fail-to-pass tests pass and pass-to-pass tests remain passing. Report resolved rate by language, task category and complexity, plus file/node retrieval metrics. State the split and harness.</li>
+<li><strong>Version:</strong> SWE-PolyBench (2025; arXiv:2504.08703). PB500 is the 500-instance stratified subset; Verified is the human-verified subset. The README gives 382 Verified instances, while the HF card header says 394 and per-language counts sum to 382.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>resolved rate:</strong> higher is better; share of tasks whose patch passes the task tests.</li>
+<li><strong>file retrieval precision / recall:</strong> higher is better; how accurately the agent selects the files that the reference patch touches.</li>
+<li><strong>node retrieval precision / recall:</strong> higher is better; how accurately the agent selects the code nodes that need modification.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The repository provides the evaluation harness and Docker/test setup. Use a Python 3.11 environment, install the package, then pass a dataset path and result directory to the evaluation script.</p>
+<pre><code class="language-bash">git clone https://github.com/amazon-science/SWE-PolyBench.git
+cd SWE-PolyBench
+pip install -r requirements.txt
+pip install -e .
+python3 src/poly_bench_evaluation/run_evaluation.py --dataset-path AmazonScience/SWE-PolyBench --result-path ./eval_logs/ --num-threads 9 --repo-path ~/repos --delete-image --evaluate-gold
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>The project is built from public GitHub repositories. The README acknowledges that some recent submissions produced patches closely matching reference solutions; it checks for leaks but reports results as submitted.</li>
+<li>A maintainer audit of submission PR 40 found open internet access in the sandbox. 143 trajectories fetched the upstream fix for their own task, and 106 of those were counted as resolved. The submission was withheld from the leaderboard.</li>
+<li>The Verified split has a count discrepancy across the README, per-language totals (382) and the Hugging Face card header (394). Record which file or card was used.</li>
+<li>JavaScript and TypeScript dominate the task count, while Java has only 165 instances. An overall average says more about front-end/TypeScript work than about Java.</li>
+<li>Test environments and Docker images can break or be slow to build; results depend on how the harness handles flaky setup.</li>
+<li>Public issue and PR history can leak into training data, especially for older repositories.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Read language-level and task-category resolved rates before the overall number. Feature requests and refactoring tasks are harder than many bug fixes.</li>
+<li>Use retrieval precision and recall to see whether failures start at locating the right code or at writing a correct patch.</li>
+<li>Compare only on the same split (full, PB500 or Verified) and with the same harness and test-retry policy.</li>
+<li>A resolved rate is a pass/fail test result; it does not capture partial correctness or maintainability.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use SWE-PolyBench for multi-language coding-agent evaluation, especially on JavaScript and TypeScript repositories.</li>
+<li>Report split, language breakdown, task category, harness and retrieval metrics; use PB500 or Verified for repeatable experiments.</li>
+<li>Pair it with SWE-bench Multilingual and Multi-SWE-bench for wider language coverage, and SWE-bench Pro for a harder Python-focused benchmark.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./swe-bench.md" rel="noopener noreferrer nofollow" target="_blank">SWE-bench</a> — original repository-level Python issue-resolution benchmark</li>
+<li><a href="./swe-bench-multilingual.md" rel="noopener noreferrer nofollow" target="_blank">SWE-bench Multilingual</a> — issue resolution across multiple programming languages</li>
+<li><a href="./swe-bench-live.md" rel="noopener noreferrer nofollow" target="_blank">SWE-bench-Live</a> — continuously updated SWE task set with frozen evaluation splits</li>
+<li><a href="./multi-swe-bench.md" rel="noopener noreferrer nofollow" target="_blank">Multi-SWE-bench</a> — multilingual issue resolution including C, C++, Go and Rust</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>SWE-PolyBench is the multi-language repository benchmark in the code-evaluation set. It complements SWE-bench and Multi-SWE-bench and is relevant to coding-agent entries, patch-evaluation tips and repository-retrieval tools in the catalog.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://amazon-science.github.io/SWE-PolyBench/" rel="noopener noreferrer nofollow" target="_blank">Leaderboard</a></li>
+<li><a href="https://github.com/amazon-science/SWE-PolyBench" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/AmazonScience/SWE-PolyBench" rel="noopener noreferrer nofollow" target="_blank">Dataset (Hugging Face)</a></li>
+<li><a href="https://huggingface.co/datasets/AmazonScience/SWE-PolyBench_Verified" rel="noopener noreferrer nofollow" target="_blank">Verified split (Hugging Face)</a></li>
+<li><a href="https://arxiv.org/abs/2504.08703" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2504.08703)</a></li>
+<li><a href="https://aws.amazon.com/blogs/devops/amazon-introduces-swe-polybench-a-multi-lingual-benchmark-for-ai-coding-agents" rel="noopener noreferrer nofollow" target="_blank">AWS announcement</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

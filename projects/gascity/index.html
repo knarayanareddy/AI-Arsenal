@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gas City · AI Arsenal</title>
+    <meta name="description" content="Open-source platform that runs formula-driven teams of coding agents on repositories with dependency gates, beads and a live dashboard" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/gascity/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Gas City · AI Arsenal">
+    <meta property="og:description" content="Open-source platform that runs formula-driven teams of coding agents on repositories with dependency gates, beads and a live dashboard">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/gascity/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Gas City · AI Arsenal">
+    <meta name="twitter:description" content="Open-source platform that runs formula-driven teams of coding agents on repositories with dependency gates, beads and a live dashboard">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Gas City · AI Arsenal","description":"Open-source platform that runs formula-driven teams of coding agents on repositories with dependency gates, beads and a live dashboard","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/gascity/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Gas City</h1><p class="ssg-lede">Open-source platform that runs formula-driven teams of coding agents on repositories with dependency gates, beads and a live dashboard</p><div class="ssg-body"><h2>Overview</h2>
+<p>Gas City is an open-source orchestration platform for teams of coding agents working on software repositories. A user hands it a job; Gas City breaks that job into beads, runs ready beads on agents in parallel, gates each step on dependencies and review, retries failures and tracks the run in a local dashboard. It is stewarded by Gas City, Inc. and released v1.5.2 and v1.5.3 inside the review window, with 1,731 stars as of 2026-12-28.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Running one coding agent is a loop; running a team of agents reliably needs a workflow engine. Gas City makes orchestration primitives explicit: cities hold configuration, rigs point at repositories, formulas describe work graphs, and beads track claimable units in a versioned Dolt store. That architecture targets the failure modes that appear when several agents edit, review and retry in parallel, including lost sessions and unclear dependencies. It is a useful reference for teams moving from ad hoc parallel terminals to reproducible agent workflows.</p>
+<h2>Architecture</h2>
+<p>The <code>gc</code> CLI installs with its dependencies and starts a city under a background supervisor service. A city is a directory containing configuration and uses a default provider such as Claude Code, Codex or Gemini; a rig registers a repository for work. Formulas are graphs of beads: the orchestrator fans ready beads out to agents, waits on dependencies and review gates, retries failures and records state in Dolt-backed beads so work survives crashes and terminal exits. Orders run formulas on a schedule or in response to events, and packs package agents, formulas and orders for reuse across cities. Execution is not tied to one runtime: the README lists coding agents including Claude Code, Codex and Gemini and runtimes including tmux, subprocess, ACP and Kubernetes. A local dashboard at port 8372 shows runs, agents and beads, while <code>gc bd show</code> and related commands expose state from the CLI.</p>
+<h2>Ecosystem Position</h2>
+<p>Gas City is a workflow layer above coding agents rather than another coding model or editor. It overlaps with <a href="./openclaw.md" rel="noopener noreferrer nofollow" target="_blank">OpenClaw</a> and <a href="./eigent.md" rel="noopener noreferrer nofollow" target="_blank">Eigent</a> in the broader multi-agent space, but its focus is software delivery: repositories, formulas, review gates and a versioned bead store. Compared with a single coding-agent client such as <a href="./t3-code.md" rel="noopener noreferrer nofollow" target="_blank">T3 Code</a>, Gas City adds parallelism, scheduling and crash recovery around whatever CLI an operator already uses. Unlike a general workflow tool, it assumes coding agents, Git repositories and code-review steps as core objects.</p>
+<h2>Getting Started</h2>
+<p>On macOS or Linux with Homebrew and a logged-in coding-agent CLI:</p>
+<pre><code class="language-bash">brew install gascity
+gc version
+# If Oh My Zsh aliases gc to git commit, run: unalias gc
+
+# Copy your Git identity into Dolt before initialising a city
+[ -n "$(dolt config --global --get user.name)" ]  || dolt config --global --add user.name  "$(git config --global user.name)"
+[ -n "$(dolt config --global --get user.email)" ] || dolt config --global --add user.email "$(git config --global user.email)"
+
+gc init ~/my-city --template gascity --default-provider claude
+mkdir -p ~/hello-world &amp;&amp; cd ~/hello-world
+git init &amp;&amp; git commit --allow-empty -m "initial commit"
+cd ~/my-city
+gc rig add ~/hello-world
+gc sling hello-world/claude "Create hello.sh that prints hello world and commit it" --on mol-do-work
+</code></pre>
+<p><code>gc sling</code> prints a local dashboard link for the run. The documentation covers tutorials, formulas and the <code>build-basic</code> workflow that plans, reviews, implements in parallel and opens a PR.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Software factory from a plan</strong>: use a formula such as <code>build-basic</code> to break a feature into plan, implementation and review beads and let several coding agents work in parallel.</li>
+<li><strong>Scheduled maintenance</strong>: run formulas on orders so dependency updates, triage or review jobs recur without a person starting each session.</li>
+<li><strong>Crash-tolerant agent work</strong>: keep task state in beads so a lost terminal, agent crash or restarted service does not erase progress.</li>
+<li><strong>Package a team workflow</strong>: build a pack containing agents, formulas and orders, then reuse it across repositories or cities.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Treats work as a graph of beads with explicit dependencies, review gates and retries instead of relying on one long agent conversation.</li>
+<li>Persists run state in a versioned Dolt store, which supports recovery after crashes and history inspection.</li>
+<li>Supports multiple coding agents and execution backends, including tmux, subprocess, ACP and Kubernetes.</li>
+<li>Provides orders for scheduled or event-triggered work and packs for reusable team workflows.</li>
+<li>Is open source under MIT with an active release cadence and a local dashboard.</li>
+</ul>
+<h2>Limitations</h2>
+<p>Gas City adds a significant vocabulary and operating model: cities, rigs, formulas, beads, orders, packs and a supervisor service must all be understood before a first workflow is reliable. The quickstart needs Homebrew, a logged-in coding agent CLI, Dolt author configuration and a few minutes of city setup; <code>gc init</code> output and <code>gc status</code> can look unfinished during that window. Docs note that the supervisor runs in the background, so cleanup and upgrades need attention on shared machines. The repository does not provide independent studies of multi-agent quality or cost on real codebases, and orchestration can amplify a bad formula or weak review gate across many parallel agents. I verified the README, repository metadata and release history without installing Gas City or running a formula.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Gas City sits with <a href="./openclaw.md" rel="noopener noreferrer nofollow" target="_blank">OpenClaw</a>, <a href="./eigent.md" rel="noopener noreferrer nofollow" target="_blank">Eigent</a> and <a href="./hive.md" rel="noopener noreferrer nofollow" target="_blank">Hive</a> as a multi-agent platform, but its differentiator is the software-factory workflow built around coding agents and repositories. It can use coding agents such as <a href="./t3-code.md" rel="noopener noreferrer nofollow" target="_blank">T3 Code</a> or terminal CLIs as workers, while keeping planning and review in formulas. Teams already using a workflow orchestrator should compare Gas City's bead and formula semantics with generic DAG tools before standardising on a second control plane.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/gastownhall/gascity" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://docs.gascity.com" rel="noopener noreferrer nofollow" target="_blank">Gas City documentation</a></li>
+<li><a href="https://docs.gascity.com/getting-started/quickstart" rel="noopener noreferrer nofollow" target="_blank">Getting started</a></li>
+<li><a href="https://github.com/gastownhall/gascity/releases" rel="noopener noreferrer nofollow" target="_blank">Releases</a></li>
+<li><a href="https://github.com/gastownhall/gascity/blob/main/README.md" rel="noopener noreferrer nofollow" target="_blank">README</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

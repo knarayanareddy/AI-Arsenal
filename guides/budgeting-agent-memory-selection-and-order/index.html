@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budgeting Agent Memory Selection and Order · AI Arsenal</title>
+    <meta name="description" content="Treat memory as a budgeted policy: select distinct examples, test presentation order, and reserve fallback memory as a last attempt with a bounded loss account" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/guides/budgeting-agent-memory-selection-and-order/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Budgeting Agent Memory Selection and Order · AI Arsenal">
+    <meta property="og:description" content="Treat memory as a budgeted policy: select distinct examples, test presentation order, and reserve fallback memory as a last attempt with a bounded loss account">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/guides/budgeting-agent-memory-selection-and-order/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Budgeting Agent Memory Selection and Order · AI Arsenal">
+    <meta name="twitter:description" content="Treat memory as a budgeted policy: select distinct examples, test presentation order, and reserve fallback memory as a last attempt with a bounded loss account">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Budgeting Agent Memory Selection and Order · AI Arsenal","description":"Treat memory as a budgeted policy: select distinct examples, test presentation order, and reserve fallback memory as a last attempt with a bounded loss account","url":"https://knarayanareddy.github.io/AI-Arsenal/guides/budgeting-agent-memory-selection-and-order/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Budgeting Agent Memory Selection and Order</h1><p class="ssg-lede">Treat memory as a budgeted policy: select distinct examples, test presentation order, and reserve fallback memory as a last attempt with a bounded loss account</p><div class="ssg-body"><h2>Overview</h2>
+<p>Two papers posted on consecutive days make a practical point about agent memory: more retrieved experience is not automatically better. <em>AdaMem</em> (2026-12-23) shows that similar memories repeat information and that presentation order affects a frozen model's performance; it trains a pointer policy to select and order distinct examples within a prompt budget. <em>Memory in the Last Place</em> (2026-12-24) studies coding agents and finds that an unsuitable memory can make an agent fail a task it would solve alone; its rule gives the model no memory first, then a single record in a clean context only after all attempts fail, with a shared loss budget. Read together, they argue for treating memory as a budgeted policy with explicit fallbacks, not as a default block of retrieved text.</p>
+<h2>Why It's in the Arsenal</h2>
+<p><a href="./context-engineering.md" rel="noopener noreferrer nofollow" target="_blank">Context Engineering</a> covers what to put in the prompt; this guide covers which memory to put there and when to withhold it. <a href="./agent-design.md" rel="noopener noreferrer nofollow" target="_blank">Agent Design</a> warns about unbounded loops; the last-place rule is a concrete stop condition for memory use. The two papers also give a useful evaluation frame: compare memory against a no-memory baseline and report both gains and harm.</p>
+<h2>Key Features</h2>
+<ul>
+<li>AdaMem retrieves candidates, then uses a Transformer pointer policy to select and order distinct examples for a frozen LLM. It trains the selector with SV-GRPO, rewarding task success and diversity while giving extra credit to successful sequences the selector was less likely to choose.</li>
+<li>With Qwen3-32B-Instruct, AdaMem reports leading results on seven benchmarks; against Memento it raises ALFWorld success from 53.2% to 54.6% and BREAK SARI from 84.2 to 87.6. Ablations attribute gains to both selection and presentation order.</li>
+<li>Memory in the Last Place runs the LLM without memory first. Only after all attempts fail does it place one record in a clean context for a last attempt, kept only when it passes tests.</li>
+<li>Last attempts share a prepaid loss account. On 274 faulty MBPP+ and 108 HumanEvalFix functions, the last-place rule gained a net 0.461 solved functions per failed one over another retry (95% CI 0.346–0.576), while a budget of 5 held maximum net loss to 4.0 functions against 30.8 without a budget in 400 replayed streams.</li>
+<li>The coding-agent rule never replaces a solution that already passed tests, and a record that only described the fault gave the smaller model no significant gain.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A practical memory pipeline has four stages: candidate retrieval, selection, ordering, and a fallback policy. Candidate retrieval should over-fetch so the selector can choose distinct evidence rather than accept the top-k rank. Selection is a policy problem: a learned pointer, a diversity-aware reranker, or a deterministic rule can all fill a fixed token budget, but the policy must know the budget and avoid near-duplicate examples. Ordering is part of the policy too; because later examples can dominate a prompt, test at least two orderings rather than assuming retrieval score order is neutral.</p>
+<p>The last-place rule changes the control flow. First run a memory-free baseline. If it succeeds, stop; memory cannot improve a solved task and can only add harm. If it fails every attempt, use one memory record in a clean context and count the attempt against a shared loss budget. The budget makes the worst case explicit: an incorrect record that passes weak tests can consume budget and trigger review. The rule relies on tests or a human catching bad outcomes, so it is not a licence to trust memory without verification.</p>
+<h2>Getting Started</h2>
+<ol>
+<li>Measure a no-memory baseline on your task set. Record solved tasks, attempts, and cost before adding any memory.</li>
+<li>Add retrieval but hold the token budget fixed. Compare top-k retrieval, a diversity-aware selector, and an ordering switch; inspect whether repeated memories crowd out distinct ones.</li>
+<li>Log which memory IDs were selected, their order, and whether each was necessary. A memory that never changes the answer still consumes context and can be removed.</li>
+<li>For coding or other test-verifiable tasks, try a last-place policy: no memory first, one record only after failures, keep the attempt only if tests pass, and cap the total loss or extra attempts per batch.</li>
+<li>Report both the gain over another retry and the harm from bad records. The paper's own comparison shows a small loss against stopping even when the record helps in some cases.</li>
+<li>Re-check when the model or task distribution changes; selector policies and memory applicability are not static.</li>
+</ol>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Prompt-budgeted assistants:</strong> choose a small set of distinct past examples when the context window cannot hold the full history.</li>
+<li><strong>Coding agents with issue history:</strong> avoid injecting a similar but stale repair until the agent has tried the task without it.</li>
+<li><strong>Customer-support agents:</strong> rank past resolutions by diversity and task outcome, and test whether order changes the response.</li>
+<li><strong>Evaluation of memory features:</strong> compare against a no-memory baseline and report cost, success, and harmful reuse separately.</li>
+</ol>
+<h2>Strengths</h2>
+<p>The papers provide concrete evidence that selection and order matter, not just retrieval recall. AdaMem's ablations separate those two effects, and the last-place rule offers a simple safety mechanism for memory that can hurt. Both designs are compatible with existing retrieval infrastructure; neither requires retraining the base model.</p>
+<h2>Limitations / When NOT to Use</h2>
+<p>Both entries are abstract-level reviews; no official code link was identified in either arXiv record, and neither result has an independent reproduction in this review. AdaMem requires training a selector and is evaluated with specific models and seven benchmarks; its SARI and ALFWorld gains are modest and may not transfer. The last-place paper evaluates MBPP+ and HumanEvalFix with Qwen models, and its guarantees assume assessments are correct and one issue does not affect another. A last-place fallback adds attempts and latency, so it may be unsuitable for strict real-time systems. If memory is required for compliance or personalisation, a no-memory baseline may not be a viable production mode; use the last-place idea selectively instead.</p>
+<h2>Integration Patterns</h2>
+<p>Use <a href="./context-engineering.md" rel="noopener noreferrer nofollow" target="_blank">Context Engineering</a> to define the overall prompt budget and <a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a> to design the no-memory and memory comparisons. For coding agents, connect this guide with <a href="./verifying-agent-completion-with-production-replay.md" rel="noopener noreferrer nofollow" target="_blank">Verifying Agent Completion with Production Replay</a>, because passing local tests does not prove a change survives deployment. For deletion and security concerns, see <a href="./auditing-agent-memory-deletion.md" rel="noopener noreferrer nofollow" target="_blank">Auditing Agent Memory Deletion</a> and <a href="./guarding-memory-driven-tool-calls.md" rel="noopener noreferrer nofollow" target="_blank">Guarding Memory-Driven Tool Calls</a>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.38351" rel="noopener noreferrer nofollow" target="_blank">AdaMem: Adaptive Memory Selection and Ordering for LLM Agents via Reinforcement Learning</a> — arXiv:2612.38351, posted 2026-12-23.</li>
+<li><a href="https://arxiv.org/abs/2612.41406" rel="noopener noreferrer nofollow" target="_blank">Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss</a> — arXiv:2612.41406, posted 2026-12-24.</li>
+<li><a href="./context-engineering.md" rel="noopener noreferrer nofollow" target="_blank">Context Engineering</a></li>
+<li><a href="../core-concepts/evaluation-methodology.md" rel="noopener noreferrer nofollow" target="_blank">Evaluation Methodology</a></li>
+<li><a href="./verifying-agent-completion-with-production-replay.md" rel="noopener noreferrer nofollow" target="_blank">Verifying Agent Completion with Production Replay</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Both papers were posted to arXiv within one day of each other and focus on failure modes of retrieved agent memory. The arXiv metadata did not list official code for either paper when checked on 2026-12-28. No independent reproduction or production report was identified.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

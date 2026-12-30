@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Superlog · AI Arsenal</title>
+    <meta name="description" content="AI telemetry analysis that scans logs, finds production issues alerts miss, and posts findings with root cause to Slack" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/superlog/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Superlog · AI Arsenal">
+    <meta property="og:description" content="AI telemetry analysis that scans logs, finds production issues alerts miss, and posts findings with root cause to Slack">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/superlog/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Superlog · AI Arsenal">
+    <meta name="twitter:description" content="AI telemetry analysis that scans logs, finds production issues alerts miss, and posts findings with root cause to Slack">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Superlog · AI Arsenal","description":"AI telemetry analysis that scans logs, finds production issues alerts miss, and posts findings with root cause to Slack","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/superlog/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Superlog</h1><p class="ssg-lede">AI telemetry analysis that scans logs, finds production issues alerts miss, and posts findings with root cause to Slack</p><div class="ssg-body"><h2>Overview</h2>
+<p>An open-core observability tool that ingests logs, traces and metrics over OpenTelemetry (or from Sentry, Datadog, CloudWatch and similar sources), scans them for production issues that alerts miss, and posts findings with impact, root cause and a suggested fix to Slack. The community edition is Apache-2.0 and self-hosted; Superlog Cloud is the hosted option.</p>
+<p>Superlog is reached over a documented surface on the monitoring, tracing path; under a freemium cost model; with <code>superlog</code>, <code>name</code>, <code>type</code>, which means the things to measure are end-to-end latency at your real request shape, the error rate when the upstream is degraded, and what your system does when the call times out — none of which the feature list tells you.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>The entry exists because Superlog is a real-time log aggregation platform designed for serverless debugging. No direct sibling is catalogued in this phase, which makes this the reference point for the job rather than evidence of uniqueness. It is marked beta, so pin the interface rather than tracking it.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Scans logs and telemetry continuously and posts findings to Slack</li>
+<li>Community edition (Apache-2.0) self-hosted; hosted Cloud with Pro/Team plans</li>
+<li>OpenTelemetry ingest plus connectors for common log sources</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Logs flow in via OTLP or existing sources into ClickHouse-backed storage; workers group noisy signals into incidents, and an agent runner investigates each incident and posts the finding. The community edition ships a local summary runner; the hosted edition runs the managed investigation agents.</p>
+<p>The flow is request to span to aggregate: spans are written asynchronously, so a dashboard can lag the request that produced it, and any sampling or batching setting changes what the aggregate score represents. Data crosses a boundary you do not control on the monitoring, tracing path; under a freemium cost model; with <code>superlog</code>, <code>name</code>, <code>type</code>, which makes the failure modes specific: timeouts, exhausted quotas and expired credentials. Decide what your system does in each case before the first request, because a dependency that is slow and one that is absent need different handling.</p>
+<h2>Getting Started</h2>
+<pre><code class="language-bash"># Open the project page and follow the documented onboarding.
+# https://superlog.sh/
+</code></pre>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Integrating Superlog</strong>: the monitoring, tracing call is a dependency with its own failure modes, not a library call — settle timeout, retry and what happens when it is unavailable before the first request goes through.</li>
+<li><strong>Validating the choice</strong>: put Superlog and its named alternatives on the same task with the same data, and record the number that would make you switch — that criterion, not the feature list, is the decision.</li>
+<li><strong>Deciding at all</strong>: nothing is catalogued against Superlog here, so the honest first step is confirming the monitoring, tracing job needs a dedicated tool rather than the simpler approach you already have.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Beyond the marketing, Superlog's own notes are the useful part: logs emitted by individual serverless function invocations are streamed to a central aggregation backend that correlates them by request/session for unified viewing.</li>
+<li>No direct sibling is catalogued for Superlog in this phase, so it is the reference point for the job here; treat the absence as a gap in the catalog rather than as evidence that nothing else fits.</li>
+<li>The Apache-2.0 community edition can run inside your own infrastructure, while the hosted Cloud plan offloads operation of the ClickHouse store and investigation agents.</li>
+<li>Marked beta, so Superlog's interface may still move; pin the version you build against rather than tracking latest.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Hosted plans are priced per finding (Pro/Team from $100/month) and extra telemetry is $0.04/GB, so cost tracks volume and incident count; self-hosting the community edition avoids the bill but makes you operate the stack.</li>
+<li>Documentation for Superlog describes capability, not behaviour at your request shape; latency, concurrency and failure handling are the parts you must measure yourself.</li>
+<li>Superlog is beta, so interface churn is expected; read the changelog before an upgrade rather than after one breaks you.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><em>Wiring</em>: adopt Superlog as a TypeScript package in the same runtime as your API against the <code>monitoring, tracing</code> job.  For evaluation or tracing, emit spans and scores from your own service so a bad generation is traceable back to the prompt, the model and the parameters that produced it, rather than only visible as an aggregate score.</li>
+<li><em>Alternatives</em>: no direct sibling is catalogued in this phase yet, which makes this entry the reference point for the job. Treat that as a gap to check rather than as evidence of uniqueness: the honest comparison is against whatever your team already runs for this job.</li>
+<li><em>Deployment and cost</em>: Confirm which tier you are on before committing: free-tier limits change, and a self-hosted option usually exists if the hosted quota becomes the constraint.</li>
+<li><em>Before production</em>: measure latency and error rate at your real traffic shape, set an explicit timeout and retry policy on every call, and decide what happens when the dependency is unavailable — a cached response, a degraded answer, or a hard failure. Add the calls to your tracing so the cost of this integration is visible next to the rest of the request.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://superlog.sh/" rel="noopener noreferrer nofollow" target="_blank">Superlog</a></li>
+<li><a href="https://docs.superlog.sh/introduction" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/superloglabs/superlog" rel="noopener noreferrer nofollow" target="_blank">GitHub — superloglabs/superlog</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<ul>
+<li>Featured in <a href="https://toolradar.com/featured/techpresso" rel="noopener noreferrer nofollow" target="_blank">Techpresso</a>.</li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-27 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

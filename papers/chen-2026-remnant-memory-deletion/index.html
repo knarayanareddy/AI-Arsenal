@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decomposing the Residue of Deletion Requests in Agent Memory · AI Arsenal</title>
+    <meta name="description" content="Remnant audits how much of a deleted fact survives in agent memory after dependency cascades; with one retained landmark entry, a reader still recovered the deleted city in 98.5% of requests." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-remnant-memory-deletion/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Decomposing the Residue of Deletion Requests in Agent Memory · AI Arsenal">
+    <meta property="og:description" content="Remnant audits how much of a deleted fact survives in agent memory after dependency cascades; with one retained landmark entry, a reader still recovered the deleted city in 98.5% of requests.">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-remnant-memory-deletion/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Decomposing the Residue of Deletion Requests in Agent Memory · AI Arsenal">
+    <meta name="twitter:description" content="Remnant audits how much of a deleted fact survives in agent memory after dependency cascades; with one retained landmark entry, a reader still recovered the deleted city in 98.5% of requests.">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Decomposing the Residue of Deletion Requests in Agent Memory · AI Arsenal","description":"Remnant audits how much of a deleted fact survives in agent memory after dependency cascades; with one retained landmark entry, a reader still recovered the deleted city in 98.5% of requests.","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/chen-2026-remnant-memory-deletion/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Decomposing the Residue of Deletion Requests in Agent Memory</h1><p class="ssg-lede">Remnant audits how much of a deleted fact survives in agent memory after dependency cascades; with one retained landmark entry, a reader still recovered the deleted city in 98.5% of requests.</p><div class="ssg-body"><h2>Overview</h2>
+<p>As LLM assistants keep long-term memory, they rewrite entries into summaries, entity indexes, and inferred conclusions. A user deletion request is only fully honored if the deleted fact cannot still be recovered from what remains. Remnant is a controlled audit of that residue. It varies how much independent support exists for each deleted fact and compares stores after different deletion policies. The study uses 200 fictional users and one 27B open-weight model, and it reports that dependency cascades remove copies but not all inferential or lineage residue.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Deletion and privacy compliance are usually discussed as a storage operation; this paper shows that inference from retained facts is a separate failure mode that a cascade does not fix.</li>
+<li>It introduces a controlled way to vary independent support, which lets the audit distinguish copy residue from lineage residue and inferential residue rather than reporting one blended leakage rate.</li>
+<li>The result is directly useful to teams building memory layers or agent products that promise users control over stored facts.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes an audit design and a decomposition of deletion residue. Instead of using a fixed memory store where support for the deleted fact is determined by the data, Remnant sets the independent support by design and applies deletion policies that differ only in which items they touch. Comparing recovery against a full store and an empty store splits the remaining residue into copy, lineage, and inferential categories. This turns deletion into a measurable property of a memory pipeline: a complete cascade may eliminate copies while leaving enough retained evidence for a reader to reconstruct the deleted value.</p>
+<h2>Key Results</h2>
+<p>Across 200 fictional users and one 27B open-weight model, a complete policy cascade removes every copy of the deleted entry. When no independent support remains, the deleted value is never recovered. However, when a single retained entry names a well-known landmark that almost identifies the city by design, a reader instructed to make its best guess still recovers the deleted city in 98.5% of requests. Recomputed summaries sometimes write the city back, and an LLM audit that asks one yes-or-no question per retained item does not lower city recovery. The paper reports these findings as evidence that deletion semantics must address inference, not only dependency tracking.</p>
+<h2>Methodology</h2>
+<p>Remnant uses fictional user histories and controls the independent support for a deleted fact by construction. It applies deletion policies that differ only in which memory items they remove, then compares recovery with the full store and the empty store. Recovery is tested with a reader asked for its best guess, with recomputed summaries, and with an LLM auditor that asks one yes-or-no question per retained item. The abstract does not specify the memory architecture, the 27B model, or the number of requests per condition. The full implementation, audit code, and results are described as forthcoming rather than linked on the arXiv page.</p>
+<h2>Practical Applicability</h2>
+<p>For anyone designing deletion in agent memory, the lesson is to test inferential recovery, not only whether deleted rows are gone. A realistic audit should keep a retained support set, ask a reader to reconstruct the fact, and check whether regenerated summaries reintroduce it. A yes-or-no per-item classifier is not sufficient evidence of deletion, according to this study. Product teams should also define the deletion scope explicitly: whether a request removes only the literal entry or also derived summaries and inferential links. The paper does not provide a turnkey deletion algorithm, so this is guidance for audit design first.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The audit uses fictional users, one 27B open-weight model, and a city-recovery scenario built around a well-known landmark, so the 98.5% figure describes a deliberately strong reconstruction setup rather than a universal leakage rate. The paper promises code, full implementation, and results but no repository was linked from the arXiv abs page checked on 2026-12-28. The abstract does not report variance across requests, alternative reader prompts, or other memory architectures. It also does not evaluate a production memory system or compare its recomputed summaries against commercial assistants. The distinction between copy, lineage, and inferential residue is useful, but the audit does not yet show how to eliminate the latter two without broad deletion. No independent reproduction was identified as of 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The authors say code and full results will be released, but no repository URL appeared on the paper page. No independent replication of the 200-user deletion audit was identified as of 2026-12-28.</p>
+<h2>Relation to the Arsenal</h2>
+<p>Remnant belongs beside agent-memory and security entries in agents-and-reasoning. SkillWeave learns facts and skills from feedback, Lambda Meta Genesis manages executable memory across scopes, and Memory Is Not Permission asks how memory-derived content can influence tool calls. Remnant adds the deletion side: once memory exists, what does it take to make a fact unrecoverable?</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.41075" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.41075" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-28</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

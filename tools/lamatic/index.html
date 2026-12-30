@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lamatic · AI Arsenal</title>
+    <meta name="description" content="Low-code studio and middleware for building, testing and deploying AI agent flows, with a hosted MCP server for coding assistants" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/lamatic/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Lamatic · AI Arsenal">
+    <meta property="og:description" content="Low-code studio and middleware for building, testing and deploying AI agent flows, with a hosted MCP server for coding assistants">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/lamatic/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Lamatic · AI Arsenal">
+    <meta name="twitter:description" content="Low-code studio and middleware for building, testing and deploying AI agent flows, with a hosted MCP server for coding assistants">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Lamatic · AI Arsenal","description":"Low-code studio and middleware for building, testing and deploying AI agent flows, with a hosted MCP server for coding assistants","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/lamatic/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Lamatic</h1><p class="ssg-lede">Low-code studio and middleware for building, testing and deploying AI agent flows, with a hosted MCP server for coding assistants</p><div class="ssg-body"><h2>Overview</h2>
+<p>Lamatic is a hosted platform for building, testing, deploying and monitoring AI agent flows. Its Studio provides a visual flow builder and code nodes, while the deployed middleware exposes a GraphQL API, webhooks and widgets to product code. Lamatic also provides a hosted MCP server at <code>https://mcp.lamatic.ai</code>, which lets a coding assistant inspect, edit, test and deploy projects through OAuth.</p>
+<p>The 2026-12-22 Lamatic MCP release is the window event for this entry. It added draft testing of saved flows and single-node execution through MCP and the Developer API, plus a <code>executeFlow()</code> helper inside Code nodes.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Lamatic occupies the low-code side of agent orchestration. Instead of installing a framework and writing a service, a team assembles flows from model, data and integration nodes, then calls the deployed result over an API. That is useful when product teams and AI engineers share ownership of a workflow, or when a prototype must become an edge-deployed endpoint without a separate serving project.</p>
+<p>The MCP path matters because it closes a gap in visual builders: an assistant can change a flow and run a draft against real inputs before a deployment affects users.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Visual Studio flow builder with code nodes, prompt, code and GraphQL editors, and flow testing and debugging.</li>
+<li>More than 300 text, image and embedding models, plus integrations, context memories and records.</li>
+<li>Hosted MCP at <code>https://mcp.lamatic.ai</code> for building, testing, deploying, debugging and reading logs from an AI assistant.</li>
+<li>Draft execution through <code>graph_test_flow</code> and single-node execution through <code>graph_run_node</code>, also available from the Developer API.</li>
+<li>Code nodes can call <code>executeFlow()</code> to run another Lamatic flow directly, such as a shared compliance or enrichment step.</li>
+<li>SDKs for TypeScript, Python and Go, an Airbyte sync webhook, and an on-prem option at the Enterprise tier.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A Lamatic flow is a graph of nodes inside a Studio project. Nodes can call models, databases, vector collections, APIs, integrations or code, and the deployed flow is reached through a GraphQL endpoint, webhook or widget. Draft runs execute the saved flow or a single node in the same sandbox as Studio's Test button, while the live deployment stays unchanged. Runs appear in Logs and draft runs count as normal runs for billing.</p>
+<p>The hosted MCP server uses OAuth rather than a copied API key. At sign-in the user selects projects and a full-access, builder or read-only role; model keys and secrets are entered on a Lamatic page rather than in chat. The MCP server and Developer API expose the same draft-testing operations, so a script or CI job can test a change before deployment. Existing npm Graph and Dev MCP packages are deprecated in favour of the hosted server.</p>
+<h2>Getting Started</h2>
+<p>Create a Studio account on the Free plan, choose a starter kit or blank flow, and connect a model provider. Deploy the project once to enable draft testing. For assistant-driven work, add <code>https://mcp.lamatic.ai</code> as a custom connector in Claude, Cursor or another MCP client, sign in with OAuth, select the project and permissions, and ask the assistant to test the saved flow before deployment.</p>
+<p>For code-driven changes, use the Developer API endpoints for draft flow execution or single-node execution. Start with small test inputs and review the Logs and billing impact, because each draft run is a normal billable run.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Product feature prototype</strong>: a product team assembles a retrieval and generation flow in Studio and calls it from an application through GraphQL or a webhook.</li>
+<li><strong>Assistant-assisted flow maintenance</strong>: a developer edits a prompt or node through MCP, runs the saved draft on sample records, then deploys after reviewing the run.</li>
+<li><strong>Reusable internal flow</strong>: a compliance or customer-enrichment flow is called from multiple flows through <code>executeFlow()</code> instead of duplicated code.</li>
+<li><strong>Data-sync trigger</strong>: an Airbyte sync from Drive, Sheets, Postgres or another source fires a webhook when it finishes and starts a downstream flow.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>A visual builder and an API surface serve both non-developers and application engineers in one product.</li>
+<li>Hosted MCP with OAuth lets an assistant test a saved flow without giving it a raw API key.</li>
+<li>Draft and single-node execution make prompt and node changes verifiable before live deployment.</li>
+<li>The Free tier includes 3,000 requests per month, five flows and 300+ models, which is enough for a real prototype.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>The platform is hosted and proprietary; on-prem deployment is an Enterprise option, so teams that require an open-source orchestration engine should look elsewhere.</li>
+<li>The pricing page is internally inconsistent: the Team card lists 3,000 requests per month while the comparison table lists 100,000 for Team. Confirm the actual quota in writing before choosing that tier.</li>
+<li>Draft runs count as normal runs for billing, so an assistant that tests many times can consume the monthly allowance.</li>
+<li>The MCP and developer surfaces are recent and the npm Graph/Dev MCP packages are deprecated; teams using those packages must switch to the hosted endpoint.</li>
+<li>Vendor pages display customer counts and badges that were not independently verified here.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<p>Use Studio for the first version of a flow, then call the deployed GraphQL API or webhook from product code. When an assistant edits a flow through MCP, grant the narrowest role that lets it do the task, test with representative inputs through the draft endpoint, and keep production deployment behind a human decision. Use <code>executeFlow()</code> in Code nodes for shared subflows, and connect Airbyte webhooks for synchronisation-driven jobs.</p>
+<p>For self-hosted or regulated deployments, evaluate Enterprise on-prem rather than assuming the hosted plan can be moved. Keep model credentials in Lamatic's credential page and out of prompts or code nodes.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://lamatic.ai/" rel="noopener noreferrer nofollow" target="_blank">Lamatic</a></li>
+<li><a href="https://lamatic.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://lamatic.ai/docs" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://lamatic.ai/docs/mcp" rel="noopener noreferrer nofollow" target="_blank">MCP documentation</a></li>
+<li><a href="https://labs.lamatic.ai/p/lamatic-mcp" rel="noopener noreferrer nofollow" target="_blank">Introducing Lamatic MCP, 2026-12-22</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Lamatic Labs announced the hosted MCP release on 2026-12-22. The pricing page showed a "Product of the Day, 2nd place" badge and a claim of 6,000+ builders, but those are vendor-displayed signals and were not independently checked. The entry relies on the vendor's site, pricing, docs and release post; no independent production test was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

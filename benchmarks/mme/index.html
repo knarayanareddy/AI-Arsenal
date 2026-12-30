@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MME · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mme/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MME · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mme/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="MME · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MME · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/mme/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>MME</h1><div class="ssg-body"><h2>Overview</h2>
+<p>MME is a compact multimodal evaluation benchmark with 14 subtasks: ten perception tasks and four cognition tasks. Each image has two manually written questions, one with a "yes" answer and one with a "no" answer, so the benchmark needs no task-specific answer parser. It became a standard quick check for multimodal large language models (MLLMs) because the protocol is simple and comparable across models.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<p>Measures: basic visual perception (existence, count, position, color, posters, celebrities, scenes, landmarks, artwork, OCR) and four cognition areas (commonsense reasoning, numerical calculation, text translation, code reasoning), plus instruction following on a yes/no format.</p>
+<p>Does not measure: open-ended description quality, high-resolution real-world perception, document parsing, video understanding, or tool use. MME also does not measure calibration beyond what paired yes/no questions reveal.</p>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 14 subtasks; every image is paired with one yes answer and one no answer, with manually designed instructions.</li>
+<li><strong>Dataset URL:</strong> https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models/tree/Evaluation</li>
+<li><strong>Evaluation setup:</strong> zero-shot; ask each question with the fixed "Please answer yes or no" suffix; parse the first yes/no answer. Score per-question accuracy and accuracy+ (both questions on an image correct), then sum to subtask scores.</li>
+<li><strong>Version:</strong> arXiv:2306.13394 (2023); published in the NeurIPS 2025 Datasets &amp; Benchmarks track.</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>accuracy (acc):</strong> higher is better; percentage of correctly answered yes/no questions.</li>
+<li><strong>accuracy+ (acc+):</strong> higher is better; credits an image only when the model answers both paired questions correctly, which exposes always-yes or always-no behavior.</li>
+<li><strong>subtask score:</strong> acc + acc+, with a maximum of 200 per subtask; perception totals 2,000 and cognition totals 800.</li>
+</ul>
+<h2>How to Run</h2>
+<p>The official repository hosts the data request instructions and evaluation scripts under its Evaluation tree.</p>
+<pre><code class="language-bash">git clone https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models
+cd Awesome-Multimodal-Large-Language-Models
+# Use the Evaluation directory's data and scoring scripts, and keep the official yes/no prompt.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li><strong>Guessing and answer bias:</strong> with only yes/no answers, a model can score near 50% on single-question accuracy. The paired acc+ metric and per-category breakdown are needed to see whether the model reads the image.</li>
+<li><strong>Parser sensitivity:</strong> first-token matching, extra explanations, or refusals change scores. Reusing the official prompt and parser is necessary for comparison.</li>
+<li><strong>Saturation:</strong> current MLLMs score high on many subtasks, so the benchmark has limited headroom. It is a basic capability check, not a frontier signal.</li>
+<li><strong>Prompt and leaderboard drift:</strong> self-reported scores often use different prompt templates, image resizing, or decoding settings, and the official leaderboard updates slowly.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Compare only runs using the same prompt suffix, decoding settings, and answer parser; report acc and acc+ together.</li>
+<li>Read the ten perception subtasks and four cognition subtasks separately. A strong aggregate can hide OCR or counting failures.</li>
+<li>Treat a score near the random baseline on a paired subtask as an instruction-following failure, not just a perception failure.</li>
+<li>For current model comparisons, pair MME with a harder benchmark such as MME-RealWorld; do not infer overall MLLM quality from MME alone.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use MME as a cheap smoke test before running expensive multimodal evaluations.</li>
+<li>Report perception and cognition subtotals plus the acc+ breakdown by subtask.</li>
+<li>Keep prompts fixed and pin the official parser; inspect raw responses when a score moves unexpectedly.</li>
+<li>Combine MME with MME-RealWorld, MMMU, or MATH-Vision when the decision depends on real-world or expert multimodal ability.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./mmmu.md" rel="noopener noreferrer nofollow" target="_blank">MMMU</a> — college-level multimodal reasoning with a much harder question set</li>
+<li><a href="./mmmu-pro.md" rel="noopener noreferrer nofollow" target="_blank">MMMU-Pro</a> — vision-required variant that filters text-only shortcuts</li>
+<li><a href="./mmbench.md" rel="noopener noreferrer nofollow" target="_blank">MMBench</a> — broader multiple-choice multimodal capability evaluation</li>
+<li><a href="./chartqa.md" rel="noopener noreferrer nofollow" target="_blank">ChartQA</a> — chart reading and numerical reasoning beyond MME's OCR subtask</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>MME is the lightweight sanity check in the multimodal benchmark set. It fits beside MMBench for broad multiple-choice coverage and below MMMU, MME-RealWorld, and MATH-Vision when you need evidence of advanced multimodal reasoning. Use it with evaluation-methods entries when calibrating a harness before trusting larger benchmarks.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://mme-benchmark.github.io/home_page.html" rel="noopener noreferrer nofollow" target="_blank">MME project page and leaderboard</a></li>
+<li><a href="https://arxiv.org/abs/2306.13394" rel="noopener noreferrer nofollow" target="_blank">MME paper (arXiv:2306.13394)</a></li>
+<li><a href="https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models/tree/Evaluation" rel="noopener noreferrer nofollow" target="_blank">Official data and evaluation repository</a></li>
+<li><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/d79a27cf2772fe00be7f341efc0eb517-Paper-Datasets_and_Benchmarks_Track.pdf" rel="noopener noreferrer nofollow" target="_blank">NeurIPS 2025 Datasets &amp; Benchmarks paper</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

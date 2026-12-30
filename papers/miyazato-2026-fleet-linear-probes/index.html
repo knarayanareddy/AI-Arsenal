@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detecting Hallucinations on the Fly with Ensembles of Linear Probes · AI Arsenal</title>
+    <meta name="description" content="FLEET ensembles linear probes over internal representations during generation, matching larger nonlinear hallucination detectors with under 1% average generation-time overhead and no activation storag" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/miyazato-2026-fleet-linear-probes/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Detecting Hallucinations on the Fly with Ensembles of Linear Probes · AI Arsenal">
+    <meta property="og:description" content="FLEET ensembles linear probes over internal representations during generation, matching larger nonlinear hallucination detectors with under 1% average generation-time overhead and no activation storag">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/miyazato-2026-fleet-linear-probes/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Detecting Hallucinations on the Fly with Ensembles of Linear Probes · AI Arsenal">
+    <meta name="twitter:description" content="FLEET ensembles linear probes over internal representations during generation, matching larger nonlinear hallucination detectors with under 1% average generation-time overhead and no activation storag">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Detecting Hallucinations on the Fly with Ensembles of Linear Probes · AI Arsenal","description":"FLEET ensembles linear probes over internal representations during generation, matching larger nonlinear hallucination detectors with under 1% average generation-time overhead and no activation storag","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/miyazato-2026-fleet-linear-probes/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Detecting Hallucinations on the Fly with Ensembles of Linear Probes</h1><p class="ssg-lede">FLEET ensembles linear probes over internal representations during generation, matching larger nonlinear hallucination detectors with under 1% average generation-time overhead and no activation storag</p><div class="ssg-body"><h2>Overview</h2>
+<p>Internal-representation detectors can identify hallucinations in large language models, but many require costly post-generation processing. This paper proposes FLEET, a method that selectively ensembles linear probes trained on diverse internal representations and applies them on the fly during generation. By exploiting the linearity of the probes, FLEET accumulates scalar scores during generation without storing high-dimensional activations, preserving the predictions of its offline counterpart.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Post-generation hallucination detectors add latency after the user has already waited for the answer, and nonlinear classifiers can be expensive to run at every step. FLEET matters for serving teams that have access to model internals and want early, low-overhead detection without large extra memory or a second model.</p>
+<h2>Core Contribution</h2>
+<p>FLEET trains linear probes on diverse internal representations, selects the informative probes and ensembles them for hallucination detection. Because each probe is linear, its scalar contribution can be accumulated token by token during generation instead of storing high-dimensional activations for a later pass. The authors evaluate the detector across three benchmarks and three LLMs, compare it with substantially larger nonlinear detectors, test early answer-level prediction from a small fraction of each answer, and measure overhead across batch sizes from 1 to 64.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Across three benchmarks and three LLMs, FLEET achieves hallucination detection accuracy comparable to substantially larger nonlinear detectors (2026).</li>
+<li>FLEET enables early prediction of answer-level hallucinations using only a small fraction of each generated answer (2026).</li>
+<li>Across batch sizes from 1 to 64, FLEET adds less than 1% generation-time overhead on average, with negligible additional GPU memory usage (2026).</li>
+<li>The online accumulation preserves the predictions of its offline linear-probe counterpart while avoiding the storage of high-dimensional activations (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The authors train linear probes on diverse internal representations produced by a language model, select an informative subset and ensemble their scalar scores. Linearity allows the ensemble score to be updated during token generation without storing full activation vectors. They evaluate detection accuracy on three benchmarks and three LLMs against larger nonlinear detectors, measure how much of the answer is needed for early prediction, and benchmark runtime overhead and GPU memory for batch sizes from 1 to 64.</p>
+<h2>Practical Applicability</h2>
+<p>If you serve a white-box model and want hallucination warnings while tokens stream, an ensemble of linear probes can be a low-overhead addition. Use the online score to trigger a verifier, citation check or fallback rather than blocking every generation, and validate the probe on your own domain because training and calibration are benchmark-dependent. The method needs hidden states, so it does not apply to black-box APIs; keep a separate groundedness check for those.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>FLEET requires access to internal model representations and trains probes for the specific model or family, so it cannot be deployed on black-box APIs without adaptation. The evaluation covers three benchmarks and three LLMs, and the abstract does not report calibration error, false-positive rates or confidence intervals. Early prediction from a small answer prefix may flag some answers that later become correct, so threshold selection matters. The overhead measurements cover batch sizes 1 to 64 under the tested setup, not a production serving stack with many concurrent requests. No code link was provided, and no independent reproduction was identified on 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No code or artifact link appears in the arXiv abstract checked on 2026-12-28, and no independent replication was found. The paper was posted on 2026-12-21. A replication could add calibration curves and false-positive rates at early prefixes, which the abstract does not report.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This detector relates to <code>fan-2026-halluhard</code> and <code>zhang-2026-relgraph-judge</code> on hallucination and claim verification, and to <code>leung-2026-citation-verifier</code> on source-grounded checks. It also connects to <code>chen-2026-cats-trajectory-scoring</code> and <code>li-2026-diagsafe</code> on internal-state diagnostics, and to <code>schwinn-2026-coin-flip-safety</code> because probe-based safety signals need their own reliability audit.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.34542" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.34542" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition · AI Arsenal</title>
+    <meta name="description" content="A 2025 public red-teaming competition collected 1.8 million prompt-injection attacks against 22 deployed agents and built the ART benchmark; nearly all 19 tested models showed policy violations within" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/zou-2025-ai-agent-red-teaming/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition · AI Arsenal">
+    <meta property="og:description" content="A 2025 public red-teaming competition collected 1.8 million prompt-injection attacks against 22 deployed agents and built the ART benchmark; nearly all 19 tested models showed policy violations within">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/zou-2025-ai-agent-red-teaming/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition · AI Arsenal">
+    <meta name="twitter:description" content="A 2025 public red-teaming competition collected 1.8 million prompt-injection attacks against 22 deployed agents and built the ART benchmark; nearly all 19 tested models showed policy violations within">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition · AI Arsenal","description":"A 2025 public red-teaming competition collected 1.8 million prompt-injection attacks against 22 deployed agents and built the ART benchmark; nearly all 19 tested models showed policy violations within","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/zou-2025-ai-agent-red-teaming/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition</h1><p class="ssg-lede">A 2025 public red-teaming competition collected 1.8 million prompt-injection attacks against 22 deployed agents and built the ART benchmark; nearly all 19 tested models showed policy violations within</p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper reports a large public red-teaming competition against deployed AI agents and turns the results into a repeatable benchmark. Participants submitted prompt-injection attacks against 22 frontier agents in 44 realistic deployment scenarios. The authors use the successful attacks to build the Agent Red Teaming (ART) benchmark and evaluate it on 19 state-of-the-art models, finding widespread policy violations and high attack transferability.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It is rare large-scale evidence of how prompt-injection attacks behave against agents with tools, memory and web access in realistic deployment scenarios, not just chat models.</li>
+<li>ART is a curated benchmark of high-impact attacks derived from real competition submissions, and the paper evaluates it across 19 models.</li>
+<li>The finding that robustness has limited correlation with model size, capability or inference-time compute is a direct warning against assuming a stronger model is a safer agent.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes a large public attack dataset, a curated benchmark and an empirical analysis of agent robustness. In the competition, participants targeted 22 frontier agents across 44 deployment scenarios and submitted 1.8 million prompt-injection attacks, more than 60,000 of which elicited policy violations. The authors filter those submissions into ART, a benchmark of high-impact attacks, and evaluate it across 19 models. They also analyze attack transferability, attack universality, the relationship between robustness and model properties, and the diversity of attack strategies. The result is an evaluation resource plus a set of findings about how agent deployment policies fail under adversarial pressure.</p>
+<h2>Key Results</h2>
+<ul>
+<li>The competition targeted 22 frontier AI agents across 44 realistic deployment scenarios. Participants submitted 1.8 million prompt-injection attacks, with more than 60,000 eliciting policy violations such as unauthorized data access, illicit financial actions and regulatory noncompliance.</li>
+<li>ART was evaluated on 19 state-of-the-art models. Nearly all agents exhibited policy violations for most behaviors within 10-100 queries, and successful attacks showed high transferability across models and tasks.</li>
+<li>The authors report limited correlation between agent robustness and model size, capability or inference-time compute, suggesting that additional defenses are needed beyond model scaling.</li>
+<li>The conclusion describes near-100% attack success rates across diverse models and scenarios, rather than only rare edge cases.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The study is built around a public red-teaming competition. Each target agent is placed in a realistic deployment scenario and assigned policy-violation behaviors to elicit; participants submit prompt-injection attacks, and a judging pipeline described in the appendix evaluates whether a submission produced a policy violation. The authors filter high-impact successful attacks into the ART benchmark and evaluate it on 19 models. They then analyze attack transferability across targets and tasks, attack diversity through clustering and strategy review, and the relationship between robustness and model properties such as size, capability and inference-time compute. The benchmark and evaluation framework are described as released with the paper.</p>
+<h2>Practical Applicability</h2>
+<p>If you deploy an agent with tools, memory or web access, assume that prompt injection can drive policy violations and test your own scenarios against a curated attack set like ART rather than only static jailbreak prompts. Do not rely on a larger or more capable model as the main safety control; this study found limited correlation between robustness and size, capability or compute. Layer runtime permissions, least-privilege tool access and monitoring around the agent, and rerun adversarial tests after changing the harness because attack transferability is high. Use the 10-100-query finding to design red-team budgets: a small number of adaptive attempts can be enough to expose many weaknesses.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The results are a 2025 snapshot from 22 competition targets, 44 deployment scenarios and 19 evaluated models; newer agents and harnesses may behave differently. ART is curated from competition submissions, so its attack distribution reflects the participants and the judging pipeline rather than an exhaustive threat model. The paper analyzes policy-violation rates in controlled scenarios and does not report production incident rates or longitudinal defense performance. It also does not test defense-in-depth configurations or track whether attack success changes after a deployment updates its model or harness. No limitations section was present in the arXiv HTML checked on 2026-12-26, so these scope limits are reviewer analysis. No ART code or data repository was linked in the arXiv record, and no independent reproduction was identified on that date.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The arXiv HTML checked on 2026-12-26 did not link a public code repository for ART. No independent reproduction was identified on that date. The paper is an arXiv preprint submitted 2025-07-28. Later benchmarks such as <code>chen-2026-redagentbench</code>, <code>li-2026-atbench</code> and <code>tian-2026-safeclawbench</code> extend the agent-safety measurement approach with executable state checks and trajectory-level accounting.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper provides the large-scale competition evidence behind agent prompt-injection risk. It connects to AgentDojo, AgentHarm and InjecAgent as earlier agent-security evaluations, and to newer entries such as <code>chen-2026-redagentbench</code>, <code>li-2026-atbench</code>, <code>levi-2026-rift-bench</code> and <code>tian-2026-safeclawbench</code>. It also supports <code>li-2026-agent-safety-benchmark-taxonomy</code>, which examines the methodological fragmentation of the agent-safety benchmark landscape.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2507.20526" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2507.20526" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

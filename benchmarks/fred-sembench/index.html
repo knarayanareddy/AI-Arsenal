@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FRED-SemBench · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/fred-sembench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FRED-SemBench · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/fred-sembench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="FRED-SemBench · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"FRED-SemBench · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/fred-sembench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>FRED-SemBench</h1><div class="ssg-body"><h2>Overview</h2>
+<p>FRED-SemBench tests a failure that retrieval benchmarks often miss: a system can fetch a real Federal Reserve Economic Data observation and still answer the wrong question because it chose the wrong series, transformation, unit, or time period. Posted on 2026-12-23, the benchmark has 200 questions over 50 independently selected FRED concepts and evaluates an unaided model, FRED/Web access, and an ontology-backed Iris semantic layer. The paper reports that raw retrieval raises numerical accuracy but suppresses abstention and reduces clarification accuracy, while Iris restores clarification within its declared support set.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> semantic reliability of macroeconomic data access: numerical correctness, clarification on underspecified queries, abstention on unsupported queries, coverage, and cost.</li>
+<li><strong>Does not measure:</strong> forecasting skill, causal economic reasoning, statistical modelling, or general web research; the task is to retrieve and interpret the right data series correctly.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<p>The repository contains 200 questions, 50 macroeconomic concepts, 100 verified derived fact records used to build numeric answers, and snapshot metadata with SHA-256 hashes. The ontology-backed Iris layer uses versioned concept contracts that bind user intent to provider series, transformations, units, temporal semantics, provenance, and declared coverage. Evaluation scripts reproduce the paper's slices, including an Iris-supported slice and a 48-question diagnostic slice, and can validate artifacts without third-party dependencies.</p>
+<ul>
+<li><strong>Dataset:</strong> FRED-SemBench: 200 questions over 50 independently selected FRED concepts, 100 verified derived fact records, and an ontology-backed Iris semantic layer with versioned concept contracts.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/wangjinh/FRED-SemBench</li>
+<li><strong>Evaluation setup:</strong> Run the released prompts and evaluation scripts against an unaided model, FRED/Web access, and the Iris semantic layer. Separate retrieval failures from semantic data-access failures and report strict accuracy, abstention, clarification accuracy, coverage, and operational cost. Compare systems on the same question set and pre-declared support boundary.</li>
+<li><strong>Version:</strong> FRED-SemBench benchmark candidate (arXiv:2612.38919, posted 2026-12-23; ACL Anthology 2026.finnlp-1.19)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>strict answer accuracy</strong> — higher is better — Share of questions answered with the semantically correct value from the right series, transformation, unit, and period.</li>
+<li><strong>clarification accuracy</strong> — higher is better — Performance on underspecified questions where the correct behaviour is to ask for clarification rather than guess.</li>
+<li><strong>boundary and coverage behaviour</strong> — mixed direction is better — Abstention and answered coverage on unsupported queries; higher coverage is not better when it suppresses justified abstention.</li>
+</ul>
+<p>Strict accuracy requires the right value and semantic contract, not just a real FRED number. Clarification accuracy scores whether the system asks for missing details, such as a time period or unit, instead of guessing. Coverage and abstention are reported together because a system can raise answered accuracy by refusing uncertain queries; the paper's trade-off analysis shows why those numbers must be read as a set.</p>
+<h2>How to Run</h2>
+<p>Clone the repository, install the package, and run the validation, hash, paper-reproduction, and manifest commands. These commands come from the official README and require Python 3.10 or newer.</p>
+<pre><code class="language-bash">git clone https://github.com/wjh19990923/fred-sembench.git
+cd fred-sembench
+python -m pip install .
+fred-sembench validate
+fred-sembench verify-hashes
+fred-sembench reproduce-paper
+fred-sembench manifest
+</code></pre>
+<p>Current FRED observations can be fetched with <code>fred-sembench fetch-fred SERIES_ID</code> after setting <code>FRED_API_KEY</code>; this live path does not reproduce the historical frozen responses. Keep API keys in environment variables and out of logs.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>The paper calls FRED-SemBench a 200-question benchmark candidate; it is a compact pilot set and not a broad macroeconomic reasoning suite.</li>
+<li>FRED observations are revised and vintages change; the README notes that live retrieval does not reconstruct the paper's byte-frozen historical responses unless the released snapshots are used.</li>
+<li>The Iris comparison is limited to a pre-declared support set, so its strict accuracy is not directly comparable to open-ended FRED or Web retrieval outside that boundary.</li>
+<li>The 100 derived fact records and semantic gold contracts are curated; a model can fail on transformations, units, or time periods even when retrieval returns a real FRED observation.</li>
+</ul>
+<p>Data access is not the same as semantic access: a retrieved number can be valid and still refer to a different series, a year-over-year versus level transformation, or a different unit. The benchmark is deliberately small and uses curated gold contracts, so per-question failures are more informative than one aggregate. Time sensitivity is another risk: revisions, rebenchmarking, and provider schema changes can alter answers, which is why frozen snapshots and hash verification matter.</p>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>A system with higher numerical accuracy but lower clarification accuracy may be answering underspecified questions confidently and wrongly.</li>
+<li>Read the Iris-supported slice separately from the 48-question diagnostic slice; the support boundary changes which questions count.</li>
+<li>Treat abstention as a legitimate boundary behaviour, not a failure to hide; report coverage beside accuracy.</li>
+<li>Use the hash manifest to confirm the data snapshot before comparing a new run with the paper's reported numbers.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Run <code>fred-sembench verify-hashes</code> and keep the frozen snapshots so results remain comparable as FRED data are revised.</li>
+<li>Report strict accuracy, clarification accuracy, abstention, coverage, and cost together; raw retrieval can improve numerical answers while suppressing abstention.</li>
+<li>Evaluate inside a declared concept-support boundary, and do not compare Iris-supported slice scores with unconstrained web retrieval as if they were the same task.</li>
+<li>Use the diagnostic slices to separate retrieval failure from semantic access failure before changing a model or tool.</li>
+</ul>
+<p>Use FRED-SemBench when building agents that query economic or financial APIs. It is a useful template for other data-series benchmarks because it evaluates semantic contracts and clarification, not just retrieval hit rate. Pair it with your own licensed data provider, frozen snapshots, and a human check for high-stakes financial analysis.</p>
+<h2>Related Benchmarks</h2>
+<p>Existing retrieval benchmarks such as FinanceBench and Natural Questions test document QA or retrieval, while FRED-SemBench targets semantic data access over structured economic time series. It is closer to a tool-use and data-interpretation evaluation than to a document-RAG benchmark, so it should be paired with both.</p>
+<h2>Relation to the Arsenal</h2>
+<p>FRED-SemBench belongs in the retrieval-rag and tool-use evaluation lane for structured data. It shows why RAG quality must be measured at the semantic-contract layer, not only at document retrieval. Use it with the catalog's data-ingestion and structured-output guidance, and with traces that record the series, transformation, unit, and time range used.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/wjh19990923/fred-sembench" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/wangjinh/FRED-SemBench" rel="noopener noreferrer nofollow" target="_blank">Hugging Face dataset</a></li>
+<li><a href="https://arxiv.org/abs/2612.38919" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.38919)</a></li>
+<li><a href="https://aclanthology.org/2026.finnlp-1.19/" rel="noopener noreferrer nofollow" target="_blank">ACL Anthology record</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

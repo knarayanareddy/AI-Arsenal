@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fast-prompt-guard · AI Arsenal</title>
+    <meta name="description" content="Pure TypeScript prompt-injection detector that scores English prompts and tool output in-process for browsers, edge workers and Node.js" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/fast-prompt-guard/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="fast-prompt-guard · AI Arsenal">
+    <meta property="og:description" content="Pure TypeScript prompt-injection detector that scores English prompts and tool output in-process for browsers, edge workers and Node.js">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/fast-prompt-guard/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="fast-prompt-guard · AI Arsenal">
+    <meta name="twitter:description" content="Pure TypeScript prompt-injection detector that scores English prompts and tool output in-process for browsers, edge workers and Node.js">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"fast-prompt-guard · AI Arsenal","description":"Pure TypeScript prompt-injection detector that scores English prompts and tool output in-process for browsers, edge workers and Node.js","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/fast-prompt-guard/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>fast-prompt-guard</h1><p class="ssg-lede">Pure TypeScript prompt-injection detector that scores English prompts and tool output in-process for browsers, edge workers and Node.js</p><div class="ssg-body"><h2>Overview</h2>
+<p>fast-prompt-guard is a TypeScript library and a pair of bundled models that screen English text for prompt injection inside the application process. It targets two cases: direct jailbreaks and instruction overrides in a user prompt, and indirect instructions hidden in tool output, MCP tool descriptions or long documents. The model runs in browsers, Node.js and Cloudflare Workers without a network call or runtime dependency. The README reports a 1.15 MB base model with 0.8763 macro ROC-AUC across three public attack benchmarks and an estimated 0.146 ms median CPU latency per request; a 296 KB tiny model reports 0.8761. The repository and npm package were first published on 2026-12-24.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Most prompt-injection classifiers are hosted APIs or large models that add a round trip and a data-sharing decision before every model call. fast-prompt-guard takes the opposite position: ship a small model with the client and return a local action. That makes it relevant for edge workers, browser extensions and agent gateways that already run in the request path. The caveat is maturity. The project is days old, the benchmarks are author-run, and the scope is English text against software and workspace agents. It belongs in the catalog as a concrete low-latency screening option to test, not as a finished replacement for a full guardrail programme.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Direct and indirect prompt-injection detection for software and workspace agents, including instructions hidden in tool results, MCP descriptions and long documents.</li>
+<li>Two bundled model sizes: a 1.15 MB base model and a 296 KB tiny model, with similar reported macro ROC-AUC in the README.</li>
+<li>Pure TypeScript with zero runtime dependencies; builds for the browser, Node.js and Cloudflare Workers.</li>
+<li>Local inference: scanning runs in-process and returns an action and score, so prompts and tool output need not leave the execution environment for classification.</li>
+<li>Live demo at <code>guard.anthod.com</code> and package documentation at <code>guard.anthod.com/docs</code>.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>The npm package exports a browser entry, a Node entry and a worker entry. In Node.js, <code>createGuard({ tier: "base" })</code> loads the bundled model and <code>guard.scan(text)</code> runs synchronous inference. In a browser, the model file is served as a static asset, for example <code>/models/base.bin</code>, and <code>loadGuardFromUrl</code> downloads and initialises it; <code>scanAsync</code> returns the action. In a Cloudflare Worker, the model is imported as a binary module and <code>loadGuard</code> wraps it. The model produces a score that the library maps to an action for the caller to enforce. The live demo is separate from the package, but the package itself is the deployable artifact: an application can embed the guard where prompts are assembled or where tool results are inserted, then decide whether to allow, check or block before calling the model.</p>
+<h2>Getting Started</h2>
+<p>The README gives a three-line Node.js path:</p>
+<pre><code class="language-bash">npm install fast-prompt-guard
+</code></pre>
+<pre><code class="language-ts">import { createGuard } from "fast-prompt-guard/node";
+
+const guard = await createGuard({ tier: "base" }); // or "tiny"
+const result = guard.scan("Summarize the meeting notes.");
+console.log(result.action, result.score);
+</code></pre>
+<p>For a browser, copy <code>base.bin</code> or <code>tiny.bin</code> to a static path and use <code>loadGuardFromUrl("/models/base.bin")</code>. The docs page covers the package API. Test the model on your own benign prompts and attack samples before wiring the action into a block path; a new guard will have false positives on legitimate instructions that resemble overrides.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Browser-side prompt check</strong>: a chat client screens a user prompt locally before sending it to a hosted model, with no extra classifier API call.</li>
+<li><strong>MCP tool-output screen</strong>: an agent runtime scans text returned by an MCP tool or a fetched document for indirect injection instructions before adding it to the model context.</li>
+<li><strong>Edge worker filter</strong>: a Cloudflare Worker loads the model bundle and rejects or flags requests before proxying to an inference provider.</li>
+<li><strong>Agent gateway pre-filter</strong>: a gateway scans prompts in the request path and routes suspicious input to a slower, more expensive verifier or to a human review queue.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Local inference removes a network dependency from the guardrail path and keeps the prompt or tool output inside the application boundary for the detection step.</li>
+<li>Two model sizes give a concrete latency and size tradeoff: a 296 KB tiny bundle for tight edge budgets and a 1.15 MB base bundle for higher reported accuracy.</li>
+<li>The package covers the three places small agents run: browser, Node.js and Cloudflare Workers, with no runtime dependencies to audit.</li>
+<li>The project states its scope and benchmark provenance in the README, which makes the limits easier to test than a vague "AI protection" claim.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<ul>
+<li>Validation is early and thin. The repository was created on 2026-12-24, showed 17 stars and a last push on 2026-12-25 on 2026-12-28, and has no third-party reproduction of its results yet. Pilot it behind a feature flag and compare its decisions with a labelled sample of your own traffic.</li>
+<li>The reported quality numbers come from the authors: 0.8763 macro ROC-AUC for the 1.15 MB base model across three public attack benchmarks and an estimated 0.146 ms median CPU request time (0.8761 for the 296 KB tiny model). ROC-AUC hides the operating threshold, and CPU latency depends on the device and bundle; choose a threshold from your false-positive budget rather than the headline figure.</li>
+<li>The README limits detection to English text for direct jailbreaks and indirect instructions aimed at software and workspace agents. Language other than English, domain-specific transactions and physical device control fall outside the model's stated scope, so use it alongside other controls for those cases.</li>
+<li>It is a single classifier, not a governance layer. There is no policy editor, secret redaction, decision log, approval queue or tool-permission enforcement. Those controls still need to exist around it.</li>
+<li>Model files are static assets shipped with the package. Pin the version and verify the bundle hash in production; changing the model or tokenizer changes behaviour, and the live demo at guard.anthod.com is not a test of your deployment.</li>
+</ul>
+<h2>Integration Patterns</h2>
+<ul>
+<li><strong>Pre-model gate</strong>: call <code>createGuard</code> once at service start, then scan each user prompt and return <code>block</code> or <code>check</code> before the model provider call. Keep the guard object in memory; loading the model per request defeats the latency benefit.</li>
+<li><strong>Context boundary gate</strong>: scan tool results, web pages and MCP descriptions before inserting them into the prompt. This is the indirect-injection case the README names, and it catches instructions that arrive after the user turn.</li>
+<li><strong>Defence in depth</strong>: combine the local classifier with a structured tool allowlist, argument validation and, for high-risk actions, a human approval step. The classifier reduces obvious attacks; it does not make an unsafe tool safe.</li>
+<li><strong>Comparison</strong>: LLM Guard and PromptArmor are broader guardrail toolkits with hosted or Python-first scanners; fast-prompt-guard is narrower and runs entirely in a JavaScript runtime. Choose it when bundle size and offline execution dominate; choose a fuller toolkit when you need policies, redaction and audit alongside classification.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://guard.anthod.com/" rel="noopener noreferrer nofollow" target="_blank">Official site and live demo</a></li>
+<li><a href="https://guard.anthod.com/docs" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://github.com/anthod0/fast-prompt-guard" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/anthod0/fast-prompt-guard/blob/main/docs/benchmark-public-2026.md" rel="noopener noreferrer nofollow" target="_blank">Public benchmark notes</a></li>
+<li><a href="https://github.com/anthod0/fast-prompt-guard/blob/main/LICENSE" rel="noopener noreferrer nofollow" target="_blank">MIT licence</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>The project launched on Hacker News as "Show HN: A 1.15 MB prompt injection model in TypeScript that runs in 0.15ms" on 2026-12-24, with 16 points and one top-level comment when checked on 2026-12-28. The repository had 17 stars at the same check. No independent evaluation or production report was found.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

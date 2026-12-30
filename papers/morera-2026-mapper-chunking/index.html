@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapper-Based Chunking for Retrieval-Augmented Generation: A Topological Approach to Text Segmentation · AI Arsenal</title>
+    <meta name="description" content="Mapper-based topological chunking produced coherent cuts in Spanish documents but did not beat the best fixed-size baseline on retrieval at equal token budgets, and graph expansion added no signal bey" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/morera-2026-mapper-chunking/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Mapper-Based Chunking for Retrieval-Augmented Generation: A Topological Approach to Text Segmentation · AI Arsenal">
+    <meta property="og:description" content="Mapper-based topological chunking produced coherent cuts in Spanish documents but did not beat the best fixed-size baseline on retrieval at equal token budgets, and graph expansion added no signal bey">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/morera-2026-mapper-chunking/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Mapper-Based Chunking for Retrieval-Augmented Generation: A Topological Approach to Text Segmentation · AI Arsenal">
+    <meta name="twitter:description" content="Mapper-based topological chunking produced coherent cuts in Spanish documents but did not beat the best fixed-size baseline on retrieval at equal token budgets, and graph expansion added no signal bey">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mapper-Based Chunking for Retrieval-Augmented Generation: A Topological Approach to Text Segmentation · AI Arsenal","description":"Mapper-based topological chunking produced coherent cuts in Spanish documents but did not beat the best fixed-size baseline on retrieval at equal token budgets, and graph expansion added no signal bey","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/morera-2026-mapper-chunking/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Mapper-Based Chunking for Retrieval-Augmented Generation: A Topological Approach to Text Segmentation</h1><p class="ssg-lede">Mapper-based topological chunking produced coherent cuts in Spanish documents but did not beat the best fixed-size baseline on retrieval at equal token budgets, and graph expansion added no signal bey</p><div class="ssg-body"><h2>Overview</h2>
+<p>Fixed-size chunking is common in RAG frameworks, but it ignores semantic boundaries. This paper tests the Mapper algorithm from topological data analysis as an alternative segmentation method for Spanish documents without explicit structure. It builds retrieval units from a Mapper graph of sentence embeddings from multilingual-e5-large and compares three strategies with fixed-size and semantic baselines on a calibrated query set. The result is a careful negative finding: topological cuts improve some coherence measures but do not improve retrieval over the best fixed-size baseline.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It gives an honest negative result for a tempting but complex chunking method, saving teams from adopting topology without evidence.</li>
+<li>It separates segmentation quality from retrieval quality, showing that cleaner-looking chunks do not automatically improve answers.</li>
+<li>It records a concrete implementation trap: Mapper parameters must be calibrated to the embedding model, or clustering can silently stop working.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The study evaluates Mapper-based segmentation as a RAG preprocessing step. Sentences are embedded with multilingual-e5-large, a Mapper graph is built, and retrieval units are formed using three strategies, M1, M2 and M4. These are compared with fixed-size chunking and semantic baselines on a corpus of 1,733 sentences and 320 test queries after every method is calibrated on a separate query set. Retrieval is compared at equal token budgets. The paper also tests whether expanding retrieval along the Mapper graph adds evidence beyond direct cosine similarity, and whether Mapper cuts align with reference answer boundaries.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Mapper did not outperform the best fixed-size baseline on retrieval at equal token budgets: M1 was close to one-sentence chunks under small budgets and fell behind three-sentence chunks under large budgets (2026).</li>
+<li>Expanding retrieval along the Mapper graph added no signal beyond direct similarity of e5 embeddings (2026).</li>
+<li>M1 and M2 produced chunks with higher internal coherence than random contiguous blocks, and all Mapper strategies placed cuts at lower-similarity boundaries, but they did not reproduce the reference boundaries between answers (2026).</li>
+<li>Mapper's parameters had to be calibrated to the embedding model; the usual clustering threshold disabled clustering under multilingual-e5-large (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The pipeline embeds each sentence, constructs a Mapper graph with a chosen cover and clustering threshold, and turns graph components into retrieval units under M1, M2 and M4. A separate calibration query set selects parameters before evaluation on 320 test queries. Retrieval runs at matched token budgets against fixed-size and semantic chunkers. The analysis reports retrieval effectiveness, internal coherence of chunks, boundary similarity and agreement with reference answer boundaries. A graph-expansion arm adds neighbours along the Mapper graph to test whether topological structure contributes evidence that direct embedding similarity does not already capture.</p>
+<h2>Practical Applicability</h2>
+<p>If you are choosing a chunker for unstructured documents, do not adopt topological segmentation without a matched-token retrieval test. Start with the best fixed-size or semantic baseline on your corpus; only add Mapper if you need its specific coherence properties and you are prepared to calibrate the clustering threshold to your embedding model. If your goal is better retrieval, spend effort on embeddings, reranking or query transformation first, because this study found no retrieval gain from the graph structure.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The evaluation covers one Spanish-language corpus with 1,733 sentences and 320 test queries, using multilingual-e5-large as the only embedding model; the negative result may not generalise to other languages, sentence lengths or embedding families. The paper does not link code, so exact parameter grids and graph-construction choices cannot be inspected from the arXiv record. The comparison uses fixed-size and semantic baselines that were also calibrated, which strengthens the negative claim but still leaves open whether a different Mapper cover could perform better. No independent reproduction was identified as of 2026-12-28.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-28, and the arXiv record lists no code repository. A useful follow-up would release the Mapper grid-search code and test the calibrated thresholds across several embedding models and languages. Another open question is whether graph expansion helps when retrieval must gather evidence from distant sections rather than from adjacent sentences.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This paper belongs with chunking research and RAG tuning tips, where it acts as a counterweight to papers that report gains from structure-aware segmentation. It is relevant to teams comparing fixed, semantic and topology-based chunking, and it pairs with retrieval evaluations that separate segmentation quality from end-to-end answer quality. It does not introduce a production tool; it records when a mathematically appealing splitter loses to a simpler baseline.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.37936" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.37936" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

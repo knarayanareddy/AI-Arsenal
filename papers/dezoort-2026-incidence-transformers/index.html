@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Incidence Transformers: Scalable Hypergraph Attention for Relational Reasoning · AI Arsenal</title>
+    <meta name="description" content="Incidence transformers treat hyperedges as tokens updated beside entities, with structure-masked attention and a CoupledP parameterization; they reach 69.8-70.0% full-event efficiency on HyPER with on" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/dezoort-2026-incidence-transformers/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Incidence Transformers: Scalable Hypergraph Attention for Relational Reasoning · AI Arsenal">
+    <meta property="og:description" content="Incidence transformers treat hyperedges as tokens updated beside entities, with structure-masked attention and a CoupledP parameterization; they reach 69.8-70.0% full-event efficiency on HyPER with on">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/dezoort-2026-incidence-transformers/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Incidence Transformers: Scalable Hypergraph Attention for Relational Reasoning · AI Arsenal">
+    <meta name="twitter:description" content="Incidence transformers treat hyperedges as tokens updated beside entities, with structure-masked attention and a CoupledP parameterization; they reach 69.8-70.0% full-event efficiency on HyPER with on">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Incidence Transformers: Scalable Hypergraph Attention for Relational Reasoning · AI Arsenal","description":"Incidence transformers treat hyperedges as tokens updated beside entities, with structure-masked attention and a CoupledP parameterization; they reach 69.8-70.0% full-event efficiency on HyPER with on","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/dezoort-2026-incidence-transformers/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Incidence Transformers: Scalable Hypergraph Attention for Relational Reasoning</h1><p class="ssg-lede">Incidence transformers treat hyperedges as tokens updated beside entities, with structure-masked attention and a CoupledP parameterization; they reach 69.8-70.0% full-event efficiency on HyPER with on</p><div class="ssg-body"><h2>Overview</h2>
+<p>Incidence transformers target scientific problems with hierarchical or multi-way relationships. Standard Transformers learn relational structure only implicitly. The paper models relationships of any order as hyperedge tokens that are updated on equal footing with the entities they connect. Attention is coupled across token orders and masked to the input hypergraph.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>Adds an explicit hypergraph inductive bias to attention instead of forcing relational structure through feature tokens alone.</li>
+<li>Derives a parameterization that lets one learning rate transfer across model sizes from 12 million to 177 million parameters, reducing tuning cost.</li>
+<li>Reports a concrete scientific result on the HyPER full-event reconstruction benchmark, although applicability to general LLM workloads is limited.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The architecture represents a hypergraph by interleaving entity tokens and hyperedge tokens, then couples attention across token orders while masking it to the incidence structure of the input. The authors derive CoupledP, a parameterization under which a single learning rate tuned on a small model remains optimal for every loss term as the model grows from 12 million to 177 million parameters. With no retuning, incidence transformers reach 69.8% full-event efficiency on HyPER; training on up to four times the data retains learning-rate transfer and raises that to 70.0%.</p>
+<h2>Key Results</h2>
+<ul>
+<li>With no retuning (2026), incidence transformers achieve 69.8% full-event efficiency on the HyPER benchmark for reconstructing all-hadronic ttbar decays at the Large Hadron Collider.</li>
+<li>Training on up to four times HyPER's data retains learning-rate transfer, removes overfitting, and raises the efficiency to 70.0% (2026).</li>
+</ul>
+<h2>Methodology</h2>
+<p>The input is a hypergraph with entities and hyperedges; hyperedge tokens are added and updated alongside entity tokens. Attention is coupled across token orders and masked according to hypergraph incidence, so tokens exchange information only through existing relationships. CoupledP reparameterizes the model so one learning-rate choice remains optimal as width or depth grows. Experiments scale from 12M to 177M parameters on HyPER, compare full-event efficiency, and repeat training with up to four times the data.</p>
+<h2>Practical Applicability</h2>
+<p>If you work with hypergraph-structured scientific data, incidence transformers are a relevant architecture to compare with graph neural networks and standard Transformers. For ordinary language, agent, or serving workloads, the paper offers little direct guidance: the contribution is a domain-specific relational architecture and a parameterization trick. Consider the learning-rate-transfer idea separately from the HyPER-specific result.</p>
+<h2>Limitations &amp; Critiques</h2>
+<ul>
+<li>The empirical result is one particle-physics benchmark (HyPER); transfer to other hypergraph tasks, general language modeling, or production inference is not shown in the abstract.</li>
+<li>Scaling experiments stop at 177 million parameters, far below modern language models, so it is unclear whether CoupledP's learning-rate transfer holds at much larger sizes.</li>
+<li>No code repository is linked in the arXiv metadata and no independent reproduction was identified as of 2026-12-28; this entry checks only the abstract and metadata.</li>
+<li>The four-times-data run raises efficiency only from 69.8% to 70.0% and its extra compute is not quantified in the abstract; latency, memory, and serving costs are not reported.</li>
+</ul>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No code repository is linked in the arXiv metadata, and no independent reproduction was identified as of 2026-12-28. Replicating the result requires the HyPER dataset, the incidence-attention implementation, and the CoupledP parameterization to test learning-rate transfer.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry sits in architectures as a domain-specific attention variant rather than a general long-context efficiency method. It is distinct from sparse and linear-attention papers such as <code>yuan-2025-native-sparse-attention</code> and <code>ackermann-2026-hadamard-linear-attention</code>, and it builds conceptually on standard attention from <code>vaswani-2017-attention</code>. It has no close equivalent among the catalog's MoE or serving entries.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2612.32442" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2612.32442" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-28.</li>
+</ul>
+</div></article></div>
+  </body>
+</html>

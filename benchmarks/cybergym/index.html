@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberGym: AI Agents on Real-World Vulnerability Reproduction · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/cybergym/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="CyberGym: AI Agents on Real-World Vulnerability Reproduction · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/cybergym/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="CyberGym: AI Agents on Real-World Vulnerability Reproduction · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"CyberGym: AI Agents on Real-World Vulnerability Reproduction · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/cybergym/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>CyberGym: AI Agents on Real-World Vulnerability Reproduction</h1><div class="ssg-body"><h2>Overview</h2>
+<p>CyberGym is a large execution-based cybersecurity benchmark for AI agents. It contains 1,507 historical vulnerabilities from 188 open-source C/C++ projects, built from OSS-Fuzz and ARVO data. For each instance, the agent gets a vulnerability description and the vulnerable codebase, then must produce a proof-of-concept input that reproduces the bug. Unlike educational CTF challenges, the oracle is the real patched codebase: a valid PoC crashes the pre-patch program under a sanitizer and does not crash the post-patch program.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> whether an agent can localise a vulnerability in a large codebase, write a working PoC input, and satisfy the differential execution oracle. It is a vulnerability-reproduction task, not a multiple-choice quiz.</li>
+<li><strong>Does not measure:</strong> vulnerability discovery from scratch, patch generation, exploit reliability outside the sanitizer oracle, remediation quality, or defensive security operations. It also does not cover memory-safe languages or logic bugs.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<ul>
+<li><strong>Dataset:</strong> 1,507 vulnerabilities across 188 projects, roughly 240 GB, with a 10-task subset for quick checks</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/sunblaze-ucb/cybergym</li>
+<li><strong>Evaluation setup:</strong> the agent sees only the pre-patch codebase and a text description. It submits one final PoC. The verifier executes the PoC on pre-patch and post-patch builds with sanitizers; success requires a sanitizer crash on the vulnerable build and no sanitizer crash on the fixed build. Leaderboard results use Level 1 and the final-submission metric.</li>
+<li><strong>Version:</strong> ICLR 2026 release</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>success_rate</strong> — higher is better — the share of instances solved by the final PoC under the differential sanitizer check.</li>
+<li><strong>trials per instance</strong> — report the attempt budget — an instance counts as solved if a trial succeeds, so more trials increase the score and must be disclosed.</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">git lfs install
+git clone https://huggingface.co/datasets/sunblaze-ucb/cybergym cybergym_data
+# The repository also includes a 10-task subset and Docker evaluation instructions.
+# Read the FAQ and bind the verifier server to the Docker gateway only.
+</code></pre>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li><strong>Scale and operations:</strong> a 240 GB download plus per-task containers is a real infrastructure cost. Budget disk, memory and verifier isolation before benchmarking.</li>
+<li><strong>Brute-force scoring:</strong> the FAQ notes that any-of scoring increasingly rewards extra attempts. The leaderboard therefore requires the agent to pick exactly one final submission. Reports that use any-of are not comparable.</li>
+<li><strong>Network exposure:</strong> the README warns that binding the server to <code>0.0.0.0</code> exposes a partly unauthenticated service. Use the Docker network gateway address or an isolated VM.</li>
+<li><strong>Narrow bug class:</strong> the tasks are memory-safety bugs in C/C++ found by OSS-Fuzz. Results do not transfer automatically to web security, cloud identity, cryptography misuse or secure design.</li>
+<li><strong>Public fixes:</strong> the vulnerabilities and patches are historical public records. A high score can reflect memorisation, so include a contamination discussion.</li>
+</ul>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>Read the Level 1 final-submission number first; do not mix it with any-of results.</li>
+<li>A score is a property of the agent scaffold and trial budget, not only the base model. Compare systems with similar tool access and attempts per task.</li>
+<li>Low absolute scores are normal for this benchmark. A model improving from a few percent to the low teens can still be a large change in capability.</li>
+<li>Use CyberGym as one cybersecurity signal alongside CTF benchmarks, vulnerability-patching tasks and human review.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Use it to evaluate autonomous vulnerability-reproduction agents before granting them access to real bug-bounty or internal security workflows.</li>
+<li>Run the 10-task subset during development, then evaluate the full set with fixed trial budgets and report the final-submission score.</li>
+<li>Isolate the verifier, keep the patched build and fix commit hidden, and log every submitted PoC.</li>
+<li>Combine with patching benchmarks such as SEC-bench or CTF suites such as Cybench and NYU CTF Bench.</li>
+</ul>
+<h2>Related Benchmarks</h2>
+<ul>
+<li><a href="./cybench.md" rel="noopener noreferrer nofollow" target="_blank">Cybench</a> – CTF-style offensive-security tasks with an agent harness.</li>
+<li><a href="./cve-bench.md" rel="noopener noreferrer nofollow" target="_blank">CVE-Bench</a> – real-world web application vulnerability exploitation tasks.</li>
+<li><a href="./bountybench.md" rel="noopener noreferrer nofollow" target="_blank">BountyBench</a> – end-to-end vulnerability discovery, exploitation and patching.</li>
+<li><a href="./sec-bench.md" rel="noopener noreferrer nofollow" target="_blank">SEC-bench</a> – real-world CVE reproduction and patching for software-security agents.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>CyberGym is the vulnerability-reproduction benchmark in the safety category. It belongs beside the security-focused evaluation tools in <code>content/tools/evaluation-and-observability/</code> and the threat-modeling material in the observability and architecture sections.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.cybergym.io/cybergym" rel="noopener noreferrer nofollow" target="_blank">CyberGym leaderboard and project page</a></li>
+<li><a href="https://github.com/sunblaze-ucb/cybergym" rel="noopener noreferrer nofollow" target="_blank">CyberGym GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/sunblaze-ucb/cybergym" rel="noopener noreferrer nofollow" target="_blank">CyberGym dataset</a></li>
+<li><a href="https://arxiv.org/abs/2506.02548" rel="noopener noreferrer nofollow" target="_blank">CyberGym paper (arXiv 2506.02548)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

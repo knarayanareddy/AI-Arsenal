@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paperclip · AI Arsenal</title>
+    <meta name="description" content="Open-source control plane that organizes AI agents into roles, tasks, budgets, approvals and heartbeats" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/projects/paperclip/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Paperclip · AI Arsenal">
+    <meta property="og:description" content="Open-source control plane that organizes AI agents into roles, tasks, budgets, approvals and heartbeats">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/projects/paperclip/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Paperclip · AI Arsenal">
+    <meta name="twitter:description" content="Open-source control plane that organizes AI agents into roles, tasks, budgets, approvals and heartbeats">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Paperclip · AI Arsenal","description":"Open-source control plane that organizes AI agents into roles, tasks, budgets, approvals and heartbeats","url":"https://knarayanareddy.github.io/AI-Arsenal/projects/paperclip/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Paperclip</h1><p class="ssg-lede">Open-source control plane that organizes AI agents into roles, tasks, budgets, approvals and heartbeats</p><div class="ssg-body"><h2>Overview</h2>
+<p>Paperclip is a Node.js server and React dashboard that manages a team of AI agents as an organization. Agents keep their own models, prompts and runtimes, while Paperclip records roles, reporting lines, projects, goals, tasks, budgets, approvals and run history in one place. The README describes the split directly: if OpenClaw is an employee, Paperclip is the company around it.</p>
+<h2>Why it's in the Arsenal</h2>
+<p>Most agent tooling answers "how does one agent think?" Paperclip answers the operational question beside it: "which agent is allowed to do this work, under which goal, with how much budget, and who approved the result?" That layer becomes the bottleneck when a team runs several coding agents, personal assistants or HTTP bots at once. It is worth cataloguing as an agent-system because the coordination state is durable and shared, not a prompt pattern or a single harness feature.</p>
+<h2>Architecture</h2>
+<p>The system is a full server with an explicit set of subsystems rather than a wrapper around one model API. Identity and access support a trusted local mode and an authenticated mode, with human roles, agent API keys, short-lived run JWTs and company memberships. Work is modelled as issues with parent links, blocker dependencies, atomic checkout and execution locks, comments, documents, attachments, labels and inbox state. Agents declare roles, titles, reporting lines, permissions and budgets, and adapters connect external runtimes such as Claude Code, Codex, Cursor, Gemini, Copilot, Antigravity and OpenClaw.</p>
+<p>Execution runs through a database-backed heartbeat queue. A wakeup coalesces pending work, checks budget limits, resolves a workspace, injects secrets and loads skills before calling the adapter. Each run records logs, usage and session state; bounded recovery handles supported failures and escalates the rest to a person. Workspaces, plugins, routines, activity events, cost records and company portability sit around the same control-plane database, so delegation and review can refer to one task identity.</p>
+<h2>Ecosystem Position</h2>
+<p>Paperclip competes less with agent frameworks than with informal combinations of issue trackers, cron jobs, shell scripts and shared API keys. Compared with OpenClaw, which is the agent a user talks to and runs locally, Paperclip is the management layer above one or many agents and can route work to OpenClaw as an HTTP or webhook adapter. Compared with Omnigent and Agent Orchestrator, which focus on running and supervising agent executions, Paperclip adds an organization graph, budgets, governance stages and multi-company isolation. It is not an agent framework, prompt manager or generic workflow builder, and it integrates with harnesses instead of replacing them.</p>
+<h2>Getting Started</h2>
+<p>The README provides two non-interactive entry points: <code>npx paperclipai@latest test-drive</code> for a local trial and <code>npx paperclipai@latest onboard --yes</code> for setup. Review the deployment mode before connecting real repositories: the trusted local mode is convenient on a workstation, while the authenticated mode, agent API keys and short-lived run JWTs matter once the server is reachable by other people or over a network.</p>
+<pre><code class="language-bash">npx paperclipai@latest test-drive
+# For a configured installation:
+npx paperclipai@latest onboard --yes
+</code></pre>
+<p>Create an organization, add a goal, define an agent with an adapter, and give it a task with explicit budget and approval limits. The documentation at docs.paperclip.ing covers adapters, workspaces, plugins and governance stages.</p>
+<h2>Key Use Cases</h2>
+<ol>
+<li><strong>Multi-agent software team</strong>: assign research, implementation and review to separate coding agents while keeping a single task thread, blocker graph and approval record.</li>
+<li><strong>Bounded autonomous operations</strong>: add budgets and pause thresholds per company, project or agent so an always-on routine stops at a configured spend.</li>
+<li><strong>Mixed-provider experimentation</strong>: swap models or harnesses behind the same role and compare cost and run history without rebuilding the surrounding task process.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Durable heartbeat queue with budget checks, workspace resolution and run records makes agent wakeups auditable.</li>
+<li>Adapter-based design lets each agent keep its native harness and prompts instead of rewriting them into one framework.</li>
+<li>Organization, goal, task, permission and spend models are first-class data, which supports delegation and review across many agents.</li>
+<li>Supports multiple organizations in one deployment with separate tasks, permissions and activity histories.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>Operators must run a Node.js server, React UI and database; this is more infrastructure than a CLI harness or a single-user assistant.</li>
+<li>Paperclip does not supply agent reasoning, tool execution or model quality. A weak adapter or model still produces weak work.</li>
+<li>Cost figures depend on spend reported back by adapters, so budgets are only as complete as the integration.</li>
+<li>The project is changing quickly and has a very large star count relative to its age. Pin versions, read the security notes for the authenticated mode and test adapter upgrades before production use.</li>
+<li>Trusted local mode assumes the machine and network boundary are safe; exposing that mode without authentication would expose agent credentials and task data.</li>
+</ul>
+<h2>Relation to the Arsenal</h2>
+<p>Paperclip sits in the agent-systems phase beside OpenClaw, Omnigent and Agent Orchestrator. Use it when the missing piece is organizational state around agents rather than another agent loop. Pair it with coding agents and local harnesses from the tools vertical, and with observability entries that track the traces and spend those agents emit. Release notes and the product roadmap may move quickly, so treat the README as the current contract.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://docs.paperclip.ing" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+<li><a href="https://paperclip.ing" rel="noopener noreferrer nofollow" target="_blank">Website</a></li>
+<li><a href="https://github.com/paperclipai/paperclip" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://github.com/paperclipai/paperclip/blob/master/LICENSE" rel="noopener noreferrer nofollow" target="_blank">License</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log-Linear Attention · AI Arsenal</title>
+    <meta name="description" content="Replaces the fixed-size state of linear attention with a logarithmically growing set of hidden states, keeping matmul-rich training and log-linear compute while adding capacity that pure RNN-style att" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/guo-2025-log-linear-attention/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Log-Linear Attention · AI Arsenal">
+    <meta property="og:description" content="Replaces the fixed-size state of linear attention with a logarithmically growing set of hidden states, keeping matmul-rich training and log-linear compute while adding capacity that pure RNN-style att">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/guo-2025-log-linear-attention/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Log-Linear Attention · AI Arsenal">
+    <meta name="twitter:description" content="Replaces the fixed-size state of linear attention with a logarithmically growing set of hidden states, keeping matmul-rich training and log-linear compute while adding capacity that pure RNN-style att">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Log-Linear Attention · AI Arsenal","description":"Replaces the fixed-size state of linear attention with a logarithmically growing set of hidden states, keeping matmul-rich training and log-linear compute while adding capacity that pure RNN-style att","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/guo-2025-log-linear-attention/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Log-Linear Attention</h1><p class="ssg-lede">Replaces the fixed-size state of linear attention with a logarithmically growing set of hidden states, keeping matmul-rich training and log-linear compute while adding capacity that pure RNN-style att</p><div class="ssg-body"><h2>Overview</h2>
+<p>Log-Linear Attention addresses a structural limit shared by linear attention and state-space models: they summarize the entire past in one fixed-size hidden state. The paper keeps a set of hidden states that grows logarithmically with sequence length, and chooses a growth schedule that still admits a matmul-rich parallel form. It is a general framework, illustrated by building log-linear variants of Mamba-2 and Gated DeltaNet.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It isolates the central tradeoff in subquadratic sequence models: constant-memory recurrence is cheap but loses detail, while full attention stores too much.</li>
+<li>The paper gives an engineering template for adding memory levels to existing linear-attention architectures without reverting to quadratic attention.</li>
+<li>It belongs with <code>gu-2023-mamba</code>, <code>feng-2026-recurloop-transformer</code>, and <code>tian-2026-looptitan</code>, which explore the boundary between recurrent state and explicit context storage.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The contribution is an attention mechanism whose hidden state is not a single vector or matrix but a collection of O(log T) states. With a particular growth function, the model can be trained using a parallel scan-like or matmul-rich decomposition whose compute cost is log-linear in sequence length. Because the framework is described independently of a specific recurrent rule, it can wrap existing linear-time layers: the authors instantiate log-linear variants of Mamba-2 and Gated DeltaNet and compare them with their linear-time versions. The mechanism trades some memory and compute for more preserved context than a fixed-state RNN.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Log-linear attention replaces the fixed-size hidden state with a logarithmically growing set of hidden states and has compute cost that is log-linear in sequence length under the chosen growth function.</li>
+<li>The paper instantiates the framework on Mamba-2 and Gated DeltaNet and reports that the log-linear variants perform well compared with their linear-time versions.</li>
+<li>The abstract reports no numeric perplexity, accuracy, or throughput table, so the size of the quality gain and the wall-clock cost cannot be derived from the summary alone.</li>
+<li>The comparison is against linear-time variants of the same families; it is not presented as a head-to-head win over full softmax attention in the abstract.</li>
+</ul>
+<h2>Methodology</h2>
+<p>Standard linear attention and SSM layers update a single recurrent state per head. Log-linear attention keeps multiple states at different temporal resolutions, adding new states as the sequence grows so that older context is not forced through one fixed-capacity summary. The growth function is chosen so the computation can still be expressed as matmul-rich operations across the sequence, preserving GPU efficiency during training rather than reverting to a slow sequential loop. The paper treats the construction as a framework and applies it to two existing architectures against their linear-time baselines to show that the idea is portable across recurrent designs; the abstract reports that the variants perform well but provides no latency or token-level results.</p>
+<h2>Practical Applicability</h2>
+<p>If you are choosing a long-context architecture and the constant-state bottleneck of linear attention is a concern, log-linear attention suggests a middle point: keep more than one state and design their growth so the layer remains efficiently trainable. For engineers working on serving, the extra states mean the inference-time memory and update cost is not constant; benchmark the resulting cache footprint against attention and linear-attention baselines. If you already run a fixed-state architecture and cannot retrain, this is not an inference-only patch.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract leaves the evaluation details unspecified: no model sizes, token counts, benchmark names, or numeric deltas are given, and the phrase "perform well" makes the effect size hard to assess. No code repository is linked in the arXiv metadata, and no independent reproduction was identified as of 2026-12-26. Log-linear state growth lowers the asymptotic penalty relative to full attention but does not make memory constant; the practical memory cost at very long contexts, the overhead of maintaining multiple states on GPU, and interactions with paged or quantized KV caches remain open questions. The case studies cover two architecture families, so transfer to other recurrent rules or to multimodal models is not established here.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction was identified as of 2026-12-26, and the arXiv record lists no code repository. Related catalog entries on recurrent and linear attention include <code>gu-2023-mamba</code>, <code>feng-2026-recurloop-transformer</code>, and <code>tian-2026-looptitan</code>; those explore selective state-space recurrence and looped-depth alternatives, not replications of this framework. Replicating the paper requires implementing the multi-state growth schedule and the parallel training form.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry sits in architectures beside <code>gu-2023-mamba</code> and <code>feng-2026-recurloop-transformer</code>. Mamba provides the selective state-space baseline that one case study modifies; the recurrent looped-transformer entries explore depth rather than state growth. For efficiency tradeoffs, pair it with <code>kwon-2023-pagedattention</code> and <code>xiao-2023-streamingllm</code>, which address how explicit KV memory is managed once a model keeps one. Log-linear attention is a candidate when the question is architectural capacity rather than cache policy.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2506.04761" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2506.04761" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — abstract and metadata checked 2026-12-26.</li>
+<li><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/939a9a2604f13729a4ec36ad25d10c60-Abstract-Conference.html" rel="noopener noreferrer nofollow" target="_blank">ICLR 2026 proceedings</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

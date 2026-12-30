@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roark · AI Arsenal</title>
+    <meta name="description" content="Voice and chat AI quality platform for simulated calls, production call monitoring, and audio-native scoring" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/roark/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Roark · AI Arsenal">
+    <meta property="og:description" content="Voice and chat AI quality platform for simulated calls, production call monitoring, and audio-native scoring">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/roark/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Roark · AI Arsenal">
+    <meta name="twitter:description" content="Voice and chat AI quality platform for simulated calls, production call monitoring, and audio-native scoring">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Roark · AI Arsenal","description":"Voice and chat AI quality platform for simulated calls, production call monitoring, and audio-native scoring","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/roark/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Roark</h1><p class="ssg-lede">Voice and chat AI quality platform for simulated calls, production call monitoring, and audio-native scoring</p><div class="ssg-body"><h2>Overview</h2>
+<p>Roark is a quality platform for voice and chat agents. It runs simulated conversations against an agent over real telephony or WebRTC, monitors production calls, and scores both with built-in or custom metrics. Agents, personas, flows, and simulation plans can be defined as code and stored in version control.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Voice agents fail in ways a transcript-only evaluator cannot see: interruptions, accent handling, latency, dead air, and escalation under frustration. Roark simulates callers across personas and scenarios, then applies audio-native and transcript metrics to the recording. The same system can score live calls, which gives voice teams one quality measure from staging through production. Pricing is metered in call minutes and metric-minutes, so it suits teams that can estimate call volume.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Simulation over real PSTN and WebRTC in 45 languages with persona and scenario libraries.</li>
+<li>Production call monitoring, recording replay, and OTEL traces.</li>
+<li>More than 500 built-in metrics plus custom metrics.</li>
+<li>Config-as-code in YAML or TypeScript, applied by CLI and reusable in CI.</li>
+<li>Node and Python SDKs, REST API, MCP server, and integrations for Vapi, Retell, LiveKit, Pipecat, and similar platforms.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>A Roark simulation places a real outbound or inbound call to the agent endpoint, driven by a synthetic caller persona and a scripted or improvisational flow. The platform records the call, transcribes it when needed, and runs metric evaluators against the transcript and audio signals. Config-as-code resources (agent, flow, simulation plan, metrics) are applied through the CLI and launched as a simulation run; the dashboard shows each check as passed or failed. Live production calls are ingested from integrations or recordings and billed only for metric evaluation, without a simulation fee. Provider costs for calls Roark places are passed through at cost.</p>
+<h2>Getting Started</h2>
+<p>Install the Python SDK, set a bearer token, and apply a config-as-code simulation plan:</p>
+<pre><code class="language-bash">pip install roark_analytics
+export ROARK_API_BEARER_TOKEN="&lt;key&gt;"
+roark config apply roark.config.ts
+</code></pre>
+<p>The docs also show a no-code path: create an agent, attach a built-in customer flow, add pass/fail checks, and launch a first simulation from the dashboard.</p>
+<h2>Use Cases</h2>
+<ul>
+<li>Testing a scheduling agent with frustrated callers, background noise, and interrupted sentences before launch.</li>
+<li>Scoring live support calls after each prompt change and watching task completion or escalation metrics.</li>
+<li>Gating a voice-agent release in CI with a smoke-test simulation plan.</li>
+<li>Comparing two speech providers or prompt versions on the same persona and scenario set.</li>
+</ul>
+<h2>Strengths</h2>
+<ul>
+<li>Real phone and WebRTC simulations expose latency and conversational failures that mocked transcripts miss.</li>
+<li>Config-as-code definitions make test plans reviewable and repeatable in CI.</li>
+<li>The same metric library covers simulations and production calls, reducing drift between staging and live measurement.</li>
+<li>Provider telephony and speech costs are passed through at cost rather than marked up.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>Cost has several moving parts: simulation minutes, metric-minutes, provider pass-through, and optional transcription, so a test plan can be expensive if metric coverage is broad. Self-serve plans limit projects, seats, and concurrent lines, and trace retention is 45 or 90 days depending on plan. The platform is hosted; no self-managed deployment is listed. It is also voice-first, so teams that only evaluate text or code with LLM judges gain little. The vendor's metric catalogue and platform claims have not been independently benchmarked here.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Store Roark config files beside the agent code and apply them in CI on pull requests.</li>
+<li>Use one small smoke-test plan for every commit and a broader persona suite before release.</li>
+<li>Send production call events through the native platform integrations so simulated and live metrics share definitions.</li>
+<li>Forward Roark OTEL traces to an existing observability backend alongside application spans.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://roark.ai/pricing" rel="noopener noreferrer nofollow" target="_blank">Roark pricing</a></li>
+<li><a href="https://docs.roark.ai/documentation/getting-started/introduction" rel="noopener noreferrer nofollow" target="_blank">Roark documentation</a></li>
+<li><a href="https://roark.ai/" rel="noopener noreferrer nofollow" target="_blank">Roark homepage</a></li>
+<li><a href="https://runtimewire.com/article/startup-spotlight-roark-voice-agent-testing" rel="noopener noreferrer nofollow" target="_blank">RuntimeWire Startup Spotlight</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>Roark's public materials stress audio-native scoring, real telephony simulations, and SOC 2 Type II and HIPAA BAA availability on every plan. RuntimeWire's Startup Spotlight (2026-09-30) profiles the company and its simulation-to-regression testing workflow for voice agents (<a href="https://runtimewire.com/article/startup-spotlight-roark-voice-agent-testing" rel="noopener noreferrer nofollow" target="_blank">RuntimeWire</a>); no independent benchmark was run here.</p>
+</div></article></div>
+  </body>
+</html>

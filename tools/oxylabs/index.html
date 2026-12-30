@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oxylabs · AI Arsenal</title>
+    <meta name="description" content="Proxy network and Web API that adds live search, page scraping, rendering, and unblocking for AI applications" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/oxylabs/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Oxylabs · AI Arsenal">
+    <meta property="og:description" content="Proxy network and Web API that adds live search, page scraping, rendering, and unblocking for AI applications">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/oxylabs/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Oxylabs · AI Arsenal">
+    <meta name="twitter:description" content="Proxy network and Web API that adds live search, page scraping, rendering, and unblocking for AI applications">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Oxylabs · AI Arsenal","description":"Proxy network and Web API that adds live search, page scraping, rendering, and unblocking for AI applications","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/oxylabs/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Oxylabs</h1><p class="ssg-lede">Proxy network and Web API that adds live search, page scraping, rendering, and unblocking for AI applications</p><div class="ssg-body"><h2>Overview</h2>
+<p>Oxylabs sells proxy infrastructure and managed web-access products, including a Web API with separate search and scrape endpoints. The search endpoint returns ranked titles, descriptions, and URLs; the scrape endpoint returns a page as Markdown, HTML, or JSON while handling JavaScript rendering and access challenges. The company also offers Web Unblocker, an Agent Browser, a classic Web Scraper API, and a residential and datacenter proxy network that it reports at more than 177 million IPs in 195 countries.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>A RAG or agent pipeline needs two capabilities that are usually separate: finding the right page and reading it reliably. Oxylabs puts <code>POST /v1/search</code> and <code>POST /v1/scrape</code> behind one bearer key, so a service can run a search-to-scrape loop without stitching two vendors together. Teams that already route their own traffic through Oxylabs proxies can add the Web API under the same vendor relationship.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Web API search endpoint returning ranked result metadata for a query.</li>
+<li>Scrape endpoint with Markdown, HTML, or structured JSON output and JavaScript rendering.</li>
+<li>Web Unblocker and Agent Browser products for difficult targets and agent-driven browsing.</li>
+<li>Residential, ISP, mobile, and datacenter proxy pools.</li>
+<li>Quick-start guides, SDK/integration docs, MCP server, and agent skills for the Web API.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Oxylabs routes each request through its proxy and unblocking infrastructure. The Web API exposes two actions over HTTP at <code>webapi.oxylabs.io</code>: <code>/v1/search</code> queries the live web and returns result records, while <code>/v1/scrape</code> fetches one URL and applies rendering or output transforms. For a search-to-scrape workflow, the caller takes result URLs from the first response and posts them to the scrape endpoint. Proxy products bypass that API layer and give the caller a network endpoint to use with existing HTTP clients.</p>
+<h2>Getting Started</h2>
+<p>Export the Web API key and call the scrape endpoint:</p>
+<pre><code class="language-bash">export OXYLABS_WEB_API_KEY=your_api_key_here
+curl https://webapi.oxylabs.io/v1/scrape \
+  -H "Authorization: Bearer $OXYLABS_WEB_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"url": "https://example.com", "output": ["markdown"]}'
+</code></pre>
+<p>The quickstart also documents <code>/v1/search</code> with a <code>query</code> and <code>max_results</code>, a search-to-scrape Python example, and an MCP server configuration.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Market and compliance research</strong>: search for current regulatory pages, then scrape the top results as Markdown for a summarisation step.</li>
+<li><strong>Price and catalogue monitoring</strong>: use proxies or the scrape endpoint to collect listings across regions, with outputs mapped into a warehouse table.</li>
+<li><strong>Agent web access</strong>: attach the hosted Web API MCP server to an MCP client when an assistant needs to search and read pages under one credential.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Search and scrape live behind one key and one vendor relationship, which simplifies retrieval loops.</li>
+<li>The proxy network is large enough to cover geotargeted collection without assembling multiple providers.</li>
+<li>The Web API quickstart includes a working Python pipeline and an agent integration path, not just endpoint names.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>The public pricing page lists paid plans and usage rates without a self-serve free allowance, so evaluating the service requires a purchase conversation or trial. Plan minimums start at $15 per month for some products, while Web API pricing is consumption-based and varies by target and feature; budget forecasting needs per-target testing. The platform is hosted, so sensitive pages still leave your network. Proxy network size is a vendor-reported figure and does not guarantee success on any particular site.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Build a <code>discover(query) -&gt; urls</code> and <code>read(url) -&gt; markdown</code> adapter over <code>/v1/search</code> and <code>/v1/scrape</code>, then run validation and chunking in your own code.</li>
+<li>Cap <code>max_results</code> and read only the top few URLs; scraping every result multiplies both latency and cost.</li>
+<li>Keep credentials in a secret store and use per-environment API keys for the Web API instance.</li>
+<li>Compare per-target success rate with ScrapingBee or Zyte before selecting a default provider for the whole pipeline.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://oxylabs.io/" rel="noopener noreferrer nofollow" target="_blank">Oxylabs</a></li>
+<li><a href="https://oxylabs.io/pricing" rel="noopener noreferrer nofollow" target="_blank">Web API pricing</a></li>
+<li><a href="https://developers.oxylabs.io/get-started/quick-start-web-api.md" rel="noopener noreferrer nofollow" target="_blank">Web API quickstart</a></li>
+<li><a href="https://developers.oxylabs.io/" rel="noopener noreferrer nofollow" target="_blank">Documentation</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>No independent third-party benchmark was verified in this pass. The official documentation describes the Web API endpoints, proxy products, and the quickstart pipeline; the pricing page lists plan prices and usage rates. No live request was made for this entry.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

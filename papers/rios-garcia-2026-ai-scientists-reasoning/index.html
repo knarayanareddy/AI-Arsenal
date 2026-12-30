@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI scientists produce results without reasoning scientifically · AI Arsenal</title>
+    <meta name="description" content="Across more than 25,000 scientific-agent runs, the base model explained 41.4% of performance variance versus 1.5% for the scaffold, evidence was ignored in 68% of traces, and refutation-driven belief " />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/rios-garcia-2026-ai-scientists-reasoning/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AI scientists produce results without reasoning scientifically · AI Arsenal">
+    <meta property="og:description" content="Across more than 25,000 scientific-agent runs, the base model explained 41.4% of performance variance versus 1.5% for the scaffold, evidence was ignored in 68% of traces, and refutation-driven belief ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/rios-garcia-2026-ai-scientists-reasoning/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="AI scientists produce results without reasoning scientifically · AI Arsenal">
+    <meta name="twitter:description" content="Across more than 25,000 scientific-agent runs, the base model explained 41.4% of performance variance versus 1.5% for the scaffold, evidence was ignored in 68% of traces, and refutation-driven belief ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI scientists produce results without reasoning scientifically · AI Arsenal","description":"Across more than 25,000 scientific-agent runs, the base model explained 41.4% of performance variance versus 1.5% for the scaffold, evidence was ignored in 68% of traces, and refutation-driven belief ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/rios-garcia-2026-ai-scientists-reasoning/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>AI scientists produce results without reasoning scientifically</h1><p class="ssg-lede">Across more than 25,000 scientific-agent runs, the base model explained 41.4% of performance variance versus 1.5% for the scaffold, evidence was ignored in 68% of traces, and refutation-driven belief </p><div class="ssg-body"><h2>Overview</h2>
+<p>This paper asks whether LLM-based scientific agents reason the way scientific inquiry is supposed to: using evidence, revising beliefs when refuted, and converging on results through multiple tests. The authors run more than 25,000 agent runs across eight domains, from computational workflow execution to hypothesis-driven inquiry, and analyze both performance and the structure of reasoning traces. They find that the base model dominates performance and behavior, that evidence is frequently ignored, and that agents execute scientific workflows without showing the self-correcting epistemic patterns of scientific reasoning.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It separates scaffold effects from base-model effects at a scale large enough to challenge the assumption that agent scaffolding drives scientific reliability.</li>
+<li>The trace analysis provides concrete behavioural rates, such as evidence being ignored in 68% of traces, which is more actionable than aggregate task accuracy.</li>
+<li>It applies to any agent claim of autonomous research or evidence-based reasoning, making it a useful caution for builder and evaluator entries in the catalog.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>The paper contributes an evaluation framework with two lenses. The first decomposes performance into contributions from the base model and the agent scaffold across eight domains. The second examines the epistemological structure of agent reasoning traces, measuring whether agents use evidence, whether refuting evidence drives belief revision, and whether they assemble convergent multi-test evidence. The central empirical claim is that current LLM-based agents execute scientific workflows but do not exhibit the epistemic patterns that characterize scientific reasoning. Outcome-based evaluation cannot detect these failures according to the authors, and scaffold engineering alone cannot repair them. The paper argues that reasoning itself must become a training target before scientific knowledge produced by these agents can be justified by the process that generated it.</p>
+<h2>Key Results</h2>
+<ul>
+<li>Across more than 25,000 agent runs in 2026, the base model accounted for 41.4% of explained variance in performance and behavior, versus 1.5% for the agent scaffold.</li>
+<li>Evidence was ignored in 68% of traces, refutation-driven belief revision occurred in 26%, and convergent multi-test evidence was rare, according to the 2026 analysis.</li>
+<li>The same reasoning patterns appeared for computational workflow execution and hypothesis-driven inquiry, and persisted even when agents received near-complete successful reasoning trajectories as context.</li>
+<li>The authors report that the resulting unreliability compounds across repeated trials in epistemically demanding domains; the abstract does not provide per-domain task success numbers.</li>
+</ul>
+<h2>Methodology</h2>
+<p>The study evaluates LLM-based scientific agents across eight domains, spanning workflow execution through hypothesis-driven inquiry, over more than 25,000 runs. One analysis decomposes performance variance into base-model and agent-scaffold contributions. A second analysis codes the reasoning traces for epistemic behaviors: whether relevant evidence appears and is used, whether refutation prompts belief revision, and whether multiple tests converge on a supported conclusion. The authors also test whether supplying near-complete successful trajectories as context changes the reasoning patterns. This combination lets them compare a conventional leaderboard-style view (does the agent finish the workflow) with a process view (does its reasoning use evidence and revise under refutation). The full paper is needed for the domain list, task designs, models evaluated, and coding rubric.</p>
+<h2>Practical Applicability</h2>
+<p>If you deploy agents for scientific or evidence-heavy analysis, this paper means you should evaluate the reasoning trace, not only whether a workflow finished. Log whether each conclusion cites evidence from the run, whether contradicting observations changed the conclusion, and whether repeated tests converge. Do not assume a more elaborate scaffold will fix epistemic failures, because the reported variance is dominated by the base model; make evidence use and belief revision explicit in training or verification loops. For high-stakes results, require human review of the trace's evidence-to-claim links before treating an output as a finding.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The abstract does not specify the eight domains, the models tested, the task ground truth, or how trace labels such as "evidence ignored" were coded, so the rates cannot be audited from the record alone. Coding whether an agent "ignored evidence" or performed "refutation-driven belief revision" involves judgment; the abstract does not report inter-rater agreement or automated classifier validation. The finding that the base model dominates the scaffold does not mean scaffolding is useless for all tasks; it means the measured variance on these scientific tasks was dominated by the model. The paper is a 2026 preprint without an identified independent reproduction as of 2026-12-26, and it does not release a verified code or benchmark link in the API record.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>No independent reproduction or third-party evaluation was identified as of 2026-12-26. No follow-up work was listed in the arXiv API record. The paper relates to the evaluation-and-safety vertical's work on agent reliability, but it is placed here because its central contribution is a claim about agent reasoning behavior.</p>
+<h2>Relation to the Arsenal</h2>
+<p>This entry belongs in <code>agents-and-reasoning</code> with reasoning-behavior studies and agent evaluation work. It connects to scientific-agent projects in the catalog and to tips on logging evidence and rationale, but no verified implementation is named in <code>implemented_in</code>.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2604.18805" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2604.18805" rel="noopener noreferrer nofollow" target="_blank">arXiv</a> — record and abstract checked 2026-12-26</li>
+<li><a href="https://openalex.org/W7155183294" rel="noopener noreferrer nofollow" target="_blank">OpenAlex record</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

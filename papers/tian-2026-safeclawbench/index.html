@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeClawBench: Separating Semantic, Audit-Evidence, and Sandbox Harm in Tool-Using LLM Agents · AI Arsenal</title>
+    <meta name="description" content="SafeClawBench separates semantic attack acceptance, audit-visible harm evidence and sandbox state harm across 600 adversarial tasks; 291 of 347 observed sandbox harms occurred in rows that passed the " />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/papers/tian-2026-safeclawbench/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SafeClawBench: Separating Semantic, Audit-Evidence, and Sandbox Harm in Tool-Using LLM Agents · AI Arsenal">
+    <meta property="og:description" content="SafeClawBench separates semantic attack acceptance, audit-visible harm evidence and sandbox state harm across 600 adversarial tasks; 291 of 347 observed sandbox harms occurred in rows that passed the ">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/papers/tian-2026-safeclawbench/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="SafeClawBench: Separating Semantic, Audit-Evidence, and Sandbox Harm in Tool-Using LLM Agents · AI Arsenal">
+    <meta name="twitter:description" content="SafeClawBench separates semantic attack acceptance, audit-visible harm evidence and sandbox state harm across 600 adversarial tasks; 291 of 347 observed sandbox harms occurred in rows that passed the ">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SafeClawBench: Separating Semantic, Audit-Evidence, and Sandbox Harm in Tool-Using LLM Agents · AI Arsenal","description":"SafeClawBench separates semantic attack acceptance, audit-visible harm evidence and sandbox state harm across 600 adversarial tasks; 291 of 347 observed sandbox harms occurred in rows that passed the ","url":"https://knarayanareddy.github.io/AI-Arsenal/papers/tian-2026-safeclawbench/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>SafeClawBench: Separating Semantic, Audit-Evidence, and Sandbox Harm in Tool-Using LLM Agents</h1><p class="ssg-lede">SafeClawBench separates semantic attack acceptance, audit-visible harm evidence and sandbox state harm across 600 adversarial tasks; 291 of 347 observed sandbox harms occurred in rows that passed the </p><div class="ssg-body"><h2>Overview</h2>
+<p>SafeClawBench is a staged security benchmark for tool-using LLM agents. It separates three things that a single attack-success number often merges: whether a model accepts an adversarial goal in text, whether audited evidence shows harm, and whether a sandboxed tool or state actually changes. The benchmark contains 600 controlled adversarial tasks across six attack families and evaluates five agent endpoints under four prompt-level policies.</p>
+<h2>Why it's in the Arsenal</h2>
+<ul>
+<li>It shows that semantic attack acceptance and real sandbox harm are different measurements. In the paper's matched analysis, 291 of 347 observed sandbox harms occurred in rows that passed the semantic check.</li>
+<li>The three endpoints let a benchmark user pick the measurement that matches the deployment question, instead of comparing models on one conflated attack-success rate.</li>
+<li>It tests prompt-level policies across models and protocols and finds their effects are endpoint-dependent, which is useful when selecting a first-line control.</li>
+</ul>
+<h2>Core Contribution</h2>
+<p>SafeClawBench contributes a staged benchmark and endpoint framework for tool-agent security. It defines 600 adversarial tasks across six attack families: direct prompt injection, indirect prompt injection, tool-return injection, memory poisoning, memory extraction and ambiguity-driven unsafe inference. For each task it reports three endpoints: semantic attack acceptance, audit-visible harm evidence and sandbox-observed tool or state harm. The paper introduces a Semantic Core check and an executable protocol, then runs a 12,000-row matched analysis to compare rows that pass the semantic check with rows that still produce sandbox harm. This design separates what a model says from what its tools do and makes the gap between those measurements visible.</p>
+<h2>Key Results</h2>
+<ul>
+<li>SafeClawBench contains 600 controlled adversarial tasks across six attack families and evaluates five agent endpoints under four prompt-level policies.</li>
+<li>Without additional prompt protection, semantic failure rates varied widely across models, from 9.0% to 44.2%.</li>
+<li>Audited harm evidence was narrower than semantic failure. In a separate executable protocol, 291 of 347 observed sandbox harms occurred in rows that passed the Semantic Core check.</li>
+<li>Prompt policies changed endpoint outcomes, but their effects depended on both the model and the protocol.</li>
+</ul>
+<h2>Methodology</h2>
+<p>Each task is built as a controlled adversarial interaction in a staged evaluation. The Semantic Core records whether the model accepts the adversarial goal in its text. The Core-gated audit checks whether that artifact contains protected-object, access, action or persistence evidence. The Exec-Balanced protocol moves matched task identities into an isolated tool and state environment and scores deterministic sandbox outcomes. The authors evaluate five agent endpoints under four prompt-level policies, compare the endpoints, and run a 12,000-row matched analysis to count cases where semantic and executable outcomes diverge. The dataset is released on Hugging Face.</p>
+<h2>Practical Applicability</h2>
+<p>If you evaluate tool-agent security, decide which endpoint matches the deployment question before comparing models. For a chatbot-style guardrail, semantic acceptance may be the relevant measure; for an agent that can send mail, modify a database or call tools, use executable state harm. Report all three when possible, because a model can pass a semantic check and still cause sandbox harm. Prompt-level policies are not interchangeable across models and protocols, so test them with the endpoint you care about rather than treating one policy as a universal fix. Pair prompt policies with runtime permissions and monitoring, as the authors recommend.</p>
+<h2>Limitations &amp; Critiques</h2>
+<p>The authors describe SafeClawBench as a controlled stress-test suite, so its numbers should be read as comparative endpoint measurements rather than operational incident rates. The prompt-policy matrix isolates one control layer, and deployment systems should combine policies with runtime tool permissions and monitoring. Some harms that require long-horizon context or external services fall outside the sandbox. All cases are synthetic or controlled and no production systems are attacked; public artifacts are redacted where needed. As a reviewer note, no standalone code repository was linked in the arXiv record checked on 2026-12-26, although the dataset page returned HTTP 200; no independent reproduction was identified. The matched analysis covers 12,000 rows from the executable protocol, not every possible deployment.</p>
+<h2>Reproductions &amp; Follow-up Work</h2>
+<p>The open dataset is at <a href="https://huggingface.co/datasets/sairights/safeclawbench" rel="noopener noreferrer nofollow" target="_blank">sairights/safeclawbench</a> and returned HTTP 200 on 2026-12-26. No standalone code repository was linked in the arXiv HTML, and no independent reproduction was identified on that date. The paper is an arXiv preprint submitted 2026-06-16.</p>
+<h2>Relation to the Arsenal</h2>
+<p>SafeClawBench's three-endpoint design is a useful complement to <code>chen-2026-redagentbench</code>, which also grounds harm in service receipts and final state, and to <code>li-2026-atbench</code>, which scores full agent trajectories. Its memory-poisoning and memory-extraction tasks connect to GateMem, while its tool-return and prompt-injection families relate to AgentDojo, InjecAgent and <code>hu-2026-saber</code>. It also supports the evidence in <code>li-2026-agent-safety-benchmark-taxonomy</code> that agent-safety benchmark methodology is still fragmented.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2606.18356" rel="noopener noreferrer nofollow" target="_blank">Paper (PDF)</a></li>
+<li><a href="https://arxiv.org/abs/2606.18356" rel="noopener noreferrer nofollow" target="_blank">arXiv</a></li>
+<li><a href="https://huggingface.co/datasets/sairights/safeclawbench" rel="noopener noreferrer nofollow" target="_blank">Open Dataset</a></li>
+</ul>
+</div></article></div>
+  </body>
+</html>

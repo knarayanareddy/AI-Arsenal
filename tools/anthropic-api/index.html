@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anthropic API · AI Arsenal</title>
+    <meta name="description" content="First-party Claude API with Messages, managed agents, tool use, MCP, structured outputs, and prompt caching" />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/tools/anthropic-api/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Anthropic API · AI Arsenal">
+    <meta property="og:description" content="First-party Claude API with Messages, managed agents, tool use, MCP, structured outputs, and prompt caching">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/tools/anthropic-api/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="Anthropic API · AI Arsenal">
+    <meta name="twitter:description" content="First-party Claude API with Messages, managed agents, tool use, MCP, structured outputs, and prompt caching">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anthropic API · AI Arsenal","description":"First-party Claude API with Messages, managed agents, tool use, MCP, structured outputs, and prompt caching","url":"https://knarayanareddy.github.io/AI-Arsenal/tools/anthropic-api/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>Anthropic API</h1><p class="ssg-lede">First-party Claude API with Messages, managed agents, tool use, MCP, structured outputs, and prompt caching</p><div class="ssg-body"><h2>Overview</h2>
+<p>The Anthropic API gives applications access to hosted Claude models through the Messages API. The platform documentation covers current models including Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5, along with tool use, MCP, skills, structured outputs, citations, prompt caching, batch processing, and managed agents. Pricing is per million input and output tokens, with separate rates for cache writes and cache hits.</p>
+<h2>Why It's in the Arsenal</h2>
+<p>Anthropic's models are a common default for coding agents and tool-heavy assistants, and the platform exposes those capabilities directly rather than only through a gateway. The API is a useful reference for teams comparing frontier providers: it has a clear no-free-tier posture, 1M-token context on current models, and explicit prompt-caching and batch pricing. It also anchors a large ecosystem of MCP servers and agent tools that target Claude.</p>
+<h2>Key Features</h2>
+<ul>
+<li>Messages API with streaming, tool use, structured outputs, citations, PDF and image inputs, and extended thinking.</li>
+<li>Current models with 1M-token context: Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5, each with API aliases.</li>
+<li>Prompt caching with separate write and read rates, plus Batch API discounts.</li>
+<li>Managed Agents, skills, MCP support, context editing, and memory tooling in the platform docs.</li>
+<li>Python, TypeScript, Go, Java, PHP, and CLI quickstarts.</li>
+</ul>
+<h2>Architecture / How It Works</h2>
+<p>Requests go to the Claude API with an API key and name a model alias such as <code>claude-opus-5-5</code>. A Messages request contains system instructions, message turns, and optional tool definitions; the model can return text, tool-use blocks, or structured data depending on the request. Prompt caching stores reusable prefixes so repeated system prompts or documents are billed at cache-hit rates instead of full input rates. Batch jobs process groups of requests at reduced token prices, and managed-agent endpoints add sessions and scheduled work on the platform side.</p>
+<h2>Getting Started</h2>
+<p>The docs provide a Python quickstart with the current Opus alias:</p>
+<pre><code class="language-python">import anthropic
+
+client = anthropic.Anthropic()
+
+message = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=1000,
+    messages=[
+        {
+            "role": "user",
+            "content": "What should I search for to find the latest developments in renewable energy?",
+        }
+    ],
+)
+for block in message.content:
+    if block.type == "text":
+        print(block.text)
+</code></pre>
+<p>Install the SDK with <code>pip install anthropic</code> and set <code>ANTHROPIC_API_KEY</code> in the environment.</p>
+<h2>Use Cases</h2>
+<ol>
+<li><strong>Coding assistant</strong>: give Claude Code or a custom agent repository context and tool access, using prompt caching for stable system prompts and project instructions.</li>
+<li><strong>Long-document analysis</strong>: send long reports or contracts that fit the 1M-token context and ask for structured findings with citations.</li>
+<li><strong>Batch classification</strong>: submit large groups of requests through the Batch API when latency is less important than price.</li>
+</ol>
+<h2>Strengths</h2>
+<ul>
+<li>Current models combine 1M-token context with strong tool use and coding performance, based on the platform's published specs.</li>
+<li>Prompt caching, batch processing, and model tiers give several cost-control levers without changing providers.</li>
+<li>First-party support for MCP, structured outputs, citations, and managed agents reduces glue code.</li>
+</ul>
+<h2>Limitations / When NOT to Use</h2>
+<p>The Claude API has no free tier or self-serve trial, and new accounts start with a minimum $5 credit purchase. All inference is hosted, and current models have published retirement dates, so production code should use stable aliases and track deprecations. Token prices vary by model and prompt length; Haiku 5.5 has one rate up to 100,000 tokens and a higher rate above that. Managed-agent and session features are newer surfaces, so their API contracts may evolve faster than the core Messages endpoint.</p>
+<h2>Integration Patterns</h2>
+<ul>
+<li>Put a thin provider adapter around the Messages API so applications can switch between Claude, OpenAI, and gateway providers without rewriting prompts.</li>
+<li>Cache stable system prompts and reference documents, and place variable conversation content after the cached prefix.</li>
+<li>Choose Haiku for classification and extraction, Sonnet for general production work, and Opus or Fable for hard coding and reasoning tasks.</li>
+<li>Log token usage and cache-hit statistics per feature, and validate structured outputs against a schema before downstream use.</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://www.anthropic.com/api" rel="noopener noreferrer nofollow" target="_blank">Anthropic API</a></li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener noreferrer nofollow" target="_blank">Pricing</a></li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/models/overview" rel="noopener noreferrer nofollow" target="_blank">Models overview</a></li>
+<li><a href="https://platform.claude.com/docs/en/get-started" rel="noopener noreferrer nofollow" target="_blank">Get started</a></li>
+</ul>
+<h2>Buzz &amp; Reception</h2>
+<p>No independent third-party benchmark was verified in this pass. The official docs supplied the model IDs, prices, no-free-tier statement, and quickstart example above. No API call was made for this entry.</p>
+<hr />
+<p><em>Last reviewed: 2026-12-26 by @repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>

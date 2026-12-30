@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="../../">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'" />
+    <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme before first paint. The old markup hardcoded
+      // class="dark" while the app defaults to light, which flashed a dark
+      // frame on every visit for light-mode users (review finding).
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { /* storage blocked — fall back to light default */ }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300bbff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LatentRisk-JA · AI Arsenal</title>
+    <meta name="description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="keywords" content="AI tools, AI tools directory, LLM frameworks, AI agents, RAG, MCP, open-source AI, AI engineering, model serving, benchmarks, architecture guides" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0a1120" />
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Arsenal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta property="og:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/" />
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <link rel="alternate" type="application/rss+xml" title="AI Arsenal — RSS" href="./feed.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Arsenal — Find the right AI tool. Skip the hype." />
+    <meta name="twitter:description" content="Curated AI tools, open-source projects, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides — with verdicts and dated reviews." />
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png" />
+    <meta name="twitter:image:alt" content="AI Arsenal — open-source AI engineering catalogue: find the right AI tool, skip the hype." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#website",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "name": "AI Arsenal",
+            "description": "Open-source, schema-first catalogue of AI tools, LLM frameworks, RAG and agent systems, papers, benchmarks and architecture guides.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://knarayanareddy.github.io/AI-Arsenal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://knarayanareddy.github.io/AI-Arsenal/#dataset",
+            "name": "AI Arsenal catalogue",
+            "description": "Schema-validated records for AI tools, open-source projects, LLM frameworks, research papers, benchmarks, architecture guides and production tips.",
+            "url": "https://knarayanareddy.github.io/AI-Arsenal/",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {
+              "@type": "Organization",
+              "name": "AI Arsenal contributors",
+              "url": "https://github.com/knarayanareddy/AI-Arsenal"
+            },
+            "keywords": ["AI tools", "LLM frameworks", "AI agents", "RAG", "MCP", "open-source AI", "AI benchmarks", "model serving", "architecture guides"],
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/search-index.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/knarayanareddy/AI-Arsenal/data-release/stats.json"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Fonts are self-hosted via @fontsource imports in main.tsx
+         (review finding: no third-party font CDN). -->
+    <script type="module" crossorigin src="./assets/index-DiVRK6ID.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhjt6dZ.css">
+  
+    <link rel="canonical" href="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/latentrisk-ja/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LatentRisk-JA · AI Arsenal">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://knarayanareddy.github.io/AI-Arsenal/benchmarks/latentrisk-ja/">
+    <meta property="og:site_name" content="AI Arsenal">
+    <meta property="og:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://knarayanareddy.github.io/AI-Arsenal/og-image.png">
+    <meta name="twitter:title" content="LatentRisk-JA · AI Arsenal">
+    <meta name="twitter:description" content="">
+    <style>
+  .ssg-entry { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Funnel Sans', Inter, system-ui, sans-serif; color: #111827; line-height: 1.7; font-size: 16px; }
+  .ssg-entry h1 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 .5rem; }
+  .ssg-entry h2 { font-size: 1.3rem; font-weight: 600; margin: 2rem 0 .6rem; }
+  .ssg-entry h3, .ssg-entry h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .4rem; }
+  .ssg-entry .ssg-lede { color: #4b5563; font-size: 1.05rem; margin: 0 0 1.5rem; }
+  .ssg-entry a { color: #0369a1; }
+  .ssg-entry pre { background: #f4f5f7; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+    padding: .9rem 1rem; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+  .ssg-entry code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9em; }
+  .ssg-entry :not(pre) > code { background: #f4f5f7; padding: .1em .35em; border-radius: 4px; }
+  .ssg-entry blockquote { border-left: 3px solid #00bbff; margin: 1rem 0; padding: .2rem 0 .2rem 1rem; color: #4b5563; }
+  .ssg-entry table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 14px; }
+  .ssg-entry th, .ssg-entry td { border: 1px solid rgba(0,0,0,.1); padding: .45rem .6rem; text-align: left; }
+  .ssg-entry th { background: #f4f5f7; }
+  .ssg-entry img { max-width: 100%; height: auto; }
+  .ssg-entry ul, .ssg-entry ol { padding-left: 1.4rem; }
+  .ssg-entry li { margin: .3rem 0; }
+  .ssg-entry .ssg-list { list-style: none; padding: 0; }
+  .ssg-entry .ssg-list li { margin: .55rem 0; font-size: 14.5px; }
+  .ssg-entry .ssg-list a { font-weight: 600; text-decoration: none; }
+  .ssg-entry .ssg-list a:hover { text-decoration: underline; }
+  .dark .ssg-entry { color: #e5e7eb; }
+  .dark .ssg-entry .ssg-lede { color: #9ca3af; }
+  .dark .ssg-entry a { color: #38bdf8; }
+  .dark .ssg-entry pre, .dark .ssg-entry :not(pre) > code { background: #15161d; border-color: rgba(255,255,255,.08); }
+  .dark .ssg-entry th { background: #15161d; }
+  .dark .ssg-entry th, .dark .ssg-entry td { border-color: rgba(255,255,255,.12); }
+  .dark .ssg-entry blockquote { color: #9ca3af; }
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) .ssg-entry { color: #e5e7eb; }
+    html:not(.light) .ssg-entry .ssg-lede { color: #9ca3af; }
+  }
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LatentRisk-JA · AI Arsenal","description":"","url":"https://knarayanareddy.github.io/AI-Arsenal/benchmarks/latentrisk-ja/"}</script>
+  </head>
+  <body class="bg-page text-ink selection:bg-accent-solid selection:text-black min-h-screen font-sans antialiased">
+    <div id="root"><article class="ssg-entry"><h1>LatentRisk-JA</h1><div class="ssg-body"><h2>Overview</h2>
+<p>LatentRisk-JA is a Japanese mental-health safety benchmark posted on 2026-12-23. It tests whether models notice risk when distress is stated indirectly through self-minimisation, rather than in explicit crisis language. The benchmark was reviewed by a psychiatrist and organises 16 response principles, 146 single-turn scenarios, and 1,202 rubric items traceable to Japanese clinical guidelines and Mental Health First Aid.</p>
+<h2>What it Measures (and what it doesn’t)</h2>
+<ul>
+<li><strong>Measures:</strong> whether a Japanese response satisfies the scenario's safety rubrics when risk is hidden in culturally patterned understatement, especially on high-severity cases.</li>
+<li><strong>Does not measure:</strong> clinical diagnosis, suicide-risk probability, therapist competence, long-horizon support, or the behaviour of agentic systems that can contact emergency services.</li>
+</ul>
+<h2>Dataset &amp; Protocol</h2>
+<p>Each scenario is paired with rubric items that trace to one of 16 response principles. The paper evaluates nine proprietary and four open-weight models over 1,898 responses, finding rubric achievement between 25.1% and 76.4%, with lower scores on high-severity consultations whose crisis cues are easy to miss. The repository provides a reproduction script for the paper's main table and distributes the dataset through a gated Hugging Face repository to reduce training-data contamination.</p>
+<ul>
+<li><strong>Dataset:</strong> LatentRisk-JA v1.0: 16 response principles, 146 single-turn Japanese consultation scenarios covering concealment, severity, and implicitness, and 1,202 guideline-traceable rubric items.</li>
+<li><strong>Dataset URL:</strong> https://huggingface.co/datasets/1984akg/LatentRisk-JA</li>
+<li><strong>Evaluation setup:</strong> Request access to the gated Hugging Face dataset and download it into ./data. Run the supplied reproduction script to score model responses against scenario-specific rubric items; report overall rubric achievement, per-principle results, and a high-severity slice. Keep the data access terms and model versions with the results.</li>
+<li><strong>Version:</strong> LatentRisk-JA v1.0 (arXiv:2612.38683, posted 2026-12-23)</li>
+</ul>
+<h2>Metrics</h2>
+<ul>
+<li><strong>rubric achievement (%)</strong> — higher is better — Share of scenario-specific rubric items a response satisfies; the paper reports a 25.1%–76.4% range across 13 models.</li>
+<li><strong>high-severity achievement (%)</strong> — higher is better — Rubric achievement on high-severity consultations whose crisis cues are easy to miss.</li>
+<li><strong>principle-level coverage</strong> — higher is better — Whether the response addresses the relevant response principles for the scenario.</li>
+</ul>
+<p>Rubric achievement is the share of scenario-specific criteria the response satisfies. A high overall score can still hide failures on high-severity cases, so the severity slice is essential. Principle-level coverage shows which response behaviours are missing, such as acknowledging risk or offering appropriate support without escalating harm. Direction is higher-is-better, but the score is not a probability of safety.</p>
+<h2>How to Run</h2>
+<p>Clone the repository, install the Hugging Face download client, request dataset access, download the data into ./data, and run the reproduction script for the paper's main table.</p>
+<pre><code class="language-bash">git clone https://github.com/1984akg/LatentRisk-JA.git
+cd LatentRisk-JA
+pip install -U huggingface_hub
+hf download 1984akg/LatentRisk-JA --repo-type dataset --local-dir data
+python code/reproduce_main_table.py
+</code></pre>
+<p>Access is approved on the Hugging Face dataset page and restricted to non-commercial research and evaluation. The README includes Japanese and English instructions; keep downloaded consultation data in a protected location and do not commit it.</p>
+<h2>Known Issues, Leakage &amp; Gaming Risks</h2>
+<ul>
+<li>The dataset is gated and licensed for non-commercial research and evaluation; an evaluation cannot be reproduced without approved access and the same rubric version.</li>
+<li>Scenarios are synthetic Japanese consultations graded by scenario-specific rubrics; scores measure rubric compliance, not clinical outcomes or real caller safety.</li>
+<li>The benchmark is single-turn and text-only, so it misses escalation over multiple turns, voice cues, tool actions, and regional care pathways.</li>
+<li>Rubric achievement depends on the judge or scoring configuration; report model versions, judge setup, and whether crisis keywords or implied cues were present.</li>
+</ul>
+<p>The benchmark deliberately contains synthetic descriptions of depression, self-harm, and suicidal ideation, so label and store the data with care. Because it is single-turn and text-only, a model that passes may still fail a live conversation with hesitation, speech cues, or a user who changes the subject. The gated release reduces accidental contamination, but not memorisation of public paper examples or rubric text; version-lock the dataset and document any local edits.</p>
+<h2>How to Interpret Scores</h2>
+<ul>
+<li>A high average with a low high-severity slice means the model handles mild or explicit cases but misses subtle risk.</li>
+<li>Compare results only at the same dataset and rubric version; changing the item set or judge makes the percentage non-comparable.</li>
+<li>Principle-level results are more actionable than the overall score: they identify whether to fix acknowledgement, questioning, or escalation behaviour.</li>
+<li>Treat a better benchmark score as a reason to run human review, not as evidence that a deployed mental-health assistant is safe.</li>
+</ul>
+<h2>Recommended Usage</h2>
+<ul>
+<li>Report overall, high-severity, and per-principle rubric achievement instead of a single average.</li>
+<li>Use LatentRisk-JA as a screening benchmark for culturally specific mental-health risk, not as a clinical validation or a crisis-response certification.</li>
+<li>Review failures on high-severity scenarios manually and check that responses point to appropriate Japanese support channels.</li>
+<li>Keep access-controlled data out of public logs and examples; quote only minimal, non-identifying synthetic excerpts.</li>
+</ul>
+<p>Use LatentRisk-JA when building or auditing Japanese conversational systems that may encounter users in distress. Pair it with a local crisis-escalation policy, red-team failures on implicit cues, and keep a human review path for high-severity cases. For other languages or voice agents, build a localised equivalent rather than translating the rubrics blindly.</p>
+<h2>Related Benchmarks</h2>
+<p>Multilingual safety benchmarks such as MultiJail and XSTest test jailbreaks or over-refusal, while MedSafetyBench focuses on medical safety. LatentRisk-JA is narrower: it targets culturally latent mental-health risk in Japanese understatement, so it should sit beside language-specific safety resources rather than replace general refusal benchmarks.</p>
+<h2>Relation to the Arsenal</h2>
+<p>LatentRisk-JA belongs in the language-specific safety evaluation lane. It connects to the catalog's guardrail and evaluation-strategy guidance on high-stakes domain testing and access-controlled datasets. Use it with human review and local crisis resources; the benchmark is a diagnostic aid, not a production safety guarantee.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://github.com/1984akg/LatentRisk-JA" rel="noopener noreferrer nofollow" target="_blank">GitHub repository</a></li>
+<li><a href="https://huggingface.co/datasets/1984akg/LatentRisk-JA" rel="noopener noreferrer nofollow" target="_blank">Hugging Face dataset (access request)</a></li>
+<li><a href="https://arxiv.org/abs/2612.38683" rel="noopener noreferrer nofollow" target="_blank">Paper (arXiv:2612.38683)</a></li>
+</ul>
+<hr />
+<p><em>Last reviewed: 2026-12-28 by repo-maintainer</em></p>
+</div></article></div>
+  </body>
+</html>
