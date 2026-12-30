@@ -72,6 +72,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Codebase Memory MCP](../dx-and-tooling/codebase-memory-mcp.md) | dx and tooling | memory-management | open-source | Yes | Yes | Yes | cpp | use-with-caution |
 | [DeepSpeed](../model-layer/deepspeed.md) | model layer | fine-tuning | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [FAISS](../data-ingestion/faiss.md) | data ingestion | vector-search | open-source | Yes | Yes | Yes | cpp, python | best-in-class |
+| [InferGround](../serving-and-deployment/inferground.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | rust, cpp | solid-choice |
 | [LM Studio](../dx-and-tooling/lm-studio.md) | dx and tooling | prototyping | freemium | Yes | Yes | No | typescript, cpp | recommended |
 | [LMCache](../serving-and-deployment/lmcache.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | python, cpp | recommended |
 | [LocalAI](../serving-and-deployment/localai-tool.md) | serving and deployment | production-serving | open-source | Yes | Yes | Yes | go, cpp | recommended |

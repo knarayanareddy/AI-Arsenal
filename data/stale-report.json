@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T21:40:10.036Z",
+  "generated_at": "2026-12-29T02:35:44.521Z",
   "threshold_days": 90,
   "stale_count": 1,
   "invalid_dates": [],
@@ -9,7 +9,7 @@
       "type": "digest",
       "path": "content/digests/2026-07/digest.md",
       "last_reviewed": "2026-07-07",
-      "age_days": 173
+      "age_days": 175
     }
   ]
 }

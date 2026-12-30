@@ -1,6 +1,6 @@
 ---
 name: ai-arsenal
-description: Discover, evaluate, and inspect 2,151 production AI engineering tools, frameworks, architectures, and papers from AI Arsenal.
+description: Discover, evaluate, and inspect 2,482 production AI engineering tools, frameworks, architectures, and papers from AI Arsenal.
 ---
 
 ## What I Can Accomplish

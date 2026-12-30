@@ -161,7 +161,10 @@ This table is exhaustive for tools tagged with job = web-scraping.
 | [Browserless](../data-ingestion/browserless.md) | data ingestion | freemium | Yes | Yes | No | typescript, python, polyglot | solid-choice |
 | [Cloudflare AI Search](../data-ingestion/cloudflare-ai-search.md) | data ingestion | freemium | Yes | No | No | typescript | solid-choice |
 | [Crawl4AI](../data-ingestion/crawl4ai-tool.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| [DocNano](../data-ingestion/docnano.md) | data ingestion | open-source | Yes | Yes | Yes | python, typescript | watching |
+| [DocVortex](../data-ingestion/docvortex.md) | data ingestion | open-source | Yes | Yes | Yes | python, rust | solid-choice |
 | [Exa](../data-ingestion/exa.md) | data ingestion | usage-based | Yes | No | No | python | recommended |
+| [Extruct](../data-ingestion/extruct.md) | data ingestion | open-source | Yes | Yes | Yes | python | watching |
 | [Firecrawl](../data-ingestion/firecrawl-tool.md) | data ingestion | freemium | Yes | Yes | Yes | typescript | recommended |
 | [Gitingest](../data-ingestion/gitingest.md) | data ingestion | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Hyperbrowser](../data-ingestion/hyperbrowser.md) | data ingestion | usage-based | Yes | No | No | python, typescript | solid-choice |
@@ -170,7 +173,10 @@ This table is exhaustive for tools tagged with job = web-scraping.
 | [MarkItDown](../data-ingestion/markitdown.md) | data ingestion | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Meltano](../data-ingestion/meltano.md) | data ingestion | open-source | Yes | Yes | Yes | python | solid-choice |
 | [Nimble](../data-ingestion/nimbleway.md) | data ingestion | usage-based | No | No | No | polyglot | solid-choice |
+| [OCR Arena](../data-ingestion/ocr-arena.md) | data ingestion | freemium | Yes | No | No | typescript | solid-choice |
+| [OCRd](../data-ingestion/ocrd.md) | data ingestion | open-source | Yes | Yes | Yes | python | watching |
 | [Octen](../data-ingestion/octen.md) | data ingestion | freemium | Yes | No | No | polyglot | solid-choice |
+| [Extend OfficeKit](../data-ingestion/officekit.md) | data ingestion | freemium | Yes | Yes | Yes | typescript, rust, python | watching |
 | [Oxylabs](../data-ingestion/oxylabs.md) | data ingestion | usage-based | No | No | No | polyglot | solid-choice |
 | [Parallel](../data-ingestion/parallel.md) | data ingestion | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Playwright](../data-ingestion/playwright.md) | data ingestion | open-source | Yes | Yes | Yes | typescript, python | recommended |
@@ -186,7 +192,9 @@ This table is exhaustive for tools tagged with job = web-scraping.
 | [Taste Lab](../data-ingestion/taste-lab.md) | data ingestion | open-source | Yes | Yes | Yes | python | watching |
 | [Tavily](../data-ingestion/tavily.md) | data ingestion | freemium | Yes | No | No | python | recommended |
 | [Trafilatura](../data-ingestion/trafilatura.md) | data ingestion | open-source | Yes | Yes | Yes | python | recommended |
+| [TRAWL](../data-ingestion/trawl.md) | data ingestion | open-source | Yes | Yes | Yes | typescript | solid-choice |
 | [Valyu](../data-ingestion/valyu.md) | data ingestion | usage-based | Yes | No | No | python, typescript, go, rust | solid-choice |
+| [Webxtract](../data-ingestion/webxtract.md) | data ingestion | open-source | Yes | Yes | Yes | typescript | watching |
 | [Xquik](../data-ingestion/xquik.md) | data ingestion | usage-based | No | No | No | typescript | use-with-caution |
 | [Zyte](../data-ingestion/zyte.md) | data ingestion | usage-based | Yes | No | No | python, polyglot | recommended |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->

@@ -26,12 +26,16 @@ Choosing *which* vector database, LLM provider, or observability tool to use is 
 
 ### Recently Added
 
+- [Agent Execution Isolation: In-Process Tools vs Per-Task Container vs Disposable VM or External KVM Machine](./agent-execution-isolation.md)
+- [Agent Memory Deletion: Append-Only Log vs Dependency-Scoped Store vs Source Rebuild](./agent-memory-deletion-policy.md)
+- [Agent State Handoff: Raw Transcript Replay vs Compact Summary vs Compiled Task State](./agent-state-handoff.md)
+- [Where to Enforce Agent Tool Permissions: Prompt Rules vs Runtime Control vs Time-Bounded Leases](./agent-tool-authorization.md)
+- [Computer-Use Agents: API and CLI Tools vs GUI Control vs External KVM vs Full-Duplex Policy](./computer-use-control-interface.md)
+- [Multi-Agent Coordination: Supervisor Tree vs Conflict-Graph Debate vs Shared Claim Tree](./multi-agent-coordination-topology.md)
 - [Managing a Growing Context Window: Truncation, Summarization, or Retrieval Offload](./choose-context-window-management-strategy.md)
 - [Layering LLM Guardrails: Prompt Hardening, Validation Frameworks, Classifier Screens, and Human Gates](./choose-guardrails-strategy.md)
 - [Getting Structured Output from LLMs: Prompt-and-Parse, Provider-Native, or Constrained Decoding](./choose-structured-output-strategy.md)
 - [Single Agent vs Multi-Agent: When Splitting the Work Actually Helps](./single-agent-vs-multi-agent.md)
-- [Choosing an Agent Memory Architecture: Session, Long-Term, and Semantic](./choose-memory-solution.md)
-- [RAG vs Fine-Tuning: Knowledge Injection vs Behavior Adaptation](./rag-vs-fine-tuning.md)
 
 ### Most Popular
 
@@ -39,9 +43,15 @@ _No star-tracked entries yet._
 
 ### Browse All
 
+- [Agent Execution Isolation: In-Process Tools vs Per-Task Container vs Disposable VM or External KVM Machine](./agent-execution-isolation.md) — 
+- [Agent Memory Deletion: Append-Only Log vs Dependency-Scoped Store vs Source Rebuild](./agent-memory-deletion-policy.md) — 
+- [Agent State Handoff: Raw Transcript Replay vs Compact Summary vs Compiled Task State](./agent-state-handoff.md) — 
+- [Where to Enforce Agent Tool Permissions: Prompt Rules vs Runtime Control vs Time-Bounded Leases](./agent-tool-authorization.md) — 
 - [Managing a Growing Context Window: Truncation, Summarization, or Retrieval Offload](./choose-context-window-management-strategy.md) — 
 - [Layering LLM Guardrails: Prompt Hardening, Validation Frameworks, Classifier Screens, and Human Gates](./choose-guardrails-strategy.md) — 
 - [Choosing an Agent Memory Architecture: Session, Long-Term, and Semantic](./choose-memory-solution.md) — 
 - [Getting Structured Output from LLMs: Prompt-and-Parse, Provider-Native, or Constrained Decoding](./choose-structured-output-strategy.md) — 
+- [Computer-Use Agents: API and CLI Tools vs GUI Control vs External KVM vs Full-Duplex Policy](./computer-use-control-interface.md) — 
+- [Multi-Agent Coordination: Supervisor Tree vs Conflict-Graph Debate vs Shared Claim Tree](./multi-agent-coordination-topology.md) — 
 - [RAG vs Fine-Tuning: Knowledge Injection vs Behavior Adaptation](./rag-vs-fine-tuning.md) — 
 - [Single Agent vs Multi-Agent: When Splitting the Work Actually Helps](./single-agent-vs-multi-agent.md) — 

@@ -87,6 +87,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Cloudflare Workers AI](../serving-and-deployment/cloudflare-workers-ai.md) | serving and deployment | production-serving | usage-based | Yes | No | No | typescript | solid-choice |
 | [Cohere](../model-layer/cohere.md) | model layer | production-serving | usage-based | Yes | Yes | No | python, polyglot | solid-choice |
 | [Coval](../evaluation-and-observability/coval.md) | evaluation and observability | evaluation, monitoring | usage-based | No | No | No | polyglot | solid-choice |
+| [Dash0 AI Observability](../evaluation-and-observability/dash0-ai-observability.md) | evaluation and observability | tracing, monitoring, evaluation | usage-based | No | No | No | polyglot | solid-choice |
 | [Datadog LLM Observability](../evaluation-and-observability/datadog-llm-observability.md) | evaluation and observability | tracing, monitoring, evaluation | usage-based | No | No | No | polyglot | solid-choice |
 | [DeepInfra](../model-layer/deepinfra.md) | model layer | production-serving | usage-based | No | No | No | polyglot | solid-choice |
 | [DeepSeek API](../model-layer/deepseek-api.md) | model layer | production-serving, prototyping | usage-based | No | No | No | python, polyglot | solid-choice |
@@ -104,11 +105,13 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Groq](../model-layer/groq.md) | model layer | production-serving | usage-based | Yes | No | No | python, polyglot | recommended |
 | [Hugging Face Inference Endpoints](../serving-and-deployment/hf-inference-endpoints.md) | serving and deployment | deployment, production-serving | usage-based | Yes | No | No | python, typescript | recommended |
 | [Hyperbrowser](../data-ingestion/hyperbrowser.md) | data ingestion | web-scraping | usage-based | Yes | No | No | python, typescript | solid-choice |
+| [Inference Cooperative](../serving-and-deployment/inference-cooperative.md) | serving and deployment | production-serving | usage-based | No | No | No | polyglot | solid-choice |
 | [Inferless](../serving-and-deployment/inferless.md) | serving and deployment | production-serving, deployment | usage-based | Yes | No | No | python | solid-choice |
 | [Koyeb](../serving-and-deployment/koyeb.md) | serving and deployment | production-serving, deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Kunavo](../serving-and-deployment/kunavo.md) | serving and deployment | production-serving, prototyping | usage-based | No | No | No | polyglot | watching |
 | [Lambda](../serving-and-deployment/lambda-gpu-cloud.md) | serving and deployment | production-serving, deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Linkup](../data-ingestion/linkup.md) | data ingestion | web-scraping | usage-based | Yes | Yes | No | polyglot | solid-choice |
+| [Lumo API](../serving-and-deployment/lumo-api.md) | serving and deployment | production-serving, prototyping | usage-based | No | No | No | polyglot | solid-choice |
 | [Microsoft Copilot Studio](../orchestration/microsoft-copilot-studio.md) | orchestration | orchestration, deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Mistral AI](../model-layer/mistral-ai.md) | model layer | production-serving, prototyping | usage-based | No | No | No | python, typescript, polyglot | solid-choice |
 | [Mixedbread](../data-ingestion/mixedbread.md) | data ingestion | vector-search, memory-management | usage-based | Yes | No | No | python, typescript | solid-choice |
@@ -122,6 +125,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [OpenAI Agents API](../orchestration/openai-agents-api.md) | orchestration | orchestration, deployment | usage-based | No | No | No | python, typescript | watching |
 | [OpenAI API](../model-layer/openai-api.md) | model layer | production-serving, prototyping, structured-output | usage-based | No | No | No | python, typescript, polyglot | recommended |
 | [OpenAI Codex CLI](../dx-and-tooling/openai-codex-cli.md) | dx and tooling | prototyping | usage-based | No | No | Yes | rust | recommended |
+| [OpenPond](../model-layer/openpond.md) | model layer | fine-tuning, evaluation, deployment | usage-based | Yes | Yes | Yes | typescript | solid-choice |
 | [OpenRouter](../model-layer/openrouter.md) | model layer | production-serving, prototyping | usage-based | Yes | No | No | typescript, python, polyglot | recommended |
 | [OVHcloud AI Endpoints](../serving-and-deployment/ovhcloud-ai-endpoints.md) | serving and deployment | production-serving, deployment | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Oxylabs](../data-ingestion/oxylabs.md) | data ingestion | web-scraping | usage-based | No | No | No | polyglot | solid-choice |
@@ -130,6 +134,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Porter](../serving-and-deployment/porter.md) | serving and deployment | production-serving, deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Prime Intellect](../model-layer/prime-intellect.md) | model layer | fine-tuning, deployment, evaluation | usage-based | No | No | No | python | solid-choice |
 | [Railway](../serving-and-deployment/railway.md) | serving and deployment | deployment, production-serving | usage-based | Yes | No | No | polyglot | recommended |
+| [raven-1](../evaluation-and-observability/raven-1.md) | evaluation and observability | evaluation | usage-based | Yes | No | No | polyglot | watching |
 | [Reducto](../data-ingestion/reducto.md) | data ingestion | structured-output | usage-based | Yes | No | No | python | solid-choice |
 | [Replicate](../serving-and-deployment/replicate.md) | serving and deployment | deployment, production-serving | usage-based | No | No | No | python, typescript | solid-choice |
 | [Requesty](../serving-and-deployment/requesty.md) | serving and deployment | production-serving, deployment, orchestration | usage-based | Yes | No | No | polyglot | solid-choice |
@@ -144,6 +149,7 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [Serper](../data-ingestion/serper.md) | data ingestion | web-scraping | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Spider](../data-ingestion/spider.md) | data ingestion | web-scraping | usage-based | Yes | No | No | polyglot | solid-choice |
 | [Steel](../data-ingestion/steel.md) | data ingestion | web-scraping | usage-based | Yes | Yes | Yes | typescript, python | solid-choice |
+| [Tencent Cloud AI Gateway](../serving-and-deployment/tencent-cloud-ai-gateway.md) | serving and deployment | production-serving, deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Tinker](../model-layer/tinker.md) | model layer | fine-tuning | usage-based | Yes | No | No | python | solid-choice |
 | [Together AI](../model-layer/together-ai.md) | model layer | production-serving, fine-tuning | usage-based | Yes | No | No | python, polyglot | recommended |
 | [Valyu](../data-ingestion/valyu.md) | data ingestion | web-scraping | usage-based | Yes | No | No | python, typescript, go, rust | solid-choice |
@@ -155,4 +161,5 @@ This page is a maintained routing surface; the tool table below is auto-refreshe
 | [XiuAI](../serving-and-deployment/xiurouter.md) | serving and deployment | production-serving, prototyping | usage-based | No | No | No | polyglot | watching |
 | [Xquik](../data-ingestion/xquik.md) | data ingestion | web-scraping | usage-based | No | No | No | typescript | use-with-caution |
 | [Zep](../orchestration/zep.md) | orchestration | memory-management | usage-based | Yes | Yes | Yes | python, typescript | recommended |
+| [Zettabyte zSUITE](../serving-and-deployment/zettabyte.md) | serving and deployment | fine-tuning, deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Zyte](../data-ingestion/zyte.md) | data ingestion | web-scraping | usage-based | Yes | No | No | python, polyglot | recommended |

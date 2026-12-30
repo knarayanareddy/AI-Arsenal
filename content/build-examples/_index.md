@@ -6,13 +6,13 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [agent systems](./agent-systems/) | 3 entries | 2026-12-27 |
-| [data pipelines](./data-pipelines/) | 1 entries | 2026-12-27 |
-| [evaluation pipelines](./evaluation-pipelines/) | 1 entries | 2026-12-27 |
-| [fine tuning workflows](./fine-tuning-workflows/) | 1 entries | 2026-12-27 |
-| [multimodal](./multimodal/) | 1 entries | 2026-12-27 |
-| [production deployment](./production-deployment/) | 1 entries | 2026-12-27 |
-| [rag systems](./rag-systems/) | 3 entries | 2026-12-27 |
+| [agent systems](./agent-systems/) | 3 entries | 2026-12-29 |
+| [data pipelines](./data-pipelines/) | 1 entries | 2026-12-29 |
+| [evaluation pipelines](./evaluation-pipelines/) | 1 entries | 2026-12-29 |
+| [fine tuning workflows](./fine-tuning-workflows/) | 1 entries | 2026-12-29 |
+| [multimodal](./multimodal/) | 1 entries | 2026-12-29 |
+| [production deployment](./production-deployment/) | 1 entries | 2026-12-29 |
+| [rag systems](./rag-systems/) | 3 entries | 2026-12-29 |
 
 ## Recently Added
 

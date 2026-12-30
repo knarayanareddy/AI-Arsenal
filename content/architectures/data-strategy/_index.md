@@ -26,6 +26,10 @@ _No entries yet. This category folder was created during the Architectures verti
 
 ### Recently Added
 
+- [Agent Skill Storage: Prompt Libraries vs Scoped Procedural Memory vs Weight Distillation](./agent-skill-storage.md)
+- [Agent Memory Indexing: Raw Event Search vs Compiled Wiki vs Dual-Index Graph Triplets vs Executable Procedures](./graph-memory-indexing.md)
+- [Conversational Memory Retrieval: Full Hybrid Ranking vs Budgeted Rerank Pool vs Procedural Store](./memory-retrieval-token-budget.md)
+- [Search Evidence Aggregation: First-Hit Acceptance vs Cross-Result Frequency vs Refusal Calibration](./search-evidence-aggregation.md)
 - [Choosing an Embedding Model: Managed API, Open-Weight Self-Hosted, or Domain-Adapted](./choose-embedding-model.md)
 - [Choosing a Reranking Strategy: Dense-Only, Cross-Encoder, or LLM Reranker](./choose-reranking-strategy.md)
 - [Dense vs Sparse vs Hybrid Retrieval: How Should You Actually Find the Right Chunks?](./choose-retrieval-strategy.md)
@@ -38,8 +42,12 @@ _No star-tracked entries yet._
 
 ### Browse All
 
+- [Agent Skill Storage: Prompt Libraries vs Scoped Procedural Memory vs Weight Distillation](./agent-skill-storage.md) — 
 - [Choosing a Chunking Strategy: Fixed, Structure-Aware, Parent-Child, or Semantic](./choose-chunking-strategy.md) — 
 - [Choosing an Embedding Model: Managed API, Open-Weight Self-Hosted, or Domain-Adapted](./choose-embedding-model.md) — 
 - [Choosing a Reranking Strategy: Dense-Only, Cross-Encoder, or LLM Reranker](./choose-reranking-strategy.md) — 
 - [Dense vs Sparse vs Hybrid Retrieval: How Should You Actually Find the Right Chunks?](./choose-retrieval-strategy.md) — 
 - [Choosing Vector Storage: Postgres-Native, Embedded, Self-Hosted, or Managed](./choose-vector-db.md) — 
+- [Agent Memory Indexing: Raw Event Search vs Compiled Wiki vs Dual-Index Graph Triplets vs Executable Procedures](./graph-memory-indexing.md) — 
+- [Conversational Memory Retrieval: Full Hybrid Ranking vs Budgeted Rerank Pool vs Procedural Store](./memory-retrieval-token-budget.md) — 
+- [Search Evidence Aggregation: First-Hit Acceptance vs Cross-Result Frequency vs Refusal Calibration](./search-evidence-aggregation.md) — 

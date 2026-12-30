@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -114,7 +115,10 @@ test('MCP server: initialize, tools/list, and tool calls over stdio', async (t) 
 
   const arch = await request('tools/call', { name: 'list_architectures', arguments: {} });
   const archPayload = JSON.parse(arch.result.content[0].text);
-  assert.equal(archPayload.count, 29);
+  const expectedArchitectures = JSON.parse(
+    fs.readFileSync(path.join(repoRoot, 'data', 'stats.json'), 'utf8')
+  ).entries.architectures;
+  assert.equal(archPayload.count, expectedArchitectures);
 
   const cmp = await request('tools/call', {
     name: 'compare_entries',

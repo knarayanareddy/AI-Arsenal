@@ -27,16 +27,16 @@ Before picking a tool in this phase, consider:
 
 ### Recently Added
 
-- [Activepieces](./activepieces.md)
-- [Agency Swarm](./agency-swarm.md)
-- [Microsoft Foundry Agent Service](./azure-ai-foundry-agent-service.md)
-- [Beam AI](./beam-ai.md)
-- [Camunda](./camunda.md)
-- [Cloudflare Workflows](./cloudflare-workflows.md)
-- [Coze](./coze.md)
-- [DBOS](./dbos.md)
-- [Gumloop](./gumloop.md)
-- [Honcho](./honcho.md)
+- [Chord](./chord.md)
+- [Dockazor](./dockazor.md)
+- [Lamatic](./lamatic.md)
+- [Multica](./multica.md)
+- [Muxlio](./muxlio.md)
+- [NeptuneMemory](./neptunememory.md)
+- [OpenNöe](./opennoe.md)
+- [OpenWork](./openwork.md)
+- [Partite Mesh](./partite-mesh.md)
+- [Taskade](./taskade.md)
 
 ### Most Popular
 
@@ -67,6 +67,7 @@ _No star-tracked entries yet._
 - [Beam AI](./beam-ai.md) — Agentic automation platform with graph-based agent flows, evaluations, self-healing outputs and 1,500+ integrations
 - [BeeAI Framework](./beeai-framework.md) — Agent framework with matching Python and TypeScript SDKs, event-stream telemetry and schema-validated tools
 - [Camunda](./camunda.md) — Process orchestration platform that coordinates AI agents, people and systems across end-to-end business workflows
+- [Chord](./chord.md) — Desktop workspace where small teams co-write plans, run coding agents in parallel git-worktree lanes, and review diffs beside the spec
 - [Cloudflare Workflows](./cloudflare-workflows.md) — Durable multi-step execution engine on Cloudflare Workers with retries, sleeps, approvals and persisted state
 - [Cloudskill](./cloudskill.md) — Hosted catalogue that versions, reviews, distributes and audits AI agent skills across a team
 - [commonly](./commonly.md) — An open-source, self-hostable team pod environment for hosting and collaborating with autonomous AI agents like Claude Code, OpenClaw, and custom LLM runtimes
@@ -75,6 +76,7 @@ _No star-tracked entries yet._
 - [Dagster](./dagster.md) — Asset-oriented Python orchestrator where data assets are typed functions with parameter-derived lineage
 - [DB-GPT](./db-gpt.md) — Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving
 - [DBOS](./dbos.md) — Postgres-native durable execution library for agents and workflows, with DBOS Conductor for production operations
+- [Dockazor](./dockazor.md) — macOS app that runs coding-agent CLIs in parallel, each in its own git worktree, with review, conflict checks and merge controls
 - [DocsGPT](./docsgpt.md) — Self-hostable RAG platform with ingestion workers, an agent builder and a ready-made chat UI
 - [Dust](./dust.md) — Hosted team platform for agents over company data, with connectors, permission-aware retrieval and credit pricing
 - [E2B](./e2b.md) — Firecracker-microVM sandboxes for running model-generated code, plus code-interpreter and desktop-control SDKs for agents
@@ -89,6 +91,7 @@ _No star-tracked entries yet._
 - [Honcho](./honcho.md) — Open-source memory layer that models users, agents and sessions through background reasoning and a context API
 - [Inngest](./inngest.md) — Event-driven durable workflow platform and SDKs for background jobs, AI agents and scheduled tasks
 - [Koog](./koog.md) — JetBrains Koog is a Kotlin Multiplatform framework designed for building predictable, fault-tolerant, and cross-platform AI agents across backend servers, mobi…
+- [Lamatic](./lamatic.md) — Low-code studio and middleware for building, testing and deploying AI agent flows, with a hosted MCP server for coding assistants
 - [LangChain](./langchain-tool.md) — Framework for building context-aware, reasoning applications with unified provider abstractions and composable graph execution
 - [Langflow](./langflow.md) — Python visual builder for agent and RAG workflows that also serves them as REST endpoints and MCP servers
 - [LangGraph](./langgraph-tool.md) — A low-level orchestration framework for building resilient, stateful multi-agent workflows using cyclic computational graphs with native persistence and human-…
@@ -106,7 +109,10 @@ _No star-tracked entries yet._
 - [Metaflow](./metaflow-tool.md) — Human-centric framework for building, managing, and executing production data science and ML pipelines with native multi-cloud compute offloading
 - [Microsoft Copilot Studio](./microsoft-copilot-studio.md) — Low-code Microsoft platform for building custom agents and workflows with generative orchestration and multi-agent handoffs
 - [Mirascope](./mirascope.md) — Decorator-based LLM interface with typed provider/model strings, Pydantic structured output and resumable tool loops
+- [Multica](./multica.md) — Source-available workspace where a shared issue board, Docs, MCP and a daemon run the coding-agent CLIs your team already uses
+- [Muxlio](./muxlio.md) — Apache-2.0 durable workflow coordinator that compiles assistant-authored plans and runs coding agents alongside shell checks
 - [n8n](./n8n.md) — Fair-code workflow automation canvas with AI nodes, custom code steps and 1500+ integrations
+- [NeptuneMemory](./neptunememory.md) — Apache-2.0 MCP memory server from AWS that stores episodic, decision and procedural memory in an Amazon Neptune Analytics graph
 - [Neuron AI](./neuron-ai.md) — An agentic framework for the PHP ecosystem to build production-ready AI applications connecting LLMs, vector stores, memory, and tools
 - [Nod](./nod.md) — Open-source personal AI agent desktop application built with Electron and TypeScript that executes multi-step web and system tasks using LLM vision and local c…
 - [Omnigent](./omnigent-tool.md) — An open-source multi-agent orchestration framework and meta-harness designed to unify coding agents like Claude Code, Codex, and Cursor under a single governan…
@@ -114,9 +120,12 @@ _No star-tracked entries yet._
 - [OpenAgents](./openagents.md) — TypeScript runtime for peer-to-peer agent networks with capability discovery and task routing
 - [OpenAI Agents API](./openai-agents-api.md) — OpenAI-managed agent runtime that runs a hosted Codex harness with durable sessions, tools, MCP and selectable execution environments
 - [openai-agents-python](./openai-agents-python.md) — A lightweight, powerful framework for multi-agent workflows developed by OpenAI, focusing on explicit handoffs, structured function execution, and seamless int…
+- [OpenNöe](./opennoe.md) — Hosted MCP project-memory layer with versioned decisions, results, tasks, facts and handoffs for people and AI agents
+- [OpenWork](./openwork.md) — OpenCode-based desktop workspace where agents edit local files, share team skills and MCP tools, and connect to self-hosted gateways
 - [OrchestraML](./orchestraml.md) — Automate end-to-end ML workflows from data prep to deployment using AI agents
 - [Orkas](./orkas.md) — MIT-licensed desktop app where a Commander coordinates 16 built-in specialists plus Claude Code and Codex around projects, to-dos and scheduled automations
 - [PageIndex](./pageindex-tool.md) — A document indexing framework that replaces vector embedding similarity searches with hierarchical, tree-structured reasoning indices for LLM-driven document r…
+- [Partite Mesh](./partite-mesh.md) — Open-source Go engine and managed platform that run multi-agent graphs behind an API with memory, MCP tools, versioning and traces
 - [Pipedream Connect](./pipedream-connect.md) — Embedded integration layer that manages user OAuth and lets AI products call thousands of app APIs
 - [PraisonAI](./praisonai-tool.md) — Open-source, privacy-first Python AI agent framework designed for local, air-gapped, and multi-agent enterprise deployments
 - [Prefect](./prefect.md) — Python workflow framework where @flow and @task decorators add scheduling, caching and retries to plain scripts
@@ -136,6 +145,7 @@ _No star-tracked entries yet._
 - [Sim](./sim.md) — Open-source workflow-to-agent platform with 280+ integrations, durable execution, knowledge graph and cloud or self-hosted surfaces
 - [Stack AI](./stack-ai.md) — Enterprise agent factory for building, deploying and governing AI workflows across cloud, VPC or on-premise
 - [Strands Agents SDK](./strands-agents.md) — Model-driven agent SDK in Python and TypeScript that runs in your process with lifecycle limits, hooks, memory and tracing built in
+- [Taskade](./taskade.md) — AI app builder and automation workspace whose hosted MCP server lets assistants create apps, agents and branching workflows
 - [Temporal](./temporal.md) — Durable execution server that replays workflow history so long-running processes survive crashes
 - [Tray.ai](./tray-ai.md) — AI orchestration platform for apps, agents and integrations with MCP gateway, governance and usage-credit pricing
 - [Trigger.dev](./trigger-dev.md) — Durable background task runtime for long-running AI agents and workflows with queues, retries and tracing

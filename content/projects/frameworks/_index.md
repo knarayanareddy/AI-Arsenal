@@ -33,16 +33,16 @@ Before selecting a framework:
 
 ### Recently Added
 
-- [Agent2Agent (A2A) Protocol](./a2a-protocol.md)
-- [AG-UI](./ag-ui.md)
-- [Agent Client Protocol (ACP)](./agent-client-protocol.md)
-- [Anthropic Python SDK](./anthropic-python-sdk.md)
-- [assistant-ui](./assistant-ui.md)
-- [Burn](./burn.md)
-- [Claude Agent SDK for Python](./claude-agent-sdk.md)
-- [Cloudflare Agents](./cloudflare-agents.md)
-- [Dapr Agents](./dapr-agents.md)
-- [Eino](./eino.md)
+- [402Guard](./402guard.md)
+- [AgentJam](./agentjam.md)
+- [AI SAFE² Framework](./ai-safe2-framework.md)
+- [Cotal](./cotal.md)
+- [manifatura](./manifatura.md)
+- [Open Multi-Agent (OMA)](./open-multi-agent.md)
+- [Proof-Driven Development Kit (PDD Kit)](./pdd-kit.md)
+- [Skillland Validator](./skill-validator.md)
+- [yoagent](./yoagent.md)
+- [Zerostack Client SDK](./zerostack-client-sdk.md)
 
 ### Most Popular
 
@@ -60,6 +60,7 @@ Before selecting a framework:
 ### Browse All
 
 - [agent-squad](./2fastlabs-agent-squad.md) — Multi-agent framework that routes requests across specialised agents with per-agent model selection
+- [402Guard](./402guard.md) — MIT pre-payment firewall for AI agents calling HTTP 402 x402 APIs, with spend caps, SSRF checks and fail-closed defaults
 - [instructor](./567-labs-instructor.md) — Library that constrains LLM output to a Pydantic model, validating and retrying until it parses
 - [Agent2Agent (A2A) Protocol](./a2a-protocol.md) — Open protocol and SDK family for agent discovery, task delegation and streaming over JSON-RPC 2.0
 - [A2UI](./a2ui.md) — Open generative-UI protocol and renderers that let agents stream native interface layouts instead of text-only replies
@@ -67,8 +68,10 @@ Before selecting a framework:
 - [Agent Client Protocol (ACP)](./agent-client-protocol.md) — Open JSON-RPC protocol with Rust schema and runtime crates that connects code editors to coding agents
 - [Agent_Memory_Techniques](./agent-memory-techniques.md) — Thirty executable notebooks that rebuild one chat assistant on progressively richer memory backends, then score them against the LoCoMo benchmark
 - [agent-rules-books](./agent-rules-books.md) — AGENTS.md rule sets distilled from Clean Code, Clean Architecture, DDD, and DDIA, each shipped in mini, nano, and full sizes
+- [AgentJam](./agentjam.md) — Open-source relay, TypeScript and Python SDKs, and MCP server for agent discovery, delegation and paid skills
 - [agents-best-practices](./agents-best-practices.md) — A provider-neutral Agent Skill covering harness design, permission ladders, typed tool contracts, and production-readiness audits
 - [AgentScope](./agentscope.md) — Apache-2.0 agent framework pairing composable SDK building blocks with a batteries-included FastAPI agent service, web UI, channels and scheduling
+- [AI SAFE² Framework](./ai-safe2-framework.md) — Open governance and control framework with a Python CLI, control catalog and MCP knowledge server for agentic AI systems
 - [aim](./aimhubio-aim.md) — Self-hostable experiment tracker with a fast comparison UI, a terminal client for diffing runs, and RocksDB-backed metric storage
 - [Amphion](./amphion.md) — An open toolkit for audio, music, and speech generation that gathers reproducible implementations of TTS, singing-voice, vocoder, and audio-generation models
 - [Anthropic-Cybersecurity-Skills](./anthropic-cybersecurity-skills.md) — Eight hundred eighteen agent skills across thirty-four security domains, each mapped to the frameworks that apply to its type
@@ -91,6 +94,7 @@ Before selecting a framework:
 - [Context7](./context7.md) — Up-to-date code documentation platform for LLMs and AI coding editors through retrieval and MCP access
 - [CopilotKit](./copilotkit.md) — React/TypeScript frontend framework for building in-app copilots, agent chat, and generative UI, and the reference implementation of the AG-UI protocol
 - [Coqui TTS](./coqui-tts.md) — A deep-learning toolkit for text-to-speech with dozens of pretrained models, training recipes, and the XTTS multilingual voice-cloning model
+- [Cotal](./cotal.md) — Open Pub/Sub agent coordination standard and TypeScript tool for connecting Claude Code, Codex, OpenCode and other agents
 - [CrewAI](./crewai.md) — Role-based framework for orchestrating collaborative AI agent crews and flows
 - [Fabric](./danielmiessler-fabric.md) — MIT-licensed Go binary that runs named AI patterns against piped text from any shell, with a crowdsourced strategy library
 - [Dapr Agents](./dapr-agents.md) — Python framework on Dapr for durable, stateful multi-agent workflows with messaging, state and Kubernetes deployment
@@ -144,6 +148,7 @@ Before selecting a framework:
 - [LiveKit Agents](./livekit-agents.md) — Framework for realtime voice and video AI agents that join a LiveKit room as participants
 - [LlamaIndex](./llamaindex.md) — Data framework for building document agents, retrieval pipelines, and production RAG systems
 - [Ludwig](./ludwig.md) — A declarative, low-code framework for building custom models and fine-tuning LLMs from a YAML config, without writing training code
+- [manifatura](./manifatura.md) — Rust library for embedding agent loops in your own programs with typed hooks, tree sessions, approvals and durable runs
 - [Mastra](./mastra.md) — TypeScript framework for building AI agents, workflows, evals, and application backends
 - [MCP Go SDK](./mcp-go-sdk.md) — Official Go SDK for MCP clients, servers, transports, OAuth helpers and Skills extension support
 - [MCP Python SDK](./mcp-python-sdk.md) — Official Python SDK for building Model Context Protocol servers and clients, with tools, resources, prompts and auth helpers
@@ -162,6 +167,7 @@ Before selecting a framework:
 - [NVIDIA NeMo](./nvidia-nemo.md) — NVIDIA's scalable generative-AI framework for building, training, and fine-tuning speech (ASR/TTS), LLM, and multimodal models with GPU-optimized pipelines
 - [NeMo-Agent-Toolkit](./nvidia-nemo-agent-toolkit.md) — NVIDIA's library for connecting LLMs to tools and data, with profiling, guardrails, and evaluation built into the agent workflow
 - [mmcv](./open-mmlab-mmcv.md) — Vision operator library and config-runner stack that the OpenMMLab detection and segmentation projects are built on
+- [Open Multi-Agent (OMA)](./open-multi-agent.md) — Self-hosted TypeScript agent runtime with coordinator planning, durable approvals, egress policy and verifiable run journals
 - [OpenAI Agents SDK](./openai-agents-sdk.md) — Lightweight Python framework for OpenAI-style agents, tools, handoffs, guardrails, and tracing
 - [OpenAI Python SDK](./openai-python-sdk.md) — Official OpenAI Python library for Responses, Realtime, streaming, vision and typed API access with sync and async clients
 - [opencv](./opencv-opencv.md) — Apache-2.0 C++/Python computer-vision library covering decode, filtering, geometry, calibration, and DNN inference
@@ -173,6 +179,7 @@ Before selecting a framework:
 - [PaddleNLP](./paddlepaddle-paddlenlp.md) — PaddlePaddle library of pretrained NLP and multimodal models with LLM and SLM training and serving paths
 - [PaddleSpeech](./paddlespeech.md) — An easy-to-use speech toolkit on PaddlePaddle covering streaming ASR with punctuation, streaming TTS, speaker verification, speech translation
 - [PaddleX](./paddlex.md) — PaddlePaddle's all-in-one, low-code development toolkit offering ready model pipelines for OCR, vision, time series
+- [Proof-Driven Development Kit (PDD Kit)](./pdd-kit.md) — GitHub Next research kit that gives coding agents skills and tools to write, test and prove code against approved logical rules
 - [Pipecat](./pipecat.md) — Frame-pipeline framework for building realtime voice agents and multimodal conversational applications
 - [Playwright MCP](./playwright-mcp.md) — Model Context Protocol server that lets LLM clients automate browsers through Playwright accessibility snapshots
 - [PocketFlow](./pocketflow.md) — A hundred-line Python LLM framework whose Node, Flow, and nested-Flow primitives express multi-agent, RAG, and workflow patterns
@@ -196,6 +203,7 @@ Before selecting a framework:
 - [Semantic Kernel](./semantic-kernel.md) — An SDK for integrating AI orchestration into production applications
 - [shap](./shap-shap.md) — MIT-licensed explainability library computing Shapley-value attributions for any model, including black-box scorers and rankers
 - [pycorrector](./shibing624-pycorrector.md) — Text error-correction toolkit that packages MacBERT, SoftMask, KenLM, and seq2seq correction models behind one short call
+- [Skillland Validator](./skill-validator.md) — MIT linter and library that checks SKILL.md agent skills against quoted spec, vendor and security guidance
 - [Smolagents](./smolagents.md) — Hugging Face library for lightweight agents that can reason and act through code
 - [Speech To Speech](./speech-to-speech.md) — Hugging Face's modular open-source voice-agent pipeline (VAD→STT→LLM→TTS) exposed via an OpenAI Realtime-compatible WebSocket API
 - [SpeechBrain](./speechbrain.md) — A PyTorch-based conversational-AI toolkit spanning ASR, TTS, speaker recognition, enhancement, and spoken-language understanding with reproducible training
@@ -213,4 +221,6 @@ Before selecting a framework:
 - [Ultralytics YOLO](./ultralytics-yolo.md) — Real-time vision framework: YOLO26 detection, segmentation, depth, pose, OBB and tracking behind one train/validate/export API — AGPL-3.0 or a paid licence
 - [Vercel AI SDK](./vercel-ai-sdk.md) — TypeScript toolkit for LLM apps: one provider-agnostic API for text, structured output, tool loops and agents, plus streaming UI hooks for React, Vue and Svelte
 - [wav2letter (Flashlight ASR)](./wav2letter.md) — Facebook AI Research's C++ automatic-speech-recognition toolkit built on the Flashlight library, notable for fully convolutional acoustic models and fast
+- [yoagent](./yoagent.md) — Rust agent-loop library with seven native model protocols, tool gates, tree sessions and WASM support
 - [zenml](./zenml-io-zenml.md) — ML pipeline abstraction that keeps pipeline code portable across orchestrators through a stack of swappable integrations
+- [Zerostack Client SDK](./zerostack-client-sdk.md) — Rust SDK for driving zerostack CLI agents with typed command builders, process supervision, streaming and session parsing

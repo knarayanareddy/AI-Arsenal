@@ -10,6 +10,7 @@
 
 ## Recently Added
 
+- [3DGameAgentBench](./3dgameagentbench.md)
 - [Aider Polyglot Coding Benchmark](./aider-polyglot.md)
 - [APPS](./apps.md)
 - [AutoCodeBench](./autocodebench.md)
@@ -19,7 +20,6 @@
 - [CRUXEval (Code Reasoning, Understanding, and eXecution)](./crux-eval.md)
 - [DS-1000](./ds-1000.md)
 - [FullStack Bench](./fullstackbench.md)
-- [HumanEval](./humaneval.md)
 
 ## Most Popular
 
@@ -27,6 +27,7 @@ _No star-tracked entries yet._
 
 ## Browse All
 
+- [3DGameAgentBench](./3dgameagentbench.md) — 
 - [Aider Polyglot Coding Benchmark](./aider-polyglot.md) — 
 - [APPS](./apps.md) — 
 - [AutoCodeBench](./autocodebench.md) — 

@@ -28,6 +28,7 @@ A comparison of two individual tools that plug into the same slot in a stack (e.
 
 ### Recently Added
 
+- [Sandboxed Computer-Use Agent Stack: Isolated Target, Policy Gate, Evidence Store, and Evaluator](./sandboxed-computer-use-stack.md)
 - [Enterprise-Scale AI Stack vs Production RAG Stack: When Governance Overhead Is Justified](./enterprise-scale.md)
 - [Lean MVP Stack vs Production RAG Stack: Speed vs Durability Tradeoff](./lean-mvp.md)
 - [Local-First Stack vs Cloud API Stack: Privacy and Cost Control vs Capability Ceiling](./local-first.md)
@@ -47,3 +48,4 @@ _No star-tracked entries yet._
 - [Multi-Agent System Stack vs Single-Agent Loop: When Role Decomposition Is Worth It](./multi-agent-system.md) — 
 - [Production RAG Stack vs Lean MVP Stack: When Ingestion, Eval, and Observability Earn Their Cost](./production-rag.md) — 
 - [Research Platform Stack vs Product Stack: Reproducibility vs Shipping Speed](./research-platform.md) — 
+- [Sandboxed Computer-Use Agent Stack: Isolated Target, Policy Gate, Evidence Store, and Evaluator](./sandboxed-computer-use-stack.md) — 

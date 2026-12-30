@@ -16,10 +16,10 @@
 - [BabelJudge](./babeljudge.md)
 - [BenchLeaking (Anti-Hack audit)](./benchleaking.md)
 - [ContextualJudgeBench](./contextualjudgebench.md)
+- [COVER-DDI](./cover-ddi.md)
 - [EQ-Bench](./eq-bench.md)
 - [HAL (Holistic Agent Leaderboard)](./hal.md)
 - [IFBench](./ifbench.md)
-- [JudgeBench](./judgebench.md)
 
 ## Most Popular
 
@@ -33,6 +33,7 @@ _No star-tracked entries yet._
 - [BabelJudge](./babeljudge.md) — 
 - [BenchLeaking (Anti-Hack audit)](./benchleaking.md) — 
 - [ContextualJudgeBench](./contextualjudgebench.md) — 
+- [COVER-DDI](./cover-ddi.md) — 
 - [EQ-Bench](./eq-bench.md) — 
 - [HAL (Holistic Agent Leaderboard)](./hal.md) — 
 - [IFBench](./ifbench.md) — 
@@ -44,8 +45,11 @@ _No star-tracked entries yet._
 - [LongJudgeBench](./longjudgebench.md) — 
 - [MCJudgeBench](./mcjudgebench.md) — 
 - [MixEval](./mixeval.md) — 
+- [MOPD-Bench](./mopd-bench.md) — 
 - [MT-Bench](./mt-bench.md) — 
 - [MT-Bench-101](./mt-bench-101.md) — 
+- [PeerEval](./peereval.md) — 
+- [ResearchTree](./researchtree.md) — 
 - [RewardBench](./rewardbench.md) — 
 - [RM-Bench](./rm-bench.md) — 
 - [WildBench](./wildbench.md) — 

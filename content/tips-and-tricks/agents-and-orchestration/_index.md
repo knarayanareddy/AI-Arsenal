@@ -28,16 +28,16 @@ A tip about which reasoning technique to prompt for (chain-of-thought, few-shot 
 
 ### Recently Added
 
+- [Keep Authorization Facts in a Ledger Outside Compacted Context](./keep-authorization-facts-in-a-ledger-outside-compacted-context.md)
+- [Rate Agent Guidance by Observed Effectiveness, Not Similarity Alone](./rate-agent-guidance-by-observed-effectiveness.md)
+- [Run Agent Memory as Executable Procedures Instead of Rereading Prose](./run-agent-memory-as-executable-procedures.md)
+- [Run Memory-Free Attempts Before Injecting One Prior Record](./run-memory-free-attempts-before-injecting-a-prior-record.md)
 - [Add a Dry-Run Mode to Agent Write Tools](./add-a-dry-run-mode-to-agent-write-tools.md)
 - [Cap Parallel Subagent Fan-Out With a Semaphore and Shared Budget](./cap-parallel-subagent-fan-out-with-a-semaphore-and-shared-budget.md)
 - [Drop In-Flight Tool Calls When an Agent Run Is Cancelled](./drop-in-flight-tool-calls-when-an-agent-run-is-cancelled.md)
 - [Enforce Tool Prerequisites in the Runtime, Not the Prompt](./enforce-tool-prerequisites-in-the-runtime-not-the-prompt.md)
 - [Give Every Agent Memory Entry a Source, Trust Level, and Expiry](./give-every-agent-memory-entry-a-source-trust-level-and-expiry.md)
 - [Give Subagents a Self-Contained Task Brief, Not the Full Transcript](./give-subagents-a-self-contained-task-brief.md)
-- [Pair Every Side-Effecting Tool With a Compensating Action](./pair-every-side-effecting-tool-with-a-compensating-action.md)
-- [Require Approval to Match the Exact Tool Action Payload](./require-approval-to-match-the-exact-tool-action-payload.md)
-- [Run Parallel Coding Agents in Separate Git Worktrees](./run-parallel-coding-agents-in-separate-git-worktrees.md)
-- [Scope Agent Threads and Long-Term Memory to One Tenant](./scope-agent-threads-and-long-term-memory-to-one-tenant.md)
 
 ### Most Popular
 
@@ -68,15 +68,19 @@ _No star-tracked entries yet._
 - [Group MCP Tools by Intent, Not API Endpoints](./group-mcp-tools-by-intent-not-endpoint.md) — 
 - [Keep a Kill Switch for Risky Agent Tools](./keep-a-kill-switch-for-agent-actions.md) — 
 - [Keep Agent Skills Small and Focused, Not Exhaustive](./keep-agent-skills-small-and-focused.md) — 
+- [Keep Authorization Facts in a Ledger Outside Compacted Context](./keep-authorization-facts-in-a-ledger-outside-compacted-context.md) — 
 - [Log Every Agent State Transition, Not Just Final Output](./log-agent-state-transitions.md) — 
 - [Make Agent Success Criteria Machine-Checkable, Not Self-Reported](./make-success-criteria-machine-checkable.md) — 
 - [Make Side-Effecting Tools Idempotent So Retries Are Safe](./make-tools-idempotent-so-retries-are-safe.md) — 
 - [Pair Every Side-Effecting Tool With a Compensating Action](./pair-every-side-effecting-tool-with-a-compensating-action.md) — 
 - [Pin MCP Tool Definitions by Hash and Review Changes](./pin-mcp-tool-definitions-by-hash.md) — 
+- [Rate Agent Guidance by Observed Effectiveness, Not Similarity Alone](./rate-agent-guidance-by-observed-effectiveness.md) — 
 - [Read a Progress File to Resume Long-Running Agents](./read-progress-file-to-resume-long-running-agents.md) — 
 - [Require Approval to Match the Exact Tool Action Payload](./require-approval-to-match-the-exact-tool-action-payload.md) — 
 - [Require Human Approval Before Irreversible Agent Actions](./require-human-approval-for-irreversible-actions.md) — 
 - [Return Structured Errors From Tools So the Agent Can Recover](./return-structured-errors-from-tools-so-the-agent-can-recover.md) — 
+- [Run Agent Memory as Executable Procedures Instead of Rereading Prose](./run-agent-memory-as-executable-procedures.md) — 
+- [Run Memory-Free Attempts Before Injecting One Prior Record](./run-memory-free-attempts-before-injecting-a-prior-record.md) — 
 - [Run Parallel Coding Agents in Separate Git Worktrees](./run-parallel-coding-agents-in-separate-git-worktrees.md) — 
 - [Add Resource and Network Limits to Sandboxed Code Execution Calls](./sandbox-code-execution-tools.md) — 
 - [Sandbox Model-Generated Code Execution](./sandbox-model-generated-code-execution.md) — 

@@ -6,28 +6,28 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [by cost](./by-cost/) | 5 entries | 2026-12-27 |
-| [by job](./by-job/) | 14 entries | 2026-12-27 |
-| [by stack](./by-stack/) | 9 entries | 2026-12-27 |
-| [data ingestion](./data-ingestion/) | 65 entries | 2026-12-27 |
-| [dx and tooling](./dx-and-tooling/) | 86 entries | 2026-12-27 |
-| [evaluation and observability](./evaluation-and-observability/) | 61 entries | 2026-12-27 |
-| [model layer](./model-layer/) | 52 entries | 2026-12-27 |
-| [orchestration](./orchestration/) | 104 entries | 2026-12-27 |
-| [serving and deployment](./serving-and-deployment/) | 91 entries | 2026-12-27 |
+| [by cost](./by-cost/) | 5 entries | 2026-12-29 |
+| [by job](./by-job/) | 14 entries | 2026-12-29 |
+| [by stack](./by-stack/) | 9 entries | 2026-12-29 |
+| [data ingestion](./data-ingestion/) | 75 entries | 2026-12-29 |
+| [dx and tooling](./dx-and-tooling/) | 88 entries | 2026-12-29 |
+| [evaluation and observability](./evaluation-and-observability/) | 70 entries | 2026-12-29 |
+| [model layer](./model-layer/) | 60 entries | 2026-12-29 |
+| [orchestration](./orchestration/) | 114 entries | 2026-12-29 |
+| [serving and deployment](./serving-and-deployment/) | 103 entries | 2026-12-29 |
 
 ## Recently Added
 
-- [Activepieces](./orchestration/activepieces.md)
-- [Agency Swarm](./orchestration/agency-swarm.md)
-- [Anthropic API](./model-layer/anthropic-api.md)
-- [Apache APISIX AI Gateway](./serving-and-deployment/apache-apisix-ai-gateway.md)
-- [Augment Code](./dx-and-tooling/augment-code.md)
-- [Microsoft Foundry Agent Service](./orchestration/azure-ai-foundry-agent-service.md)
-- [Beam AI](./orchestration/beam-ai.md)
-- [Beam](./serving-and-deployment/beam-cloud.md)
-- [Bito](./dx-and-tooling/bito.md)
-- [bitsandbytes](./model-layer/bitsandbytes.md)
+- [Agent Leak Scanner](./evaluation-and-observability/agent-leak-scan.md)
+- [Agnes Harness Post-Training Workbench](./model-layer/agnes-harness-posttrain.md)
+- [AI21 Platform](./model-layer/ai21-platform.md)
+- [Applied Compute Data Engine](./model-layer/applied-compute-data-engine.md)
+- [Buncha.ai](./serving-and-deployment/buncha-ai.md)
+- [Chord](./orchestration/chord.md)
+- [Dash0 AI Observability](./evaluation-and-observability/dash0-ai-observability.md)
+- [Dockazor](./orchestration/dockazor.md)
+- [DocNano](./data-ingestion/docnano.md)
+- [DocVortex](./data-ingestion/docvortex.md)
 
 ## Most Popular
 
@@ -44,17 +44,20 @@ _No star-tracked entries yet._
 - [Google ADK (Agent Development Kit)](./orchestration/adk-python.md) — Google's code-first Python SDK for building, evaluating and deploying multi-agent systems
 - [Agency Swarm](./orchestration/agency-swarm.md) — Open-source Python framework for multi-agent orchestration built on the OpenAI Agents SDK and Responses API
 - [Agent Browser Shield](./data-ingestion/agent-browser-shield.md) — Secure AI web browsing by cleaning content and masking PII during agent runs
+- [Agent Leak Scanner](./evaluation-and-observability/agent-leak-scan.md) — Client-side Python CLI and browser workbench that scans Cursor, Claude Code, Codex and Windsurf transcripts for leaked secrets
 - [Agent Reach](./data-ingestion/agent-reach.md) — Open-source CLI that gives an agent read and search access to Twitter, Reddit, YouTube, Bilibili, Xiaohongshu and GitHub without paid APIs or per-site
 - [agentgateway](./serving-and-deployment/agentgateway.md) — Rust proxy that routes LLM, MCP and A2A traffic through one self-hosted or Kubernetes gateway
 - [Agentic Security](./evaluation-and-observability/agentic-security.md) — Open-source scanner and fuzzer that probes LLM endpoints with multimodal, multi-step jailbreak and reinforcement-learning attack suites
 - [agenticSeek](./orchestration/agenticseek-tool.md) — Fully local autonomous AI agent alternative to proprietary platforms, combining local LLMs, headless web browsing, and code execution without external API depe…
 - [AgentOps](./evaluation-and-observability/agentops.md) — Python SDK and open-source dashboard for tracing agent runs, LLM cost, session replays and evals across CrewAI, LangGraph, Autogen and the OpenAI Agents SDK
 - [Agents-Anywhere](./orchestration/agents-anywhere.md) — Cross-device workbench for driving and monitoring agents on remote machines over ACP
+- [Agnes Harness Post-Training Workbench](./model-layer/agnes-harness-posttrain.md) — Open-source Agnes Harness plugin for approved SFT, CPT, DPO, GRPO and SWE-RL training, evaluation, and hosted or local deployment
 - [Agno](./orchestration/agno.md) — Python SDK plus AgentOS runtime for building, serving and operating self-hosted agent platforms
 - [AGNT.Hub](./orchestration/agnt-hub.md) — Hosted platform for private cloud AI agents with installable skills, isolated VMs and approval queues
 - [AI Engineering From Scratch](./dx-and-tooling/ai-engineering-from-scratch.md) — Dependency-light implementations of transformers, agent loops, RAG and MCP servers written to be read and run
 - [Agent Router (formerly Envoy AI Gateway)](./serving-and-deployment/ai-gateway.md) — Envoy Gateway-based control plane giving every model and tool one OpenAI-compatible endpoint, with credentials, routing, quotas and failover held centrally
 - [AI Infra Guard](./evaluation-and-observability/ai-infra-guard.md) — Tencent Zhuque Lab's full-stack red-teaming platform covering agent, skill, MCP, AI-infrastructure and jailbreak scanning in one deployable product
+- [AI21 Platform](./model-layer/ai21-platform.md) — Post-training platform where AI21 researchers and customer engineers build evals, tune weights and harness, then hand off the recipe
 - [Aider](./dx-and-tooling/aider.md) — Terminal pair-programming tool that maps your codebase, edits files in place and auto-commits each change so you can diff and undo with git
 - [Airbyte](./data-ingestion/airbyte.md) — Open-source ELT platform with a 700+ connector catalogue for moving data from APIs, databases, files and warehouses into destinations
 - [Apache Airflow](./orchestration/airflow.md) — Batch DAG orchestrator that schedules Python workflows, retries failed tasks and records lineage across data platforms
@@ -68,6 +71,7 @@ _No star-tracked entries yet._
 - [AnythingLLM](./orchestration/anything-llm-tool.md) — Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience
 - [Apache APISIX AI Gateway](./serving-and-deployment/apache-apisix-ai-gateway.md) — Apache-2.0 API gateway with AI plugins for multi-provider proxying, token limits, prompt controls and observability
 - [Apify](./data-ingestion/apify.md) — Web scraping and automation platform with ready-made Actors, datasets, proxies and an MCP server
+- [Applied Compute Data Engine](./model-layer/applied-compute-data-engine.md) — Early-access AC2 tool that uses isolated agent swarms to turn enterprise data and traces into graded RL training tasks and graders
 - [Arcade](./orchestration/arcade-ai.md) — Actions runtime that handles user OAuth and policy checks so AI agents can call thousands of app tools safely
 - [Argilla](./data-ingestion/argilla.md) — Human feedback and dataset curation UI in maintenance mode, with script-defined annotation and evaluation workflows
 - [Arize AX](./evaluation-and-observability/arize-ax.md) — Managed agent observability and evaluation platform with issue detection, experiments and managed agents
@@ -100,11 +104,13 @@ _No star-tracked entries yet._
 - [Bright Data](./data-ingestion/bright-data.md) — Web data platform with scraping APIs, proxy networks, ready datasets, and a 30-tool remote MCP server
 - [Browserbase](./data-ingestion/browserbase.md) — Stagehand browser SDK with observe, act and extract primitives plus CUA models, MIT licensed and multi-language
 - [Browserless](./data-ingestion/browserless.md) — Cloud and self-hosted browser infrastructure with REST scraping, BrowserQL, and Puppeteer/Playwright WebSocket endpoints
+- [Buncha.ai](./serving-and-deployment/buncha-ai.md) — Self-hosted OpenAI- and Anthropic-compatible AI router for pooling local inference servers with priority queues and sharing
 - [Camunda](./orchestration/camunda.md) — Process orchestration platform that coordinates AI agents, people and systems across end-to-end business workflows
 - [Cekura](./evaluation-and-observability/cekura.md) — Voice AI evaluation and monitoring platform with simulated call testing, benchmarks, and production call scoring
 - [Cerebras Inference](./model-layer/cerebras-inference.md) — Wafer-scale-engine inference API claiming the fastest open-model token rates available
 - [Cerebrium](./serving-and-deployment/cerebrium.md) — Serverless GPU platform for real-time AI apps, with container or Python deploys, autoscaling and per-second billing
 - [Chainlit](./dx-and-tooling/chainlit.md) — Python framework for building chat and agent front ends, with decorators for steps, tool calls and message handlers over a bundled React UI
+- [Chord](./orchestration/chord.md) — Desktop workspace where small teams co-write plans, run coding agents in parallel git-worktree lanes, and review diffs beside the spec
 - [Chrome DevTools MCP](./dx-and-tooling/chrome-devtools-mcp.md) — Google's MCP server that gives a coding agent Chrome DevTools itself: trace recording, network and console inspection, heap snapshots and Puppeteer-driven input
 - [Chutes](./serving-and-deployment/chutes.md) — Decentralized inference network for open models with OpenAI-compatible APIs, prepaid credits and TEE confidential compute
 - [Vesta Player (formerly Claude Artifact Player)](./dx-and-tooling/claude-artifact-player.md) — Free macOS app that runs Claude and other AI-generated HTML, JSX, TSX, SVG and Markdown artifacts locally in a sandbox
@@ -143,6 +149,7 @@ _No star-tracked entries yet._
 - [CubeSandbox](./serving-and-deployment/cubesandbox.md) — Self-hostable, hardware-isolated sandbox service for AI agent code execution with tens-of-milliseconds startup and an E2B-compatible API
 - [Cursor](./dx-and-tooling/cursor.md) — AI-native code editor (VS Code fork) with agent mode, codebase-aware chat, and predictive multi-line edits
 - [Dagster](./orchestration/dagster.md) — Asset-oriented Python orchestrator where data assets are typed functions with parameter-derived lineage
+- [Dash0 AI Observability](./evaluation-and-observability/dash0-ai-observability.md) — OpenTelemetry-native AI observability in Dash0 that maps agents, models and MCP tools, replays conversations and runs LLM-judge evals
 - [Data Labeling Tools](./by-job/data-labeling.md) — Curated tools for data labeling workflows in AI engineering
 - [Datadog LLM Observability](./evaluation-and-observability/datadog-llm-observability.md) — Datadog module for tracing, monitoring and evaluating LLM and agent calls beside infrastructure telemetry
 - [DB-GPT](./orchestration/db-gpt.md) — Agentic data framework for private text-to-SQL, schema-linked RAG and multi-model serving
@@ -156,8 +163,11 @@ _No star-tracked entries yet._
 - [Devin](./dx-and-tooling/devin.md) — Cognition's autonomous software engineer with desktop editing, cloud agents, Devin Bots, DeepWiki, and an API
 - [dlt](./data-ingestion/dlt.md) — Python ELT library that turns APIs, files and databases into declarative pipelines with schema inference
 - [DocETL](./data-ingestion/docetl.md) — Declarative map-reduce framework where each pipeline step is a natural-language operation with a typed output schema
+- [Dockazor](./orchestration/dockazor.md) — macOS app that runs coding-agent CLIs in parallel, each in its own git worktree, with review, conflict checks and merge controls
 - [Docker MCP Gateway](./serving-and-deployment/docker-mcp-gateway.md) — Docker CLI and proxy that runs MCP servers in isolated containers with shared credentials and profiles
+- [DocNano](./data-ingestion/docnano.md) — Apache-2.0 local document workbench, CLI, and MCP server that parses PDFs, images, and Office files on CPU with OCRia-nano
 - [DocsGPT](./orchestration/docsgpt.md) — Self-hostable RAG platform with ingestion workers, an agent builder and a ready-made chat UI
+- [DocVortex](./data-ingestion/docvortex.md) — MIT-licensed Python and Rust engine that parses 21 document formats and exports Markdown, HTML, LaTeX, DOCX, EPUB, PDF, or JSON
 - [Dropstone 3](./dx-and-tooling/dropstone-3.md) — Collaborative AI coding agent and workspace by Blankline with persistent memory across chat, CLI and dashboard
 - [dstack](./serving-and-deployment/dstack.md) — Open-source control plane for provisioning GPU fleets and running dev environments, tasks and services across clouds and Kubernetes
 - [Dust](./orchestration/dust.md) — Hosted team platform for agents over company data, with connectors, permission-aware retrieval and credit pricing
@@ -171,12 +181,15 @@ _No star-tracked entries yet._
 - [Evidently](./evaluation-and-observability/evidently.md) — Open-source evaluation and monitoring for ML and LLM systems: 100+ metrics from data drift to LLM-as-judge
 - [Exa](./data-ingestion/exa.md) — Hosted MCP server exposing Exa web search and page fetch as two default tools for any MCP client
 - [Extend](./data-ingestion/extend-ai.md) — Document AI API for parsing, extracting and classifying PDFs and other business documents
+- [Extruct](./data-ingestion/extruct.md) — Open-weight document extraction models that locate answer spans, then draft typed fields in parallel with lower compute
 - [Factory](./dx-and-tooling/factory.md) — Agent-native software development platform with Droid CLI, SDK, app and parallel Workstreams
 - [FAISS](./data-ingestion/faiss.md) — C++ similarity search and clustering library for dense vectors with full Python and numpy wrappers and GPU implementations of key indexes
 - [fal](./serving-and-deployment/fal-ai.md) — Generative-media inference platform with 1,000+ model APIs and serverless GPU deployment for image, video, audio and 3D
+- [fast-prompt-guard](./evaluation-and-observability/fast-prompt-guard.md) — Pure TypeScript prompt-injection detector that scores English prompts and tool output in-process for browsers, edge workers and Node.js
 - [FastAPI](./serving-and-deployment/fastapi.md) — Async Python API framework over Starlette and Pydantic — typed request models, generated OpenAPI docs and streaming responses for LLM endpoints
 - [FastEmbed](./model-layer/fastembed.md) — A lightweight ONNX Runtime library for embedding and reranking without PyTorch
 - [Featherless AI](./model-layer/featherless-ai.md) — Beta serverless GPU cloud serving open models with prepaid usage and a flat unlimited Chat plan
+- [Ferro Labs Model Catalog](./model-layer/ferro-model-catalog.md) — Open-source, auditable catalog of LLM pricing, capabilities, lifecycle and provider metadata for gateways, cost tracking and governance
 - [Fiddler AI](./evaluation-and-observability/fiddler-ai.md) — AI observability and security platform with real-time guardrails, custom evaluators, and agent and model monitoring
 - [FiftyOne](./data-ingestion/fiftyone.md) — Open-source toolkit for curating, visualizing, and evaluating image, video, and multimodal datasets
 - [Fine Tuning Tools](./by-job/fine-tuning.md) — Curated tools for fine tuning workflows in AI engineering
@@ -184,6 +197,7 @@ _No star-tracked entries yet._
 - [Fireworks AI](./serving-and-deployment/fireworks-ai.md) — A managed platform for fast inference and fine-tuning of open models
 - [Flowise](./orchestration/flowise.md) — Archived Node.js visual builder for LangChain-style agent graphs; the company wound down in August 2026
 - [Fly.io](./serving-and-deployment/fly-io.md) — Application hosting platform with global machines and GPU options for AI services
+- [frugl](./model-layer/frugl.md) — MIT-licensed compiler and language that trains and runs small LLMs on laptops, planning memory before training and targeting C, CUDA and Metal
 - [FuzzyAI](./evaluation-and-observability/fuzzyai.md) — CyberArk toolkit for automated LLM API fuzzing and jailbreak testing
 - [Galileo](./evaluation-and-observability/galileo.md) — Commercial LLM evaluation and observability platform with research-backed, label-free metrics for hallucination, factuality, and guardrails
 - [Galtea](./evaluation-and-observability/galtea.md) — Evaluation platform for AI products with specifications, synthetic datasets, metrics, and red-team tests
@@ -227,13 +241,16 @@ _No star-tracked entries yet._
 - [Ideogram](./model-layer/ideogram.md) — AI image generation with reliable text rendering in outputs
 - [Ideogram AI](./model-layer/ideogram-ai.md) — AI image generation platform with reliable text rendering and broad style coverage
 - [Xinference](./serving-and-deployment/inference.md) — Unified, distributed inference framework for running LLMs, image generation models, audio recognition, and multimodal architectures across heterogeneous backen…
+- [Inference Cooperative](./serving-and-deployment/inference-cooperative.md) — Member-governed inference co-op with an OpenAI-compatible API, a shared monthly usage credit and privacy-focused routing
 - [inference-optimisation-skill](./serving-and-deployment/inference-optimisation-skill.md) — Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization
+- [InferGround](./serving-and-deployment/inferground.md) — Rust and CUDA inference engine specialized per model and GPU, building one binary for 8x NVIDIA B200 serving
 - [Inferless](./serving-and-deployment/inferless.md) — Serverless GPU platform for deploying Hugging Face, Git or Docker models as autoscaling endpoints with per-second billing
 - [Infinity Embedding Server](./serving-and-deployment/infinity-embedding-server.md) — High-throughput serving engine for text and multimodal embeddings, reranking, classification and token-vector retrieval
 - [Inngest](./orchestration/inngest.md) — Event-driven durable workflow platform and SDKs for background jobs, AI agents and scheduled tasks
 - [Inspect (UK AI Safety Institute)](./evaluation-and-observability/inspect-ai.md) — The UK AI Safety Institute's evaluation framework — a Python-first way to build agentic, tool-using, and graded evals with a built-in log viewer
 - [Inspect Petri](./evaluation-and-observability/inspect-petri.md) — An Inspect AI auditing agent for probing alignment failures, reward hacking, and unsafe model behavior
 - [Instructor](./dx-and-tooling/instructor.md) — A library for extracting typed structured outputs from language models
+- [Isolyn](./serving-and-deployment/isolyn.md) — Rust execution engine that routes short-lived workloads to Wasmtime or gVisor under deny-by-default policy and resource limits
 - [Jan](./dx-and-tooling/jan.md) — Open-source, offline-first ChatGPT alternative desktop app powered by llama.cpp
 - [Jina AI Reader](./data-ingestion/jina-reader.md) — URL-to-Markdown reader endpoint at r.jina.ai, with per-request controls for extraction, caching, proxies and PDF pagination
 - [Judgment](./evaluation-and-observability/judgeval.md) — Monitoring and evaluation platform for long-horizon agents with trace search and offline testing
@@ -244,6 +261,7 @@ _No star-tracked entries yet._
 - [Kiro](./dx-and-tooling/kiro.md) — Spec-driven agentic IDE with free credit tier, shared team credit pools and add-on credits
 - [KiroCrew](./dx-and-tooling/kirocrew.md) — Agent workspace that keeps files, shell history and learned helper scripts across sessions
 - [Kong AI Gateway](./serving-and-deployment/kong-ai-gateway.md) — Konnect-managed gateway for LLM, MCP and A2A traffic with policy, token metering and self-hosted data planes
+- [Konyok](./serving-and-deployment/konyok.md) — Rust LLM inference engine for Apple silicon with an OpenAI-compatible server, continuous batching, MTP drafting and GGUF support
 - [Koog](./orchestration/koog.md) — JetBrains Koog is a Kotlin Multiplatform framework designed for building predictable, fault-tolerant, and cross-platform AI agents across backend servers, mobi…
 - [Koyeb](./serving-and-deployment/koyeb.md) — Serverless cloud for apps, sandboxes and GPU inference, with per-second billing, global regions and scale-to-zero
 - [KrakenD AI Gateway](./serving-and-deployment/krakend-ai-gateway.md) — Commercially licensed AI add-on to KrakenD's stateless Go gateway, with LLM routing, prompt guards, token budgets and MCP
@@ -252,6 +270,7 @@ _No star-tracked entries yet._
 - [Kunavo](./serving-and-deployment/kunavo.md) — A prepaid API gateway for text and media models with separate usage records and monthly spending limits for each application key
 - [Label Studio](./data-ingestion/label-studio.md) — Apache-2.0 multi-modal annotation platform: configurable templates for text, image, audio, video and time series, plus ML-backend pre-labelling
 - [Check Point AI Agent Security (Lakera Guard)](./evaluation-and-observability/lakera-guard.md) — Runtime guardrails and agent risk assessment for prompt attacks, data leakage and off-policy tool behavior
+- [Lamatic](./orchestration/lamatic.md) — Low-code studio and middleware for building, testing and deploying AI agent flows, with a hosted MCP server for coding assistants
 - [Lambda](./serving-and-deployment/lambda-gpu-cloud.md) — GPU cloud with on-demand NVIDIA instances, reserved 1-Click Clusters, Managed Kubernetes and Slurm for AI workloads
 - [Laminar](./evaluation-and-observability/laminar.md) — OpenTelemetry-based tracing, evaluation, datasets, and monitoring for LLM and agent applications
 - [LangChain](./orchestration/langchain-tool.md) — Framework for building context-aware, reasoning applications with unified provider abstractions and composable graph execution
@@ -281,6 +300,7 @@ _No star-tracked entries yet._
 - [LMCache](./serving-and-deployment/lmcache.md) — KV cache layer that persists and shares prefix state across vLLM instances and storage tiers
 - [LocalAI](./serving-and-deployment/localai-tool.md) — LocalAI is an open-source, drop-in replacement REST API for OpenAI services. It supports multi-modal inference across LLMs, vision, voice synthesis, audio tran…
 - [LoRAX](./serving-and-deployment/lorax.md) — Archived multi-LoRA inference server that pioneered adapter multiplexing — read it as the reference design; serve adapters with vLLM or SGLang instead
+- [Lumo API](./serving-and-deployment/lumo-api.md) — Proton's OpenAI-compatible Lumo API for private inference with Lumo Lite and Max, tool calling, vision and streaming
 - [Make](./orchestration/make.md) — Visual automation platform where AI agents, scenarios, MCP tools and 3,500+ app integrations share one canvas
 - [Malm](./evaluation-and-observability/malm.md) — Open-source evals that run real tasks against a CLI or MCP server with Claude Code, Codex, or OpenCode
 - [Manus](./orchestration/manus.md) — AI-powered platform for building full-stack web applications and automating tasks
@@ -307,6 +327,7 @@ _No star-tracked entries yet._
 - [MiMo Code](./dx-and-tooling/mimo-code.md) — Xiaomi's MIT-licensed terminal coding agent fork of OpenCode with persistent memory, subagents, and goal loops
 - [MinerU](./data-ingestion/mineru.md) — OpenDataLab's high-fidelity PDF-to-Markdown/JSON extraction tool built on layout, formula, and table recognition models
 - [Mirascope](./orchestration/mirascope.md) — Decorator-based LLM interface with typed provider/model strings, Pydantic structured output and resumable tool loops
+- [Miser](./serving-and-deployment/miser.md) — Rust AI gateway that classifies request complexity with TypeSafe Jev, routes OpenRouter calls by tier and adds DLP and caching
 - [Mistral AI](./model-layer/mistral-ai.md) — Mistral's hosted inference API for generalist, OCR, audio, and embedding models, with batch and EU endpoint options
 - [Mixedbread](./data-ingestion/mixedbread.md) — Managed retrieval stack that indexes files and serves evidence to agents through search, grep, and reranking tools
 - [ml-engineering](./dx-and-tooling/ml-engineering.md) — An open-access engineering manual covering memory optimization, GPU hardware characteristics, cluster networking, PyTorch execution mechanics, and Slurm orches…
@@ -318,9 +339,12 @@ _No star-tracked entries yet._
 - [Model Registry Tools](./by-job/model-registry.md) — Curated tools for model registry workflows in AI engineering
 - [Monako Glass](./evaluation-and-observability/monako-glass.md) — AI-output visualization tool with dynamic Pulse Rings (unverified; monako.ai now sells Monako Glass Linux smart glasses)
 - [Mooncake](./serving-and-deployment/mooncake.md) — KVCache-centric serving platform that separates prefill from decode and moves caches over RDMA
+- [Multica](./orchestration/multica.md) — Source-available workspace where a shared issue board, Docs, MCP and a daemon run the coding-agent CLIs your team already uses
+- [Muxlio](./orchestration/muxlio.md) — Apache-2.0 durable workflow coordinator that compiles assistant-authored plans and runs coding agents alongside shell checks
 - [n8n](./orchestration/n8n.md) — Fair-code workflow automation canvas with AI nodes, custom code steps and 1500+ integrations
 - [Nebius Token Factory](./model-layer/nebius.md) — OpenAI-compatible inference API for open models, with fast and base flavors, batch pricing, and fine-tuning
 - [NeMo Guardrails](./evaluation-and-observability/nemo-guardrails.md) — NVIDIA framework for adding programmable guardrails to LLM applications
+- [NeptuneMemory](./orchestration/neptunememory.md) — Apache-2.0 MCP memory server from AWS that stores episodic, decision and procedural memory in an Amazon Neptune Analytics graph
 - [Neuron AI](./orchestration/neuron-ai.md) — An agentic framework for the PHP ecosystem to build production-ready AI applications connecting LLMs, vector stores, memory, and tools
 - [Nimble](./data-ingestion/nimbleway.md) — Web search and extraction API that returns live web data and parsed content for AI agents
 - [Nod](./orchestration/nod.md) — Open-source personal AI agent desktop application built with Electron and TypeScript that executes multi-step web and system tasks using LLM vision and local c…
@@ -331,7 +355,10 @@ _No star-tracked entries yet._
 - [nvidia_gpu_exporter](./evaluation-and-observability/nvidia-gpu-exporter.md) — NVIDIA GPU exporter for Prometheus capable of querying metrics via nvidia-smi CLI execution or direct NVML C-Go bindings
 - [NVIDIA NIM](./serving-and-deployment/nvidia-nim.md) — Prebuilt, optimized inference microservices: enterprise models packaged as containers with OpenAI-compatible APIs
 - [Obot](./serving-and-deployment/obot.md) — Open-source platform for governing MCP servers, LLM access, skills and device activity across AI clients
+- [OCR Arena](./data-ingestion/ocr-arena.md) — Free browser and MCP harness for comparing OCR and document-parsing models on your own documents with an LLM judge
+- [OCRd](./data-ingestion/ocrd.md) — Self-hosted MIT document parsing service for French and Arabic PDFs, scans, and Word files, with a REST API, web UI, and MCP
 - [Octen](./data-ingestion/octen.md) — AI search API offering web, image and video search with optional full-content extraction
+- [Extend OfficeKit](./data-ingestion/officekit.md) — Open-source Rust parsers, React viewers, and editors for Word, Excel, and PowerPoint, plus a paid agent editing SDK
 - [olmOCR](./data-ingestion/olmocr.md) — Open toolkit from AI2 that linearizes PDFs into clean text for LLM datasets and RAG ingestion
 - [Omnigent](./orchestration/omnigent-tool.md) — An open-source multi-agent orchestration framework and meta-harness designed to unify coding agents like Claude Code, Codex, and Cursor under a single governan…
 - [oneDNN](./model-layer/onednn.md) — Open-source performance library offering highly optimized primitives for deep learning workloads, including convolutions, matrix multiplications, and attention…
@@ -344,14 +371,18 @@ _No star-tracked entries yet._
 - [OpenAI API](./model-layer/openai-api.md) — First-party API for OpenAI GPT models with Responses API tools, batch tiers, speech, image, and audio models
 - [OpenAI Codex CLI](./dx-and-tooling/openai-codex-cli.md) — OpenAI's open-source terminal coding agent, written in Rust, that runs code changes in a sandboxed local environment
 - [OpenAI Evals](./evaluation-and-observability/openai-evals.md) — An open-source framework for evaluating language model behavior
+- [OpenDataLoader PDF Accessure](./data-ingestion/opendataloader-accessure.md) — Open-source Java CLI that auto-tags untagged PDFs into Tagged PDF or formatted HTML; enterprise adds PDF/UA validation
 - [OpenGuardrails](./evaluation-and-observability/openguardrails.md) — Open-source guardrail gateway with permissions, sandboxes and an optional hosted policy judge model
 - [OpenJudge](./evaluation-and-observability/openjudge.md) — AgentScope framework for reusable LLM graders, benchmark-backed evaluation, and judge-model training
 - [OpenLLM](./serving-and-deployment/openllm.md) — BentoML's tool for running any open-source LLM as an OpenAI-compatible API with one command
+- [OpenNöe](./orchestration/opennoe.md) — Hosted MCP project-memory layer with versioned decisions, results, tasks, facts and handoffs for people and AI agents
 - [OpenPipe ART](./model-layer/openpipe-art.md) — Open-source Agent Reinforcement Trainer that fine-tunes multi-step LLM agents with RL (GRPO) using an LLM-judge reward instead of labeled steps
+- [OpenPond](./model-layer/openpond.md) — Open-source local-first workspace and managed platform for post-training open models with SFT, RL, benchmarks and serving
 - [OpenRouter](./model-layer/openrouter.md) — Unified API over 400+ models from all major providers with automatic fallbacks and pass-through pricing
 - [OpenSearch](./data-ingestion/opensearch.md) — Apache-2.0 search and analytics engine with k-NN vector search, hybrid queries, and Linux Foundation governance
 - [OpenUI](./dx-and-tooling/openui.md) — Open generative-UI stack that turns prompts and screenshots into React and Tailwind components
 - [OpenVINO Model Server (OVMS)](./serving-and-deployment/openvino-model-server.md) — C++ inference server for OpenVINO models, serving generative AI and classic ML through OpenAI-compatible and KServe APIs
+- [OpenWork](./orchestration/openwork.md) — OpenCode-based desktop workspace where agents edit local files, share team skills and MCP tools, and connect to self-hosted gateways
 - [optillm](./serving-and-deployment/optillm.md) — OpenAI-compatible proxy that applies search, sampling and multi-agent strategies behind a model name
 - [Orca](./dx-and-tooling/orca.md) — Agent IDE (ADE) for running fleets of coding agents in parallel worktrees, with Orca Bots, remote servers and iOS/Android companions
 - [OrchestraML](./orchestration/orchestraml.md) — Automate end-to-end ML workflows from data prep to deployment using AI agents
@@ -364,8 +395,11 @@ _No star-tracked entries yet._
 - [PageIndex](./orchestration/pageindex-tool.md) — A document indexing framework that replaces vector embedding similarity searches with hierarchical, tree-structured reasoning indices for LLM-driven document r…
 - [Parallel](./data-ingestion/parallel.md) — Web search API and MCP server built for AI agents with agentic search controls
 - [Parasail](./serving-and-deployment/parasail.md) — GPU inference cloud for open-weight models with serverless, priority Elastic Endpoints and dedicated GPU instances
+- [Partite Mesh](./orchestration/partite-mesh.md) — Open-source Go engine and managed platform that run multi-agent graphs behind an API with memory, MCP tools, versioning and traces
+- [Patchbay](./evaluation-and-observability/patchbay.md) — Local dashboard that maps Claude Code, Codex and OpenCode sessions, subagents, tool calls and waits in real time
 - [PEFT](./model-layer/peft.md) — Hugging Face library for parameter-efficient fine-tuning methods
 - [Pinecone](./data-ingestion/pinecone.md) — A managed vector database for production semantic search applications
+- [PingAlert Agent Guard](./evaluation-and-observability/pingalert-agent-guard.md) — Self-hosted open-source control plane that gates agent tool and MCP calls with OPA policy, approvals, kill switches and tamper-evident audit logs
 - [Pipedream Connect](./orchestration/pipedream-connect.md) — Embedded integration layer that manages user OAuth and lets AI products call thousands of app APIs
 - [Playwright](./data-ingestion/playwright.md) — Microsoft's browser automation framework — one API over Chromium, Firefox and WebKit, with auto-waiting, trace replay and storage-state reuse
 - [POML](./dx-and-tooling/poml.md) — Microsoft's Prompt Orchestration Markup Language for structured prompts, data embedding, styling, and Python/Node SDKs
@@ -383,16 +417,19 @@ _No star-tracked entries yet._
 - [promptfoo](./evaluation-and-observability/promptfoo.md) — An open-source CLI and platform for prompt and LLM regression testing
 - [PromptKit](./dx-and-tooling/promptkit.md) — Microsoft's MIT-licensed library of composable personas, protocols, formats, and task templates for engineering prompts
 - [PromptLayer](./dx-and-tooling/promptlayer.md) — Prompt registry, evaluation and observability platform that shut down permanently on 2026-12-22; dashboard and API are offline
+- [PromptPro](./dx-and-tooling/promptpro.md) — Apache-2.0 local prompt library for macOS and Linux with version history, browser extension, CLI, MCP server and A/B testing
 - [Prompty](./dx-and-tooling/prompty.md) — Microsoft prompt asset format and SDKs for managing, debugging, and evaluating LLM prompts
 - [ProofAgent](./evaluation-and-observability/proofagent.md) — Agent guardrails and multi-turn adversarial evaluation platform with an open-source testing harness
 - [Prototyping Tools](./by-job/prototyping.md) — Curated tools for prototyping workflows in AI engineering
 - [Provael](./evaluation-and-observability/provael.md) — Open-source red-team CLI with paid independent assessments for AI policy and embodied-agent safety
 - [Puppeteer](./data-ingestion/puppeteer.md) — Node.js browser automation library for Chrome, Chromium and Firefox workflows
 - [Pydantic AI](./orchestration/pydantic-ai-tool.md) — Typed Python AI SDK with an agent loop, dependency injection, model swapping by string id, and a harness for long-running work
+- [Pydantic Logfire](./evaluation-and-observability/pydantic-logfire.md) — OpenTelemetry-native observability platform with agent views, LLM traces, SQL queries and a free 10M-record monthly tier
 - [PyRIT](./evaluation-and-observability/pyrit.md) — Microsoft's Python Risk Identification Toolkit for red-teaming generative AI systems, born from its AI Red Team
 - [PyTorch Lightning](./model-layer/pytorch-lightning.md) — The organize-don't-abstract PyTorch training framework — LightningModule structures your code while the Trainer owns distribution and checkpointing
 - [Qoder](./dx-and-tooling/qoder.md) — Agentic coding platform with credit-based plans, repo wiki, cloud agents and bring-your-own-key free tier
 - [Qovery](./serving-and-deployment/qovery.md) — Agentic DevOps platform that deploys applications and AI agents onto Kubernetes in your own cloud or on-premises
+- [QuCelerate AI Gateway](./serving-and-deployment/qucelerate-ai-gateway.md) — Self-hosted Rust AI gateway with provider routing, budgets, rate limits, tracing and an MCP gateway on PostgreSQL
 - [Qursor](./dx-and-tooling/qursor.md) — Chrome extension that turns annotated UI elements into structured, code-aware context for AI coding agents
 - [Qwen 3](./model-layer/qwen-3.md) — Alibaba open-weight model family with multimodal and coding variants
 - [Qwen Code](./dx-and-tooling/qwen-code.md) — Open-source terminal, IDE and desktop coding agent with memory, skills, subagents and local-model support
@@ -400,6 +437,7 @@ _No star-tracked entries yet._
 - [RAGatouille](./data-ingestion/ragatouille.md) — Library that makes ColBERT late-interaction retrieval usable in any RAG pipeline in a few lines
 - [Railway](./serving-and-deployment/railway.md) — Developer-friendly cloud deployment platform for apps, workers, databases, and prototypes
 - [RamaLama](./serving-and-deployment/ramalama.md) — Containers-native CLI for pulling, isolating, and serving AI models on local systems
+- [raven-1](./evaluation-and-observability/raven-1.md) — LangChain trajectory model that answers up to 10 typed evaluation questions about long agent trajectories and returns evidence spans
 - [Ray](./serving-and-deployment/ray.md) — Distributed compute engine for scaling Python and AI workloads — training, tuning, batch inference, and serving
 - [Ray Serve](./serving-and-deployment/ray-serve.md) — Scalable model-serving library on Ray for composing multi-model inference graphs in pure Python
 - [Rebuff](./evaluation-and-observability/rebuff.md) — Prompt injection detection and guardrail toolkit for LLM applications
@@ -414,12 +452,14 @@ _No star-tracked entries yet._
 - [Restate](./orchestration/restate.md) — Durable execution runtime for agents, workflows and services, with a hosted cloud, BYOC option and self-hosted server
 - [Retool Agents](./orchestration/retool-agents.md) — Enterprise agent platform for building, running and evaluating agents over Retool apps, data and external tools
 - [Roark](./evaluation-and-observability/roark.md) — Voice and chat AI quality platform for simulated calls, production call monitoring, and audio-native scoring
+- [Rogue](./model-layer/roguelm.md) — Open-source tool that edits MLP weights in open-weight LLMs to reduce refusals without fine-tuning or a single refusal vector
 - [rowboat](./orchestration/rowboat.md) — AI coworker platform and multi-agent framework featuring persistent memory, tool orchestration, and human-in-the-loop collaboration workflows
 - [rtk](./dx-and-tooling/rtk.md) — Rust CLI shim that rewrites shell command output into condensed form before a coding agent reads it
 - [rtp-llm](./serving-and-deployment/rtp-llm.md) — Alibaba's high-performance LLM inference engine supporting PagedAttention, multi-GPU tensor parallelism, and specialized low-latency serving for large language…
 - [RubyLLM](./orchestration/ruby-llm.md) — Idiomatic Ruby client for multi-provider chat, tool calling, structured output and embeddings
 - [RunAnywhere SDKs](./serving-and-deployment/runanywhere-sdks.md) — Cross-platform SDKs running LLMs, vision and speech models on device through one C++ core
 - [RunPod](./serving-and-deployment/runpod.md) — GPU cloud with per-second billing and a serverless tier purpose-built for inference endpoints
+- [Ruskin](./model-layer/ruskin.md) — QLoRA trainer that streams 35B–397B mixture-of-experts models from GGUF on a 6–8 GB GPU using GPU, RAM, page cache and NVMe tiers
 - [SaladCloud](./serving-and-deployment/saladcloud.md) — Distributed cloud of consumer RTX GPUs for container workloads, with per-second billing and an OpenAI-compatible inference API
 - [Salesforce Agentforce](./orchestration/salesforce-agentforce.md) — Salesforce platform for building, deploying and metering AI agents with Agent Script, CRM actions and Flex Credits
 - [SambaNova Cloud](./model-layer/sambanova-cloud.md) — Hosted fast-inference API serving open models through a Chat Completions-style endpoint
@@ -429,6 +469,7 @@ _No star-tracked entries yet._
 - [Scrapfly](./data-ingestion/scrapfly.md) — Scraping API suite with anti-bot bypass, cloud browsers, screenshots, extraction, and a free monthly credit tier
 - [ScrapingBee](./data-ingestion/scrapingbee.md) — Hosted scraping API with proxy rotation and headless-browser rendering billed by API credits
 - [Screenpipe](./data-ingestion/screenpipe.md) — Local daemon recording screen OCR and audio transcripts into a queryable store for agents
+- [Scuro](./serving-and-deployment/scuro.md) — Security-focused Linux microVM engine with policy routing, encrypted vaults, post-quantum channels and MCP access for agents
 - [SearXNG](./data-ingestion/searxng.md) — Self-hosted privacy metasearch engine that queries up to 262 search services and exposes a JSON search API
 - [SeaTicket](./orchestration/seaticket.md) — Open-source AI support center that syncs GitHub, Discord, Discourse and email into one workspace and drafts replies for your team to approve
 - [Security And Guardrails Tools](./by-job/security-and-guardrails.md) — Curated tools for security and guardrails workflows in AI engineering
@@ -464,17 +505,22 @@ _No star-tracked entries yet._
 - [Superpowers](./dx-and-tooling/superpowers.md) — Composable agent-skills framework encoding a full software development methodology (spec, plan, TDD, subagent-driven implementation) for coding agents
 - [Tabby](./dx-and-tooling/tabby-ml.md) — Self-hosted, open-source AI coding assistant: an on-prem alternative to GitHub Copilot with completions and chat
 - [Tabstack](./data-ingestion/tabstack.md) — Empower AI systems to autonomously browse, search, and interact with the web via API
+- [Taskade](./orchestration/taskade.md) — AI app builder and automation workspace whose hosted MCP server lets assistants create apps, agents and branching workflows
 - [Taste Lab](./data-ingestion/taste-lab.md) — Claude Code skill that reverse-engineers any website's design DNA and trade-offs for AI agent consumption
 - [Tavily](./data-ingestion/tavily.md) — Search API purpose-built for LLMs and agents — returns ranked, cleaned, LLM-ready results (and optional extracted content) from a single query call
 - [Temporal](./orchestration/temporal.md) — Durable execution server that replays workflow history so long-running processes survive crashes
+- [Tencent Cloud AI Gateway](./serving-and-deployment/tencent-cloud-ai-gateway.md) — Tencent Cloud's managed gateway for model routing, MCP tool access and governance across LLM and agent traffic
 - [TencentDB Agent Memory](./dx-and-tooling/tencentdb-agent-memory.md) — Fully local agent memory hub combining symbolic short-term compression with a layered long-term store and shared skill, wiki and code-graph assets
+- [Testkube](./evaluation-and-observability/testkube.md) — Kubernetes testing platform whose 2.16 release adds LLM-judge evals for AI agent answers, MCP identity, skills and A2A testing
 - [Text Embeddings Inference (TEI)](./serving-and-deployment/text-embeddings-inference.md) — Hugging Face's Rust-based high-throughput inference server for embedding and reranker models
 - [Tinker](./model-layer/tinker.md) — Managed fine-tuning and sampling API for open models from Thinking Machines with token-based pricing
 - [Together AI](./model-layer/together-ai.md) — Inference and fine-tuning cloud for 200+ open-source models with strong price/performance and dedicated endpoints
 - [ToolHive](./serving-and-deployment/toolhive.md) — Enterprise-oriented platform for running, isolating, and managing Model Context Protocol servers
 - [torchtune](./model-layer/torchtune.md) — PyTorch-native post-training library with readable SFT, KD, DPO, PPO and GRPO recipes — development wound down in 2025, so treat it as reference code
+- [traceroot](./evaluation-and-observability/traceroot.md) — Open-source AI agent improvement platform that traces runs, groups LLM-judge findings into signals and verifies fixes with evals
 - [Trae](./dx-and-tooling/trae.md) — AI IDE from ByteDance with agent mode, cloud tasks and dollar-usage quotas per plan
 - [Trafilatura](./data-ingestion/trafilatura.md) — Python library for fast, accurate extraction of main text and metadata from web pages — the standard for LLM corpus building
+- [TRAWL](./data-ingestion/trawl.md) — Self-hosted web scraping engine for apps and agents, with challenge handling, MCP tools, a TypeScript SDK, and Docker deployment
 - [Tray.ai](./orchestration/tray-ai.md) — AI orchestration platform for apps, agents and integrations with MCP gateway, governance and usage-credit pricing
 - [Trigger.dev](./orchestration/trigger-dev.md) — Durable background task runtime for long-running AI agents and workflows with queues, retries and tracing
 - [NVIDIA Dynamo-Triton (formerly Triton Inference Server)](./serving-and-deployment/triton-inference-server.md) — NVIDIA's Dynamo-Triton server (formerly Triton Inference Server) for TensorRT, PyTorch, ONNX and vLLM, with dynamic batching and ensembles
@@ -487,6 +533,7 @@ _No star-tracked entries yet._
 - [Tyk AI Gateway](./serving-and-deployment/tyk-ai-gateway.md) — Tyk AI Studio gateway with provider routing, token budgets, guardrails, MCP support and API-management controls
 - [Typesense](./data-ingestion/typesense.md) — Open-source, typo-tolerant search engine — an Algolia alternative with vector and hybrid search built in
 - [UltraEval-Audio](./evaluation-and-observability/ultraeval-audio.md) — OpenBMB framework for evaluating ASR, TTS, audio codec, and audio-language models
+- [unrefuse](./dx-and-tooling/unrefuse.md) — Plugin for Pi, Claude Code and OpenCode that detects refusals and reruns the turn on another provider or model
 - [Unsloth](./model-layer/unsloth.md) — Efficient fine-tuning toolkit for Llama, Qwen, Mistral, and other open models
 - [UpTrain](./evaluation-and-observability/uptrain.md) — Open-source LLM evaluation toolkit with 20+ prebuilt checks for RAG quality, safety, and conversation metrics
 - [UQLM](./evaluation-and-observability/uqlm.md) — Python uncertainty-quantification library for detecting unreliable LLM responses
@@ -501,6 +548,7 @@ _No star-tracked entries yet._
 - [Vertex AI Agent Engine](./orchestration/vertex-ai-agent-engine.md) — Managed Google Cloud runtime for deploying, scaling and operating AI agents with sessions, memory and code execution
 - [Vespa](./data-ingestion/vespa.md) — Open-source search and ranking platform combining vector, lexical, and structured search with on-node ML inference
 - [Vijil](./evaluation-and-observability/vijil.md) — Agent trust platform with inventory, adversarial testing, runtime guardrails, and signed evidence for policies
+- [VISTLabel](./data-ingestion/vistlabel.md) — MIT-licensed local video instance segmentation, tracking, and labeling tool with SAM prompts, review queue, and YOLO or COCO export
 - [vLLM Ascend Plugin](./serving-and-deployment/vllm-ascend.md) — Community-maintained hardware plugin integrating Huawei Ascend NPU architectures into the vLLM serving framework via CANN and Ascend PyTorch
 - [vLLM](./serving-and-deployment/vllm-tool.md) — A high-throughput and memory-efficient inference and serving engine for LLMs featuring PagedAttention and continuous batching
 - [VoltAgent](./orchestration/voltagent.md) — AI Agent Engineering Platform built on an open-source TypeScript framework providing multi-agent orchestration, LLM observability, Model Context Protocol (MCP)…
@@ -509,6 +557,7 @@ _No star-tracked entries yet._
 - [Warp](./dx-and-tooling/warp.md) — Agentic terminal and software-factory platform with cloud sandboxes and usage-based agent hours
 - [IBM watsonx Orchestrate](./orchestration/watsonx-orchestrate.md) — IBM enterprise platform for building, orchestrating and governing AI agents with a tools catalog and control plane
 - [Web Scraping Tools](./by-job/web-scraping.md) — Curated tools for web scraping workflows in AI engineering
+- [Webxtract](./data-ingestion/webxtract.md) — 99 KB MIT-licensed JavaScript model that extracts article title, authors, date, and body text or Markdown from raw HTML on CPU
 - [Weights & Biases](./model-layer/weights-biases.md) — Experiment tracking and model management platform for ML and AI teams
 - [Windmill](./orchestration/windmill.md) — Open-source workflow and agent platform that turns scripts into APIs, flows and scheduled jobs
 - [Windsurf](./dx-and-tooling/windsurf.md) — Agentic AI code editor built around Cascade, a context-aware agent that keeps working across your whole repo
@@ -520,5 +569,7 @@ _No star-tracked entries yet._
 - [Zed](./dx-and-tooling/zed.md) — High-performance code editor with collaboration and Agent Client Protocol support for external coding agents
 - [ZenML](./orchestration/zenml.md) — ZenML is an open-source, extensible MLOps framework that decouples machine learning workflow code from underlying execution infrastructure, data stores, and tr…
 - [Zep](./orchestration/zep.md) — Zep Cloud's examples and integration packages for temporal knowledge-graph agent memory, with the OSS engine in Graphiti
+- [zerogravity](./serving-and-deployment/zerogravity.md) — MIT-licensed Rust inference stack with an OpenAI-compatible server, live-programmable kernels and MCP-based inspection
 - [zerostack](./dx-and-tooling/zerostack.md) — Lightweight coding agent written in Rust, optimized for memory footprint, rapid execution, and low-overhead local tool use
+- [Zettabyte zSUITE](./serving-and-deployment/zettabyte.md) — Self-service NVIDIA H100 GPU cloud for training, fine-tuning and serving LLMs, billed by the GPU-hour with on-demand and reserved capacity
 - [Zyte](./data-ingestion/zyte.md) — Scraping API with anti-ban HTTP, headless browsers, automatic extraction, and Scrapy tooling

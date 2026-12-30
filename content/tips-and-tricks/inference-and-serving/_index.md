@@ -28,6 +28,9 @@ Choosing an entire serving architecture (which inference engine, self-hosted vs.
 
 ### Recently Added
 
+- [Measure Recurrent State When Measuring Prefix Cache Reuse](./account-for-recurrent-state-when-measuring-prefix-cache-reuse.md)
+- [Flag Reasoning Traces Truncated Before the Answer](./alert-on-reasoning-traces-truncated-before-the-answer.md)
+- [Validate a Serving Simulator Against Fused Kernel Latency Before Capacity Planning](./validate-serving-simulator-against-fused-kernel-latency-before-capacity-planning.md)
 - [Constrain JSON Outputs with Guided Decoding](./constrain-json-with-guided-decoding.md)
 - [Enable Batch-Invariant Kernels for Reproducible Outputs](./enable-batch-invariant-kernels.md)
 - [Enable SSE Keep-Alive Comments for Idle Streams](./enable-sse-keep-alive-for-idle-streams.md)
@@ -35,9 +38,6 @@ Choosing an entire serving architecture (which inference engine, self-hosted vs.
 - [Pin Local Snapshots and Set HF_HUB_OFFLINE=1](./pin-snapshots-and-serve-offline.md)
 - [Request the Final Usage Chunk on Streaming Calls](./request-stream-usage-chunks.md)
 - [Scope Prompt Cache Keys per Tenant](./scope-prompt-cache-keys-per-tenant.md)
-- [Separate Prefill and Decode Pools with Disaggregated Serving](./separate-prefill-and-decode-pools.md)
-- [Set a Shutdown Timeout and Grace Period to Drain Streams](./set-shutdown-timeout-to-drain-streams.md)
-- [Set Stable Model Aliases with --served-model-name](./set-stable-model-aliases.md)
 
 ### Most Popular
 
@@ -45,7 +45,9 @@ _No star-tracked entries yet._
 
 ### Browse All
 
+- [Measure Recurrent State When Measuring Prefix Cache Reuse](./account-for-recurrent-state-when-measuring-prefix-cache-reuse.md) — 
 - [Add Explicit Timeout, Retry, and Fallback Behavior to Every Provider Call](./add-provider-timeout-and-retry-policies.md) — 
+- [Flag Reasoning Traces Truncated Before the Answer](./alert-on-reasoning-traces-truncated-before-the-answer.md) — 
 - [Benchmark Local Models on the Actual Hardware Class Users Will Run](./benchmark-on-the-user-hardware.md) — 
 - [Benchmark With Production-Shaped Inputs, Not Synthetic Toy Prompts](./benchmark-with-production-shaped-inputs.md) — 
 - [Benchmark Using Real Production Context Lengths, Not Short Toy Prompts](./benchmark-with-real-context-lengths.md) — 
@@ -90,4 +92,5 @@ _No star-tracked entries yet._
 - [Default to Local Models When Prototyping With Sensitive Data](./use-local-models-for-sensitive-prototyping.md) — 
 - [Use Speculative Decoding When a Cheap Draft Model Is Available and Latency Dominates](./use-speculative-decoding-for-latency-critical-paths.md) — 
 - [Use Stateless MCP Endpoints Where the Spec Allows It](./use-stateless-mcp-endpoints.md) — 
+- [Validate a Serving Simulator Against Fused Kernel Latency Before Capacity Planning](./validate-serving-simulator-against-fused-kernel-latency-before-capacity-planning.md) — 
 - [Warm Up Model Servers Before Routing Production Traffic to Them](./warm-up-model-servers-before-routing-traffic.md) — 

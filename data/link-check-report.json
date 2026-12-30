@@ -1,49 +1,28 @@
 {
-  "generated_at": "2026-12-27T18:08:01.728Z",
+  "generated_at": "2026-12-29T02:35:10.917Z",
   "mode": "changed-only",
-  "files_checked": 19,
-  "urls_found": 22,
-  "urls_checked": 22,
+  "files_checked": 0,
+  "urls_found": 0,
+  "urls_checked": 0,
   "max_urls": 2500,
   "max_urls_per_host": 100,
   "capped": false,
   "urls_skipped_by_cap": 0,
   "broken_links": [],
-  "warning_links": [
-    {
-      "url": "https://img.shields.io/badge/site-knarayanareddy.github.io%2FAI--Arsenal-blue",
-      "ok": false,
-      "error": "net-ETIMEDOUT",
-      "soft": true,
-      "category": "transient",
-      "files": [
-        "README.md"
-      ]
-    },
-    {
-      "url": "https://img.shields.io/badge/content-CC--BY--4.0-lightgrey.svg",
-      "ok": false,
-      "error": "net-ETIMEDOUT",
-      "soft": true,
-      "category": "transient",
-      "files": [
-        "README.md"
-      ]
-    }
-  ],
+  "warning_links": [],
   "summary": {
-    "ok": 20,
+    "ok": 0,
     "ignored": 0,
     "broken": 0,
-    "warnings": 2,
-    "contacted": 22,
+    "warnings": 0,
+    "contacted": 0,
     "skipped_host_cap": 0,
     "skipped_url_cap": 0,
     "warnings_by_type": {
       "host_cap": 0,
       "http_soft": 0,
       "redirect": 0,
-      "transient": 2,
+      "transient": 0,
       "placeholder": 0
     }
   }

@@ -197,10 +197,13 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [Kimi Code](../dx-and-tooling/kimi-code.md) | dx and tooling | paid | No | No | Yes | typescript | solid-choice |
 | [Kiro](../dx-and-tooling/kiro.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
 | [KiroCrew](../dx-and-tooling/kirocrew.md) | dx and tooling | open-source | Yes | Yes | Yes | python | watching |
+| [Konyok](../serving-and-deployment/konyok.md) | serving and deployment | open-source | Yes | Yes | Yes | rust | watching |
 | [Kunavo](../serving-and-deployment/kunavo.md) | serving and deployment | usage-based | No | No | No | polyglot | watching |
+| [Lamatic](../orchestration/lamatic.md) | orchestration | freemium | Yes | Yes | No | typescript, python, go | solid-choice |
 | [Langflow](../orchestration/langflow.md) | orchestration | open-source | Yes | Yes | Yes | python, typescript | solid-choice |
 | [Lindy](../orchestration/lindy.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [LM Studio](../dx-and-tooling/lm-studio.md) | dx and tooling | freemium | Yes | Yes | No | typescript, cpp | recommended |
+| [Lumo API](../serving-and-deployment/lumo-api.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 | [Make](../orchestration/make.md) | orchestration | freemium | Yes | No | No | typescript | solid-choice |
 | [Manus](../orchestration/manus.md) | orchestration | freemium | Yes | No | No | python | watching |
 | [marimo](../dx-and-tooling/marimo.md) | dx and tooling | open-source | Yes | Yes | Yes | python | recommended |
@@ -230,6 +233,7 @@ This table is exhaustive for tools tagged with job = prototyping.
 | [Streamlit](../dx-and-tooling/streamlit.md) | dx and tooling | freemium | Yes | Yes | Yes | python | recommended |
 | [Superpowers](../dx-and-tooling/superpowers.md) | dx and tooling | open-source | Yes | Yes | Yes | polyglot | recommended |
 | [Tabby](../dx-and-tooling/tabby-ml.md) | dx and tooling | open-source | Yes | Yes | Yes | rust | solid-choice |
+| [Taskade](../orchestration/taskade.md) | orchestration | freemium | Yes | No | No | polyglot | solid-choice |
 | [Trae](../dx-and-tooling/trae.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
 | [Warp](../dx-and-tooling/warp.md) | dx and tooling | freemium | Yes | No | No | polyglot | solid-choice |
 | [Windsurf](../dx-and-tooling/windsurf.md) | dx and tooling | freemium | Yes | No | No | typescript | solid-choice |

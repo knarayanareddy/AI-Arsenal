@@ -30,6 +30,9 @@ As of the tips-vertical reorganisation (2026-07), this catalog has zero fine-tun
 
 ### Recently Added
 
+- [Test General-Text Drift After Merging a LoRA Adapter](./check-general-text-drift-after-merging-a-lora-adapter.md)
+- [Measure Forgetting and Plasticity on Every Sequential Post-Training Checkpoint](./measure-forgetting-and-plasticity-on-every-sequential-post-training-checkpoint.md)
+- [Run Harm and Attack Evals After Domain LoRA](./run-harm-and-attack-evals-after-domain-lora.md)
 - [Add EOS to Completion Labels and Verify Stop Behavior](./append-eos-to-completion-labels.md)
 - [Enable Packing with FlashAttention and Document Masks](./enable-packing-with-flash-attention.md)
 - [Filter DPO Pairs for Extreme Length Differences](./filter-dpo-pairs-for-length-bias.md)
@@ -37,9 +40,6 @@ As of the tips-vertical reorganisation (2026-07), this catalog has zero fine-tun
 - [Merge QLoRA Adapters into a 16-Bit Base Model](./merge-qlora-into-fp16-base.md)
 - [Set Effective Batch Size with Gradient Accumulation](./set-effective-batch-with-gradient-accumulation.md)
 - [Set a Fresh LR Schedule When Resuming with New Data](./set-fresh-lr-schedule-when-resuming.md)
-- [Set max_lora_rank to the Highest Adapter Rank](./set-max-lora-rank-for-multi-lora-serving.md)
-- [Set a Pad Token and Mask for Base-Model SFT](./set-pad-token-and-mask-for-base-models.md)
-- [Use BF16 Training on Ampere-or-Newer GPUs](./train-in-bf16-on-modern-gpus.md)
 
 ### Most Popular
 
@@ -48,6 +48,7 @@ _No star-tracked entries yet._
 ### Browse All
 
 - [Add EOS to Completion Labels and Verify Stop Behavior](./append-eos-to-completion-labels.md) — 
+- [Test General-Text Drift After Merging a LoRA Adapter](./check-general-text-drift-after-merging-a-lora-adapter.md) — 
 - [Deduplicate Training Data Before Fine-Tuning](./deduplicate-training-data-before-fine-tuning.md) — 
 - [Enable Packing with FlashAttention and Document Masks](./enable-packing-with-flash-attention.md) — 
 - [Establish a Prompting Baseline Before Fine-Tuning](./establish-a-prompting-baseline-before-fine-tuning.md) — 
@@ -61,10 +62,12 @@ _No star-tracked entries yet._
 - [Keep a Real Data Anchor When Adding Synthetic Examples](./keep-a-real-data-anchor-when-adding-synthetic-examples.md) — 
 - [Mask Prompt Tokens So Loss Trains Only on the Completion](./mask-prompt-tokens-in-the-training-loss.md) — 
 - [Match Training and Inference Prompt Formats Exactly](./match-training-and-inference-prompt-formats.md) — 
+- [Measure Forgetting and Plasticity on Every Sequential Post-Training Checkpoint](./measure-forgetting-and-plasticity-on-every-sequential-post-training-checkpoint.md) — 
 - [Merge QLoRA Adapters into a 16-Bit Base Model](./merge-qlora-into-fp16-base.md) — 
 - [Mix In General Data to Prevent Catastrophic Forgetting](./mix-in-general-data-to-prevent-forgetting.md) — 
 - [Prefer Data Quality Over Quantity for Instruction Tuning](./prefer-data-quality-over-quantity.md) — 
 - [Record Provenance and Consent for Every Fine-Tuning Example](./record-provenance-and-consent-for-fine-tuning-data.md) — 
+- [Run Harm and Attack Evals After Domain LoRA](./run-harm-and-attack-evals-after-domain-lora.md) — 
 - [Set Effective Batch Size with Gradient Accumulation](./set-effective-batch-with-gradient-accumulation.md) — 
 - [Set a Fresh LR Schedule When Resuming with New Data](./set-fresh-lr-schedule-when-resuming.md) — 
 - [Set max_lora_rank to the Highest Adapter Rank](./set-max-lora-rank-for-multi-lora-serving.md) — 

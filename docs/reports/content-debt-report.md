@@ -51,27 +51,28 @@ Total suppressed findings: **425** (see `docs/editorial-baseline.json`).
 
 ## 2. Enrichment status (verification debt)
 
-Total content entries: **2151** — `draft` share: **0.0%**.
+Total content entries: **2482** — `draft` share: **13.3%**.
 
 | Status | Count | Share |
 |---|---:|---:|
-| reviewed | 2098 | 97.5% |
-| unset | 30 | 1.4% |
-| verified | 23 | 1.1% |
+| reviewed | 2098 | 84.5% |
+| draft | 331 | 13.3% |
+| unset | 30 | 1.2% |
+| verified | 23 | 0.9% |
 
 ### By type
 
 | Type | Total | Breakdown |
 |---|---:|---|
-| project | 669 | reviewed: 659, verified: 10 |
-| tool | 459 | reviewed: 449, verified: 10 |
-| tip | 337 | reviewed: 337 |
-| paper | 294 | reviewed: 291, verified: 3 |
-| benchmark | 212 | reviewed: 212 |
-| guide | 60 | reviewed: 32, unset: 28 |
+| project | 731 | reviewed: 659, draft: 62, verified: 10 |
+| tool | 510 | reviewed: 449, draft: 51, verified: 10 |
+| paper | 419 | reviewed: 291, draft: 125, verified: 3 |
+| tip | 361 | reviewed: 337, draft: 24 |
+| benchmark | 237 | reviewed: 212, draft: 25 |
+| guide | 74 | reviewed: 32, unset: 28, draft: 14 |
+| architecture | 47 | reviewed: 29, draft: 18 |
+| person | 37 | reviewed: 25, draft: 12 |
 | community | 33 | reviewed: 33 |
-| architecture | 29 | reviewed: 29 |
-| person | 25 | reviewed: 25 |
 | observability | 16 | reviewed: 16 |
 | build-example | 11 | reviewed: 11 |
 | trend | 4 | reviewed: 4 |

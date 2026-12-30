@@ -27,6 +27,8 @@ Whether to use a model at all for a given task (e.g. RAG vs fine-tuning as the m
 
 ### Recently Added
 
+- [Agent Performance Investment: Bigger Base Model vs Harness Engineering vs Domain Post-Training](./agent-performance-investment.md)
+- [Agent Refusal: Prompt Rules vs Calibrated Refusal Training vs Policy-Lease Abstention](./agent-refusal-calibration.md)
 - [Self-Host Open Weights vs Hosted Model API: Who Should Run the GPU?](./self-host-vs-hosted-api.md)
 - [Choosing an Agent Framework: State Model, Language, and Provider Constraints](./choose-agent-framework.md)
 - [Choosing a Model: Local vs Cloud, and Routing by Primary Need](./choose-llm.md)
@@ -37,6 +39,8 @@ _No star-tracked entries yet._
 
 ### Browse All
 
+- [Agent Performance Investment: Bigger Base Model vs Harness Engineering vs Domain Post-Training](./agent-performance-investment.md) — 
+- [Agent Refusal: Prompt Rules vs Calibrated Refusal Training vs Policy-Lease Abstention](./agent-refusal-calibration.md) — 
 - [Choosing an Agent Framework: State Model, Language, and Provider Constraints](./choose-agent-framework.md) — 
 - [Choosing a Model: Local vs Cloud, and Routing by Primary Need](./choose-llm.md) — 
 - [Self-Host Open Weights vs Hosted Model API: Who Should Run the GPU?](./self-host-vs-hosted-api.md) — 

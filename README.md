@@ -136,20 +136,20 @@ Current generated stats:
 <!-- AUTO-GENERATED STATS TABLE — do not edit; run `pnpm run generate:readme-stats` -->
 | Type | Count |
 |---|---:|
-| Projects | 669 |
-| Tools | 459 |
-| Papers | 294 |
-| Tips | 337 |
-| Guides | 60 |
-| Benchmarks | 212 |
-| People | 25 |
+| Projects | 731 |
+| Tools | 510 |
+| Papers | 419 |
+| Tips | 361 |
+| Guides | 74 |
+| Benchmarks | 237 |
+| People | 37 |
 | Community | 33 |
-| Architectures | 29 |
+| Architectures | 47 |
 | Build examples | 11 |
 | Observability | 16 |
 | Trends | 4 |
 | Digests | 2 |
-| Total content entries | 2151 |
+| Total content entries | 2482 |
 <!-- /AUTO-GENERATED STATS TABLE -->
 
 Browse the generated statistics in [`data/stats.json`](./data/stats.json). The table above is regenerated from that file by `pnpm run generate:readme-stats`; do not hand-edit it. `pnpm run check:counts` fails CI if any published count drifts from `data/stats.json`.
@@ -267,9 +267,9 @@ The four tool definitions come from [`web/public/mcp.json`](./web/public/mcp.jso
 
 | Tool | What it does |
 |---|---|
-| `search_arsenal` | Keyword search across all 2,151 entries (optional `vertical` and `phase` filters) |
+| `search_arsenal` | Keyword search across all 2,482 entries (optional `vertical` and `phase` filters) |
 | `get_entry_dossier` | Full dossier for an entry id, with its canonical site URL |
-| `list_architectures` | The 29 architecture decision trees (optional `category` filter) |
+| `list_architectures` | The 47 architecture decision trees (optional `category` filter) |
 | `compare_entries` | Side-by-side comparison of two entries |
 
 Register it with an MCP client. Example for Claude Desktop's `claude_desktop_config.json`:

@@ -6,27 +6,27 @@
 
 | Sub-section | Count | Last Updated |
 |---|---:|---|
-| [agents and orchestration](./agents-and-orchestration/) | 50 entries | 2026-12-27 |
-| [cost and performance](./cost-and-performance/) | 36 entries | 2026-12-27 |
-| [debugging and observability](./debugging-and-observability/) | 43 entries | 2026-12-27 |
-| [evaluation](./evaluation/) | 44 entries | 2026-12-27 |
-| [fine tuning](./fine-tuning/) | 34 entries | 2026-12-27 |
-| [inference and serving](./inference-and-serving/) | 46 entries | 2026-12-27 |
-| [prompting](./prompting/) | 41 entries | 2026-12-27 |
-| [rag and retrieval](./rag-and-retrieval/) | 43 entries | 2026-12-27 |
+| [agents and orchestration](./agents-and-orchestration/) | 54 entries | 2026-12-29 |
+| [cost and performance](./cost-and-performance/) | 38 entries | 2026-12-29 |
+| [debugging and observability](./debugging-and-observability/) | 45 entries | 2026-12-29 |
+| [evaluation](./evaluation/) | 48 entries | 2026-12-29 |
+| [fine tuning](./fine-tuning/) | 37 entries | 2026-12-29 |
+| [inference and serving](./inference-and-serving/) | 49 entries | 2026-12-29 |
+| [prompting](./prompting/) | 44 entries | 2026-12-29 |
+| [rag and retrieval](./rag-and-retrieval/) | 46 entries | 2026-12-29 |
 
 ## Recently Added
 
-- [Add a Dry-Run Mode to Agent Write Tools](./agents-and-orchestration/add-a-dry-run-mode-to-agent-write-tools.md)
-- [Add Recursive Summaries for Broad Questions](./rag-and-retrieval/add-recursive-summaries-for-broad-questions.md)
-- [Add Unanswerable Cases to Eval Sets](./evaluation/add-unanswerable-cases-to-eval-sets.md)
-- [Add EOS to Completion Labels and Verify Stop Behavior](./fine-tuning/append-eos-to-completion-labels.md)
-- [Apply Embedding Model Query and Passage Prefixes](./rag-and-retrieval/apply-embedding-model-query-and-passage-prefixes.md)
-- [Ask for SEARCH/REPLACE Blocks for Code Edits](./prompting/ask-for-search-replace-blocks-for-code-edits.md)
-- [Ask the Model to Critique and Rewrite Your Prompt](./prompting/ask-the-model-to-critique-and-rewrite-your-prompt.md)
-- [Store Online Eval Scores on the Trace That Produced Them](./debugging-and-observability/attach-online-eval-scores-to-traces.md)
-- [Avoid Assistant Prefill on Newer Claude Models](./prompting/avoid-assistant-prefill-on-newer-claude-models.md)
-- [Test a Cheaper Model on Sampled Production Traces First](./cost-and-performance/backtest-a-cheaper-model-on-sampled-traces.md)
+- [Measure Recurrent State When Measuring Prefix Cache Reuse](./inference-and-serving/account-for-recurrent-state-when-measuring-prefix-cache-reuse.md)
+- [Flag Reasoning Traces Truncated Before the Answer](./inference-and-serving/alert-on-reasoning-traces-truncated-before-the-answer.md)
+- [Test General-Text Drift After Merging a LoRA Adapter](./fine-tuning/check-general-text-drift-after-merging-a-lora-adapter.md)
+- [Classify Known and Unknown Questions Before Stating the Closed-Book Answer](./prompting/classify-known-vs-unknown-questions-before-stating-the-closed-book-answer.md)
+- [Add Symbol Index Navigation to Coding Agents Before Text Search](./cost-and-performance/expose-a-symbol-index-to-coding-agents-before-text-search.md)
+- [Filter Agent Changes With a Judge Only When Replacements Are Cheap](./cost-and-performance/filter-agent-changes-with-a-judge-only-when-replacements-are-cheap.md)
+- [Increase the Candidate Pool When Memory Retrieval Underfills the Budget](./rag-and-retrieval/increase-candidate-pool-when-memory-retrieval-underfills-the-budget.md)
+- [Keep Authorization Facts in a Ledger Outside Compacted Context](./agents-and-orchestration/keep-authorization-facts-in-a-ledger-outside-compacted-context.md)
+- [Keep Edge Memory Writes LLM-Free and Resolve Dates With Rules](./rag-and-retrieval/keep-edge-memory-writes-llm-free.md)
+- [Log the Semantic Contract Beside Numeric Answers](./debugging-and-observability/log-the-semantic-contract-beside-numeric-answers.md)
 
 ## Most Popular
 
@@ -34,6 +34,7 @@ _No star-tracked entries yet._
 
 ## Browse All
 
+- [Measure Recurrent State When Measuring Prefix Cache Reuse](./inference-and-serving/account-for-recurrent-state-when-measuring-prefix-cache-reuse.md) — 
 - [Add a Dry-Run Mode to Agent Write Tools](./agents-and-orchestration/add-a-dry-run-mode-to-agent-write-tools.md) — 
 - [Add A Max Step Budget To Every Agent Loop](./agents-and-orchestration/add-a-max-step-budget-to-every-agent.md) — 
 - [Keep the Smallest Failing Prompt for Every Recurring Issue](./debugging-and-observability/add-a-minimal-reproduction-prompt.md) — 
@@ -46,6 +47,7 @@ _No star-tracked entries yet._
 - [Add Unanswerable Cases to Eval Sets](./evaluation/add-unanswerable-cases-to-eval-sets.md) — 
 - [Alarm on Agent Sessions That Never Reach a Terminal State](./cost-and-performance/alarm-on-agent-sessions-without-terminal-state.md) — 
 - [Alarm on Empty and Unparseable Responses](./debugging-and-observability/alarm-on-empty-and-unparseable-responses.md) — 
+- [Flag Reasoning Traces Truncated Before the Answer](./inference-and-serving/alert-on-reasoning-traces-truncated-before-the-answer.md) — 
 - [Allowlist Tools Per Agent Role](./agents-and-orchestration/allowlist-tools-per-agent-role.md) — 
 - [Add EOS to Completion Labels and Verify Stop Behavior](./fine-tuning/append-eos-to-completion-labels.md) — 
 - [Apply Embedding Model Query and Passage Prefixes](./rag-and-retrieval/apply-embedding-model-query-and-passage-prefixes.md) — 
@@ -77,6 +79,7 @@ _No star-tracked entries yet._
 - [Cap Tool Result Size Before Appending It to Context](./cost-and-performance/cap-tool-result-size-before-appending-to-context.md) — 
 - [Capture the Starting State and Tool Fixtures Needed to Replay Agent Runs](./debugging-and-observability/capture-starting-state-and-tool-fixtures-for-replay.md) — 
 - [Validate Eval Splits for Duplicates and Overlap Before Reporting Scores](./evaluation/check-eval-splits-for-duplicates-and-overlap-before-reporting-scores.md) — 
+- [Test General-Text Drift After Merging a LoRA Adapter](./fine-tuning/check-general-text-drift-after-merging-a-lora-adapter.md) — 
 - [Checkpoint Agent State After Each Side-Effecting Tool Call](./agents-and-orchestration/checkpoint-agent-state-after-each-tool-call.md) — 
 - [Choose Chunk Size by Expected Answer Span Length, Not a Default](./rag-and-retrieval/choose-chunk-size-by-answer-span-length.md) — 
 - [Choose INT4 Quantization Only After Explicit Task-Quality Testing](./inference-and-serving/choose-int4-only-after-quality-tests.md) — 
@@ -84,6 +87,7 @@ _No star-tracked entries yet._
 - [Chunk by Document Structure So Clauses Keep Their Exceptions](./rag-and-retrieval/chunk-by-document-structure-so-clauses-keep-their-exceptions.md) — 
 - [Chunk Code by Symbol Boundaries and Keep the Repository Path](./rag-and-retrieval/chunk-code-by-symbol-boundaries-and-repo-path.md) — 
 - [Classify Failures by Root Cause Before Changing Prompts](./debugging-and-observability/classify-failures-before-fixing-prompts.md) — 
+- [Classify Known and Unknown Questions Before Stating the Closed-Book Answer](./prompting/classify-known-vs-unknown-questions-before-stating-the-closed-book-answer.md) — 
 - [Truncate or Summarize Tool Outputs Before They Enter Agent Context](./agents-and-orchestration/compact-tool-outputs-before-adding-to-context.md) — 
 - [Compress or Filter Retrieved Chunks When Context Cost Dominates](./cost-and-performance/compress-retrieved-context-before-generation.md) — 
 - [Constrain Answer Length When Comparing Outputs With an LLM Judge](./evaluation/constrain-answer-length-when-comparing-outputs-with-an-llm-judge.md) — 
@@ -121,7 +125,9 @@ _No star-tracked entries yet._
 - [Evaluate Retrieval and Generation Separately](./evaluation/evaluate-retrieval-and-generation-separately.md) — 
 - [Evaluate the End-to-End Task, Not Only Components](./evaluation/evaluate-the-end-to-end-task-not-only-components.md) — 
 - [Separate Synthetic, Canary, and Eval Traffic From User-Facing Metrics](./debugging-and-observability/exclude-synthetic-traffic-from-user-metrics.md) — 
+- [Add Symbol Index Navigation to Coding Agents Before Text Search](./cost-and-performance/expose-a-symbol-index-to-coding-agents-before-text-search.md) — 
 - [Fail Eval Runs on Forbidden Actions Even When the Task Succeeds](./evaluation/fail-eval-runs-on-forbidden-actions-even-if-task-succeeds.md) — 
+- [Filter Agent Changes With a Judge Only When Replacements Are Cheap](./cost-and-performance/filter-agent-changes-with-a-judge-only-when-replacements-are-cheap.md) — 
 - [Filter Chunks by Validity Date at Query Time](./rag-and-retrieval/filter-chunks-by-validity-date-at-query-time.md) — 
 - [Filter DPO Pairs for Extreme Length Differences](./fine-tuning/filter-dpo-pairs-for-length-bias.md) — 
 - [Filter Fine-Tuning Data for Eval Contamination Before Training](./fine-tuning/filter-fine-tuning-data-for-eval-contamination.md) — 
@@ -137,12 +143,15 @@ _No star-tracked entries yet._
 - [Group MCP Tools by Intent, Not API Endpoints](./agents-and-orchestration/group-mcp-tools-by-intent-not-endpoint.md) — 
 - [Hold Out an Eval Set Before Any Training Run Touches the Data](./fine-tuning/hold-out-an-eval-set-before-any-training.md) — 
 - [Report Citation Precision and Coverage in RAG Evals](./rag-and-retrieval/include-citation-precision-and-coverage-in-rag-evals.md) — 
+- [Increase the Candidate Pool When Memory Retrieval Underfills the Budget](./rag-and-retrieval/increase-candidate-pool-when-memory-retrieval-underfills-the-budget.md) — 
 - [Inspect Retrieved Chunks Alongside the Answer When Debugging Hallucinations](./debugging-and-observability/inspect-retrieved-chunks-beside-the-answer.md) — 
 - [Inspect a Random Sample of Training Data by Hand Before Every Run](./fine-tuning/inspect-your-training-data-by-hand.md) — 
 - [Instruct the Model to Answer Only From Retrieved Context, With a No-Answer Escape Hatch](./rag-and-retrieval/instruct-the-model-to-answer-only-from-retrieved-context.md) — 
 - [Keep a Kill Switch for Risky Agent Tools](./agents-and-orchestration/keep-a-kill-switch-for-agent-actions.md) — 
 - [Keep a Real Data Anchor When Adding Synthetic Examples](./fine-tuning/keep-a-real-data-anchor-when-adding-synthetic-examples.md) — 
 - [Keep Agent Skills Small and Focused, Not Exhaustive](./agents-and-orchestration/keep-agent-skills-small-and-focused.md) — 
+- [Keep Authorization Facts in a Ledger Outside Compacted Context](./agents-and-orchestration/keep-authorization-facts-in-a-ledger-outside-compacted-context.md) — 
+- [Keep Edge Memory Writes LLM-Free and Resolve Dates With Rules](./rag-and-retrieval/keep-edge-memory-writes-llm-free.md) — 
 - [Keep Grading Tests Out of the Agent Sandbox](./evaluation/keep-grading-tests-out-of-the-agent-sandbox.md) — 
 - [Keep Instructions Outside Retrieved Context](./rag-and-retrieval/keep-instructions-outside-retrieved-context.md) — 
 - [Keep Local Model Weight Files Out of Git](./inference-and-serving/keep-model-files-out-of-git.md) — 
@@ -159,6 +168,7 @@ _No star-tracked entries yet._
 - [Log Both the Raw Model Output and the Parsed Result](./debugging-and-observability/log-raw-and-parsed-model-outputs.md) — 
 - [Log the Retrieved Context for Every RAG Answer](./debugging-and-observability/log-retrieved-context.md) — 
 - [Log Stream Abort Reason and Partial Output on Early Termination](./debugging-and-observability/log-stream-abort-reason-and-partial-output.md) — 
+- [Log the Semantic Contract Beside Numeric Answers](./debugging-and-observability/log-the-semantic-contract-beside-numeric-answers.md) — 
 - [Log Token Counts and Cost Per Request](./debugging-and-observability/log-token-counts-and-cost-per-request.md) — 
 - [Make Agent Success Criteria Machine-Checkable, Not Self-Reported](./agents-and-orchestration/make-success-criteria-machine-checkable.md) — 
 - [Make Tool-Argument and Content Logging Opt-In by Default](./debugging-and-observability/make-tool-argument-logging-opt-in-by-default.md) — 
@@ -170,6 +180,7 @@ _No star-tracked entries yet._
 - [Match Training and Inference Prompt Formats Exactly](./fine-tuning/match-training-and-inference-prompt-formats.md) — 
 - [Measure Effective Task Completion Under Load, Not Only Output Quality](./inference-and-serving/measure-effective-task-completion-under-load.md) — 
 - [Measure Time-to-First-Token Separately From Total Generation Time](./cost-and-performance/measure-first-token-latency.md) — 
+- [Measure Forgetting and Plasticity on Every Sequential Post-Training Checkpoint](./fine-tuning/measure-forgetting-and-plasticity-on-every-sequential-post-training-checkpoint.md) — 
 - [Track KV Cache Hit Rate for Long-Context Serving Economics](./inference-and-serving/measure-kv-cache-hit-rate.md) — 
 - [Measure p50, p95, and p99 Task Profiles Before Sizing Agent Capacity](./cost-and-performance/measure-p50-p95-p99-task-profiles.md) — 
 - [Measure Progress Against a Baseline and Ceiling, Not Pass/Fail](./evaluation/measure-progress-against-a-baseline-and-ceiling.md) — 
@@ -209,7 +220,9 @@ _No star-tracked entries yet._
 - [Tune Chunk Overlap Only After Chunk Size Is Set](./rag-and-retrieval/rag-chunk-overlap-tuning.md) — 
 - [Rank Chunks With Maximal Marginal Relevance for Diversity](./rag-and-retrieval/rank-chunks-with-maximal-marginal-relevance-for-diversity.md) — 
 - [Rank Context Sections by Expected Usefulness, Not Chronology](./prompting/rank-context-by-expected-usefulness.md) — 
+- [Rate Agent Guidance by Observed Effectiveness, Not Similarity Alone](./agents-and-orchestration/rate-agent-guidance-by-observed-effectiveness.md) — 
 - [Rate-Limit and Cap Spend Per User](./inference-and-serving/rate-limit-and-cap-spend-per-user.md) — 
+- [Label Top Retrieved Code Candidates Before Comparing Embeddings](./evaluation/re-annotate-top-retrieved-code-candidates-before-comparing-embeddings.md) — 
 - [Read a Sample of Production Traces Every Week](./debugging-and-observability/read-a-sample-of-production-traces-every-week.md) — 
 - [Read a Progress File to Resume Long-Running Agents](./agents-and-orchestration/read-progress-file-to-resume-long-running-agents.md) — 
 - [Record Agent Loop Exit Reason and Iteration Count on Every Run](./debugging-and-observability/record-agent-loop-exit-reason-and-iteration-count.md) — 
@@ -224,6 +237,7 @@ _No star-tracked entries yet._
 - [Replay Captured Traces to Size Serving Capacity](./inference-and-serving/replay-captured-traces-to-size-serving-capacity.md) — 
 - [Replay a Failing Trace With Exactly One Variable Changed](./debugging-and-observability/replay-the-same-trace-with-one-variable-changed.md) — 
 - [Report Confidence Intervals on Small-Set Eval Scores](./evaluation/report-confidence-intervals-on-eval-scores.md) — 
+- [Report Rubric Sensitivity Before Acting on Eval Deltas](./evaluation/report-rubric-sensitivity-before-acting-on-eval-deltas.md) — 
 - [Report Tool Choice, Arguments, and Outcome as Separate Named Scores](./evaluation/report-tool-choice-arguments-and-outcome-separately.md) — 
 - [Request the Final Usage Chunk on Streaming Calls](./inference-and-serving/request-stream-usage-chunks.md) — 
 - [Require an Explicit Abstention Branch With Evidence](./prompting/require-an-explicit-abstention-branch-with-evidence.md) — 
@@ -235,11 +249,15 @@ _No star-tracked entries yet._
 - [Set an Explicit Data Retention Policy for Stored Prompts Before Launch](./debugging-and-observability/review-data-retention-for-prompts.md) — 
 - [Route Alerts Through a Triage Gate Before Starting an Agent](./cost-and-performance/route-alerts-through-a-triage-gate.md) — 
 - [Route Easy Requests to a Smaller Model First](./inference-and-serving/route-easy-requests-to-a-smaller-model-first.md) — 
+- [Route Long Local-Context Prompts to Retrieval or Cloud](./prompting/route-long-local-context-prompts-to-retrieval-or-cloud.md) — 
 - [Classify Task Difficulty and Route Easy Requests to Cheaper Models](./cost-and-performance/route-simple-tasks-to-smaller-models.md) — 
 - [Run a Fast Eval Per Commit and a Full Eval Nightly](./evaluation/run-a-fast-eval-per-commit-and-a-full-eval-nightly.md) — 
+- [Run Agent Memory as Executable Procedures Instead of Rereading Prose](./agents-and-orchestration/run-agent-memory-as-executable-procedures.md) — 
 - [Run Evals Multiple Times Before Trusting Small Deltas](./evaluation/run-evals-multiple-times-before-trusting-deltas.md) — 
 - [Run Grading on a Pristine Image After Capturing the Agent Diff](./evaluation/run-grading-on-a-pristine-image-after-capturing-the-agent-diff.md) — 
+- [Run Harm and Attack Evals After Domain LoRA](./fine-tuning/run-harm-and-attack-evals-after-domain-lora.md) — 
 - [Run Independent Judge Trials and Report the Flip Rate](./evaluation/run-independent-judge-trials-and-report-the-flip-rate.md) — 
+- [Run Memory-Free Attempts Before Injecting One Prior Record](./agents-and-orchestration/run-memory-free-attempts-before-injecting-a-prior-record.md) — 
 - [Run Pairwise Judge Prompts in Both Orders](./evaluation/run-pairwise-judge-prompts-in-both-orders.md) — 
 - [Run Parallel Coding Agents in Separate Git Worktrees](./agents-and-orchestration/run-parallel-coding-agents-in-separate-git-worktrees.md) — 
 - [Run a Prompt-Injection Regression Suite on Every CI Run](./evaluation/run-prompt-injection-regression-tests.md) — 
@@ -257,6 +275,8 @@ _No star-tracked entries yet._
 - [Separate Offline Batch Generation From Interactive Chat Serving](./inference-and-serving/separate-offline-batch-jobs-from-chat-serving.md) — 
 - [Separate Planner and Executor Permissions in Multi-Step Agents](./agents-and-orchestration/separate-planner-and-executor-permissions.md) — 
 - [Separate Prefill and Decode Pools with Disaggregated Serving](./inference-and-serving/separate-prefill-and-decode-pools.md) — 
+- [Separate Response-Strategy Labels From Quality Scores in Conversation Evals](./evaluation/separate-response-strategy-labels-from-quality-scores-in-conversation-evals.md) — 
+- [Separate Search Hunches From Retrieved Evidence in the Prompt](./prompting/separate-search-hunches-from-retrieved-evidence.md) — 
 - [Separate System Rules From Task-Specific Instructions](./prompting/separate-system-and-task-prompts.md) — 
 - [Separate Untrusted-Input Agents From Acting Agents](./agents-and-orchestration/separate-untrusted-input-agents-from-acting-agents.md) — 
 - [Separate User Content From System Instructions With Roles and Delimiters](./prompting/separate-user-content-from-system-instructions.md) — 
@@ -289,6 +309,7 @@ _No star-tracked entries yet._
 - [Start With Zero Chunk Overlap, Then Add It Where Needed](./rag-and-retrieval/start-with-zero-chunk-overlap.md) — 
 - [State Negative Constraints as Testable Rules, Not Vague Warnings](./prompting/state-negative-constraints-as-testable-rules.md) — 
 - [Store ACL and Tenant Metadata on Every Chunk](./rag-and-retrieval/store-acl-and-tenant-metadata-on-every-chunk.md) — 
+- [Store Graph Triplets in a Separate Search Index](./rag-and-retrieval/store-graph-triplets-in-a-separate-search-index.md) — 
 - [Store Parser and Chunker Version With Every Chunk](./rag-and-retrieval/store-parser-version-with-every-chunk.md) — 
 - [Store the Exact Prompt Version in Every Trace](./debugging-and-observability/store-prompt-version-in-every-trace.md) — 
 - [Store Prompts With Explicit Release Version Identifiers](./prompting/store-prompts-with-release-versions.md) — 
@@ -310,6 +331,7 @@ _No star-tracked entries yet._
 - [Trace Tool Call Arguments and Return Values, Not Just Final Answers](./debugging-and-observability/trace-tool-inputs-and-outputs.md) — 
 - [Track LLM Cost Broken Down Per Feature, Not Only in Aggregate](./cost-and-performance/track-cost-per-feature.md) — 
 - [Track Cost Per Successful Outcome, Not Just Cost Per Model Call](./cost-and-performance/track-cost-per-successful-outcome.md) — 
+- [Track Per-Agent Model Calls and Tool Starts With Tracing Callbacks](./debugging-and-observability/track-per-agent-model-calls-and-tool-starts-with-tracing-callbacks.md) — 
 - [Track Queue Depth and TTFT in Prometheus](./inference-and-serving/track-queue-depth-and-ttft-metrics.md) — 
 - [Track Refusal and Non-Answer Rates as a First-Class Regression Signal](./debugging-and-observability/track-refusal-rates-as-a-regression-signal.md) — 
 - [Use BF16 Training on Ampere-or-Newer GPUs](./fine-tuning/train-in-bf16-on-modern-gpus.md) — 
@@ -352,6 +374,8 @@ _No star-tracked entries yet._
 - [Validate Eval Tasks With Empty and Reference Patches](./evaluation/validate-eval-tasks-with-empty-and-reference-patches.md) — 
 - [Validate LLM Judges Against Human Labels Before Trusting Their Scores](./evaluation/validate-llm-judges-against-human-labels.md) — 
 - [Validate Retrieval Quality Before Generating an Answer](./rag-and-retrieval/validate-retrieval-quality-before-generating-an-answer.md) — 
+- [Validate a Serving Simulator Against Fused Kernel Latency Before Capacity Planning](./inference-and-serving/validate-serving-simulator-against-fused-kernel-latency-before-capacity-planning.md) — 
+- [Validate the Scorer Before Comparing Parser or Model Outputs](./evaluation/validate-the-scorer-before-comparing-parser-or-model-outputs.md) — 
 - [Validate Tool Arguments Before Execution, Not Inside the Tool](./agents-and-orchestration/validate-tool-arguments-before-execution.md) — 
 - [Validate Tool Arguments Server-Side Before Execution](./agents-and-orchestration/validate-tool-arguments-server-side-before-execution.md) — 
 - [Validate Tool-Call Trajectories Against Task DAG Constraints](./evaluation/validate-tool-call-trajectories-against-task-dag-constraints.md) — 

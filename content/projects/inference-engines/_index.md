@@ -33,16 +33,16 @@ Before selecting an inference engine:
 
 ### Recently Added
 
+- [hipEngine](./hipengine.md)
+- [inferzero](./inferzero.md)
+- [Infire](./infire.md)
+- [muse-inference](./muse-inference.md)
+- [ZINC](./zinc.md)
 - [DeepInfer](./deepinfer.md)
 - [ExecuTorch](./executorch.md)
 - [ik_llama.cpp](./ik-llama-cpp.md)
 - [IREE](./iree.md)
 - [KoboldCpp](./koboldcpp.md)
-- [LiteRT](./litert.md)
-- [NIXL (NVIDIA Inference Xfer Library)](./nixl.md)
-- [OGX (Open GenAI Stack)](./ogx.md)
-- [Sonar](./sonar-engine.md)
-- [TabbyAPI](./tabbyapi.md)
 
 ### Most Popular
 
@@ -82,9 +82,12 @@ Before selecting an inference engine:
 - [alphafold3](./google-deepmind-alphafold3.md) — AlphaFold 3 inference pipeline for biomolecular complex structure and interaction prediction
 - [GPTCache](./gptcache.md) — A semantic cache for LLM applications that stores past query embeddings and responses to serve similar future queries from cache, cutting API cost and latency
 - [Hugging Face Optimum](./hf-optimum.md) — Hugging Face's extension of Transformers that accelerates training and inference on specialized hardware via ONNX Runtime, TensorRT, OpenVINO
+- [hipEngine](./hipengine.md) — ROCm-native local inference engine for AMD Radeon GPUs with custom HIP kernels, continuous batching and OpenAI-compatible serving
 - [transformers.js](./huggingface-transformers-js.md) — Runs Transformer models in browsers and Node with ONNX Runtime Web, WebGPU, and WASM backends
 - [ik_llama.cpp](./ik-llama-cpp.md) — llama.cpp fork with extra quantization formats, CPU-focused kernels, and serving features that diverged from upstream in 2024
 - [Inferrax](./inferrax.md) — Independent Rust and Metal LLM inference engine for Apple Silicon that hosts large MoE models with bounded selective residency
+- [inferzero](./inferzero.md) — From-scratch C++ inference engine for Intel integrated and Arc GPUs, with GGUF loading, MoE SSD streaming and compatible APIs
+- [Infire](./infire.md) — Cloudflare's Rust inference engine reference implementation with CUDA kernels, multi-GPU MoE support and RDMA prefill/decode disaggregation
 - [IREE](./iree.md) — MLIR-based compiler and runtime that lowers ML models to a portable IR for CPUs, GPUs, and edge accelerators
 - [KoboldCpp](./koboldcpp.md) — Single-file GGUF runner with a bundled web UI, local API, and CPU, CUDA, Vulkan, Metal, and ROCm backends
 - [KTransformers](./ktransformers.md) — CPU/GPU heterogeneous inference for giant MoE models — experts on CPU with AMX kernels, attention on GPU, running DeepSeek-class models on desktops
@@ -103,6 +106,7 @@ Before selecting an inference engine:
 - [MLC LLM](./mlc-llm.md) — ML-compilation deployment engine: one model definition compiled to Metal, Vulkan, CUDA, ROCm, WebGPU, OpenCL and WASM for phones, browsers and desktops
 - [mllm](./mllm.md) — C++ multimodal LLM runtime for mobile and edge devices with vision and inference benchmarks
 - [NVIDIA Model Optimizer (ModelOpt)](./model-optimizer.md) — NVIDIA library for quantization, pruning, distillation, NAS, speculative decoding, and sparsity across PyTorch, ONNX, and Hugging Face models
+- [muse-inference](./muse-inference.md) — Meta's standalone local inference engine for Muse Glimmer models, with ExecuTorch backends and an OpenAI-compatible HTTP API
 - [NIXL (NVIDIA Inference Xfer Library)](./nixl.md) — Point-to-point transfer library for disaggregated inference that moves KV cache and tensors across CPU, GPU, storage, and network backends
 - [Nunchaku (SVDQuant)](./nunchaku.md) — An inference engine implementing SVDQuant 4-bit quantization for diffusion transformers, absorbing outliers via low-rank components to run big image models on
 - [DALI](./nvidia-dali.md) — GPU-accelerated data loading and augmentation library whose operator graph and execution engine keep accelerators busy during training and inference
@@ -140,3 +144,4 @@ Before selecting an inference engine:
 - [whisper.cpp](./whisper-cpp.md) — A dependency-free C/C++ port of OpenAI's Whisper that runs speech-to-text on CPU and consumer hardware via the ggml/GGUF tensor library
 - [WhisperX](./whisperx.md) — Whisper transcription with accurate word-level timestamps (forced phoneme alignment) and speaker diarization, at 70x-realtime batched throughput
 - [xLLM](./xllm.md) — Inference engine for LLMs, VLMs, and DiT models optimized for Huawei Ascend and other non-NVIDIA AI accelerators
+- [ZINC](./zinc.md) — Zig inference engine for GGUF models on AMD Radeon GPUs and Apple Silicon, with OpenAI API, browser chat and speculative drafting

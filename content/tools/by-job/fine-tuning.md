@@ -173,9 +173,13 @@ This table is exhaustive for tools tagged with job = fine-tuning.
 | Tool | Phase | Cost model | Free tier | Self-hostable | Open source | Stack | Verdict |
 |---|---|---|---|---|---|---|---|
 | [Hugging Face Accelerate](../model-layer/accelerate.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| [Agnes Harness Post-Training Workbench](../model-layer/agnes-harness-posttrain.md) | model layer | open-source | Yes | Yes | Yes | typescript | watching |
+| [AI21 Platform](../model-layer/ai21-platform.md) | model layer | paid | No | No | No | python | solid-choice |
+| [Applied Compute Data Engine](../model-layer/applied-compute-data-engine.md) | model layer | paid | No | No | No | python | watching |
 | [Axolotl](../model-layer/axolotl.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [bitsandbytes](../model-layer/bitsandbytes.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [DeepSpeed](../model-layer/deepspeed.md) | model layer | open-source | Yes | Yes | Yes | python, cpp | recommended |
+| [frugl](../model-layer/frugl.md) | model layer | open-source | Yes | Yes | Yes | rust | watching |
 | [Liger Kernel](../model-layer/liger-kernel.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [LLaMA-Factory](../model-layer/llamafactory.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [llmfit](../model-layer/llmfit.md) | model layer | open-source | Yes | Yes | Yes | rust | recommended |
@@ -184,6 +188,7 @@ This table is exhaustive for tools tagged with job = fine-tuning.
 | [Nebius Token Factory](../model-layer/nebius.md) | model layer | usage-based | Yes | No | No | python, polyglot | solid-choice |
 | [oneDNN](../model-layer/onednn.md) | model layer | open-source | Yes | Yes | Yes | cpp | best-in-class |
 | [OpenPipe ART](../model-layer/openpipe-art.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| [OpenPond](../model-layer/openpond.md) | model layer | usage-based | Yes | Yes | Yes | typescript | solid-choice |
 | [OrchestraML](../orchestration/orchestraml.md) | orchestration | freemium | Yes | No | No | python | watching |
 | [Oumi](../model-layer/oumi-tool.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [PEFT](../model-layer/peft.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
@@ -191,7 +196,9 @@ This table is exhaustive for tools tagged with job = fine-tuning.
 | [PyTorch Lightning](../model-layer/pytorch-lightning.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
 | [Ray](../serving-and-deployment/ray.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [REEF](../orchestration/reef.md) | orchestration | open-source | Yes | Yes | Yes | python | watching |
+| [Rogue](../model-layer/roguelm.md) | model layer | open-source | Yes | Yes | Yes | python | use-with-caution |
 | [RunPod](../serving-and-deployment/runpod.md) | serving and deployment | usage-based | No | No | No | python, polyglot | solid-choice |
+| [Ruskin](../model-layer/ruskin.md) | model layer | open-source | Yes | Yes | Yes | python | watching |
 | [Sentence Transformers](../model-layer/sentence-transformers.md) | model layer | open-source | Yes | Yes | Yes | python | best-in-class |
 | [SkyPilot](../serving-and-deployment/skypilot.md) | serving and deployment | open-source | Yes | Yes | Yes | python | recommended |
 | [Tinker](../model-layer/tinker.md) | model layer | usage-based | Yes | No | No | python | solid-choice |
@@ -199,6 +206,7 @@ This table is exhaustive for tools tagged with job = fine-tuning.
 | [torchtune](../model-layer/torchtune.md) | model layer | open-source | Yes | Yes | Yes | python | deprecated |
 | [TRL](../model-layer/trl.md) | model layer | open-source | Yes | Yes | Yes | python | best-in-class |
 | [Unsloth](../model-layer/unsloth.md) | model layer | open-source | Yes | Yes | Yes | python | recommended |
+| [Zettabyte zSUITE](../serving-and-deployment/zettabyte.md) | serving and deployment | usage-based | No | No | No | polyglot | solid-choice |
 <!-- AUTO-GENERATED MATCHING TOOLS ABOVE — do not edit -->
 
 ## Use Cases

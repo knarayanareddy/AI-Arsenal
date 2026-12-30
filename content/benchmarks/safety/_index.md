@@ -14,12 +14,12 @@
 - [Agent Security Bench (ASB)](./agent-security-bench.md)
 - [AgentDojo](./agentdojo.md)
 - [AgentHarm](./agentharm.md)
+- [BabelTox](./babeltox.md)
 - [BountyBench](./bountybench.md)
 - [CVE-Bench](./cve-bench.md)
 - [Cybench](./cybench.md)
 - [CyberGym: AI Agents on Real-World Vulnerability Reproduction](./cybergym.md)
 - [CyberSecEval](./cyberseceval.md)
-- [DecodingTrust: Trustworthiness of GPT Models](./decodingtrust.md)
 
 ## Most Popular
 
@@ -31,6 +31,7 @@ _No star-tracked entries yet._
 - [Agent Security Bench (ASB)](./agent-security-bench.md) — 
 - [AgentDojo](./agentdojo.md) — 
 - [AgentHarm](./agentharm.md) — 
+- [BabelTox](./babeltox.md) — 
 - [BountyBench](./bountybench.md) — 
 - [CVE-Bench](./cve-bench.md) — 
 - [Cybench](./cybench.md) — 
@@ -40,7 +41,9 @@ _No star-tracked entries yet._
 - [Do-Not-Answer](./do-not-answer.md) — 
 - [HarmBench](./harmbench.md) — 
 - [InjecAgent](./injecagent.md) — 
+- [Iris Safety Evaluations (ISE)](./iris-safety-evals.md) — 
 - [JailbreakBench](./jailbreakbench.md) — 
+- [LatentRisk-JA](./latentrisk-ja.md) — 
 - [MCP-SafetyBench: Safety of LLM Agents with Real MCP Servers](./mcp-safetybench.md) — 
 - [MCP Security Bench (MSB)](./mcp-security-bench.md) — 
 - [MCPTox: Tool Poisoning on Real-World MCP Servers](./mcptox.md) — 
