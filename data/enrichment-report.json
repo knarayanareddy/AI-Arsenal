@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-29T02:35:46.166Z",
+  "generated_at": "2027-01-01T17:51:40.937Z",
   "threshold_days": 180,
-  "total_entries": 2482,
-  "queue": 361,
+  "total_entries": 2483,
+  "queue": 362,
   "done": 2121,
   "by_priority": {
-    "p0": 30,
+    "p0": 31,
     "p1": 0,
     "p2": 0,
     "p3": 331
   },
   "by_status": {
-    "(missing)": 30,
+    "(missing)": 31,
     "draft": 331
   },
   "entries": [
@@ -37,12 +37,22 @@
     },
     {
       "priority": "p0",
+      "id": "2027-01",
+      "type": "digest",
+      "path": "content/digests/2027-01/digest.md",
+      "enrichment_status": "(missing)",
+      "last_reviewed": null,
+      "age_days": null,
+      "stale": true
+    },
+    {
+      "priority": "p0",
       "id": "cost-freemium",
       "type": "guide",
       "path": "content/tools/by-cost/cost-freemium.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -52,7 +62,7 @@
       "path": "content/tools/by-cost/cost-open-source.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -62,7 +72,7 @@
       "path": "content/tools/by-cost/cost-paid.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -72,7 +82,7 @@
       "path": "content/tools/by-cost/cost-self-hostable.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -82,7 +92,7 @@
       "path": "content/tools/by-cost/cost-usage-based.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -92,7 +102,7 @@
       "path": "content/tools/by-job/data-labeling.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -102,7 +112,7 @@
       "path": "content/tools/by-job/deployment.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -112,7 +122,7 @@
       "path": "content/tools/by-job/evaluation.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -122,7 +132,7 @@
       "path": "content/tools/by-job/fine-tuning.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -132,7 +142,7 @@
       "path": "content/tools/by-job/memory-management.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -142,7 +152,7 @@
       "path": "content/tools/by-job/model-registry.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -152,7 +162,7 @@
       "path": "content/tools/by-job/orchestration.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -162,7 +172,7 @@
       "path": "content/tools/by-job/production-serving.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -172,7 +182,7 @@
       "path": "content/tools/by-job/prompt-management.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -182,7 +192,7 @@
       "path": "content/tools/by-job/prototyping.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -192,7 +202,7 @@
       "path": "content/tools/by-job/security-and-guardrails.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -202,7 +212,7 @@
       "path": "content/tools/by-stack/stack-cpp.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -212,7 +222,7 @@
       "path": "content/tools/by-stack/stack-go.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -222,7 +232,7 @@
       "path": "content/tools/by-stack/stack-java.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -232,7 +242,7 @@
       "path": "content/tools/by-stack/stack-julia.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -242,7 +252,7 @@
       "path": "content/tools/by-stack/stack-polyglot.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -252,7 +262,7 @@
       "path": "content/tools/by-stack/stack-python.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -262,7 +272,7 @@
       "path": "content/tools/by-stack/stack-ruby.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -272,7 +282,7 @@
       "path": "content/tools/by-stack/stack-rust.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -282,7 +292,7 @@
       "path": "content/tools/by-stack/stack-typescript.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -292,7 +302,7 @@
       "path": "content/tools/by-job/structured-output.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -302,7 +312,7 @@
       "path": "content/tools/by-job/vector-search.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -312,7 +322,7 @@
       "path": "content/tools/by-job/web-scraping.md",
       "enrichment_status": "(missing)",
       "last_reviewed": "2026-12-27",
-      "age_days": 2,
+      "age_days": 5,
       "stale": false
     },
     {
@@ -322,7 +332,7 @@
       "path": "content/benchmarks/code/3dgameagentbench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -332,7 +342,7 @@
       "path": "content/projects/frameworks/402guard.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -342,7 +352,7 @@
       "path": "content/benchmarks/multimodal/aac-bench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -352,7 +362,7 @@
       "path": "content/tips-and-tricks/inference-and-serving/account-for-recurrent-state-when-measuring-prefix-cache-reuse.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -362,7 +372,7 @@
       "path": "content/architectures/system-design/agent-execution-isolation.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -372,7 +382,7 @@
       "path": "content/architectures/evaluation-strategy/agent-harness-evaluation.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -382,7 +392,7 @@
       "path": "content/tools/evaluation-and-observability/agent-leak-scan.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -392,7 +402,7 @@
       "path": "content/projects/data-and-retrieval/agent-memory.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -402,7 +412,7 @@
       "path": "content/architectures/system-design/agent-memory-deletion-policy.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -412,7 +422,7 @@
       "path": "content/architectures/model-selection/agent-performance-investment.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -422,7 +432,7 @@
       "path": "content/architectures/model-selection/agent-refusal-calibration.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -432,7 +442,7 @@
       "path": "content/architectures/data-strategy/agent-skill-storage.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -442,7 +452,7 @@
       "path": "content/architectures/system-design/agent-state-handoff.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -452,7 +462,7 @@
       "path": "content/architectures/system-design/agent-tool-authorization.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -462,7 +472,7 @@
       "path": "content/projects/foundation-models/agent-venus.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -472,7 +482,7 @@
       "path": "content/projects/frameworks/agentjam.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -482,7 +492,7 @@
       "path": "content/tools/model-layer/agnes-harness-posttrain.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -492,7 +502,7 @@
       "path": "content/projects/agent-systems/ai-iam.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -502,7 +512,7 @@
       "path": "content/projects/frameworks/ai-safe2-framework.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -512,7 +522,7 @@
       "path": "content/tools/model-layer/ai21-platform.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -522,7 +532,7 @@
       "path": "content/tips-and-tricks/inference-and-serving/alert-on-reasoning-traces-truncated-before-the-answer.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -532,7 +542,7 @@
       "path": "content/community/people/alison-gopnik.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -542,7 +552,7 @@
       "path": "content/projects/agent-systems/alma.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -552,7 +562,7 @@
       "path": "content/benchmarks/general-llm/ambiguity-nl2ltl.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -562,7 +572,7 @@
       "path": "content/tools/model-layer/applied-compute-data-engine.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -572,7 +582,7 @@
       "path": "content/research/training-and-alignment/arslan-2026-diagnose-then-repair.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -582,7 +592,7 @@
       "path": "content/skills/applied/auditing-agent-memory-deletion.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -592,7 +602,7 @@
       "path": "content/research/retrieval-and-memory/azad-2026-title-anchors-entity-graphs.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -602,7 +612,7 @@
       "path": "content/benchmarks/safety/babeltox.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -612,7 +622,7 @@
       "path": "content/projects/benchmarks-and-evals/benchsage.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -622,7 +632,7 @@
       "path": "content/research/architectures/bicsi-2026-2kb-token-shared-kv-cache.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -632,7 +642,7 @@
       "path": "content/research/agents-and-reasoning/boo-2026-rotus.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -642,7 +652,7 @@
       "path": "content/skills/applied/budgeting-agent-memory-selection-and-order.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -652,7 +662,7 @@
       "path": "content/skills/applied/building-executable-agent-benchmarks.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -662,7 +672,7 @@
       "path": "content/tools/serving-and-deployment/buncha-ai.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -672,7 +682,7 @@
       "path": "content/research/retrieval-and-memory/butt-2026-hidden-cost-rag-own-answer.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -682,7 +692,7 @@
       "path": "content/projects/benchmarks-and-evals/cadflow-bench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -692,7 +702,7 @@
       "path": "content/research/evaluation-and-safety/cano-2026-jailbreak-evaluation-sok.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -702,7 +712,7 @@
       "path": "content/research/training-and-alignment/chadha-2026-rlvr-extreme-ratings-olmo3.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -712,7 +722,7 @@
       "path": "content/research/surveys/chaurasia-2026-visual-document-retrieval-survey.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -722,7 +732,7 @@
       "path": "content/tips-and-tricks/fine-tuning/check-general-text-drift-after-merging-a-lora-adapter.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -732,7 +742,7 @@
       "path": "content/research/retrieval-and-memory/chen-2026-evicompose.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -742,7 +752,7 @@
       "path": "content/research/retrieval-and-memory/chen-2026-handymem.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -752,7 +762,7 @@
       "path": "content/research/training-and-alignment/chen-2026-hi-opd.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -762,7 +772,7 @@
       "path": "content/research/agents-and-reasoning/chen-2026-remnant-memory-deletion.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -772,7 +782,7 @@
       "path": "content/research/agents-and-reasoning/cheng-2026-duplexone.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -782,7 +792,7 @@
       "path": "content/architectures/serving-patterns/choose-speculative-decoding-strategy.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -792,7 +802,7 @@
       "path": "content/tools/orchestration/chord.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -802,7 +812,7 @@
       "path": "content/research/inference-and-efficiency/chung-2026-kv-capacity-metastability.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -812,7 +822,7 @@
       "path": "content/tips-and-tricks/prompting/classify-known-vs-unknown-questions-before-stating-the-closed-book-answer.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -822,7 +832,7 @@
       "path": "content/architectures/system-design/computer-use-control-interface.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -832,7 +842,7 @@
       "path": "content/research/training-and-alignment/correa-2026-rl-planning-recipes.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -842,7 +852,7 @@
       "path": "content/projects/frameworks/cotal.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -852,7 +862,7 @@
       "path": "content/benchmarks/evaluation-methods/cover-ddi.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -862,7 +872,7 @@
       "path": "content/benchmarks/general-llm/cs-if.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -872,7 +882,7 @@
       "path": "content/research/inference-and-efficiency/cui-2026-chiplet-gpu-serving.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -882,7 +892,7 @@
       "path": "content/projects/benchmarks-and-evals/cyber-jev-bench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -892,7 +902,7 @@
       "path": "content/research/evaluation-and-safety/dahmani-2026-sycophancy-preferences.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -902,7 +912,7 @@
       "path": "content/projects/agent-systems/dardo.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -912,7 +922,7 @@
       "path": "content/research/architectures/das-2026-sparse-attention-copy-heads.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -922,7 +932,7 @@
       "path": "content/tools/evaluation-and-observability/dash0-ai-observability.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -932,7 +942,7 @@
       "path": "content/research/evaluation-and-safety/deng-2026-cross-carrier-composition-attacks.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -942,7 +952,7 @@
       "path": "content/research/architectures/dezoort-2026-incidence-transformers.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -952,7 +962,7 @@
       "path": "content/benchmarks/agents/digital-tycho.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -962,7 +972,7 @@
       "path": "content/research/agents-and-reasoning/ding-2026-a4-agent-evolution.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -972,7 +982,7 @@
       "path": "content/projects/foundation-models/dm1-flash.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -982,7 +992,7 @@
       "path": "content/tools/orchestration/dockazor.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -992,7 +1002,7 @@
       "path": "content/tools/data-ingestion/docnano.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1002,7 +1012,7 @@
       "path": "content/projects/data-and-retrieval/docspeaker.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1012,7 +1022,7 @@
       "path": "content/tools/data-ingestion/docvortex.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1022,7 +1032,7 @@
       "path": "content/projects/benchmarks-and-evals/dogmabench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1032,7 +1042,7 @@
       "path": "content/projects/agent-systems/droidpod.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1042,7 +1052,7 @@
       "path": "content/research/evaluation-and-safety/du-2026-beyond-safety-scores.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1052,7 +1062,7 @@
       "path": "content/research/architectures/elsayed-2026-looped-weight-space-programming.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1062,7 +1072,7 @@
       "path": "content/community/people/emilio-ferrara.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1072,7 +1082,7 @@
       "path": "content/skills/applied/evaluating-agent-benchmarks-with-adaptive-sampling.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1082,7 +1092,7 @@
       "path": "content/skills/applied/evaluating-deep-research-agents-across-turns.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1092,7 +1102,7 @@
       "path": "content/projects/benchmarks-and-evals/evolvingresearch.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1102,7 +1112,7 @@
       "path": "content/tips-and-tricks/cost-and-performance/expose-a-symbol-index-to-coding-agents-before-text-search.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1112,7 +1122,7 @@
       "path": "content/tools/data-ingestion/extruct.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1122,7 +1132,7 @@
       "path": "content/research/evaluation-and-safety/fahoum-2026-pruning-awakens-jailbreak.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1132,7 +1142,7 @@
       "path": "content/research/agents-and-reasoning/fakhreddine-2026-audit-starvation.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1142,7 +1152,7 @@
       "path": "content/research/training-and-alignment/fan-2026-focalrl.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1152,7 +1162,7 @@
       "path": "content/tools/evaluation-and-observability/fast-prompt-guard.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1162,7 +1172,7 @@
       "path": "content/research/evaluation-and-safety/ferrara-2026-bias-self-observation.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1172,7 +1182,7 @@
       "path": "content/tools/model-layer/ferro-model-catalog.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1182,7 +1192,7 @@
       "path": "content/tips-and-tricks/cost-and-performance/filter-agent-changes-with-a-judge-only-when-replacements-are-cheap.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1192,7 +1202,7 @@
       "path": "content/benchmarks/retrieval-rag/fred-sembench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1202,7 +1212,7 @@
       "path": "content/tools/model-layer/frugl.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1212,7 +1222,7 @@
       "path": "content/projects/data-and-retrieval/funes.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1222,7 +1232,7 @@
       "path": "content/research/surveys/galimzianov-2026-floor-plan-retrieval-review.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1232,7 +1242,7 @@
       "path": "content/research/evaluation-and-safety/gallinelli-2026-retrieval-epistemic-drift.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1242,7 +1252,7 @@
       "path": "content/projects/agent-systems/gascity.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1252,7 +1262,7 @@
       "path": "content/research/training-and-alignment/gkountouras-2026-anchored-feedback.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1262,7 +1272,7 @@
       "path": "content/projects/data-and-retrieval/gno.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1272,7 +1282,7 @@
       "path": "content/projects/training-and-alignment/grad.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1282,7 +1292,7 @@
       "path": "content/architectures/data-strategy/graph-memory-indexing.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1292,7 +1302,7 @@
       "path": "content/skills/applied/guarding-memory-driven-tool-calls.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1302,7 +1312,7 @@
       "path": "content/benchmarks/agents/h2wa.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1312,7 +1322,7 @@
       "path": "content/projects/training-and-alignment/halo.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1322,7 +1332,7 @@
       "path": "content/research/agents-and-reasoning/hanai-2026-kvm-lab-agents.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1332,7 +1342,7 @@
       "path": "content/research/inference-and-efficiency/he-2026-kvsteer-mixed-precision-kv.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1342,7 +1352,7 @@
       "path": "content/projects/inference-engines/hipengine.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1352,7 +1362,7 @@
       "path": "content/research/training-and-alignment/hou-2026-bpo-diversity-rlvr.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1362,7 +1372,7 @@
       "path": "content/research/surveys/hua-2026-form-bias-ir-rag-survey.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1372,7 +1382,7 @@
       "path": "content/research/retrieval-and-memory/huang-2026-rank-preserving-pruning-slos.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1382,7 +1392,7 @@
       "path": "content/projects/foundation-models/hy4-1-flash.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1392,7 +1402,7 @@
       "path": "content/projects/foundation-models/hydra-1-flash.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1402,7 +1412,7 @@
       "path": "content/community/people/hyunseob.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1412,7 +1422,7 @@
       "path": "content/tips-and-tricks/rag-and-retrieval/increase-candidate-pool-when-memory-retrieval-underfills-the-budget.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1422,7 +1432,7 @@
       "path": "content/tools/serving-and-deployment/inference-cooperative.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1432,7 +1442,7 @@
       "path": "content/tools/serving-and-deployment/inferground.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1442,7 +1452,7 @@
       "path": "content/projects/inference-engines/inferzero.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1452,7 +1462,7 @@
       "path": "content/projects/inference-engines/infire.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1462,7 +1472,7 @@
       "path": "content/benchmarks/safety/iris-safety-evals.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1472,7 +1482,7 @@
       "path": "content/research/retrieval-and-memory/iscan-2026-memory-last-place.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1482,7 +1492,7 @@
       "path": "content/tools/serving-and-deployment/isolyn.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1492,7 +1502,7 @@
       "path": "content/community/people/ivan-habernal.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1502,7 +1512,7 @@
       "path": "content/community/people/ivan-titov.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1512,7 +1522,7 @@
       "path": "content/research/inference-and-efficiency/jamali-2026-godwit-weight-burning.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1522,7 +1532,7 @@
       "path": "content/community/people/jan-oberhauser.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1532,7 +1542,7 @@
       "path": "content/research/training-and-alignment/jia-2026-isothermal-policy-gradients.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1542,7 +1552,7 @@
       "path": "content/projects/data-and-retrieval/k-graph-saas.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1552,7 +1562,7 @@
       "path": "content/community/people/kamil-pyc.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1562,7 +1572,7 @@
       "path": "content/tips-and-tricks/agents-and-orchestration/keep-authorization-facts-in-a-ledger-outside-compacted-context.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1572,7 +1582,7 @@
       "path": "content/tips-and-tricks/rag-and-retrieval/keep-edge-memory-writes-llm-free.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1582,7 +1592,7 @@
       "path": "content/research/training-and-alignment/kim-2026-constitution-rlaif-moderation.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1592,7 +1602,7 @@
       "path": "content/projects/data-and-retrieval/knowledge-compiler.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1602,7 +1612,7 @@
       "path": "content/research/retrieval-and-memory/koneru-2026-token-budget-memory.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1612,7 +1622,7 @@
       "path": "content/tools/serving-and-deployment/konyok.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1622,7 +1632,7 @@
       "path": "content/research/agents-and-reasoning/kurni-2026-policy-leases.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1632,7 +1642,7 @@
       "path": "content/architectures/serving-patterns/kv-cache-precision.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1642,7 +1652,7 @@
       "path": "content/architectures/serving-patterns/kv-cache-residency.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1652,7 +1662,7 @@
       "path": "content/tools/orchestration/lamatic.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1662,7 +1672,7 @@
       "path": "content/benchmarks/safety/latentrisk-ja.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1672,7 +1682,7 @@
       "path": "content/projects/data-and-retrieval/latticedb.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1682,7 +1692,7 @@
       "path": "content/benchmarks/general-llm/lfbx.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1692,7 +1702,7 @@
       "path": "content/research/training-and-alignment/li-2026-gaipo.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1702,7 +1712,7 @@
       "path": "content/research/inference-and-efficiency/li-2026-looped-kv-cache-reuse.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1712,7 +1722,7 @@
       "path": "content/research/inference-and-efficiency/li-2026-looplattice-block-speculative.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1722,7 +1732,7 @@
       "path": "content/research/inference-and-efficiency/li-2026-moe-speculative-runtime-compensation.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1732,7 +1742,7 @@
       "path": "content/research/retrieval-and-memory/li-2026-rank-r1-reproducibility.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1742,7 +1752,7 @@
       "path": "content/research/agents-and-reasoning/li-2026-rsi-galaxy.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1752,7 +1762,7 @@
       "path": "content/research/architectures/liang-2026-staver-moe-routing.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1762,7 +1772,7 @@
       "path": "content/research/agents-and-reasoning/lim-2026-elpac.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1772,7 +1782,7 @@
       "path": "content/research/training-and-alignment/limmer-2026-outcome-rl-tool-checks.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1782,7 +1792,7 @@
       "path": "content/research/inference-and-efficiency/lin-2026-attunekv-kv-handoff.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1792,7 +1802,7 @@
       "path": "content/research/agents-and-reasoning/liu-2026-memory-is-not-permission.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1802,7 +1812,7 @@
       "path": "content/research/training-and-alignment/liu-2026-rlpgr.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1812,7 +1822,7 @@
       "path": "content/tips-and-tricks/debugging-and-observability/log-the-semantic-contract-beside-numeric-answers.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1822,7 +1832,7 @@
       "path": "content/projects/foundation-models/longcat-audiodit2.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1832,7 +1842,7 @@
       "path": "content/research/evaluation-and-safety/lourenco-2026-os-intent-capabilities.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1842,7 +1852,7 @@
       "path": "content/tools/serving-and-deployment/lumo-api.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1852,7 +1862,7 @@
       "path": "content/projects/data-and-retrieval/luxir.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1862,7 +1872,7 @@
       "path": "content/research/evaluation-and-safety/ma-2026-typed-effect-metamorphic-testing.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1872,7 +1882,7 @@
       "path": "content/research/retrieval-and-memory/maji-2026-tenant-enterprise-search.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1882,7 +1892,7 @@
       "path": "content/projects/frameworks/manifatura.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1892,7 +1902,7 @@
       "path": "content/community/people/manu-rueda.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1902,7 +1912,7 @@
       "path": "content/benchmarks/agents/mas-babel.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1912,7 +1922,7 @@
       "path": "content/research/evaluation-and-safety/mazeika-2026-reckless-self-improvement.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1922,7 +1932,7 @@
       "path": "content/tips-and-tricks/fine-tuning/measure-forgetting-and-plasticity-on-every-sequential-post-training-checkpoint.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1932,7 +1942,7 @@
       "path": "content/projects/data-and-retrieval/memkernel.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1942,7 +1952,7 @@
       "path": "content/architectures/data-strategy/memory-retrieval-token-budget.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1952,7 +1962,7 @@
       "path": "content/research/training-and-alignment/mi-2026-coles.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1962,7 +1972,7 @@
       "path": "content/research/training-and-alignment/miele-2026-basil-1b.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1972,7 +1982,7 @@
       "path": "content/projects/training-and-alignment/mini-verl.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1982,7 +1992,7 @@
       "path": "content/projects/agent-systems/miniskydive.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -1992,7 +2002,7 @@
       "path": "content/tools/serving-and-deployment/miser.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2002,7 +2012,7 @@
       "path": "content/research/evaluation-and-safety/misra-2026-nonmonotone-best-of-n.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2012,7 +2022,7 @@
       "path": "content/research/evaluation-and-safety/miyazato-2026-fleet-linear-probes.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2022,7 +2032,7 @@
       "path": "content/research/agents-and-reasoning/mo-2026-ramulus.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2032,7 +2042,7 @@
       "path": "content/research/retrieval-and-memory/momtaz-2026-mutation-testing-rag.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2042,7 +2052,7 @@
       "path": "content/benchmarks/evaluation-methods/mopd-bench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2052,7 +2062,7 @@
       "path": "content/research/retrieval-and-memory/morera-2026-mapper-chunking.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2062,7 +2072,7 @@
       "path": "content/architectures/system-design/multi-agent-coordination-topology.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2072,7 +2082,7 @@
       "path": "content/tools/orchestration/multica.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2082,7 +2092,7 @@
       "path": "content/research/agents-and-reasoning/murali-2026-editrl.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2092,7 +2102,7 @@
       "path": "content/projects/inference-engines/muse-inference.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2102,7 +2112,7 @@
       "path": "content/tools/orchestration/muxlio.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2112,7 +2122,7 @@
       "path": "content/research/agents-and-reasoning/nair-2026-brit-tool-calling.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2122,7 +2132,7 @@
       "path": "content/projects/data-and-retrieval/nemo-retriever.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2132,7 +2142,7 @@
       "path": "content/tools/orchestration/neptunememory.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2142,7 +2152,7 @@
       "path": "content/projects/data-and-retrieval/neug.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2152,7 +2162,7 @@
       "path": "content/research/architectures/nguyen-2026-sieve-sparse-attention.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2162,7 +2172,7 @@
       "path": "content/research/evaluation-and-safety/ni-2026-linear-deception-probes.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2172,7 +2182,7 @@
       "path": "content/research/agents-and-reasoning/nikanjam-2026-mem-gepa.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2182,7 +2192,7 @@
       "path": "content/research/retrieval-and-memory/noh-2026-graphrag-dual-index.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2192,7 +2202,7 @@
       "path": "content/research/retrieval-and-memory/ockerman-2026-supernova-vector-search.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2202,7 +2212,7 @@
       "path": "content/tools/data-ingestion/ocr-arena.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2212,7 +2222,7 @@
       "path": "content/tools/data-ingestion/ocrd.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2222,7 +2232,7 @@
       "path": "content/tools/data-ingestion/officekit.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2232,7 +2242,7 @@
       "path": "content/benchmarks/multimodal/omniparsebench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2242,7 +2252,7 @@
       "path": "content/projects/frameworks/open-multi-agent.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2252,7 +2262,7 @@
       "path": "content/tools/data-ingestion/opendataloader-accessure.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2262,7 +2272,7 @@
       "path": "content/projects/training-and-alignment/openeta-rl.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2272,7 +2282,7 @@
       "path": "content/tools/orchestration/opennoe.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2282,7 +2292,7 @@
       "path": "content/tools/model-layer/openpond.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2292,7 +2302,7 @@
       "path": "content/benchmarks/general-llm/openproblembench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2302,7 +2312,7 @@
       "path": "content/tools/orchestration/openwork.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2312,7 +2322,7 @@
       "path": "content/skills/applied/operating-rag-in-production.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2322,7 +2332,7 @@
       "path": "content/tools/orchestration/partite-mesh.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2332,7 +2342,7 @@
       "path": "content/tools/evaluation-and-observability/patchbay.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2342,7 +2352,7 @@
       "path": "content/projects/frameworks/pdd-kit.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2352,7 +2362,7 @@
       "path": "content/projects/data-and-retrieval/pdfctx.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2362,7 +2372,7 @@
       "path": "content/benchmarks/evaluation-methods/peereval.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2372,7 +2382,7 @@
       "path": "content/tools/evaluation-and-observability/pingalert-agent-guard.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2382,7 +2392,7 @@
       "path": "content/projects/agent-systems/plumb.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2392,7 +2402,7 @@
       "path": "content/research/evaluation-and-safety/politis-2026-self-persisting-prompt-injection.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2402,7 +2412,7 @@
       "path": "content/skills/applied/porting-speech-models-to-browser-with-webgpu.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2412,7 +2422,7 @@
       "path": "content/architectures/evaluation-strategy/post-training-regression-evaluation.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2422,7 +2432,7 @@
       "path": "content/projects/data-and-retrieval/pretrain-index.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2432,7 +2442,7 @@
       "path": "content/research/training-and-alignment/prime-intellect-2026-intellect-4.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2442,7 +2452,7 @@
       "path": "content/tools/dx-and-tooling/promptpro.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2452,7 +2462,7 @@
       "path": "content/research/surveys/puri-2026-agent-filesystems-survey.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2462,7 +2472,7 @@
       "path": "content/tools/evaluation-and-observability/pydantic-logfire.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2472,7 +2482,7 @@
       "path": "content/research/architectures/qiu-2026-hylin-hybrid-linear-attention.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2482,7 +2492,7 @@
       "path": "content/research/agents-and-reasoning/qu-2026-diffscope.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2492,7 +2502,7 @@
       "path": "content/tools/serving-and-deployment/qucelerate-ai-gateway.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2502,7 +2512,7 @@
       "path": "content/benchmarks/agents/quickgamebench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2512,7 +2522,7 @@
       "path": "content/research/surveys/rao-2026-data-centric-llm-lifecycle-survey.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2522,7 +2532,7 @@
       "path": "content/benchmarks/multimodal/raster-200k.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2532,7 +2542,7 @@
       "path": "content/tips-and-tricks/agents-and-orchestration/rate-agent-guidance-by-observed-effectiveness.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2542,7 +2552,7 @@
       "path": "content/tools/evaluation-and-observability/raven-1.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2552,7 +2562,7 @@
       "path": "content/tips-and-tricks/evaluation/re-annotate-top-retrieved-code-candidates-before-comparing-embeddings.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2562,7 +2572,7 @@
       "path": "content/tips-and-tricks/evaluation/report-rubric-sensitivity-before-acting-on-eval-deltas.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2572,7 +2582,7 @@
       "path": "content/benchmarks/evaluation-methods/researchtree.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2582,7 +2592,7 @@
       "path": "content/tools/model-layer/roguelm.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2592,7 +2602,7 @@
       "path": "content/tips-and-tricks/prompting/route-long-local-context-prompts-to-retrieval-or-cloud.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2602,7 +2612,7 @@
       "path": "content/projects/benchmarks-and-evals/rsibench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2612,7 +2622,7 @@
       "path": "content/tips-and-tricks/agents-and-orchestration/run-agent-memory-as-executable-procedures.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2622,7 +2632,7 @@
       "path": "content/tips-and-tricks/fine-tuning/run-harm-and-attack-evals-after-domain-lora.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2632,7 +2642,7 @@
       "path": "content/tips-and-tricks/agents-and-orchestration/run-memory-free-attempts-before-injecting-a-prior-record.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2642,7 +2652,7 @@
       "path": "content/skills/applied/running-local-llms-in-datasette.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2652,7 +2662,7 @@
       "path": "content/tools/model-layer/ruskin.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2662,7 +2672,7 @@
       "path": "content/research/evaluation-and-safety/sagtani-2026-compression-tax.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2672,7 +2682,7 @@
       "path": "content/architectures/reference-stacks/sandboxed-computer-use-stack.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2682,7 +2692,7 @@
       "path": "content/skills/applied/sandboxing-agent-code-execution-with-sprites.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2692,7 +2702,7 @@
       "path": "content/research/architectures/sarantinos-2026-marlin-recurrent-kv-memory.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2702,7 +2712,7 @@
       "path": "content/research/evaluation-and-safety/saxena-2026-cross-lingual-refusal.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2712,7 +2722,7 @@
       "path": "content/tools/serving-and-deployment/scuro.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2722,7 +2732,7 @@
       "path": "content/architectures/data-strategy/search-evidence-aggregation.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2732,7 +2742,7 @@
       "path": "content/benchmarks/agents/see2work.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2742,7 +2752,7 @@
       "path": "content/research/agents-and-reasoning/selvam-2026-good-hunch.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2752,7 +2762,7 @@
       "path": "content/projects/foundation-models/sensenova-decision-4b.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2762,7 +2772,7 @@
       "path": "content/tips-and-tricks/evaluation/separate-response-strategy-labels-from-quality-scores-in-conversation-evals.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2772,7 +2782,7 @@
       "path": "content/tips-and-tricks/prompting/separate-search-hunches-from-retrieved-evidence.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2782,7 +2792,7 @@
       "path": "content/skills/applied/serving-looped-sparse-models-with-vllm.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2792,7 +2802,7 @@
       "path": "content/projects/training-and-alignment/shipyard-rl.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2802,7 +2812,7 @@
       "path": "content/projects/data-and-retrieval/shmem.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2812,7 +2822,7 @@
       "path": "content/research/training-and-alignment/shu-2026-reason-judge-act.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2822,7 +2832,7 @@
       "path": "content/projects/frameworks/skill-validator.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2832,7 +2842,7 @@
       "path": "content/projects/agent-systems/skyfall.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2842,7 +2852,7 @@
       "path": "content/projects/agent-systems/skyphone.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2852,7 +2862,7 @@
       "path": "content/benchmarks/agents/social-lens.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2862,7 +2872,7 @@
       "path": "content/research/evaluation-and-safety/sokol-2026-auditing-denied-behaviors.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2872,7 +2882,7 @@
       "path": "content/research/inference-and-efficiency/song-2026-quantized-kv-error-location.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2882,7 +2892,7 @@
       "path": "content/research/evaluation-and-safety/spisar-2026-anti-scheming-clauses.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2892,7 +2902,7 @@
       "path": "content/tips-and-tricks/rag-and-retrieval/store-graph-triplets-in-a-separate-search-index.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2902,7 +2912,7 @@
       "path": "content/research/retrieval-and-memory/su-2026-hat-rag.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2912,7 +2922,7 @@
       "path": "content/research/retrieval-and-memory/sun-2026-adamem.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2922,7 +2932,7 @@
       "path": "content/research/architectures/sun-2026-linear-attention-turing-complete.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2932,7 +2942,7 @@
       "path": "content/projects/foundation-models/superintelligence-1.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2942,7 +2952,7 @@
       "path": "content/research/evaluation-and-safety/swazinna-2026-answer-instability.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2952,7 +2962,7 @@
       "path": "content/research/retrieval-and-memory/switzer-2026-llm-wiki-vs-raw-documents.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2962,7 +2972,7 @@
       "path": "content/projects/agent-systems/t3os.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2972,7 +2982,7 @@
       "path": "content/research/retrieval-and-memory/tang-2026-highwayrag.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2982,7 +2992,7 @@
       "path": "content/research/training-and-alignment/tang-2026-jupiter-self-distillation.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -2992,7 +3002,7 @@
       "path": "content/research/retrieval-and-memory/tang-2026-memory-as-program.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3002,7 +3012,7 @@
       "path": "content/research/retrieval-and-memory/tang-2026-ovhead-reranking.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3012,7 +3022,7 @@
       "path": "content/tools/orchestration/taskade.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3022,7 +3032,7 @@
       "path": "content/tools/serving-and-deployment/tencent-cloud-ai-gateway.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3032,7 +3042,7 @@
       "path": "content/skills/applied/testing-kv-cache-precision-and-admission-in-vllm.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3042,7 +3052,7 @@
       "path": "content/tools/evaluation-and-observability/testkube.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3052,7 +3062,7 @@
       "path": "content/research/evaluation-and-safety/thakur-2026-shared-judge-divergence.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3062,7 +3072,7 @@
       "path": "content/community/people/theo-browne.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3072,7 +3082,7 @@
       "path": "content/projects/foundation-models/theta.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3082,7 +3092,7 @@
       "path": "content/projects/benchmarks-and-evals/tool-eval-bench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3092,7 +3102,7 @@
       "path": "content/tools/evaluation-and-observability/traceroot.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3102,7 +3112,7 @@
       "path": "content/skills/applied/tracing-slow-sql-in-datasette-with-opentelemetry.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3112,7 +3122,7 @@
       "path": "content/tips-and-tricks/debugging-and-observability/track-per-agent-model-calls-and-tool-starts-with-tracing-callbacks.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3122,7 +3132,7 @@
       "path": "content/projects/data-and-retrieval/trajectdb.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3132,7 +3142,7 @@
       "path": "content/tools/data-ingestion/trawl.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3142,7 +3152,7 @@
       "path": "content/tools/dx-and-tooling/unrefuse.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3152,7 +3162,7 @@
       "path": "content/research/inference-and-efficiency/vaddhiparthy-2026-speculative-decoding-uncertainty.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3162,7 +3172,7 @@
       "path": "content/tips-and-tricks/inference-and-serving/validate-serving-simulator-against-fused-kernel-latency-before-capacity-planning.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3172,7 +3182,7 @@
       "path": "content/tips-and-tricks/evaluation/validate-the-scorer-before-comparing-parser-or-model-outputs.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3182,7 +3192,7 @@
       "path": "content/benchmarks/multimodal/vegbench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3192,7 +3202,7 @@
       "path": "content/skills/applied/verifying-agent-completion-with-production-replay.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3202,7 +3212,7 @@
       "path": "content/research/retrieval-and-memory/vinodh-2026-e-longrag.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3212,7 +3222,7 @@
       "path": "content/tools/data-ingestion/vistlabel.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3222,7 +3232,7 @@
       "path": "content/research/agents-and-reasoning/wan-2026-gcl-mad.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3232,7 +3242,7 @@
       "path": "content/research/training-and-alignment/wang-2026-cosd-user-feedback.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3242,7 +3252,7 @@
       "path": "content/research/inference-and-efficiency/wang-2026-flashadapter-kv-ssd.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3252,7 +3262,7 @@
       "path": "content/research/agents-and-reasoning/wang-2026-mac-nav.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3262,7 +3272,7 @@
       "path": "content/research/evaluation-and-safety/wang-2026-phantommail.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3272,7 +3282,7 @@
       "path": "content/research/training-and-alignment/wang-2026-selective-post-training.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3282,7 +3292,7 @@
       "path": "content/research/agents-and-reasoning/wang-2026-skillweave.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3292,7 +3302,7 @@
       "path": "content/research/inference-and-efficiency/wang-2026-torchspec-disaggregated-draft-training.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3302,7 +3312,7 @@
       "path": "content/benchmarks/agents/websitebench.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3312,7 +3322,7 @@
       "path": "content/tools/data-ingestion/webxtract.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3322,7 +3332,7 @@
       "path": "content/benchmarks/agents/wedex.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3332,7 +3342,7 @@
       "path": "content/research/training-and-alignment/weers-2026-cips.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3342,7 +3352,7 @@
       "path": "content/research/evaluation-and-safety/wen-2026-reasoning-safety-adversarial-inference.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3352,7 +3362,7 @@
       "path": "content/research/retrieval-and-memory/wendlinger-2026-quantize-repair-check.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3362,7 +3372,7 @@
       "path": "content/projects/agent-systems/werk.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3372,7 +3382,7 @@
       "path": "content/projects/benchmarks-and-evals/worldaakit.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3382,7 +3392,7 @@
       "path": "content/research/agents-and-reasoning/wu-2026-task-compilers.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3392,7 +3402,7 @@
       "path": "content/research/training-and-alignment/xie-2026-post-training-loops.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3402,7 +3412,7 @@
       "path": "content/research/evaluation-and-safety/xu-2026-ask2attack.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3412,7 +3422,7 @@
       "path": "content/research/training-and-alignment/xu-2026-cdup-agent-trajectories.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3422,7 +3432,7 @@
       "path": "content/research/agents-and-reasoning/xu-2026-the-harness.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3432,7 +3442,7 @@
       "path": "content/research/training-and-alignment/xu-2026-value-flow-dpo.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3442,7 +3452,7 @@
       "path": "content/research/architectures/yang-2026-halo-hybrid-block-diffusion.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3452,7 +3462,7 @@
       "path": "content/research/agents-and-reasoning/yao-2026-lambda-meta-genesis.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3462,7 +3472,7 @@
       "path": "content/research/training-and-alignment/yao-2026-multilingual-alignment-paradox.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3472,7 +3482,7 @@
       "path": "content/research/agents-and-reasoning/yao-2026-tripwire.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3482,7 +3492,7 @@
       "path": "content/research/architectures/ye-2026-mapped-attention-virtual-pages.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3492,7 +3502,7 @@
       "path": "content/community/people/yetone.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3502,7 +3512,7 @@
       "path": "content/community/people/yi-yang.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3512,7 +3522,7 @@
       "path": "content/community/people/yixuan-tang.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3522,7 +3532,7 @@
       "path": "content/projects/frameworks/yoagent.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3532,7 +3542,7 @@
       "path": "content/tools/serving-and-deployment/zerogravity.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3542,7 +3552,7 @@
       "path": "content/projects/frameworks/zerostack-client-sdk.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3552,7 +3562,7 @@
       "path": "content/tools/serving-and-deployment/zettabyte.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3562,7 +3572,7 @@
       "path": "content/research/training-and-alignment/zhang-2026-reward-model-debiasing.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3572,7 +3582,7 @@
       "path": "content/research/evaluation-and-safety/zhang-2026-v-nerve-verbatim-memorization.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3582,7 +3592,7 @@
       "path": "content/research/inference-and-efficiency/zhao-2026-macrofit-mxfp4.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3592,7 +3602,7 @@
       "path": "content/research/training-and-alignment/zhao-2026-nesterov-policy-optimization.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3602,7 +3612,7 @@
       "path": "content/research/agents-and-reasoning/zhu-2026-authorization-preserving-context.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3612,7 +3622,7 @@
       "path": "content/research/inference-and-efficiency/zhu-2026-rivus-remote-cpu-kv-cache.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     },
     {
@@ -3622,7 +3632,7 @@
       "path": "content/projects/inference-engines/zinc.md",
       "enrichment_status": "draft",
       "last_reviewed": "2026-12-28",
-      "age_days": 1,
+      "age_days": 4,
       "stale": false
     }
   ]
