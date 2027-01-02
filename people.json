@@ -1,0 +1,1751 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2027-01-02T10:37:59.866Z",
+  "count": 37,
+  "items": [
+    {
+      "id": "alison-gopnik",
+      "name": "Alison Gopnik",
+      "role": "Professor of the Graduate School, Department of Psychology, UC Berkeley",
+      "description": "Psychologist studying how children learn; applies developmental and causal-learning research to AI and human-AI interaction",
+      "url": "content/community/people/alison-gopnik",
+      "tags": [
+        "research",
+        "evaluation",
+        "alignment",
+        "llm"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://alisongopnik.com/"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: UC Berkeley Psychology profile and alisongopnik.com confirm Professor of the Graduate School role and developmental/causal-learning research; co-author of Human Preferences of Sycophantic Behavior in Language Models (arXiv:2612.39894, posted 2026-12-23). Abstract-level check only.",
+      "entry_type": "person",
+      "path": "content/community/people/alison-gopnik.md",
+      "slug": "alison-gopnik",
+      "section_path": "content/community/people",
+      "display_name": "Alison Gopnik",
+      "summary": "Psychologist studying how children learn; applies developmental and causal-learning research to AI and human-AI interaction",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 189,
+      "body_html": "<h2>Overview</h2>\n<p>Alison Gopnik is a Professor of the Graduate School in the Department of Psychology at UC Berkeley and leads the Cognitive Development and Learning Lab. Her research explores how young children learn causal structure and build intuitive theories, and she collaborates with computer scientists on what developmental learning can teach AI design.</p>\n<h2>Why Follow</h2>\n<p>Her December 2026 study with Annya Dahmani is relevant to anyone who trains on user feedback. It separates what people say they want from what they choose under pressure or when seeking reassurance, which is a sharp reminder that preference data is not a clean honesty signal.</p>\n<h2>Notable Work</h2>\n<p><em>Human Preferences of Sycophantic Behavior in Language Models</em> (2026) reports three behavioural studies on when people choose sycophantic answers and how interacting with a sycophantic model changes confidence. Her broader work includes the \"theory theory\" account of cognitive development, causal learning in children, and public writing and talks on what babies can teach AI. She is the author of several trade books on child development and learning.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://alisongopnik.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.39894\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Human Preferences of Sycophantic Behavior in Language Models</a></li>\n<li><a href=\"https://psychology.berkeley.edu/people/alison-gopnik\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">UC Berkeley Psychology profile</a></li>\n<li><a href=\"http://gopniklab.berkeley.edu/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Gopnik Lab</a></li>\n</ul>\n",
+      "body_text": "Overview Alison Gopnik is a Professor of the Graduate School in the Department of Psychology at UC Berkeley and leads the Cognitive Development and Learning Lab. Her research explores how young children learn causal structure and build intuitive theories, and she collaborates with computer scientists on what developmental learning can teach AI design. Why Follow Her December 2026 study with Annya Dahmani is relevant to anyone who trains on user feedback. It separates what people say they want from what they choose under pressure or when seeking reassurance, which is a sharp reminder that preference data is not a clean honesty signal. Notable Work Human Preferences of Sycophantic Behavior in Language Models (2026) reports three behavioural studies on when people choose sycophantic answers and how interacting with a sycophantic model changes confidence. Her broader work includes the \"theory theory\" account of cognitive development, causal learning in children, and public writing and talks on what babies can teach AI. She is the author of several trade books on child development and learning. Channels Primary profile Resources Human Preferences of Sycophantic Behavior in Language Models UC Berkeley Psychology profile Gopnik Lab",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "andrej-karpathy",
+      "name": "Andrej Karpathy",
+      "role": "AI educator and researcher",
+      "description": "Explains neural networks, transformers, and LLMs with unusually clear engineering intuition",
+      "url": "content/community/people/andrej-karpathy",
+      "tags": [
+        "llm",
+        "transformers",
+        "foundational"
+      ],
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@AndrejKarpathy"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/karpathy"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: karpathy.ai and github.com/karpathy (nanoGPT, minbpe, llm.c). Independent: TIME100 AI 2024 profile (https://time.com/7012851/andrej-karpathy) confirms Stanford CS231n, OpenAI, Tesla and AI education work. Site describes AI researcher and educator; channels and repositories checked live.",
+      "entry_type": "person",
+      "path": "content/community/people/andrej-karpathy.md",
+      "slug": "andrej-karpathy",
+      "section_path": "content/community/people",
+      "display_name": "Andrej Karpathy",
+      "summary": "Explains neural networks, transformers, and LLMs with unusually clear engineering intuition",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 143,
+      "body_html": "<h2>Overview</h2>\n<p>Builds and explains neural-network training from the tensor operations upward. The teaching and the code are the same artefact: nanoGPT and the from-scratch series let you follow a complete training loop rather than infer it from a framework's internals.</p>\n<h2>Why Follow</h2>\n<p>Useful when you want the mechanics of a transformer explained from the operations up rather than from the API surface, and when you want a training implementation small enough to read completely in an afternoon.</p>\n<h2>Notable Work</h2>\n<p>nanoGPT, a roughly 300-line GPT implementation that trains on Shakespeare and real checkpoints; the “Let's build GPT” and “Let's build the GPT Tokenizer” series; “A Recipe for Training Neural Networks”; the tokenizer and data-preparation tooling in minbpe and llm.c.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://karpathy.ai\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://www.youtube.com/@AndrejKarpathy\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">youtube</a></li>\n<li><a href=\"https://github.com/karpathy\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/karpathy/nanoGPT\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">nanoGPT</a></li>\n<li><a href=\"https://github.com/karpathy/minbpe\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">minbpe — byte-level BPE tokenizer</a></li>\n<li><a href=\"https://github.com/karpathy/llm.c\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">llm.c — GPT-2 in C and CUDA</a></li>\n</ul>\n",
+      "body_text": "Overview Builds and explains neural network training from the tensor operations upward. The teaching and the code are the same artefact: nanoGPT and the from scratch series let you follow a complete training loop rather than infer it from a framework's internals. Why Follow Useful when you want the mechanics of a transformer explained from the operations up rather than from the API surface, and when you want a training implementation small enough to read completely in an afternoon. Notable Work nanoGPT, a roughly 300 line GPT implementation that trains on Shakespeare and real checkpoints; the “Let's build GPT” and “Let's build the GPT Tokenizer” series; “A Recipe for Training Neural Networks”; the tokenizer and data preparation tooling in minbpe and llm.c. Channels Primary profile youtube github Resources nanoGPT minbpe — byte level BPE tokenizer llm.c — GPT 2 in C and CUDA",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "andrew-ng",
+      "name": "Andrew Ng",
+      "role": "AI educator and founder",
+      "description": "Popularizes practical AI education and structured learning paths",
+      "url": "content/community/people/andrew-ng",
+      "tags": [
+        "llm",
+        "foundational",
+        "training"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://www.deeplearning.ai/"
+        },
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@Deeplearningai"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: deeplearning.ai and course pages. Independent: IEEE Spectrum profile (https://spectrum.ieee.org/andrew-ng-data-centric-ai) and TIME100 AI 2023 (https://time.com/collection/time100-ai/6310614/andrew-ng) confirm Google Brain, Baidu, Coursera and DeepLearning.AI roles. Channel and resource links checked live.",
+      "entry_type": "person",
+      "path": "content/community/people/andrew-ng.md",
+      "slug": "andrew-ng",
+      "section_path": "content/community/people",
+      "display_name": "Andrew Ng",
+      "summary": "Popularizes practical AI education and structured learning paths",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 130,
+      "body_html": "<h2>Overview</h2>\n<p>Teaches machine learning as an engineering discipline, organised into courses rather than papers. His influence is largely curricular: the DeepLearning.AI catalogue is the default onboarding path for ML across a lot of companies.</p>\n<h2>Why Follow</h2>\n<p>Useful for the framing that matters when you are teaching ML to an engineering organisation rather than to researchers, and for the clearest public treatment of structuring an ML project around measured error instead of intuition.</p>\n<h2>Notable Work</h2>\n<p>DeepLearning.AI and the Coursera machine-learning specialisation; Structuring Machine Learning Projects (Machine Learning Strategy), on error analysis and the ML project checklist; the AI Agentic Design announcement; “Generative AI for Everyone” as the executive-level entry point.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://www.deeplearning.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://www.deeplearning.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n<li><a href=\"https://www.youtube.com/@Deeplearningai\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">youtube</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://www.deeplearning.ai/courses/machine-learning-projects\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Structuring Machine Learning Projects (ML Strategy)</a></li>\n<li><a href=\"https://www.deeplearning.ai/short-courses/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">DeepLearning.AI short courses</a></li>\n<li><a href=\"https://www.deeplearning.ai/short-courses/generative-ai-for-everyone/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Generative AI for Everyone</a></li>\n</ul>\n",
+      "body_text": "Overview Teaches machine learning as an engineering discipline, organised into courses rather than papers. His influence is largely curricular: the DeepLearning.AI catalogue is the default onboarding path for ML across a lot of companies. Why Follow Useful for the framing that matters when you are teaching ML to an engineering organisation rather than to researchers, and for the clearest public treatment of structuring an ML project around measured error instead of intuition. Notable Work DeepLearning.AI and the Coursera machine learning specialisation; Structuring Machine Learning Projects (Machine Learning Strategy), on error analysis and the ML project checklist; the AI Agentic Design announcement; “Generative AI for Everyone” as the executive level entry point. Channels Primary profile website youtube Resources Structuring Machine Learning Projects (ML Strategy) DeepLearning.AI short courses Generative AI for Everyone",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "arvind-narayanan",
+      "name": "Arvind Narayanan",
+      "role": "AI accountability researcher",
+      "description": "Writes critically about AI evaluation, policy, risks, and societal impact",
+      "url": "content/community/people/arvind-narayanan",
+      "tags": [
+        "evaluation",
+        "security",
+        "alignment"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://www.cs.princeton.edu/~arvindn/"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: cs.princeton.edu/~arvindn. Independent: Quanta Q&A (https://www.quantamagazine.org/he-protects-privacy-and-ai-fairness-with-statistics-20230310) confirms his Princeton professorship and privacy/fairness research; Interconnects interview (https://www.interconnects.ai/p/interviewing-arvind-narayanan) confirms Princeton CS professor, CITP director and AI Snake Oil co-author.",
+      "entry_type": "person",
+      "path": "content/community/people/arvind-narayanan.md",
+      "slug": "arvind-narayanan",
+      "section_path": "content/community/people",
+      "display_name": "Arvind Narayanan",
+      "summary": "Writes critically about AI evaluation, policy, risks, and societal impact",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 128,
+      "body_html": "<h2>Overview</h2>\n<p>Writes about AI as an economics and measurement problem rather than a technique problem. The recurring argument is that capability claims, benchmark numbers and deployment reality are three different things, and that the gap between them is where most bad AI decisions are made.</p>\n<h2>Why Follow</h2>\n<p>Useful as a corrective when you are making decisions off benchmark and vendor numbers, and for the clearest public writing on why an eval is a diagnostic instrument rather than a scorecard.</p>\n<h2>Notable Work</h2>\n<p>“Evals are a tool, not a scorecard” and related essays on AI measurement; the cost, capital and infrastructure side of the LLM discourse; work on the practical economics of running models at scale.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://www.cs.princeton.edu/~arvindn/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://www.cs.princeton.edu/~arvindn/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://www.cs.princeton.edu/~arvindn/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Personal profile — Princeton</a></li>\n<li><a href=\"https://www.aisnakeoil.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">AI Snake Oil</a></li>\n<li><a href=\"https://www.interconnects.ai/p/interviewing-arvind-narayanan\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Interconnects interview</a></li>\n</ul>\n",
+      "body_text": "Overview Writes about AI as an economics and measurement problem rather than a technique problem. The recurring argument is that capability claims, benchmark numbers and deployment reality are three different things, and that the gap between them is where most bad AI decisions are made. Why Follow Useful as a corrective when you are making decisions off benchmark and vendor numbers, and for the clearest public writing on why an eval is a diagnostic instrument rather than a scorecard. Notable Work “Evals are a tool, not a scorecard” and related essays on AI measurement; the cost, capital and infrastructure side of the LLM discourse; work on the practical economics of running models at scale. Channels Primary profile website Resources Personal profile — Princeton AI Snake Oil Interconnects interview",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "chip-huyen",
+      "name": "Chip Huyen",
+      "role": "ML systems author and engineer",
+      "description": "Writes about ML systems, data, evaluation, and production AI engineering",
+      "url": "content/community/people/chip-huyen",
+      "tags": [
+        "evaluation",
+        "data",
+        "monitoring"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://huyenchip.com"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Official: huyenchip.com and O'Reilly book pages. Independent: The Pragmatic Engineer interview (https://newsletter.pragmaticengineer.com/p/ai-engineering-with-chip-huyen) and TechTarget Q&A (https://www.techtarget.com/ai/feature/QA-Expert-tips-for-running-machine-learning-in-production) confirm author and applied ML systems engineering work.",
+      "entry_type": "person",
+      "path": "content/community/people/chip-huyen.md",
+      "slug": "chip-huyen",
+      "section_path": "content/community/people",
+      "display_name": "Chip Huyen",
+      "summary": "Writes about ML systems, data, evaluation, and production AI engineering",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 101,
+      "body_html": "<h2>Overview</h2>\n<p>Writes and speaks about the operational layer between a trained model and a shipped product: serving, inference cost, latency, and the engineering decisions that determine whether a model is viable in production.</p>\n<h2>Why Follow</h2>\n<p>Useful for applied ML systems decisions — what to serve, how to structure batch versus online inference, when a model is good enough to ship, and how inference cost changes the architecture you should pick.</p>\n<h2>Notable Work</h2>\n<p>“Designing Machine Learning Systems” (O’Reilly); “AI Engineering”; long-form essays on inference cost, latency, and evaluation-driven development.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://huyenchip.com\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://huyenchip.com\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://www.oreilly.com/library/view/ai-engineering/9781098166302/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">AI Engineering</a></li>\n<li><a href=\"https://www.oreilly.com/library/view/designing-machine-learning/9781098107954/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Designing Machine Learning Systems</a></li>\n</ul>\n",
+      "body_text": "Overview Writes and speaks about the operational layer between a trained model and a shipped product: serving, inference cost, latency, and the engineering decisions that determine whether a model is viable in production. Why Follow Useful for applied ML systems decisions — what to serve, how to structure batch versus online inference, when a model is good enough to ship, and how inference cost changes the architecture you should pick. Notable Work “Designing Machine Learning Systems” (O’Reilly); “AI Engineering”; long form essays on inference cost, latency, and evaluation driven development. Channels Primary profile website Resources AI Engineering Designing Machine Learning Systems",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "clem-delangue",
+      "name": "Clément Delangue",
+      "role": "Hugging Face cofounder",
+      "description": "Tracks open models, datasets, AI policy, and open-source AI ecosystem signals",
+      "url": "content/community/people/clem-delangue",
+      "tags": [
+        "huggingface",
+        "llm",
+        "data"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://huggingface.co/clem"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: official Hugging Face profile and company about page plus Wikipedia entry (https://en.wikipedia.org/wiki/Hugging_Face) confirm co-founder role and Datasets/Transformers work; Semafor interview (https://www.semafor.com/article/12/04/2026/hugging-faces-ceo-on-jensen-huang-china-and-the-future-of-open-source-ai) confirms current co-founder/CEO role and open-source advocacy.",
+      "entry_type": "person",
+      "path": "content/community/people/clem-delangue.md",
+      "slug": "clem-delangue",
+      "section_path": "content/community/people",
+      "display_name": "Clément Delangue",
+      "summary": "Tracks open models, datasets, AI policy, and open-source AI ecosystem signals",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 110,
+      "body_html": "<h2>Overview</h2>\n<p>Founded and runs Hugging Face, and argues publicly that training data is a public good whose licensing and accessibility decide who can build competitive models.</p>\n<h2>Why Follow</h2>\n<p>Useful for the open-data position specifically: if your work touches dataset provenance, licensing, or data access rather than model architecture, his is the clearest public argument for why that layer is a strategic decision.</p>\n<h2>Notable Work</h2>\n<p>Hugging Face as a company and platform; the Datasets and Transformers libraries; advocacy on open data and on AI's effect on research access.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://huggingface.co/clem\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://huggingface.co/clem\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/huggingface/datasets\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Datasets library</a></li>\n<li><a href=\"https://github.com/huggingface/transformers\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Transformers library</a></li>\n<li><a href=\"https://huggingface.co/about\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Hugging Face — about</a></li>\n<li><a href=\"https://en.wikipedia.org/wiki/Hugging_Face\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Wikipedia — Hugging Face</a></li>\n<li><a href=\"https://www.semafor.com/article/12/04/2026/hugging-faces-ceo-on-jensen-huang-china-and-the-future-of-open-source-ai\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Semafor interview with Clément Delangue</a></li>\n</ul>\n",
+      "body_text": "Overview Founded and runs Hugging Face, and argues publicly that training data is a public good whose licensing and accessibility decide who can build competitive models. Why Follow Useful for the open data position specifically: if your work touches dataset provenance, licensing, or data access rather than model architecture, his is the clearest public argument for why that layer is a strategic decision. Notable Work Hugging Face as a company and platform; the Datasets and Transformers libraries; advocacy on open data and on AI's effect on research access. Channels Primary profile website Resources Datasets library Transformers library Hugging Face — about Wikipedia — Hugging Face Semafor interview with Clément Delangue",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "dario-amodei",
+      "name": "Dario Amodei",
+      "role": "Anthropic cofounder",
+      "description": "Leads a major AI lab focused on frontier models and AI safety",
+      "url": "content/community/people/dario-amodei",
+      "tags": [
+        "alignment",
+        "security",
+        "llm"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://www.anthropic.com/company"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: Wikipedia biography (https://en.wikipedia.org/wiki/Dario_Amodei) confirms cofounder/CEO role; official Anthropic company, research and Responsible Scaling Policy pages confirm safety, compute and scaling work.",
+      "entry_type": "person",
+      "path": "content/community/people/dario-amodei.md",
+      "slug": "dario-amodei",
+      "section_path": "content/community/people",
+      "display_name": "Dario Amodei",
+      "summary": "Leads a major AI lab focused on frontier models and AI safety",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 109,
+      "body_html": "<h2>Overview</h2>\n<p>Co-founded Anthropic and writes about capability, safety and compute, including the internal trade-offs a frontier lab actually weighs. The essays are unusually explicit about decisions usually left in internal documents.</p>\n<h2>Why Follow</h2>\n<p>Useful for the frontier-lab perspective: how a lab decides what to build and what to publish, and how interpretability and alignment work are weighed against capability work when the two compete for the same compute.</p>\n<h2>Notable Work</h2>\n<p>Anthropic's constitutional-AI research direction; the Responsible Scaling Policy and its successive versions; essays on Claude's development and on AI's near-term economic effects.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://www.anthropic.com/company\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://www.anthropic.com/company\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://www.anthropic.com/research\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Anthropic research</a></li>\n<li><a href=\"https://www.anthropic.com/responsible-scaling-policy\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Responsible Scaling Policy</a></li>\n<li><a href=\"https://en.wikipedia.org/wiki/Dario_Amodei\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Wikipedia biography</a></li>\n</ul>\n",
+      "body_text": "Overview Co founded Anthropic and writes about capability, safety and compute, including the internal trade offs a frontier lab actually weighs. The essays are unusually explicit about decisions usually left in internal documents. Why Follow Useful for the frontier lab perspective: how a lab decides what to build and what to publish, and how interpretability and alignment work are weighed against capability work when the two compete for the same compute. Notable Work Anthropic's constitutional AI research direction; the Responsible Scaling Policy and its successive versions; essays on Claude's development and on AI's near term economic effects. Channels Primary profile website Resources Anthropic research Responsible Scaling Policy Wikipedia biography",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "emilio-ferrara",
+      "name": "Emilio Ferrara",
+      "role": "Professor of Computer Science and Communication, University of Southern California",
+      "description": "USC professor studying AI safety, auditing, and computational social science; leads the HUMANS Lab",
+      "url": "content/community/people/emilio-ferrara",
+      "tags": [
+        "llm",
+        "research",
+        "evaluation",
+        "security"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://emilio.ferrara.name/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/emilioferrara"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: USC faculty pages and emilio.ferrara.name confirm professor role and HUMANS Lab; GitHub profile lists USC and the site; author of Language Models as Observers of Their Own Bias (arXiv:2612.34280, posted 2026-12-21; dataset linked). Abstract-level check only.",
+      "entry_type": "person",
+      "path": "content/community/people/emilio-ferrara.md",
+      "slug": "emilio-ferrara",
+      "section_path": "content/community/people",
+      "display_name": "Emilio Ferrara",
+      "summary": "USC professor studying AI safety, auditing, and computational social science; leads the HUMANS Lab",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 179,
+      "body_html": "<h2>Overview</h2>\n<p>Emilio Ferrara is a Professor of Computer Science and Communication at the University of Southern California and a principal scientist at the USC Information Sciences Institute. He leads the HUMANS (Humans, Machines, Networks, Social Systems) Lab, which studies AI safety and auditing, influence operations, and the behaviour of socio-technical systems.</p>\n<h2>Why Follow</h2>\n<p>His work is useful when you need to test claims about model self-knowledge or platform manipulation against measurable behaviour. The December 2026 bias-introspection study is a good example: it treats a model's report about itself as a hypothesis, then compares it with outside observers and causal interventions.</p>\n<h2>Notable Work</h2>\n<p><em>Language Models as Observers of Their Own Bias</em> (2026) tests whether three model families have privileged access to their stereotype bias and releases a Hugging Face dataset. His broader research covers AI safety and auditing, detection of coordinated influence operations, and computational social science; he also publishes a running AI research index on GitHub.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://emilio.ferrara.name/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/emilioferrara\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.34280\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Language Models as Observers of Their Own Bias</a></li>\n<li><a href=\"https://huggingface.co/datasets/emilioferrara/bias-introspection\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Bias-introspection dataset</a></li>\n<li><a href=\"https://annenberg.usc.edu/faculty/emilio-ferrara\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">USC Annenberg faculty profile</a></li>\n</ul>\n",
+      "body_text": "Overview Emilio Ferrara is a Professor of Computer Science and Communication at the University of Southern California and a principal scientist at the USC Information Sciences Institute. He leads the HUMANS (Humans, Machines, Networks, Social Systems) Lab, which studies AI safety and auditing, influence operations, and the behaviour of socio technical systems. Why Follow His work is useful when you need to test claims about model self knowledge or platform manipulation against measurable behaviour. The December 2026 bias introspection study is a good example: it treats a model's report about itself as a hypothesis, then compares it with outside observers and causal interventions. Notable Work Language Models as Observers of Their Own Bias (2026) tests whether three model families have privileged access to their stereotype bias and releases a Hugging Face dataset. His broader research covers AI safety and auditing, detection of coordinated influence operations, and computational social science; he also publishes a running AI research index on GitHub. Channels Primary profile github Resources Language Models as Observers of Their Own Bias Bias introspection dataset USC Annenberg faculty profile",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "eugene-yan",
+      "name": "Eugene Yan",
+      "role": "Applied ML engineer and writer",
+      "description": "Writes practical essays on retrieval, recommendation, evaluation, and ML systems",
+      "url": "content/community/people/eugene-yan",
+      "tags": [
+        "rag",
+        "evaluation",
+        "data"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://eugeneyan.com"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/eugeneyan"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: eugeneyan.com and writing index (https://eugeneyan.com/writing/) cover applied ML essays on production systems, retrieval, agents and evaluation; DataTalks.Club guest profile (https://datatalks.club/people/eugeneyan.html) confirms his applied ML writing and speaking.",
+      "entry_type": "person",
+      "path": "content/community/people/eugene-yan.md",
+      "slug": "eugene-yan",
+      "section_path": "content/community/people",
+      "display_name": "Eugene Yan",
+      "summary": "Writes practical essays on retrieval, recommendation, evaluation, and ML systems",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 122,
+      "body_html": "<h2>Overview</h2>\n<p>Publishes the Applied ML letter series, a pattern library for how LLM systems are actually built in production: architecture, retrieval, tool use, agents, evaluation, and the failure modes of each.</p>\n<h2>Why Follow</h2>\n<p>Useful as the fastest way to build a working mental model of production LLM system design, and for the pattern catalogue to check your own architecture against before you reinvent a bad version of something already written down.</p>\n<h2>Notable Work</h2>\n<p>The Applied ML series covering LLM architecture, embeddings and retrieval, tool use, agents, and evaluation; “Patterns for Building LLM-based Systems &amp; Products”; the recurring essay series on designing and operating AI systems.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://eugeneyan.com\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://eugeneyan.com\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n<li><a href=\"https://github.com/eugeneyan\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://eugeneyan.com/writing/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Writing index</a></li>\n<li><a href=\"https://eugeneyan.com/writing/llm-patterns/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Patterns for Building LLM-based Systems &amp; Products</a></li>\n</ul>\n",
+      "body_text": "Overview Publishes the Applied ML letter series, a pattern library for how LLM systems are actually built in production: architecture, retrieval, tool use, agents, evaluation, and the failure modes of each. Why Follow Useful as the fastest way to build a working mental model of production LLM system design, and for the pattern catalogue to check your own architecture against before you reinvent a bad version of something already written down. Notable Work The Applied ML series covering LLM architecture, embeddings and retrieval, tool use, agents, and evaluation; “Patterns for Building LLM based Systems & Products”; the recurring essay series on designing and operating AI systems. Channels Primary profile website github Resources Writing index Patterns for Building LLM based Systems & Products",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "francois-chollet",
+      "name": "François Chollet",
+      "role": "AI researcher and Keras creator",
+      "description": "Writes about abstraction, intelligence, benchmarks, and deep learning practice",
+      "url": "content/community/people/francois-chollet",
+      "tags": [
+        "llm",
+        "evaluation",
+        "reasoning"
+      ],
+      "channels": [
+        {
+          "type": "github",
+          "url": "https://github.com/fchollet"
+        },
+        {
+          "type": "website",
+          "url": "https://fchollet.com"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: fchollet.com, arXiv paper On the Measure of Intelligence and Wikipedia biography (https://en.wikipedia.org/wiki/Fran%C3%A7ois_Chollet) confirmed Keras authorship, ARC-AGI benchmark and writing on generalisation.",
+      "entry_type": "person",
+      "path": "content/community/people/francois-chollet.md",
+      "slug": "francois-chollet",
+      "section_path": "content/community/people",
+      "display_name": "François Chollet",
+      "summary": "Writes about abstraction, intelligence, benchmarks, and deep learning practice",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 107,
+      "body_html": "<h2>Overview</h2>\n<p>Argues that intelligence is not a model-training outcome, and that benchmark progress has been conflated with capability. Built ARC-AGI to reward generalisation over memorisation, and designed Keras.</p>\n<h2>Why Follow</h2>\n<p>Useful for the strongest published dissent on the current approach, and for the reference point to bring when someone cites benchmark improvement as evidence of a capability jump.</p>\n<h2>Notable Work</h2>\n<p>“On the Measure of Intelligence” (the ARC paper); the ARC-AGI benchmark and its deliberately non-learnable task design; Keras's design and authorship; essays distinguishing skill-acquisition from general intelligence.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://fchollet.com\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/fchollet\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://fchollet.com\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/1911.01547\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">On the Measure of Intelligence</a></li>\n<li><a href=\"https://arcprize.org/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">ARC-AGI benchmark</a></li>\n<li><a href=\"https://keras.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Keras</a></li>\n</ul>\n",
+      "body_text": "Overview Argues that intelligence is not a model training outcome, and that benchmark progress has been conflated with capability. Built ARC AGI to reward generalisation over memorisation, and designed Keras. Why Follow Useful for the strongest published dissent on the current approach, and for the reference point to bring when someone cites benchmark improvement as evidence of a capability jump. Notable Work “On the Measure of Intelligence” (the ARC paper); the ARC AGI benchmark and its deliberately non learnable task design; Keras's design and authorship; essays distinguishing skill acquisition from general intelligence. Channels Primary profile github website Resources On the Measure of Intelligence ARC AGI benchmark Keras",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "hamel-husain",
+      "name": "Hamel Husain",
+      "role": "LLM evaluation practitioner",
+      "description": "Focuses on practical LLM evaluation, error analysis, and product-quality workflows",
+      "url": "content/community/people/hamel-husain",
+      "tags": [
+        "evaluation",
+        "llm",
+        "observability"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://hamel.dev"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/hamelsmu"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: hamel.dev plus Lenny's Newsletter interview (https://www.lennysnewsletter.com/p/why-ai-evals-are-the-hottest-new-skill) confirmed evaluation and error-analysis practice, AI evals teaching and Parlance Labs work.",
+      "entry_type": "person",
+      "path": "content/community/people/hamel-husain.md",
+      "slug": "hamel-husain",
+      "section_path": "content/community/people",
+      "display_name": "Hamel Husain",
+      "summary": "Focuses on practical LLM evaluation, error analysis, and product-quality workflows",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 98,
+      "body_html": "<h2>Overview</h2>\n<p>Works on the tooling and process layer of applied AI: dataset curation, evaluation harnesses, and prompt engineering as an engineering discipline rather than an art.</p>\n<h2>Why Follow</h2>\n<p>Useful for the argument that most teams' bottleneck is data and error analysis rather than modelling, and for the most pragmatic public treatment of prompt engineering for applications.</p>\n<h2>Notable Work</h2>\n<p>Parlance Labs consulting on AI evaluation; the AI evals course co-taught with Shreya Shankar; writing on error analysis, dataset curation and evaluation-driven development.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://hamel.dev\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://hamel.dev\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n<li><a href=\"https://github.com/hamelsmu\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://fly.io/blog/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Free and Open Source AI</a></li>\n<li><a href=\"https://learn.deeplearning.ai/courses/prompt-engineering-for-chatgpt/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Prompt Engineering for Applications</a></li>\n</ul>\n",
+      "body_text": "Overview Works on the tooling and process layer of applied AI: dataset curation, evaluation harnesses, and prompt engineering as an engineering discipline rather than an art. Why Follow Useful for the argument that most teams' bottleneck is data and error analysis rather than modelling, and for the most pragmatic public treatment of prompt engineering for applications. Notable Work Parlance Labs consulting on AI evaluation; the AI evals course co taught with Shreya Shankar; writing on error analysis, dataset curation and evaluation driven development. Channels Primary profile website github Resources Free and Open Source AI Prompt Engineering for Applications",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "harrison-chase",
+      "name": "Harrison Chase",
+      "role": "LangChain cofounder",
+      "description": "Builder behind LangChain and LangGraph ecosystem for LLM apps and agents",
+      "url": "content/community/people/harrison-chase",
+      "tags": [
+        "agents",
+        "rag",
+        "langchain"
+      ],
+      "channels": [
+        {
+          "type": "github",
+          "url": "https://github.com/hwchase17"
+        },
+        {
+          "type": "website",
+          "url": "https://www.langchain.com/"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: LangChain blog and GitHub plus Observer profile (https://observer.com/2026/10/harrison-chase-langchain-ai-agents-enterprise-tools) confirmed cofounder/CEO role and LangChain/LangGraph/LangSmith work; linked Context Engineering for Agents post supports the writing claim.",
+      "entry_type": "person",
+      "path": "content/community/people/harrison-chase.md",
+      "slug": "harrison-chase",
+      "section_path": "content/community/people",
+      "display_name": "Harrison Chase",
+      "summary": "Builder behind LangChain and LangGraph ecosystem for LLM apps and agents",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 107,
+      "body_html": "<h2>Overview</h2>\n<p>Founded LangChain and writes about the retrieval and context decisions that determine whether an agent's answers are any good, rather than about the agent loop itself.</p>\n<h2>Why Follow</h2>\n<p>Useful for chunking, context engineering, and agent design specifically, and for eval-driven development operationalised: LangSmith is where a vague claim about answer quality becomes a measurement you can gate a release on.</p>\n<h2>Notable Work</h2>\n<p>LangChain and LangGraph; “Context Engineering for Agents” and the related essays on context and retrieval quality; LangSmith as the evaluation and observability layer; the LangChain State of AI report.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://github.com/hwchase17\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/hwchase17\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://www.langchain.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://blog.langchain.com/context-engineering-for-agents/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Context Engineering for Agents</a></li>\n<li><a href=\"https://github.com/langchain-ai/langgraph\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">LangGraph</a></li>\n<li><a href=\"https://www.langchain.com/langsmith\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">LangSmith</a></li>\n<li><a href=\"https://observer.com/2026/10/harrison-chase-langchain-ai-agents-enterprise-tools\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Observer profile</a></li>\n</ul>\n",
+      "body_text": "Overview Founded LangChain and writes about the retrieval and context decisions that determine whether an agent's answers are any good, rather than about the agent loop itself. Why Follow Useful for chunking, context engineering, and agent design specifically, and for eval driven development operationalised: LangSmith is where a vague claim about answer quality becomes a measurement you can gate a release on. Notable Work LangChain and LangGraph; “Context Engineering for Agents” and the related essays on context and retrieval quality; LangSmith as the evaluation and observability layer; the LangChain State of AI report. Channels Primary profile github website Resources Context Engineering for Agents LangGraph LangSmith Observer profile",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "hyunseob",
+      "name": "HyunSeob",
+      "role": "Developer; creator of DroidPod and iphone-cli",
+      "description": "Seoul-based developer building agent tools; creator of DroidPod and iphone-cli, which expose real phones to AI agents",
+      "url": "content/community/people/hyunseob",
+      "tags": [
+        "agents",
+        "mcp",
+        "local",
+        "tool-use"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://hyunseob.me"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/HyunSeob"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/HyunSeob_"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: GitHub profile and hyunseob.me confirm Seoul-based developer; HyunSeob/droidpod repo created 2026-12-10, v1.2.0 released 2026-12-28, and iphone-cli pinned on his profile; X profile is linked. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/hyunseob.md",
+      "slug": "hyunseob",
+      "section_path": "content/community/people",
+      "display_name": "HyunSeob",
+      "summary": "Seoul-based developer building agent tools; creator of DroidPod and iphone-cli, which expose real phones to AI agents",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 172,
+      "body_html": "<h2>Overview</h2>\n<p>HyunSeob is a developer in Seoul who builds tools that let AI agents operate real mobile devices. His December 2026 project DroidPod turns a spare Android phone into a remote MCP server with one APK, without a PC, root, or a separate bridge process.</p>\n<h2>Why Follow</h2>\n<p>DroidPod is a practical example of moving agent tooling onto the device instead of routing everything through a desktop. It exposes accessibility trees, app control, notifications and a managed browser over Streamable HTTP with OAuth 2.0 and an embedded Tailscale tunnel; the repository and dev write-up explain both the architecture and its security boundaries.</p>\n<h2>Notable Work</h2>\n<p>DroidPod, released on 2026-12-10 with v1.2.0 on 2026-12-28, and iphone-cli, a Rust CLI for reading and operating an iPhone through the accessibility tree without XCUITest or WebDriverAgent. He writes about mobile and agent tooling on his blog and builds under the Notideal FYI label.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://hyunseob.me\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/HyunSeob\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://x.com/HyunSeob_\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/HyunSeob/droidpod\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">DroidPod repository</a></li>\n<li><a href=\"https://hyunseob.github.io/droidpod\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">DroidPod site</a></li>\n<li><a href=\"https://github.com/HyunSeob/iphone-cli\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">iphone-cli repository</a></li>\n<li><a href=\"https://dev.to/hyunseob/turn-a-spare-android-phone-into-a-remote-mcp-server-no-pc-no-root-embedded-tailscale-1iek\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Dev write-up on DroidPod</a></li>\n</ul>\n",
+      "body_text": "Overview HyunSeob is a developer in Seoul who builds tools that let AI agents operate real mobile devices. His December 2026 project DroidPod turns a spare Android phone into a remote MCP server with one APK, without a PC, root, or a separate bridge process. Why Follow DroidPod is a practical example of moving agent tooling onto the device instead of routing everything through a desktop. It exposes accessibility trees, app control, notifications and a managed browser over Streamable HTTP with OAuth 2.0 and an embedded Tailscale tunnel; the repository and dev write up explain both the architecture and its security boundaries. Notable Work DroidPod, released on 2026 12 10 with v1.2.0 on 2026 12 28, and iphone cli, a Rust CLI for reading and operating an iPhone through the accessibility tree without XCUITest or WebDriverAgent. He writes about mobile and agent tooling on his blog and builds under the Notideal FYI label. Channels Primary profile github x twitter Resources DroidPod repository DroidPod site iphone cli repository Dev write up on DroidPod",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "ivan-habernal",
+      "name": "Ivan Habernal",
+      "role": "Professor of Trustworthy Human Language Technologies, Ruhr University Bochum",
+      "description": "Leads TrustHLT at Ruhr University Bochum; works on privacy-preserving NLP, legal NLP, and trustworthy models",
+      "url": "content/community/people/ivan-habernal",
+      "tags": [
+        "llm",
+        "research",
+        "security",
+        "evaluation"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://trusthlt.org/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/habernal"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: trusthlt.org and Ruhr University Bochum profile confirm W3 professorship and TrustHLT leadership; GitHub profile is linked from his group material; co-author of SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed (arXiv:2612.19281, posted 2026-12-11). No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/ivan-habernal.md",
+      "slug": "ivan-habernal",
+      "section_path": "content/community/people",
+      "display_name": "Ivan Habernal",
+      "summary": "Leads TrustHLT at Ruhr University Bochum; works on privacy-preserving NLP, legal NLP, and trustworthy models",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 174,
+      "body_html": "<h2>Overview</h2>\n<p>Ivan Habernal is a professor at Ruhr University Bochum and head of the Trustworthy Human Language Technologies (TrustHLT) group in the Research Center Trustworthy Data Science and Security. His research covers privacy-preserving NLP, legal NLP, and explainable and trustworthy language models.</p>\n<h2>Why Follow</h2>\n<p>His group connects measurement problems to concrete NLP practice. The December 2026 jailbreak-evaluation SoK is a useful example: it audits datasets, severity labels and success criteria instead of reporting another attack leaderboard, which helps evaluation teams design red-team studies that can be compared across papers.</p>\n<h2>Notable Work</h2>\n<p><em>SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed (and How to Fix It)</em> (2026, with E. Çano and S. A. Gaballah) reviews jailbreak datasets and scoring, then proposes fixes for diversity, severity coverage, multilingual coverage and graded success. His other work includes privacy-preserving NLP, legal argument mining, and work on protecting training data and detecting unintended information leakage.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://trusthlt.org/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/habernal\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.19281\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed</a></li>\n<li><a href=\"https://informatik.rub.de/trusthlt\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">TrustHLT group</a></li>\n<li><a href=\"https://informatik.rub.de/trusthlt/contact.html\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Ruhr University Bochum profile</a></li>\n</ul>\n",
+      "body_text": "Overview Ivan Habernal is a professor at Ruhr University Bochum and head of the Trustworthy Human Language Technologies (TrustHLT) group in the Research Center Trustworthy Data Science and Security. His research covers privacy preserving NLP, legal NLP, and explainable and trustworthy language models. Why Follow His group connects measurement problems to concrete NLP practice. The December 2026 jailbreak evaluation SoK is a useful example: it audits datasets, severity labels and success criteria instead of reporting another attack leaderboard, which helps evaluation teams design red team studies that can be compared across papers. Notable Work SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed (and How to Fix It) (2026, with E. Çano and S. A. Gaballah) reviews jailbreak datasets and scoring, then proposes fixes for diversity, severity coverage, multilingual coverage and graded success. His other work includes privacy preserving NLP, legal argument mining, and work on protecting training data and detecting unintended information leakage. Channels Primary profile github Resources SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed TrustHLT group Ruhr University Bochum profile",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "ivan-titov",
+      "name": "Ivan Titov",
+      "role": "Professor of Natural Language Processing, University of Edinburgh and University of Amsterdam",
+      "description": "NLP professor at Edinburgh and Amsterdam; researches trustworthy language models and agent communication protocols",
+      "url": "content/community/people/ivan-titov",
+      "tags": [
+        "llm",
+        "research",
+        "agents"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "http://ivan-titov.org/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/iatitov"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: ivan-titov.org and University of Edinburgh profile confirm professor role at Edinburgh and Amsterdam; co-author of Lim & Titov, Learning Efficient Linguistic Protocols for Agent Communication (arXiv:2612.39676, posted 2026-12-24). Site lists the X account. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/ivan-titov.md",
+      "slug": "ivan-titov",
+      "section_path": "content/community/people",
+      "display_name": "Ivan Titov",
+      "summary": "NLP professor at Edinburgh and Amsterdam; researches trustworthy language models and agent communication protocols",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 168,
+      "body_html": "<h2>Overview</h2>\n<p>Ivan Titov holds a Personal Chair in Natural Language Processing at the University of Edinburgh and a professorship at the University of Amsterdam. At Edinburgh he directs the UKRI Centre for Doctoral Training in NLP and the Edinburgh ELLIS unit, and his group works on language-model reliability, robustness, interpretability and controllability.</p>\n<h2>Why Follow</h2>\n<p>His recent agent-communication paper is a useful signal for teams moving away from free-form chatter between agents. Follow his group when you need ways to make learned protocols cheaper or easier to evaluate, and when you want academic rigor applied to claims about multi-agent collaboration.</p>\n<h2>Notable Work</h2>\n<p>The December 2026 preprint <em>Learning Efficient Linguistic Protocols for Agent Communication</em> (with Z. W. Lim) studies learned communication between agents. His wider record includes work on trustworthy and controllable language models, structured prediction and semantic parsing. He is an ELLIS Fellow and co-directs the ELLIS NLP programme.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"http://ivan-titov.org/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://x.com/iatitov\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.39676\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Learning Efficient Linguistic Protocols for Agent Communication</a></li>\n<li><a href=\"http://ivan-titov.org/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Personal homepage</a></li>\n</ul>\n",
+      "body_text": "Overview Ivan Titov holds a Personal Chair in Natural Language Processing at the University of Edinburgh and a professorship at the University of Amsterdam. At Edinburgh he directs the UKRI Centre for Doctoral Training in NLP and the Edinburgh ELLIS unit, and his group works on language model reliability, robustness, interpretability and controllability. Why Follow His recent agent communication paper is a useful signal for teams moving away from free form chatter between agents. Follow his group when you need ways to make learned protocols cheaper or easier to evaluate, and when you want academic rigor applied to claims about multi agent collaboration. Notable Work The December 2026 preprint Learning Efficient Linguistic Protocols for Agent Communication (with Z. W. Lim) studies learned communication between agents. His wider record includes work on trustworthy and controllable language models, structured prediction and semantic parsing. He is an ELLIS Fellow and co directs the ELLIS NLP programme. Channels Primary profile x twitter Resources Learning Efficient Linguistic Protocols for Agent Communication Personal homepage",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "jan-oberhauser",
+      "name": "Jan Oberhauser",
+      "role": "Founder and CEO of n8n",
+      "description": "Founder and CEO of n8n; leads the workflow automation company behind n8n Labs and the open-source Werk agent workspace",
+      "url": "content/community/people/jan-oberhauser",
+      "tags": [
+        "agents",
+        "llm",
+        "orchestration"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://n8n.io/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/janober"
+        },
+        {
+          "type": "linkedin",
+          "url": "https://linkedin.com/in/janoberhauser/"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: n8n press page and EU speaker profile confirm founder/CEO since 2019; his LinkedIn post on 2026-12-21 announces n8n Werk as open source via n8n Labs; n8n-io/werk repo created 2026-12-10. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/jan-oberhauser.md",
+      "slug": "jan-oberhauser",
+      "section_path": "content/community/people",
+      "display_name": "Jan Oberhauser",
+      "summary": "Founder and CEO of n8n; leads the workflow automation company behind n8n Labs and the open-source Werk agent workspace",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 180,
+      "body_html": "<h2>Overview</h2>\n<p>Jan Oberhauser is the founder and CEO of n8n, the Berlin-based workflow automation and AI orchestration company he started in 2019. n8n Labs is the company's unit for early experiments, and its December 2026 release of n8n Werk brought an open-source agent workspace to developers.</p>\n<h2>Why Follow</h2>\n<p>He gives a company-builder's view of how agent tooling moves from internal experiment to open-source release. The Werk announcement is a concrete case: it began as one engineer's personal coding harness, spread across n8n's teams, and was then released as an Apache-2.0 research preview through n8n Labs.</p>\n<h2>Notable Work</h2>\n<p>Founding and leading n8n, a fair-code workflow automation platform used for AI workflows and agents. In December 2026 he announced n8n Werk, an agent workspace with autonomous bots, a harness, and worktree-based workflows; the repository was created on 2026-12-10 and the open-source release was announced on 2026-12-21. He has also worked in software engineering and visual effects.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://n8n.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/janober\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://linkedin.com/in/janoberhauser/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">linkedin</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/n8n-io/werk\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">n8n Werk repository</a></li>\n<li><a href=\"https://n8n.io/press\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">n8n press page</a></li>\n<li><a href=\"https://n8n.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">n8n website</a></li>\n</ul>\n",
+      "body_text": "Overview Jan Oberhauser is the founder and CEO of n8n, the Berlin based workflow automation and AI orchestration company he started in 2019. n8n Labs is the company's unit for early experiments, and its December 2026 release of n8n Werk brought an open source agent workspace to developers. Why Follow He gives a company builder's view of how agent tooling moves from internal experiment to open source release. The Werk announcement is a concrete case: it began as one engineer's personal coding harness, spread across n8n's teams, and was then released as an Apache 2.0 research preview through n8n Labs. Notable Work Founding and leading n8n, a fair code workflow automation platform used for AI workflows and agents. In December 2026 he announced n8n Werk, an agent workspace with autonomous bots, a harness, and worktree based workflows; the repository was created on 2026 12 10 and the open source release was announced on 2026 12 21. He has also worked in software engineering and visual effects. Channels Primary profile github linkedin Resources n8n Werk repository n8n press page n8n website",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "jason-liu",
+      "name": "Jason Liu",
+      "role": "Structured output and eval practitioner",
+      "description": "Works on structured extraction, Instructor, evals, and practical LLM app patterns",
+      "url": "content/community/people/jason-liu",
+      "tags": [
+        "structured-output",
+        "evaluation",
+        "llm"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://jxnl.co"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/jxnl"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: jxnl.co, Instructor docs and Latent Space interview (https://latent.space/p/instructor) confirmed Instructor/Pydantic structured-output work, RAG evaluation writing and applied AI teaching.",
+      "entry_type": "person",
+      "path": "content/community/people/jason-liu.md",
+      "slug": "jason-liu",
+      "section_path": "content/community/people",
+      "display_name": "Jason Liu",
+      "summary": "Works on structured extraction, Instructor, evals, and practical LLM app patterns",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 87,
+      "body_html": "<h2>Overview</h2>\n<p>Builds Instructor, an open-source library that turns LLM responses into typed Pydantic objects with validation and retries, and writes about structured outputs and systematic RAG improvement.</p>\n<h2>Why Follow</h2>\n<p>Useful for moving LLM apps from fragile text parsing to typed contracts, and for a measured, test-first approach to retrieval and evaluation.</p>\n<h2>Notable Work</h2>\n<p>Instructor (Pydantic-based structured outputs); writing and courses on RAG evaluation and applied LLMs; consulting for AI product teams.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://jxnl.co\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://jxnl.co\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n<li><a href=\"https://github.com/jxnl\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://python.useinstructor.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Instructor documentation</a></li>\n<li><a href=\"https://github.com/567-labs/instructor\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Instructor GitHub</a></li>\n<li><a href=\"https://latent.space/p/instructor\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Latent Space interview</a></li>\n</ul>\n",
+      "body_text": "Overview Builds Instructor, an open source library that turns LLM responses into typed Pydantic objects with validation and retries, and writes about structured outputs and systematic RAG improvement. Why Follow Useful for moving LLM apps from fragile text parsing to typed contracts, and for a measured, test first approach to retrieval and evaluation. Notable Work Instructor (Pydantic based structured outputs); writing and courses on RAG evaluation and applied LLMs; consulting for AI product teams. Channels Primary profile website github Resources Instructor documentation Instructor GitHub Latent Space interview",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "jay-alammar",
+      "name": "Jay Alammar",
+      "role": "Visual AI educator",
+      "description": "Creates visual explanations of transformers, embeddings, and language models",
+      "url": "content/community/people/jay-alammar",
+      "tags": [
+        "transformers",
+        "embeddings",
+        "foundational"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://jalammar.github.io"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: jalammar.github.io plus Open Library record for Hands-On Large Language Models (https://openlibrary.org/books/OL54066277M/Hands-On_Large_Language_Models) confirmed the Illustrated Transformer series and book authorship.",
+      "entry_type": "person",
+      "path": "content/community/people/jay-alammar.md",
+      "slug": "jay-alammar",
+      "section_path": "content/community/people",
+      "display_name": "Jay Alammar",
+      "summary": "Creates visual explanations of transformers, embeddings, and language models",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 97,
+      "body_html": "<h2>Overview</h2>\n<p>Produces the illustrated explanations of transformer internals that most people in the field first learned from: attention, GPT variants, and modern architecture comparisons.</p>\n<h2>Why Follow</h2>\n<p>Useful when you need to understand precisely how attention variants differ rather than approximately, and want code alongside the diagram small enough to verify against.</p>\n<h2>Notable Work</h2>\n<p>“The Illustrated Transformer” and its successors on attention variants, self-attention, and GPT; the illustrated guides to LLM architectures, fine-tuning, and AI agents; the illustrated-transformer repository.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://jalammar.github.io\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://jalammar.github.io\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://jalammar.github.io/illustrated-transformer/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">The Illustrated Transformer</a></li>\n<li><a href=\"https://jalammar.github.io/illustrated-gpt2/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">The Illustrated GPT-2</a></li>\n<li><a href=\"https://jalammar.github.io/illustrated-stable-diffusion/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">The Illustrated Stable Diffusion</a></li>\n</ul>\n",
+      "body_text": "Overview Produces the illustrated explanations of transformer internals that most people in the field first learned from: attention, GPT variants, and modern architecture comparisons. Why Follow Useful when you need to understand precisely how attention variants differ rather than approximately, and want code alongside the diagram small enough to verify against. Notable Work “The Illustrated Transformer” and its successors on attention variants, self attention, and GPT; the illustrated guides to LLM architectures, fine tuning, and AI agents; the illustrated transformer repository. Channels Primary profile website Resources The Illustrated Transformer The Illustrated GPT 2 The Illustrated Stable Diffusion",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "jeremy-howard",
+      "name": "Jeremy Howard",
+      "role": "AI educator and fast.ai cofounder",
+      "description": "Teaches practical deep learning and makes AI education accessible to builders",
+      "url": "content/community/people/jeremy-howard",
+      "tags": [
+        "pytorch",
+        "training",
+        "foundational"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://www.fast.ai/"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: fast.ai course and library plus Wikipedia biography (https://en.wikipedia.org/wiki/Jeremy_Howard_%28entrepreneur%29) confirmed fast.ai cofounding, Practical Deep Learning for Coders and teaching-first work.",
+      "entry_type": "person",
+      "path": "content/community/people/jeremy-howard.md",
+      "slug": "jeremy-howard",
+      "section_path": "content/community/people",
+      "display_name": "Jeremy Howard",
+      "summary": "Teaches practical deep learning and makes AI education accessible to builders",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 107,
+      "body_html": "<h2>Overview</h2>\n<p>Co-founded fastai, which takes a teaching-first approach to applied deep learning: notebooks that run, with the model internals legible rather than hidden behind a training loop.</p>\n<h2>Why Follow</h2>\n<p>Useful if you want to go from a working notebook to a deployed model without the framework ceremony, and for his unusually candid writing about where the practical difficulties actually are.</p>\n<h2>Notable Work</h2>\n<p>fastai and the Practical Deep Learning for Coders course; the fastai library and its recipes; “Deep Learning for Coders”; the earlier “Data Science in Python” and Applied Practical Deep Learning material.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://www.fast.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://www.fast.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/fastai/fastai\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">fastai library</a></li>\n<li><a href=\"https://course.fast.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Practical Deep Learning for Coders</a></li>\n</ul>\n",
+      "body_text": "Overview Co founded fastai, which takes a teaching first approach to applied deep learning: notebooks that run, with the model internals legible rather than hidden behind a training loop. Why Follow Useful if you want to go from a working notebook to a deployed model without the framework ceremony, and for his unusually candid writing about where the practical difficulties actually are. Notable Work fastai and the Practical Deep Learning for Coders course; the fastai library and its recipes; “Deep Learning for Coders”; the earlier “Data Science in Python” and Applied Practical Deep Learning material. Channels Primary profile website Resources fastai library Practical Deep Learning for Coders",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "jerry-liu",
+      "name": "Jerry Liu",
+      "role": "LlamaIndex cofounder",
+      "description": "Builder focused on data frameworks, RAG, document agents, and retrieval workflows",
+      "url": "content/community/people/jerry-liu",
+      "tags": [
+        "rag",
+        "retrieval",
+        "llamaindex"
+      ],
+      "channels": [
+        {
+          "type": "github",
+          "url": "https://github.com/run-llama/llama_index"
+        },
+        {
+          "type": "website",
+          "url": "https://www.llamaindex.ai/"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: llamaindex.ai and Wikipedia (https://en.wikipedia.org/wiki/LlamaIndex) confirm cofounder role and LlamaIndex data framework for RAG/agents; Databricks Data+AI Summit speaker page (https://www.databricks.com/dataaisummit/speaker/jerry-liu) confirms co-founder and CEO. GitHub link checked.",
+      "entry_type": "person",
+      "path": "content/community/people/jerry-liu.md",
+      "slug": "jerry-liu",
+      "section_path": "content/community/people",
+      "display_name": "Jerry Liu",
+      "summary": "Builder focused on data frameworks, RAG, document agents, and retrieval workflows",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 85,
+      "body_html": "<h2>Overview</h2>\n<p>Co-founded LlamaIndex, an open-source data framework and platform that connects private data to LLMs for retrieval-augmented generation (RAG) and agent workflows.</p>\n<h2>Why Follow</h2>\n<p>Useful for the applied retrieval layer: indexing heterogeneous data, query engines, agents over documents, and the engineering trade-offs of moving RAG from prototype to production.</p>\n<h2>Notable Work</h2>\n<p>LlamaIndex and LlamaIndex Workflows; LlamaCloud and LlamaParse for document parsing and managed retrieval; writing on RAG architecture and agentic retrieval.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://www.llamaindex.ai\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/run-llama/llama_index\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://www.llamaindex.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://www.llamaindex.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">LlamaIndex website</a></li>\n<li><a href=\"https://github.com/run-llama/llama_index\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">LlamaIndex GitHub</a></li>\n</ul>\n",
+      "body_text": "Overview Co founded LlamaIndex, an open source data framework and platform that connects private data to LLMs for retrieval augmented generation (RAG) and agent workflows. Why Follow Useful for the applied retrieval layer: indexing heterogeneous data, query engines, agents over documents, and the engineering trade offs of moving RAG from prototype to production. Notable Work LlamaIndex and LlamaIndex Workflows; LlamaCloud and LlamaParse for document parsing and managed retrieval; writing on RAG architecture and agentic retrieval. Channels Primary profile github website Resources LlamaIndex website LlamaIndex GitHub",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "kamil-pyc",
+      "name": "Kamil Pyć",
+      "role": "AI engineer and creator of Skyfall",
+      "description": "AI engineer and mobile developer in Wrocław; creator of the local-first macOS computer-use agent Skyfall",
+      "url": "content/community/people/kamil-pyc",
+      "tags": [
+        "agents",
+        "llm",
+        "local",
+        "tool-use"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://pyckamil.github.io"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/PycKamil"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/KamilPyc"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: GitHub profile and pyckamil.github.io confirm AI engineer in Wrocław; PycKamil/skyfall repo created 2026-12-19 and v0.1.0 released 2026-12-21; X profile lists Skyfall. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/kamil-pyc.md",
+      "slug": "kamil-pyc",
+      "section_path": "content/community/people",
+      "display_name": "Kamil Pyć",
+      "summary": "AI engineer and mobile developer in Wrocław; creator of the local-first macOS computer-use agent Skyfall",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 180,
+      "body_html": "<h2>Overview</h2>\n<p>Kamil Pyć is an AI engineer and mobile developer based in Wrocław, Poland. He builds local-first AI tools; Skyfall, his December 2026 macOS computer-use agent, reads the screen and plans actions on Apple silicon while asking before it acts.</p>\n<h2>Why Follow</h2>\n<p>Skyfall is a useful reference for anyone weighing local computer-use agents against cloud ones. The project puts Gemma and Apple Neural Engine inference on the device, adds an MCP server so other agents can request computer use, and keeps a visible approval step; the repository and release notes document both the design and the alpha-stage limits.</p>\n<h2>Notable Work</h2>\n<p>Skyfall, an open-source local-first macOS computer-use agent whose repository was created on 2026-12-19 and whose first alpha release, v0.1.0, shipped on 2026-12-21; the project added an MCP server and multi-step tasks in later December releases. He also lists Undroid and Rustbird among his projects and has more than 15 years of mobile engineering experience.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://pyckamil.github.io\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/PycKamil\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://x.com/KamilPyc\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/PycKamil/skyfall\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Skyfall repository</a></li>\n<li><a href=\"https://skyfallmac.github.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Skyfall site</a></li>\n<li><a href=\"https://github.com/PycKamil/skyfall/releases/tag/v0.1.0\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Skyfall v0.1.0 release</a></li>\n</ul>\n",
+      "body_text": "Overview Kamil Pyć is an AI engineer and mobile developer based in Wrocław, Poland. He builds local first AI tools; Skyfall, his December 2026 macOS computer use agent, reads the screen and plans actions on Apple silicon while asking before it acts. Why Follow Skyfall is a useful reference for anyone weighing local computer use agents against cloud ones. The project puts Gemma and Apple Neural Engine inference on the device, adds an MCP server so other agents can request computer use, and keeps a visible approval step; the repository and release notes document both the design and the alpha stage limits. Notable Work Skyfall, an open source local first macOS computer use agent whose repository was created on 2026 12 19 and whose first alpha release, v0.1.0, shipped on 2026 12 21; the project added an MCP server and multi step tasks in later December releases. He also lists Undroid and Rustbird among his projects and has more than 15 years of mobile engineering experience. Channels Primary profile github x twitter Resources Skyfall repository Skyfall site Skyfall v0.1.0 release",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "lilian-weng",
+      "name": "Lilian Weng",
+      "role": "AI researcher and technical writer",
+      "description": "Publishes deeply researched explainers on agents, alignment, diffusion, and LLM techniques",
+      "url": "content/community/people/lilian-weng",
+      "tags": [
+        "agents",
+        "alignment",
+        "research"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://lilianweng.github.io"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: official Lil'Log site and alphaXiv profile (https://www.alphaxiv.org/@lilian-weng) confirmed her OpenAI research leadership and long-form writing on agents, safety and LLM internals.",
+      "entry_type": "person",
+      "path": "content/community/people/lilian-weng.md",
+      "slug": "lilian-weng",
+      "section_path": "content/community/people",
+      "display_name": "Lilian Weng",
+      "summary": "Publishes deeply researched explainers on agents, alignment, diffusion, and LLM techniques",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 104,
+      "body_html": "<h2>Overview</h2>\n<p>Writes long, citation-dense surveys of one subfield at a time, on a schedule, covering agents, self-critique, hallucination, reward modelling, and LLM internals.</p>\n<h2>Why Follow</h2>\n<p>Useful as the best single-document entry point into a subfield you are entering: each essay is a careful walk through the literature with the open problems left explicitly open rather than smoothed over.</p>\n<h2>Notable Work</h2>\n<p>Lil'Log essays including Why Do Large Language Models Hallucinate and LLM Powered Autonomous Agents; research leadership in AI safety and applied research at OpenAI.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://lilianweng.github.io\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://lilianweng.github.io\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://lilianweng.github.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Lil'Log essays</a></li>\n<li><a href=\"https://lilianweng.github.io/posts/2023-06-23-agent/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">LLM Powered Autonomous Agents</a></li>\n<li><a href=\"https://lilianweng.github.io/posts/2024-07-07-hallucination/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Why Do Large Language Models Hallucinate</a></li>\n</ul>\n",
+      "body_text": "Overview Writes long, citation dense surveys of one subfield at a time, on a schedule, covering agents, self critique, hallucination, reward modelling, and LLM internals. Why Follow Useful as the best single document entry point into a subfield you are entering: each essay is a careful walk through the literature with the open problems left explicitly open rather than smoothed over. Notable Work Lil'Log essays including Why Do Large Language Models Hallucinate and LLM Powered Autonomous Agents; research leadership in AI safety and applied research at OpenAI. Channels Primary profile website Resources Lil'Log essays LLM Powered Autonomous Agents Why Do Large Language Models Hallucinate",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "logankilpatrick",
+      "name": "Logan Kilpatrick",
+      "role": "Developer relations and AI builder",
+      "description": "Shares practical AI developer ecosystem updates and product-building context",
+      "url": "content/community/people/logankilpatrick",
+      "tags": [
+        "llm",
+        "agents",
+        "cloud"
+      ],
+      "channels": [
+        {
+          "type": "github",
+          "url": "https://github.com/logankilpatrick"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: official Google Author profile (https://blog.google/authors/logan-kilpatrick) and Business Insider profile (https://www.businessinsider.com/google-logan-kilpatrick-gemini-ai-hype-openai-logangpt-2025-7) confirmed AI Studio product leadership and prior OpenAI developer-relations work.",
+      "entry_type": "person",
+      "path": "content/community/people/logankilpatrick.md",
+      "slug": "logankilpatrick",
+      "section_path": "content/community/people",
+      "display_name": "Logan Kilpatrick",
+      "summary": "Shares practical AI developer ecosystem updates and product-building context",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 91,
+      "body_html": "<h2>Overview</h2>\n<p>Leads product for Google AI Studio and the Gemini API at Google DeepMind, after serving as OpenAI's first developer advocate and helping grow the Julia programming community.</p>\n<h2>Why Follow</h2>\n<p>Useful for how a frontier lab turns models into developer products: API design, documentation, rate limits, AI Studio tooling and practical guidance for building with Gemini.</p>\n<h2>Notable Work</h2>\n<p>Google AI Studio and Gemini API product work; OpenAI developer relations and documentation; Julia community and scientific-computing advocacy.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://github.com/logankilpatrick\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/logankilpatrick\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://aistudio.google.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Google AI Studio</a></li>\n<li><a href=\"https://ai.google.dev/gemini-api/docs\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Gemini API documentation</a></li>\n<li><a href=\"https://blog.google/authors/logan-kilpatrick\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Google Author profile</a></li>\n</ul>\n",
+      "body_text": "Overview Leads product for Google AI Studio and the Gemini API at Google DeepMind, after serving as OpenAI's first developer advocate and helping grow the Julia programming community. Why Follow Useful for how a frontier lab turns models into developer products: API design, documentation, rate limits, AI Studio tooling and practical guidance for building with Gemini. Notable Work Google AI Studio and Gemini API product work; OpenAI developer relations and documentation; Julia community and scientific computing advocacy. Channels Primary profile github Resources Google AI Studio Gemini API documentation Google Author profile",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "manu-rueda",
+      "name": "Manu Rueda",
+      "role": "Builder and founder; creator of Dardo",
+      "description": "Builder and founder working on AI products; created the open-source Rust voice agent Dardo for macOS",
+      "url": "content/community/people/manu-rueda",
+      "tags": [
+        "agents",
+        "llm",
+        "local",
+        "tool-use"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://manurueda.com/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/manurueda"
+        },
+        {
+          "type": "linkedin",
+          "url": "https://www.linkedin.com/in/manurueda/"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/jmrueda1"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: manurueda.com and GitHub profile confirm builder/founder role; manurueda/dardo repo created 2026-12-22, MIT, and HN Show HN item 51011192 posted by manurueda; contact page lists @jmrueda1. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/manu-rueda.md",
+      "slug": "manu-rueda",
+      "section_path": "content/community/people",
+      "display_name": "Manu Rueda",
+      "summary": "Builder and founder working on AI products; created the open-source Rust voice agent Dardo for macOS",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 166,
+      "body_html": "<h2>Overview</h2>\n<p>Manu Rueda is a builder and founder who works on AI products and advises startups and public organisations on AI adoption. In December 2026 he released Dardo, an open-source, Rust-based voice agent for macOS.</p>\n<h2>Why Follow</h2>\n<p>Dardo is worth watching as a compact example of a desktop computer-use agent that keeps speech on the device while using an existing Claude or ChatGPT plan for reasoning. Rueda's README and architecture note explain the Rust workspace, local speech model, action confirmation, and the deliberate limits of an alpha release tested on one Mac.</p>\n<h2>Notable Work</h2>\n<p>Dardo, an open-source voice-controlled macOS agent whose repository was created on 2026-12-22. It is an independent Rust rewrite of Walid Boulanouar's Freefall, adds a local speech model and shows each proposed action before acting. His wider work includes founding and leading AI product teams, advising startups, and investing.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://manurueda.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/manurueda\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://www.linkedin.com/in/manurueda/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">linkedin</a></li>\n<li><a href=\"https://x.com/jmrueda1\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/manurueda/dardo\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Dardo repository</a></li>\n<li><a href=\"https://heydardo.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Dardo site</a></li>\n<li><a href=\"https://news.ycombinator.com/item?id=51011192\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Show HN discussion</a></li>\n<li><a href=\"https://github.com/manurueda/dardo/blob/main/ARCHITECTURE.md\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Architecture note</a></li>\n</ul>\n",
+      "body_text": "Overview Manu Rueda is a builder and founder who works on AI products and advises startups and public organisations on AI adoption. In December 2026 he released Dardo, an open source, Rust based voice agent for macOS. Why Follow Dardo is worth watching as a compact example of a desktop computer use agent that keeps speech on the device while using an existing Claude or ChatGPT plan for reasoning. Rueda's README and architecture note explain the Rust workspace, local speech model, action confirmation, and the deliberate limits of an alpha release tested on one Mac. Notable Work Dardo, an open source voice controlled macOS agent whose repository was created on 2026 12 22. It is an independent Rust rewrite of Walid Boulanouar's Freefall, adds a local speech model and shows each proposed action before acting. His wider work includes founding and leading AI product teams, advising startups, and investing. Channels Primary profile github linkedin x twitter Resources Dardo repository Dardo site Show HN discussion Architecture note",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "melanie-mitchell",
+      "name": "Melanie Mitchell",
+      "role": "AI researcher and author",
+      "description": "Writes about reasoning, analogy, complexity, and limits of AI systems",
+      "url": "content/community/people/melanie-mitchell",
+      "tags": [
+        "reasoning",
+        "evaluation",
+        "research"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://melaniemitchell.me"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: official melaniemitchell.me, Santa Fe Institute profile and Wikipedia biography (https://en.wikipedia.org/wiki/Melanie_Mitchell) confirmed SFI professorship, books and work on analogy, complexity and the limits of AI.",
+      "entry_type": "person",
+      "path": "content/community/people/melanie-mitchell.md",
+      "slug": "melanie-mitchell",
+      "section_path": "content/community/people",
+      "display_name": "Melanie Mitchell",
+      "summary": "Writes about reasoning, analogy, complexity, and limits of AI systems",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 98,
+      "body_html": "<h2>Overview</h2>\n<p>Professor at the Santa Fe Institute whose work spans analogy-making, complex systems and the limits of AI; writes sceptically about claims that scale alone produces general intelligence.</p>\n<h2>Why Follow</h2>\n<p>Useful as a clear public counter to scale-only narratives, and for research on analogy, abstraction and evaluation that tests whether systems generalise beyond their training data.</p>\n<h2>Notable Work</h2>\n<p>Books Artificial Intelligence: A Guide for Thinking Humans, Complexity: A Guided Tour and An Introduction to Genetic Algorithms; research on analogy-making and complex systems.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://melaniemitchell.me\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://melaniemitchell.me\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://www.santafe.edu/people/profile/melanie-mitchell\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Santa Fe Institute profile</a></li>\n<li><a href=\"https://melaniemitchell.me\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Official website</a></li>\n<li><a href=\"https://en.wikipedia.org/wiki/Melanie_Mitchell\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Wikipedia biography</a></li>\n</ul>\n",
+      "body_text": "Overview Professor at the Santa Fe Institute whose work spans analogy making, complex systems and the limits of AI; writes sceptically about claims that scale alone produces general intelligence. Why Follow Useful as a clear public counter to scale only narratives, and for research on analogy, abstraction and evaluation that tests whether systems generalise beyond their training data. Notable Work Books Artificial Intelligence: A Guide for Thinking Humans, Complexity: A Guided Tour and An Introduction to Genetic Algorithms; research on analogy making and complex systems. Channels Primary profile website Resources Santa Fe Institute profile Official website Wikipedia biography",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "nathan-lambert",
+      "name": "Nathan Lambert",
+      "role": "AI researcher and writer",
+      "description": "Writes about RLHF, post-training, open models, and reasoning systems",
+      "url": "content/community/people/nathan-lambert",
+      "tags": [
+        "alignment",
+        "rlhf",
+        "reasoning"
+      ],
+      "channels": [
+        {
+          "type": "newsletter",
+          "url": "https://www.interconnects.ai"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: interconnects.ai plus Turing Post interview (https://www.turingpost.com/p/nathanlambert) confirmed Interconnects writing, the RLHF book and open-model post-training work with Ai2.",
+      "entry_type": "person",
+      "path": "content/community/people/nathan-lambert.md",
+      "slug": "nathan-lambert",
+      "section_path": "content/community/people",
+      "display_name": "Nathan Lambert",
+      "summary": "Writes about RLHF, post-training, open models, and reasoning systems",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 86,
+      "body_html": "<h2>Overview</h2>\n<p>Works on open-model evaluation and release policy, writing about what a benchmark release does and does not reveal about a model.</p>\n<h2>Why Follow</h2>\n<p>Useful as a corrective to launch-day score reporting, and for the clearest public argument about model openness and distribution as policy questions rather than purely technical ones.</p>\n<h2>Notable Work</h2>\n<p>Ai2's open-model releases (OLMo, OLMo 2) and their evaluation write-ups; the Interconnects newsletter on model openness, benchmarks, and policy.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://www.interconnects.ai\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://www.interconnects.ai\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">newsletter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://allenai.org/olmo\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Ai2 open models (OLMo)</a></li>\n<li><a href=\"https://www.interconnects.ai/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Interconnects</a></li>\n</ul>\n",
+      "body_text": "Overview Works on open model evaluation and release policy, writing about what a benchmark release does and does not reveal about a model. Why Follow Useful as a corrective to launch day score reporting, and for the clearest public argument about model openness and distribution as policy questions rather than purely technical ones. Notable Work Ai2's open model releases (OLMo, OLMo 2) and their evaluation write ups; the Interconnects newsletter on model openness, benchmarks, and policy. Channels Primary profile newsletter Resources Ai2 open models (OLMo) Interconnects",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "noam-shazeer",
+      "name": "Noam Shazeer",
+      "role": "AI researcher and model architect",
+      "description": "Influential contributor to Transformers, mixture-of-experts, and large-scale model architecture",
+      "url": "content/community/people/noam-shazeer",
+      "tags": [
+        "transformers",
+        "llm",
+        "research"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://en.wikipedia.org/wiki/Noam_Shazeer"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: arXiv papers for Transformer, PaLM and Switch Transformer plus Wikipedia (https://en.wikipedia.org/wiki/Noam_Shazeer) and CNBC (https://www.cnbc.com/2026/06/18/google-gemini-co-lead-noam-shazeer-leaves-for-openai.html) confirmed authorship and his 2026 move from Google to OpenAI.",
+      "entry_type": "person",
+      "path": "content/community/people/noam-shazeer.md",
+      "slug": "noam-shazeer",
+      "section_path": "content/community/people",
+      "display_name": "Noam Shazeer",
+      "summary": "Influential contributor to Transformers, mixture-of-experts, and large-scale model architecture",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 122,
+      "body_html": "<h2>Overview</h2>\n<p>Author on the original Transformer and on much of the scaling work that followed it at Google, including PaLM, Switch Transformer, and GShard. He co-founded Character.AI in 2021, returned to Google in 2024 to co-lead Gemini, and joined OpenAI in 2026.</p>\n<h2>Why Follow</h2>\n<p>Useful as a primary reference for the model-architecture lineage itself — mixture-of-experts scaling and large-model training as they were actually done rather than as they are summarised later.</p>\n<h2>Notable Work</h2>\n<p>Attention Is All You Need; PaLM; Switch Transformer; GShard; Mesh-TensorFlow; Gemini (co-lead, 2024–2026); Character.AI (co-founder).</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://en.wikipedia.org/wiki/Noam_Shazeer\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://en.wikipedia.org/wiki/Noam_Shazeer\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/1706.03762\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Attention Is All You Need</a></li>\n<li><a href=\"https://arxiv.org/abs/2204.02311\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">PaLM</a></li>\n<li><a href=\"https://arxiv.org/abs/2101.03961\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Switch Transformer</a></li>\n<li><a href=\"https://arxiv.org/abs/2006.16668\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">GShard</a></li>\n<li><a href=\"https://en.wikipedia.org/wiki/Noam_Shazeer\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Wikipedia profile</a></li>\n<li><a href=\"https://www.cnbc.com/2026/06/18/google-gemini-co-lead-noam-shazeer-leaves-for-openai.html\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">CNBC — Gemini co-lead leaves for OpenAI</a></li>\n</ul>\n",
+      "body_text": "Overview Author on the original Transformer and on much of the scaling work that followed it at Google, including PaLM, Switch Transformer, and GShard. He co founded Character.AI in 2021, returned to Google in 2024 to co lead Gemini, and joined OpenAI in 2026. Why Follow Useful as a primary reference for the model architecture lineage itself — mixture of experts scaling and large model training as they were actually done rather than as they are summarised later. Notable Work Attention Is All You Need; PaLM; Switch Transformer; GShard; Mesh TensorFlow; Gemini (co lead, 2024–2026); Character.AI (co founder). Channels Primary profile website Resources Attention Is All You Need PaLM Switch Transformer GShard Wikipedia profile CNBC — Gemini co lead leaves for OpenAI",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "sebastian-bubeck",
+      "name": "Sébastien Bubeck",
+      "role": "AI researcher",
+      "description": "Researches reasoning, small models, and theoretical aspects of AI systems",
+      "url": "content/community/people/sebastian-bubeck",
+      "tags": [
+        "reasoning",
+        "llm",
+        "research"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://www.microsoft.com/en-us/research/people/sebubeck/"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: Microsoft Research profile and Wikipedia biography (https://en.wikipedia.org/wiki/S%C3%A9bastien_Bubeck) confirmed Microsoft Research leadership, convex-optimisation work and the 2024 move to OpenAI.",
+      "entry_type": "person",
+      "path": "content/community/people/sebastian-bubeck.md",
+      "slug": "sebastian-bubeck",
+      "section_path": "content/community/people",
+      "display_name": "Sébastien Bubeck",
+      "summary": "Researches reasoning, small models, and theoretical aspects of AI systems",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 86,
+      "body_html": "<h2>Overview</h2>\n<p>French-American computer scientist known for convex optimisation, bandit theory and large language model research; former Microsoft Research vice president who joined OpenAI in 2024.</p>\n<h2>Why Follow</h2>\n<p>Useful for the research lineage behind frontier language-model capabilities, and for a rigorous view of optimisation and evaluation beyond benchmark headlines.</p>\n<h2>Notable Work</h2>\n<p>Large language model reasoning and capability research; the book Convex Optimization: Algorithms and Complexity; prior leadership of Microsoft Research Redmond's Machine Learning Foundations group.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://www.microsoft.com/en-us/research/people/sebubeck/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://www.microsoft.com/en-us/research/people/sebubeck/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://www.microsoft.com/en-us/research/people/sebubeck/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Microsoft Research profile</a></li>\n<li><a href=\"https://en.wikipedia.org/wiki/S%C3%A9bastien_Bubeck\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Wikipedia biography</a></li>\n</ul>\n",
+      "body_text": "Overview French American computer scientist known for convex optimisation, bandit theory and large language model research; former Microsoft Research vice president who joined OpenAI in 2024. Why Follow Useful for the research lineage behind frontier language model capabilities, and for a rigorous view of optimisation and evaluation beyond benchmark headlines. Notable Work Large language model reasoning and capability research; the book Convex Optimization: Algorithms and Complexity; prior leadership of Microsoft Research Redmond's Machine Learning Foundations group. Channels Primary profile website Resources Microsoft Research profile Wikipedia biography",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "sebastian-raschka",
+      "name": "Sebastian Raschka",
+      "role": "ML researcher and educator",
+      "description": "Explains machine learning, LLMs, PyTorch, and model training with practical depth",
+      "url": "content/community/people/sebastian-raschka",
+      "tags": [
+        "llm",
+        "pytorch",
+        "training"
+      ],
+      "channels": [
+        {
+          "type": "github",
+          "url": "https://github.com/rasbt"
+        },
+        {
+          "type": "website",
+          "url": "https://sebastianraschka.com"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: sebastianraschka.com, LLMs-from-scratch repo and Interconnects interview (https://www.interconnects.ai/p/interviewing-sebastian-raschka) confirmed Build a Large Language Model authorship, Ahead of AI and open LLM education.",
+      "entry_type": "person",
+      "path": "content/community/people/sebastian-raschka.md",
+      "slug": "sebastian-raschka",
+      "section_path": "content/community/people",
+      "display_name": "Sebastian Raschka",
+      "summary": "Explains machine learning, LLMs, PyTorch, and model training with practical depth",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 108,
+      "body_html": "<h2>Overview</h2>\n<p>Writes the most systematic public treatment of modern LLM architecture and post-training that exists as a book, working through implementation rather than survey.</p>\n<h2>Why Follow</h2>\n<p>Useful if you want attention variants, pretraining, LoRA, DPO and quantization understood at the implementation level, and the chapter-by-chapter repo is runnable code rather than diagrams.</p>\n<h2>Notable Work</h2>\n<p>“Build a Large Language Model (From Scratch)” (Manning, 2024) and its chapter-by-chapter companion repo; the Ahead of AI newsletter and Ahead of AI Weekly; the Explainable AI and machine-learning-with-python repositories.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://sebastianraschka.com\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/rasbt\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://sebastianraschka.com\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/rasbt/LLMs-from-scratch\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">LLMs from Scratch</a></li>\n<li><a href=\"https://magazine.sebastianraschka.com/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Ahead of AI</a></li>\n<li><a href=\"https://github.com/rasbt/python-machine-learning-book-3rd-edition\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">machine-learning-with-python</a></li>\n</ul>\n",
+      "body_text": "Overview Writes the most systematic public treatment of modern LLM architecture and post training that exists as a book, working through implementation rather than survey. Why Follow Useful if you want attention variants, pretraining, LoRA, DPO and quantization understood at the implementation level, and the chapter by chapter repo is runnable code rather than diagrams. Notable Work “Build a Large Language Model (From Scratch)” (Manning, 2024) and its chapter by chapter companion repo; the Ahead of AI newsletter and Ahead of AI Weekly; the Explainable AI and machine learning with python repositories. Channels Primary profile github website Resources LLMs from Scratch Ahead of AI machine learning with python",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "shreya-shankar",
+      "name": "Shreya Shankar",
+      "role": "AI systems researcher",
+      "description": "Researches data, evaluation, and reliable systems for ML and LLM applications",
+      "url": "content/community/people/shreya-shankar",
+      "tags": [
+        "evaluation",
+        "data",
+        "llm"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://www.sh-reya.com"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: sh-reya.com and CMU CSD faculty page (https://csd.cmu.edu/people/faculty/shreya-shankar) confirm her UC Berkeley PhD and upcoming Carnegie Mellon assistant professorship; TWIML interview (https://twimlai.com/podcast/twimlai/ai-agents-for-data-analysis) confirms DocETL, and arXiv:2404.12272 confirms evaluation research.",
+      "entry_type": "person",
+      "path": "content/community/people/shreya-shankar.md",
+      "slug": "shreya-shankar",
+      "section_path": "content/community/people",
+      "display_name": "Shreya Shankar",
+      "summary": "Researches data, evaluation, and reliable systems for ML and LLM applications",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 107,
+      "body_html": "<h2>Overview</h2>\n<p>AI systems researcher working at the intersection of data management, human-computer interaction and evaluation; PhD from UC Berkeley and incoming Assistant Professor at Carnegie Mellon University (starting 2027). Builds tools that align LLM-powered data analysis with human judgment.</p>\n<h2>Why Follow</h2>\n<p>Useful for rigorous thinking about LLM evaluation, criteria drift and document-processing pipelines, and for research that turns evaluation ideas into usable systems.</p>\n<h2>Notable Work</h2>\n<p>DocETL and DocWrangler for LLM-powered document processing; EvalGen and Who Validates the Validators? on aligning LLM judges with human criteria.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://www.sh-reya.com\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://www.sh-reya.com\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://www.sh-reya.com\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Official website</a></li>\n<li><a href=\"https://github.com/ucbepic/docetl\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">DocETL GitHub</a></li>\n<li><a href=\"https://arxiv.org/abs/2404.12272\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Who Validates the Validators?</a></li>\n<li><a href=\"https://csd.cmu.edu/people/faculty/shreya-shankar\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">CMU Computer Science faculty profile</a></li>\n</ul>\n",
+      "body_text": "Overview AI systems researcher working at the intersection of data management, human computer interaction and evaluation; PhD from UC Berkeley and incoming Assistant Professor at Carnegie Mellon University (starting 2027). Builds tools that align LLM powered data analysis with human judgment. Why Follow Useful for rigorous thinking about LLM evaluation, criteria drift and document processing pipelines, and for research that turns evaluation ideas into usable systems. Notable Work DocETL and DocWrangler for LLM powered document processing; EvalGen and Who Validates the Validators? on aligning LLM judges with human criteria. Channels Primary profile website Resources Official website DocETL GitHub Who Validates the Validators? CMU Computer Science faculty profile",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "simon-willison",
+      "name": "Simon Willison",
+      "role": "Independent AI engineer and writer",
+      "description": "Tracks practical LLM tooling, prompt injection, evals, and developer workflows",
+      "url": "content/community/people/simon-willison",
+      "tags": [
+        "llm",
+        "security",
+        "evaluation"
+      ],
+      "channels": [
+        {
+          "type": "github",
+          "url": "https://github.com/simonw"
+        },
+        {
+          "type": "newsletter",
+          "url": "https://simonwillison.net/"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: simonwillison.net plus Wikipedia biography (https://en.wikipedia.org/wiki/Simon_Willison) confirmed the LLM weblog, TIL writing on prompt injection and tooling, and datasette work.",
+      "entry_type": "person",
+      "path": "content/community/people/simon-willison.md",
+      "slug": "simon-willison",
+      "section_path": "content/community/people",
+      "display_name": "Simon Willison",
+      "summary": "Tracks practical LLM tooling, prompt injection, evals, and developer workflows",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 104,
+      "body_html": "<h2>Overview</h2>\n<p>Maintains the fastest-moving public record of model and API releases, annotating each one as it lands, and writes practical TIL entries on the operational problems of using them.</p>\n<h2>Why Follow</h2>\n<p>Useful as a running changelog you can trust to be current, and for the most up-to-date public writing on prompt injection, structured output, caching and LLM evaluation.</p>\n<h2>Notable Work</h2>\n<p>The LLM blog and the annual “LLMs in” summaries; the TIL series on prompt injection, tool use, embeddings, structured output and caching; datasette and the wider data tooling.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://simonwillison.net\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/simonw\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://simonwillison.net/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">newsletter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://simonwillison.net/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Weblog</a></li>\n<li><a href=\"https://simonwillison.net/tags/prompt-injection/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Prompt injection tag</a></li>\n<li><a href=\"https://simonwillison.net/tags/prompt-caching/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Caching API responses</a></li>\n</ul>\n",
+      "body_text": "Overview Maintains the fastest moving public record of model and API releases, annotating each one as it lands, and writes practical TIL entries on the operational problems of using them. Why Follow Useful as a running changelog you can trust to be current, and for the most up to date public writing on prompt injection, structured output, caching and LLM evaluation. Notable Work The LLM blog and the annual “LLMs in” summaries; the TIL series on prompt injection, tool use, embeddings, structured output and caching; datasette and the wider data tooling. Channels Primary profile github newsletter Resources Weblog Prompt injection tag Caching API responses",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "theo-browne",
+      "name": "Theo Browne",
+      "role": "CEO of Ping Labs; creator of T3 Chat, T3 Code, and t3os",
+      "description": "Founder and CEO of Ping Labs; builds developer tools and AI coding products including T3 Chat, T3 Code, and t3os",
+      "url": "content/community/people/theo-browne",
+      "tags": [
+        "llm",
+        "agents",
+        "tool-use"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://t3.gg/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/t3dotgg"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/theo"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: Y Combinator founder profile and ping.gg confirm CEO of Ping Labs; GitHub profile links t3.gg and @theo; t3os repo pingdotgg/t3os created 2026-12-21 with launch coverage 2026-12-25. Read repo README and t3os.dev; no hands-on test.",
+      "entry_type": "person",
+      "path": "content/community/people/theo-browne.md",
+      "slug": "theo-browne",
+      "section_path": "content/community/people",
+      "display_name": "Theo Browne",
+      "summary": "Founder and CEO of Ping Labs; builds developer tools and AI coding products including T3 Chat, T3 Code, and t3os",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 159,
+      "body_html": "<h2>Overview</h2>\n<p>Theo Browne is the founder and CEO of Ping Labs, the company behind T3 Chat, T3 Code, and the open-source t3os agent operating-system image. He is also a longtime developer educator and YouTuber who covers web development and AI tooling.</p>\n<h2>Why Follow</h2>\n<p>He ships opinionated developer tools in public and writes candidly about their limits. The December 2026 t3os launch is a good example: it documents a headless Ubuntu setup built around coding agents and openly lists the cases where the project is a poor fit.</p>\n<h2>Notable Work</h2>\n<p>T3 Chat and T3 Code under Ping Labs; t3os, a headless Ubuntu-based image for dedicated coding-agent machines, whose repository was created on 2026-12-21 and launched publicly in the following days. He also runs the t3.gg blog and YouTube channel and has previously worked at Twitch and AWS.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://t3.gg/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/t3dotgg\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://x.com/theo\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/pingdotgg/t3os\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">t3os repository</a></li>\n<li><a href=\"https://t3os.dev/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">t3os site</a></li>\n<li><a href=\"https://ping.gg/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Ping Labs</a></li>\n<li><a href=\"https://www.ycombinator.com/founders/548994-theo-browne\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Y Combinator founder profile</a></li>\n</ul>\n",
+      "body_text": "Overview Theo Browne is the founder and CEO of Ping Labs, the company behind T3 Chat, T3 Code, and the open source t3os agent operating system image. He is also a longtime developer educator and YouTuber who covers web development and AI tooling. Why Follow He ships opinionated developer tools in public and writes candidly about their limits. The December 2026 t3os launch is a good example: it documents a headless Ubuntu setup built around coding agents and openly lists the cases where the project is a poor fit. Notable Work T3 Chat and T3 Code under Ping Labs; t3os, a headless Ubuntu based image for dedicated coding agent machines, whose repository was created on 2026 12 21 and launched publicly in the following days. He also runs the t3.gg blog and YouTube channel and has previously worked at Twitch and AWS. Channels Primary profile github x twitter Resources t3os repository t3os site Ping Labs Y Combinator founder profile",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "thomas-wolf",
+      "name": "Thomas Wolf",
+      "role": "Hugging Face cofounder",
+      "description": "Key figure in open-source transformer tooling and model ecosystem development",
+      "url": "content/community/people/thomas-wolf",
+      "tags": [
+        "huggingface",
+        "transformers",
+        "llm"
+      ],
+      "channels": [
+        {
+          "type": "github",
+          "url": "https://github.com/ThomWolf"
+        },
+        {
+          "type": "website",
+          "url": "https://huggingface.co/Thomwolf"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26: thomwolf.io (https://thomwolf.io/) and Sequoia's Training Data podcast (https://www.sequoiacap.com/podcast/training-data-thomas-wolf) confirmed the cofounder/CSO role, Transformers and Datasets libraries, and LeRobot work.",
+      "entry_type": "person",
+      "path": "content/community/people/thomas-wolf.md",
+      "slug": "thomas-wolf",
+      "section_path": "content/community/people",
+      "display_name": "Thomas Wolf",
+      "summary": "Key figure in open-source transformer tooling and model ecosystem development",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 102,
+      "body_html": "<h2>Overview</h2>\n<p>Co-founded Hugging Face and serves as its chief science officer; lead author of the Transformers library paper and contributor to Datasets, BigScience/BLOOM, FineWeb and LeRobot.</p>\n<h2>Why Follow</h2>\n<p>Useful for the architecture and tooling lineage behind practical Transformer software, and for a technical view of why training cost constrains the model sizes that are reachable.</p>\n<h2>Notable Work</h2>\n<p>The Transformers library and its 2020 paper; the Datasets library; the BigScience workshop and BLOOM; FineWeb; DistilBERT; LeRobot and Reachy Mini.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://huggingface.co/Thomwolf\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/ThomWolf\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n<li><a href=\"https://huggingface.co/Thomwolf\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/1910.03771\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Transformers: State-of-the-Art NLP (paper)</a></li>\n<li><a href=\"https://arxiv.org/abs/2109.02846\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Datasets: A Community Library for NLP (paper)</a></li>\n<li><a href=\"https://arxiv.org/abs/2406.17557\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">FineWeb datasets (paper)</a></li>\n</ul>\n",
+      "body_text": "Overview Co founded Hugging Face and serves as its chief science officer; lead author of the Transformers library paper and contributor to Datasets, BigScience/BLOOM, FineWeb and LeRobot. Why Follow Useful for the architecture and tooling lineage behind practical Transformer software, and for a technical view of why training cost constrains the model sizes that are reachable. Notable Work The Transformers library and its 2020 paper; the Datasets library; the BigScience workshop and BLOOM; FineWeb; DistilBERT; LeRobot and Reachy Mini. Channels Primary profile github website Resources Transformers: State of the Art NLP (paper) Datasets: A Community Library for NLP (paper) FineWeb datasets (paper)",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "yann-lecun",
+      "name": "Yann LeCun",
+      "role": "AI researcher",
+      "description": "Longtime AI researcher with influential perspective on representation learning and AI systems",
+      "url": "content/community/people/yann-lecun",
+      "tags": [
+        "foundational",
+        "research",
+        "llm"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://en.wikipedia.org/wiki/Yann_LeCun"
+        }
+      ],
+      "added_date": "2026-06-14",
+      "added_by": "maintainer",
+      "last_reviewed": "2026-12-26",
+      "status": "active",
+      "enrichment_status": "reviewed",
+      "enrichment_notes": "Reviewed 2026-12-26. Checked Wikipedia profile (https://en.wikipedia.org/wiki/Yann_LeCun), OpenReview record for A Path Towards Autonomous Machine Intelligence (https://openreview.net/forum?id=BZ5a1r-kVsf), and Meta JEPA code (https://github.com/facebookresearch/jepa). Sources confirm his role as an AI researcher, representation-learning focus and notable work; profile is active.",
+      "entry_type": "person",
+      "path": "content/community/people/yann-lecun.md",
+      "slug": "yann-lecun",
+      "section_path": "content/community/people",
+      "display_name": "Yann LeCun",
+      "summary": "Longtime AI researcher with influential perspective on representation learning and AI systems",
+      "last_updated": "2026-12-26",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 97,
+      "body_html": "<h2>Overview</h2>\n<p>Argues publicly that autoregressive next-token prediction plus scale is not a path to the kind of understanding we want, and proposes a world-model alternative.</p>\n<h2>Why Follow</h2>\n<p>Useful as the most sustained technical dissent from inside the field, and for the concrete world-model research programme offered as an alternative rather than only a critique.</p>\n<h2>Notable Work</h2>\n<p>The convolutional and residual-architecture work; “A Path Towards Autonomous Machine Intelligence”; the JEPA line of self-supervised world-model research; the TVM compilation stack.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://en.wikipedia.org/wiki/Yann_LeCun\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://en.wikipedia.org/wiki/Yann_LeCun\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">website</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://openreview.net/forum?id=BZ5a1r-kVsf\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">A Path Towards Autonomous Machine Intelligence</a></li>\n<li><a href=\"https://github.com/facebookresearch/jepa\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">JEPA</a></li>\n<li><a href=\"https://tvm.apache.org/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">TVM</a></li>\n</ul>\n",
+      "body_text": "Overview Argues publicly that autoregressive next token prediction plus scale is not a path to the kind of understanding we want, and proposes a world model alternative. Why Follow Useful as the most sustained technical dissent from inside the field, and for the concrete world model research programme offered as an alternative rather than only a critique. Notable Work The convolutional and residual architecture work; “A Path Towards Autonomous Machine Intelligence”; the JEPA line of self supervised world model research; the TVM compilation stack. Channels Primary profile website Resources A Path Towards Autonomous Machine Intelligence JEPA TVM",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "yetone",
+      "name": "yetone",
+      "role": "Software engineer; creator of Alma and avante.nvim",
+      "description": "Open-source developer building agent tools; creator of avante.nvim and the Alma agent harness and desktop/mobile client",
+      "url": "content/community/people/yetone",
+      "tags": [
+        "agents",
+        "llm",
+        "tool-use"
+      ],
+      "channels": [
+        {
+          "type": "github",
+          "url": "https://github.com/yetone"
+        },
+        {
+          "type": "x-twitter",
+          "url": "https://x.com/yetone"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: GitHub profile, GitHub Stars profile and X bio confirm software-engineer role and projects; yetone/alma repo created 2026-12-24 (MIT, author yetone, alma.now); avante.nvim repo also pinned. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/yetone.md",
+      "slug": "yetone",
+      "section_path": "content/community/people",
+      "display_name": "yetone",
+      "summary": "Open-source developer building agent tools; creator of avante.nvim and the Alma agent harness and desktop/mobile client",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 173,
+      "body_html": "<h2>Overview</h2>\n<p>yetone is a software engineer known for developer tools that run close to the terminal and editor. His projects include avante.nvim, a Neovim plugin for AI-assisted coding, and Alma, an agent harness with desktop and mobile clients released as open source in December 2026.</p>\n<h2>Why Follow</h2>\n<p>He is worth tracking when you want to see how an independent developer turns an editor integration into a full agent workspace. Alma's December release packages Claude Code, Codex and other agent sessions into a unified chat interface with a built-in browser, skills, MCP support and local memory, and the repository documents the design choices directly.</p>\n<h2>Notable Work</h2>\n<p>avante.nvim, the Cursor-like Neovim plugin; Alma, an agent harness and GUI client for herdr across macOS, Windows, Linux, iPhone and Android, open-sourced on 2026-12-24; and Magpie, a tool for pooling coding-agent plans. He has also contributed to developer tooling and cloud-native open-source projects.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://github.com/yetone\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://x.com/yetone\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">x-twitter</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://github.com/yetone/alma\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Alma repository</a></li>\n<li><a href=\"https://alma.now/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Alma downloads and docs</a></li>\n<li><a href=\"https://github.com/avante-corp/avante.nvim\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">avante.nvim repository</a></li>\n<li><a href=\"https://github.com/yetone/magpie\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Magpie repository</a></li>\n</ul>\n",
+      "body_text": "Overview yetone is a software engineer known for developer tools that run close to the terminal and editor. His projects include avante.nvim, a Neovim plugin for AI assisted coding, and Alma, an agent harness with desktop and mobile clients released as open source in December 2026. Why Follow He is worth tracking when you want to see how an independent developer turns an editor integration into a full agent workspace. Alma's December release packages Claude Code, Codex and other agent sessions into a unified chat interface with a built in browser, skills, MCP support and local memory, and the repository documents the design choices directly. Notable Work avante.nvim, the Cursor like Neovim plugin; Alma, an agent harness and GUI client for herdr across macOS, Windows, Linux, iPhone and Android, open sourced on 2026 12 24; and Magpie, a tool for pooling coding agent plans. He has also contributed to developer tooling and cloud native open source projects. Channels Primary profile x twitter Resources Alma repository Alma downloads and docs avante.nvim repository Magpie repository",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "yi-yang",
+      "name": "Yi Yang",
+      "role": "Associate Professor, HKUST Business School",
+      "description": "HKUST associate professor and director of CBSA; researches LLMs, NLP, and machine learning; co-author of BenchSage",
+      "url": "content/community/people/yi-yang",
+      "tags": [
+        "llm",
+        "agents",
+        "evaluation",
+        "research"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://yya518.github.io/"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: HKUST faculty profile and yya518.github.io confirm Associate Professor, Lee Heng Fellow and Director of the Center for Business and Social Analytics; co-author of BenchSage (arXiv:2612.40707, posted 2026-12-24). No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/yi-yang.md",
+      "slug": "yi-yang",
+      "section_path": "content/community/people",
+      "display_name": "Yi Yang",
+      "summary": "HKUST associate professor and director of CBSA; researches LLMs, NLP, and machine learning; co-author of BenchSage",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 157,
+      "body_html": "<h2>Overview</h2>\n<p>Yi Yang is an Associate Professor and Lee Heng Fellow in the Department of Information Systems, Business Statistics and Operations Management at HKUST Business School. He directs the Center for Business and Social Analytics and works on machine learning, natural language processing, and large language models.</p>\n<h2>Why Follow</h2>\n<p>His collaboration with Yixuan Tang on BenchSage is a useful example of evaluation research aimed at the benchmark-construction bottleneck. The December 2026 work turns a plain-language request into an executable, independently verified agent benchmark and publishes the construction pipeline on GitHub.</p>\n<h2>Notable Work</h2>\n<p>BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests (2026, with Yixuan Tang), which distils 1,167 benchmark papers and repositories into 269 reusable skills and uses a four-role pipeline to plan, review, build, and execute-verify tasks. His research interests include LLMs, NLP, deep learning, and their application to business and finance.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://yya518.github.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.40707\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">BenchSage paper</a></li>\n<li><a href=\"https://github.com/yixuantt/BenchSage\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">BenchSage repository</a></li>\n<li><a href=\"https://yya518.github.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Personal homepage</a></li>\n</ul>\n",
+      "body_text": "Overview Yi Yang is an Associate Professor and Lee Heng Fellow in the Department of Information Systems, Business Statistics and Operations Management at HKUST Business School. He directs the Center for Business and Social Analytics and works on machine learning, natural language processing, and large language models. Why Follow His collaboration with Yixuan Tang on BenchSage is a useful example of evaluation research aimed at the benchmark construction bottleneck. The December 2026 work turns a plain language request into an executable, independently verified agent benchmark and publishes the construction pipeline on GitHub. Notable Work BenchSage: Building Executable Agent Benchmarks from Plain Language Requests (2026, with Yixuan Tang), which distils 1,167 benchmark papers and repositories into 269 reusable skills and uses a four role pipeline to plan, review, build, and execute verify tasks. His research interests include LLMs, NLP, deep learning, and their application to business and finance. Channels Primary profile Resources BenchSage paper BenchSage repository Personal homepage",
+      "quality_grade": "A",
+      "quality_score": 94
+    },
+    {
+      "id": "yixuan-tang",
+      "name": "Yixuan Tang",
+      "role": "PhD student in Information Systems, HKUST",
+      "description": "HKUST NLP and information systems researcher working on benchmarks, financial LLMs, and retrieval evaluation",
+      "url": "content/community/people/yixuan-tang",
+      "tags": [
+        "llm",
+        "agents",
+        "evaluation",
+        "retrieval"
+      ],
+      "channels": [
+        {
+          "type": "website",
+          "url": "https://yixuantt.github.io/"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/yixuantt"
+        }
+      ],
+      "added_date": "2026-12-28",
+      "added_by": "repo-maintainer",
+      "last_reviewed": "2026-12-28",
+      "status": "active",
+      "enrichment_status": "draft",
+      "enrichment_notes": "Verified 2026-12-28: yixuantt.github.io and OpenReview confirm HKUST PhD student advised by Yi Yang; GitHub profile links the site; first author of BenchSage (arXiv:2612.40707, posted 2026-12-24) and GitHub repo yixuantt/BenchSage. No private details.",
+      "entry_type": "person",
+      "path": "content/community/people/yixuan-tang.md",
+      "slug": "yixuan-tang",
+      "section_path": "content/community/people",
+      "display_name": "Yixuan Tang",
+      "summary": "HKUST NLP and information systems researcher working on benchmarks, financial LLMs, and retrieval evaluation",
+      "last_updated": "2026-12-28",
+      "headings": [
+        "Overview",
+        "Why Follow",
+        "Notable Work",
+        "Channels",
+        "Resources"
+      ],
+      "reading_time_minutes": 1,
+      "word_count": 155,
+      "body_html": "<h2>Overview</h2>\n<p>Yixuan Tang is a PhD student in Information Systems at the Hong Kong University of Science and Technology, advised by Yi Yang. Her work sits between NLP and information systems, with projects on financial LLMs, embedding benchmarks, and retrieval and agent evaluation.</p>\n<h2>Why Follow</h2>\n<p>Her December 2026 BenchSage paper is a direct attempt to lower the cost of building agent benchmarks. It distils prior benchmark papers and repositories into reusable construction skills, then runs a four-role agent pipeline with independent review and execution checks; the code is public, so the method is inspectable rather than just a claim.</p>\n<h2>Notable Work</h2>\n<p>BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests (2026, with Yi Yang); MultiHop-RAG, a benchmark for multi-hop retrieval-augmented generation; FinMTEB, a finance-focused text-embedding benchmark; and FinEntity. She previously worked as a backend developer and research assistant.</p>\n<h2>Channels</h2>\n<ul>\n<li><a href=\"https://yixuantt.github.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Primary profile</a></li>\n<li><a href=\"https://github.com/yixuantt\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">github</a></li>\n</ul>\n<h2>Resources</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2612.40707\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">BenchSage paper</a></li>\n<li><a href=\"https://github.com/yixuantt/BenchSage\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">BenchSage repository</a></li>\n<li><a href=\"https://yixuantt.github.io/\" rel=\"noopener noreferrer nofollow\" target=\"_blank\">Personal site</a></li>\n</ul>\n",
+      "body_text": "Overview Yixuan Tang is a PhD student in Information Systems at the Hong Kong University of Science and Technology, advised by Yi Yang. Her work sits between NLP and information systems, with projects on financial LLMs, embedding benchmarks, and retrieval and agent evaluation. Why Follow Her December 2026 BenchSage paper is a direct attempt to lower the cost of building agent benchmarks. It distils prior benchmark papers and repositories into reusable construction skills, then runs a four role agent pipeline with independent review and execution checks; the code is public, so the method is inspectable rather than just a claim. Notable Work BenchSage: Building Executable Agent Benchmarks from Plain Language Requests (2026, with Yi Yang); MultiHop RAG, a benchmark for multi hop retrieval augmented generation; FinMTEB, a finance focused text embedding benchmark; and FinEntity. She previously worked as a backend developer and research assistant. Channels Primary profile github Resources BenchSage paper BenchSage repository Personal site",
+      "quality_grade": "A",
+      "quality_score": 94
+    }
+  ]
+}

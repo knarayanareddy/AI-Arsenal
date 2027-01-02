@@ -1,0 +1,15 @@
+{
+  "generated_at": "2027-01-02T10:38:18.037Z",
+  "threshold_days": 90,
+  "stale_count": 1,
+  "invalid_dates": [],
+  "stale_entries": [
+    {
+      "id": "2026-07",
+      "type": "digest",
+      "path": "content/digests/2026-07/digest.md",
+      "last_reviewed": "2026-07-07",
+      "age_days": 179
+    }
+  ]
+}

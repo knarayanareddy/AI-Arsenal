@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-29T02:27:38.092Z",
+  "entries": {
+    "total": 2482,
+    "projects": 731,
+    "tools": 510,
+    "papers": 419,
+    "tips": 361,
+    "people": 37,
+    "digests": 2,
+    "guides": 74,
+    "build_examples": 11,
+    "architectures": 47,
+    "observability": 16,
+    "community": 33,
+    "benchmarks": 237,
+    "trending": 4
+  }
+}
